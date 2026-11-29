@@ -7,6 +7,7 @@
 - 18:56 GMT, sharing an explainx.ai summary of two November JEPA papers, with no comment.
 - 19:00 GMT: "Read the papers and studies"
 - 19:09 GMT, on the advisor's recommendation below: "Stage it. I've answer the questions in another chat"
+- 20:05 GMT, sharing https://www.alphaxiv.org/abs/2611.24778; 20:06 GMT, on the advisor's recommendation to add item 2.4 below: "Yes"
 
 The four open `for_the_director` rows (arrears concentration, DD4b complaints, demand-vector N, the memory stop rule) are answered by his rulings staged at 19:02 and 19:09, not by this note.
 
@@ -46,6 +47,10 @@ A real supplier cannot re-run the world; it can only add a model's predicted dif
 - **What the company does in the unreliable cases:** report a range, or say it cannot tell (fail closed), rather than a point saving.
 
 Say whether any existing company savings figure crosses into the unreliable cases.
+
+**2.4 Measure it, don't judge it (added 20:06).** The paper's body (via alphaxiv) gives a failure diagnostic: the interaction ratio ρ, defined as the squared error of reusing the observed outcome divided by that of the predictor without the outcome. Above 1, the correction is worse than not using it. In their gain-fault screen ρ was 0.497 and 2.006, against predicted 0.5 and 2. They also state that "Factual logs alone cannot certify that the interaction is small."
+
+So the company can never check its own savings counterfactuals; the harness can, because its paired runs give the true counterfactual. For each type of savings claim the company makes, the harness computes ρ against the world's exact fork (same state, same disturbance, the other action). A claim type with ρ above 1, or with a bound that crosses 1, is graded as overclaiming. **Truth stays an instrument (W7):** the grade is the harness's, published as a diagnostic. The company is never told the true counterfactual or ρ, and it must not tune to it (outputs are diagnostics, never targets). This turns the "does any existing figure cross into the unreliable cases" question above from a judgement into a measurement.
 
 ## Reading-log entries to append
 
