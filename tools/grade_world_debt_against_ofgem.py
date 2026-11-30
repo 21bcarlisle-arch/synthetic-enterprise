@@ -46,7 +46,19 @@ the account share (accounts whose oldest such bill is a year old) is printed bes
 that carries the per-bill `bills` side table also gets the pound share. Only Q4 2023 is graded; a
 capture ending 2024-12-31 has no 2025 quarter end, so Q4 2024 is printed beside 65%, not graded.
 
+THE SHAPE READING (W2_38, 2026-11-30) asks whether the world's crisis debt moves as the published
+one does: Ofgem's average electricity balance rises every Q4 from 2019 to 2024 and does not clear,
+while its count of accounts barely moves ("intensity, not incidence", debt_and_collections.md §2.1).
+At each Q4 it reads the share of billed accounts behind and the GBP owed per behind account (every
+unpaid spell bill, of any age: a lower bound on Ofgem's balance), each as an index to Q4 2019.
+GRADED: the GBP index against Ofgem's arrears-plus-debt mean GBP index, on the account-clustered
+interval. The heads index is printed beside Ofgem's COUNT index and not graded, because Ofgem's
+denominator after 2019 is not in the knowledge layer and a count over a held base is not a share.
+The index, not the level, is graded: the world's balance is a lower bound and its level is printed
+beside Ofgem's, not compared.
+
 Usage:
+  python3 -m tools.grade_world_debt_against_ofgem shape OUT.json [OUT2.json ...]  # crisis shape
   python3 -m tools.grade_world_debt_against_ofgem capture OUT.json [END] [DICE_SEED]  # runs the world
   python3 -m tools.grade_world_debt_against_ofgem grade OUT.json [OUT2.json ...]  # pools seeds
   python3 -m tools.grade_world_debt_against_ofgem age OUT.json [OUT2.json ...]  # the stock's age
@@ -68,6 +80,18 @@ BEHIND_DAYS = 91
 AGED_DAYS = 365
 ENERGY_UK_AGED_SHARE = {2023: 0.52, 2025: 0.65}
 GRADED_YEAR = 2019
+# Ofgem, Debt and arrears indicators, electricity, Q4 of each year: (accounts in arrears, average
+# arrears GBP, accounts repaying on a plan, average debt on a plan GBP). Source:
+# docs/market_research/debt_and_collections.md §2.1, read as data from Ofgem's everviz series.
+OFGEM_Q4_ELECTRICITY = {
+    2019: (694_191, 654, 739_947, 458),
+    2020: (701_517, 774, 725_814, 490),
+    2021: (775_721, 905, 979_224, 425),
+    2022: (778_598, 1_028, 877_337, 529),
+    2023: (1_005_350, 1_303, 753_887, 678),
+    2024: (1_045_302, 1_617, 810_544, 715),
+}
+SHAPE_BASE_YEAR = 2019
 # Resamples for the clustered interval, and a fixed RNG seed so a capture always grades the same.
 BOOTSTRAP_DRAWS = 4000
 BOOTSTRAP_SEED = 20191231
@@ -299,6 +323,107 @@ def age_grade(raws: list, quarter_end: date, fuel: str = "electricity", amounts_
     return out
 
 
+def ofgem_shape(year: int) -> dict:
+    """Ofgem's arrears plus debt at Q4 `year`, electricity: accounts, mean GBP per account, and both
+    as an index to Q4 2019. Plus, because the world has no plans (see THE COMPARATOR above). The
+    count index holds the denominator at 2019's: it is a count, not a share."""
+    def combined(y):
+        n_a, gbp_a, n_p, gbp_p = OFGEM_Q4_ELECTRICITY[y]
+        return n_a + n_p, (n_a * gbp_a + n_p * gbp_p) / (n_a + n_p)
+    n, gbp = combined(year)
+    n0, gbp0 = combined(SHAPE_BASE_YEAR)
+    return {"accounts": n, "gbp_per_account": gbp, "count_index": n / n0, "gbp_index": gbp / gbp0}
+
+
+def shape_reading(raw: dict, amounts: dict, quarter_end: date, fuel: str = "electricity") -> dict:
+    """account -> (billed, behind, GBP owed) at one quarter end, over the accounts billed in its last
+    month. GBP owed is every spell bill unpaid at the quarter end, of any age, so it is the balance
+    of an account in the >91-day stock and not only its old part. A bill paid 1-91 days late is not
+    a spell, so the balance is a lower bound on Ofgem's."""
+    behind, active = quarter_reading(raw, quarter_end, fuel)
+    behind = set(behind)
+    rows = {}
+    for a in active:
+        gbp = 0.0
+        if a in behind:
+            gbp = sum(amounts.get((a, due), 0.0) for due, paid in raw[a]["spells"]
+                      if _d(due) <= quarter_end and (paid is None or _d(paid) > quarter_end))
+        rows[a] = (1, int(a in behind), gbp)
+    return rows
+
+
+def _shape_stats(cells: list, years: list) -> dict:
+    """year -> (share behind, mean GBP per behind account) over [(year, billed, behind, gbp)]."""
+    acc = {y: [0, 0, 0.0] for y in years}
+    for y, n, k, gbp in cells:
+        acc[y][0] += n
+        acc[y][1] += k
+        acc[y][2] += gbp
+    return {y: (k / n if n else None, gbp / k if k else None) for y, (n, k, gbp) in acc.items()}
+
+
+def shape_grade(caps: list, years: list, fuel: str = "electricity",
+                draws: int = BOOTSTRAP_DRAWS, seed: int = BOOTSTRAP_SEED) -> dict:
+    """The crisis shape: each Q4's share behind and GBP per behind account, as an index to Q4 2019,
+    pooled over captures. The interval resamples account ids and carries every capture and every
+    year of an id together, so the index's numerator and base move with the same households."""
+    if any(_amounts(c) is None for c in caps):
+        return {"verdict": "CANNOT TELL -- a capture carries no `bills` side table, so no pounds"}
+    if SHAPE_BASE_YEAR not in years:
+        years = [SHAPE_BASE_YEAR] + list(years)
+    per_account: dict = {}
+    for i, c in enumerate(caps):
+        raw, amounts = c["raw"], _amounts(c)
+        for y in years:
+            for a, (n, k, gbp) in shape_reading(raw, amounts, date(y, 12, 31), fuel).items():
+                per_account.setdefault(a, []).append((y, n, k, gbp))
+
+    def index(stats):
+        s0, g0 = stats[SHAPE_BASE_YEAR]
+        return {y: ((s / s0) if s is not None and s0 else None,
+                    (g / g0) if g is not None and g0 else None) for y, (s, g) in stats.items()}
+
+    point = _shape_stats([cell for cells in per_account.values() for cell in cells], years)
+    rows = list(per_account.values())
+    rng = random.Random(seed)
+    boot = {y: ([], []) for y in years}
+    for _ in range(draws):
+        drawn = [cell for cells in rng.choices(rows, k=len(rows)) for cell in cells]
+        for y, (hi_, gi) in index(_shape_stats(drawn, years)).items():
+            if hi_ is not None:
+                boot[y][0].append(hi_)
+            if gi is not None:
+                boot[y][1].append(gi)
+
+    def interval(xs):
+        if len(xs) < draws * 0.95:   # a base with no debtor in a draw leaves no index: too thin
+            return None
+        xs = sorted(xs)
+        return (xs[int(0.025 * len(xs))], xs[int(0.975 * len(xs)) - 1])
+
+    out = {}
+    point_index = index(point)
+    for y in years:
+        target = ofgem_shape(y) if y in OFGEM_Q4_ELECTRICITY else None
+        gbp_iv = interval(boot[y][1])
+        verdict = "NOT GRADED -- no Ofgem Q4 in the table for this year"
+        if y == SHAPE_BASE_YEAR:
+            verdict = "BASE"
+        elif target and fuel != "electricity":
+            verdict = "NOT GRADED -- the Ofgem table here is electricity"
+        elif target and gbp_iv is None:
+            verdict = "CANNOT TELL -- too few debtors at the base for a GBP index"
+        elif target:
+            lo, hi = gbp_iv
+            t = target["gbp_index"]
+            verdict = "MET" if lo <= t <= hi else ("NOT MET, HIGH" if lo > t else "NOT MET, LOW")
+        out[y] = {"share": point[y][0], "gbp_per_behind": point[y][1],
+                  "share_index": point_index[y][0], "gbp_index": point_index[y][1],
+                  "share_index_interval": interval(boot[y][0]), "gbp_index_interval": gbp_iv,
+                  "ofgem": target, "verdict": verdict}
+    return {"years": out, "accounts": len(per_account), "captures": len(caps)}
+
+
 def _amounts(capture_json: dict):
     """(account, due iso) -> pounds from a capture's `bills` side table, or None if it has none."""
     bills = capture_json.get("bills")
@@ -351,6 +476,28 @@ def main(argv: list) -> int:
                 print(f"  {qe}: bills {g['bills_aged']}/{g['bills_behind']} = {g['share']:.0%} "
                       f"[{lo:.0%}-{hi:.0%}]; accounts {g['accounts_aged']}/{g['accounts_behind']} = "
                       f"{g['account_share']:.0%}{gbp}; {g['verdict']}{beside}")
+        return 0
+    if len(argv) >= 2 and argv[0] == "shape":
+        caps = [json.load(open(p)) for p in argv[1:]]
+        last = min(_d(c["end"]) for c in caps)
+        years = [y for y in range(SHAPE_BASE_YEAR, last.year + 1) if date(y, 12, 31) <= last]
+        s = shape_grade(caps, years)
+        if "years" not in s:
+            print("electricity:", s["verdict"])
+            return 0
+        print(f"electricity, Q4 each year, {s['captures']} capture(s), {s['accounts']} accounts; "
+              f"index to Q4 {SHAPE_BASE_YEAR}, account-clustered 95% in brackets")
+        fmt = lambda iv: f"[{iv[0]:.2f}-{iv[1]:.2f}]" if iv else "[too thin]"  # noqa: E731
+        for y, r in s["years"].items():
+            o = r["ofgem"]
+            gbp = f"GBP {r['gbp_per_behind']:.0f}" if r["gbp_per_behind"] is not None else "GBP -"
+            line = (f"  {y}: behind {r['share']:.1%}, {gbp} per behind account; "
+                    f"heads x{r['share_index']:.2f} {fmt(r['share_index_interval'])}, "
+                    f"GBP x{r['gbp_index']:.2f} {fmt(r['gbp_index_interval'])}")
+            if o:
+                line += (f"; Ofgem heads x{o['count_index']:.2f} (a count, beside), "
+                         f"GBP x{o['gbp_index']:.2f} (level GBP {o['gbp_per_account']:.0f})")
+            print(line + f": {r['verdict']}")
         return 0
     print(__doc__.split("Usage:")[1])
     return 2
