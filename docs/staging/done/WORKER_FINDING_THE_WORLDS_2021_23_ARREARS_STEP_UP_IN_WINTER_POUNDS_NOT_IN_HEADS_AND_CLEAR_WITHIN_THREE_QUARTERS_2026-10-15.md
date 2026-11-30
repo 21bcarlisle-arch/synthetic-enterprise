@@ -37,3 +37,29 @@ Run: seed 61109, all_wins, at 751184c75, read from the company's own ledger. Thi
 **Correction (2026-11-30), beside the claim.** The shape grader now exists (`grade_world_debt_against_ofgem shape`) and was read on the world's truth, two 20 Oct captures to 2024-12-31. "Clear within three quarters" does NOT reproduce there: that reading was the company's ledger at 30 days. On the world's truth the 2023 balance runs GBP 253-488 per behind account in every 2023 quarter. The GBP index is above Ofgem's at Q4 2023 (x4.54 [1.91-9.25] against x1.87, NOT MET, HIGH). It then halves by 2024 while Ofgem's keeps rising. The level is about 7x low (GBP 81 against 553 at 2019). Detail: `docs/market_research/debt_and_collections.md` "The crisis shape, on the world's truth". Those captures predate 84 payment-world commits; one HEAD capture is handed on.
 
 Next bounded step: extend `tools/grade_world_debt_against_ofgem.py` from the 2019 level to the 2021-23 quarterly shape (heads and GBP per account), on the world's truth and pooled dice seeds, before any driver changes.
+
+**Pre-registration: the shape read at HEAD (2026-11-30, written before either capture ran).**
+The pounds fold landed as 84d1ffc73 (origin/main 08cf47cda6 plus the fold, nothing else). Two
+captures to 2024-12-31 are queued from a worktree pinned there:
+`longjob-w238-head-shape-84d1ffc73` (default dice; it waits for anchor15's noise-floor artefact) and
+`-seed2` (dice seed 2; it waits for the first). They write `/var/tmp/w238-head-84d1ffc73/shape.txt`,
+`shape_seed2.txt` and `shape_pooled.txt`.
+
+What the published table was read on. It reproduces exactly on the `shared` arm
+(`/var/tmp/budgetpay/world5_on_shared_shortfall.json` + `seed2_shared.json`), with both budget
+switches on. 768f41ed14 made that arm the default the same day, so this was the right world to read.
+The two `off` captures pooled read 2023 x2.19 [1.37-3.80], MET.
+**One capture is not enough to grade.** The default-dice `shared` capture read alone gives 2023
+x4.00 [1.57-9.74], MET. The NOT MET needs the pair. So HEAD is graded pooled, like for like.
+
+Grading rule:
+1. Primary, Q4 2023 pooled GBP index against Ofgem's x1.87. If the lower bound is above 1.87, the
+   NOT MET holds at HEAD, and the cure or driver work it implies may start. If the interval holds
+   1.87, the NOT MET is not shown at HEAD, and no change is made on it.
+2. The retreat: the pooled 2024 point is below 2023's point, and below Ofgem's x2.21.
+3. The level: the 2019 GBP per behind account is beside 81 (about 7x below GBP 553).
+4. Each single capture is read beside the 20 Oct single capture (x4.00), as points only.
+
+Prediction (I have not checked whether the 84 commits touch the cure route): the 2023 point stays above x3. With the
+pair, the lower bound stays above 1.87 (NOT MET holds), and 2024 retreats. Confidence is low: the
+interval's lower bound was 1.91, a hair over the line.
