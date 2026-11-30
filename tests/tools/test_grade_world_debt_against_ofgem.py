@@ -233,3 +233,31 @@ def test_ofgem_shape_is_arrears_plus_debt_weighted_by_accounts():
     assert s["accounts"] == n_a + n_p
     assert abs(s["gbp_per_account"] - (n_a * g_a + n_p * g_p) / (n_a + n_p)) < 1e-9
     assert s["gbp_index"] == 1.0 and g_a > s["gbp_per_account"] > g_p
+
+
+def test_a_tracked_capture_writes_the_pounds_side_table_the_shape_grade_reads(tmp_path,
+                                                                             monkeypatch):
+    """Reds if `capture` writes spells without `bills`: `shape` then grades heads and never pounds,
+    and the pounds lived only in an untracked /var/tmp script (2026-11-30 hand-on of W2_38)."""
+    import json
+    import sys
+    import types
+
+    import background.live_payment_triad as lpt
+    from tools.grade_world_debt_against_ofgem import _amounts, capture
+
+    monkeypatch.setattr(lpt, "generate_payment_event", lambda *a, **k: "event")
+
+    def fake_main(report_end):
+        lpt.LivePaymentTriad()
+        event = lpt.generate_payment_event(7, 0, date(2019, 6, 1), 42.504, "HIGH", "direct_debit")
+        assert event == "event"
+
+    monkeypatch.setitem(sys.modules, "simulation.run_phase2b",
+                        types.SimpleNamespace(main=fake_main))
+    out = tmp_path / "cap.json"
+    capture(str(out), "2019-12-31")
+    written = json.loads(out.read_text())
+    assert written["bills"] == {"ACC-7": [["2019-06-01", 42.5, "high", "direct_debit"]]}
+    assert _amounts(written) == {("ACC-7", "2019-06-01"): 42.5}
+    assert lpt.generate_payment_event(0, 0, None, 0, None, None) == "event"   # restored on exit

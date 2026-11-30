@@ -135,7 +135,20 @@ def capture(out_path: str, end: str = "2019-12-31", dice_seed: int | None = None
         orig_init(self, *a, **k)
         captured.append(self)
 
+    # THE POUNDS SIDE TABLE. `raw` carries spells, not amounts, and `shape`/`age` grade pounds
+    # only from `bills`. This used to be written by an untracked /var/tmp script, so a HEAD
+    # capture from the tracked tool could grade heads and never pounds.
+    side = {}
+    orig_event = lpt.generate_payment_event
+
+    def _event(customer_id, period_index, due_date, amount_gbp, stress, method, **kw):
+        ev = orig_event(customer_id, period_index, due_date, amount_gbp, stress, method, **kw)
+        side[(f"ACC-{customer_id}", due_date.isoformat())] = (
+            round(float(amount_gbp), 2), (stress or "low").lower(), method)
+        return ev
+
     lpt.LivePaymentTriad.__init__ = _init
+    lpt.generate_payment_event = _event
     dice = dice_seeded(dice_seed) if dice_seed is not None else contextlib.nullcontext()
     try:
         with dice:
@@ -145,12 +158,20 @@ def capture(out_path: str, end: str = "2019-12-31", dice_seed: int | None = None
             wall = time.time() - t0
     finally:
         lpt.LivePaymentTriad.__init__ = orig_init
+        lpt.generate_payment_event = orig_event
     if dice_seed is not None and dice.calls == 0:
         raise AssertionError(f"dice seed {dice_seed} reached no payment draw; the run is the default "
                              "world, and grading it as a second seed would report a spread of zero.")
     raw = spells_from_records(captured[-1].records)
+    if not side:
+        raise AssertionError("no payment event reached the pounds side table, so this "
+                             "capture could grade heads only; `generate_payment_event` was "
+                             "not the call.")
+    bills = {}
+    for (acc, due), row in side.items():
+        bills.setdefault(acc, []).append([due, *row])
     out = {"end": end, "dice_seed": dice_seed, "dice_draws": getattr(dice, "calls", None),
-           "wall_s": round(wall), "raw": raw}
+           "wall_s": round(wall), "raw": raw, "bills": bills}
     with open(out_path, "w") as fh:
         json.dump(out, fh, indent=1, default=str)
     return out
