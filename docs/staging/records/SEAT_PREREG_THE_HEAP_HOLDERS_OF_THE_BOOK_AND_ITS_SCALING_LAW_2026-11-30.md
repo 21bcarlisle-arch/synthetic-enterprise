@@ -52,3 +52,24 @@ resident set: a co-resident producer cannot add pages to it, only push them to s
 it; swap free rose during that run). So the contamination cannot explain an overshoot. Graded
 now: **missed, high, by ~325 MB beyond the band**, provisional until a clean re-run. The clean
 re-run is the next long job once the traced pair frees the memory.
+
+## Deviation, 30 Nov 22:27Z: neither traced point returned, and both are stopped
+
+- **1,000 point** (`longjob-heap-holders-1000`): started 05:10Z, stopped 13:18Z after 8 h 08 min wall
+  clock (2 d 18 h CPU, 8.7 GB peak, 2.8 GB swap peak). It wrote no `point_1000.json`. Its only output
+  is `s1000/point_1000.stderr`, which holds the PyTensor no-g++ warning and nothing else.
+- **2,000 point** (`longjob-heap-holders-2000`, pids 3976959 and 3976975): started 09:55Z and stopped
+  by the seat at 22:26:52Z, after 12 h 31 min wall clock. It used 2 d 22 h CPU and peaked at 6.4 GB
+  memory and 2.0 GB swap. It was holding 2.7 GB resident, 1.5 GB swapped. It had declared 120 min and
+  6,000 MB to the runner, so it ran at 6.2x its declaration. Its last state was still running, with
+  `/var/tmp/se-heap-out/s2000/point_2000.stderr` (240 bytes, the same PyTensor warning, untouched
+  since 09:55Z) as its only output. It wrote no `point_2000.json` and no holder snapshot.
+- **Why it was stopped:** sim-runner had deferred every cycle on this unit's declared 6,000 MB plus the
+  anchor15 arms' 11,200 MB. No book had launched on code descending from 6403750a49 (B8) or
+  c4117de700 (OCC SVT exit notice). A traced run that returns nothing after 6x its budget is
+  blocking the cheapest supplier read for no output.
+- **What this does to the predictions:** P1-P4 are **ungraded, not refuted**. No holder was observed.
+  The one thing learned: under tracemalloc's 16-frame tracing, a 2,000 cy full-window book costs more
+  than 12.5 h of wall clock on a shared box. A re-run must trace fewer frames or sample a shorter window,
+  or it must declare a realistic duration (at least 15 h) so the runner can plan round it. The 7,700
+  re-grade above is still owed.
