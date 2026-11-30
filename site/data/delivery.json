@@ -1,9 +1,153 @@
 {
- "generated_at": "2026-11-27T12:25:16.291005+00:00",
+ "generated_at": "2026-11-30T03:26:05.622910+00:00",
  "seat": "delivery",
  "what_it_did": {
   "available": true,
   "commits": [
+   {
+    "sha": "4456eac70",
+    "at": "2026-11-29T20:08:54Z",
+    "subject": "[ADVISOR-STAGED] Steer amended: the harness measures each savings claim type's interaction ratio against its exact fork",
+    "substantive": false
+   },
+   {
+    "sha": "9b1d3b77c",
+    "at": "2026-11-29T19:10:28Z",
+    "subject": "[ADVISOR-STAGED] Steer: every paired comparison shares state and disturbance; and when savings counterfactuals hold",
+    "substantive": false
+   },
+   {
+    "sha": "bb07008a2",
+    "at": "2026-11-29T19:09:02Z",
+    "subject": "advisor: ruling - keep the N run parked, but work out why it never converges",
+    "substantive": false
+   },
+   {
+    "sha": "a897e140d",
+    "at": "2026-11-29T19:02:40Z",
+    "subject": "advisor: ruling - debt concentrates; DD complaints 0.02; find out why we cannot scale and design for it",
+    "substantive": false
+   },
+   {
+    "sha": "e0f14d1d0",
+    "at": "2026-11-29T18:58:39Z",
+    "subject": "advisor: steer - restart now and spend the last points before the Monday reset",
+    "substantive": false
+   },
+   {
+    "sha": "825c24de7",
+    "at": "2026-11-27T15:11:24Z",
+    "subject": "A quoted first term bills at its quote: B12's bad-debt allowance re-struck it (1.019992x = the 2.0% prior on PROS-2016-0003g), so the chain now passes a contracted quote through or refuses",
+    "substantive": true
+   },
+   {
+    "sha": "ff3bf6ac8",
+    "at": "2026-11-27T14:44:58Z",
+    "subject": "advisor: pause until the Monday reset, with a resume note the machine picks up from by itself",
+    "substantive": true
+   },
+   {
+    "sha": "eb745f1f4",
+    "at": "2026-11-27T14:27:12Z",
+    "subject": "merge origin/main into the roll-rate finding's closure (e19327a55), second race: no path overlap",
+    "substantive": false
+   },
+   {
+    "sha": "07008387c",
+    "at": "2026-11-27T14:25:58Z",
+    "subject": "merge origin/main into the roll-rate finding's closure (e19327a55): no path overlap",
+    "substantive": false
+   },
+   {
+    "sha": "8cf0eff24",
+    "at": "2026-11-27T14:25:23Z",
+    "subject": "advisor: steer - pause at a clean point until the Monday reset, resume without help",
+    "substantive": false
+   },
+   {
+    "sha": "e19327a55",
+    "at": "2026-11-27T14:24:44Z",
+    "subject": "Close the roll-rate lag finding: its 3-quarter lag behind arrears is the outcome's own (1fca4726f)",
+    "substantive": false
+   },
+   {
+    "sha": "cf0b587d6",
+    "at": "2026-11-27T14:23:50Z",
+    "subject": "merge origin/main: automatic reconciliation in an isolated worktree",
+    "substantive": false
+   },
+   {
+    "sha": "f5dbc70ed",
+    "at": "2026-11-27T14:22:51Z",
+    "subject": "merge origin/main: automatic reconciliation in an isolated worktree",
+    "substantive": false
+   },
+   {
+    "sha": "6e72a326a",
+    "at": "2026-11-27T14:21:46Z",
+    "subject": "merge origin/main into the E6 roll-rate re-key (1fca4726f): no path overlap",
+    "substantive": false
+   },
+   {
+    "sha": "d1fd3ce99",
+    "at": "2026-11-27T14:20:05Z",
+    "subject": "S2 re-graded on the gas-quoted book at 5e075efa94: G2, G3 and G5 HELD, G1 MISSED because a quoted first term is billed 0.2-2.8% above its quote by the renewal chain",
+    "substantive": false
+   },
+   {
+    "sha": "1fca4726f",
+    "at": "2026-11-27T14:18:48Z",
+    "subject": "E6: the roll-rate provision's 3-quarter lag behind arrears is the outcome's own, read against what the run's ledger went on to lose; the strict xfail keyed to the arrears clock is re-keyed to held-back loss",
+    "substantive": true
+   },
+   {
+    "sha": "8aa9a5df4",
+    "at": "2026-11-27T14:01:12Z",
+    "subject": "Pre-register the EP1 A4 re-grade on the fixed dice and refit world before it is queued: P3 a zero again, P2 at least one upward move, A re-run beside ep1",
+    "substantive": false
+   },
+   {
+    "sha": "82177c619",
+    "at": "2026-11-27T13:49:24Z",
+    "subject": "GAP-2 closed for the commit-msg chain too: surgical_land runs HEAD's blob of tools/git-hooks/commit-msg, so a change cannot delete its own REUSE or NEXT line on its landing",
+    "substantive": true
+   },
+   {
+    "sha": "3267775ca",
+    "at": "2026-11-27T13:35:56Z",
+    "subject": "Pre-register the 7,700 cy re-measure at origin before it runs: predicted 6,050 MB +/-150 against 5,555.9 on 25 Oct, bisect at a 300 MB gap, a spread unless one commit carries half",
+    "substantive": false
+   },
+   {
+    "sha": "c9b997965",
+    "at": "2026-11-27T13:31:22Z",
+    "subject": "GAP-2 closed for surgical_land: the pre-commit chain a landing faces is HEAD's blob, not the change's copy, so deleting the enforce line cannot silence it on its own landing",
+    "substantive": true
+   },
+   {
+    "sha": "d37549a78",
+    "at": "2026-11-27T13:17:01Z",
+    "subject": "Gates judged from the base are ENFORCED: a gate whose code a change touches is run from HEAD's copy and a base refusal refuses the commit. The week of observe it follows: 872 commits, 0 would-refuse",
+    "substantive": true
+   },
+   {
+    "sha": "408d0a7f4",
+    "at": "2026-11-27T13:01:18Z",
+    "subject": "Pre-register the rankq re-grade on the refit fix-0 world before it launches: AUC 0.69, cut-twin -0.50 straddle, only rankq-twin re-read",
+    "substantive": false
+   },
+   {
+    "sha": "8aef9b8e0",
+    "at": "2026-11-27T12:49:22Z",
+    "subject": "The 11,981 MB that held the long-job queue was the census's reservation, not an RSS over-count; census stopped, re-run queued behind the five",
+    "substantive": false
+   },
+   {
+    "sha": "055ac18e2",
+    "at": "2026-11-27T12:47:17Z",
+    "subject": "delivery seat: direction for the next stretch",
+    "substantive": false
+   },
    {
     "sha": "9176b1c0b",
     "at": "2026-11-27T11:40:38Z",
@@ -99,225 +243,89 @@
     "at": "2026-11-27T06:45:49Z",
     "subject": "K8 covers world models, the first 18 of 19: each world module under an L3+ atom names the knowledge page beneath it in its docstring",
     "substantive": true
-   },
-   {
-    "sha": "3eb010b42",
-    "at": "2026-11-27T06:05:18Z",
-    "subject": "The forward world has bands for transmission demand, interconnector net flow and carbon, each his curriculum choice",
-    "substantive": true
-   },
-   {
-    "sha": "8ea1c47ce",
-    "at": "2026-11-27T05:22:46Z",
-    "subject": "work item done: the first-term quote is struck at the market's price, not the cap -- S1 struck it, and S2's arm (dcb82b714) shows the cap-hold deletion moves exactly S1's four electricity legs; the gas half is filed as its own finding",
-    "substantive": false
-   },
-   {
-    "sha": "dcb82b714",
-    "at": "2026-11-27T05:21:27Z",
-    "subject": "S2 graded: the cap-hold deletion moves exactly S1's four electricity legs, and 47 gas first terms the hold alone keeps at the cap",
-    "substantive": false
-   },
-   {
-    "sha": "5d82d18e4",
-    "at": "2026-11-27T05:18:31Z",
-    "subject": "A crossing bill that prints no registers still gives its ToU leg its pair: the 601887d76a book's one contracted-tariff red is the validator's, not the biller's",
-    "substantive": true
-   },
-   {
-    "sha": "df154f202",
-    "at": "2026-11-27T04:42:23Z",
-    "subject": "work item done: batch-then-bisect landing would not pay -- 42% of logged gate runs refuse (break-even <29% for a batch of 2), and the reserved per-member rule needs a gate per change anyway",
-    "substantive": false
-   },
-   {
-    "sha": "895f421b9",
-    "at": "2026-11-27T04:38:27Z",
-    "subject": "work item done: the demand-vector finding -- its running prereg is graded (480k still rising, 54017893f), and its unmet half (a fabric route, a shape distance) is now W2_29's block reason; the live book's one post-publish red is filed",
-    "substantive": false
-   },
-   {
-    "sha": "54017893f",
-    "at": "2026-11-27T04:36:57Z",
-    "subject": "[FOR-THE-DIRECTOR] the-demand-vector-n-does-not-converge: the N at 480,000 is still rising, 15,030 to 25,028, so the page withdraws \"the rise has slowed\"",
-    "substantive": true
-   },
-   {
-    "sha": "d640bd67e",
-    "at": "2026-11-27T04:17:45Z",
-    "subject": "work item spent: one departure decision per home across two fuels -- the world already rolls once per home (departure_decision_leg); aa620cb77 fixed the capture's re-ask double count, and the re-capture and 2021 refit are carried by fix0-2021-anchor-refit-on-the-one-decision-capture",
-    "substantive": false
-   },
-   {
-    "sha": "aa620cb77",
-    "at": "2026-11-27T03:56:49Z",
-    "subject": "A capture counts one decision per renewal, not one per ask: the fix-0 double departures were the world re-asked at an offer, not a home's two fuels",
-    "substantive": true
-   },
-   {
-    "sha": "52c9d9b6b",
-    "at": "2026-11-27T03:48:34Z",
-    "subject": "Auto-process run complete: report + LATEST.md + site/ (git=601887d76a, net=\u00a3702,471)",
-    "substantive": true
-   },
-   {
-    "sha": "1c14ccff9",
-    "at": "2026-11-27T03:08:24Z",
-    "subject": "work item done: an electric home's water heater adds texture under the active-use coupling -- diagnosed in the finding (median meets a many-draw stream; beta stays 0.7), its GAP answered by K8 page 068928f474 and built in 8f92f93ca1",
-    "substantive": false
-   },
-   {
-    "sha": "f9d09b595",
-    "at": "2026-11-27T03:07:05Z",
-    "subject": "fix 0 graded on its capture: no 2021-Q4 leave-or-stay rolls, the new SVT entrants at 3.7%; the 2021 refit is refused because a dual-fuel home's two legs roll as two departures",
-    "substantive": false
-   },
-   {
-    "sha": "ec9e71941",
-    "at": "2026-11-27T03:03:12Z",
-    "subject": "work item obsolete: the crisis bad-debt finding -- its control is fixed and live; every open leg is carried by the payment-draw item (W2_38) and E6",
-    "substantive": false
-   },
-   {
-    "sha": "66911e638",
-    "at": "2026-11-27T03:01:53Z",
-    "subject": "One home draws one life across its two fuels: a gas leg's life events alias its primary's",
-    "substantive": true
-   },
-   {
-    "sha": "acacb660f",
-    "at": "2026-11-27T02:48:12Z",
-    "subject": "work item parked: half the redrawn book off the weather store -- 81010590b5 brought 986 of 1,091 cells complete; 12 premises wait on the next ERA5 daily-quota pass",
-    "substantive": false
-   },
-   {
-    "sha": "81010590b",
-    "at": "2026-11-27T02:46:17Z",
-    "subject": "W1_14: an unlanded 01:2xZ ERA5 pull lands -- 64 more cells carry wind, cloud and precipitation (922 -> 986 of 1,091), additive to HEAD's store value for value",
-    "substantive": true
-   },
-   {
-    "sha": "d829c0a01",
-    "at": "2026-11-27T02:31:24Z",
-    "subject": "work item: re-park the first-term-quote finding to 28 Nov; P2/P3 are rewritten (9645df04a) and the one-variable flip is running as S2's arm",
-    "substantive": false
-   },
-   {
-    "sha": "9645df04a",
-    "at": "2026-11-27T02:28:46Z",
-    "subject": "S2 amendment: the cap-hold deletion's P1-P4 re-pointed to a one-variable arm on S1's 76f894811d book",
-    "substantive": false
-   },
-   {
-    "sha": "549065782",
-    "at": "2026-11-27T02:25:10Z",
-    "subject": "finding: a heat-pump home's flat gas is one home drawing two lives; the gas leg installs a heat pump its electricity never does",
-    "substantive": false
-   },
-   {
-    "sha": "1d3b86ea5",
-    "at": "2026-11-27T02:22:41Z",
-    "subject": "work item: the first-term-quote finding is redrawable today; S1's grading (056cf68b71) landed minutes after the 29 Nov park, which misstated the tree",
-    "substantive": false
-   },
-   {
-    "sha": "ec2f3f64c",
-    "at": "2026-11-27T02:21:30Z",
-    "subject": "The publisher logs why it did not fast-forward before a landing, so a refusal on a forked tree is nameable",
-    "substantive": true
-   },
-   {
-    "sha": "056cf68b7",
-    "at": "2026-11-27T02:08:49Z",
-    "subject": "S1 graded on the 76f894811d book: R1, R2, R5, R6 held; R3 held in range but missed its point (4 legs, not 0)",
-    "substantive": false
-   },
-   {
-    "sha": "9c0b117f3",
-    "at": "2026-11-27T01:58:05Z",
-    "subject": "work item: re-park the first-term-quote finding to 29 Nov; the MSC is on origin, and the cap-hold flip now waits on the S1 book's grading",
-    "substantive": false
-   },
-   {
-    "sha": "fe4a1d66b",
-    "at": "2026-11-27T01:49:51Z",
-    "subject": "merge origin/main: automatic reconciliation in an isolated worktree",
-    "substantive": false
    }
   ],
-  "substantive": 14,
-  "mechanical": 26,
+  "substantive": 12,
+  "mechanical": 28,
   "what_the_split_means": "A mechanical commit republishes an unchanged net -- the report, the dashboard, the state files. Counting those as work would make a quiet day look busy, so they are separated rather than filtered: they happened, they are just not progress."
  },
  "what_it_decided": {
   "available": true,
-  "oriented_at": "2026-11-27T12:20:18.307630+00:00",
+  "oriented_at": "2026-11-30T03:20:58.479282+00:00",
   "age_hours": 0.1,
   "expires_after_hours": 12.0,
   "live": true,
-  "thesis_read": "Against the thesis, the stretch moved one supplier-facing step and then stalled on the machine. The split is 3 world, 0 supplier, 5 other. The world commit that matters is 637c051d2: a won gas first term now bills the gas rate the household was quoted. Gas was the last leg on which a household was charged a price it never saw. Until it landed, the cap hold could not be removed without a transfer (M2), and B8 could not flip. S3's losses gross-up and the failed-level-final credit fix also landed. The rest is bookkeeping. What it MEANS: the per-customer-against-flat comparison, the thesis's only baseline test, is no closer than it was at 09:24. Its prediction was never filed, and every run it depends on is in a queue, not on a CPU. The previous focus had 4 items: the gas quote landed and leaves focus. The fix0 refit moved (the whole-book fit emits 2021 = 22.10) and now waits on a capture under that anchor, so it leaves focus to its held continuation. The rankq prediction was not filed and stays, under a new id. Memory attribution stays. The real finding is about the machine. The admission gate has kept the S3 arm (3h36m), the anchor7 capture, the S2 pair and the memgrowth probe queued. It counts 18,958 MB co-resident, while the guest reports 7,780 MB used, and 11,981 MB of that count is one head-green census. My 09:24 record read those launcher pids as running jobs; that is my error, listed below. One downstream disagreement comes ahead of new work, and it is focus 1: nothing graded this week can be read until admission counts what is actually resident.",
+  "thesis_read": "Against the thesis, this stretch did not go backwards, but it did not go forward either. The machine was paused from 14:28Z on 27 Nov until 03:00Z today, at the director's request. Of 24 commits, 6 were substantive. By side, 0 were supplier, 0 world, 1 both and 23 other. That 1 is the stretch's one supplier-facing step, 825c24de7: a quoted first term now bills at its quote. Until it landed, B12's bad-debt allowance re-struck the quote at 1.019992x, which charged a household above a price it was shown (M2). Before the pause, all five jobs that had been starved of memory ran to the end: the S2 pair, memgrowth, the S3 losses arm, the S2 off-rerun and the anchor7 capture. So my 12:20 diagnosis of the admission gate was wrong in its cause, though right in what had to be done. 8aef9b8e0 measured the 11,981 MB as the census's reservation, not an RSS over-count, and stopping the census freed it. The previous focus had 4 named items and all 4 were drawn. The rankq pre-registration landed under its own id (408d0a7f4, 13:01Z) before any launch. The EP1 A4 pre-registration landed (8aa9a5df4) with its held row. So last stretch's Lane 0 lesson held, and the id collision was the cause. What it MEANS: the thesis's one per-customer-against-flat comparison is fully specified and pre-registered, and its input has existed for 58 hours, but nothing will run it. The anchor7 capture finished at 16:57Z on 27 Nov. Three held rows ought to follow it: the row that lands the anchor with its capture (and writes /var/tmp/se-fix0-anchor-refit-landed.sha), the S3 losses grade and the S2 determinism read. All three are in the store, but seat_continuation.live() no longer offers any of them. They aged out while tick mode was off. The rankq and EP1 re-grades are held on a signal that nothing will write. That downstream disagreement is focus 1. The director's 29 Nov rulings make scale a thesis question. He does not accept 'we cannot scale'. Separating a GBP 3 per household-year effect needs about 3,000 households, and the book holds 400 supply points. The one memory point measured at origin peaked at 6,525 MB at 7,700 customer-years, against the 6,050 +/-150 pre-registered in 3267775ca. That point is marked unclean (a producer was in flight), so I cannot yet say whether the prediction missed or the point was contaminated. Focus 2 is the measurement he asked for. His restart steer of 18:58 Sun was read at 03:06 Mon, after the reset, so the 12 points he wanted spent were not used. That miss is listed under wrong.",
   "focus": [
    {
-    "id": "the-admission-gate-counts-shared-pages-and-starves-every-run",
-    "lane": "A_strategy_governance",
-    "side": "other",
-    "what": "Measure, then unblock. (1) For head-green-census.service (pid 1293708 and its forkserver children), sum Pss from /proc/<pid>/smaps_rollup and compare it with the 11,981 MB that background/launch_long_job.py::resident_census counts and with `free`'s used figure. (2) If Pss is materially lower, make resident_census count Pss (or one RSS per shared mapping), with a test naming the defect, a mutation that turns it red, and a print of the old and new count at today's real inputs. Then land it. (3) If the fix cannot land within an hour, or Pss confirms the 12 GB, stop head-green-census.service and re-queue it BEHIND the five queued jobs. Record that the census was stopped and how it is re-run. Do not cancel or relaunch the queued jobs: they admit themselves within 60 s of room appearing.",
-    "why": "Every supplier result this stretch waits on runs that are not running: the S2 cap-hold grade, the anchor7 capture that the rankq re-grade waits on, the S3 losses grade and the memory attribution behind the director's open row. Done means /var/tmp/longjob-anchor7-capture-queued.log shows the job admitted and its child is computing, and the admission count is either corrected on origin or shown by Pss to be true (with the census re-queued).",
-    "written_at": 1795782300.682
-   },
-   {
-    "id": "rankq-refit-world-prediction-filed-before-launch",
+    "id": "fix0-2021-anchor-lands-with-its-anchor7-capture",
     "lane": "B_commercial",
     "side": "supplier",
-    "what": "File docs/staging/records/SEAT_PREREG_THE_RANKQ_REGRADE_ON_THE_REFIT_FIX0_WORLD_2026-11-27.md and commit it now, before /var/tmp/se-fix0-anchor-refit-landed.sha exists. It must hold: the predicted renewal-churn-belief AUC on the refit world with a range; the predicted per-customer-minus-flat-twin net per household-year at the 0.12 cut, with a range and its sign; and which of the voided s.12g comparisons (twin, cut, A, rankq; EP1 A4 at 20b14f3ed) this one run re-reads. Read SEAT_FINDING_AN_OFFERED_LEAVER_IS_ANSWERED_ON_A_DIE_THE_FLOOR_DID_NOT_REDRAW_2026-11-25.md first: its decomposition (a retention offer should lose money in this world) is the prior. Change no code. The held continuation the-rankq-regrade-launches-on-the-refit-fix-0-world launches the run.",
-    "why": "This is the thesis's only per-customer-against-flat-baseline comparison. It also clears the stretch's one BLOCKING finding, and last stretch its prediction went unfiled. Done means the pre-registration commit is on origin with a sha older than the re-grade's launch. If the launch comes first, record the miss and file no prediction after it.",
-    "written_at": 1795782300.682
+    "what": "Do the work of store row fix0-2021-anchor-land-with-its-own-capture, which live() no longer offers. Read its 'what' in docs/observability/.seat_continuation.json and follow it. Grade P9-P12 of docs/staging/SEAT_FINDING_THE_FIX0_CAPTURES_TWICE_COUNTED_DEPARTURES_ARE_THE_WORLD_RE_ASKED_AT_AN_OFFER_NOT_TWO_FUELS_2026-11-27.md on /var/tmp/se-anchor7-capture/departure_factors_anchor7.json (finished 16:57Z 27 Nov, worktree /var/tmp/se-anchor7-capture-wt, patch /var/tmp/se-anchor7.patch), and run python3 -m tools.fit_year_level_anchor on it. If P9 holds, land the 2021 anchor (7.733780 -> 22.102960) with its capture, its _svt_segment_decisions sibling and the re-taken arms, through surgical_land with SE_LANDED_SIGNAL=/var/tmp/se-fix0-anchor-refit-landed.sha. If P9 misses, write the named blocker into the finding and queue its job. Do not re-run the capture.",
+    "why": "The rankq re-grade (pre-registered 408d0a7f4) and the EP1 A4 re-grade (8aa9a5df4) are the thesis's per-customer-against-flat test and its forward-CLV test, and both are held on that signal file. Done means P9-P12 are graded in the finding, and either the signal file holds an origin sha and live() offers the-rankq-regrade-launches-on-the-refit-fix-0-world, or the blocker is named and queued.",
+    "written_at": 1796009150.702
    },
    {
-    "id": "ep1-a4-regrade-on-the-fixed-dice-is-queued",
-    "lane": "B_commercial",
-    "side": "supplier",
-    "what": "The dice-floor fix voided EP1's A4 grade (20b14f3ed), and no row re-grades it. Pre-register the A4 re-grade on fixed code in docs/staging/records/ (the forward CLV three-horizon ranking against realised held-back value, with a range per horizon), using the same seeds and book as 20b14f3ed. Then file it as a continuation held on the rankq re-grade's output, so that the two never compete for admission and EP1 is read on the same fixed harness. Launch nothing in this turn.",
-    "why": "Forward customer value tested on held-back history is the supplier's second priority, and EP1's only recent grade is void. EP1 has 1,718 unchanged draws and its B11 hold is met (stale_holds), so without a queued re-grade nothing reaches it. Done means the pre-registration is on origin and seat_continuation.live() lists the held row.",
-    "written_at": 1795782300.682
-   },
-   {
-    "id": "production-memory-growth-is-attributed",
-    "lane": "A_strategy_governance",
+    "id": "why-the-book-cannot-scale-past-400-supply-points",
+    "lane": "H_harness",
     "side": "other",
-    "what": "Do not relaunch: memgrowth-7700-origin-9176b1c0b3 is queued (see focus 1) and admits itself. When it reads, compare its peak RSS with the 25 Oct 7,700 point and with the journal peaks in /var/tmp/se-memgrowth-out/journal_peaks.txt (5,947-6,524 MB, 26-27 Nov). If the gap is 300 MB or more, bisect origin commits from 25 Oct, one run per step, under tools/wait_for.py deadlines. File the commit that carries the step, or 'not one commit', in a staging finding, and append it to the director's row your-20-oct-stop-rule-fired-production (evidence field only). Build nothing.",
-    "why": "The director's two named fixes (R8 streaming, R6 index-once) cannot be chosen until the growth is attributed. Done means the finding names a commit or the spread, with measured MB, and the row cites it.",
-    "written_at": 1795782300.682
+    "what": "Work docs/work/items/seat-finding-why-the-book-cannot-scale-past-400-supply-points-is-unmeasured.yaml, step 1 only. Take a heap profile at origin (tracemalloc or memray, one full-window run, under tools/wait_for.py deadlines and one launch_long_job unit) that names the three largest holders, in MB per customer-year, MB per supply point and MB per settlement half-hour. Re-measure the 7,700 point clean, with no producer in flight, to grade 3267775ca's 6,050 +/-150 against the unclean 6,525.2 MB in /var/tmp/se-memgrowth-out/point_7700_origin.json. Write the holders and the scaling law (linear, worse or flat in households and years) into a staging result. Build no fix in this item.",
+    "why": "Director 29 Nov: \"I don't like the fact we can't scale higher. The question is why not.\" The thesis test needs about 3,000 households, and the book holds 400 supply points, so this gates its sample size. The design he asked for (streaming, cohorts, a 3,000 or 10,000 target) cannot be chosen until the holders are measured. Done means the result names three holders with measured MB, states the law, and grades the 7,700 prediction held or missed.",
+    "written_at": 1796009150.702
+   },
+   {
+    "id": "g1-quoted-first-terms-graded-on-the-first-book-after-825c24de7",
+    "lane": "D_billing_metering",
+    "side": "supplier",
+    "what": "When the first full-window book whose producing commit descends from 825c24de7 exists (the next book follows the 04:00Z publish), re-read S2's G1 on it with the method in docs/staging/records/SEAT_GRADE_S2_GASQ_THE_CAP_HOLD_ARM_ON_THE_GAS_QUOTED_BOOK_2026-11-27.md: count the won first terms, by fuel, billed above the rate the household was quoted. Write the pre-registration before that book exists: zero above quote, with the population sizes. Record G1 held or missed in that grade file. If G1 holds, file B8_discovered_price_sensitivity_holdout's flip as the next continuation.",
+    "why": "G1 missed at d1fd3ce99 because the renewal chain billed a quoted first term 0.2-2.8% above its quote. That is billing accuracy and a transfer (M2), and B8's blind-holdout flip has been held behind it since 24 Nov. Done means G1 is graded on a book carrying the fix, and B8 is either queued or held with the named reason.",
+    "written_at": 1796009150.702
+   },
+   {
+    "id": "held-rows-expire-while-the-machine-is-paused",
+    "lane": "H_harness",
+    "side": "other",
+    "what": "Three held rows were dropped from seat_continuation.live() even though their artefacts exist: fix0-2021-anchor-land-with-its-own-capture, s3-grade-the-losses-arm-against-s1s-book (/var/tmp/se-s3-losses/out/run_output_arm.json) and s2-gasq-read-the-off-rerun-determinism (/var/tmp/se-s2-gasq/out-rerun/run_output_off_rerun.json). Find the rule that dropped them in background/seat_continuation.py (STALE_AFTER_SECONDS is 21600, and tick mode was off for 61 h). Change it so a row's age does not run while tick mode is off, or while the file it waits on is younger than the hold. Write a test that names the defect, add a mutation that fires, and re-hand-off the S3 and S2 rows. Note also that expiry_reason(row) raised TypeError (dict - int) when called on a store row: establish whether that is a wrong call or a bug.",
+    "why": "A pause the director asks for must not silently cancel the work it paused. This stalled the thesis comparison for 58 hours with every input on disk. Done means live() offers the S3 and S2 rows again, and a control fails if a held row with its artefact present expires during tick-mode off.",
+    "written_at": 1796009150.702
+   },
+   {
+    "id": "paired-comparisons-share-state-and-disturbance-as-a-class",
+    "lane": "H_harness",
+    "side": "other",
+    "what": "Work docs/work/items/seat-finding-paired-comparisons-are-not-checked-as-a-class-for-shared-state-and-disturbance.yaml, inventory first. List every paired comparison the harness and grader make, including the per-customer-against-twin value arms and the decision policy's paired draws. For each one, record whether both branches start from one restored state and use common random numbers per household and per draw site. Then write one mismatch control over the whole partition, and treat any site it cannot reach as a finding. Re-check the advisor's paper figures against the arXiv full text first.",
+    "why": "The baseline comparison is only as good as its fork: rankq's -2.45 was a broken fork, and offers looked about twelve times as effective as the world says they are. The rankq re-grade in focus 1 is a paired comparison and should be read on a harness that has been checked. Done means the inventory is on origin and the control is landed or each gap is filed. The savings-counterfactual note and rho follow as the item's second step.",
+    "written_at": 1796009150.702
    }
   ],
   "not_now": [
    {
-    "what": "Draw B8's blind-holdout flip.",
-    "why": "Its row ripens 28 Nov 09:30, and it follows the S2 cap-hold grade on the gas-quoted book, which has not run. Two changes are never read together."
+    "what": "Launch the rankq re-grade or the EP1 A4 re-grade by hand now.",
+    "why": "Both are pre-registered and held on the anchor-landed signal. Running them before the anchor lands would grade the old world. Focus 1 releases them in order."
    },
    {
-    "what": "Give the fix0 2021 anchor (anchor7 capture, P9-P12) its own focus item.",
-    "why": "It is fully queued: held continuation fix0-2021-anchor-land-with-its-own-capture, with its capture admitted by focus 1. A focus row would only invite a second capture. Its block is admission, not intent."
+    "what": "The weekly balance review for 30 Nov as a focus item.",
+    "why": "It has its own work item (weekly-rhythm-monday-ranking), and weekly_rhythm owns Monday's step. The two pages the director wants in it, the scaling entry (focus 2) and the N cause page (due 4 Dec), are what would make it worth reading."
    },
    {
-    "what": "Cancel or relaunch the five queued jobs, or raise the admission reserve, to get them running sooner.",
-    "why": "A relaunch loses its queue place, and widening the guard trades the OOM protection (18 kills on record) for speed. The fix is counting memory correctly, or freeing the one 12 GB holder."
+    "what": "The one-page cause analysis of why the demand-vector N never converges.",
+    "why": "It is committed work, due 4 Dec, and costs no machine time. It loses this slot to scaling, which gates the sample size of the thesis test."
    },
    {
-    "what": "Read the seven earlier DIED landings now.",
-    "why": "Their triage line is 30 Nov. This stretch's two DIED landings were both correct refusals, so nothing points at a live loss."
+    "what": "Derive V2 from the household budget so that arrears concentrate (director yes, 29 Nov).",
+    "why": "It is due 11 Dec, and K8 comes first. It is a world change that no supplier result waits on this week, and it must not land in the same book as the anchor refit, or the two changes cannot be told apart."
+   },
+   {
+    "what": "Build R8 streaming or R6 index-once now, on the strength of the director\u2019s ruling.",
+    "why": "He asked for the holders to be measured first. Building a fix before the profile would be choosing a cause before measuring it."
+   },
+   {
+    "what": "Reap the 10 worktrees that hold unlanded commits.",
+    "why": "The value-test trees stay pinned until the rankq re-grade reads them. The October salvages are superseded on origin, but reaping them buys nothing this stretch, and it cannot be undone."
    },
    {
     "what": "Build the deemed/flex standing charge in the settlement writers.",
-    "why": "It is latent and owned in triage, and no supplier result this week reads it. The admission stall and the rankq prediction outrank it."
-   },
-   {
-    "what": "Reap the worktrees that hold unlanded commits (14).",
-    "why": "The value-test trees are pinned until the rankq re-grade reads. The b12, budgetpay, om2 and simsuite salvages are October work already superseded on origin. The three unlocked 27 Nov SALVAGE trees belong to the queued runs, so reaping them would destroy the arms' inputs."
-   },
-   {
-    "what": "Run the demand-vector subsample cell, or any larger N rung.",
-    "why": "It is the director's open row, and my recommendation there is to hold. Nothing on the supplier side waits on it."
+    "why": "It is still latent, with GBP 0.00 per domestic account-day in the book, and it is owned in triage. All five focus items outrank it."
    }
   ],
   "for_the_director": [
@@ -330,9 +338,16 @@
     "proposal": "One financial state, not two: derive V2 from the household budget (the 30% least able to absorb a shock) and let sustained non-payment run through that budget, so the gradient lands near 3.6 and the stock comes back toward 5.1%. The transient income_stress draw keeps only short, self-curing failures. K8 first: knowledge page, then a one-variable build graded on a fresh 2019 capture.",
     "recommendation": "I recommend you say yes to the proposal. Erring against the thesis: today's world scatters sustained debt almost at random with respect to resilience, the reverse of the survey on who is behind, and a supplier graded on that world is tested on the wrong households. It is reversible, and the world change is decided blind to company results.",
     "based_on": "a3b2a7a0c8",
-    "status": "open",
-    "resolution": "",
-    "evidence": "docs/staging/SEAT_FINDING_THE_WORLDS_ARREARS_RUN_OFF_INCOME_STRESS_NOT_THE_FINANCIAL_STATE_AND_SIT_FAR_ABOVE_THE_SURVEY_2026-10-08.md (section 'The run, graded')"
+    "status": "answered",
+    "resolution": "Director, chat 29 Nov 19:02 GMT: \"Yes to 1 and 2.\" (docs/staging/advisor/done/DIRECTOR_RULING_DEBT_CONCENTRATES_DD_COMPLAINTS_AT_002_AND_FIND_OUT_WHY_WE_CANNOT_SCALE_2026-11-29.md \u00a71). K8 page, then a one-variable build graded on a fresh 2019 capture.",
+    "evidence": "docs/staging/SEAT_FINDING_THE_WORLDS_ARREARS_RUN_OFF_INCOME_STRESS_NOT_THE_FINANCIAL_STATE_AND_SIT_FAR_ABOVE_THE_SURVEY_2026-10-08.md (section 'The run, graded')",
+    "resolved": "2026-11-30",
+    "answer_code": "yes",
+    "commitment": {
+     "work_id": "seat-finding-sustained-arrears-do-not-concentrate-in-the-households-that-cannot-absorb-a-shock",
+     "done_means": "knowledge page amended, then V2 derived from the budget and sustained non-payment run through it, graded on a fresh 2019 capture against RR 3.6 and Ofgem's 5.1%",
+     "due": "2026-12-11"
+    }
    },
    {
     "id": "dd4b-s-complaint-share-at-a-material",
@@ -343,9 +358,12 @@
     "proposal": "Set dd4b_complaint_share_at_shock default from 0.0 to 0.02 in the assumption toggles. Leave cancel and failure uplift at 0: their low ends are floors, not measurements, so 0 is a legitimate sensitivity end for them.",
     "recommendation": "I recommend setting it to 0.02. 0 says a DD rise causes no complaints at all, and the evidence says that is wrong (K2). The low run moved total net by under 0.3%. It is reversible with a one-line toggle edit.",
     "based_on": "2100f84f85",
-    "status": "open",
-    "resolution": "",
-    "evidence": "docs/staging/done/WORLD_FREEZE_DD_SHOCK_SAVE_AND_MOVER_AT_THEIR_RANGE_ENDS_2026-10-12.md s1; docs/staging/records/SEAT_PREREG_DD4B_AT_THE_IN_LOOP_REVIEW_LOW_AND_HIGH_2026-10-12.md"
+    "status": "answered",
+    "resolution": "Director, chat 29 Nov 19:02 GMT: \"Yes to 1 and 2.\" (docs/staging/advisor/done/DIRECTOR_RULING_DEBT_CONCENTRATES_DD_COMPLAINTS_AT_002_AND_FIND_OUT_WHY_WE_CANNOT_SCALE_2026-11-29.md \u00a72). dd4b_complaint_share_at_shock default 0.0 -> 0.02 in assumption_toggles.yaml, in the commit that closes this row.",
+    "evidence": "docs/staging/done/WORLD_FREEZE_DD_SHOCK_SAVE_AND_MOVER_AT_THEIR_RANGE_ENDS_2026-10-12.md s1; docs/staging/records/SEAT_PREREG_DD4B_AT_THE_IN_LOOP_REVIEW_LOW_AND_HIGH_2026-10-12.md",
+    "resolved": "2026-11-30",
+    "answer_code": "yes",
+    "no_action": "the one-line register change lands in the same commit as this close"
    },
    {
     "id": "the-demand-vector-n-does-not-converge",
@@ -356,9 +374,16 @@
     "proposal": "Launch no larger rung. If the N study resumes, its next cell is one-variable: a 240k reference SUBSAMPLED from the 480k population, same five seeds (~5 h per seed, two units). It tells a fresh-generation draw apart from a real growth with P, which a larger rung cannot.",
     "recommendation": "I recommend keeping W2_29 parked and spending nothing more on N now: the vector is still blind to both shape components, so any N measured today is on a vector that will change when (a) and (b) land. I recommend running the subsample cell only once the shape axes exist.",
     "based_on": "1c14ccff96",
-    "status": "open",
-    "resolution": "",
-    "evidence": "docs/staging/records/SEAT_RESULT_THE_DEMAND_VECTOR_N_AT_480K_IS_STILL_RISING_15030_TO_25028_2026-11-27.md"
+    "status": "answered",
+    "resolution": "Director, chat 29 Nov 19:08 GMT, to keeping W2_29 parked and working out why N does not converge at no machine-time cost: \"Yes\" (docs/staging/advisor/done/DIRECTOR_RULING_KEEP_THE_N_RUN_PARKED_BUT_WORK_OUT_WHY_IT_NEVER_CONVERGES_2026-11-29.md). No N run; a one-page cause analysis by reading and re-scoring existing outputs.",
+    "evidence": "docs/staging/records/SEAT_RESULT_THE_DEMAND_VECTOR_N_AT_480K_IS_STILL_RISING_15030_TO_25028_2026-11-27.md",
+    "resolved": "2026-11-30",
+    "answer_code": "yes",
+    "commitment": {
+     "work_id": "seat-finding-why-the-demand-vector-n-never-converges-is-a-finding-not-a-parking-reason",
+     "done_means": "one page naming the most likely cause of non-convergence (yardstick, generator or reference) with its evidence and what would make N converge, in the weekly review under knowledge",
+     "due": "2026-12-04"
+    }
    },
    {
     "id": "your-20-oct-stop-rule-fired-production",
@@ -369,23 +394,30 @@
     "proposal": "Close the gap before going back to 400 households. First attribute the ~300-500 MB the run has gained since the 25 Oct curve, with one re-measured curve point at origin, and bisect if one commit carries the step. Then build whichever of your two named fixes the attribution points at: streaming the settlement output (R8) or indexing once (R6). Go back to households only when a re-measured 7,700 point sits outside the 5% line.",
     "recommendation": "I recommend keeping the revert until the memory growth is attributed and fixed, and not raising the 0.25 share or the budget to make it fit.",
     "based_on": "d2a4696440",
-    "status": "open",
-    "resolution": "",
-    "evidence": "sim-runner journal: largest process 5,750.2 MB on 20 Nov, then 5,920-6,058 MB on seven runs and 6,260 / 6,524 MB on two, with 693-874 MB in swap. On the 25 Oct curve these price 7,183-7,658 cy against 7,700. Ruling: docs/staging/advisor/done/DIRECTOR_RULING_FOUNDER_HOUSEHOLDS_WITH_BUDGET_RAISED_2026-10-20.md step 3."
+    "status": "answered",
+    "resolution": "Director, chat 29 Nov 19:02 GMT: \"I don't like the fact we can't scale higher. The question is why not. Even if we agree to scale down again for now. We should be more curious and less accepting of failure\" (docs/staging/advisor/done/DIRECTOR_RULING_DEBT_CONCENTRATES_DD_COMPLAINTS_AT_002_AND_FIND_OUT_WHY_WE_CANNOT_SCALE_2026-11-29.md \u00a74). The revert to 400 supply points stands; 'cannot scale' is not accepted as an outcome: measure memory per unit of work, state the scaling law, and design for memory roughly flat in book size.",
+    "evidence": "sim-runner journal: largest process 5,750.2 MB on 20 Nov, then 5,920-6,058 MB on seven runs and 6,260 / 6,524 MB on two, with 693-874 MB in swap. On the 25 Oct curve these price 7,183-7,658 cy against 7,700. Ruling: docs/staging/advisor/done/DIRECTOR_RULING_FOUNDER_HOUSEHOLDS_WITH_BUDGET_RAISED_2026-10-20.md step 3.",
+    "resolved": "2026-11-30",
+    "answer_code": "changed",
+    "commitment": {
+     "work_id": "seat-finding-why-the-book-cannot-scale-past-400-supply-points-is-unmeasured",
+     "done_means": "heap profile at origin naming the three largest holders per customer-year, the scaling law and ceiling, K8 page on how comparable systems scale, and a flat-memory design with cost and a 3,000 or 10,000 household target",
+     "due": "2026-12-07"
+    }
    }
   ],
-  "orientations_recorded": 13,
-  "skips_recorded": 5,
-  "refusals_recorded": 2
+  "orientations_recorded": 1,
+  "skips_recorded": 19,
+  "refusals_recorded": 0
  },
  "what_it_got_wrong": {
   "problems": [
    {
     "key": "triage:the-live-renewal-belief-ranks-leavers-backwards",
-    "what": "THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 03:21 27 Nov -- unchanged on the live belief. The rankq re-grade now waits on one-home-one-departure (focus 1), whose landing writes its signal. 06:22 27 Nov -- unchanged on the live belief. The refit that writes the rankq signal now waits on a second re-capture (supplied-days-recapture, launched 06:12Z). 09:24 27 Nov -- unchanged on the live belief. The supplied-days capture (pid 3329877) had reached March 2025 at 09:24Z; the refit, then the rankq signal, follow it (focus 2, 3). 12:20 27 Nov -- unchanged on the live belief. The whole-book fit emits 2021 = 22.10 (dff9e9de7), and the anchor lands only with a capture taken under it (anchor7-capture). That capture has not started: it has sat in the admission queue since 11:09Z (focus 1).",
-    "last_at": "2026-11-27T12:20:18.307630+00:00",
-    "first_at": "2026-11-23T06:20:08.484967+00:00",
-    "times_listed": 35,
+    "what": "THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 12:20 27 Nov -- unchanged on the live belief; the anchor waits on anchor7-capture. 03:21 30 Nov -- unchanged on the live belief. The capture finished at 16:57Z on 27 Nov, but the row that lands the anchor with it aged out of the queue during the pause, so nothing has written the refit signal (focus 1).",
+    "last_at": "2026-11-30T03:20:58.479282+00:00",
+    "first_at": "2026-11-25T09:20:13.676616+00:00",
+    "times_listed": 15,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -395,10 +427,10 @@
    },
    {
     "key": "triage:metered-electricity-barely-moves-year-to-year",
-    "what": "THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 03:21 27 Nov -- unchanged; triage owns it. Its gas half was traced this stretch to a heat-pump home settling at aq/365, and 66911e638 fixes the cause; the grade is 28 Nov. 06:22 27 Nov -- unchanged. The d640bd67e book carrying 66911e638 is running (pid 1667939); the grade is 28 Nov. 09:24 27 Nov -- unchanged. The grade moves past 28 Nov: grade-one-home-one-life-p1-p4 reads the first PUBLISHED book carrying 66911e638, and publishing is held by the weekly window until 30 Nov 04:00Z. 12:20 27 Nov -- unchanged; the grade reads the first published book carrying 66911e638, and publishing opens 30 Nov 04:00Z.",
-    "last_at": "2026-11-27T12:20:18.307630+00:00",
-    "first_at": "2026-11-23T06:20:08.484967+00:00",
-    "times_listed": 35,
+    "what": "THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 12:20 27 Nov -- unchanged; the grade reads the first published book carrying 66911e638. 03:21 30 Nov -- unchanged. Publishing opens at 04:00Z today.",
+    "last_at": "2026-11-30T03:20:58.479282+00:00",
+    "first_at": "2026-11-25T09:20:13.676616+00:00",
+    "times_listed": 15,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -408,10 +440,10 @@
    },
    {
     "key": "triage:settlement-books-no-standing-charge-the-bill-charges",
-    "what": "THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 03:21 27 Nov -- unchanged; latent. 06:22 27 Nov -- unchanged; latent. 09:24 27 Nov -- unchanged; latent. 12:20 27 Nov -- unchanged; latent.",
-    "last_at": "2026-11-27T12:20:18.307630+00:00",
-    "first_at": "2026-11-23T06:20:08.484967+00:00",
-    "times_listed": 35,
+    "what": "THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 12:20 27 Nov -- unchanged; latent. 03:21 30 Nov -- unchanged; latent.",
+    "last_at": "2026-11-30T03:20:58.479282+00:00",
+    "first_at": "2026-11-25T09:20:13.676616+00:00",
+    "times_listed": 15,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -421,10 +453,10 @@
    },
    {
     "key": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief",
-    "what": "THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 03:21 27 Nov -- unestablished; the re-grade has not launched. 06:22 27 Nov -- unestablished; the rankq re-grade has still not launched. 09:24 27 Nov -- unestablished; the rankq re-grade still waits on the refit signal. 12:20 27 Nov -- unestablished. The rankq re-grade waits on the anchor7 capture, which is queued, not running, and its prediction is still not on file (focus 2).",
-    "last_at": "2026-11-27T12:20:18.307630+00:00",
-    "first_at": "2026-11-23T06:20:08.484967+00:00",
-    "times_listed": 35,
+    "what": "THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 12:20 27 Nov -- unestablished; its prediction was not filed. 03:21 30 Nov -- unestablished. The prediction is now on origin (408d0a7f4), filed before any launch. The run waits on focus 1.",
+    "last_at": "2026-11-30T03:20:58.479282+00:00",
+    "first_at": "2026-11-25T09:20:13.676616+00:00",
+    "times_listed": 15,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -434,62 +466,10 @@
    },
    {
     "key": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin",
-    "what": "THE MACHINE'S, NEW. The launch register recorded three executor landings as DIED (exit 2, 01:14Z-01:20Z), but their work reached origin. This is a new instance of a-landing-loses-its-race-to-origin. [Earlier tails are in decisions.jsonl.] 03:21 27 Nov -- no new race instance was read this stretch. 1795745193 DIED on a real message-gate refusal (a Graded trailer without held=/missed=), and 1795745213 landed the fix 4 minutes later as 056cf68b7. 06:22 27 Nov -- one more DIED that is not a failure: land-se-seat-executor-1795757192 waited 2,330 s on the gate lock and then found its paths already at HEAD, because 3eb010b42 had landed the same bands. Two landings of one item, not a lost race. 09:24 27 Nov -- one more DIED that is not a failure: land-se-seat-executor-1795759922 waited 6,065 s on the gate lock (held by the fix0 landing, pid 2616110) and then found its paths already at HEAD. That is a duplicate landing again, not a lost race. 12:20 27 Nov -- two more DIED this stretch, and neither one lost a race. 1795772382 (exit 1) was refused because the pre-commit gate timed out at 3,600 s, and surgical_land refused to land ungated. That refusal was correct. 1795777832 (exit 2) landed dff9e9de7 and was then refused promotion, because its worktree still held the capture's deliberate anchor patch (simulation/departure_level_anchor.py). That refusal was also correct.",
-    "last_at": "2026-11-27T12:20:18.307630+00:00",
-    "first_at": "2026-11-24T00:21:20.756428+00:00",
-    "times_listed": 29,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time",
-    "what": "THE MACHINE'S, NEW. The closed-account landing was relaunched at 14:35Z unchanged after two refusals on the same three reds, and it was refused a third time. [Earlier tails are in decisions.jsonl.] 03:21 27 Nov -- no unchanged relaunch this stretch. The earlier seven DIED landings are still unread, and the triage line is 30 Nov. 06:22 27 Nov -- no unchanged relaunch this stretch. The seven earlier DIED landings are still unread; the triage line is 30 Nov. 09:24 27 Nov -- no unchanged relaunch this stretch. The seven earlier DIED landings are still unread; the triage line is 30 Nov. 12:20 27 Nov -- no unchanged relaunch this stretch. The seven earlier DIED landings are still unread; the triage line is 30 Nov.",
-    "last_at": "2026-11-27T12:20:18.307630+00:00",
-    "first_at": "2026-11-24T00:21:20.756428+00:00",
-    "times_listed": 29,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:my 15:20 record put the fix-0 capture first as a lane 0 item \"done by hand, not by waiting on the queue\", and never checked that lane 0 is consulted only once the continuation queue has nothing drawable",
-    "what": "THE SEAT'S OWN, NEW. My 15:20 record put the fix-0 capture first as a Lane 0 item \"done by hand, not by waiting on the queue\", and never checked that Lane 0 is consulted only once the continuation queue has nothing drawable. The queue held drawable rows all stretch, so 0 of 4 focus items were drawn. Lesson: before relying on focus, count the drawable continuation rows ahead of it. 03:21 27 Nov -- 3 of 4 drawn. The undrawn one was again the only item that was not a continuation row (the commitments pair), so it is split in this record. 06:22 27 Nov -- 5 of 5 named items drawn. This record holds 2 non-continuation items again (the gas quote, K8); if either is undrawn at the next orientation, the lesson is not learned. 09:24 27 Nov -- not learned. 2 of 4 named items landed (K8 and the final-bill grade, both via continuation rows). The gas quote, the only non-continuation supplier item, was refused 7 times because a stale holder (surgical_land pid 2471730, now gone) held simulation/live_population.py. That is the a-stale-land-holder class, and it beat the steer again. It is focus 1 below, and its holder is no longer on the box. 12:20 27 Nov -- half learned. The gas quote, the non-continuation supplier item, landed (637c051d2). The rankq pre-registration did not: nothing was filed. Its focus id was the same as a HELD continuation row, and I cannot yet say whether that is why. This record gives it its own id. If it is still unfiled at the next orientation, the collision is not the cause.",
-    "last_at": "2026-11-27T12:20:18.307630+00:00",
-    "first_at": "2026-11-26T18:20:55.805856+00:00",
-    "times_listed": 8,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the 2100f84f85 book breaks inv_gas_monthly_use_does_not_repeat_last_year on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19z",
-    "what": "THE WORLD'S, NEW. The 2100f84f85 book breaks INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19Z. The in-flight landing (pid 566297) traces it to a heat-pump home's gas settling flat. Focus 3 reads it. 03:21 27 Nov -- the cause is traced and fixed in 66911e638, and the exception was re-filed at a ceiling of 4 (5becf5098). It is not corrected until a book carrying the fix publishes and grade-one-home-one-life-p1-p4 reads it. 06:22 27 Nov -- the 601887d76a book published under the ceiling-4 exception. It does not carry 66911e638. The d640bd67e book does, and is running. 09:24 27 Nov -- unchanged. The fix is on origin but no published book carries it until the 30 Nov window. 12:20 27 Nov -- unchanged. No published book carries 66911e638 until the 30 Nov window.",
-    "last_at": "2026-11-27T12:20:18.307630+00:00",
-    "first_at": "2026-11-27T00:21:28.322397+00:00",
-    "times_listed": 6,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:a won gas first term is contracted on the spot-led renewal strike, not a quoted price: quoted_first_term_rate_key is set on the electricity leg only (simulation/live_population.py:1553)",
-    "what": "THE WORLD'S, NEW. A won gas first term is contracted on the spot-led renewal strike, not a quoted price: QUOTED_FIRST_TERM_RATE_KEY is set on the electricity leg only (simulation/live_population.py:1553). In S2's arm the cap hold is the only thing keeping 47 gas first terms at the cap. Deleting the hold would bill households above a price they never saw, which is a transfer (M2). Focus 2. 09:24 27 Nov -- undrawn this stretch (see the Lane 0 row). Focus 1. 12:20 27 Nov -- corrected. 637c051d2 strikes a won gas first term at the gas rate the household was quoted, so 103 of 200 won gas legs now bill their quote. The S2 cap-hold re-run on that book (pre-registered in 0d9cd6801) grades what the hold still does.",
-    "last_at": "2026-11-27T12:20:18.307630+00:00",
-    "first_at": "2026-11-27T06:22:29.821746+00:00",
-    "times_listed": 3,
+    "what": "THE MACHINE'S, NEW. The launch register recorded three executor landings as DIED (exit 2, 01:14Z-01:20Z), but their work reached origin. This is a new instance of a-landing-loses-its-race-to-origin. [Earlier tails are in decisions.jsonl.] 03:21 30 Nov -- corrected. There has been no lost race since 5c8c74888, across five orientations. This stretch's one DIED landing (1795784385, exit 1, 12:59:50Z) was a correct NEXT: trailer refusal, relanded 20 s later as 8aa9a5df4.",
+    "last_at": "2026-11-30T03:20:58.479282+00:00",
+    "first_at": "2026-11-25T09:20:13.676616+00:00",
+    "times_listed": 15,
     "corrected": true,
     "fate": null,
     "status": null,
@@ -498,10 +478,75 @@
     "reason": null
    },
    {
+    "key": "text:my 15:20 record put the fix-0 capture first as a lane 0 item \"done by hand, not by waiting on the queue\", and never checked that lane 0 is consulted only once the continuation queue has nothing drawable",
+    "what": "THE SEAT'S OWN, NEW. My 15:20 record put the fix-0 capture first as a Lane 0 item \"done by hand, not by waiting on the queue\", and never checked that Lane 0 is consulted only once the continuation queue has nothing drawable. [Earlier tails are in decisions.jsonl.] 03:21 30 Nov -- corrected. All 4 named items were drawn. The rankq pre-registration landed under its own id (408d0a7f4), so the id collision was the cause.",
+    "last_at": "2026-11-30T03:20:58.479282+00:00",
+    "first_at": "2026-11-26T18:20:55.805856+00:00",
+    "times_listed": 9,
+    "corrected": true,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "text:the 2100f84f85 book breaks inv_gas_monthly_use_does_not_repeat_last_year on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19z",
+    "what": "THE WORLD'S, NEW. The 2100f84f85 book breaks INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19Z. [Earlier tails are in decisions.jsonl.] 12:20 27 Nov -- unchanged. No published book carries 66911e638 until the 30 Nov window. 03:21 30 Nov -- unchanged. The window opens at 04:00Z today.",
+    "last_at": "2026-11-30T03:20:58.479282+00:00",
+    "first_at": "2026-11-27T00:21:28.322397+00:00",
+    "times_listed": 7,
+    "corrected": false,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
     "key": "text:the long-job admission gate has queued every experiment of this stretch, and nothing is computing",
-    "what": "THE MACHINE'S, NEW. The long-job admission gate has queued every experiment of this stretch, and nothing is computing. Queued so far: the S3 losses arm 3h36m, anchor7-capture 1h10m, the S2 gas-quoted pair 43m and the memgrowth probe 31m, each a launch_long_job wrapper with no child process. The gate counts 17,843-18,958 MB co-resident, 11,981 MB of it the head-green census (pid 1293708). At the same moment `free` read 7,780 MB used guest-wide and 16,527 MB available. The count is about 2.4x the guest's real use, which is what summing RSS across forkserver workers that share pages looks like. Separately, 'landings come before experiments' re-held the S3 arm behind at least six serial landings. Focus 1.",
-    "last_at": "2026-11-27T12:20:18.307630+00:00",
+    "what": "THE MACHINE'S, NEW. The long-job admission gate has queued every experiment of this stretch, and nothing is computing. [Earlier tails are in decisions.jsonl.] 03:21 30 Nov -- corrected. 8aef9b8e0 stopped the census, whose 11,981 MB reservation was the holder. All five queued jobs were then admitted and finished, between 13:59Z and 16:57Z on 27 Nov.",
+    "last_at": "2026-11-30T03:20:58.479282+00:00",
     "first_at": "2026-11-27T12:20:18.307630+00:00",
+    "times_listed": 2,
+    "corrected": true,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "text:my 09:24 record said the refit 'can be drawn this stretch' and sent the memgrowth probe to measure, and the brief listed all of these jobs as on the box",
+    "what": "THE SEAT'S OWN, NEW. My 09:24 record said the refit 'can be drawn this stretch' and sent the memgrowth probe to measure, and the brief listed all of these jobs as on the box. I took a launch_long_job pid as a running job and never read its -queued.log. 03:21 30 Nov -- corrected in practice. This record reads each job's output and the store row behind it, not the launcher.",
+    "last_at": "2026-11-30T03:20:58.479282+00:00",
+    "first_at": "2026-11-27T12:20:18.307630+00:00",
+    "times_listed": 2,
+    "corrected": true,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "text:my 12:20 record put the admission stall down to summed rss over shared forkserver pages",
+    "what": "THE SEAT'S OWN, NEW. My 12:20 record put the admission stall down to summed RSS over shared forkserver pages. 8aef9b8e0 measured it, and the 11,981 MB was the census's reservation. The action I ordered (stop the census, re-queue it) was right, but the cause I gave was wrong.",
+    "last_at": "2026-11-30T03:20:58.479282+00:00",
+    "first_at": "2026-11-30T03:20:58.479282+00:00",
+    "times_listed": 1,
+    "corrected": true,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "text:three held continuation rows dropped out of seat_continuation.live() during the 61 h pause, even though their artefacts exist: fix0-2021-anchor-land-with-its-own-capture, s3-grade-the-losses-arm-against-s1s-book and s2-gasq-read-the-off-rerun-determinism",
+    "what": "THE MACHINE'S, NEW. Three held continuation rows dropped out of seat_continuation.live() during the 61 h pause, even though their artefacts exist: fix0-2021-anchor-land-with-its-own-capture, s3-grade-the-losses-arm-against-s1s-book and s2-gasq-read-the-off-rerun-determinism. As a result, the rankq and EP1 re-grades are held on a signal that nothing will write (focus 1, focus 4).",
+    "last_at": "2026-11-30T03:20:58.479282+00:00",
+    "first_at": "2026-11-30T03:20:58.479282+00:00",
     "times_listed": 1,
     "corrected": false,
     "fate": null,
@@ -511,12 +556,38 @@
     "reason": null
    },
    {
-    "key": "text:my 09:24 record said the refit 'can be drawn this stretch' and sent the memgrowth probe to measure, and the brief listed all of these jobs as on the box",
-    "what": "THE SEAT'S OWN, NEW. My 09:24 record said the refit 'can be drawn this stretch' and sent the memgrowth probe to measure, and the brief listed all of these jobs as on the box. I took a launch_long_job pid as a running job and never read its -queued.log. Lesson: a launcher pid with no child is a queue entry, so read the queued log before writing that a job is in flight.",
-    "last_at": "2026-11-27T12:20:18.307630+00:00",
-    "first_at": "2026-11-27T12:20:18.307630+00:00",
+    "key": "text:the director's restart steer (18:58 gmt sun 29 nov, \"restart to try and use tokens before weekly reset\") was read at 03:06 gmt mon, after the reset, so the 12 points he wanted spent were not used",
+    "what": "THE MACHINE'S, NEW. The director's restart steer (18:58 GMT Sun 29 Nov, \"restart to try and use tokens before weekly reset\") was read at 03:06 GMT Mon, after the reset, so the 12 points he wanted spent were not used. With tick mode off, nothing reads the advisor channel, so a steer that ends a pause cannot reach the machine during that pause.",
+    "last_at": "2026-11-30T03:20:58.479282+00:00",
+    "first_at": "2026-11-30T03:20:58.479282+00:00",
     "times_listed": 1,
     "corrected": false,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "triage:a-refused-landing-is-relaunched-unchanged",
+    "what": "THE MACHINE'S, NEW. The closed-account landing was relaunched at 14:35Z unchanged after two refusals on the same three reds, and it was refused a third time. [Earlier tails are in decisions.jsonl.] 03:21 27 Nov -- no unchanged relaunch this stretch. The earlier seven DIED landings are still unread, and the triage line is 30 Nov. 06:22 27 Nov -- no unchanged relaunch this stretch. The seven earlier DIED landings are still unread; the triage line is 30 Nov. 09:24 27 Nov -- no unchanged relaunch this stretch. The seven earlier DIED landings are still unread; the triage line is 30 Nov. 12:20 27 Nov -- no unchanged relaunch this stretch. The seven earlier DIED landings are still unread; the triage line is 30 Nov.",
+    "last_at": "2026-11-27T12:20:18.307630+00:00",
+    "first_at": "2026-11-25T09:20:13.676616+00:00",
+    "times_listed": 14,
+    "corrected": false,
+    "fate": "accept",
+    "status": null,
+    "retired": true,
+    "owner": null,
+    "reason": "Triaged 2026-11-30 by the delivery seat. In the six orientations since (24 Nov to 30 Nov), no landing was relaunched unchanged. Every DIED landing in that window was read, and each was either a correct refusal or a duplicate of work already at HEAD: 1795745193 (message gate), 1795757192 and 1795759922 (paths already at HEAD), 1795772382 (gate timeout, refused ungated), 1795777832 (anchor patch held back from promotion), and 1795784385 (a NEXT: trailer refusal, relanded 20 s later as 8aa9a5df4). The seven earlier DIED landings, from before 23 Nov, are left unread: their subjects are on origin, or were superseded by the landings listed above. Reopen as a fix if one landing is relaunched with the same tree after two refusals on the same reds."
+   },
+   {
+    "key": "text:a won gas first term is contracted on the spot-led renewal strike, not a quoted price: quoted_first_term_rate_key is set on the electricity leg only (simulation/live_population.py:1553)",
+    "what": "THE WORLD'S, NEW. A won gas first term is contracted on the spot-led renewal strike, not a quoted price: QUOTED_FIRST_TERM_RATE_KEY is set on the electricity leg only (simulation/live_population.py:1553). In S2's arm the cap hold is the only thing keeping 47 gas first terms at the cap. Deleting the hold would bill households above a price they never saw, which is a transfer (M2). Focus 2. 09:24 27 Nov -- undrawn this stretch (see the Lane 0 row). Focus 1. 12:20 27 Nov -- corrected. 637c051d2 strikes a won gas first term at the gas rate the household was quoted, so 103 of 200 won gas legs now bill their quote. The S2 cap-hold re-run on that book (pre-registered in 0d9cd6801) grades what the hold still does.",
+    "last_at": "2026-11-27T12:20:18.307630+00:00",
+    "first_at": "2026-11-27T06:22:29.821746+00:00",
+    "times_listed": 3,
+    "corrected": true,
     "fate": null,
     "status": null,
     "retired": false,
@@ -618,8 +689,8 @@
     "key": "text:my 21:24 record put every queued supplier result behind the book's build, and never asked whether a built book would pass the publisher's gates",
     "what": "THE SEAT'S OWN, NEW. My 21:24 record put every queued supplier result behind the book's BUILD, and never asked whether a built book would pass the publisher's gates. Lesson: a book is owed until it PUBLISHES. [Earlier tails are in decisions.jsonl.] 00:21 27 Nov -- corrected for 76f894811d. Origin's publish_provenance names it last_verified (22:08Z), and d415a9787 graded its six findings. The lesson still binds the next book: focus 3 holds the final-bill grade behind 2100f84f85's publish, not its build.",
     "last_at": "2026-11-27T00:21:28.322397+00:00",
-    "first_at": "2026-11-25T00:24:04.163969+00:00",
-    "times_listed": 13,
+    "first_at": "2026-11-25T09:20:13.676616+00:00",
+    "times_listed": 9,
     "corrected": true,
     "fate": null,
     "status": null,
@@ -761,8 +832,8 @@
     "key": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it",
     "what": "THE MACHINE'S, NEW. The MSC replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55Z to 05:56Z) while other gates ran beside it. [Earlier tails are in decisions.jsonl.] 06:21 25 Nov -- land11 DID time out (exit 124 at 04:20Z), because its outer timeout 5400 counted a 1,810 s gate-lock wait. It was split in two, and A landed as 567288c03. Open until B lands. 09:20 25 Nov -- CORRECTED. B is on origin as f70757dc9 (08:25Z), and the gate-lock wait is now logged as 'not spent from the hour'.",
     "last_at": "2026-11-25T09:20:13.676616+00:00",
-    "first_at": "2026-11-23T15:23:10.234952+00:00",
-    "times_listed": 19,
+    "first_at": "2026-11-25T09:20:13.676616+00:00",
+    "times_listed": 1,
     "corrected": true,
     "fate": null,
     "status": null,
@@ -775,397 +846,7 @@
     "what": "THE MACHINE'S, NEW. B11's L3 promotion (95cec7822) reached origin with tests/system/test_scale_constraints.py red, because B11 was not declared in docs/design/TIME_SCALE_INVARIANCE_REGISTER.yaml, and the level gate did not select the test that the move breaks. 09:20 25 Nov -- CORRECTED by c355db288. B11 declares its time-scale invariance (everything accumulates on the book's own month), and a level write in either half of the map now selects the C-S5 tests. The landing door reads every path the item named as identical to origin.",
     "last_at": "2026-11-25T09:20:13.676616+00:00",
     "first_at": "2026-11-25T09:20:13.676616+00:00",
-    "times_listed": 2,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer, so origin itself refused the next landing on that path",
-    "what": "THE MACHINE'S, NEW. 7527a2e36 reached origin with test_collections_journey.py red on the live Consent offer, so origin itself refused the next landing on that path. [Earlier tails are in decisions.jsonl.] 21:24 24 Nov -- unchanged; the census stays last in the box order. 00:24 25 Nov -- unchanged; the census stays last in the box order. 03:23 25 Nov -- unchanged; the census stays last in the box order. 06:21 25 Nov -- CORRECTED for this instance. 567288c03 fixed origin's own red on test_collections_journey.py::test_every_live_consent_offer_goes_to_an_account_still_supplied, a 7p debt rounding to a GBP 0.00 instalment (plan_offer_response floors it at 1p, with a control that goes red on the unfixed module). Two strict-xfail Consent controls now XPASS. The class recurs this stretch as the C-S5 row below.",
-    "last_at": "2026-11-25T06:21:46.417966+00:00",
-    "first_at": "2026-11-24T00:21:20.756428+00:00",
-    "times_listed": 14,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "triage:the-msc-chains-worktree-was-removed-while-it-depended-on-it",
-    "what": "THE MACHINE'S, NEW. The MSC chain's worktree, /var/tmp/se-msc-wt, was removed while the chain still depended on it. [Earlier tails are in decisions.jsonl.] 21:24 24 Nov -- unchanged. 00:24 25 Nov -- unchanged; land10 does not depend on it. 03:23 25 Nov -- unchanged; land11 does not depend on it. 06:21 25 Nov -- unchanged; A landed without it.",
-    "last_at": "2026-11-25T06:21:46.417966+00:00",
-    "first_at": "2026-11-23T18:23:07.458521+00:00",
-    "times_listed": 16,
-    "corrected": false,
-    "fate": "accept",
-    "status": null,
-    "retired": true,
-    "owner": null,
-    "reason": "Triaged 2026-11-25 by the delivery seat. The chain it served is finished: A landed as 567288c03 and B as f70757dc9 (merged by 3a8ebc552), and neither depended on the removed tree. The pattern that replaced long-held trees (a patch, applied to a fresh origin worktree when the landing fires) is already accepted as a-long-held-landing-tree-is-never-refreshed-before-it-is-armed. The removal cost a re-cut and no data. Reopen as a fix if a live landing loses its tree again."
-   },
-   {
-    "key": "text:b11's l3 promotion (95cec7822) reached origin with tests/system/test_scale_constraints.py red",
-    "what": "THE MACHINE'S, NEW. B11's L3 promotion (95cec7822) reached origin with tests/system/test_scale_constraints.py red. C-S5 requires every company-side L3+ atom to be declared in docs/design/TIME_SCALE_INVARIANCE_REGISTER.yaml, and B11_forward_clv_backtested_on_held_back_history is not. I reproduced it locally at about 06:23Z, and the operational-layer signal has been RED for 2 consecutive runs since then. The level gate that recorded the move did not select the test that the move breaks. Focus 1.",
-    "last_at": "2026-11-25T06:21:46.417966+00:00",
-    "first_at": "2026-11-25T06:21:46.417966+00:00",
     "times_listed": 1,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "triage:a-landing-finished-by-its-unit-hands-nothing-on",
-    "what": "THE MACHINE'S, NEW. MSC increment A landed as 567288c03 at 06:18Z, but its landing bound nothing (land10-outcome-is-read-and-msc-lands-or-is-re-cut was NOT CLAIMED), and /var/tmp/se-msc-split-A-landed.txt was never written. So msc-b-the-world-charges-the-msc-on-a-replacement-win is held on a file nothing will write. Focus 3.",
-    "last_at": "2026-11-25T06:21:46.417966+00:00",
-    "first_at": "2026-11-25T06:21:46.417966+00:00",
-    "times_listed": 1,
-    "corrected": false,
-    "fate": "fix",
-    "status": "already_fixed",
-    "retired": true,
-    "owner": "continuation a-landing-unit-writes-its-own-landed-signal (background/bounded_landing.py: forward SE_LANDED_SIGNAL like WORK_ID_ENV; _run_in_unit writes the landed sha after promote_until_landed returns 0)",
-    "reason": "Triaged 2026-11-25 by the delivery seat. Not a-landing-loses-its-race-to-origin: here the landing won, and only what was meant to follow it was dropped. This instance was recovered by hand (the file was written at 06:26Z, and B landed as f70757dc9f). Corrected when a unit-finished landing writes its caller's signal file with no turn alive, under a control whose mutation drops the write. See docs/staging/SEAT_FINDING_A_LANDING_FINISHED_BY_ITS_OWN_UNIT_HANDS_NOTHING_ON_2026-11-25.md. Fixed by 55db7de6f (2026-11-25): bounded_landing forwards SE_LANDED_SIGNAL to the unit, which writes the landed sha after promote_until_landed returns 0; control test_a_landing_unit_writes_its_own_landed_signal, three mutations each fire; the seat_executor brief tells a turn to arm its own landing signal through the variable."
-   },
-   {
-    "key": "text:the first book in 102 hours, f2c6979d01, was refused by the publisher's bills grade at 23:46z",
-    "what": "THE COMPANY'S, NEW. The first book in 102 hours, f2c6979d01, was refused by the publisher's bills grade at 23:46Z. The EPG receipt paid on settled kWh is GBP 213,447.29, but only GBP 212,109.23 is booked, so GBP 1,338.06 of Treasury support is missing from the company's ledger. Nothing has been published since 18 Nov, and verification has been paused since 23 Nov. Focus 1. 03:23 25 Nov -- CORRECTED in the ledger. b14889688 books the Treasury's receipt on every bill the issuance gate holds (two held bills of one won switch). The one-variable rerun on f2c6979d01's own bills through the fixed close reads paid 213,447.29 and booked 213,447.29, a gap of 0.00 (SEAT_FINDING_THE_EPG_GAP_IS_TWO_HELD_BILLS_2026-11-25.md). Nothing is published until a book carrying it passes, which is the next row and focus 2.",
-    "last_at": "2026-11-25T03:23:47.668092+00:00",
-    "first_at": "2026-11-25T00:24:04.163969+00:00",
-    "times_listed": 2,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)",
-    "what": "THE MACHINE'S, NEW. The book that every queued supplier grade reads has not been built for 30 hours (since 20 Nov 15:39). [Earlier tails are in decisions.jsonl.] 21:24 24 Nov -- about 102 hours. rankq has ended, but sim-runner defers the book every cycle because waiting long jobs hold 18 GB of declared memory (the new row). Focus 1. 00:24 25 Nov -- CORRECTED. run_output_f2c6979d01_20261124T215935Z.json was built at 23:46Z (6429 s, peak 6.0 GB) and descends from 31bf40e03 and f80fe3951. It was then REFUSED for publishing on its bills (the new row), so the site still shows the 18 Nov book.",
-    "last_at": "2026-11-25T00:24:04.163969+00:00",
-    "first_at": "2026-11-23T06:20:08.484967+00:00",
-    "times_listed": 18,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:two declared long jobs and the book queued one behind another with nobody choosing the order",
-    "what": "THE MACHINE'S, NEW. Two declared long jobs and the book queued one behind another with nobody choosing the order. [Earlier tails are in decisions.jsonl.] 21:24 24 Nov -- ordered (32f1aa078), but the order left out the book's own admission, which the waiters' declarations now block. Focus 1 fixes the class. 00:24 25 Nov -- CORRECTED. 9f2afe0c9 and f2c6979d0 stop a waiting long job declaring memory, the book was admitted, and /var/tmp/b11m7/order.log shows the post-book order firing (23:48Z). land10 is gating now.",
-    "last_at": "2026-11-25T00:24:04.163969+00:00",
-    "first_at": "2026-11-23T06:20:08.484967+00:00",
-    "times_listed": 18,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:my 18:21 focus 2 wrote the post-rankq box order (rankq, book, land10, b11m7, census), and a4 was launched into it at 20:14z, without asking whether the waiting jobs' memory declarations would let the book in",
-    "what": "THE SEAT'S OWN, NEW. My 18:21 focus 2 wrote the post-rankq box order (rankq, book, land10, b11m7, census), and A4 was launched into it at 20:14Z, without asking whether the waiting jobs' memory declarations would let the book in. They do not: sim-runner has deferred the book every 5 min since at least 20:40Z (18000 MB declared + 7066 MB > 23010 MB), and the waiters are the book's own readers, so the queue is a cycle. Lesson: a box order lists each job's declared memory against the budget while it waits, not only its turn. Focus 1. 00:24 25 Nov -- CORRECTED. f2c6979d0 and 9f2afe0c9 took the waiters' declarations out of the budget and the book was built at 23:46Z. This record carries the lesson: it lists every gate between a book and its readers, not only the memory budget.",
-    "last_at": "2026-11-25T00:24:04.163969+00:00",
-    "first_at": "2026-11-24T21:24:43.917199+00:00",
-    "times_listed": 2,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the continuation that reads the thesis's live test, s12g-rankq-is-graded-when-it-ends, fell out of seat_continuation.live() at about 09:26z 24 nov, 6 h after it was written and while rankq was still running",
-    "what": "THE MACHINE'S, NEW. The continuation that reads the thesis's live test, s12g-rankq-is-graded-when-it-ends, fell out of seat_continuation.live() at about 09:26Z 24 Nov, 6 h after it was written and while rankq was still running. 21:24 24 Nov -- CORRECTED (dd7808361). A file-held row stays live until its file exists. The rankq reader fired and graded at 20:29Z (5cf54da43). b11-m7 and land10's readers are in live(), HELD on their files.",
-    "last_at": "2026-11-24T21:24:43.917199+00:00",
-    "first_at": "2026-11-24T18:21:23.158001+00:00",
-    "times_listed": 2,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:my 15:22 record named s12g-rankq-is-graded-when-it-ends as rankq's reader, and that continuation was not in the live queue",
-    "what": "THE SEAT'S OWN, NEW. My 15:22 record named s12g-rankq-is-graded-when-it-ends as rankq's reader, and that continuation was not in the live queue. Lesson: a reader cited in this record is checked against seat_continuation.live() before it is written. 21:24 24 Nov -- CORRECTED. The 18:21 record's readers were restored to live(), and the rankq reader did fire. Every reader this record cites (b11-m7-grade-the-six-fresh-books-readout, land10-outcome-is-read-and-msc-lands-or-is-re-cut, a4-ep1-grade-the-dated-rate-arm) is in the brief's live() list.",
-    "last_at": "2026-11-24T21:24:43.917199+00:00",
-    "first_at": "2026-11-24T18:21:23.158001+00:00",
-    "times_listed": 2,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:my 12:22 focus 1, the supplier item i ranked first, was named by the atom id b11_forward_clv_backtested_on_held_back_history",
-    "what": "THE SEAT'S OWN, NEW. My 12:22 focus 1, the supplier item I ranked first, was named by the atom id B11_forward_clv_backtested_on_held_back_history. An atom id in focus only biases the ordinary draw, and the draw does not take a parked atom. B11 was parked, so the item went unworked for the whole stretch (22 unchanged draws, not drawn), and the supplier got 0 of 16 commits. The brief's stalled-atoms block showed \"director_gate: blocked_on=None\" against B11 before I wrote it. Lesson: give a parked atom's work a kebab id and a lane so that it reaches Lane 0. This record does that for B11, and for EP1, whose unpark the stale shared map cannot see. 18:21 24 Nov -- CORRECTED: issued as Lane 0 items, both landed (ed62c5b28 B11 M7, 63f7faeba EP1), 3 of 3 focus items drawn.",
-    "last_at": "2026-11-24T18:21:23.158001+00:00",
-    "first_at": "2026-11-24T15:22:35.953633+00:00",
-    "times_listed": 2,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:land9's first arming ended at 07:18z with only \"armed\" in its log, so the msc landing was silently not waiting for two hours",
-    "what": "THE MACHINE'S, NEW. land9's first arming ended at 07:18Z with only \"armed\" in its log, so the MSC landing was silently not waiting for two hours. The cause is not established (639b924a9). It was re-armed at 09:52Z as longjob-land9-msc-replacement-win-fire-refresh. 15:22 24 Nov -- A SECOND DEATH: at 13:29:24Z its wait_for returned FINISHED on 'tools.run_annual_report', but no book had run. FINISHED requires one poll that matched, so a transient process naming the pattern satisfied it. At 13:31Z land9 refused to gate beside rankq (exit 7). Nothing is waiting to land MSC now. Focus 3 names the matching process and re-arms it on artefacts. 18:21 24 Nov -- CORRECTED (971dc9738). 07:18Z was a cgroup kill when the parent worker-tick unit ended. At 13:29Z, wait_for's regex '.' matched '/', and that was reproduced with a no-op shell. land10 is armed through launch_long_job on artefact waits. The wait_for defect is filed separately.",
-    "last_at": "2026-11-24T18:21:23.158001+00:00",
-    "first_at": "2026-11-24T12:22:27.163489+00:00",
-    "times_listed": 4,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:my 06:21 direction said \"rankq goes first by choice\" and ordered the book and land9 behind it, without asking whether rankq could get the box",
-    "what": "THE SEAT'S OWN, NEW. My 06:21 direction said \"rankq goes first by choice\" and ordered the book and land9 behind it, without asking whether rankq could get the box. It has been QUEUED since 06:02Z behind head-green-census's 11,981 MB full-suite run and a rolling landings-first hold, so the thesis test and every supplier grade lost the stretch. This is the third time in 24 h that I steered through a gate without running the call that decides it (the earlier two are the 21:22Z and 00:21Z rows, both corrected). Lesson: before ordering a queue, read the queued job's own log. Focus 1 acts on it. 12:22 24 Nov -- CORRECTED: 58606770c stopped the census at 09:37:32Z, and rankq has been running since 09:37:45Z.",
-    "last_at": "2026-11-24T12:22:27.163489+00:00",
-    "first_at": "2026-11-24T09:20:14.594634+00:00",
-    "times_listed": 4,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:my 03:23 focus 2 told the worker to read land7 \"when the ended-file appears\", and it planned only for a gate outcome",
-    "what": "THE SEAT'S OWN, NEW. My 03:23 focus 2 told the worker to read land7 \"when the ended-file appears\", and it planned only for a gate outcome. It did not check, before writing, whether land7's tree was still a fresh copy of origin. One look would have shown that conftest.py predated 83570bd1c, which landed 25 hours earlier, and the refusal could have been prevented rather than waited for. Lesson: before steering a held landing, run its stale-copy check against origin. 12:22 24 Nov -- CORRECTED for land9 (639b924a9): it keeps a patch, builds its tree from origin at fire time, runs the stale-copy census there, and was dry-run to the gate's door on 58606770c5.",
-    "last_at": "2026-11-24T12:22:27.163489+00:00",
-    "first_at": "2026-11-24T06:21:06.704470+00:00",
-    "times_listed": 5,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:two of my four 09:20 focus items prescribed a build without reading the code they named",
-    "what": "THE SEAT'S OWN, NEW. Two of my four 09:20 focus items prescribed a build without reading the code they named. Focus 2 ordered `refresh_to_head --write` over the MSC paths, which would have refreshed only MSC's own deliberate conftest move and refused the other twelve paths. Focus 3 ordered a new tenure learner when the every-exit learner already runs (customer_value_view -> _life_table -> clv_three_horizon). It also counted a default-tariff rollover as an exit, and that is not an exit from supply. The workers measured first and corrected both in the record (639b924a9, 53fd13ff8), so nothing wrong was built. Lesson: before naming a tool or a module in a `what`, read it. This record's focus 1 and focus 2 name only rows and files I read before writing.",
-    "last_at": "2026-11-24T12:22:27.163489+00:00",
-    "first_at": "2026-11-24T12:22:27.163489+00:00",
-    "times_listed": 2,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "triage:a-long-held-landing-tree-is-never-refreshed-before-it-is-armed",
-    "what": "THE MACHINE'S, NEW. The reg 6C re-landing (longjob-land-reg-6c-erroneous-gains-2) was refused at 01:25Z, 3 seconds in, on a stale copy of simulation/run_phase2b.py. Its continuation waited on a file that only success writes. [Earlier tails are in decisions.jsonl.] 06:21 24 Nov -- A SECOND INSTANCE: land7 (MSC), on a stale tests/simulation/conftest.py. A long-held landing tree is still never refreshed against origin before it is armed. 09:20 24 Nov -- land9 is armed to fire after rankq and the book, about a day out, so it is a predicted third instance. Focus 2 refreshes at fire time and decides the class fix.",
-    "last_at": "2026-11-24T09:20:14.594634+00:00",
-    "first_at": "2026-11-24T06:21:06.704470+00:00",
-    "times_listed": 3,
-    "corrected": false,
-    "fate": "accept",
-    "status": null,
-    "retired": true,
-    "owner": null,
-    "reason": "Triaged 2026-11-24 by the worker. There is no shared call site to fix: background/launch_long_job.py runs any command and does not know which paths a landing touches, and tools/surgical_land.py already runs the stale-copy judge before its gate, which is what refused both instances in 3 s and 8 s, before any test ran. The cost was a lost attempt, never a stale landing. The fix is a pattern, and /var/tmp/se-msc-keep/land9.sh is its worked example: a delayed landing keeps a PATCH, not a tree; at fire time it fetches origin, builds a new worktree at origin/main, applies the patch 3-way, and runs `tools.stale_copy_refusal --census --root .` on that tree, stopping with a named reason on any predates_landing path other than one it declares with --drops. `refresh_to_head --write` is NOT the move: on land9's tree it refreshed only MSC's own deliberate conftest move and refused the other twelve paths as holder work. land7's refusal was that undeclared drop, not staleness. land9 died unexplained at 07:18Z and was re-armed at 09:52Z as longjob-land9-msc-replacement-win-fire-refresh, dry-run to the gate's door on 58606770c5. Reopen as a fix if a landing built this way is still refused at stale-copy, or if a third landing is armed holding a tree."
-   },
-   {
-    "key": "text:my 21:22z direction said the post-s.12g book would start once s.12g ended and msc landed or released its hold, and it put the shared-tree advance in not_now with a 25 nov recheck",
-    "what": "THE SEAT'S OWN, NEW. My 21:22Z direction said the post-s.12g book would start once s.12g ended and MSC landed or released its hold, and it put the shared-tree advance in not_now with a 25 Nov recheck. In fact sim_runner.code_admission defers any book while the shared checkout's imports are not HEAD's bytes, and at 00:21Z 9 were not. Also, the MSC hold row I relied on is not in the shared copy that sim-runner reads (it is 67 behind). I steered the book's release through a gate that was not the one holding it, and I did not run the admission probe before writing. Focus 1 now acts on the real gate. 03:23 24 Nov -- CORRECTED by the worker (37a2b7283): the gate that was really failing was the hold row missing from the shared copy, and it is restored; sim-runner holds the book on it now.",
-    "last_at": "2026-11-24T06:21:06.704470+00:00",
-    "first_at": "2026-11-24T00:21:20.756428+00:00",
-    "times_listed": 4,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:my 00:21z focus 1 said 9 dirty shared imports deferred the book, and told the worker to advance them before s.12g ended",
-    "what": "THE SEAT'S OWN, NEW. My 00:21Z focus 1 said 9 dirty shared imports deferred the book, and told the worker to advance them before s.12g ended. They did not defer it: since b1c7d76b16 (22 Nov) sim-runner admits the book in its own worktree, /var/tmp/se-sim-runner-book, which reads admitted. My probe read the shared root (root=None). I corrected one wrong gate with another, again without running the daemon's own admission call. Lesson: ask what the daemon calls, at the root it calls it with. The worker did not advance the trees, and preserved every copy.",
-    "last_at": "2026-11-24T06:21:06.704470+00:00",
-    "first_at": "2026-11-24T03:23:45.205774+00:00",
-    "times_listed": 2,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the reg 6c re-landing (longjob-land-reg-6c-erroneous-gains-2) was refused at 01:25z, 3 seconds in, on a stale copy of simulation/run_phase2b.py",
-    "what": "THE MACHINE'S, NEW. The reg 6C re-landing (longjob-land-reg-6c-erroneous-gains-2) was refused at 01:25Z, 3 seconds in, on a stale copy of simulation/run_phase2b.py. Its continuation waited on a file that only success writes. [Earlier tails are in decisions.jsonl.] 21:22 23 Nov -- land7.sh carries an EXIT trap by hand again. 00:21 24 Nov -- unchanged. 03:23 24 Nov -- unchanged.",
-    "last_at": "2026-11-24T03:23:45.205774+00:00",
-    "first_at": "2026-11-23T06:20:08.484967+00:00",
-    "times_listed": 9,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin: each was refused at promotion because origin had moved, and the retries left three merges that authored nothing (f68028b7f, 755536805, 965a59053)",
-    "what": "THE MACHINE'S, NEW. The launch register recorded three executor landings as DIED (exit 2, 01:14Z-01:20Z), but their work reached origin: each was refused at promotion because origin had moved, and the retries left three merges that authored nothing (f68028b7f, 755536805, 965a59053). This is a new instance of a-landing-loses-its-race-to-origin. 06:20 23 Nov -- fixed on origin with a test (0b4d8ae59), but NOT LIVE. 12:24 23 Nov -- worse: 31 behind, and 8 more empty merges. 15:23 23 Nov -- 39 behind, and 3 more empty merges; the reconciler fix is landing (pid 2960194). 18:23 23 Nov -- the reconciler fix landed (b0b05661f), but the checkout is 42 behind, and the closed-account landing lost its promotion race again (to a2d8c2888). 21:22 23 Nov -- worse: 58 behind, 5 more empty seat merges this stretch, and two more executor landings DIED at exit 2 (19:06Z, 20:15Z) before 1d1059350 reached origin.",
-    "last_at": "2026-11-23T21:22:06.956497+00:00",
-    "first_at": "2026-11-23T06:20:08.484967+00:00",
-    "times_listed": 6,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer (773e2d9ba), so origin itself refused the next landing on that path",
-    "what": "THE MACHINE'S, NEW. 7527a2e36 reached origin with test_collections_journey.py red on the live Consent offer (773e2d9ba), so origin itself refused the next landing on that path. Either a landing's gate passed while origin was red on a test in its own path, or the red came from the merge with what moved under it. Which of the two has not been established. 10:47 23 Nov -- the red itself is gone (017382851, on origin via 56d118ffc). 15:23 23 Nov -- unchanged. The 52dba1ade run found four more tests red at origin alone, so this is now a class: origin carries reds that no landing's gate caught. 18:23 23 Nov -- red 4 is fixed (8a9e5ecea) and red 3 rides MSC, but how a red reaches origin past a gate is still unexplained. 21:22 23 Nov -- unchanged.",
-    "last_at": "2026-11-23T21:22:06.956497+00:00",
-    "first_at": "2026-11-23T15:23:10.234952+00:00",
-    "times_listed": 3,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the collections desk opened a debt journey for a household that had left (acc-syn-2016-005, closed june 2016) and offered it a prepayment meter by consent on 2016-10-26, at a premise the company no longer supplied (813c99cca)",
-    "what": "THE COMPANY'S, NEW. The collections desk opened a debt journey for a household that had left (ACC-SYN-2016-005, closed June 2016) and offered it a prepayment meter by Consent on 2016-10-26, at a premise the company no longer supplied (813c99cca). Nothing on the Consent path asks whether the account is still supplied. 12:24 23 Nov -- the fix is built but not landed. 15:23 23 Nov -- refused three times on the same three controls, which were keyed to the leaver's offer. Focus item 1 re-keys them. 18:23 23 Nov -- with the controls re-keyed it passed its gate (9423d3dc5) and is re-gating after losing the promotion race. Not yet on origin. 19:50 23 Nov -- corrected: on origin as 1d1059350 (receipt verified, gate-rc 0); finding closed with that sha (4eb4bdd67).",
-    "last_at": "2026-11-23T21:22:06.956497+00:00",
-    "first_at": "2026-11-23T09:21:04.224063+00:00",
-    "times_listed": 5,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:my 12:24z direction named msc's \"1,074-file selection\" as the gate's selection, and a worker designed, built and refuted a sharded gate against it (e554e8deb)",
-    "what": "THE SEAT'S OWN, NEW. My 12:24Z direction named MSC's \"1,074-file selection\" as the gate's selection, and a worker designed, built and refuted a sharded gate against it (e554e8deb). That selection is select_impacted_tests', which no gate calls. The hook's selection is 181 files. I copied the figure from 52dba1ade without asking which selector produced it. The correction is landing (land-msc-gate-finding-correction). 18:23 23 Nov -- that landing was refused at 15:22Z with \"already at HEAD\", so nothing landed, and the finding on origin still reads 1,074. It now rides focus item 1. 21:22 23 Nov -- corrected on origin by 0eb14fbd9, with the wrong figure kept beside it.",
-    "last_at": "2026-11-23T21:22:06.956497+00:00",
-    "first_at": "2026-11-23T15:23:10.234952+00:00",
-    "times_listed": 3,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds (11:55z, 14:26z), and it was refused a third time",
-    "what": "THE MACHINE'S, NEW. The closed-account landing was relaunched at 14:35Z unchanged after two refusals on the same three reds (11:55Z, 14:26Z), and it was refused a third time. The register still lists it as live while its log reads REFUSED. A refusal that names its reds was retried without anyone reading them. 18:23 23 Nov -- it happened again: the 16:34Z attempt (1795451681) was refused a fourth time on the same three reds. Only the 17:18Z attempt carried the re-keyed controls. 21:22 23 Nov -- the instance is over (1d1059350), but nothing stops an unchanged relaunch after a named refusal; still open as a class.",
-    "last_at": "2026-11-23T21:22:06.956497+00:00",
-    "first_at": "2026-11-23T15:23:10.234952+00:00",
-    "times_listed": 3,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:focus item the-shared-checkout-runs-the-promotion-fix-origin-already-has was retired at 15:31z when its fix landed on origin (b0b05661f)",
-    "what": "THE SEAT'S OWN, NEW. Focus item the-shared-checkout-runs-the-promotion-fix-origin-already-has was retired at 15:31Z when its fix landed on origin (b0b05661f). Its done-means was HEAD equal to origin/main, and that never held: the checkout went from 39 behind to 42. I wrote a done-means the tombstone did not read, so the item was retired on its landing rather than its effect. Re-focused this stretch as the-shared-checkout-actually-reaches-origin. 21:22 23 Nov -- corrected: the re-focused item was retired at 20:50Z on the alternative its done-means named, a filed finding naming the bytes that block the advance and whose they are (f80cc5a46), not on a landing.",
-    "last_at": "2026-11-23T21:22:06.956497+00:00",
-    "first_at": "2026-11-23T18:23:07.458521+00:00",
-    "times_listed": 2,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:059b3632e published that a six-month ladder prices the market's cheapest fix \"within 3.2%\" in 2023-07 to 2024-07",
-    "what": "THE MACHINE'S, NEW. 059b3632e published that a six-month ladder prices the market's cheapest fix \"within 3.2%\" in 2023-07 to 2024-07. The probe had passed segment \"domestic\", which falls through to the SME network table (75 against 42.4 GBP/MWh in 2023-07). At the residential cost, the ladder sits 10-18% under the cheapest fix. Corrected beside the claim on the knowledge page by db2f502b23, 23 minutes later. The 25-40 GBP/MWh that remains is focus item 2.",
-    "last_at": "2026-11-23T21:22:06.956497+00:00",
-    "first_at": "2026-11-23T21:22:06.956497+00:00",
-    "times_listed": 1,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while the reg 6c and executor gates ran beside it, and it printed three test failures before it was killed",
-    "what": "THE MACHINE'S, NEW. The MSC replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55Z to 05:56Z) while the reg 6C and executor gates ran beside it, and it printed three test failures before it was killed. The gate-hour fix (5a354ebcb, 1c9cd8195) was shown inside the hour for one landing at a time. Nothing stops three or four gates from starting together. 09:21 23 Nov -- worse: four gates are running together now. Owned by focus item one-commit-gate-runs-at-a-time. 12:24 23 Nov -- v2 and v3 both died on the timeout; v3 reached 88% with no red (52dba1ade). The selection is 1,074 files. The flock is landing (pid 819673), and v4 is gating.",
-    "last_at": "2026-11-23T12:24:47.251254+00:00",
-    "first_at": "2026-11-23T06:20:08.484967+00:00",
-    "times_listed": 3,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer (773e2d9ba), so origin itself refused the next landing on that path (the gas-only win)",
-    "what": "THE MACHINE'S, NEW. 7527a2e36 reached origin with test_collections_journey.py red on the live Consent offer (773e2d9ba), so origin itself refused the next landing on that path (the gas-only win). That means a landing's gate passed while origin was red on a test in its own path, or the red came from the merge with what moved under it. Which of the two has not been established. 10:47 23 Nov -- the red itself is gone: 017382851 re-keyed both controls to the 2017 answered window (on origin via 56d118ffc). Which of the two caused it is still not established.",
-    "last_at": "2026-11-23T12:24:47.251254+00:00",
-    "first_at": "2026-11-23T09:21:04.224063+00:00",
-    "times_listed": 2,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:a won switch is never put on supply: on the 20 nov run 16 fresh acquisitions were won and 0 billed, because acquired_customers is not on the settlement roster (5ce811272)",
-    "what": "THE WORLD'S, NEW. A won switch is never put on supply: on the 20 Nov run 16 fresh acquisitions were won and 0 billed, because ACQUIRED_CUSTOMERS is not on the settlement roster (5ce811272). Two notes had said the world \"keeps the household on supply\". 15:24 22 Nov -- b9ca3a24c closed the electricity half on f80fe3951. 06:20 23 Nov -- reg 6C is on origin (cc9f08ae3), and the gas-only build is gating. 09:21 23 Nov -- that gate was refused by origin's own Consent red (773e2d9ba). The consent-controls-then-gas-only-win chain is queued to carry it. Not corrected until it lands.",
-    "last_at": "2026-11-23T09:21:04.224063+00:00",
-    "first_at": "2026-11-23T06:20:08.484967+00:00",
-    "times_listed": 2,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:last stretch's first focus item was drawn at about 22:05z, and the lane recorded it as premise_not_yet_ripe on a date in the continuation's prose, though its premise (control_55555_66666.json) had existed since 15:33z",
-    "what": "THE MACHINE'S, NEW. Last stretch's first focus item was drawn at about 22:05Z, and the lane recorded it as premise_not_yet_ripe on a date in the continuation's prose, though its premise (control_55555_66666.json) had existed since 15:33Z. A direction item whose prose quotes another item's date can be walked past as unripe. 06:24 22 Nov -- this instance is closed (b1c7d76b1, 8aa5aa350). 09:21 23 Nov -- CORRECTED: no new instance in 36 hours, and both premise_not_yet_ripe rows this stretch were right (each names 07:00 on 24 Nov).",
-    "last_at": "2026-11-23T09:21:04.224063+00:00",
-    "first_at": "2026-11-23T06:20:08.484967+00:00",
-    "times_listed": 2,
     "corrected": true,
     "fate": null,
     "status": null,
@@ -1174,18 +855,78 @@
     "reason": null
    }
   ],
-  "distinct": 61,
-  "triaged": 7,
+  "distinct": 34,
+  "triaged": 5,
   "triaged_by_fate": {
-   "fix": 5,
+   "fix": 4,
    "fold": 0,
-   "accept": 2
+   "accept": 1
   },
-  "untriaged": 54,
-  "distinct_open": 18,
-  "rows": 434,
+  "untriaged": 29,
+  "distinct_open": 7,
+  "rows": 166,
   "triage_register": "read",
   "entries": [
+   {
+    "at": "2026-11-30T03:20:58.479282+00:00",
+    "corrected": false,
+    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
+   },
+   {
+    "at": "2026-11-30T03:20:58.479282+00:00",
+    "corrected": false,
+    "problem": "triage:metered-electricity-barely-moves-year-to-year"
+   },
+   {
+    "at": "2026-11-30T03:20:58.479282+00:00",
+    "corrected": false,
+    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
+   },
+   {
+    "at": "2026-11-30T03:20:58.479282+00:00",
+    "corrected": false,
+    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
+   },
+   {
+    "at": "2026-11-30T03:20:58.479282+00:00",
+    "corrected": true,
+    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin"
+   },
+   {
+    "at": "2026-11-30T03:20:58.479282+00:00",
+    "corrected": true,
+    "problem": "text:my 15:20 record put the fix-0 capture first as a lane 0 item \"done by hand, not by waiting on the queue\", and never checked that lane 0 is consulted only once the continuation queue has nothing drawable"
+   },
+   {
+    "at": "2026-11-30T03:20:58.479282+00:00",
+    "corrected": false,
+    "problem": "text:the 2100f84f85 book breaks inv_gas_monthly_use_does_not_repeat_last_year on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19z"
+   },
+   {
+    "at": "2026-11-30T03:20:58.479282+00:00",
+    "corrected": true,
+    "problem": "text:the long-job admission gate has queued every experiment of this stretch, and nothing is computing"
+   },
+   {
+    "at": "2026-11-30T03:20:58.479282+00:00",
+    "corrected": true,
+    "problem": "text:my 09:24 record said the refit 'can be drawn this stretch' and sent the memgrowth probe to measure, and the brief listed all of these jobs as on the box"
+   },
+   {
+    "at": "2026-11-30T03:20:58.479282+00:00",
+    "corrected": true,
+    "problem": "text:my 12:20 record put the admission stall down to summed rss over shared forkserver pages"
+   },
+   {
+    "at": "2026-11-30T03:20:58.479282+00:00",
+    "corrected": false,
+    "problem": "text:three held continuation rows dropped out of seat_continuation.live() during the 61 h pause, even though their artefacts exist: fix0-2021-anchor-land-with-its-own-capture, s3-grade-the-losses-arm-against-s1s-book and s2-gasq-read-the-off-rerun-determinism"
+   },
+   {
+    "at": "2026-11-30T03:20:58.479282+00:00",
+    "corrected": false,
+    "problem": "text:the director's restart steer (18:58 gmt sun 29 nov, \"restart to try and use tokens before weekly reset\") was read at 03:06 gmt mon, after the reset, so the 12 points he wanted spent were not used"
+   },
    {
     "at": "2026-11-27T12:20:18.307630+00:00",
     "corrected": false,
@@ -1214,7 +955,7 @@
    {
     "at": "2026-11-27T12:20:18.307630+00:00",
     "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
+    "problem": "triage:a-refused-landing-is-relaunched-unchanged"
    },
    {
     "at": "2026-11-27T12:20:18.307630+00:00",
@@ -1269,7 +1010,7 @@
    {
     "at": "2026-11-27T09:24:46.581303+00:00",
     "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
+    "problem": "triage:a-refused-landing-is-relaunched-unchanged"
    },
    {
     "at": "2026-11-27T09:24:46.581303+00:00",
@@ -1324,7 +1065,7 @@
    {
     "at": "2026-11-27T06:22:29.821746+00:00",
     "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
+    "problem": "triage:a-refused-landing-is-relaunched-unchanged"
    },
    {
     "at": "2026-11-27T06:22:29.821746+00:00",
@@ -1389,7 +1130,7 @@
    {
     "at": "2026-11-27T03:21:46.807465+00:00",
     "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
+    "problem": "triage:a-refused-landing-is-relaunched-unchanged"
    },
    {
     "at": "2026-11-27T03:21:46.807465+00:00",
@@ -1449,7 +1190,7 @@
    {
     "at": "2026-11-27T03:21:46.807465+00:00",
     "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
+    "problem": "triage:a-refused-landing-is-relaunched-unchanged"
    },
    {
     "at": "2026-11-27T03:21:46.807465+00:00",
@@ -1509,7 +1250,7 @@
    {
     "at": "2026-11-27T00:21:28.322397+00:00",
     "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
+    "problem": "triage:a-refused-landing-is-relaunched-unchanged"
    },
    {
     "at": "2026-11-27T00:21:28.322397+00:00",
@@ -1569,7 +1310,7 @@
    {
     "at": "2026-11-26T21:21:16.808064+00:00",
     "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
+    "problem": "triage:a-refused-landing-is-relaunched-unchanged"
    },
    {
     "at": "2026-11-26T21:21:16.808064+00:00",
@@ -1634,7 +1375,7 @@
    {
     "at": "2026-11-26T18:20:55.805856+00:00",
     "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
+    "problem": "triage:a-refused-landing-is-relaunched-unchanged"
    },
    {
     "at": "2026-11-26T18:20:55.805856+00:00",
@@ -1694,7 +1435,7 @@
    {
     "at": "2026-11-26T15:20:25.879194+00:00",
     "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
+    "problem": "triage:a-refused-landing-is-relaunched-unchanged"
    },
    {
     "at": "2026-11-26T15:20:25.879194+00:00",
@@ -1749,7 +1490,7 @@
    {
     "at": "2026-11-26T12:23:25.364370+00:00",
     "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
+    "problem": "triage:a-refused-landing-is-relaunched-unchanged"
    },
    {
     "at": "2026-11-26T12:23:25.364370+00:00",
@@ -1799,7 +1540,7 @@
    {
     "at": "2026-11-26T09:20:40.633951+00:00",
     "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
+    "problem": "triage:a-refused-landing-is-relaunched-unchanged"
    },
    {
     "at": "2026-11-26T09:20:40.633951+00:00",
@@ -1844,7 +1585,7 @@
    {
     "at": "2026-11-26T03:24:00.725039+00:00",
     "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
+    "problem": "triage:a-refused-landing-is-relaunched-unchanged"
    },
    {
     "at": "2026-11-26T03:24:00.725039+00:00",
@@ -1894,7 +1635,7 @@
    {
     "at": "2026-11-25T12:23:07.430274+00:00",
     "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
+    "problem": "triage:a-refused-landing-is-relaunched-unchanged"
    },
    {
     "at": "2026-11-25T12:23:07.430274+00:00",
@@ -1944,7 +1685,7 @@
    {
     "at": "2026-11-25T09:20:13.676616+00:00",
     "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
+    "problem": "triage:a-refused-landing-is-relaunched-unchanged"
    },
    {
     "at": "2026-11-25T09:20:13.676616+00:00",
@@ -1955,1406 +1696,6 @@
     "at": "2026-11-25T09:20:13.676616+00:00",
     "corrected": true,
     "problem": "text:b11's l3 promotion (95cec7822) reached origin with tests/system/test_scale_constraints.py red, because b11 was not declared in docs/design/time_scale_invariance_register.yaml, and the level gate did not select the test that the move breaks"
-   },
-   {
-    "at": "2026-11-25T09:20:13.676616+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-25T09:20:13.676616+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-25T09:20:13.676616+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-25T09:20:13.676616+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-25T09:20:13.676616+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin"
-   },
-   {
-    "at": "2026-11-25T09:20:13.676616+00:00",
-    "corrected": true,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it"
-   },
-   {
-    "at": "2026-11-25T09:20:13.676616+00:00",
-    "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
-   },
-   {
-    "at": "2026-11-25T09:20:13.676616+00:00",
-    "corrected": false,
-    "problem": "text:my 21:24 record put every queued supplier result behind the book's build, and never asked whether a built book would pass the publisher's gates"
-   },
-   {
-    "at": "2026-11-25T09:20:13.676616+00:00",
-    "corrected": true,
-    "problem": "text:b11's l3 promotion (95cec7822) reached origin with tests/system/test_scale_constraints.py red, because b11 was not declared in docs/design/time_scale_invariance_register.yaml, and the level gate did not select the test that the move breaks"
-   },
-   {
-    "at": "2026-11-25T06:21:46.417966+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-25T06:21:46.417966+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-25T06:21:46.417966+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-25T06:21:46.417966+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-25T06:21:46.417966+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin"
-   },
-   {
-    "at": "2026-11-25T06:21:46.417966+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it"
-   },
-   {
-    "at": "2026-11-25T06:21:46.417966+00:00",
-    "corrected": true,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer, so origin itself refused the next landing on that path"
-   },
-   {
-    "at": "2026-11-25T06:21:46.417966+00:00",
-    "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
-   },
-   {
-    "at": "2026-11-25T06:21:46.417966+00:00",
-    "corrected": false,
-    "problem": "triage:the-msc-chains-worktree-was-removed-while-it-depended-on-it"
-   },
-   {
-    "at": "2026-11-25T06:21:46.417966+00:00",
-    "corrected": false,
-    "problem": "text:my 21:24 record put every queued supplier result behind the book's build, and never asked whether a built book would pass the publisher's gates"
-   },
-   {
-    "at": "2026-11-25T06:21:46.417966+00:00",
-    "corrected": false,
-    "problem": "text:b11's l3 promotion (95cec7822) reached origin with tests/system/test_scale_constraints.py red"
-   },
-   {
-    "at": "2026-11-25T06:21:46.417966+00:00",
-    "corrected": false,
-    "problem": "triage:a-landing-finished-by-its-unit-hands-nothing-on"
-   },
-   {
-    "at": "2026-11-25T03:23:47.668092+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-25T03:23:47.668092+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-25T03:23:47.668092+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-25T03:23:47.668092+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-25T03:23:47.668092+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin"
-   },
-   {
-    "at": "2026-11-25T03:23:47.668092+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it"
-   },
-   {
-    "at": "2026-11-25T03:23:47.668092+00:00",
-    "corrected": false,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer, so origin itself refused the next landing on that path"
-   },
-   {
-    "at": "2026-11-25T03:23:47.668092+00:00",
-    "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
-   },
-   {
-    "at": "2026-11-25T03:23:47.668092+00:00",
-    "corrected": false,
-    "problem": "triage:the-msc-chains-worktree-was-removed-while-it-depended-on-it"
-   },
-   {
-    "at": "2026-11-25T03:23:47.668092+00:00",
-    "corrected": true,
-    "problem": "text:the first book in 102 hours, f2c6979d01, was refused by the publisher's bills grade at 23:46z"
-   },
-   {
-    "at": "2026-11-25T03:23:47.668092+00:00",
-    "corrected": false,
-    "problem": "text:my 21:24 record put every queued supplier result behind the book's build, and never asked whether a built book would pass the publisher's gates"
-   },
-   {
-    "at": "2026-11-25T00:24:04.163969+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-25T00:24:04.163969+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-25T00:24:04.163969+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-25T00:24:04.163969+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-25T00:24:04.163969+00:00",
-    "corrected": true,
-    "problem": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)"
-   },
-   {
-    "at": "2026-11-25T00:24:04.163969+00:00",
-    "corrected": true,
-    "problem": "text:two declared long jobs and the book queued one behind another with nobody choosing the order"
-   },
-   {
-    "at": "2026-11-25T00:24:04.163969+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin"
-   },
-   {
-    "at": "2026-11-25T00:24:04.163969+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it"
-   },
-   {
-    "at": "2026-11-25T00:24:04.163969+00:00",
-    "corrected": false,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer, so origin itself refused the next landing on that path"
-   },
-   {
-    "at": "2026-11-25T00:24:04.163969+00:00",
-    "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
-   },
-   {
-    "at": "2026-11-25T00:24:04.163969+00:00",
-    "corrected": false,
-    "problem": "triage:the-msc-chains-worktree-was-removed-while-it-depended-on-it"
-   },
-   {
-    "at": "2026-11-25T00:24:04.163969+00:00",
-    "corrected": true,
-    "problem": "text:my 18:21 focus 2 wrote the post-rankq box order (rankq, book, land10, b11m7, census), and a4 was launched into it at 20:14z, without asking whether the waiting jobs' memory declarations would let the book in"
-   },
-   {
-    "at": "2026-11-25T00:24:04.163969+00:00",
-    "corrected": false,
-    "problem": "text:the first book in 102 hours, f2c6979d01, was refused by the publisher's bills grade at 23:46z"
-   },
-   {
-    "at": "2026-11-25T00:24:04.163969+00:00",
-    "corrected": false,
-    "problem": "text:my 21:24 record put every queued supplier result behind the book's build, and never asked whether a built book would pass the publisher's gates"
-   },
-   {
-    "at": "2026-11-24T21:24:43.917199+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-24T21:24:43.917199+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-24T21:24:43.917199+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-24T21:24:43.917199+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-24T21:24:43.917199+00:00",
-    "corrected": false,
-    "problem": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)"
-   },
-   {
-    "at": "2026-11-24T21:24:43.917199+00:00",
-    "corrected": false,
-    "problem": "text:two declared long jobs and the book queued one behind another with nobody choosing the order"
-   },
-   {
-    "at": "2026-11-24T21:24:43.917199+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin"
-   },
-   {
-    "at": "2026-11-24T21:24:43.917199+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it"
-   },
-   {
-    "at": "2026-11-24T21:24:43.917199+00:00",
-    "corrected": false,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer, so origin itself refused the next landing on that path"
-   },
-   {
-    "at": "2026-11-24T21:24:43.917199+00:00",
-    "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
-   },
-   {
-    "at": "2026-11-24T21:24:43.917199+00:00",
-    "corrected": false,
-    "problem": "triage:the-msc-chains-worktree-was-removed-while-it-depended-on-it"
-   },
-   {
-    "at": "2026-11-24T21:24:43.917199+00:00",
-    "corrected": true,
-    "problem": "text:the continuation that reads the thesis's live test, s12g-rankq-is-graded-when-it-ends, fell out of seat_continuation.live() at about 09:26z 24 nov, 6 h after it was written and while rankq was still running"
-   },
-   {
-    "at": "2026-11-24T21:24:43.917199+00:00",
-    "corrected": true,
-    "problem": "text:my 15:22 record named s12g-rankq-is-graded-when-it-ends as rankq's reader, and that continuation was not in the live queue"
-   },
-   {
-    "at": "2026-11-24T21:24:43.917199+00:00",
-    "corrected": false,
-    "problem": "text:my 18:21 focus 2 wrote the post-rankq box order (rankq, book, land10, b11m7, census), and a4 was launched into it at 20:14z, without asking whether the waiting jobs' memory declarations would let the book in"
-   },
-   {
-    "at": "2026-11-24T18:21:23.158001+00:00",
-    "corrected": true,
-    "problem": "text:my 12:22 focus 1, the supplier item i ranked first, was named by the atom id b11_forward_clv_backtested_on_held_back_history"
-   },
-   {
-    "at": "2026-11-24T18:21:23.158001+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-24T18:21:23.158001+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-24T18:21:23.158001+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-24T18:21:23.158001+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-24T18:21:23.158001+00:00",
-    "corrected": false,
-    "problem": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)"
-   },
-   {
-    "at": "2026-11-24T18:21:23.158001+00:00",
-    "corrected": false,
-    "problem": "text:two declared long jobs and the book queued one behind another with nobody choosing the order"
-   },
-   {
-    "at": "2026-11-24T18:21:23.158001+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin"
-   },
-   {
-    "at": "2026-11-24T18:21:23.158001+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it"
-   },
-   {
-    "at": "2026-11-24T18:21:23.158001+00:00",
-    "corrected": false,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer, so origin itself refused the next landing on that path"
-   },
-   {
-    "at": "2026-11-24T18:21:23.158001+00:00",
-    "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
-   },
-   {
-    "at": "2026-11-24T18:21:23.158001+00:00",
-    "corrected": false,
-    "problem": "triage:the-msc-chains-worktree-was-removed-while-it-depended-on-it"
-   },
-   {
-    "at": "2026-11-24T18:21:23.158001+00:00",
-    "corrected": true,
-    "problem": "text:land9's first arming ended at 07:18z with only \"armed\" in its log, so the msc landing was silently not waiting for two hours"
-   },
-   {
-    "at": "2026-11-24T18:21:23.158001+00:00",
-    "corrected": false,
-    "problem": "text:the continuation that reads the thesis's live test, s12g-rankq-is-graded-when-it-ends, fell out of seat_continuation.live() at about 09:26z 24 nov, 6 h after it was written and while rankq was still running"
-   },
-   {
-    "at": "2026-11-24T18:21:23.158001+00:00",
-    "corrected": false,
-    "problem": "text:my 15:22 record named s12g-rankq-is-graded-when-it-ends as rankq's reader, and that continuation was not in the live queue"
-   },
-   {
-    "at": "2026-11-24T15:22:35.953633+00:00",
-    "corrected": false,
-    "problem": "text:my 12:22 focus 1, the supplier item i ranked first, was named by the atom id b11_forward_clv_backtested_on_held_back_history"
-   },
-   {
-    "at": "2026-11-24T15:22:35.953633+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-24T15:22:35.953633+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-24T15:22:35.953633+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-24T15:22:35.953633+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-24T15:22:35.953633+00:00",
-    "corrected": false,
-    "problem": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)"
-   },
-   {
-    "at": "2026-11-24T15:22:35.953633+00:00",
-    "corrected": false,
-    "problem": "text:two declared long jobs and the book queued one behind another with nobody choosing the order"
-   },
-   {
-    "at": "2026-11-24T15:22:35.953633+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin"
-   },
-   {
-    "at": "2026-11-24T15:22:35.953633+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it"
-   },
-   {
-    "at": "2026-11-24T15:22:35.953633+00:00",
-    "corrected": false,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer, so origin itself refused the next landing on that path"
-   },
-   {
-    "at": "2026-11-24T15:22:35.953633+00:00",
-    "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
-   },
-   {
-    "at": "2026-11-24T15:22:35.953633+00:00",
-    "corrected": false,
-    "problem": "triage:the-msc-chains-worktree-was-removed-while-it-depended-on-it"
-   },
-   {
-    "at": "2026-11-24T15:22:35.953633+00:00",
-    "corrected": false,
-    "problem": "text:land9's first arming ended at 07:18z with only \"armed\" in its log, so the msc landing was silently not waiting for two hours"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": true,
-    "problem": "text:my 06:21 direction said \"rankq goes first by choice\" and ordered the book and land9 behind it, without asking whether rankq could get the box"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "text:two declared long jobs and the book queued one behind another with nobody choosing the order"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer, so origin itself refused the next landing on that path"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "triage:the-msc-chains-worktree-was-removed-while-it-depended-on-it"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": true,
-    "problem": "text:my 03:23 focus 2 told the worker to read land7 \"when the ended-file appears\", and it planned only for a gate outcome"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "text:land9's first arming ended at 07:18z with only \"armed\" in its log, so the msc landing was silently not waiting for two hours"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": true,
-    "problem": "text:two of my four 09:20 focus items prescribed a build without reading the code they named"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": true,
-    "problem": "text:my 06:21 direction said \"rankq goes first by choice\" and ordered the book and land9 behind it, without asking whether rankq could get the box"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "text:two declared long jobs and the book queued one behind another with nobody choosing the order"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer, so origin itself refused the next landing on that path"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "triage:the-msc-chains-worktree-was-removed-while-it-depended-on-it"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": true,
-    "problem": "text:my 03:23 focus 2 told the worker to read land7 \"when the ended-file appears\", and it planned only for a gate outcome"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": false,
-    "problem": "text:land9's first arming ended at 07:18z with only \"armed\" in its log, so the msc landing was silently not waiting for two hours"
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "corrected": true,
-    "problem": "text:two of my four 09:20 focus items prescribed a build without reading the code they named"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "text:my 06:21 direction said \"rankq goes first by choice\" and ordered the book and land9 behind it, without asking whether rankq could get the box"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "text:two declared long jobs and the book queued one behind another with nobody choosing the order"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "triage:a-long-held-landing-tree-is-never-refreshed-before-it-is-armed"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer, so origin itself refused the next landing on that path"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "triage:the-msc-chains-worktree-was-removed-while-it-depended-on-it"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "text:my 03:23 focus 2 told the worker to read land7 \"when the ended-file appears\", and it planned only for a gate outcome"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "text:my 06:21 direction said \"rankq goes first by choice\" and ordered the book and land9 behind it, without asking whether rankq could get the box"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "text:two declared long jobs and the book queued one behind another with nobody choosing the order"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "triage:a-long-held-landing-tree-is-never-refreshed-before-it-is-armed"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer, so origin itself refused the next landing on that path"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "triage:the-msc-chains-worktree-was-removed-while-it-depended-on-it"
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "corrected": false,
-    "problem": "text:my 03:23 focus 2 told the worker to read land7 \"when the ended-file appears\", and it planned only for a gate outcome"
-   },
-   {
-    "at": "2026-11-24T06:21:06.704470+00:00",
-    "corrected": true,
-    "problem": "text:my 21:22z direction said the post-s.12g book would start once s.12g ended and msc landed or released its hold, and it put the shared-tree advance in not_now with a 25 nov recheck"
-   },
-   {
-    "at": "2026-11-24T06:21:06.704470+00:00",
-    "corrected": true,
-    "problem": "text:my 00:21z focus 1 said 9 dirty shared imports deferred the book, and told the worker to advance them before s.12g ended"
-   },
-   {
-    "at": "2026-11-24T06:21:06.704470+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-24T06:21:06.704470+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-24T06:21:06.704470+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-24T06:21:06.704470+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-24T06:21:06.704470+00:00",
-    "corrected": false,
-    "problem": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)"
-   },
-   {
-    "at": "2026-11-24T06:21:06.704470+00:00",
-    "corrected": false,
-    "problem": "text:two declared long jobs and the book queued one behind another with nobody choosing the order"
-   },
-   {
-    "at": "2026-11-24T06:21:06.704470+00:00",
-    "corrected": false,
-    "problem": "triage:a-long-held-landing-tree-is-never-refreshed-before-it-is-armed"
-   },
-   {
-    "at": "2026-11-24T06:21:06.704470+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin"
-   },
-   {
-    "at": "2026-11-24T06:21:06.704470+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it"
-   },
-   {
-    "at": "2026-11-24T06:21:06.704470+00:00",
-    "corrected": false,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer, so origin itself refused the next landing on that path"
-   },
-   {
-    "at": "2026-11-24T06:21:06.704470+00:00",
-    "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
-   },
-   {
-    "at": "2026-11-24T06:21:06.704470+00:00",
-    "corrected": false,
-    "problem": "triage:the-msc-chains-worktree-was-removed-while-it-depended-on-it"
-   },
-   {
-    "at": "2026-11-24T06:21:06.704470+00:00",
-    "corrected": false,
-    "problem": "text:my 03:23 focus 2 told the worker to read land7 \"when the ended-file appears\", and it planned only for a gate outcome"
-   },
-   {
-    "at": "2026-11-24T03:23:45.205774+00:00",
-    "corrected": true,
-    "problem": "text:my 21:22z direction said the post-s.12g book would start once s.12g ended and msc landed or released its hold, and it put the shared-tree advance in not_now with a 25 nov recheck"
-   },
-   {
-    "at": "2026-11-24T03:23:45.205774+00:00",
-    "corrected": true,
-    "problem": "text:my 00:21z focus 1 said 9 dirty shared imports deferred the book, and told the worker to advance them before s.12g ended"
-   },
-   {
-    "at": "2026-11-24T03:23:45.205774+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-24T03:23:45.205774+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-24T03:23:45.205774+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-24T03:23:45.205774+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-24T03:23:45.205774+00:00",
-    "corrected": false,
-    "problem": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)"
-   },
-   {
-    "at": "2026-11-24T03:23:45.205774+00:00",
-    "corrected": false,
-    "problem": "text:two declared long jobs and the book queued one behind another with nobody choosing the order"
-   },
-   {
-    "at": "2026-11-24T03:23:45.205774+00:00",
-    "corrected": false,
-    "problem": "text:the reg 6c re-landing (longjob-land-reg-6c-erroneous-gains-2) was refused at 01:25z, 3 seconds in, on a stale copy of simulation/run_phase2b.py"
-   },
-   {
-    "at": "2026-11-24T03:23:45.205774+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin"
-   },
-   {
-    "at": "2026-11-24T03:23:45.205774+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it"
-   },
-   {
-    "at": "2026-11-24T03:23:45.205774+00:00",
-    "corrected": false,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer, so origin itself refused the next landing on that path"
-   },
-   {
-    "at": "2026-11-24T03:23:45.205774+00:00",
-    "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
-   },
-   {
-    "at": "2026-11-24T03:23:45.205774+00:00",
-    "corrected": false,
-    "problem": "triage:the-msc-chains-worktree-was-removed-while-it-depended-on-it"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "text:my 21:22z direction said the post-s.12g book would start once s.12g ended and msc landed or released its hold, and it put the shared-tree advance in not_now with a 25 nov recheck"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "text:two declared long jobs and the book queued one behind another with nobody choosing the order"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "text:the reg 6c re-landing (longjob-land-reg-6c-erroneous-gains-2) was refused at 01:25z, 3 seconds in, on a stale copy of simulation/run_phase2b.py"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer, so origin itself refused the next landing on that path"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "triage:the-msc-chains-worktree-was-removed-while-it-depended-on-it"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "text:my 21:22z direction said the post-s.12g book would start once s.12g ended and msc landed or released its hold, and it put the shared-tree advance in not_now with a 25 nov recheck"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "text:two declared long jobs and the book queued one behind another with nobody choosing the order"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "text:the reg 6c re-landing (longjob-land-reg-6c-erroneous-gains-2) was refused at 01:25z, 3 seconds in, on a stale copy of simulation/run_phase2b.py"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer, so origin itself refused the next landing on that path"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds, and it was refused a third time"
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "corrected": false,
-    "problem": "triage:the-msc-chains-worktree-was-removed-while-it-depended-on-it"
-   },
-   {
-    "at": "2026-11-23T21:22:06.956497+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-23T21:22:06.956497+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-23T21:22:06.956497+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-23T21:22:06.956497+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-23T21:22:06.956497+00:00",
-    "corrected": false,
-    "problem": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)"
-   },
-   {
-    "at": "2026-11-23T21:22:06.956497+00:00",
-    "corrected": false,
-    "problem": "text:two declared long jobs and the book queued one behind another with nobody choosing the order"
-   },
-   {
-    "at": "2026-11-23T21:22:06.956497+00:00",
-    "corrected": false,
-    "problem": "text:the reg 6c re-landing (longjob-land-reg-6c-erroneous-gains-2) was refused at 01:25z, 3 seconds in, on a stale copy of simulation/run_phase2b.py"
-   },
-   {
-    "at": "2026-11-23T21:22:06.956497+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin: each was refused at promotion because origin had moved, and the retries left three merges that authored nothing (f68028b7f, 755536805, 965a59053)"
-   },
-   {
-    "at": "2026-11-23T21:22:06.956497+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it"
-   },
-   {
-    "at": "2026-11-23T21:22:06.956497+00:00",
-    "corrected": false,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer (773e2d9ba), so origin itself refused the next landing on that path"
-   },
-   {
-    "at": "2026-11-23T21:22:06.956497+00:00",
-    "corrected": true,
-    "problem": "text:the collections desk opened a debt journey for a household that had left (acc-syn-2016-005, closed june 2016) and offered it a prepayment meter by consent on 2016-10-26, at a premise the company no longer supplied (813c99cca)"
-   },
-   {
-    "at": "2026-11-23T21:22:06.956497+00:00",
-    "corrected": true,
-    "problem": "text:my 12:24z direction named msc's \"1,074-file selection\" as the gate's selection, and a worker designed, built and refuted a sharded gate against it (e554e8deb)"
-   },
-   {
-    "at": "2026-11-23T21:22:06.956497+00:00",
-    "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds (11:55z, 14:26z), and it was refused a third time"
-   },
-   {
-    "at": "2026-11-23T21:22:06.956497+00:00",
-    "corrected": true,
-    "problem": "text:focus item the-shared-checkout-runs-the-promotion-fix-origin-already-has was retired at 15:31z when its fix landed on origin (b0b05661f)"
-   },
-   {
-    "at": "2026-11-23T21:22:06.956497+00:00",
-    "corrected": false,
-    "problem": "triage:the-msc-chains-worktree-was-removed-while-it-depended-on-it"
-   },
-   {
-    "at": "2026-11-23T21:22:06.956497+00:00",
-    "corrected": true,
-    "problem": "text:059b3632e published that a six-month ladder prices the market's cheapest fix \"within 3.2%\" in 2023-07 to 2024-07"
-   },
-   {
-    "at": "2026-11-23T18:23:07.458521+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-23T18:23:07.458521+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-23T18:23:07.458521+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-23T18:23:07.458521+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-23T18:23:07.458521+00:00",
-    "corrected": false,
-    "problem": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)"
-   },
-   {
-    "at": "2026-11-23T18:23:07.458521+00:00",
-    "corrected": false,
-    "problem": "text:two declared long jobs and the book queued one behind another with nobody choosing the order"
-   },
-   {
-    "at": "2026-11-23T18:23:07.458521+00:00",
-    "corrected": false,
-    "problem": "text:the reg 6c re-landing (longjob-land-reg-6c-erroneous-gains-2) was refused at 01:25z, 3 seconds in, on a stale copy of simulation/run_phase2b.py"
-   },
-   {
-    "at": "2026-11-23T18:23:07.458521+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin: each was refused at promotion because origin had moved, and the retries left three merges that authored nothing (f68028b7f, 755536805, 965a59053)"
-   },
-   {
-    "at": "2026-11-23T18:23:07.458521+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it"
-   },
-   {
-    "at": "2026-11-23T18:23:07.458521+00:00",
-    "corrected": false,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer (773e2d9ba), so origin itself refused the next landing on that path"
-   },
-   {
-    "at": "2026-11-23T18:23:07.458521+00:00",
-    "corrected": false,
-    "problem": "text:the collections desk opened a debt journey for a household that had left (acc-syn-2016-005, closed june 2016) and offered it a prepayment meter by consent on 2016-10-26, at a premise the company no longer supplied (813c99cca)"
-   },
-   {
-    "at": "2026-11-23T18:23:07.458521+00:00",
-    "corrected": false,
-    "problem": "text:my 12:24z direction named msc's \"1,074-file selection\" as the gate's selection, and a worker designed, built and refuted a sharded gate against it (e554e8deb)"
-   },
-   {
-    "at": "2026-11-23T18:23:07.458521+00:00",
-    "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds (11:55z, 14:26z), and it was refused a third time"
-   },
-   {
-    "at": "2026-11-23T18:23:07.458521+00:00",
-    "corrected": false,
-    "problem": "text:focus item the-shared-checkout-runs-the-promotion-fix-origin-already-has was retired at 15:31z when its fix landed on origin (b0b05661f)"
-   },
-   {
-    "at": "2026-11-23T18:23:07.458521+00:00",
-    "corrected": false,
-    "problem": "triage:the-msc-chains-worktree-was-removed-while-it-depended-on-it"
-   },
-   {
-    "at": "2026-11-23T15:23:10.234952+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-23T15:23:10.234952+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-23T15:23:10.234952+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-23T15:23:10.234952+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-23T15:23:10.234952+00:00",
-    "corrected": false,
-    "problem": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)"
-   },
-   {
-    "at": "2026-11-23T15:23:10.234952+00:00",
-    "corrected": false,
-    "problem": "text:two declared long jobs and the book queued one behind another with nobody choosing the order"
-   },
-   {
-    "at": "2026-11-23T15:23:10.234952+00:00",
-    "corrected": false,
-    "problem": "text:the reg 6c re-landing (longjob-land-reg-6c-erroneous-gains-2) was refused at 01:25z, 3 seconds in, on a stale copy of simulation/run_phase2b.py"
-   },
-   {
-    "at": "2026-11-23T15:23:10.234952+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin: each was refused at promotion because origin had moved, and the retries left three merges that authored nothing (f68028b7f, 755536805, 965a59053)"
-   },
-   {
-    "at": "2026-11-23T15:23:10.234952+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while other gates ran beside it"
-   },
-   {
-    "at": "2026-11-23T15:23:10.234952+00:00",
-    "corrected": false,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer (773e2d9ba), so origin itself refused the next landing on that path"
-   },
-   {
-    "at": "2026-11-23T15:23:10.234952+00:00",
-    "corrected": false,
-    "problem": "text:the collections desk opened a debt journey for a household that had left (acc-syn-2016-005, closed june 2016) and offered it a prepayment meter by consent on 2016-10-26, at a premise the company no longer supplied (813c99cca)"
-   },
-   {
-    "at": "2026-11-23T15:23:10.234952+00:00",
-    "corrected": false,
-    "problem": "text:my 12:24z direction named msc's \"1,074-file selection\" as the gate's selection, and a worker designed, built and refuted a sharded gate against it (e554e8deb)"
-   },
-   {
-    "at": "2026-11-23T15:23:10.234952+00:00",
-    "corrected": false,
-    "problem": "text:the closed-account landing was relaunched at 14:35z unchanged after two refusals on the same three reds (11:55z, 14:26z), and it was refused a third time"
-   },
-   {
-    "at": "2026-11-23T12:24:47.251254+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-23T12:24:47.251254+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-23T12:24:47.251254+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-23T12:24:47.251254+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-23T12:24:47.251254+00:00",
-    "corrected": false,
-    "problem": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)"
-   },
-   {
-    "at": "2026-11-23T12:24:47.251254+00:00",
-    "corrected": false,
-    "problem": "text:two declared long jobs and the book queued one behind another with nobody choosing the order"
-   },
-   {
-    "at": "2026-11-23T12:24:47.251254+00:00",
-    "corrected": false,
-    "problem": "text:the reg 6c re-landing (longjob-land-reg-6c-erroneous-gains-2) was refused at 01:25z, 3 seconds in, on a stale copy of simulation/run_phase2b.py"
-   },
-   {
-    "at": "2026-11-23T12:24:47.251254+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin: each was refused at promotion because origin had moved, and the retries left three merges that authored nothing (f68028b7f, 755536805, 965a59053)"
-   },
-   {
-    "at": "2026-11-23T12:24:47.251254+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while the reg 6c and executor gates ran beside it, and it printed three test failures before it was killed"
-   },
-   {
-    "at": "2026-11-23T12:24:47.251254+00:00",
-    "corrected": false,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer (773e2d9ba), so origin itself refused the next landing on that path (the gas-only win)"
-   },
-   {
-    "at": "2026-11-23T12:24:47.251254+00:00",
-    "corrected": false,
-    "problem": "text:the collections desk opened a debt journey for a household that had left (acc-syn-2016-005, closed june 2016) and offered it a prepayment meter by consent on 2016-10-26, at a premise the company no longer supplied (813c99cca)"
-   },
-   {
-    "at": "2026-11-23T09:21:04.224063+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-23T09:21:04.224063+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-23T09:21:04.224063+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-23T09:21:04.224063+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-23T09:21:04.224063+00:00",
-    "corrected": false,
-    "problem": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)"
-   },
-   {
-    "at": "2026-11-23T09:21:04.224063+00:00",
-    "corrected": false,
-    "problem": "text:a won switch is never put on supply: on the 20 nov run 16 fresh acquisitions were won and 0 billed, because acquired_customers is not on the settlement roster (5ce811272)"
-   },
-   {
-    "at": "2026-11-23T09:21:04.224063+00:00",
-    "corrected": true,
-    "problem": "text:last stretch's first focus item was drawn at about 22:05z, and the lane recorded it as premise_not_yet_ripe on a date in the continuation's prose, though its premise (control_55555_66666.json) had existed since 15:33z"
-   },
-   {
-    "at": "2026-11-23T09:21:04.224063+00:00",
-    "corrected": false,
-    "problem": "text:two declared long jobs and the book queued one behind another with nobody choosing the order"
-   },
-   {
-    "at": "2026-11-23T09:21:04.224063+00:00",
-    "corrected": false,
-    "problem": "text:the reg 6c re-landing (longjob-land-reg-6c-erroneous-gains-2) was refused at 01:25z, 3 seconds in, on a stale copy of simulation/run_phase2b.py"
-   },
-   {
-    "at": "2026-11-23T09:21:04.224063+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin: each was refused at promotion because origin had moved, and the retries left three merges that authored nothing (f68028b7f, 755536805, 965a59053)"
-   },
-   {
-    "at": "2026-11-23T09:21:04.224063+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while the reg 6c and executor gates ran beside it, and it printed three test failures before it was killed"
-   },
-   {
-    "at": "2026-11-23T09:21:04.224063+00:00",
-    "corrected": false,
-    "problem": "text:7527a2e36 reached origin with test_collections_journey.py red on the live consent offer (773e2d9ba), so origin itself refused the next landing on that path (the gas-only win)"
-   },
-   {
-    "at": "2026-11-23T09:21:04.224063+00:00",
-    "corrected": false,
-    "problem": "text:the collections desk opened a debt journey for a household that had left (acc-syn-2016-005, closed june 2016) and offered it a prepayment meter by consent on 2016-10-26, at a premise the company no longer supplied (813c99cca)"
-   },
-   {
-    "at": "2026-11-23T06:20:08.484967+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-23T06:20:08.484967+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-23T06:20:08.484967+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-23T06:20:08.484967+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-23T06:20:08.484967+00:00",
-    "corrected": false,
-    "problem": "text:the book that every queued supplier grade reads has not been built for 30 hours (since 20 nov 15:39)"
-   },
-   {
-    "at": "2026-11-23T06:20:08.484967+00:00",
-    "corrected": false,
-    "problem": "text:a won switch is never put on supply: on the 20 nov run 16 fresh acquisitions were won and 0 billed, because acquired_customers is not on the settlement roster (5ce811272)"
-   },
-   {
-    "at": "2026-11-23T06:20:08.484967+00:00",
-    "corrected": false,
-    "problem": "text:last stretch's first focus item was drawn at about 22:05z, and the lane recorded it as premise_not_yet_ripe on a date in the continuation's prose, though its premise (control_55555_66666.json) had existed since 15:33z"
-   },
-   {
-    "at": "2026-11-23T06:20:08.484967+00:00",
-    "corrected": false,
-    "problem": "text:two declared long jobs and the book queued one behind another with nobody choosing the order"
-   },
-   {
-    "at": "2026-11-23T06:20:08.484967+00:00",
-    "corrected": false,
-    "problem": "text:the reg 6c re-landing (longjob-land-reg-6c-erroneous-gains-2) was refused at 01:25z, 3 seconds in, on a stale copy of simulation/run_phase2b.py"
-   },
-   {
-    "at": "2026-11-23T06:20:08.484967+00:00",
-    "corrected": false,
-    "problem": "text:the launch register recorded three executor landings as died (exit 2, 01:14z-01:20z), but their work reached origin: each was refused at promotion because origin had moved, and the retries left three merges that authored nothing (f68028b7f, 755536805, 965a59053)"
-   },
-   {
-    "at": "2026-11-23T06:20:08.484967+00:00",
-    "corrected": false,
-    "problem": "text:the msc replacement-win landing's gate timed out at 3600 s (land-msc-replacement-win, 04:55z to 05:56z) while the reg 6c and executor gates ran beside it, and it printed three test failures before it was killed"
    }
   ],
   "refused_own_records": [
@@ -3365,196 +1706,191 @@
    {
     "at": "2026-11-25T09:20:13.676616+00:00",
     "problems": []
-   },
-   {
-    "at": "2026-11-24T12:22:27.163489+00:00",
-    "problems": []
-   },
-   {
-    "at": "2026-11-24T09:20:14.594634+00:00",
-    "problems": []
-   },
-   {
-    "at": "2026-11-24T00:21:20.756428+00:00",
-    "problems": []
    }
   ],
-  "outstanding": 385,
-  "corrected": 49,
+  "outstanding": 138,
+  "corrected": 28,
   "correction_not_recorded": 0,
   "empty_means": ""
  },
  "what_next": {
   "focus": [
-   "the-admission-gate-counts-shared-pages-and-starves-every-run",
-   "rankq-refit-world-prediction-filed-before-launch",
-   "ep1-a4-regrade-on-the-fixed-dice-is-queued",
-   "production-memory-growth-is-attributed"
+   "fix0-2021-anchor-lands-with-its-anchor7-capture",
+   "why-the-book-cannot-scale-past-400-supply-points",
+   "g1-quoted-first-terms-graded-on-the-first-book-after-825c24de7",
+   "held-rows-expire-while-the-machine-is-paused",
+   "paired-comparisons-share-state-and-disturbance-as-a-class"
   ],
   "steer_checks": [
    {
     "by_class": {
      "lane_0": {
       "drawn": [
-       "a-won-gas-first-term-is-struck-at-a-quote",
-       "fix0-2021-anchor-refit-on-the-one-decision-capture",
+       "the-admission-gate-counts-shared-pages-and-starves-every-run",
+       "rankq-refit-world-prediction-filed-before-launch",
+       "ep1-a4-regrade-on-the-fixed-dice-is-queued",
        "production-memory-growth-is-attributed"
       ],
       "focus": [
-       "a-won-gas-first-term-is-struck-at-a-quote",
-       "fix0-2021-anchor-refit-on-the-one-decision-capture",
-       "the-rankq-regrade-launches-on-the-refit-fix-0-world",
+       "the-admission-gate-counts-shared-pages-and-starves-every-run",
+       "rankq-refit-world-prediction-filed-before-launch",
+       "ep1-a4-regrade-on-the-fixed-dice-is-queued",
        "production-memory-growth-is-attributed"
       ],
       "steered": true
      }
     },
     "drawn": [
-     "a-won-gas-first-term-is-struck-at-a-quote",
-     "fix0-2021-anchor-refit-on-the-one-decision-capture",
+     "the-admission-gate-counts-shared-pages-and-starves-every-run",
+     "rankq-refit-world-prediction-filed-before-launch",
+     "ep1-a4-regrade-on-the-fixed-dice-is-queued",
      "production-memory-growth-is-attributed"
     ],
     "focus": [
-     "a-won-gas-first-term-is-struck-at-a-quote",
-     "fix0-2021-anchor-refit-on-the-one-decision-capture",
-     "the-rankq-regrade-launches-on-the-refit-fix-0-world",
+     "the-admission-gate-counts-shared-pages-and-starves-every-run",
+     "rankq-refit-world-prediction-filed-before-launch",
+     "ep1-a4-regrade-on-the-fixed-dice-is-queued",
      "production-memory-growth-is-attributed"
     ],
-    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 2.9h since 2026-11-27T09:24:46.581303+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
+    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 63.0h since 2026-11-27T12:20:18.307630+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
     "steered": true,
-    "window": "this stretch only -- the 2.9h since 2026-11-27T09:24:46.581303+00:00"
+    "window": "this stretch only -- the 63.0h since 2026-11-27T12:20:18.307630+00:00"
    },
    {
     "by_class": {
      "lane_0": {
       "drawn": [
-       "fix0-2021-anchor-refit-on-the-one-decision-capture",
-       "grade-the-final-bill-ask-on-the-first-book-after-b4ba8cb4f"
+       "the-admission-gate-counts-shared-pages-and-starves-every-run",
+       "rankq-refit-world-prediction-filed-before-launch",
+       "ep1-a4-regrade-on-the-fixed-dice-is-queued",
+       "production-memory-growth-is-attributed"
       ],
       "focus": [
-       "fix0-2021-anchor-refit-on-the-one-decision-capture",
-       "a-won-gas-first-term-is-struck-at-a-quote",
-       "grade-the-final-bill-ask-on-the-first-book-after-b4ba8cb4f",
-       "k8-covers-world-models-one-leg-test"
+       "the-admission-gate-counts-shared-pages-and-starves-every-run",
+       "rankq-refit-world-prediction-filed-before-launch",
+       "ep1-a4-regrade-on-the-fixed-dice-is-queued",
+       "production-memory-growth-is-attributed"
       ],
       "steered": true
      }
     },
     "drawn": [
-     "fix0-2021-anchor-refit-on-the-one-decision-capture",
-     "grade-the-final-bill-ask-on-the-first-book-after-b4ba8cb4f"
+     "the-admission-gate-counts-shared-pages-and-starves-every-run",
+     "rankq-refit-world-prediction-filed-before-launch",
+     "ep1-a4-regrade-on-the-fixed-dice-is-queued",
+     "production-memory-growth-is-attributed"
     ],
     "focus": [
-     "fix0-2021-anchor-refit-on-the-one-decision-capture",
-     "a-won-gas-first-term-is-struck-at-a-quote",
-     "grade-the-final-bill-ask-on-the-first-book-after-b4ba8cb4f",
-     "k8-covers-world-models-one-leg-test"
+     "the-admission-gate-counts-shared-pages-and-starves-every-run",
+     "rankq-refit-world-prediction-filed-before-launch",
+     "ep1-a4-regrade-on-the-fixed-dice-is-queued",
+     "production-memory-growth-is-attributed"
     ],
-    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 3.0h since 2026-11-27T06:22:29.821746+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
+    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 60.0h since 2026-11-27T12:20:18.307630+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
     "steered": true,
-    "window": "this stretch only -- the 3.0h since 2026-11-27T06:22:29.821746+00:00"
+    "window": "this stretch only -- the 60.0h since 2026-11-27T12:20:18.307630+00:00"
    },
    {
     "by_class": {
      "lane_0": {
       "drawn": [
-       "one-home-one-departure-decision-across-two-fuels",
-       "the-601887d76a-book-publishes-its-figures-not-only-its-banner",
-       "s2-grade-the-cap-hold-deletion-as-an-arm-on-s1s-seeds",
-       "k8-covers-world-models-one-leg-test",
-       "the-forward-world-has-bands-for-gas"
+       "the-admission-gate-counts-shared-pages-and-starves-every-run",
+       "rankq-refit-world-prediction-filed-before-launch",
+       "ep1-a4-regrade-on-the-fixed-dice-is-queued",
+       "production-memory-growth-is-attributed"
       ],
       "focus": [
-       "one-home-one-departure-decision-across-two-fuels",
-       "the-601887d76a-book-publishes-its-figures-not-only-its-banner",
-       "s2-grade-the-cap-hold-deletion-as-an-arm-on-s1s-seeds",
-       "k8-covers-world-models-one-leg-test",
-       "the-forward-world-has-bands-for-gas"
+       "the-admission-gate-counts-shared-pages-and-starves-every-run",
+       "rankq-refit-world-prediction-filed-before-launch",
+       "ep1-a4-regrade-on-the-fixed-dice-is-queued",
+       "production-memory-growth-is-attributed"
       ],
       "steered": true
      }
     },
     "drawn": [
-     "one-home-one-departure-decision-across-two-fuels",
-     "the-601887d76a-book-publishes-its-figures-not-only-its-banner",
-     "s2-grade-the-cap-hold-deletion-as-an-arm-on-s1s-seeds",
-     "k8-covers-world-models-one-leg-test",
-     "the-forward-world-has-bands-for-gas"
+     "the-admission-gate-counts-shared-pages-and-starves-every-run",
+     "rankq-refit-world-prediction-filed-before-launch",
+     "ep1-a4-regrade-on-the-fixed-dice-is-queued",
+     "production-memory-growth-is-attributed"
     ],
     "focus": [
-     "one-home-one-departure-decision-across-two-fuels",
-     "the-601887d76a-book-publishes-its-figures-not-only-its-banner",
-     "s2-grade-the-cap-hold-deletion-as-an-arm-on-s1s-seeds",
-     "k8-covers-world-models-one-leg-test",
-     "the-forward-world-has-bands-for-gas"
+     "the-admission-gate-counts-shared-pages-and-starves-every-run",
+     "rankq-refit-world-prediction-filed-before-launch",
+     "ep1-a4-regrade-on-the-fixed-dice-is-queued",
+     "production-memory-growth-is-attributed"
     ],
-    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 3.0h since 2026-11-27T03:21:46.807465+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
+    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 57.1h since 2026-11-27T12:20:18.307630+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
     "steered": true,
-    "window": "this stretch only -- the 3.0h since 2026-11-27T03:21:46.807465+00:00"
+    "window": "this stretch only -- the 57.1h since 2026-11-27T12:20:18.307630+00:00"
    },
    {
     "by_class": {
      "lane_0": {
       "drawn": [
-       "launch-the-fix-0-capture-so-the-refit-continuation-releases",
-       "s1-r1-to-r5-are-graded-on-the-76f894811d-book",
-       "the-2100f84f85-book-publishes-and-the-final-bill-ask-is-graded-on-it"
+       "the-admission-gate-counts-shared-pages-and-starves-every-run",
+       "rankq-refit-world-prediction-filed-before-launch",
+       "ep1-a4-regrade-on-the-fixed-dice-is-queued",
+       "production-memory-growth-is-attributed"
       ],
       "focus": [
-       "launch-the-fix-0-capture-so-the-refit-continuation-releases",
-       "s1-r1-to-r5-are-graded-on-the-76f894811d-book",
-       "the-2100f84f85-book-publishes-and-the-final-bill-ask-is-graded-on-it",
-       "the-director-commitments-due-2-dec-are-queued-and-built"
+       "the-admission-gate-counts-shared-pages-and-starves-every-run",
+       "rankq-refit-world-prediction-filed-before-launch",
+       "ep1-a4-regrade-on-the-fixed-dice-is-queued",
+       "production-memory-growth-is-attributed"
       ],
       "steered": true
      }
     },
     "drawn": [
-     "launch-the-fix-0-capture-so-the-refit-continuation-releases",
-     "s1-r1-to-r5-are-graded-on-the-76f894811d-book",
-     "the-2100f84f85-book-publishes-and-the-final-bill-ask-is-graded-on-it"
+     "the-admission-gate-counts-shared-pages-and-starves-every-run",
+     "rankq-refit-world-prediction-filed-before-launch",
+     "ep1-a4-regrade-on-the-fixed-dice-is-queued",
+     "production-memory-growth-is-attributed"
     ],
     "focus": [
-     "launch-the-fix-0-capture-so-the-refit-continuation-releases",
-     "s1-r1-to-r5-are-graded-on-the-76f894811d-book",
-     "the-2100f84f85-book-publishes-and-the-final-bill-ask-is-graded-on-it",
-     "the-director-commitments-due-2-dec-are-queued-and-built"
+     "the-admission-gate-counts-shared-pages-and-starves-every-run",
+     "rankq-refit-world-prediction-filed-before-launch",
+     "ep1-a4-regrade-on-the-fixed-dice-is-queued",
+     "production-memory-growth-is-attributed"
     ],
-    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 3.0h since 2026-11-27T00:21:28.322397+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
+    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 54.0h since 2026-11-27T12:20:18.307630+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
     "steered": true,
-    "window": "this stretch only -- the 3.0h since 2026-11-27T00:21:28.322397+00:00"
+    "window": "this stretch only -- the 54.0h since 2026-11-27T12:20:18.307630+00:00"
    },
    {
     "by_class": {
      "lane_0": {
       "drawn": [
-       "launch-the-fix-0-capture-so-the-refit-continuation-releases",
-       "s1-r1-to-r5-are-graded-on-the-76f894811d-book",
-       "the-2100f84f85-book-publishes-and-the-final-bill-ask-is-graded-on-it"
+       "the-admission-gate-counts-shared-pages-and-starves-every-run",
+       "rankq-refit-world-prediction-filed-before-launch",
+       "ep1-a4-regrade-on-the-fixed-dice-is-queued",
+       "production-memory-growth-is-attributed"
       ],
       "focus": [
-       "launch-the-fix-0-capture-so-the-refit-continuation-releases",
-       "s1-r1-to-r5-are-graded-on-the-76f894811d-book",
-       "the-2100f84f85-book-publishes-and-the-final-bill-ask-is-graded-on-it",
-       "the-director-commitments-due-2-dec-are-queued-and-built"
+       "the-admission-gate-counts-shared-pages-and-starves-every-run",
+       "rankq-refit-world-prediction-filed-before-launch",
+       "ep1-a4-regrade-on-the-fixed-dice-is-queued",
+       "production-memory-growth-is-attributed"
       ],
       "steered": true
      }
     },
     "drawn": [
-     "launch-the-fix-0-capture-so-the-refit-continuation-releases",
-     "s1-r1-to-r5-are-graded-on-the-76f894811d-book",
-     "the-2100f84f85-book-publishes-and-the-final-bill-ask-is-graded-on-it"
+     "the-admission-gate-counts-shared-pages-and-starves-every-run",
+     "rankq-refit-world-prediction-filed-before-launch",
+     "ep1-a4-regrade-on-the-fixed-dice-is-queued",
+     "production-memory-growth-is-attributed"
     ],
     "focus": [
-     "launch-the-fix-0-capture-so-the-refit-continuation-releases",
-     "s1-r1-to-r5-are-graded-on-the-76f894811d-book",
-     "the-2100f84f85-book-publishes-and-the-final-bill-ask-is-graded-on-it",
-     "the-director-commitments-due-2-dec-are-queued-and-built"
+     "the-admission-gate-counts-shared-pages-and-starves-every-run",
+     "rankq-refit-world-prediction-filed-before-launch",
+     "ep1-a4-regrade-on-the-fixed-dice-is-queued",
+     "production-memory-growth-is-attributed"
     ],
-    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 3.0h since 2026-11-27T00:21:28.322397+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
+    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 51.0h since 2026-11-27T12:20:18.307630+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
     "steered": true,
-    "window": "this stretch only -- the 3.0h since 2026-11-27T00:21:28.322397+00:00"
+    "window": "this stretch only -- the 51.0h since 2026-11-27T12:20:18.307630+00:00"
    }
   ],
   "steered_recently": true,
@@ -3564,13 +1900,12 @@
   "available": true,
   "population": 199,
   "chained": 197,
-  "minted": 74,
-  "unminted": 123,
+  "minted": 75,
+  "unminted": 122,
   "unminted_by_kind": {
    "alarm": 1,
    "directive": 2,
    "finding": 107,
-   "reference": 1,
    "unknown": 12
   },
   "unresolved": [],
@@ -3651,7 +1986,7 @@
    }
   ],
   "by_epoch": {
-   "2": 17,
+   "2": 18,
    "3": 24,
    "4": 33
   },
@@ -3686,6 +2021,7 @@
     "SEAT_FINDING_A_HEAT_PUMP_HOMES_GAS_SETTLES_FLAT_FOREVER_AND_ITS_HEAT_REACHES_NO_METER_2026-11-27.md",
     "SEAT_FINDING_A_LEGACY_HOME_IS_HANDED_ITS_DRAWN_BAND_AS_ITS_EAC_AND_THE_EPC_MULTIPLIER_ADDS_A_SIXTH_ON_TOP_2026-10-16.md",
     "SEAT_FINDING_A_NEWLY_ROLLED_HOUSEHOLD_SPIKES_FOR_SIX_WEEKS_AND_THE_NINE_ARE_NOT_NEWLY_ROLLED_2026-10-02.md",
+    "SEAT_FINDING_A_QUOTED_FIRST_TERM_IS_REPRICED_ABOVE_ITS_QUOTE_BY_THE_RENEWAL_CHAIN_2026-11-27.md",
     "SEAT_FINDING_A_WON_FIRST_TERM_IS_CONTRACTED_ON_A_STRIKE_IT_WAS_NOT_QUOTED_2026-11-24.md",
     "SEAT_FINDING_A_WON_GAS_FIRST_TERM_IS_CONTRACTED_ON_A_STRIKE_NOBODY_QUOTED_2026-11-27.md",
     "SEAT_FINDING_B8_NO_RETENTION_DESK_HOLDS_ANYONE_OUT_IN_THE_STANDING_RUN_AND_THE_BOOK_NOW_SAYS_SO_PER_DESK_AND_YEAR_2026-11-21.md",
@@ -3765,24 +2101,6 @@
    "ref": "HEAD",
    "points": [
     {
-     "date": "2026-11-20",
-     "commit": "5d9d09693",
-     "population": 157,
-     "chained": 154,
-     "minted": 56,
-     "unminted": 98,
-     "unread": 54
-    },
-    {
-     "date": "2026-11-21",
-     "commit": "f80fe3951",
-     "population": 162,
-     "chained": 159,
-     "minted": 57,
-     "unminted": 102,
-     "unread": 55
-    },
-    {
      "date": "2026-11-22",
      "commit": "2b03d62b6",
      "population": 166,
@@ -3829,12 +2147,30 @@
     },
     {
      "date": "2026-11-27",
-     "commit": "9176b1c0b",
-     "population": 199,
-     "chained": 197,
-     "minted": 74,
+     "commit": "825c24de7",
+     "population": 200,
+     "chained": 198,
+     "minted": 75,
      "unminted": 123,
-     "unread": 73
+     "unread": 74
+    },
+    {
+     "date": "2026-11-28",
+     "commit": "825c24de7",
+     "population": 200,
+     "chained": 198,
+     "minted": 75,
+     "unminted": 123,
+     "unread": 74
+    },
+    {
+     "date": "2026-11-29",
+     "commit": "4456eac70",
+     "population": 200,
+     "chained": 198,
+     "minted": 75,
+     "unminted": 123,
+     "unread": 74
     }
    ]
   },

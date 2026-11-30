@@ -850,3 +850,10 @@ items:
     first_seen: "2026-11-23"
     fate: accept
     reason: "Triaged 2026-11-25 by the delivery seat. The chain it served is finished: A landed as 567288c03 and B as f70757dc9 (merged by 3a8ebc552), and neither depended on the removed tree. The pattern that replaced long-held trees (a patch, applied to a fresh origin worktree when the landing fires) is already accepted as a-long-held-landing-tree-is-never-refreshed-before-it-is-armed. The removal cost a re-cut and no data. Reopen as a fix if a live landing loses its tree again."
+  # 2026-11-30 03:2xZ orientation: the unchanged-relaunch row given its one fate on its 30 Nov line.
+  - id: a-refused-landing-is-relaunched-unchanged
+    problem: "The closed-account landing was relaunched at 14:35Z on 23 Nov with nothing changed, after two refusals on the same three reds, and it was refused a third time."
+    match: ["The closed-account landing was relaunched at 14:35Z unchanged"]
+    first_seen: "2026-11-23"
+    fate: accept
+    reason: "Triaged 2026-11-30 by the delivery seat. In the six orientations since (24 Nov to 30 Nov), no landing was relaunched unchanged. Every DIED landing in that window was read, and each was either a correct refusal or a duplicate of work already at HEAD: 1795745193 (message gate), 1795757192 and 1795759922 (paths already at HEAD), 1795772382 (gate timeout, refused ungated), 1795777832 (anchor patch held back from promotion), and 1795784385 (a NEXT: trailer refusal, relanded 20 s later as 8aa9a5df4). The seven earlier DIED landings, from before 23 Nov, are left unread: their subjects are on origin, or were superseded by the landings listed above. Reopen as a fix if one landing is relaunched with the same tree after two refusals on the same reds."

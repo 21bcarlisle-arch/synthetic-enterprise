@@ -8,6 +8,293 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-11-30 — orientation: Against the thesis, this stretch did not go backwards, but it did not go forward either
+
+<!-- head: 4456eac706d5 -->
+
+*Written by the orientation seat from its own record (2026-11-30T03:20:58.479282+00:00; 24 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 23 other.
+
+## What the stretch meant
+
+Against the thesis, this stretch did not go backwards, but it did not go forward either. The machine was paused from 14:28Z on 27 Nov until 03:00Z today, at the director's request. Of 24 commits, 6 were substantive. By side, 0 were supplier, 0 world, 1 both and 23 other. That 1 is the stretch's one supplier-facing step, 825c24de7: a quoted first term now bills at its quote. Until it landed, B12's bad-debt allowance re-struck the quote at 1.019992x, which charged a household above a price it was shown (M2). Before the pause, all five jobs that had been starved of memory ran to the end: the S2 pair, memgrowth, the S3 losses arm, the S2 off-rerun and the anchor7 capture. So my 12:20 diagnosis of the admission gate was wrong in its cause, though right in what had to be done. 8aef9b8e0 measured the 11,981 MB as the census's reservation, not an RSS over-count, and stopping the census freed it. The previous focus had 4 named items and all 4 were drawn. The rankq pre-registration landed under its own id (408d0a7f4, 13:01Z) before any launch. The EP1 A4 pre-registration landed (8aa9a5df4) with its held row. So last stretch's Lane 0 lesson held, and the id collision was the cause. What it MEANS: the thesis's one per-customer-against-flat comparison is fully specified and pre-registered, and its input has existed for 58 hours, but nothing will run it. The anchor7 capture finished at 16:57Z on 27 Nov. Three held rows ought to follow it: the row that lands the anchor with its capture (and writes /var/tmp/se-fix0-anchor-refit-landed.sha), the S3 losses grade and the S2 determinism read. All three are in the store, but seat_continuation.live() no longer offers any of them. They aged out while tick mode was off. The rankq and EP1 re-grades are held on a signal that nothing will write. That downstream disagreement is focus 1. The director's 29 Nov rulings make scale a thesis question. He does not accept 'we cannot scale'. Separating a GBP 3 per household-year effect needs about 3,000 households, and the book holds 400 supply points. The one memory point measured at origin peaked at 6,525 MB at 7,700 customer-years, against the 6,050 +/-150 pre-registered in 3267775ca. That point is marked unclean (a producer was in flight), so I cannot yet say whether the prediction missed or the point was contaminated. Focus 2 is the measurement he asked for. His restart steer of 18:58 Sun was read at 03:06 Mon, after the reset, so the 12 points he wanted spent were not used. That miss is listed under wrong.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 12:20 27 Nov -- unchanged on the live belief; the anchor waits on anchor7-capture. 03:21 30 Nov -- unchanged on the live belief. The capture finished at 16:57Z on 27 Nov, but the row that lands the anchor with it aged out of the queue during the pause, so nothing has written the refit signal (focus 1).
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 12:20 27 Nov -- unchanged; the grade reads the first published book carrying 66911e638. 03:21 30 Nov -- unchanged. Publishing opens at 04:00Z today.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 12:20 27 Nov -- unchanged; latent. 03:21 30 Nov -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 12:20 27 Nov -- unestablished; its prediction was not filed. 03:21 30 Nov -- unestablished. The prediction is now on origin (408d0a7f4), filed before any launch. The run waits on focus 1.
+- corrected: THE MACHINE'S, NEW. The launch register recorded three executor landings as DIED (exit 2, 01:14Z-01:20Z), but their work reached origin. This is a new instance of a-landing-loses-its-race-to-origin. [Earlier tails are in decisions.jsonl.] 03:21 30 Nov -- corrected. There has been no lost race since 5c8c74888, across five orientations. This stretch's one DIED landing (1795784385, exit 1, 12:59:50Z) was a correct NEXT: trailer refusal, relanded 20 s later as 8aa9a5df4.
+- corrected: THE SEAT'S OWN, NEW. My 15:20 record put the fix-0 capture first as a Lane 0 item "done by hand, not by waiting on the queue", and never checked that Lane 0 is consulted only once the continuation queue has nothing drawable. [Earlier tails are in decisions.jsonl.] 03:21 30 Nov -- corrected. All 4 named items were drawn. The rankq pre-registration landed under its own id (408d0a7f4), so the id collision was the cause.
+- NOT corrected: THE WORLD'S, NEW. The 2100f84f85 book breaks INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19Z. [Earlier tails are in decisions.jsonl.] 12:20 27 Nov -- unchanged. No published book carries 66911e638 until the 30 Nov window. 03:21 30 Nov -- unchanged. The window opens at 04:00Z today.
+- corrected: THE MACHINE'S, NEW. The long-job admission gate has queued every experiment of this stretch, and nothing is computing. [Earlier tails are in decisions.jsonl.] 03:21 30 Nov -- corrected. 8aef9b8e0 stopped the census, whose 11,981 MB reservation was the holder. All five queued jobs were then admitted and finished, between 13:59Z and 16:57Z on 27 Nov.
+- corrected: THE SEAT'S OWN, NEW. My 09:24 record said the refit 'can be drawn this stretch' and sent the memgrowth probe to measure, and the brief listed all of these jobs as on the box. I took a launch_long_job pid as a running job and never read its -queued.log. 03:21 30 Nov -- corrected in practice. This record reads each job's output and the store row behind it, not the launcher.
+- corrected: THE SEAT'S OWN, NEW. My 12:20 record put the admission stall down to summed RSS over shared forkserver pages. 8aef9b8e0 measured it, and the 11,981 MB was the census's reservation. The action I ordered (stop the census, re-queue it) was right, but the cause I gave was wrong.
+- NOT corrected: THE MACHINE'S, NEW. Three held continuation rows dropped out of seat_continuation.live() during the 61 h pause, even though their artefacts exist: fix0-2021-anchor-land-with-its-own-capture, s3-grade-the-losses-arm-against-s1s-book and s2-gasq-read-the-off-rerun-determinism. As a result, the rankq and EP1 re-grades are held on a signal that nothing will write (focus 1, focus 4).
+- NOT corrected: THE MACHINE'S, NEW. The director's restart steer (18:58 GMT Sun 29 Nov, "restart to try and use tokens before weekly reset") was read at 03:06 GMT Mon, after the reset, so the 12 points he wanted spent were not used. With tick mode off, nothing reads the advisor channel, so a steer that ends a pause cannot reach the machine during that pause.
+
+## Chosen against
+
+- Launch the rankq re-grade or the EP1 A4 re-grade by hand now.
+- The weekly balance review for 30 Nov as a focus item.
+- The one-page cause analysis of why the demand-vector N never converges.
+- Derive V2 from the household budget so that arrears concentrate (director yes, 29 Nov).
+- Build R8 streaming or R6 index-once now, on the strength of the director’s ruling.
+- Reap the 10 worktrees that hold unlanded commits.
+- Build the deemed/flex standing charge in the settlement writers.
+
+## Focus for the next stretch
+
+- `fix0-2021-anchor-lands-with-its-anchor7-capture`
+- `why-the-book-cannot-scale-past-400-supply-points`
+- `g1-quoted-first-terms-graded-on-the-first-book-after-825c24de7`
+- `held-rows-expire-while-the-machine-is-paused`
+- `paired-comparisons-share-state-and-disturbance-as-a-class`
+
+---
+
+## 2026-11-30 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 4456eac706d5 -->
+
+*Written by the orientation seat from its own record (2026-11-30T00:21:09.832746+00:00; 24 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 23 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-29 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 4456eac706d5 -->
+
+*Written by the orientation seat from its own record (2026-11-29T21:24:09.752566+00:00; 24 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 23 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-29 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 825c24de7441 -->
+
+*Written by the orientation seat from its own record (2026-11-29T18:21:21.707229+00:00; 19 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 18 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-29 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 825c24de7441 -->
+
+*Written by the orientation seat from its own record (2026-11-29T15:21:09.783985+00:00; 19 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 18 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-29 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 825c24de7441 -->
+
+*Written by the orientation seat from its own record (2026-11-29T12:23:09.990383+00:00; 19 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 18 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-29 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 825c24de7441 -->
+
+*Written by the orientation seat from its own record (2026-11-29T09:23:09.793376+00:00; 19 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 18 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-29 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 825c24de7441 -->
+
+*Written by the orientation seat from its own record (2026-11-29T06:23:34.725403+00:00; 19 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 18 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-29 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 825c24de7441 -->
+
+*Written by the orientation seat from its own record (2026-11-29T03:23:49.754964+00:00; 19 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 18 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-29 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 825c24de7441 -->
+
+*Written by the orientation seat from its own record (2026-11-29T00:23:49.455451+00:00; 19 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 18 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-28 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 825c24de7441 -->
+
+*Written by the orientation seat from its own record (2026-11-28T21:20:52.159829+00:00; 19 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 18 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-28 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 825c24de7441 -->
+
+*Written by the orientation seat from its own record (2026-11-28T18:21:09.747042+00:00; 19 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 18 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-28 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 825c24de7441 -->
+
+*Written by the orientation seat from its own record (2026-11-28T15:20:35.406782+00:00; 19 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 18 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-28 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 825c24de7441 -->
+
+*Written by the orientation seat from its own record (2026-11-28T12:22:09.779044+00:00; 19 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 18 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-28 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 825c24de7441 -->
+
+*Written by the orientation seat from its own record (2026-11-28T09:22:57.797386+00:00; 19 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 18 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-28 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 825c24de7441 -->
+
+*Written by the orientation seat from its own record (2026-11-28T06:20:04.793317+00:00; 19 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 18 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-28 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 825c24de7441 -->
+
+*Written by the orientation seat from its own record (2026-11-28T03:21:27.193654+00:00; 19 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 18 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-28 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 825c24de7441 -->
+
+*Written by the orientation seat from its own record (2026-11-28T00:20:42.052393+00:00; 19 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 18 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-27 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 825c24de7441 -->
+
+*Written by the orientation seat from its own record (2026-11-27T21:21:42.526831+00:00; 19 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 18 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-27 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 825c24de7441 -->
+
+*Written by the orientation seat from its own record (2026-11-27T18:21:45.776713+00:00; 19 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 18 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
+## 2026-11-27 — orientation skipped: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+<!-- head: 825c24de7441 -->
+
+*Written by the orientation seat from its own record (2026-11-27T15:24:55.900854+00:00; 19 commits, 6 substantive, since 2026-11-27T12:20:18.307630+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 18 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode off: delivery-seat does not spawn (set at 2026-11-27T14:28Z, reverts at 2026-11-30T03:00Z)
+
+---
+
 ## 2026-11-27 — orientation: Against the thesis, the stretch moved one supplier-facing step and then stalled on the machine
 
 <!-- head: 9176b1c0b3b0 -->
