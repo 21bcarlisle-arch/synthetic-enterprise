@@ -293,3 +293,47 @@ def test_CHOOSING_REJECTS_NEAR_DUPLICATES_and_keeps_the_tails():
     gaps = [np.min(np.sum((picked - p) ** 2, axis=1)[np.arange(len(picked)) != i])
             for i, p in enumerate(picked)]
     assert min(gaps) > 0.0, "two chosen cases occupy the same point in the output space"
+
+
+def test_THE_PUBLISHED_N_COUNTS_CANDIDATES_and_the_carrying_count_cannot_pass_the_fit_rows(monkeypatch):
+    """THE YARDSTICK DEFECT (why_the_demand_vector_n_never_converges_2026-11-30, cause 1). A rung's
+    k is the candidates OFFERED to an NNLS fit, and NNLS gives positive weight to at most as many
+    cases as it has rows: FIT_GRID * (axes + FIT_SLICES) + 1 per stratum. The 480k Ns of 15,030 to
+    25,028 were therefore mostly zero-weight candidates, and the saved curves could not show it
+    because they kept only the worst KS.
+
+    KEYED TO THE PROPERTY, not to 2,281: the fit is shrunk so the cap is small, and the rung offers
+    more candidates than the cap in EVERY stratum -- asserted first, or a bound that never binds
+    would pass vacuously. Then every stratum's carrying count must sit at or under the cap the
+    module itself reports, and the effective size can never exceed the carrying count."""
+    monkeypatch.setattr(dvc, "FIT_GRID", 2)
+    monkeypatch.setattr(dvc, "FIT_SLICES", 1)
+    values = _grid(n=1200, seed=5)
+    fuel = np.where(np.arange(len(values)) % 3 == 0, "elec", "gas")
+    pop = {"values": values, "fuel": fuel}
+    cap = dvc.carrying_cap(len(dvc.AXES))
+
+    _n, curve = dvc.smallest_n_chosen(pop, dvc.AXES, ns=(120,), tolerance=0.0)
+    (row,) = curve.values()
+
+    assert row["carrying_cap_per_stratum"] == cap
+    offered = {f: int(((fuel[dvc.choose_for_difference(values, 120, fuel=fuel)]) == f).sum())
+               for f in ("elec", "gas")}
+    assert all(k > cap for k in offered.values()), (
+        f"the rung offered {offered} against a cap of {cap}: the bound cannot bind, so this "
+        "control would pass whatever the carrying count was")
+    assert set(row["carrying_weight_by_stratum"]) == {"elec", "gas"}
+    for f, carried in row["carrying_weight_by_stratum"].items():
+        assert 0 < carried <= cap, (
+            f"stratum {f} reports {carried} cases carrying weight against an NNLS cap of {cap}: the "
+            "count is reading candidates offered, not cases the fit weighted")
+        assert row["effective_size_by_stratum"][f] <= carried + 1e-9
+    assert row["carrying_weight"] == sum(row["carrying_weight_by_stratum"].values())
+    assert row["effective_size"] <= row["carrying_weight"] + 1e-9
+    assert row["candidates_offered"] > row["carrying_weight"]
+
+
+def test_THE_EFFECTIVE_SIZE_IS_KISH_and_equals_the_count_only_when_weights_are_equal():
+    assert dvc.effective_size([0.25] * 4) == pytest.approx(4.0)
+    assert dvc.effective_size([0.7, 0.1, 0.1, 0.1, 0.0]) == pytest.approx(1.0 / 0.52)
+    assert dvc.effective_size([0.0, 0.0]) == 0.0
