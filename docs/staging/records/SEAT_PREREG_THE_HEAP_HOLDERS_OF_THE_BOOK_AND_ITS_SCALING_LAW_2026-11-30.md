@@ -73,3 +73,47 @@ re-run is the next long job once the traced pair frees the memory.
   than 12.5 h of wall clock on a shared box. A re-run must trace fewer frames or sample a shorter window,
   or it must declare a realistic duration (at least 15 h) so the runner can plan round it. The 7,700
   re-grade above is still owed.
+
+## Re-design, 30 Nov 23:20Z, filed before any truncated point runs
+
+The full-window traced method did not return at 1,000 or 2,000 cy, and a full-window 200 cy point
+does not fit beside the anchor15 arms. At 23:10Z the arms held 8.5 GB, about 10.4 GB was available,
+and the runner expected 2.6 GB more growth from the arms. The 1,000 traced point peaked at 8.7 GB.
+So holder *identity* and holder *size* are split:
+
+- **Names the holders (now, beside the arms):** `--budgets 200 --heap --heap-frames 8 --end-year
+  2017`. Two settled years at a 200 cy budget, 8 frames instead of 16. Which lines allocate does not
+  depend on the window; how much they hold does. The tool gains `--end-year` and `--heap-frames` for
+  this.
+- **Sizes them (after the arms exit and after the next book launches, one at a time):** the same at
+  `--end-year 2019`, then full-window 400 and 800 cy untraced. These give the slope in years and in
+  customer-years.
+
+Predictions for the 2017 point, made before it runs:
+
+5. It returns within 90 min. If it does not, the tracer, not the window, is the cost, and the next
+   step is `--heap-frames 4`.
+6. P1 restated for a short window: the largest repo-keyed holder is a per-premise half-hourly
+   series, in `simulation/` settlement or the fabric-trace path. It takes 25% or more of the traced
+   peak. The share is smaller than P1's 40% because the fixed import and market-data heap is a
+   larger fraction of a two-year run.
+7. Market and world data loaded once (prices, weather, curves) is among the top three. It is
+   **necessary**, and it is flat in book size. If it is the largest holder, the book's cost is not
+   in the book, and R6 (index once) is the lever, not R8 (stream).
+
+## Prediction 8, 30 Nov 23:35Z, from arithmetic and before the 2017 point runs
+
+`FabricDemandSeries` (`simulation/fabric_demand_path.py:265`) holds three `dict[date ->
+list[48 floats]]` series per fabric-eligible premise, for the whole window. Sized with
+`sys.getsizeof` at real dimensions (365 days x 48), one series-year with distinct floats is
+0.596 MB. The PV series is all `0.0` for a premise without PV, and `0.0` is a shared object, so it is
+0.183 MB. Electricity plus gas, with PV shared at zero, is **1.37 MB per premise-year**. The unmeasured
+founders slope in the 7 Oct finding is 1.35 MB per settled customer-year. The same three series as
+`float32` arrays would be 0.20 MB per premise-year.
+
+8. The top repo-keyed holder at the 2017 point is the list construction inside
+   `build_fabric_series` / `build_fabric_series_for_site`, or the unpickling of its results in
+   `simulation/fork_map.py`. Its traced bytes are 1.2 to 1.6 MB per fabric-eligible premise per
+   window-year. If this holds, the holder is **accidental in its representation, not in its
+   content**: settlement needs the half-hours, but not as boxed Python floats. That is R6's cost
+   class: build once into compact arrays. It is not R8's.

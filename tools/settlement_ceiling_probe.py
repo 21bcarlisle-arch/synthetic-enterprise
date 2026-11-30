@@ -91,11 +91,19 @@ USAGE
     python3 -m tools.settlement_ceiling_probe --budgets 1200 2000 2800
     python3 -m tools.settlement_ceiling_probe --run-point 1200 --out FILE   # the child protocol
     python3 -m tools.settlement_ceiling_probe --budgets 1500 3000 --heap      # name the holders
+    python3 -m tools.settlement_ceiling_probe --budgets 200 --heap --heap-frames 8 --end-year 2017
 
 `--heap` runs each child under `tracemalloc` and writes the largest holders at the traced peak,
 keyed by the innermost frame in this repo. It answers WHAT holds the memory, which RSS cannot.
 Its wall clock and RSS are inflated by the tracing itself and are not comparable with an
 untraced point; the traced bytes are the child's own and a co-resident producer cannot reach them.
+
+`--end-year` truncates the window the way `run_annual_report --end-year` does. It exists because
+the full-window traced points at 1,000 and 2,000 cy were stopped unreturned at 8 h and 12.5 h
+(30 Nov): 16-frame tracing of a whole window costs more wall clock than the box can give beside a
+producer. WHICH lines hold the memory does not depend on the window; HOW MUCH they hold does, so a
+truncated point names holders and a full-window point sizes them. `--heap-frames` trades how far
+the key can step out of library code for tracing cost (each kept frame is paid per allocation).
 """
 from __future__ import annotations
 
@@ -169,12 +177,12 @@ def _holders(snapshot, top: int = HEAP_TOP) -> dict:
     }
 
 
-def _start_heap_sampler():
+def _start_heap_sampler(nframes: int = HEAP_NFRAMES):
     """Start tracemalloc and a thread that keeps the holders at the traced peak."""
     import threading
     import tracemalloc
 
-    tracemalloc.start(HEAP_NFRAMES)
+    tracemalloc.start(nframes)
     state = {"snap_mb": 0.0, "holders": None, "at_s": None, "snapshots": 0}
     stop = threading.Event()
     t0 = time.monotonic()
@@ -202,14 +210,15 @@ def _start_heap_sampler():
             "holders_snapshot_mb": round(state["snap_mb"], 1),
             "holders_snapshot_at_s": state["at_s"],
             "snapshots_taken": state["snapshots"],
-            "nframes": HEAP_NFRAMES,
+            "nframes": nframes,
             "holders_at_peak": state["holders"],
             "holders_at_end": _holders(tracemalloc.take_snapshot()),
         }
     return finish
 
 
-def run_point(budget: float, out_path: Path, heap: bool = False) -> int:
+def run_point(budget: float, out_path: Path, heap: bool = False,
+              end_year: int | None = None, heap_frames: int = HEAP_NFRAMES) -> int:
     """IN THE CHILD. Set the ceiling, run the live path's compute, report what it committed.
 
     THE CAMPAIGN IS READ IN-PROCESS, AND THE FIRST DRAFT READ IT FROM DISK. That draft is the
@@ -239,9 +248,9 @@ def run_point(budget: float, out_path: Path, heap: bool = False) -> int:
     from tools.settlement_footprint_probe import a_run_is_in_flight
 
     producer_at_start = a_run_is_in_flight()
-    heap_finish = _start_heap_sampler() if heap else None
+    heap_finish = _start_heap_sampler(heap_frames) if heap else None
     t0 = time.monotonic()
-    data = rar._run_and_extract(report_end=None)
+    data = rar._run_and_extract(report_end=f"{end_year}-12-31" if end_year else None)
     elapsed = time.monotonic() - t0
     heap_row = heap_finish() if heap_finish else None
     producer_at_end = a_run_is_in_flight()
@@ -261,6 +270,7 @@ def run_point(budget: float, out_path: Path, heap: bool = False) -> int:
 
     out_path.write_text(json.dumps({
         "budget": float(budget),
+        "end_year": end_year,
         "child_wall_s": elapsed,
         "customer_years_committed": committed,
         "customer_year_budget_seen": LAST_CAMPAIGN.get("customer_year_budget"),
@@ -321,11 +331,16 @@ def _wait_keeping_rss_peaks(pid: int) -> tuple[int, object, dict]:
         time.sleep(RSS_SAMPLE_INTERVAL_S)
 
 
-def measure(budget: float, scratch: Path, heap: bool = False) -> dict:
+def measure(budget: float, scratch: Path, heap: bool = False,
+            end_year: int | None = None, heap_frames: int = HEAP_NFRAMES) -> dict:
     """Run one point in a child and return wall clock, peak RSS and what it committed."""
     out = scratch / f"point_{int(budget)}.json"
     argv = [sys.executable, "-m", "tools.settlement_ceiling_probe",
-            "--run-point", str(budget), "--out", str(out)] + (["--heap"] if heap else [])
+            "--run-point", str(budget), "--out", str(out)]
+    if heap:
+        argv += ["--heap", "--heap-frames", str(heap_frames)]
+    if end_year:
+        argv += ["--end-year", str(end_year)]
     err_path = scratch / f"point_{int(budget)}.stderr"
     t0 = time.monotonic()
     with err_path.open("w", encoding="utf-8") as err:
@@ -636,6 +651,10 @@ def main() -> int:
     ap.add_argument("--out", type=Path, help="CHILD PROTOCOL: where the child writes its row")
     ap.add_argument("--heap", action="store_true",
                     help="trace each child with tracemalloc and report its largest holders")
+    ap.add_argument("--heap-frames", type=int, default=HEAP_NFRAMES,
+                    help="frames kept per traced allocation (fewer is cheaper, keys shallower)")
+    ap.add_argument("--end-year", type=int, default=None,
+                    help="truncate the window here (names holders cheaply; does not size them)")
     ap.add_argument("--scratch", type=Path, default=None,
                     help="child scratch dir (default ~/.cache/...); one per concurrent probe")
     args = ap.parse_args()
@@ -643,7 +662,8 @@ def main() -> int:
     if args.run_point is not None:
         if args.out is None:
             ap.error("--run-point requires --out")
-        return run_point(args.run_point, args.out, heap=args.heap)
+        return run_point(args.run_point, args.out, heap=args.heap,
+                         end_year=args.end_year, heap_frames=args.heap_frames)
 
     from background.resource_headroom import sample
     from tools.settlement_footprint_probe import a_run_is_in_flight
@@ -686,7 +706,8 @@ def main() -> int:
                 print(f"[skip] budget {budget}: producer in flight (pid {in_flight})", flush=True)
                 continue
             print(f"[run ] budget {budget} ...", flush=True)
-            row = measure(budget, scratch, heap=args.heap)
+            row = measure(budget, scratch, heap=args.heap,
+                          end_year=args.end_year, heap_frames=args.heap_frames)
             rows.append(row)
             print(f"[done] budget {budget}: {row.get('wall_s')}s  {row.get('peak_rss_mb')}MB  "
                   f"cy={row.get('customer_years_committed')}  wins={row.get('wins')}  "
@@ -701,7 +722,9 @@ def main() -> int:
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "subject": ("simulation/net_new_acquisition.py::SETTLEMENT_CUSTOMER_YEAR_BUDGET, measured "
                     "on the live path's own compute (tools.run_annual_report._run_and_extract, "
-                    "full window, not --fast) -- the same call background/sim_runner.py makes"),
+                    "full window unless end_year is set, not --fast) -- the same call "
+                    "background/sim_runner.py makes"),
+        "end_year": args.end_year,
         "git_head": subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=str(PROJECT),
                                    capture_output=True, text=True).stdout.strip(),
         "headroom_before": headroom_before,
