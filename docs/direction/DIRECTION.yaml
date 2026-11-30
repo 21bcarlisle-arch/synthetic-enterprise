@@ -1,168 +1,174 @@
 version: 1
-oriented_at: '2026-11-30T06:24:43.993807+00:00'
-thesis_read: 'Against the thesis this stretch went neither forward nor back. The machine resumed at 05:54 GMT, when the director
-  removed a pause file that had outlived its pause by 39 h. Of 5 commits, 0 were substantive, and the split was 0 supplier,
-  0 world, 0 both and 5 other. What it did produce was supplier evidence, from records rather than code. G1 HELD: 0 of 252
-  quoted first terms billed above their quote (17462bc79), so 825c24de7 fixed the transfer it targeted. S3''s losses arm held
-  P1, P3 and P4, and missed P2 by a point (831ef765f). S2''s void rule reads deterministic. That clears B8''s flip, which
-  is queued. The previous focus had 5 named items, and 4 were drawn. The one not drawn was paired-comparisons, and the drift
-  is my own ordering. What it MEANS: the thesis comparison is no closer to running. The fix-0 anchor MISSED P9 (17.04% against
-  15.57 +/- 0.3, confounded by the 400-supply-point book), and the re-fit (15.249529) was graded honestly. But that grade
-  printed ''landed c9ec968c3'' and sits on no remote, so the anchor8 capture is queued on a signal with no writer. That is
-  the same shape as the held-row expiry: work done, follow-on orphaned. It is now the thing between the book and the per-customer-against-flat
-  test. A second promise also failed to reach origin. The director''s DD4b 0.02 yes was recorded as landed and is not. So
-  this record checks origin, not the shared tree, for every close it relies on. Scale is being measured, with the heap probes
-  live. Publishing has been refusing for 74.6 h, so the N17 and gas-invariant rows cannot be graded.'
+oriented_at: "2026-11-30T15:23:48.261185+00:00"
+thesis_read: >-
+  This stretch moved nothing toward the thesis's central comparison. In 3.0 h there were 8 commits, 3 of them substantive,
+  split 0 supplier, 1 world and 7 other. That is the fifth stretch in six with no supplier commit, so against his "mostly
+  supplier work" the balance went backwards. What did land was groundwork the comparison stands on, plus one real answer.
+  The director's question "But what am I preventing with 3?" is answered on origin (44db06d37, both register keys answered,
+  both 29 Nov rulings in advisor/done), so that open wrong row is corrected. The demand-vector N cause is found: it is the
+  yardstick, an N that counts NNLS candidates weighted at most 2,281 per stratum and scored in-sample. Fix-0's 2021 anchor
+  reached its fixed point: P13 held at 15.573% against 15.57% under 15.249529 (861569b35). Publishing's two refusing rows
+  are fixed at their causes (2dcf6b709). The first book carrying both those fixes and the B8 blind holdout (372beda92f, pid
+  459863) has been running for 2 h. So the thesis is not closer in result, but it is closer in readiness. What stands between
+  the book and the per-customer-against-flat reading is now narrow and named: the paired-comparison control and the anchor15
+  arms. The paired control is written (6c50b9f3 in /var/tmp/se-seat-executor) but has died five times on the way to origin:
+  twice on the same two reds, once because it bundled a gate change, and once on promotion with another lane's simulation
+  edits in its tree. That is the machine failing to land finished work, not a thesis problem. The steer half-bit. Of the five
+  focus items, the question and the demand-vector page landed, and the paired control was worked but did not land. The
+  renewal re-score, D48 and the heap read were not drawn. D48 has now gone three stretches undrawn, and the renewal re-score
+  now has its input (anchor8 finished 13:19Z), so both lead. The heap measurement has gone backwards: after a day it has zero
+  points. The 1,000 cy traced point was stopped at 4x its declared time. The 2,000 point is 5.5 h in, holds about 14 GB across
+  13 processes, and swap is at 5.8 of 8 GB, beside the B8 book and the anchor15 arms. The traced method is not returning at
+  these sizes, so the item changes method. The 12:24 record (472efebd26) never reached origin. The direction workers read
+  was the shared tree's copy, which is not the same as being on record.
 stretch_reviewed:
-  since: '2026-11-30T03:20:58.479282+00:00'
-  commits: 5
-  substantive: 0
+  since: "2026-11-30T12:24:47.326028+00:00"
+  commits: 8
+  substantive: 3
 focus:
-- id: fix0-anchor-grade-c9ec968c3-reaches-origin
-  lane: B_commercial
+- id: the-renewal-belief-is-re-scored-on-the-departures-the-svt-fix-now-reports
+  lane: C_customer_ops
   side: supplier
-  what: 'Land the fix-0 P9 grade, which sits only in local commit c9ec968c3 (parent 4456eac706, on no
-    remote). Rebuild its content onto origin with tools/isolate_hunks.py and python3 -m tools.surgical_land
-    --content. Its message is in /var/tmp/longjob-land-se-seat-executor-1796012759.argv.json. Include
-    docs/staging/done/SEAT_FINDING_THE_FIX0_CAPTURES_TWICE_COUNTED_DEPARTURES_ARE_THE_WORLD_RE_ASKED_AT_AN_OFFER_NOT_TWO_FUELS_2026-11-27.md,
-    which is untracked in the shared tree, and the 15.249529 re-fit with its P13-P16. Land under SE_LANDED_SIGNAL=/var/tmp/se-anchor8-base-landed.sha.
-    Do not relaunch anchor8-capture: its queued unit (pid 1615818) starts by itself once that file holds
-    an origin sha. Check git branch -r --contains before you write the signal.'
-  why: The thesis's per-customer-against-flat test (the rankq re-grade, 408d0a7f4) and its forward-CLV
-    test (EP1 A4, 8aa9a5df4) are both held behind this anchor, and the renewal belief still ranks leavers
-    backwards. Done means c9ec968c3's content is on origin, the signal file holds that origin sha, and
-    the anchor8 capture is computing, not queued.
-  written_at: 1796020182.715
-- id: D48_billing_accuracy_the_company_measures_what_it_billed_against_what_was_used
-  side: supplier
-  what: 'D48''s L3 is parked behind the SMART_METER_EXCHANGE flip, which is sequenced after five predecessors:
-    churn_roll, candidate A, B11 M7, retention-netting and P0 (block_reason). Establish from origin which
-    of the five are spent. If they all are, run the flip as pre-registered in docs/staging/records/SEAT_PREREG_THE_SMART_METER_EXCHANGE_SWITCH_FOR_D48_2026-11-15.md,
-    on the first book after 825c24de7 (G1 held there: 0 of 252 first terms above quote), and grade it.
-    If they are not all spent, rewrite block_reason to name the one live predecessor and what it waits
-    on.'
-  why: Billing accuracy comes first in his supplier priority order, and G1 has just held, so the book
-    is clean enough to grade on. A park naming five steps from 15 Nov is likely to be blocked on something
-    already finished. Done means the flip is graded, or the map row names one live blocker.
-  written_at: 1796020182.715
-- id: a-pause-ends-itself-and-the-advisor-channel-can-lift-it
+  what: 'Do not start a new run. The anchor8 capture finished at 13:19Z, and its base carries c4117de700,
+    which makes an incoming occupant leaving on SVT reach the company as a loss. Read its output in /var/tmp/se-anchor8-capture
+    (departure_factors_anchor8.json, and the desk states it logged). Count the departures the fix newly
+    notifies. Then re-score the AUC of two beliefs on the 2019 desk states: the live renewal churn belief,
+    and the corrected ending-term belief (7a7ad95dc). Use the same scorer as 427e5f021 and 5cdb72eb3,
+    with a bootstrap interval. Write the result as docs/staging/records/SEAT_RESULT_THE_RENEWAL_BELIEF_RE_SCORED_ON_THE_SVT_DEPARTURES_2026-11-30.md.
+    Apply the owner rule of the-live-renewal-belief-ranks-leavers-backwards in docs/direction/wrong_triage.yaml:
+    if the corrected belief''s interval now clears the live belief''s, flip it on in company/policy/decision_policy.py
+    with a test that names the defect. If it does not, write the interval and say so.'
+  why: The live belief ranks leavers backwards (AUC 0.333). Both grades of its fix were taken on a departure
+    population that left out a class. This is the cheapest per-customer supplier result on the box, and
+    its input now exists. Done means the SEAT_RESULT is on origin, and the wrong row is either corrected
+    or carries the new interval.
+  written_at: 1796052446.726
+- id: the-paired-comparison-control-reaches-origin
   lane: H_harness
   side: other
-  what: 'Act on docs/staging/advisor/ADVISOR_NOTE_THE_PAUSE_FILE_OUTLIVED_THE_PAUSE_AND_BLOCKED_SUNDAYS_RESTART_2026-11-30.md,
-    asks 2-4. (a) session_watchdog removes docs/observability/.usage_pause.json at its resume_at. (b)
-    A director file on the advisor channel can lift a pause early, and the lift is recorded with his words.
-    Give each a test that names the defect and a mutation that fires. (c) systemctl --user --failed lists
-    120 units, not the note''s 10. Reset every longjob-* unit whose work a later landing superseded, and
-    name any that still matter. (d) Add the learning-loop line ''hours of unintended idle after a pause
-    should have ended''. Leave the held-row ageing fix alone: landing 1796019520 owns it. Move the note
-    to done/ with its ## Done section.'
-  why: A pause he asked for cost his last points before the weekly reset, and that cannot happen again
-    silently. Done means a pause past resume_at is gone without anyone touching the box, an advisor-channel
-    lift works in a test, the failed-unit list is cleared or explained, and the note is in done/.
-  written_at: 1796020182.715
+  what: 'Commit 6c50b9f3 ("Every branch of a paired run reads the disturbance the harness forked: one
+    control over every fork site") is in /var/tmp/se-seat-executor, which is locked by the live seat_executor
+    pid 587520, and it has died on landing five times: 1796047668 and 1796049745 red on tests/tools/test_pre_commit_test_gate_censused_batch.py::test_the_strict_census_stays_discharged
+    and tests/architecture/test_a_control_reads_python_as_code.py::test_the_floor_holds_and_no_row_is_stale,
+    1796048646 because [base-judged] refused a bundled tools/pre_commit_test_gate.py change, and 1796050512
+    because its promotion found uncommitted edits to simulation/run_phase2b.py and simulation/coin_drawn_decision_set.py.
+    Do not touch that worktree. Export the commit as a patch, apply it to a fresh worktree at origin/main,
+    and run tools.isolate_hunks --survey on simulation/run_phase2b.py so that only its own hunks travel.
+    Fix both reds at their cause, not by editing the census or the floor to fit. If the gate change is
+    needed, land it first on its own, then the control. Read each landing''s log before relaunching. Never
+    relaunch on the same reds.'
+  why: It is the director's 29 Nov steer, and the precondition for the rankq re-grade, which is the next
+    per-customer-against-flat reading. The rankq re-grade is held on the anchor15 arms, which are already
+    running, so this control is the one piece of that path no machine is moving. Done means the control
+    and its mutation proof are on origin, and the continuation paired-comparisons-share-state-and-disturbance-as-a-class
+    is retired.
+  written_at: 1796052446.726
+- id: d48-the-smart-meter-exchange-predecessors-are-read-from-origin
+  lane: D_billing_metering
+  side: supplier
+  what: Read D48's map row through python3 -m tools.maturity_map_store. Headroom is 8,022 bytes, so keep
+    any write under ~400 bytes. Its park says L3 waits on the SMART_METER_EXCHANGE flip, which was sequenced
+    on 2026-11-15 after churn_roll, candidate A, B11 M7, retention-netting and P0. For each of the five,
+    give the origin commit that spent it (git log origin/main --grep), or name the one thing it still
+    waits on. If all five are spent, write the run as the pre-registration in docs/staging/records/SEAT_PREREG_THE_SMART_METER_EXCHANGE_SWITCH_FOR_D48_2026-11-15.md
+    specifies, and arm it for after the 372beda92f book exits (memory is full now). If they are not all
+    spent, rewrite block_reason so it names the one live predecessor and its blocker.
+  why: Billing accuracy heads his supplier order, and this item has gone three stretches without being
+    drawn. A park naming five steps from 15 Nov is likely blocked on finished work. Done means the flip
+    is armed or graded, or the map row names one live blocker.
+  written_at: 1796052446.726
 - id: why-the-book-cannot-scale-past-400-supply-points
   lane: H_harness
   side: other
-  what: 'Step 1 of docs/work/items/seat-finding-why-the-book-cannot-scale-past-400-supply-points-is-unmeasured.yaml
-    is computing: heap-holders-1000 is live (pid 2398700 and its children), heap-holders-2000 is queued,
-    and the --heap probe''s landing (se-heap-land3) is gating. Do not relaunch any of them. When both
-    points have written /var/tmp/se-heap-out/point_*.json, grade the pre-registered 1,000/2,000 customer-year
-    pair. Name the three largest holders in MB per customer-year, per supply point and per settlement
-    half-hour, and state the scaling law. Write it to a staging result. Then decide, on that evidence,
-    between streaming the settlement output (R8) and indexing once (R6).'
-  why: 'Director, 29 Nov: ''The question is why not.'' The thesis test needs about 3,000 households, and
-    the book holds 400 supply points. Done means the result names three measured holders and the law,
-    and the next build is chosen with its cost. The commitment is due 7 Dec.'
-  written_at: 1796020182.715
-- id: dd4b-the-directors-yes-reaches-origin
-  lane: W2_customer_generator
-  side: world
-  unblocks: the rankq re-grade and EP1 A4, the next per-customer-against-flat books, which should be graded
-    in the curriculum he ruled, not in one he overruled
-  what: Land dd4b_complaint_share_at_shock default 0.0 -> 0.02 in docs/market_research/assumption_toggles.yaml,
-    with the matching test (tests/simulation/test_dd_shock_response.py is edited in the shared tree; isolate
-    your hunks, do not take another lane's). Cite his 'Yes to 1 and 2' (29 Nov 19:02 GMT). Land it before
-    any rankq or EP1 book launches.
-  why: His yes was recorded as landed and it is not on origin. Done means origin's default reads 0.02.
-  written_at: 1796020182.715
+  what: The traced heap method is not returning at these sizes. The 1,000 cy point was stopped at 4x its
+    declared time (566af8388). The 2,000 point (pids 3976959 and 3976975, plus 12 children of ~0.94 GB
+    each) is 5.5 h in, with no point json, and swap is at 5.8 of 8 GB. Read /var/tmp/se-heap-out/s2000/book_growth_campaign.live.json.
+    If it is not past the halfway mark of its simulated span, stop it under the same 4x rule as the 1,000
+    point and record its last progress. Then, after the 372beda92f book (pid 459863) exits, measure one
+    --heap point at a time at 200, 400 and 800 cy. Each of those returns, and three points state a law.
+    Name the three largest holders per customer-year, per supply point and per settlement half-hour, and
+    write docs/staging/records/SEAT_RESULT_ against docs/staging/records/SEAT_PREREG_THE_HEAP_HOLDERS_OF_THE_BOOK_AND_ITS_SCALING_LAW_2026-11-30.md.
+    Record the changed points as a deviation from the prereg, written before they run. Choose R8 (stream)
+    or R6 (index once), with its cost.
+  why: 'Director, 29 Nov: "The question is why not." After a day there are zero measured points, and the
+    2,000 point is competing for memory with the two runs the thesis reading waits on. Done means three
+    measured holders and a law are on origin and the next build is chosen, inside the 7 Dec commitment.'
+  written_at: 1796052446.726
 not_now:
-- what: paired-comparisons-share-state-and-disturbance-as-a-class (last stretch's focus 5, the one item not drawn)
-  why: Its first consumer, the rankq re-grade, cannot launch until the anchor8 capture runs and is graded, which is at least
-    one stretch away. Landing the stranded grade that starts that capture is worth more now than an inventory nothing will
-    read before it. It returns to focus at the next orientation, ahead of the rankq launch.
-- what: Re-run the anchor7 capture, or launch the rankq re-grade on the current anchor
-  why: P9 missed. The re-fit is 15.249529 and its capture is already queued, so a re-run duplicates it and a launch on 22.102960
-    grades a refuted anchor.
-- what: Put the B8 blind-holdout flip in focus
-  why: Its continuation row is in the queue and its trigger file (the S3 grade) now exists, so the draw takes it ahead of
-    Lane 0. A focus row of my own would collide with it, the failure two stretches ago.
-- what: Debug the publisher's two refusals as a focus item
-  why: It is the deploy lane's, and the site honestly says verification is paused (6957fcdc4). A stale site misleads no one.
-    A stranded thesis input stalls the comparison.
+- what: Put b8-grade-p1-to-p5-on-the-first-book-carrying-the-holdout in focus
+  why: >-
+    It is queued as a held continuation, and its book (372beda92f, pid 459863) is 2 h into its run. The draw takes it the
+    moment the json exists. A focus row would put a worker on it before there is anything to grade.
+- what: Launch the rankq or EP1 re-grade now
+  why: >-
+    Both are held behind the anchor15 arms (launch_long_job pid 480782) and the paired control (focus 2). Memory is full,
+    and a launch now would grade an unpaired comparison and slow the arms it waits on.
+- what: Fast-forward the primary checkout so the 19 daemons stop running code 12 commits behind origin
+  why: >-
+    The shared tree has dozens of other lanes' tracked edits in it, and moving it by hand would sweep them. The reconcile
+    watcher owns that move and is live (pid 1122951). None of the 12 commits changes what a supplier result depends on.
 - what: Build the V2-from-budget arrears change (his yes, due 11 Dec)
-  why: It is world-side and blocks no supplier result this stretch, because C11 has no graded book waiting on it. It has a
-    dated commitment and can wait a stretch behind two supplier items.
-- what: Reap the 12 worktrees with unlanded commits
-  why: Reaping is irreversible, and none of them blocks today's work. se-heap-land and se-heap-land2 are superseded by land3
-    once it lands. The October ones are salvage and are recorded here as presumed disposable, not deleted.
+  why: >-
+    It is world-side, and no supplier result waits on it this week. It would also need a fresh 2019 capture, on a box with
+    no memory to spare. It enters focus once the B8 book and the anchor15 arms exit.
+- what: Work the stalled SITE atoms (SITE1, SITE12, SITE15, OPS7 at ~3,590 unchanged draws)
+  why: >-
+    They are site presentation. Supplier work comes first, and each stalled reading is landing under other ids, which is
+    not a defect.
+- what: Reap the 14 worktrees holding unlanded commits
+  why: >-
+    Reaping cannot be undone. se-seat-executor holds the paired control (focus 2), and se-heap-probe-20261130 and se-sim-runner-book
+    back today's runs. The October and 17 Nov salvages are presumed disposable but not diffed, so they stay.
 wrong:
-- what: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on
-    268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 12:20 27 Nov -- unchanged on the live belief; the
-    anchor waits on anchor7-capture. 03:21 30 Nov -- unchanged on the live belief. The capture finished at 16:57Z on 27 Nov,
-    but the row that lands the anchor with it aged out of the queue during the pause, so nothing has written the refit signal
-    (focus 1). 06:24 30 Nov -- unchanged on the live belief. P9 MISSED on the anchor7 capture (17.04% at 22.102960 against
-    15.57 +/- 0.3), 2021 re-fits at 15.249529 and the anchor8 capture is queued, but that grade (c9ec968c3) is on no remote,
-    so /var/tmp/se-anchor8-base-landed.sha was never written and the capture cannot start (focus 1).
+- what: >-
+    THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268
+    desk states from 2019). [Earlier tails are in decisions.jsonl.] 12:24 30 Nov -- unchanged. The SVT-loss fix reached origin
+    in c4117de700. 15:23 30 Nov -- unchanged on the live belief. The anchor8 capture finished at 13:19Z, so the re-score
+    on the corrected departures has its input. It was not drawn last stretch, and is focus 1.
   corrected: false
-- what: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month
-    change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 12:20 27 Nov -- unchanged; the grade reads
-    the first published book carrying 66911e638. 03:21 30 Nov -- unchanged. Publishing opens at 04:00Z today. 06:24 30 Nov
-    -- unchanged. The publisher refused twice in 1.1 h and the site's figures are 74.6 h old, so no published book carries
-    66911e638 yet.
+- what: >-
+    THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month
+    change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 12:24 30 Nov -- unchanged. 15:23 30 Nov
+    -- unchanged. Publishing's refusing rows were cleared in 2dcf6b709, and the first book that can verify (372beda92f) is
+    running.
   corrected: false
-- what: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier
-    tails are in decisions.jsonl.] 12:20 27 Nov -- unchanged; latent. 03:21 30 Nov -- unchanged; latent. 06:24 30 Nov -- unchanged;
-    latent.
+- what: >-
+    THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier
+    tails are in decisions.jsonl.] 12:24 30 Nov -- unchanged; latent. 15:23 30 Nov -- unchanged; latent.
   corrected: false
-- what: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier
-    tails are in decisions.jsonl.] 12:20 27 Nov -- unestablished; its prediction was not filed. 03:21 30 Nov -- unestablished.
-    The prediction is now on origin (408d0a7f4), filed before any launch. The run waits on focus 1. 06:24 30 Nov -- unestablished.
-    The run waits on the anchor8 capture and its grade (focus 1).
+- what: >-
+    THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier
+    tails are in decisions.jsonl.] 12:24 30 Nov -- unestablished. 15:23 30 Nov -- unestablished. P13 held on anchor8 (861569b35).
+    The arms are running under anchor15, and the paired control they need has not reached origin (focus 2).
   corrected: false
-- what: THE WORLD'S, NEW. The 2100f84f85 book breaks INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR on 4 of 135 gas legs, against
-    an exception allowing 1, so publishing paused at 23:19Z. [Earlier tails are in decisions.jsonl.] 12:20 27 Nov -- unchanged.
-    No published book carries 66911e638 until the 30 Nov window. 03:21 30 Nov -- unchanged. The window opens at 04:00Z today.
-    06:24 30 Nov -- unchanged. The window opened but the publisher is refusing, cause unattributed.
+- what: >-
+    THE WORLD'S, NEW. The 2100f84f85 book breaks INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR on 4 of 135 gas legs, against
+    an exception allowing 1, so publishing paused at 23:19Z. [Earlier tails are in decisions.jsonl.] 12:24 30 Nov -- cause
+    attributed (the 400-supply-point book's 75 cells were missing from the weather store). 15:23 30 Nov -- the fix is on origin
+    (2dcf6b709: the cells land with ERA5, and every settling domestic premise reads a complete cell, under a test). Not yet
+    read on a book: 372beda92f is the first, and it is running.
   corrected: false
-- what: 'THE MACHINE''S, NEW. Three held continuation rows dropped out of seat_continuation.live() during the 61 h pause,
-    even though their artefacts exist: fix0-2021-anchor-land-with-its-own-capture, s3-grade-the-losses-arm-against-s1s-book
-    and s2-gasq-read-the-off-rerun-determinism. As a result, the rankq and EP1 re-grades are held on a signal that nothing
-    will write (focus 1, focus 4). 06:24 30 Nov -- partly corrected. The S3 and S2 rows were re-handed and both retired (831ef765f,
-    17462bc79). The rule fix has not landed: 1796019156 was refused on the wall-crossing register, and 1796019520 is gating
-    now. The fix-0 row''s own work is stranded for a different reason (focus 1).'
-  corrected: false
-- what: 'THE MACHINE''S, NEW. The director''s restart steer (18:58 GMT Sun 29 Nov, "restart to try and use tokens before weekly
-    reset") was read at 03:06 GMT Mon, after the reset, so the 12 points he wanted spent were not used. With tick mode off,
-    nothing reads the advisor channel, so a steer that ends a pause cannot reach the machine during that pause. 06:24 30 Nov
-    -- the advisor confirms the cause: docs/observability/.usage_pause.json, dated 27 Nov 14:29, outlived its pause until
-    the director removed it at 05:54 GMT. Nothing ended it at resume_at, and nothing on the advisor channel can lift it. The
-    class fix is focus 3.'
-  corrected: false
-- what: THE MACHINE'S, NEW. The fix-0 P9 grade printed 'landed c9ec968c3', but no remote ref holds that commit. Its parent
-    is 4456eac706, and origin moved on. Promotion was then refused because the worktree had uncommitted tracked changes, so
-    the follow-on signal /var/tmp/se-anchor8-base-landed.sha was never written. The queued anchor8 capture (pid 1615818, 2h41m)
-    waits on that signal, which nothing will write. This is the third time this month a signal file has been left with no
-    writer.
-  corrected: false
-- what: THE SEAT'S OWN, NEW. My 03:21 record closed dd4b-s-complaint-share-at-a-material as answered, with no_action 'the
-    one-line register change lands in the same commit as this close'. It did not land. origin/main's assumption_toggles.yaml
-    still defaults dd4b_complaint_share_at_shock to 0.0, and the 0.02 exists only as an uncommitted edit in the shared tree.
-    That close carried a promise I never checked. The row now carries a commitment (focus 5).
-  corrected: false
-- what: 'THE MACHINE''S, NEW. Three of this stretch''s five DIED landings were refused at the commit-msg gate before any tree
-    was gated: two on the fix-0 grade and two on S3, one of them for a NEXT: trailer naming the atom itself. Each was rewritten
-    and relanded, except the fix-0 one (see above).'
+- what: >-
+    THE MACHINE'S, NEW. The director's 19:02 29 Nov question "But what am I preventing with 3?" had no written answer, and
+    two landings of his ruling files died on it. 15:23 30 Nov -- corrected: 44db06d37 answers it. Both keys (72e9fc1cadce,
+    06793054d059) read answered in origin's open_question_register.json, and both ruling files are in advisor/done.
   corrected: true
+- what: >-
+    THE MACHINE'S, NEW. The paired-comparison control (6c50b9f3) was written and died on landing five times in 1.7 h. Two
+    of those deaths were on the same two reds (test_the_strict_census_stays_discharged, test_the_floor_holds_and_no_row_is_stale),
+    one was a gate change bundled into the same commit, and one was a promotion refused on another lane's simulation edits.
+    The K8 savings-counterfactual note landing 1796051172 also died. The finished work stays off origin (focus 2).
+  corrected: false
+- what: >-
+    THE MACHINE'S, NEW. After a day, the heap probe has returned no point. The 1,000 cy traced point was stopped at 4x its
+    declared time. The 2,000 point is 5.5 h in, and it holds ~14 GB across 13 processes while two thesis runs wait for memory.
+    The method was chosen before anyone measured whether tracing returns at that size (focus 4).
+  corrected: false
+- what: >-
+    THE SEAT'S OWN, NEW. My 12:24 record (472efebd26) never reached origin, because the seat's tick was refused. For 3 h, origin's
+    DIRECTION.yaml still carried the 06:24 focus. Workers read the shared tree's copy, so the steer reached them, but the
+    record the director reviews was 6 h stale. This record re-carries every row from that one.
+  corrected: false
 for_the_director:
 - id: the-world-s-91-day-arrears-stock
   raised: '2026-11-26'

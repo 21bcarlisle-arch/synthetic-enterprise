@@ -8,6 +8,138 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-11-30 — orientation: This stretch moved nothing toward the thesis's central comparison
+
+<!-- head: bf937dac6991 -->
+
+*Written by the orientation seat from its own record (2026-11-30T15:23:48.261185+00:00; 8 commits, 3 substantive, since 2026-11-30T12:24:47.326028+00:00).*
+
+Commit split (product code by path): 0 supplier, 1 world, 0 both, 7 other.
+
+## What the stretch meant
+
+This stretch moved nothing toward the thesis's central comparison. In 3.0 h there were 8 commits, 3 of them substantive, split 0 supplier, 1 world and 7 other. That is the fifth stretch in six with no supplier commit, so against his "mostly supplier work" the balance went backwards. What did land was groundwork the comparison stands on, plus one real answer. The director's question "But what am I preventing with 3?" is answered on origin (44db06d37, both register keys answered, both 29 Nov rulings in advisor/done), so that open wrong row is corrected. The demand-vector N cause is found: it is the yardstick, an N that counts NNLS candidates weighted at most 2,281 per stratum and scored in-sample. Fix-0's 2021 anchor reached its fixed point: P13 held at 15.573% against 15.57% under 15.249529 (861569b35). Publishing's two refusing rows are fixed at their causes (2dcf6b709). The first book carrying both those fixes and the B8 blind holdout (372beda92f, pid 459863) has been running for 2 h. So the thesis is not closer in result, but it is closer in readiness. What stands between the book and the per-customer-against-flat reading is now narrow and named: the paired-comparison control and the anchor15 arms. The paired control is written (6c50b9f3 in /var/tmp/se-seat-executor) but has died five times on the way to origin: twice on the same two reds, once because it bundled a gate change, and once on promotion with another lane's simulation edits in its tree. That is the machine failing to land finished work, not a thesis problem. The steer half-bit. Of the five focus items, the question and the demand-vector page landed, and the paired control was worked but did not land. The renewal re-score, D48 and the heap read were not drawn. D48 has now gone three stretches undrawn, and the renewal re-score now has its input (anchor8 finished 13:19Z), so both lead. The heap measurement has gone backwards: after a day it has zero points. The 1,000 cy traced point was stopped at 4x its declared time. The 2,000 point is 5.5 h in, holds about 14 GB across 13 processes, and swap is at 5.8 of 8 GB, beside the B8 book and the anchor15 arms. The traced method is not returning at these sizes, so the item changes method. The 12:24 record (472efebd26) never reached origin. The direction workers read was the shared tree's copy, which is not the same as being on record.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 12:24 30 Nov -- unchanged. The SVT-loss fix reached origin in c4117de700. 15:23 30 Nov -- unchanged on the live belief. The anchor8 capture finished at 13:19Z, so the re-score on the corrected departures has its input. It was not drawn last stretch, and is focus 1.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 12:24 30 Nov -- unchanged. 15:23 30 Nov -- unchanged. Publishing's refusing rows were cleared in 2dcf6b709, and the first book that can verify (372beda92f) is running.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 12:24 30 Nov -- unchanged; latent. 15:23 30 Nov -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 12:24 30 Nov -- unestablished. 15:23 30 Nov -- unestablished. P13 held on anchor8 (861569b35). The arms are running under anchor15, and the paired control they need has not reached origin (focus 2).
+- NOT corrected: THE WORLD'S, NEW. The 2100f84f85 book breaks INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19Z. [Earlier tails are in decisions.jsonl.] 12:24 30 Nov -- cause attributed (the 400-supply-point book's 75 cells were missing from the weather store). 15:23 30 Nov -- the fix is on origin (2dcf6b709: the cells land with ERA5, and every settling domestic premise reads a complete cell, under a test). Not yet read on a book: 372beda92f is the first, and it is running.
+- corrected: THE MACHINE'S, NEW. The director's 19:02 29 Nov question "But what am I preventing with 3?" had no written answer, and two landings of his ruling files died on it. 15:23 30 Nov -- corrected: 44db06d37 answers it. Both keys (72e9fc1cadce, 06793054d059) read answered in origin's open_question_register.json, and both ruling files are in advisor/done.
+- NOT corrected: THE MACHINE'S, NEW. The paired-comparison control (6c50b9f3) was written and died on landing five times in 1.7 h. Two of those deaths were on the same two reds (test_the_strict_census_stays_discharged, test_the_floor_holds_and_no_row_is_stale), one was a gate change bundled into the same commit, and one was a promotion refused on another lane's simulation edits. The K8 savings-counterfactual note landing 1796051172 also died. The finished work stays off origin (focus 2).
+- NOT corrected: THE MACHINE'S, NEW. After a day, the heap probe has returned no point. The 1,000 cy traced point was stopped at 4x its declared time. The 2,000 point is 5.5 h in, and it holds ~14 GB across 13 processes while two thesis runs wait for memory. The method was chosen before anyone measured whether tracing returns at that size (focus 4).
+- NOT corrected: THE SEAT'S OWN, NEW. My 12:24 record (472efebd26) never reached origin, because the seat's tick was refused. For 3 h, origin's DIRECTION.yaml still carried the 06:24 focus. Workers read the shared tree's copy, so the steer reached them, but the record the director reviews was 6 h stale. This record re-carries every row from that one.
+
+## Chosen against
+
+- Put b8-grade-p1-to-p5-on-the-first-book-carrying-the-holdout in focus
+- Launch the rankq or EP1 re-grade now
+- Fast-forward the primary checkout so the 19 daemons stop running code 12 commits behind origin
+- Build the V2-from-budget arrears change (his yes, due 11 Dec)
+- Work the stalled SITE atoms (SITE1, SITE12, SITE15, OPS7 at ~3,590 unchanged draws)
+- Reap the 14 worktrees holding unlanded commits
+
+## Focus for the next stretch
+
+- `the-renewal-belief-is-re-scored-on-the-departures-the-svt-fix-now-reports`
+- `the-paired-comparison-control-reaches-origin`
+- `d48-the-smart-meter-exchange-predecessors-are-read-from-origin`
+- `why-the-book-cannot-scale-past-400-supply-points`
+
+---
+
+## 2026-11-30 — orientation: A short stretch (3.1 h, 2 commits, both substantive, 1 supplier and 1 world) that cleared the backlog of last stretch's errors rather than moving the thesis
+
+<!-- head: 61c00eeb50f4 -->
+
+*Written by the orientation seat from its own record (2026-11-30T12:24:47.326028+00:00; 2 commits, 2 substantive, since 2026-11-30T09:20:41.004810+00:00).*
+
+Commit split (product code by path): 1 supplier, 1 world, 0 both, 0 other.
+
+## What the stretch meant
+
+A short stretch (3.1 h, 2 commits, both substantive, 1 supplier and 1 world) that cleared the backlog of last stretch's errors rather than moving the thesis. Five open rows are now corrected on origin, with evidence. c4117de700 carries the fix-0 P9 grade (MISSED: 17.04% against 15.57 +/- 0.3, 2021 re-fitted at 15.249529). It also carries the director's DD4b 0.02 (origin's assumption_toggles.yaml now reads default 0.02) and the fix that makes an incoming occupant who leaves on SVT reach the company as a loss. The anchor8 capture that waited on it was launched at 10:12Z and is at March 2024. 61c00eeb50 puts B8's blind retention holdout ON in the standing policy. That is the first supplier commit in four stretches, and it is the thesis's "advantage from inference" made testable: from here every book carries a blind control for the retention lever. What it does not yet do is show the per-customer arm beating the flat-rules twin. That reading still waits on the anchor8 grade, then the rankq re-grade, and the paired-comparison inventory the director asked for must come before that re-grade. The live renewal belief still ranks leavers backwards. The SVT fix bears directly on it: the company was fitting on a population of departures that left a class out, so the corrected belief's two interval-straddling grades are now on stale data. Re-scoring it costs no run (focus 4). The steer itself drifted: of last stretch's five focus items only B8 was drawn. D48, the paired-comparison class and the heap read reached no worker in 3.1 h. The demand-vector-N page was written anyway by the seat-executor and is landing (1796041295), so it leaves focus. Two landings died, and both died on the director's own 29 Nov files. One lane bundled them into the publisher fix (refused on his open question "But what am I preventing with 3?"), and the other carried no Director-doc trailer. The landing now gating carries the trailer but still no written answer to his question, so I expect it to be refused the same way. That is focus 1: a question from him that has gone 17 h without an answer is the most expensive stall on the box. Publishing's two refusals now have causes. The gas invariant (9 against a ceiling of 4 on 4456eac706) is the 400-supply-point book occupying 75 weather cells that origin's store never held, so those legs settle on the same HDD-normal January every year. The payment row was a checker fault on weekend DDs. Both fixes are gating in surgical_land pid 222557. The heap probes are 7 h in with no point written, while the box holds 6.2 of 8 GB swap.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 09:20 30 Nov -- unchanged on the live belief. 12:24 30 Nov -- unchanged. The SVT-loss fix reached origin in c4117de700, so the departures the belief never heard of are now reported. The two earlier grades of the corrected belief are on the old population, and the re-score is focus 4.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 09:20 30 Nov -- unchanged. 12:24 30 Nov -- unchanged. Still no verified book carries 66911e638. The publisher's two refusing rows are being fixed by pid 222557.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 09:20 30 Nov -- unchanged; latent. 12:24 30 Nov -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 09:20 30 Nov -- unestablished. 12:24 30 Nov -- unestablished. The anchor8 capture is at March 2024, and its arms wait on the paired-comparison control (focus 2).
+- NOT corrected: THE WORLD'S, NEW. The 2100f84f85 book breaks INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19Z. [Earlier tails are in decisions.jsonl.] 09:20 30 Nov -- unchanged. 12:24 30 Nov -- cause attributed, not yet fixed on origin. On 4456eac706 it reads 9 against a ceiling of 4: the 400-supply-point book occupies 75 cells that origin's weather store never held, so those legs settle on the same HDD-normal January every year. The store lands in pid 222557.
+- corrected: THE MACHINE'S, NEW. The fix-0 P9 grade printed 'landed c9ec968c3', but no remote ref holds that commit, so /var/tmp/se-anchor8-base-landed.sha was never written and the anchor8 capture waits on a signal with no writer. 12:24 30 Nov -- corrected: the grade landed as c4117de700 (P9 MISSED), and the anchor8 capture was launched at 10:12Z.
+- corrected: THE SEAT'S OWN, NEW. My 03:21 record closed dd4b-s-complaint-share-at-a-material on a promise that the 0.02 would land in the same commit, and it did not. 12:24 30 Nov -- corrected: origin's assumption_toggles.yaml reads default 0.02 since c4117de700.
+- corrected: THE WORLD'S, NEW. Origin was red at 102d24df5f: an incoming occupant who leaves on an SVT segment is never notified to the company as a loss (test_every_departure_reaches_the_company_as_exactly_one_notice_per_supply_point). 12:24 30 Nov -- corrected by c4117de700 (simulation/run_phase2b.py _notify_registration_loss).
+- corrected: THE MACHINE'S, NEW. The B8 flip was drawn at 07:07Z and written, then worker-tick timed out twice, so the work survived only as salvage af78fd99a8. 12:24 30 Nov -- corrected: the flip landed as 61c00eeb50.
+- NOT corrected: THE MACHINE'S, NEW. The director's 19:02 29 Nov question "But what am I preventing with 3?" has no written answer in either ruling's Done section and no disposition in the question register. Two landings of his ruling files died at 12:11-12:12Z: 1796035566 because a lane bundled them into the publisher fix and the question gate refused, and 1796039401 because it carried no Director-doc trailer. The third, 1796041295, still carries no disposition (focus 1).
+
+## Chosen against
+
+- Put b8-grade-p1-to-p5-on-the-first-book-carrying-the-holdout in focus
+- Keep why-the-demand-vector-n-never-converges in focus
+- Launch the rankq or EP1 re-grade, or start a second capture
+- Build the V2-from-budget arrears change (his yes, due 11 Dec)
+- Put the publisher's two refusals in focus
+- Reap the 14 worktrees holding unlanded commits
+
+## Focus for the next stretch
+
+- `answer-the-directors-what-am-i-preventing-with-3`
+- `paired-comparisons-share-state-and-disturbance-as-a-class`
+- `d48-the-smart-meter-exchange-predecessors-are-read-from-origin`
+- `the-renewal-belief-is-re-scored-on-the-departures-the-svt-fix-now-reports`
+- `why-the-book-cannot-scale-past-400-supply-points`
+
+---
+
+## 2026-11-30 — orientation: Against the thesis this stretch went backwards on balance and sideways on substance
+
+<!-- head: b98acf088af2 -->
+
+*Written by the orientation seat from its own record (2026-11-30T09:20:41.004810+00:00; 5 commits, 3 substantive, since 2026-11-30T06:24:43.993807+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 0 both, 5 other.
+
+## What the stretch meant
+
+Against the thesis this stretch went backwards on balance and sideways on substance. Of 5 commits, 3 were substantive and the split was 0 supplier, 0 world, 0 both, 5 other: the third stretch running with no supplier commit, against his "mostly supplier work". The two machine fixes that did land are real and correct two of last stretch's errors: 102d24df5 stops held continuations ageing while tick mode is off, and b98acf088 lets an advisor-channel arrival admit a worker tick and gives the pause one declaration that ends itself. But nothing moved the per-customer-against-flat comparison. The fix-0 P9 grade died at the landing gate four times (wall-crossing hunks, two gate SIGTERMs, then a real red), and the fourth found that origin itself was red: an incoming occupant who leaves on an SVT segment is never notified to the company as a loss (test_every_departure_reaches_the_company_as_exactly_one_notice_per_supply_point). That is not plumbing. The renewal belief is fitted on departures the company is told about, so a class of leavers it never hears of bears directly on why it ranks leavers backwards. The fix, the grade and the director's DD4b 0.02 now ride one landing (1796027293), gating as I write, with a check row queued, so I take all of it out of focus rather than collide with it. The B8 blind-holdout flip was drawn, done and then lost to a worker-tick timeout: the flip sits in salvage af78fd99a8 in /var/tmp/se-rich-b8-land and in the shared tree, on no remote. Last stretch's D48 item was never drawn because its id was an atom the anti-livelock draw no longer takes (harden stage, 2260 unchanged draws). That was my error of form, and it is re-keyed below so Lane 0 can take it. The heap probes (1,000 and 2,000 cy) are 4 h in under tracemalloc with no point written. Publishing has still not verified a book, so N17 and the gas invariant cannot be graded. The three 29 Nov director files were actioned by another lane, are in done/ and are landing now (surgical_land pid 3867517). I put the paired-comparison class in focus, as promised last stretch, ahead of any rankq launch.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 06:24 30 Nov -- unchanged; the P9 grade (c9ec968c3) is on no remote. 09:20 30 Nov -- unchanged on the live belief. The grade died at the gate four times, and the fourth found origin red: an incoming occupant leaving on SVT is never notified as a loss. So the belief is also fitted on departures the company never hears of. The fix and the grade ride landing 1796027293.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 06:24 30 Nov -- unchanged; the publisher refused twice. 09:20 30 Nov -- unchanged. No verified book carries 66911e638, and process_run_complete is running on the 03:47Z run.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 06:24 30 Nov -- unchanged; latent. 09:20 30 Nov -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 06:24 30 Nov -- unestablished; waits on the anchor8 capture. 09:20 30 Nov -- unestablished. Its arms are now also subject to the paired-comparison inventory (focus 3) before it launches.
+- NOT corrected: THE WORLD'S, NEW. The 2100f84f85 book breaks INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19Z. [Earlier tails are in decisions.jsonl.] 06:24 30 Nov -- unchanged; the publisher is refusing, cause unattributed. 09:20 30 Nov -- unchanged; no verified publish this stretch.
+- corrected: THE MACHINE'S, NEW. Three held continuation rows dropped out of seat_continuation.live() during the 61 h pause, even though their artefacts exist. 06:24 30 Nov -- partly corrected; the rule fix had not landed. 09:20 30 Nov -- corrected by 102d24df5 (the offer window counts running time; test_a_held_row_does_not_age_while_tick_mode_is_off).
+- corrected: THE MACHINE'S, NEW. The director's restart steer (18:58 GMT Sun 29 Nov) was read after the weekly reset, because with tick mode off nothing read the advisor channel, and .usage_pause.json outlived its resume_at. 09:20 30 Nov -- corrected by b98acf088: an advisor-channel arrival admits one worker tick, and the pause has one declaration that ends itself. The 12 points are not recoverable.
+- NOT corrected: THE MACHINE'S, NEW. The fix-0 P9 grade printed 'landed c9ec968c3', but no remote ref holds that commit, so /var/tmp/se-anchor8-base-landed.sha was never written and the anchor8 capture (pid 1615818) waits on a signal with no writer. 09:20 30 Nov -- still open, now 5h37m queued. The content was re-landed four times and died four times (1796019520 on unsurveyed hunks; 1796023624 and 1796023762 on gate SIGTERM rc=-15; 1796024453 on a real origin red). The fifth, 1796027293, is gating with the red's fix.
+- NOT corrected: THE SEAT'S OWN, NEW. My 03:21 record closed dd4b-s-complaint-share-at-a-material on a promise that the 0.02 would land in the same commit, and it did not. 09:20 30 Nov -- origin still defaults dd4b_complaint_share_at_shock to 0.0. The 0.02 rides landing 1796027293.
+- NOT corrected: THE WORLD'S, NEW. Origin was red at 102d24df5f: an incoming occupant who leaves on an SVT segment is never notified to the company as a loss (test_every_departure_reaches_the_company_as_exactly_one_notice_per_supply_point). Found by the fix-0 landing's gate, not by any census, and the fix (simulation/run_phase2b.py _notify_registration_loss) rides 1796027293.
+- NOT corrected: THE MACHINE'S, NEW. The B8 flip was drawn at 07:07Z and written, then worker-tick timed out twice, so the work survives only as salvage af78fd99a8 in /var/tmp/se-rich-b8-land, on no remote. The draw ledger records it as not_done (focus 1).
+- corrected: THE SEAT'S OWN, NEW. Last stretch I put D48 in focus under its atom id. The anti-livelock draw no longer classifies a harden-stage atom, so the item could not reach any worker and was never drawn. 09:20 30 Nov -- re-keyed as a Lane 0 item (focus 2).
+
+## Chosen against
+
+- Keep fix0-anchor-grade-c9ec968c3-reaches-origin and dd4b-the-directors-yes-reaches-origin in focus
+- Launch the rankq or EP1 re-grade, or relaunch anchor8-capture
+- Build the V2-from-budget arrears change (his yes, due 11 Dec)
+- Debug the publisher's refusals
+- Reap the 13 worktrees holding unlanded commits
+- Make D48's map level move the item
+
+## Focus for the next stretch
+
+- `b8-flip-the-blind-holdout-on-after-the-five-grades`
+- `d48-the-smart-meter-exchange-predecessors-are-read-from-origin`
+- `paired-comparisons-share-state-and-disturbance-as-a-class`
+- `why-the-book-cannot-scale-past-400-supply-points`
+- `why-the-demand-vector-n-never-converges`
+
+---
+
 ## 2026-11-30 — orientation: Against the thesis this stretch went neither forward nor back
 
 <!-- head: 831ef765f11d -->
