@@ -1013,6 +1013,29 @@ def choose_for_difference(values, k: int, seed: int = 0, fuel=None):
     return np.array(sorted(set(chosen)))
 
 
+def carrying_cap(n_axes: int) -> int:
+    """The most cases `fit_weights(groups=None)` can give positive weight to, in one stratum.
+
+    An NNLS solution has at most as many positive weights as its system has rows, and the fit has
+    `FIT_GRID` cuts on each axis and each fit direction plus one sum-to-one row. Past this many
+    candidates, offering more adds no case to the sample: it only widens what the fit picks from.
+    So a ladder rung's k counts CANDIDATES, and the carrying count is bounded by this whatever k is
+    (docs/market_research/why_the_demand_vector_n_never_converges_2026-11-30.md, cause 1).
+    """
+    return FIT_GRID * (n_axes + FIT_SLICES) + 1
+
+
+def effective_size(weights) -> float:
+    """Kish's effective sample size, sum(w)^2 / sum(w^2): how many equally-weighted cases the
+    weighted design is worth. It is at most the carrying count, and equals it only when every
+    carrying case stands for the same mass."""
+    import numpy as np
+
+    w = np.asarray(weights, dtype=float)
+    squares = float((w ** 2).sum())
+    return float(w.sum()) ** 2 / squares if squares > 0 else 0.0
+
+
 def fit_weights(values, chosen, reference, seed: int = 999, groups=None):
     """Solve for the mass each chosen case stands for, so the WEIGHTED sample reproduces the
     population.
@@ -1285,8 +1308,22 @@ def smallest_n_chosen(pop, axes, ns=CHOSEN_NS, seed: int = 0,
         # it is also what a reader needs to see before believing a book of ~50 cases is a supplier.
         carried = [r["households"] for r in case_household_counts(weights, households)
                    if r["households"] is not None and r["weight"] > 1e-9]
+        # THE CARRYING COUNT AND THE EFFECTIVE SIZE BESIDE k, per stratum and in total. k is the
+        # candidates offered; only the carrying cases are in the sample, and the fit caps them at
+        # `carrying_cap` per stratum. The saved curves kept only the worst KS, so nobody could see
+        # that every 480k N was mostly zero-weight candidates.
+        strata = ({f: labels[chosen] == f for f in stratum_refs} if stratum_refs
+                  else {"all": np.ones(len(chosen), dtype=bool)})
         verdicts[len(chosen)] = {"worst_ks_distance": round(worst, 4), "accepts": ok,
+                                 "candidates_offered": int(len(chosen)),
                                  "carrying_weight": int((weights > 1e-9).sum()),
+                                 "effective_size": round(effective_size(weights), 1),
+                                 "carrying_weight_by_stratum": {
+                                     str(f): int((weights[m] > 1e-9).sum()) for f, m in strata.items()},
+                                 "effective_size_by_stratum": {
+                                     str(f): round(effective_size(weights[m]), 1)
+                                     for f, m in strata.items()},
+                                 "carrying_cap_per_stratum": carrying_cap(len(axes)),
                                  "households_the_biggest_case_stands_for": (
                                      round(max(carried)) if carried else None),
                                  "tolerance": tolerance}
@@ -1294,6 +1331,33 @@ def smallest_n_chosen(pop, axes, ns=CHOSEN_NS, seed: int = 0,
             answer = int(len(chosen))
             break
     return answer, verdicts
+
+
+def _carried_at(curve, n) -> dict:
+    """The carrying count and effective size at the rung that answered, so an N never travels
+    without them. An unanswered ladder has no rung to read and says so with `None`."""
+    row = curve.get(n) if n is not None else None
+    keys = ("carrying_weight", "effective_size", "carrying_weight_by_stratum",
+            "effective_size_by_stratum", "carrying_cap_per_stratum")
+    return {k: (row[k] if row else None) for k in keys}
+
+
+def ladder(points: int, axes=AXES, design_seed: int = 0, population_seed: int = 0) -> dict:
+    """One ladder at one reference size, with every rung's full verdict kept.
+
+    THE RUN SCRIPT, IN THE REPO. The 480k grades ran from a script outside it that flattened each
+    rung to its worst KS, which is how the carrying count was lost. Call this rather than
+    re-flattening `smallest_n_chosen`.
+    """
+    import numpy as np
+
+    pop = generated_population(points=points, seed=population_seed)
+    n, curve = smallest_n_chosen(pop, axes, seed=design_seed)
+    return {"points": int(points), "axes": list(axes), "design_seed": design_seed, "n": n,
+            **_carried_at(curve, n),
+            "peak_window_share_is_constant": bool(
+                np.ptp(np.asarray(pop["values"])[:, AXES.index("peak_window_share")]) == 0),
+            "curve": {str(k): v for k, v in curve.items()}}
 
 
 def measurement(points: int = POPULATION_POINTS, seed: int = 0, generated: bool = True) -> dict:
@@ -1316,6 +1380,7 @@ def measurement(points: int = POPULATION_POINTS, seed: int = 0, generated: bool 
         nr, curve_r = smallest_n(pop, AXES, tolerance=tol, seed=seed, reference=ref_r)
         price_list[f"{tol:.2f}"] = {
             "n_chosen_and_weighted": chosen_n,
+            **_carried_at(curve_c, chosen_n),
             "n_random_sample_comparator": nr,
             "weighting_factor": (round(nr / chosen_n, 1) if (chosen_n and nr) else None),
             "dominated_by": binding_axis(pop, AXES, nr or max(NS), seed=seed) if nr else None,
@@ -1342,6 +1407,11 @@ def measurement(points: int = POPULATION_POINTS, seed: int = 0, generated: bool 
         "replicates": REPLICATES,
         "n_to_reproduce_the_distribution": n_distribution,
         "n_to_also_span_intervention_response": n_response,
+        "carried_at_n_to_reproduce_the_distribution": _carried_at(curve_d, n_distribution),
+        "carried_at_n_to_also_span_intervention_response": _carried_at(curve_r, n_response),
+        "n_counts": ("candidates offered to the weight fit, not cases carrying weight; the carrying "
+                     "count and the effective size sit beside every N, and the fit caps the "
+                     "carrying count at carrying_cap_per_stratum in each stratum"),
         "design": ("cases chosen for difference, weights fitted to the mass each stands for; the "
                    "random-sample figure is the comparator, not the answer"),
         "distribution_curve": curve_d,
@@ -1365,7 +1435,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--selected", action="store_true",
                     help="use the OLD NEED-row selection, for comparison")
+    ap.add_argument("--ladder", choices=("full", "dist"),
+                    help="one chosen-design ladder at --points, every rung kept")
+    ap.add_argument("--design-seed", type=int, default=0)
     args = ap.parse_args(argv)
+    if args.ladder:
+        axes = AXES if args.ladder == "full" else DISTRIBUTION_AXES
+        print(json.dumps(ladder(args.points, axes, design_seed=args.design_seed,
+                                population_seed=args.seed), default=str))
+        return 0
     if args.measure:
         print(json.dumps(measurement(points=args.points, seed=args.seed,
                                      generated=not args.selected), indent=2, default=str))
