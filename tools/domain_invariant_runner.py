@@ -2294,6 +2294,17 @@ def _barred_before_vat(bill) -> float:
 COLLECTION_WINDOW = timedelta(days=1)
 
 
+def _last_day_to_pay(due: date, method, holidays: frozenset) -> date:
+    """A direct debit due on a weekend or bank holiday is collected on the next Bacs processing day,
+    and that day is on time (`payments_and_direct_debit_2026-10-25.md`, "The day a collection
+    lands"). The page counts such a bill from the day after it, so the row must too: on the
+    4456eac706 book, as of Monday 23 Jun 2025, all 99 breaches were DDs due Sat 21 or Sun 22 Jun,
+    counted due here and not yet missable on the page. Any other method keeps its due date."""
+    while method == DIRECT_DEBIT and _non_processing_kind(due, holidays):
+        due += timedelta(days=1)
+    return due
+
+
 def ev_payment_record(inv, book):
     """Per account, the page's printed counter ("N payments, R returned, M missed", `payment_record`)
     against the collections due: every bill sent for collection, by direct debit or standard
@@ -2301,6 +2312,7 @@ def ev_payment_record(inv, book):
     statement is no collection. Breach unless N + M equals the count due, and unless R is at most
     three per DD collection due and M_dd at most R."""
     tally = Tally("account (printed payment counter against collections due)")
+    holidays = _bank_holiday_dates()
     for a in book:
         pr = a.printed
         rec = (pr or {}).get("payment_record")
@@ -2315,7 +2327,8 @@ def ev_payment_record(inv, book):
             if e.get("invoice_number") is not None and e.get("method"):
                 method.setdefault(e["invoice_number"], e["method"])
         due = [i for i in _printed_bills(a) if i.get("document_type", "bill") == "bill" and i.get("due_date")
-               and _d(i["due_date"]) + COLLECTION_WINDOW <= as_of
+               and _last_day_to_pay(_d(i["due_date"]), method.get(i.get("invoice_number")), holidays)
+               + COLLECTION_WINDOW <= as_of
                and method.get(i.get("invoice_number")) != PREPAYMENT]
         if not due:
             continue

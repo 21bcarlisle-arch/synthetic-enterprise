@@ -960,6 +960,25 @@ def test_every_leg_of_the_payment_record_row_is_reachable():
         "BREACHED", ["missed DD without a return"])
 
 
+def test_a_direct_debit_due_on_a_weekend_is_due_from_the_day_after_the_next_bacs_day():
+    """The defect: on the 4456eac706 book (as of Mon 23 Jun 2025) the row counted DDs due Sat 21 and
+    Sun 22 Jun as due, and the page, which rolls them to Monday, did not: 99 breaches, all this case.
+    One bill due Sat 18 Apr 2020. By DD it is not yet due on Monday 20th and is due on Tuesday 21st.
+    Paid by standard credit it is due on Monday already. All three sides are reachable."""
+    def acct(method, as_of, payments):
+        return _printed_account("P", "electricity", {
+            "invoices": [_bill("2020-03-01", "2020-03-31", invoice_number=1, due_date="2020-04-18")],
+            "payment_record": {"payments": payments, "missed": 0, "returned": 0},
+            "page_totals": {"as_of_date": as_of},
+            "page_ledger": [{"invoice_number": 1, "method": method}]})
+    i = "INV_PAYMENT_RECORD_RECONCILES_TO_COLLECTIONS_DUE"
+    assert _grade_one(i, acct("direct_debit", "2020-04-20", 0))[0] == "UNREACHED"
+    assert _grade_one(i, acct("direct_debit", "2020-04-20", 1))[0] == "UNREACHED"
+    assert _grade_one(i, acct("direct_debit", "2020-04-21", 1))[:2] == ("CLEAN", [])
+    assert _grade_one(i, acct("direct_debit", "2020-04-21", 0))[:2] == ("BREACHED", ["paid + missed != due"])
+    assert _grade_one(i, acct("standard_credit", "2020-04-20", 1))[:2] == ("CLEAN", [])
+
+
 def test_every_leg_of_the_carbon_and_usage_row_is_reachable():
     def acct(kwh, months):
         return _printed_account("C", "gas", {
