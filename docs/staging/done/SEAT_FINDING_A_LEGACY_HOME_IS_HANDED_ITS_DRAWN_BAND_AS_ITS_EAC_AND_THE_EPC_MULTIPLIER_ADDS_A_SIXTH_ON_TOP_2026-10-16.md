@@ -142,3 +142,19 @@ series. The other legitimate shape, NHH with a D0019 EAC, would mean un-authorin
 **Prediction R1:** C7's 50 estimated bills become actual, and K1 electricity from 2016-07 to 2020-02
 falls onto the D48 finding's ex-C7 series (within +-4% at every month end; already shown by its P5).
 **R2:** C8 and C9 move by under 1 point, because neither draws out of smart mode.
+
+## Closed 2026-11-30: both fixes landed; Q1-Q5 cannot be graded on their subject
+
+- **F1** landed in `75156811ef` (4 Nov), `run_phase2b.register_legacy_premises_on_their_own_reads`, with the
+  drawn band kept in `_WORLD_BASE_EAC_KWH` as the trap above required. Q6 (settled kWh unchanged) is held by its
+  control, `tests/simulation/test_a_legacy_premise_is_registered_on_its_own_reads.py`.
+- **The C7 fix** landed in `254b4686a7` (20 Oct): `meter_reads.is_communicating` treats a half-hourly-settled
+  meter as read. R1 and R2 were not graded here.
+- **Q1-Q5 are ungradeable as written, and they are not refuted.** In run `run_output_372beda92f_20261130T131841Z`
+  (which carries F1), `demand_provider_by_customer` has 571 `fabric_physics`, 4 `hh_metered_reads` and only 2
+  `legacy_pc1_rescaled` (C5, C6). Neither of those two has a settled year in `demand_estimation_log`. So the 232-home
+  legacy population moved to the fabric provider, and these predictions have no subject left.
+  The nearest reading is on the successor population: first graded term `true_eac_kwh` over
+  `opening_registry_kwh_by_customer`. It is **-1.7%** for the fabric 2016 cohort (n=80) and **-1.0%** for later homes
+  (n=25). Both are inside Q1's [-4%, +1%].
+- F2 (what EPC band predicts about non-heating electricity) stays a GAP. It was not built here.
