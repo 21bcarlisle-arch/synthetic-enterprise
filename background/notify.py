@@ -167,7 +167,10 @@ def notify(message: str, *, kind: str, transition_key: str | None = None,
             #
             # Guarded whole: a failure to file the work item must never swallow the alarm that
             # prompted it, which would turn a loud outage into a silent one.
-            if repeats >= _ESCALATE_AFTER and not escalated:
+            # A director_echo is a RECEIPT, not a condition: the advisor channel acks each file
+            # on every draw, and escalating that filed "repeating alarm" findings for 44 days
+            # about files long since actioned (the 17 Oct ADVISOR_CHANNEL document).
+            if repeats >= _ESCALATE_AFTER and not escalated and kind != "director_echo":
                 try:
                     from background import alarm_repetition
                     if alarm_repetition.escalate(message, key=transition_key,

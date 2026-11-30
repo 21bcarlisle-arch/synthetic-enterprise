@@ -140,3 +140,18 @@ def test_allowlist_has_no_stale_entries():
 # publish. The gate runs `-m 'not operational'`. See tests/conftest.py for the marker.
 import pytest  # noqa: E402,F811
 pytestmark = pytest.mark.operational
+
+
+# ── A receipt is not a condition: a repeated director_echo never escalates into the draw ──
+def test_a_repeated_director_echo_is_never_escalated_but_a_repeated_alarm_is(sent, monkeypatch):
+    """Defect: the advisor channel's per-draw ack (kind=director_echo) escalated into a
+    'repeating alarm' finding that stood 44 days. Control first: the same repetition as a
+    real_alarm DOES escalate, so a notify() that never escalates cannot pass."""
+    from background import alarm_repetition
+    filed = []
+    monkeypatch.setattr(alarm_repetition, "escalate",
+                        lambda message, **kw: filed.append(kw["key"]) or True)
+    for _ in range(5):
+        N.notify("stuck", kind="real_alarm", transition_key="alarm-k", state="S")
+        N.notify("read x; drawn", kind="director_echo", transition_key="echo-k", state="drawn")
+    assert filed == ["alarm-k"]
