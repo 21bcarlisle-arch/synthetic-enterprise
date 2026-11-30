@@ -71,3 +71,18 @@ Probable failure mode: **a mismatch test that only reaches the sites already fix
 Proportionality: harness correctness plus one knowledge note. Implement directly.
 
 — Director steer, 29 Nov 2026, his words above; the reading and drafting are the advisor's.
+
+## Done
+
+- **Reading log.** The five rows were appended to `docs/institutional/reading_log.md`. Each one
+  resolves to a build concept.
+- **Items 1, 2 and 2.4 are filed as one work item,**
+  `seat-finding-paired-comparisons-are-not-checked-as-a-class-for-shared-state-and-disturbance`
+  (LATENT, H_harness). It covers the inventory of paired sites, the requirement stated once, one
+  mismatch control over the whole partition (an unreachable site is a finding), per-household
+  effect error, the K8 note on when the company's savings counterfactuals hold, and the harness's ρ
+  per claim type as a diagnostic only (W7).
+- **Not yet done:** the inventory, the control, the note and ρ. **The advisor's paper findings were
+  not re-checked against the arXiv full text in this tick.** The work item's first step reads them.
+
+Decision: harness yes

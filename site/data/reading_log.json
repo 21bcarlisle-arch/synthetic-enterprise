@@ -869,11 +869,81 @@
     "label": null,
     "anchor": null
    }
+  },
+  {
+   "read": "29 Nov",
+   "source": "\"Two Actions from One State: Fork Futures Teach JEPA World Models to Compare\" (arXiv 2611.28350; read from the project page and the HF abstract, authors anonymous); shared by the director",
+   "claim": "Two actions from one restored state, differenced, identify an action's effect along the sampled directions. A branch mismatch leaves totals looking right while worst-zone effect error rises from 0.22 to 6.66",
+   "evidence": "Single paper; PushT gain within seed noise",
+   "verdict": "ADOPT",
+   "done": "Our rankq fault was a broken fork. Filed as a class check over every paired comparison: `seat-finding-paired-comparisons-are-not-checked-as-a-class-for-shared-state-and-disturbance`",
+   "concept": "Testing and controls",
+   "placed": {
+    "kind": "step",
+    "label": "Testing and controls",
+    "anchor": "s-build-Testing-and-controls"
+   }
+  },
+  {
+   "read": "29 Nov",
+   "source": "Balestriero, LeCun & Varaku, \"Counterfactual World Models\" (arXiv 2611.24778); shared by the director",
+   "claim": "A counterfactual is the observed outcome plus the predicted difference when action and disturbance add. It fails at discontinuities, at folds, and when the disturbance scales the command. The interaction ratio ρ > 1 means the correction is worse than none. Factual logs alone cannot certify it",
+   "evidence": "Single paper, four simulators",
+   "verdict": "ADOPT",
+   "done": "Bounds the company's savings claims. The harness grades ρ per claim type against the world's exact fork, as a diagnostic only (W7). Same work item, items 5-6",
+   "concept": "Testing and controls",
+   "placed": {
+    "kind": "step",
+    "label": "Testing and controls",
+    "anchor": "s-build-Testing-and-controls"
+   }
+  },
+  {
+   "read": "29 Nov",
+   "source": "explainx.ai summary of both papers; shared by the director",
+   "claim": "As above",
+   "evidence": "Vendor post",
+   "verdict": "POINTER ONLY",
+   "done": "It attributes Fork-JEPA to Meta, which the paper's page does not, and overstates the 1.2M-step claim",
+   "concept": "Testing and controls",
+   "placed": {
+    "kind": "step",
+    "label": "Testing and controls",
+    "anchor": "s-build-Testing-and-controls"
+   }
+  },
+  {
+   "read": "27 Nov",
+   "source": "Mollick et al., \"Primer\" (Wharton Generative AI Labs); shared by the director",
+   "claim": "An intake agent draws out an expert's unwritten knowledge one question at a time, after checking the published record",
+   "evidence": "Single lab",
+   "verdict": "NOTED",
+   "done": "Offered to the director as one optional practitioner session. Not staged",
+   "concept": "Learning",
+   "placed": {
+    "kind": "concept",
+    "label": "Learning",
+    "anchor": "c-build.learning"
+   }
+  },
+  {
+   "read": "26 Nov",
+   "source": "Stephen Mc Gowan, \"You can't install an AI-SDLC, but you can grow one\"; shared by the director",
+   "claim": "An AI-SDLC is grown, not installed",
+   "evidence": "Single author",
+   "verdict": "CONFIRMS DIRECTION",
+   "done": "His gap (pruning) is our strength. His engineered disagreement is an idea for the next contested design",
+   "concept": "Learning",
+   "placed": {
+    "kind": "concept",
+    "label": "Learning",
+    "anchor": "c-build.learning"
+   }
   }
  ],
  "placed": {
-  "concept": 17,
-  "step": 30,
+  "concept": 19,
+  "step": 33,
   "unplaced": 6,
   "none": 9
  },

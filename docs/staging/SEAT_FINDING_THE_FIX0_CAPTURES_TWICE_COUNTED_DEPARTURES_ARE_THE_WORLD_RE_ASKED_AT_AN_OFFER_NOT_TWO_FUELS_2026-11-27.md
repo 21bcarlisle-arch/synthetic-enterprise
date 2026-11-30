@@ -222,3 +222,26 @@ The next capture also carries `dd4b_complaint_share_at_shock` = 0.02 (director, 
 - **P16.** No prediction on 2017-2020 or 2024.
 
 *Added 30 Nov, before the capture runs:* the base sha also carries a fourth change beside the anchor. An incoming occupant who leaves on an SVT segment now gets its registration-loss notice. On origin `102d24df5f` it got none (`OCC-537536facbde`, 2017-01-01), which was red on `test_every_departure_reaches_the_company_as_exactly_one_notice_per_supply_point`. The departure itself is unchanged. What changes is that the company now hears of it, and whatever the company does on hearing it. It is named here so that P14 and P15 are not read as the anchor alone.
+
+## The capture under 2021 = 15.249529, graded (2026-11-30, `departure_factors_anchor8.json`)
+
+The capture ran at `c4117de700` (origin) plus the one-line anchor patch. The script is `/var/tmp/se-seat-exec-p13.py`, and it computes the same achieved levels as P9's script. As a cross-check, I also read the level from the world's own recorded `realized_churn_probability`, not recomputed. Both readings agree to 0.001pp.
+
+| year | accounts (anchor8 / anchor7) | renewals | SVT floor % | level % at anchors in force | anchor7 level % | record % |
+|---|---|---|---|---|---|---|
+| 2017 | 266 / 266 | 67 | 8.90 | 17.14 | 17.14 | 18.20 |
+| 2018 | 241 / 241 | 30 | 11.99 | 15.80 | 15.81 | 19.07 |
+| 2019 | 223 / 223 | 17 | 13.30 | 16.63 | 16.64 | 20.82 |
+| 2020 | 206 / 206 | 25 | 11.81 | 16.94 | 16.94 | 20.22 |
+| 2021 | 200 / 200 | 18 | 9.73 | **15.573** (at 15.249529) | 17.04 (at 22.102960) | 15.571 |
+| 2022 | 200 / 195 | 0 | 2.12 | — | — | 3.06 |
+| 2023 | 215 / 209 | 0 | 4.38 | 4.38 | 4.41 | 6.33 |
+| 2024 | 229 / 226 | 12 | 4.99 | 7.66 | 7.67 | 9.03 |
+| 2025 | 198 / 196 | 10 | 2.92 | — | — | 10.40 |
+
+- **P13: HELD.** The 2021 achieved level is **15.573%**, against 15.571%, a miss of 0.002pp. The band was 0.3pp. `fit_whole_book` re-fits 2021 on this capture at **15.240426**, which is 0.06% from the anchor in force. This is the fixed point, so no further pass is needed. *Correction beside P9's reading:* on anchor7 I wrote that the 2021 level on this book might be "set by sample". It is not, at least for 2021. The book through 2021 is identical between the two captures, so the anchor alone moved the level, and it landed where the fit said it would.
+- **P14: MISSED as written, and the purpose it guarded holds.** 2016-2021 are identical, at 0.000% in every year. 2022 is **+2.56%** (200 against 195) and 2023 is **+2.87%**. Both are over the 2% band. 2024 is +1.33% and 2025 is +1.02%. P14 existed to rule out a second change to production settings, and identical books up to the anchor year rule that out. The post-2021 growth is what a lower 2021 anchor should do: about 2.9 fewer expected 2021 departures carry accounts into 2022. The fourth change named above (the incoming occupant's registration-loss notice) is also on this base. **I cannot attribute the +5 between those two causes.** The prediction should have been written for 2016-2021 only, and it was not.
+- **P15: HELD.** There are 0 duplicate (customer_id, event_date) pairs in 182 rows, and 43 rows are re-asked, the same as anchor7. `account_denominator_refusal` returns `None`, and so does `svt_composition_refusal`.
+- **P16: no prediction made.** For the record, 2017-2020 and 2024 sit within 0.01pp of anchor7. That is expected, because their books are identical and their anchors are unchanged.
+
+**What follows.** 2021 = 15.249529 is cleared to land, with this capture replacing `docs/reports/qep_g_second_qep_pass_anchor_departure_factors{,_svt_segment_decisions}.json`. The anchor moves `world_level_identity`, so the value-arms controls need arms re-taken in this world (as at `b9ede156f1`). That re-take is a long job, and the anchor lands with it, not before it. `/var/tmp/se-fix0-anchor-refit-landed.sha` is written by that landing, and the rankq and EP1 A4 re-grades stay held on it until then.
