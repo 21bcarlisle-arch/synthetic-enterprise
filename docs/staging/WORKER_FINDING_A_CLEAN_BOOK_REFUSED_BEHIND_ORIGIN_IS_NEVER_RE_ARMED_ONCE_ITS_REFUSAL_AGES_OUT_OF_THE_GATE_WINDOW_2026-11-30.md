@@ -37,3 +37,19 @@ Free memory was 10.9 GB, a publish cycle declares 7 GB, and longjob-anchor15-arm
 of growth to come. An OOM there costs a 7-hour value-arms run. Re-drive
 `docs/staging/done/run_complete_20261130T131841Z.md` with `background/process_run_complete.py` once
 the anchor15 job has exited, unless a newer run has published first.
+
+## Progress, 30 Nov 23:40Z
+
+- **Leg 2 was already fixed** by c924b610e (22:56Z): `_land_publish_commit`'s `behind` branch
+  returns `BEHIND_ORIGIN`, so a landing-time refusal is now stamped `reason=behind_origin`. The
+  21:50Z stamp predates it.
+- **Leg 1 is fixed in this commit.** When the gate state no longer names the run,
+  `refused_marker_to_rearm` reads the marker's newest did-not-land stamp (`_marker_refusal`).
+  Only `behind_origin` can pass on it, because a stamp carries no citation. Control: the
+  `aged_out` test in `test_a_refused_publish_is_re_attempted_once_its_red_is_dead.py`. Both of
+  its mutations go red.
+- **Still owed: one hand re-drive.** The 13:18 book's newest stamp is the pre-fix
+  `commit_refused`, so the live re-arm still refuses it. Read at 23:35Z: "citation reads
+  'not_established' … not 'dead'". Re-drive `docs/staging/done/run_complete_20261130T131841Z.md`
+  with `background/process_run_complete.py` once longjob-anchor15-arms and
+  longjob-heap-holders-200-e2017 have exited. At 23:35Z both were active with 8.9 GB free.

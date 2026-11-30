@@ -182,3 +182,25 @@ def test_once_means_once_per_refusal_not_once_per_marker(tmp_path):
     picked, why = bw.refused_marker_to_rearm(done, None, origin_merged=lambda: True)
     assert picked is None and "since its last refusal" in why, why
     assert json.loads(bw.PUBLISH_GATE_STATE_FILE.read_text())["failures"][0]["ts"] == FAILED_AT
+
+
+@pytest.mark.parametrize("stamp, taken", [(prc.BEHIND_ORIGIN, True), (prc.COMMIT_REFUSED, False)])
+def test_a_refusal_aged_out_of_the_gate_window_is_read_from_the_markers_own_stamp(
+        tmp_path, stamp, taken):
+    """THE DEFECT (30 Nov 23:10Z): the gate state keeps one hour of refusals, so an hour after the
+    clean 372beda92f book was refused behind origin, the re-arm answered "no recorded refusal names
+    372beda92f" and nothing would ever offer it. The marker's own stamp outlives the window. Only
+    the stamp varies, so the taken arm is shown reachable beside the refused one.
+
+    MUTATION: restore `if not own: return None` -> red (behind_origin arm). MUTATION: let
+    `_marker_refusal` read the stamp's reason as `behind_origin` regardless -> red (other arm)."""
+    import json
+    marker = _world(tmp_path, citation="not_established", cause="behind_origin")
+    done = bw.STAGING_DIR / "done"
+    assert prc._stamp_publish_outcome_on_archived_marker(REFUSED, stamp, done_dir=done)
+    bw.PUBLISH_GATE_STATE_FILE.write_text(json.dumps({"last_landed_publish": None,
+                                                      "failures": []}))
+    picked, why = bw.refused_marker_to_rearm(done, None, origin_merged=lambda: True)
+    assert (picked == marker) is taken, why
+    if not taken:
+        assert "not 'dead'" in why, why

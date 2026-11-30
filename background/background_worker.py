@@ -175,8 +175,6 @@ def refused_marker_to_rearm(done_dir: Path, newest_published: str | None,
         except (OSError, ValueError) as exc:
             return None, f"publish gate state unreadable ({exc})"
     failures = (gate_state or {}).get("failures") or []
-    if not failures:
-        return None, "no refused publish is recorded"
     # THE RUN FIRST, THEN ITS OWN REFUSAL. Only a done/ marker whose JSON is still the latest
     # output can be re-attempted, so the refusal that matters is that run's newest one, not
     # whichever run failed last. Keyed to `failures[-1]`, a clean run stayed unpublished while an
@@ -209,9 +207,12 @@ def refused_marker_to_rearm(done_dir: Path, newest_published: str | None,
                       f"a re-attempt would publish a mix of two runs")
     git_hash = next(line[5:].strip() for line in text.splitlines() if line.startswith("Git: "))
     own = [f for f in failures if f.get("git_hash") == git_hash]
-    if not own:
-        return None, f"no recorded refusal names {git_hash}, {marker.name}'s run"
-    last = own[-1]
+    # The gate state keeps one hour of refusals, so an hour on it no longer names this run however
+    # clean it is (30 Nov 23:10Z, 372beda92f). The marker's own newest stamp outlives the window.
+    last = own[-1] if own else _marker_refusal(text)
+    if last is None:
+        return None, (f"no recorded refusal names {git_hash}, {marker.name}'s run, and its "
+                      f"own stamp is unreadable")
     # A `behind_origin` refusal cites no test, so its citation can never read 'dead' and a clean
     # run refused only for the fork stayed unpublished after the fork closed (30 Nov: 372beda92f
     # held while the sweep retried an older run the store fix could not rescue). Git re-asks it.
@@ -286,6 +287,21 @@ def _stamp_offered(marker: Path) -> None:
         fh.write(f"\n{PUBLISH_OFFERED_TAG} at={datetime.now(timezone.utc).isoformat()} -->\n"
                  "Offered once by background_worker.process_leftover_run_markers when the "
                  "weekly window opened with no marker pending.\n")
+
+
+def _marker_refusal(text: str) -> dict | None:
+    """The marker's newest did-not-land stamp, read as a gate-state refusal row, or None.
+
+    It carries no citation, so only a cause git can re-ask (`behind_origin`) can pass on it."""
+    from background.staging_archive_policy import PUBLISH_DID_NOT_LAND_TAG
+    stamps = [line for line in text.splitlines() if line.startswith(PUBLISH_DID_NOT_LAND_TAG)]
+    if not stamps:
+        return None
+    reason = stamps[-1].split("reason=", 1)[-1].split()[0] if "reason=" in stamps[-1] else None
+    at = _rearm_time(stamps[-1])
+    if at == float("inf"):
+        return None
+    return {"cause": reason, "ts": at, "citation_at_head": "not_established"}
 
 
 def _rearm_time(tag_line: str) -> float:
