@@ -35,3 +35,18 @@ customer-year slope as "a lead and has not been measured". That slope is still u
    systems handle scale (streaming, columnar stores on disk, chunked processing).
 5. The row's own proposal (attribute the 300-500 MB gained since the 25 Oct curve, bisect, then R8
    streaming or R6 index-once) is folded into step 1. It is not a separate track.
+
+## The 1,000 cy traced point was stopped at 13:18Z on 30 Nov, unreturned (worker tick)
+
+`longjob-heap-holders-1000.service` had run 484 min against 120 declared (4.0x). It had returned
+nothing: `/var/tmp/se-heap-out/s1000/` held only its stderr. It was at 100% CPU, so it was slow
+under tracemalloc, not hung. The sim-runner had deferred every cycle since 12:33Z by yielding to it
+and the 2,000 point. That held the publish wedge open after its cause (the gas no-repeat row) was
+fixed in 2dcf6b7097. Publishing is priority zero by ruling, so the smaller and more overrun point was
+stopped with `launch_long_job.stop`. The 2,000 point still runs. No reading from the 1,000 point
+exists, so the pre-registration stands unanswered for that point.
+
+Relaunch once a book has published, with a duration declared from this run (more than 484 min):
+`python3 -m tools.settlement_ceiling_probe --budgets 1000 --force --heap --scratch
+/var/tmp/se-heap-out/s1000 --json /var/tmp/se-heap-out/point_1000.json`, through
+`background.launch_long_job`.
