@@ -24,9 +24,9 @@
     "run_retained": true,
     "verified_at": "2026-11-27T03:13:09Z"
   },
-  "paused_gate": null,
-  "paused_reason": null,
-  "paused_since": null,
+  "paused_gate": "Refused by the domain-invariant check: 2 of its rules are broken and no dated exception covers them. The household summary \"N payments, R returned, M missed\" counts collections, not ledger rows or reminder events [INV_PAYMENT_RECORD_RECONCILES_TO_COLLECTIONS_DUE]: broken on 99 of 889 checked (unit: account (printed payment counter against collections due)); Domestic gas use is mostly space heating, and space heating follows outdoor temperature, so a home's measured gas use in a calendar month moves from one year to the next with that month's heating\u2026 [INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR]: broken on 9 of 98 checked (unit: gas leg with a measured month a year after another).",
+  "paused_reason": "domain-invariant breaches at git=4456eac706 that no exception covers: INV_PAYMENT_RECORD_RECONCILES_TO_COLLECTIONS_DUE 99 (no exception); INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR 9 (9 breaches exceed the exception's max_breached 4)",
+  "paused_since": "2026-11-30T04:40:45Z",
   "schema": 1,
   "showing_run": {
     "generated_at": "2026-11-27T03:13:09Z",
@@ -40,6 +40,6 @@
     "run_retained": true,
     "verified_at": "2026-11-27T03:13:09Z"
   },
-  "verification_state": "verified",
-  "written_at": "2026-11-27T03:13:09Z"
+  "verification_state": "paused",
+  "written_at": "2026-11-30T04:40:45Z"
 }
