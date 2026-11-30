@@ -219,6 +219,13 @@ class LandingRefused(Exception):
     provable: `land()` either returns a commit sha or raises, and never returns None."""
 
 
+class BehindOrigin(LandingRefused):
+    """The strand guard: the primary checkout is behind origin/main, so NOTHING was gated. A
+    caller can re-ask this one of git once the checkout catches up, which it cannot do for a red.
+    Typed, not matched on its text, because the publisher filed it as an unnamed non-test refusal
+    (30 Nov 21:50Z), and the re-arm that answers `behind_origin` never saw the clean run again."""
+
+
 class IndexNotRefreshed(LandingRefused):
     """THE COMMIT LANDED. Only the shared index was left disagreeing with it.
 
@@ -1831,7 +1838,7 @@ def _refuse_a_landing_a_behind_checkout_would_strand(root: Path, parent: str,
         if side and _git(root, "merge-base", "--is-ancestor", up, side).returncode == 0:
             return
     behind = _git_text(root, "rev-list", "--count", "{}..{}".format(parent, up))
-    raise LandingRefused(
+    raise BehindOrigin(
         "this is the PRIMARY checkout and its HEAD {} is {} commit(s) behind origin/main ({}). "
         "A commit here would advance the shared branch on a base origin has moved past, so it "
         "cannot reach origin as itself: it strands until someone merges it, and a second landing "

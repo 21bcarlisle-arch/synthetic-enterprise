@@ -145,3 +145,40 @@ def test_another_unanswered_cause_is_not_re_attempted_however_git_reads(tmp_path
     picked, why = bw.refused_marker_to_rearm(bw.STAGING_DIR / "done", None,
                                              origin_merged=lambda: True)
     assert picked is None and "not 'dead'" in why, why
+
+
+def test_a_later_refusal_of_an_overtaken_run_does_not_hide_the_latest_runs_own(tmp_path):
+    """THE DEFECT (30 Nov 22:10Z): the selector read `failures[-1]`, and an older book that can
+    never publish (4456eac706, invariant-refused, its marker still in staging/) kept failing after
+    the clean 372beda92f run, so the clean run's own answered refusal was never read.
+
+    MUTATION: select `failures[-1]` instead of the latest run's own newest refusal -> red."""
+    import json
+    _world(tmp_path, citation="not_established", cause="behind_origin")
+    state = json.loads(bw.PUBLISH_GATE_STATE_FILE.read_text())
+    state["failures"].append({"git_hash": "4456eac706", "ts": FAILED_AT + 600,
+                              "citation_at_head": "not_established",
+                              "cause": "domain_invariant_refused"})
+    bw.PUBLISH_GATE_STATE_FILE.write_text(json.dumps(state))
+    done = bw.STAGING_DIR / "done"
+    picked, why = bw.refused_marker_to_rearm(done, None, origin_merged=lambda: True)
+    assert picked == done / REFUSED, why
+
+
+def test_once_means_once_per_refusal_not_once_per_marker(tmp_path):
+    """A marker re-attempted at 18:07 and refused again at 21:50 behind origin is owed one more
+    attempt once git answers the new refusal; a tag NEWER than the refusal still blocks.
+
+    MUTATION: block on any re-arm tag regardless of its time -> red (first assert)."""
+    import json
+    marker = _world(tmp_path, citation="not_established", cause="behind_origin")
+    done = bw.STAGING_DIR / "done"
+    with open(marker, "a") as fh:
+        fh.write(f"\n{bw.PUBLISH_REARMED_TAG} at=2026-10-01T00:00:00+00:00 -->\n")
+    picked, why = bw.refused_marker_to_rearm(done, None, origin_merged=lambda: True)
+    assert picked == marker, why
+    with open(marker, "a") as fh:
+        fh.write(f"\n{bw.PUBLISH_REARMED_TAG} at=2026-11-30T23:00:00+00:00 -->\n")
+    picked, why = bw.refused_marker_to_rearm(done, None, origin_merged=lambda: True)
+    assert picked is None and "since its last refusal" in why, why
+    assert json.loads(bw.PUBLISH_GATE_STATE_FILE.read_text())["failures"][0]["ts"] == FAILED_AT

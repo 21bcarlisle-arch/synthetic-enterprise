@@ -2106,7 +2106,7 @@ def test_a_pathspec_landing_on_a_primary_checkout_behind_origin_is_refused(repo:
     (repo / "code.py").write_text("VALUE = 2\n")
     before = _head(repo)
 
-    with pytest.raises(sl.LandingRefused) as exc:
+    with pytest.raises(sl.BehindOrigin) as exc:
         sl.land(repo, ["code.py"], "would strand")
 
     assert _head(repo) == before, "a landing behind origin moved the shared branch"
@@ -2131,7 +2131,9 @@ def test_origin_moving_while_the_gate_runs_is_refused_at_the_swap(repo: Path, mo
     monkeypatch.setattr(sl, "run_gate", gate)
     (repo / "code.py").write_text("VALUE = 2\n")
     before = _head(repo)
-    with pytest.raises(sl.LandingRefused) as exc:
+    # Typed, so the publisher files it as `behind_origin`, which its re-arm re-asks of git.
+    # MUTATION: raise plain LandingRefused at the swap -> red.
+    with pytest.raises(sl.BehindOrigin) as exc:
         sl.land(repo, ["code.py"], "origin moves mid-gate")
     assert _head(repo) == before, "a landing that fell behind during its gate moved the branch"
     assert "behind origin/main" in str(exc.value)

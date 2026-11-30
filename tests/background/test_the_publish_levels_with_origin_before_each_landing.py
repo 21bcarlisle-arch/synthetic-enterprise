@@ -58,3 +58,23 @@ def test_a_declined_advance_says_why_in_the_publisher_log(monkeypatch):
         assert prc._level_with_origin_before_landing(1)["advanced"] is advanced
         assert len(lines) == 1 and reason in lines[0], (advanced, lines)
         assert ("did NOT fast-forward" in lines[0]) is (not advanced), lines
+
+
+def test_the_strand_guards_refusal_is_flagged_behind_and_any_other_is_not(monkeypatch):
+    """The flag `git_commit_push` reads to file the refusal as `behind_origin`.
+
+    MUTATION: hardcode `"behind": False` in `_land_publish_commit` -> red."""
+    from tools import surgical_land
+
+    monkeypatch.setattr(prc, "log", lambda *a, **k: None)
+    monkeypatch.setattr(prc, "_record_commit_hook_duration", lambda *a, **k: None)
+    monkeypatch.setattr(prc, "_wait_for_a_quiet_tree", lambda *a, **k: {"waited_seconds": 0})
+    monkeypatch.setattr(prc, "_advance_to_origin_or_say_why",
+                        lambda *a, **k: {"advanced": False, "reason": "x"})
+    for exc, behind in ((surgical_land.BehindOrigin("behind"), True),
+                        (surgical_land.LandingRefused("red"), False)):
+        def fake_land(*a, _e=exc, **k):
+            raise _e
+        monkeypatch.setattr(surgical_land, "land", fake_land)
+        out = prc._land_publish_commit([str(prc.PROJECT_DIR / "x.json")], "msg", "abc1234")
+        assert out["sha"] == "" and out["behind"] is behind, out

@@ -114,3 +114,16 @@ leg showing another cause is not re-armed by git's answer. Mutation-checked.
 **Still open, not done here:** the publisher reads this invariant only at publish. The one-leg
 control proposed above (two Decembers, different cell HDD, settled kWh differ) would have caught it
 in the run. The run also records no per-leg `from_normal` count, so a store gap still settles silently.
+
+## Correction, 30 Nov ~22:45Z: the re-arm fix was not enough on its own
+
+The claim above, that the clean run is re-attempted once git answers `behind_origin`, did not hold.
+Three more things kept it out:
+
+- At 21:50Z the 372beda92f publish lost to origin again. The strand guard refused it, and the
+  failure was filed `non_test_gate_refusal`, not `behind_origin`.
+- Then the 4456eac706 book failed again at 22:10Z. The re-arm read only `failures[-1]`.
+- The 18:07Z re-arm tag blocked the marker "once" for good.
+
+All three are fixed in the landing that carries this note. See `docs/design/PUBLISH_DECOUPLING.md`,
+"Amended 30 Nov 2026".

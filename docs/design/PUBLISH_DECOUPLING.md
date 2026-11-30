@@ -159,6 +159,22 @@ reason:
 The re-attempt then goes through the same publisher, the same hooks, the same weekly window and
 the same newest-first ordering. **No gate is widened.**
 
+**Amended 30 Nov 2026: three conditions above were wrong, and each one alone kept a clean book
+unpublished.** Run `372beda92f` (13:18Z) passed every invariant, then lost its landing at 21:50Z
+when origin moved during the gate. Meanwhile the invariant-refused `4456eac706` book kept failing
+after it. As now built:
+
+- Conditions 1 and 3 run the other way round. The marker comes first: the newest `did-not-land`
+  `done/` marker whose JSON is still `run_output_latest.json` (condition 6). Its refusal is that
+  run's own newest failure, not `failures[-1]`. A later failure by an overtaken run no longer hides
+  it. Condition 1 also passes for `cause: behind_origin` once origin/main is an ancestor of HEAD
+  (`ba8f179ce0`).
+- Condition 5 is **once per refusal**. A `publish-rearmed` tag blocks only when its time is at or
+  after the refusal's `ts`. The livelock stays closed: a failed re-attempt records a newer
+  refusal, and that one must be answered too.
+- The strand guard in `surgical_land` raises the typed `BehindOrigin`. The publisher files it as
+  `behind_origin`. It used to be an unnamed `non_test_gate_refusal`, which nothing re-asks.
+
 **Known bound.** A lock-skip spends the one re-attempt, because the tag is written before the
 invocation. A lock-skip means another publisher holds the run lock, which in practice is a newer
 run publishing, and that overtakes this one. A re-attempt that lands leaves the old

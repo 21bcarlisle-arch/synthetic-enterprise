@@ -7402,6 +7402,7 @@ def _land_publish_commit(pathspec, msg, git_hash):
                                      "timeout" if _gate_was_killed(str(exc)) else "refused",
                                      chains=_chains_run(len(lost) >= PUBLISH_LAND_ATTEMPTS))
         return {"sha": "", "refusal": str(exc), "lost": lost,
+                "behind": isinstance(exc, surgical_land.BehindOrigin),
                 "waited_seconds": round(waited_between[0], 1)}
     except Exception as exc:  # noqa: BLE001 -- see the docstring: every failure is a value
         # A raise interrupts an attempt that WAS running, so that partial chain counts.
@@ -8045,6 +8046,12 @@ def git_commit_push(git_hash, net_margin, outcome=None, json_path=None):
     landing = _land_publish_commit(pathspec, msg, git_hash)
     if not landing["sha"]:
         _text = landing["refusal"]
+        if landing.get("behind"):
+            # Origin moved while this cycle gated, so the strand guard refused before any gate
+            # ran. Recorded as the git condition it is, which the worker's re-arm re-asks of git;
+            # filed as an unnamed non-test refusal it was never re-attempted (30 Nov, 372beda92f).
+            log("Publish landing REFUSED behind origin, nothing gated: {}".format(_text[:600]))
+            return _outcome(BEHIND_ORIGIN, False, evidence=_text[:600])
         if "are already at HEAD" in _text:
             log("Publish landing: the named paths are already at HEAD, so the resulting tree is "
                 "identical to the committed one and there is nothing to land. A no-op cycle, "

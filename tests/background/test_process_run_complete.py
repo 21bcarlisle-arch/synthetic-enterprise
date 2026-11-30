@@ -3115,6 +3115,22 @@ class TestTheTwoRoomsRepairRunsAtTheCommitRatherThanACycleEarlier:
             "gate would have refused this publish -- the repair did not reach the point of use")
         assert any("Cleared 1 redundant staging duplicate" in m for m in logged), logged
 
+    def test_a_landing_refused_behind_origin_is_recorded_as_behind_origin(
+            self, tmp_path, monkeypatch):
+        """30 Nov 21:50Z: the strand guard refused the clean 372beda92f book before any gate ran,
+        and the outcome was filed `commit_refused` with an unnamed non-test cause, which the
+        worker's re-arm never re-asks. Both legs, only the landing's `behind` flag varying.
+
+        MUTATION: delete the `landing.get("behind")` branch in `git_commit_push` -> red."""
+        self._wire(tmp_path, monkeypatch, root_text="a\n", records_text="a\n")
+        for behind, want in ((True, prc.BEHIND_ORIGIN), (False, prc.COMMIT_REFUSED)):
+            monkeypatch.setattr(prc, "_land_publish_commit", lambda *a, _b=behind, **k: {
+                "sha": "", "lost": [], "behind": _b,
+                "refusal": "this is the PRIMARY checkout and its HEAD x is 2 commit(s) behind"})
+            outcome = {}
+            assert prc.git_commit_push("abc1234", 1000.0, outcome=outcome) is False
+            assert outcome["reason"] == want, (behind, outcome)
+
     def test_without_the_repair_the_same_fixture_shows_the_duplicate_PRESENT(
             self, tmp_path, monkeypatch):
         """THE DISCRIMINATING LEG. Without this, the test above passes on an empty fixture.

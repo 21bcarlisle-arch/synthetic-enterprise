@@ -177,7 +177,41 @@ def refused_marker_to_rearm(done_dir: Path, newest_published: str | None,
     failures = (gate_state or {}).get("failures") or []
     if not failures:
         return None, "no refused publish is recorded"
-    last = failures[-1]
+    # THE RUN FIRST, THEN ITS OWN REFUSAL. Only a done/ marker whose JSON is still the latest
+    # output can be re-attempted, so the refusal that matters is that run's newest one, not
+    # whichever run failed last. Keyed to `failures[-1]`, a clean run stayed unpublished while an
+    # older, overtaken book kept failing after it (30 Nov: 372beda92f behind 4456eac706).
+    latest = latest_output if latest_output is not None else RUN_OUTPUT_LATEST
+    candidates = []
+    for path in sorted(Path(done_dir).glob("run_complete_*.md"), key=lambda p: p.name,
+                       reverse=True):
+        try:
+            text = path.read_text(errors="replace")
+        except OSError:
+            continue
+        if "\nGit: " not in text or not staging_archive_policy.publish_did_not_land(path):
+            continue
+        candidates.append((path, text))
+    if not candidates:
+        return None, "no did-not-land marker is archived in done/"
+    marker = text = None
+    for path, body in candidates:
+        run_json = next((Path(line[6:].strip()) for line in body.splitlines()
+                         if line.startswith("JSON: ")), None)
+        try:
+            if run_json and filecmp.cmp(run_json, latest, shallow=False):
+                marker, text = path, body
+                break
+        except OSError:
+            continue
+    if marker is None:
+        return None, (f"{latest.name} is no longer any did-not-land marker's run output, so "
+                      f"a re-attempt would publish a mix of two runs")
+    git_hash = next(line[5:].strip() for line in text.splitlines() if line.startswith("Git: "))
+    own = [f for f in failures if f.get("git_hash") == git_hash]
+    if not own:
+        return None, f"no recorded refusal names {git_hash}, {marker.name}'s run"
+    last = own[-1]
     # A `behind_origin` refusal cites no test, so its citation can never read 'dead' and a clean
     # run refused only for the fork stayed unpublished after the fork closed (30 Nov: 372beda92f
     # held while the sweep retried an older run the store fix could not rescue). Git re-asks it.
@@ -189,37 +223,16 @@ def refused_marker_to_rearm(done_dir: Path, newest_published: str | None,
                       + (" (it was behind origin, and HEAD still does not carry origin/main)"
                          if last.get("cause") == BEHIND_ORIGIN_CAUSE else ""))
     landed, failed_at = gate_state.get("last_landed_publish"), last.get("ts")
-    if landed is not None and (failed_at is None or landed >= failed_at):
+    if landed is not None and (failed_at is None or float(landed) >= float(failed_at)):
         return None, "a publish has landed since the last refusal, so nothing is owed"
-    git_hash = last.get("git_hash")
-    if not git_hash:
-        return None, "the last refusal names no git_hash, so no marker can be tied to it"
-    candidates = []
-    for path in Path(done_dir).glob("run_complete_*.md"):
-        try:
-            text = path.read_text(errors="replace")
-        except OSError:
-            continue
-        if f"\nGit: {git_hash}" in text and staging_archive_policy.publish_did_not_land(path):
-            candidates.append((path, text))
-    if not candidates:
-        return None, f"no did-not-land marker in done/ names {git_hash}"
-    marker, text = max(candidates, key=lambda c: c[0].name)
     stamp = _marker_stamp(marker.name)
     if not stamp or (newest_published and stamp <= newest_published):
         return None, f"{marker.name} is overtaken by published run {newest_published}"
-    if PUBLISH_REARMED_TAG in text:
-        return None, f"{marker.name} was already re-attempted once"
-    run_json = next((Path(line[6:].strip()) for line in text.splitlines()
-                     if line.startswith("JSON: ")), None)
-    latest = latest_output if latest_output is not None else RUN_OUTPUT_LATEST
-    try:
-        same = bool(run_json) and filecmp.cmp(run_json, latest, shallow=False)
-    except OSError:
-        same = False
-    if not same:
-        return None, (f"{latest.name} is no longer {marker.name}'s run output ({run_json}), so "
-                      f"a re-attempt would publish a mix of two runs")
+    # ONCE PER REFUSAL, not once per marker. A re-attempt that fails records a newer refusal,
+    # which must itself be answered before this passes again, so the livelock stays closed.
+    if any(_rearm_time(line) >= float(failed_at or 0)
+           for line in text.splitlines() if line.startswith(PUBLISH_REARMED_TAG)):
+        return None, f"{marker.name} was already re-attempted once since its last refusal"
     return marker, f"{marker.name}'s refusal (git {git_hash}) now reads dead at HEAD"
 
 
@@ -273,6 +286,14 @@ def _stamp_offered(marker: Path) -> None:
         fh.write(f"\n{PUBLISH_OFFERED_TAG} at={datetime.now(timezone.utc).isoformat()} -->\n"
                  "Offered once by background_worker.process_leftover_run_markers when the "
                  "weekly window opened with no marker pending.\n")
+
+
+def _rearm_time(tag_line: str) -> float:
+    """Epoch seconds of a re-arm tag; an unreadable stamp reads as the far future (fail closed)."""
+    try:
+        return datetime.fromisoformat(tag_line.split("at=", 1)[1].split()[0]).timestamp()
+    except (IndexError, ValueError):
+        return float("inf")
 
 
 def _stamp_rearmed(marker: Path) -> None:
