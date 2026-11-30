@@ -141,10 +141,25 @@ RUN_OUTPUT_LATEST = Path("docs/reports/run_output_latest.json")
 # Avoids every string in staging_archive_policy.RECORD_MARKERS, as the did-not-land note does.
 PUBLISH_REARMED_TAG = "<!-- publish-rearmed:"
 
+#: The refusal cause that names a GIT condition, not a red test, so git can re-ask it.
+BEHIND_ORIGIN_CAUSE = "behind_origin"
+
+
+def _origin_is_merged_into_head() -> bool:
+    """True only when git says origin/main is an ancestor of HEAD. Any failure reads False."""
+    try:
+        rc = subprocess.run(["git", "merge-base", "--is-ancestor", "origin/main", "HEAD"],
+                            cwd=Path(__file__).resolve().parent.parent,
+                            capture_output=True, timeout=30).returncode
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return rc == 0
+
 
 def refused_marker_to_rearm(done_dir: Path, newest_published: str | None,
                             gate_state: dict | None = None,
-                            latest_output: Path | None = None) -> tuple[Path | None, str]:
+                            latest_output: Path | None = None,
+                            origin_merged=None) -> tuple[Path | None, str]:
     """`(marker, reason)`: the ONE refused publish this sweep may re-attempt, or `(None, why not)`.
 
     A refused publish archives its marker into done/ before the commit, so a glob of staging/
@@ -163,9 +178,16 @@ def refused_marker_to_rearm(done_dir: Path, newest_published: str | None,
     if not failures:
         return None, "no refused publish is recorded"
     last = failures[-1]
-    if last.get("citation_at_head") != "dead":
+    # A `behind_origin` refusal cites no test, so its citation can never read 'dead' and a clean
+    # run refused only for the fork stayed unpublished after the fork closed (30 Nov: 372beda92f
+    # held while the sweep retried an older run the store fix could not rescue). Git re-asks it.
+    behind_answered = (last.get("cause") == BEHIND_ORIGIN_CAUSE
+                       and (origin_merged or _origin_is_merged_into_head)())
+    if last.get("citation_at_head") != "dead" and not behind_answered:
         return None, (f"the last refusal's citation reads {last.get('citation_at_head')!r} at "
-                      f"HEAD, not 'dead' -- its red is not shown answered")
+                      f"HEAD, not 'dead' -- its red is not shown answered"
+                      + (" (it was behind origin, and HEAD still does not carry origin/main)"
+                         if last.get("cause") == BEHIND_ORIGIN_CAUSE else ""))
     landed, failed_at = gate_state.get("last_landed_publish"), last.get("ts")
     if landed is not None and (failed_at is None or landed >= failed_at):
         return None, "a publish has landed since the last refusal, so nothing is owed"

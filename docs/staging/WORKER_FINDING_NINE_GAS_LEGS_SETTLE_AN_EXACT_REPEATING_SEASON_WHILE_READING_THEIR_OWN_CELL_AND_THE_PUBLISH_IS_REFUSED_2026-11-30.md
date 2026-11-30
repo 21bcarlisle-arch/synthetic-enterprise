@@ -78,3 +78,39 @@ The trace names the path these legs settle through. The fix makes that path read
 cell. A fresh book's breach count is at or under the exception's ceiling, and the publish lands.
 If the path is a legitimate one the exception should cover, the exception is re-filed with the
 route named, never with its ceiling raised to the count.
+
+## Traced, 30 Nov 18:10Z: hypothesis 1 was right, and it was refuted against the wrong store
+
+**Correction to "Hypotheses refuted" above.** Hypothesis 1 was measured against TODAY's store. The
+refused book was settled at 03:47 against the store at `4456eac706`, and that store held 1,091 cells,
+**neither E242N0055 (SYN-2016-068g) nor E443N0112 (SYN-2016-135g)**. HEAD's store holds 1,166 cells,
+both of them included. The 75 cells came in `2dcf6b7097` at 12:29, nine hours after the run. So those legs fell to the
+1991–2020 normal. The book matches `resi_daily_gas_kwh` on `REFERENCE_MONTHLY_HDD[m]/30` to 0.1 kWh
+(AQ 9,443.6: Dec 1,409.44, Feb 1,169.80, Apr 888.79, Aug 204.43, against the ledger's 1,409.5,
+1,169.8–1,169.9, 888.8–888.9 and 204.4–204.5). The world's own output repeats too: Jan 2017 and Jan
+2018 both settle 1,441.6984 kWh. Hypothesis 2's probe was also run on the extended store, so both
+probes were blind to the cause.
+
+**The newer book is clean.** Run `372beda92f` (13:18Z) carries `2dcf6b7097`. Proxy: same-month
+year-on-year repeats within 0.05 kWh in the world's monthly gas (`per_customer_monthly`, a superset of
+the ledger's measured months):
+
+| run | pairs | repeats | share | legs with 3+ repeats |
+|---|---|---|---|---|
+| 4456eac706 (03:47, refused) | 10,930 | 589 | 5.39% | 17 |
+| 372beda92f (13:18) | 10,771 | 47 | 0.44% | 3 |
+
+SYN-2016-068g's January moves with its cell (1,222.4, then 1,138.5).
+
+**So no world fix is owed. What held the wedge was the publisher.** The 13:18 run's publish was
+refused only as `behind_origin`. Re-arming a done/ marker required `citation_at_head == 'dead'`, and a
+`behind_origin` refusal cites no test, so it reads `not_established` for good. The clean run was never
+re-attempted, and the sweep kept retrying the 03:47 run, which the store fix cannot rescue. The fix
+(`background/background_worker.py::refused_marker_to_rearm`): a `behind_origin` refusal counts as answered when
+`git merge-base --is-ancestor origin/main HEAD` holds. The control is in
+`tests/background/test_a_refused_publish_is_re_attempted_once_its_red_is_dead.py`: both legs, plus a
+leg showing another cause is not re-armed by git's answer. Mutation-checked.
+
+**Still open, not done here:** the publisher reads this invariant only at publish. The one-leg
+control proposed above (two Decembers, different cell HDD, settled kWh differ) would have caught it
+in the run. The run also records no per-leg `from_normal` count, so a store gap still settles silently.

@@ -43,7 +43,7 @@ def _isolate(tmp_path, monkeypatch):
 
 
 def _world(tmp_path, *, citation="dead", landed=None, git=GIT, outputs_same=True,
-           name=REFUSED, published_after=None):
+           name=REFUSED, published_after=None, cause=None):
     """The 19 Oct state: one refused marker in done/, its run JSON on disk, latest equal to it."""
     done = bw.STAGING_DIR / "done"
     run_json = tmp_path / f"run_output_{git}.json"
@@ -57,7 +57,8 @@ def _world(tmp_path, *, citation="dead", landed=None, git=GIT, outputs_same=True
     bw.PUBLISH_GATE_STATE_FILE.write_text(__import__("json").dumps({
         "last_landed_publish": landed,
         "failures": [{"git_hash": GIT, "ts": FAILED_AT, "citation_at_head": citation,
-                      "kind": "commit_did_not_land", "rc": 77}],
+                      "kind": "commit_did_not_land", "rc": 77,
+                      **({"cause": cause} if cause else {})}],
     }))
     return done / name
 
@@ -118,3 +119,29 @@ def test_each_guard_refuses_with_its_reason(tmp_path, monkeypatch, arm, kwargs, 
     assert reason_word in why, f"{arm}: the refusal must name its reason, got {why!r}"
     assert _sweep(monkeypatch) == [], f"{arm}: the sweep must not invoke the publisher"
 
+
+
+def test_a_run_refused_only_for_being_behind_origin_is_re_attempted_once_origin_is_merged(tmp_path):
+    """THE DEFECT (30 Nov): `behind_origin` cites no test, so its citation reads `not_established`
+    forever, and the clean 372beda92f run was never re-attempted after the fork closed while the
+    sweep kept retrying an older run. Both legs, with only git's answer varying.
+
+    MUTATION: drop `behind_answered` from the guard -> red (first assert). MUTATION: make
+    `behind_answered` ignore `origin_merged` -> red (second assert)."""
+    _world(tmp_path, citation="not_established", cause="behind_origin")
+    done = bw.STAGING_DIR / "done"
+    picked, why = bw.refused_marker_to_rearm(done, None, origin_merged=lambda: True)
+    assert picked == done / REFUSED, why
+    picked, why = bw.refused_marker_to_rearm(done, None, origin_merged=lambda: False)
+    assert picked is None and "still does not carry origin/main" in why, why
+
+
+def test_another_unanswered_cause_is_not_re_attempted_however_git_reads(tmp_path):
+    """The re-ask is scoped to the git cause. A refusal by a gate that names nothing git can
+    re-ask stays refused even when origin is merged.
+
+    MUTATION: test `origin_merged()` without the cause check -> red."""
+    _world(tmp_path, citation="not_established", cause="domain_invariant_refused")
+    picked, why = bw.refused_marker_to_rearm(bw.STAGING_DIR / "done", None,
+                                             origin_merged=lambda: True)
+    assert picked is None and "not 'dead'" in why, why
