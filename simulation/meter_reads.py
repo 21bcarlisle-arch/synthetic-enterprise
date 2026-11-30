@@ -80,6 +80,7 @@ import dataclasses
 import datetime as dt
 import functools
 import math
+import os
 import random
 from dataclasses import dataclass
 from pathlib import Path
@@ -439,6 +440,25 @@ MUST_READ_ARMS = ("register", "ceiling")
 # OFF until the per-customer, opex-credit, bad-debt and retention-netting arms are graded: turning it
 # on moves the world digest, so the value arms are re-taken with it.
 SMART_METER_EXCHANGE = False
+# The run-level override, so an off/on pair can run at one commit (D48 flip prereg, 2026-11-15, "The
+# arms"). An environment variable and not a constructor argument threaded down one path, because a run
+# builds read feeds in five places (phase 2b's in-loop reads, the DD review, the collection book's stop
+# notice, the off-DD rebill and the published bills) and one world must answer all five the same way.
+SMART_METER_EXCHANGE_ENV = "SE_SMART_METER_EXCHANGE"
+
+
+def smart_meter_exchange_in_force() -> bool:
+    """The switch this process runs: `1` on, `0` off, unset or empty the module default.
+
+    Anything else refuses, by name: a run that cannot say which world it ran in has no book to grade.
+    """
+    raw = os.environ.get(SMART_METER_EXCHANGE_ENV, "")
+    if raw == "":
+        return SMART_METER_EXCHANGE
+    if raw in ("0", "1"):
+        return raw == "1"
+    raise ValueError(f"{SMART_METER_EXCHANGE_ENV}={raw!r} is neither '0' nor '1', so this run "
+                     "cannot say whether a meter on supply is ever exchanged for a smart one")
 
 
 def must_read_due(commodity: str, meter_type: str, consecutive_estimated_count: int,
@@ -827,7 +847,7 @@ class SimulatedReadFeed:
                 raise ValueError(f"arm {arm!r} is not one of {MUST_READ_ARMS}")
         self.must_read_arm = must_read_arm
         self.instructed_read_arm = instructed_read_arm
-        self.smart_meter_exchange = (SMART_METER_EXCHANGE if smart_meter_exchange is None
+        self.smart_meter_exchange = (smart_meter_exchange_in_force() if smart_meter_exchange is None
                                      else smart_meter_exchange)
         self._base_seed = base_seed
         self._meter: dict[str, dict] = {}

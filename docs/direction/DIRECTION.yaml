@@ -1,276 +1,149 @@
 version: 1
-oriented_at: "2026-11-30T15:23:48.261185+00:00"
+oriented_at: "2026-11-30T21:23:43.035231+00:00"
 thesis_read: >-
-  This stretch moved nothing toward the thesis's central comparison. In 3.0 h there were 8 commits, 3 of them substantive,
-  split 0 supplier, 1 world and 7 other. That is the fifth stretch in six with no supplier commit, so against his "mostly
-  supplier work" the balance went backwards. What did land was groundwork the comparison stands on, plus one real answer.
-  The director's question "But what am I preventing with 3?" is answered on origin (44db06d37, both register keys answered,
-  both 29 Nov rulings in advisor/done), so that open wrong row is corrected. The demand-vector N cause is found: it is the
-  yardstick, an N that counts NNLS candidates weighted at most 2,281 per stratum and scored in-sample. Fix-0's 2021 anchor
-  reached its fixed point: P13 held at 15.573% against 15.57% under 15.249529 (861569b35). Publishing's two refusing rows
-  are fixed at their causes (2dcf6b709). The first book carrying both those fixes and the B8 blind holdout (372beda92f, pid
-  459863) has been running for 2 h. So the thesis is not closer in result, but it is closer in readiness. What stands between
-  the book and the per-customer-against-flat reading is now narrow and named: the paired-comparison control and the anchor15
-  arms. The paired control is written (6c50b9f3 in /var/tmp/se-seat-executor) but has died five times on the way to origin:
-  twice on the same two reds, once because it bundled a gate change, and once on promotion with another lane's simulation
-  edits in its tree. That is the machine failing to land finished work, not a thesis problem. The steer half-bit. Of the five
-  focus items, the question and the demand-vector page landed, and the paired control was worked but did not land. The
-  renewal re-score, D48 and the heap read were not drawn. D48 has now gone three stretches undrawn, and the renewal re-score
-  now has its input (anchor8 finished 13:19Z), so both lead. The heap measurement has gone backwards: after a day it has zero
-  points. The 1,000 cy traced point was stopped at 4x its declared time. The 2,000 point is 5.5 h in, holds about 14 GB across
-  13 processes, and swap is at 5.8 of 8 GB, beside the B8 book and the anchor15 arms. The traced method is not returning at
-  these sizes, so the item changes method. The 12:24 record (472efebd26) never reached origin. The direction workers read
-  was the shared tree's copy, which is not the same as being on record.
+  This stretch produced the clearest supplier result in a week, but it did not move the comparison against the flat baseline,
+  and the next book that could move it is stuck. There were 13 commits in 3.0 h, 8 of them substantive. The classifier counts 0
+  as supplier, 1 as both and 12 as other, so this is the seventh stretch in eight with no commit it counts as supplier. Three of
+  the "other" commits were supplier work: d031000d6 (renewal), 6403750a4 (B8) and 225818af7 (D48). The result is d031000d6. On
+  the post-fix book 372beda92f, which holds both ending types, the live renewal belief ranks leavers at 0.349 [0.256, 0.446]. The
+  conditioned belief ranks them at 0.797, a paired gap of +0.448 [0.365, 0.531]. The cause is that the live belief scores
+  default anniversaries (0 of 95 left within a year) above fix endings (39 of 71 left). Within fix endings the two beliefs are
+  the same, at -0.009. So the between-type defect is real on a clean book, and my earlier partial correction was right about
+  where it lives. That is the thesis in miniature. A per-customer belief that conditions on what a supplier can see (the ending
+  type) ranks far better than one that does not. The open question is whether it makes money against flat. The owner rule needs
+  the paired ending-term arms, which are held behind the fix-0 anchor. The anchor waits on the anchor15 arms: leg 1 finished at
+  20:10 and the three-seed noise floor is running. So the value-arm row stays unestablished. The steer mostly bit. Last focus
+  items 1 (renewal grade), 2 (D48 read: one live blocker, the unbuilt run flag, now queued as a continuation) and 3 (demand-vector
+  landed as 5707f5921) are finished and drop out here. Item 4, stopping the heap probe, went undrawn for the second time. That
+  matters more than it looked. The 2,000 point is still running at 11.5 h with no output. The sim-runner has deferred every
+  book cycle this evening on a budget it reads as 17,200 to 19,390 MB declared. The anchor15 arms declare 11,200 MB, and
+  heap-holders-2000 is the only other declared long job. The sim-runner also says next_book_requires.yaml lapsed on 24 Nov. No
+  book exists on code from 6403750a49 onward, so the B8 re-grade has nothing to read. Getting that book launched is now focus 1.
+  The 372beda92f publish (Channel F was re-frozen for it in 81cf6940e) is in process_run_complete right now, and the N17 and
+  gas-leg rows wait on it.
 stretch_reviewed:
-  since: "2026-11-30T12:24:47.326028+00:00"
-  commits: 8
-  substantive: 3
+  since: "2026-11-30T18:24:57.425739+00:00"
+  commits: 13
+  substantive: 8
 focus:
-- id: the-renewal-belief-is-re-scored-on-the-departures-the-svt-fix-now-reports
+- id: the-next-book-carries-the-b8-holdout-records
+  lane: B_commercial
+  side: supplier
+  what: The sim-runner has deferred every cycle since at least 21:07Z on budget ("17200 MB already declared";
+    longjob-anchor15-arms declares 11,200). No book exists on code that descends from 6403750a49, so continuation
+    b8-regrade-p3-and-p5-2-on-the-first-book-carrying-would-approach-and-the-floor-record has nothing
+    to read. (a) First write a deviation into docs/staging/records/SEAT_PREREG_THE_HEAP_HOLDERS_OF_THE_BOOK_AND_ITS_SCALING_LAW_2026-11-30.md
+    giving the 2,000 point's elapsed time and last state (its only output is /var/tmp/se-heap-out/s2000/point_2000.stderr).
+    Then run `systemctl --user stop longjob-heap-holders-2000.service` (pids 3976959, 3976975). (b) Read
+    the next sim-runner deferral line (`journalctl --user -u sim-runner`) and record the declared MB before
+    and after the stop. If the heap job held none of it, say so. (c) background/next_book_requires.yaml
+    lapsed on 24 Nov. Rewrite it so the next book must descend from both 6403750a49 (B8 would_approach
+    and the P5.2 floor record) and c4117de700 (OCC SVT exits notified), with a lapse date after 7 Dec.
+    (d) Launch nothing beside the arms by hand. The sim-runner launches when its budget allows.
+  why: B8 is the per-customer price-sensitivity holdout. Its P3 and P5.2 grades are the cheapest supplier
+    result still waiting, and they wait only on a book the runner is not launching. The same book is also
+    the next verification read for N17 and the gas-leg invariant. Done means the sim-runner log shows
+    a book launched on a qualifying sha, or names the one thing other than the arms that still defers
+    it.
+  written_at: 1796074037.902
+- id: the-ending-term-arms-are-predicted-before-they-run
   lane: C_customer_ops
   side: supplier
-  what: 'Do not start a new run. The anchor8 capture finished at 13:19Z, and its base carries c4117de700,
-    which makes an incoming occupant leaving on SVT reach the company as a loss. Read its output in /var/tmp/se-anchor8-capture
-    (departure_factors_anchor8.json, and the desk states it logged). Count the departures the fix newly
-    notifies. Then re-score the AUC of two beliefs on the 2019 desk states: the live renewal churn belief,
-    and the corrected ending-term belief (7a7ad95dc). Use the same scorer as 427e5f021 and 5cdb72eb3,
-    with a bootstrap interval. Write the result as docs/staging/records/SEAT_RESULT_THE_RENEWAL_BELIEF_RE_SCORED_ON_THE_SVT_DEPARTURES_2026-11-30.md.
-    Apply the owner rule of the-live-renewal-belief-ranks-leavers-backwards in docs/direction/wrong_triage.yaml:
-    if the corrected belief''s interval now clears the live belief''s, flip it on in company/policy/decision_policy.py
-    with a test that names the defect. If it does not, write the interval and say so.'
-  why: The live belief ranks leavers backwards (AUC 0.333). Both grades of its fix were taken on a departure
-    population that left out a class. This is the cheapest per-customer supplier result on the box, and
-    its input now exists. Done means the SEAT_RESULT is on origin, and the wrong row is either corrected
-    or carries the new interval.
-  written_at: 1796052446.726
-- id: the-paired-comparison-control-reaches-origin
-  lane: H_harness
-  side: other
-  what: 'Commit 6c50b9f3 ("Every branch of a paired run reads the disturbance the harness forked: one
-    control over every fork site") is in /var/tmp/se-seat-executor, which is locked by the live seat_executor
-    pid 587520, and it has died on landing five times: 1796047668 and 1796049745 red on tests/tools/test_pre_commit_test_gate_censused_batch.py::test_the_strict_census_stays_discharged
-    and tests/architecture/test_a_control_reads_python_as_code.py::test_the_floor_holds_and_no_row_is_stale,
-    1796048646 because [base-judged] refused a bundled tools/pre_commit_test_gate.py change, and 1796050512
-    because its promotion found uncommitted edits to simulation/run_phase2b.py and simulation/coin_drawn_decision_set.py.
-    Do not touch that worktree. Export the commit as a patch, apply it to a fresh worktree at origin/main,
-    and run tools.isolate_hunks --survey on simulation/run_phase2b.py so that only its own hunks travel.
-    Fix both reds at their cause, not by editing the census or the floor to fit. If the gate change is
-    needed, land it first on its own, then the control. Read each landing''s log before relaunching. Never
-    relaunch on the same reds.'
-  why: It is the director's 29 Nov steer, and the precondition for the rankq re-grade, which is the next
-    per-customer-against-flat reading. The rankq re-grade is held on the anchor15 arms, which are already
-    running, so this control is the one piece of that path no machine is moving. Done means the control
-    and its mutation proof are on origin, and the continuation paired-comparisons-share-state-and-disturbance-as-a-class
-    is retired.
-  written_at: 1796052446.726
-- id: d48-the-smart-meter-exchange-predecessors-are-read-from-origin
-  lane: D_billing_metering
-  side: supplier
-  what: Read D48's map row through python3 -m tools.maturity_map_store. Headroom is 8,022 bytes, so keep
-    any write under ~400 bytes. Its park says L3 waits on the SMART_METER_EXCHANGE flip, which was sequenced
-    on 2026-11-15 after churn_roll, candidate A, B11 M7, retention-netting and P0. For each of the five,
-    give the origin commit that spent it (git log origin/main --grep), or name the one thing it still
-    waits on. If all five are spent, write the run as the pre-registration in docs/staging/records/SEAT_PREREG_THE_SMART_METER_EXCHANGE_SWITCH_FOR_D48_2026-11-15.md
-    specifies, and arm it for after the 372beda92f book exits (memory is full now). If they are not all
-    spent, rewrite block_reason so it names the one live predecessor and its blocker.
-  why: Billing accuracy heads his supplier order, and this item has gone three stretches without being
-    drawn. A park naming five steps from 15 Nov is likely blocked on finished work. Done means the flip
-    is armed or graded, or the map row names one live blocker.
-  written_at: 1796052446.726
+  what: 'Desk work, with no run. Add a dated section, "Prediction filed after d031000d6, before the arms",
+    to docs/staging/records/SEAT_PREREG_THE_ENDING_TERM_ARMS_AGAINST_FLAT_ON_A_POST_C09847B7C_BOOK_2026-11-25.md.
+    Use docs/staging/records/SEAT_RESULT_THE_RENEWAL_BELIEFS_ACROSS_BOTH_ENDING_TYPES_ON_372BEDA92F_2026-11-30.md.
+    Say which retention offers the conditioned belief would move: how many default anniversaries lose
+    an offer (95 states, 0 leavers), and how many fix endings gain one (71 states, 39 leavers). Predict,
+    as a range, the sign and size of the paired difference in departure and in GBP per household-year
+    against flat. Name the result that would refute it. Then read the held continuation the-ending-term-arms-re-run-on-a-base-that-notifies-occupant-svt-exits.
+    Confirm that its base descends from c4117de700 and that it cites this prediction. Correct its text
+    through background.seat_continuation if it does not.'
+  why: The corrected belief ranks leavers 0.45 better, but an AUC is not money. The switch-on rule needs
+    the paired arms, and those run as soon as /var/tmp/se-fix0-anchor-refit-landed.sha exists. A prediction
+    filed after its answer is not a prediction. Done means the section is on origin with a commit time
+    earlier than the arms' launch.
+  written_at: 1796074037.902
 - id: why-the-book-cannot-scale-past-400-supply-points
   lane: H_harness
   side: other
-  what: The traced heap method is not returning at these sizes. The 1,000 cy point was stopped at 4x its
-    declared time (566af8388). The 2,000 point (pids 3976959 and 3976975, plus 12 children of ~0.94 GB
-    each) is 5.5 h in, with no point json, and swap is at 5.8 of 8 GB. Read /var/tmp/se-heap-out/s2000/book_growth_campaign.live.json.
-    If it is not past the halfway mark of its simulated span, stop it under the same 4x rule as the 1,000
-    point and record its last progress. Then, after the 372beda92f book (pid 459863) exits, measure one
-    --heap point at a time at 200, 400 and 800 cy. Each of those returns, and three points state a law.
-    Name the three largest holders per customer-year, per supply point and per settlement half-hour, and
-    write docs/staging/records/SEAT_RESULT_ against docs/staging/records/SEAT_PREREG_THE_HEAP_HOLDERS_OF_THE_BOOK_AND_ITS_SCALING_LAW_2026-11-30.md.
-    Record the changed points as a deviation from the prereg, written before they run. Choose R8 (stream)
-    or R6 (index once), with its cost.
-  why: 'Director, 29 Nov: "The question is why not." After a day there are zero measured points, and the
-    2,000 point is competing for memory with the two runs the thesis reading waits on. Done means three
-    measured holders and a law are on origin and the next build is chosen, inside the 7 Dec commitment.'
-  written_at: 1796052446.726
+  what: If focus 1 has not stopped longjob-heap-holders-2000 when this is drawn, do its step (a) here
+    first. Then measure one --heap point at 200 cy in a launch_long_job unit, and only if background.resource_headroom.sample()
+    shows room beside the anchor15 arms (about 8.9 GB available at 21:25Z). Run 400 and 800 one at a time,
+    after the arms exit. Write the SEAT_RESULT. It names the three largest holders per customer-year,
+    per supply point and per settlement half-hour, and it chooses R8 (stream) or R6 (index once) with
+    its cost.
+  why: 'Director, 29 Nov: "The question is why not." After a day and a half there are still no measured
+    points, and the traced method has not returned above 400 cy. Small points return. Done means the three
+    holders and a law are on origin, and the next build is chosen inside the 7 Dec commitment.'
+  written_at: 1796074037.902
 not_now:
-- what: Put b8-grade-p1-to-p5-on-the-first-book-carrying-the-holdout in focus
+- what: Put the D48 SMART_METER_EXCHANGE run-flag build in focus
   why: >-
-    It is queued as a held continuation, and its book (372beda92f, pid 459863) is 2 h into its run. The draw takes it the
-    moment the json exists. A focus row would put a worker on it before there is anything to grade.
-- what: Launch the rankq or EP1 re-grade now
+    225818af7 cut D48's park to one live blocker, the unbuilt flag. The build is already queued as continuation
+    d48-meter-exchange-run-flag-is-built-and-the-flip-pair-armed, written 0.3 h ago, and the draw offers it. A focus row would
+    put a second writer on it. Its flip pair could not launch beside the arms anyway.
+- what: Switch the corrected renewal belief on now, on the strength of the +0.448 paired AUC
   why: >-
-    Both are held behind the anchor15 arms (launch_long_job pid 480782) and the paired control (focus 2). Memory is full,
-    and a launch now would grade an unpaired comparison and slow the arms it waits on.
-- what: Fast-forward the primary checkout so the 19 daemons stop running code 12 commits behind origin
+    The owner rule in wrong_triage asks for a paired-arms departure interval, not a ranking. Ranking leavers is not the same as
+    making money from them. Erring against our own thesis is the safe direction (F11), and the arms are one held step away.
+- what: Launch the ending-term arms, the rankq regrade or the EP1 A4 regrade now
   why: >-
-    The shared tree has dozens of other lanes' tracked edits in it, and moving it by hand would sweep them. The reconcile
-    watcher owns that move and is live (pid 1122951). None of the 12 commits changes what a supplier result depends on.
-- what: Build the V2-from-budget arrears change (his yes, due 11 Dec)
+    All three are held on /var/tmp/se-fix0-anchor-refit-landed.sha. The anchor15 noise floor is running in 12 workers. A launch
+    now would grade a world the anchor is about to move, and it would take memory the arms are using.
+- what: Hand-grade the 372beda92f publish against N17 and the gas-leg invariant
   why: >-
-    It is world-side, and no supplier result waits on it this week. It would also need a fresh 2019 capture, on a box with
-    no memory to spare. It enters focus once the B8 book and the anchor15 arms exit.
-- what: Work the stalled SITE atoms (SITE1, SITE12, SITE15, OPS7 at ~3,590 unchanged draws)
+    process_run_complete is reading it now, on the 13:18 marker after the Channel F re-freeze. A hand read would duplicate the
+    publisher's own invariant gate. The BLOCKING gas-legs finding closes or reopens on that verdict.
+- what: Steer the W2_38 debt grade
   why: >-
-    They are site presentation. Supplier work comes first, and each stalled reading is landing under other ids, which is
-    not a defect.
-- what: Reap the 14 worktrees holding unlanded commits
+    It is in surgical_land now. It is world work, and it would unblock E6 (expected loss as arrears build), but a focus row
+    would race the landing.
+- what: Work the stalled SITE and OPS7 atoms, or reap the eleven worktrees holding unlanded commits
   why: >-
-    Reaping cannot be undone. se-seat-executor holds the paired control (focus 2), and se-heap-probe-20261130 and se-sim-runner-book
-    back today's runs. The October and 17 Nov salvages are presumed disposable but not diffed, so they stay.
+    The site atoms are presentation, they are landing under other ids, and the publisher is mid-attempt. Reaping cannot be
+    undone, and se-heap-probe-20261130 holds today's salvages, which the heap result may need.
 wrong:
 - what: >-
-    THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268
-    desk states from 2019). [Earlier tails are in decisions.jsonl.] 12:24 30 Nov -- unchanged. The SVT-loss fix reached origin
-    in c4117de700. 15:23 30 Nov -- unchanged on the live belief. The anchor8 capture finished at 13:19Z, so the re-score
-    on the corrected departures has its input. It was not drawn last stretch, and is focus 1.
+    THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk
+    states from 2019). [Earlier tails are in decisions.jsonl.] 18:24 30 Nov -- corrected in part: it is between-type. 21:23 30
+    Nov -- reproduced on the post-fix book 372beda92f (d031000d6): live 0.349 against conditioned 0.797, paired +0.448 [0.365,
+    0.531]. The live belief scores default anniversaries above fix endings. Within fix endings the difference is -0.009. The
+    switch stays off until the paired arms (focus 2).
   corrected: false
 - what: >-
     THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month
-    change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 12:24 30 Nov -- unchanged. 15:23 30 Nov
-    -- unchanged. Publishing's refusing rows were cleared in 2dcf6b709, and the first book that can verify (372beda92f) is
-    running.
+    change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 18:24 30 Nov -- unchanged. 21:23 30 Nov --
+    unchanged. The 372beda92f publish is in process_run_complete now.
   corrected: false
 - what: >-
     THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier
-    tails are in decisions.jsonl.] 12:24 30 Nov -- unchanged; latent. 15:23 30 Nov -- unchanged; latent.
+    tails are in decisions.jsonl.] 18:24 30 Nov -- unchanged; latent. 21:23 30 Nov -- unchanged; latent.
   corrected: false
 - what: >-
     THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier
-    tails are in decisions.jsonl.] 12:24 30 Nov -- unestablished. 15:23 30 Nov -- unestablished. P13 held on anchor8 (861569b35).
-    The arms are running under anchor15, and the paired control they need has not reached origin (focus 2).
+    tails are in decisions.jsonl.] 18:24 30 Nov -- unestablished. 21:23 30 Nov -- unestablished. Anchor15 leg 1 wrote its
+    three-arm json at 20:10, and the noise floor (leg 2) is running. The regrades are held behind it.
   corrected: false
 - what: >-
     THE WORLD'S, NEW. The 2100f84f85 book breaks INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR on 4 of 135 gas legs, against
-    an exception allowing 1, so publishing paused at 23:19Z. [Earlier tails are in decisions.jsonl.] 12:24 30 Nov -- cause
-    attributed (the 400-supply-point book's 75 cells were missing from the weather store). 15:23 30 Nov -- the fix is on origin
-    (2dcf6b709: the cells land with ERA5, and every settling domestic premise reads a complete cell, under a test). Not yet
-    read on a book: 372beda92f is the first, and it is running.
-  corrected: false
-- what: >-
-    THE MACHINE'S, NEW. The director's 19:02 29 Nov question "But what am I preventing with 3?" had no written answer, and
-    two landings of his ruling files died on it. 15:23 30 Nov -- corrected: 44db06d37 answers it. Both keys (72e9fc1cadce,
-    06793054d059) read answered in origin's open_question_register.json, and both ruling files are in advisor/done.
-  corrected: true
-- what: >-
-    THE MACHINE'S, NEW. The paired-comparison control (6c50b9f3) was written and died on landing five times in 1.7 h. Two
-    of those deaths were on the same two reds (test_the_strict_census_stays_discharged, test_the_floor_holds_and_no_row_is_stale),
-    one was a gate change bundled into the same commit, and one was a promotion refused on another lane's simulation edits.
-    The K8 savings-counterfactual note landing 1796051172 also died. The finished work stays off origin (focus 2).
+    an exception allowing 1, so publishing paused at 23:19Z. [Earlier tails are in decisions.jsonl.] 18:24 30 Nov -- explained
+    (e7d3c1def). 21:23 30 Nov -- Channel F re-frozen for the 372beda92f publish (81cf6940e), which is in process_run_complete
+    now. The row closes when that publish passes the invariant.
   corrected: false
 - what: >-
     THE MACHINE'S, NEW. After a day, the heap probe has returned no point. The 1,000 cy traced point was stopped at 4x its
-    declared time. The 2,000 point is 5.5 h in, and it holds ~14 GB across 13 processes while two thesis runs wait for memory.
-    The method was chosen before anyone measured whether tracing returns at that size (focus 4).
+    declared time. 18:24 30 Nov -- unchanged and worse. 21:23 30 Nov -- worse again: the 2,000 point is 11.5 h old with no
+    output, and the stop went undrawn a second time. Its unit is the only declared long job beside the arms, while the
+    sim-runner defers every book on budget (focus 1, step a).
   corrected: false
 - what: >-
-    THE SEAT'S OWN, NEW. My 12:24 record (472efebd26) never reached origin, because the seat's tick was refused. For 3 h, origin's
-    DIRECTION.yaml still carried the 06:24 focus. Workers read the shared tree's copy, so the steer reached them, but the
-    record the director reviews was 6 h stale. This record re-carries every row from that one.
+    THE MACHINE'S, THIS STRETCH. The demand-vector carrying-count work (122 lines in tools/demand_vector_coverage.py and its
+    test, written at 15:20) was left uncommitted in the shared tree, and its claim was swept back with nothing bound. 21:23
+    30 Nov -- corrected: it landed as 5707f5921, and its continuation was retired at 20:10Z.
+  corrected: true
+- what: >-
+    THE SEAT'S OWN, THIS STRETCH. I put the heap-probe stop last in focus twice, as a harness item. It was never reached, and I
+    did not see that its declared budget sat in the same pool that defers the sim-runner's books. That cost the B8 regrade its
+    book for at least an evening. This record puts the stop first, inside the supplier item it blocks.
   corrected: false
-for_the_director:
-- id: the-world-s-91-day-arrears-stock
-  raised: '2026-11-26'
-  kind: vision
-  decision_kind: fidelity
-  what: 'The world''s >91-day arrears stock (2019: 10.0%, 1.96x Ofgem''s 5.1%) is not concentrated in households that cannot
-    absorb a shock: RR 1.42 [0.70, 2.66] for the thinnest 30% of budgets against the survey''s 3.6 [2.8, 4.6]. The financially-vulnerable
-    state V2 drives nothing (RR 0.57 [0.18, 1.16]). Pre-registered 25 Nov; Q2 failed.'
-  proposal: 'One financial state, not two: derive V2 from the household budget (the 30% least able to absorb a shock) and
-    let sustained non-payment run through that budget, so the gradient lands near 3.6 and the stock comes back toward 5.1%.
-    The transient income_stress draw keeps only short, self-curing failures. K8 first: knowledge page, then a one-variable
-    build graded on a fresh 2019 capture.'
-  recommendation: 'I recommend you say yes to the proposal. Erring against the thesis: today''s world scatters sustained debt
-    almost at random with respect to resilience, the reverse of the survey on who is behind, and a supplier graded on that
-    world is tested on the wrong households. It is reversible, and the world change is decided blind to company results.'
-  based_on: a3b2a7a0c8
-  status: answered
-  resolution: 'Director, chat 29 Nov 19:02 GMT: "Yes to 1 and 2." (docs/staging/advisor/done/DIRECTOR_RULING_DEBT_CONCENTRATES_DD_COMPLAINTS_AT_002_AND_FIND_OUT_WHY_WE_CANNOT_SCALE_2026-11-29.md
-    §1). K8 page, then a one-variable build graded on a fresh 2019 capture.'
-  evidence: docs/staging/SEAT_FINDING_THE_WORLDS_ARREARS_RUN_OFF_INCOME_STRESS_NOT_THE_FINANCIAL_STATE_AND_SIT_FAR_ABOVE_THE_SURVEY_2026-10-08.md
-    (section 'The run, graded')
-  resolved: '2026-11-30'
-  answer_code: 'yes'
-  commitment:
-    work_id: seat-finding-sustained-arrears-do-not-concentrate-in-the-households-that-cannot-absorb-a-shock
-    done_means: knowledge page amended, then V2 derived from the budget and sustained non-payment run through it, graded on
-      a fresh 2019 capture against RR 3.6 and Ofgem's 5.1%
-    due: '2026-12-11'
-- id: dd4b-s-complaint-share-at-a-material
-  raised: '2026-11-26'
-  kind: canon_intent
-  decision_kind: curriculum
-  what: DD4b's complaint share at a material DD rise ships at 0, below the evidence's low end (0.02). Now that DD4b answers
-    the in-loop review (71c324b6d) and was graded at its range ends (SEAT_PREREG_DD4B..., 11 of 13 hold, placebo clean), the
-    frozen world could take that low end.
-  proposal: 'Set dd4b_complaint_share_at_shock default from 0.0 to 0.02 in the assumption toggles. Leave cancel and failure
-    uplift at 0: their low ends are floors, not measurements, so 0 is a legitimate sensitivity end for them.'
-  recommendation: I recommend setting it to 0.02. 0 says a DD rise causes no complaints at all, and the evidence says that
-    is wrong (K2). The low run moved total net by under 0.3%. It is reversible with a one-line toggle edit.
-  based_on: 2100f84f85
-  status: answered
-  resolution: 'Director, chat 29 Nov 19:02 GMT: "Yes to 1 and 2." (docs/staging/advisor/done/DIRECTOR_RULING_DEBT_CONCENTRATES_DD_COMPLAINTS_AT_002_AND_FIND_OUT_WHY_WE_CANNOT_SCALE_2026-11-29.md
-    §2). dd4b_complaint_share_at_shock default 0.0 -> 0.02 in assumption_toggles.yaml, in the commit that closes this row.'
-  evidence: docs/staging/done/WORLD_FREEZE_DD_SHOCK_SAVE_AND_MOVER_AT_THEIR_RANGE_ENDS_2026-10-12.md s1; docs/staging/records/SEAT_PREREG_DD4B_AT_THE_IN_LOOP_REVIEW_LOW_AND_HIGH_2026-10-12.md
-  resolved: '2026-11-30'
-  answer_code: 'yes'
-  commitment:
-    work_id: dd4b-the-directors-yes-reaches-origin
-    done_means: origin/main's docs/market_research/assumption_toggles.yaml defaults dd4b_complaint_share_at_shock to 0.02,
-      with the test that reads it, in a commit citing his 29 Nov 19:02 words
-    due: '2026-12-01'
-- id: the-demand-vector-n-does-not-converge
-  raised: '2026-11-27'
-  kind: strategy
-  decision_kind: measurement
-  what: 'The demand-vector N does not converge: graded against its prereg, 480k gives 15,030-25,028 (median rung 19,500),
-    so the 240k ''slowed'' reading is withdrawn and the requirement grows about as reference^0.33. You parked W2_29 on 14
-    Oct: grade 480k, then decide whether a larger N is needed.'
-  proposal: 'Launch no larger rung. If the N study resumes, its next cell is one-variable: a 240k reference SUBSAMPLED from
-    the 480k population, same five seeds (~5 h per seed, two units). It tells a fresh-generation draw apart from a real growth
-    with P, which a larger rung cannot.'
-  recommendation: 'I recommend keeping W2_29 parked and spending nothing more on N now: the vector is still blind to both
-    shape components, so any N measured today is on a vector that will change when (a) and (b) land. I recommend running the
-    subsample cell only once the shape axes exist.'
-  based_on: 1c14ccff96
-  status: answered
-  resolution: 'Director, chat 29 Nov 19:08 GMT, to keeping W2_29 parked and working out why N does not converge at no machine-time
-    cost: "Yes" (docs/staging/advisor/done/DIRECTOR_RULING_KEEP_THE_N_RUN_PARKED_BUT_WORK_OUT_WHY_IT_NEVER_CONVERGES_2026-11-29.md).
-    No N run; a one-page cause analysis by reading and re-scoring existing outputs.'
-  evidence: docs/staging/records/SEAT_RESULT_THE_DEMAND_VECTOR_N_AT_480K_IS_STILL_RISING_15030_TO_25028_2026-11-27.md
-  resolved: '2026-11-30'
-  answer_code: 'yes'
-  commitment:
-    work_id: seat-finding-why-the-demand-vector-n-never-converges-is-a-finding-not-a-parking-reason
-    done_means: one page naming the most likely cause of non-convergence (yardstick, generator or reference) with its evidence
-      and what would make N converge, in the weekly review under knowledge
-    due: '2026-12-04'
-- id: your-20-oct-stop-rule-fired-production
-  raised: '2026-11-27'
-  kind: strategy
-  decision_kind: curriculum
-  what: 'Your 20 Oct stop rule fired: production''s run passed the 6,008 MB memory allowance (6,055-6,524 MB, 24-27 Nov),
-    so the book is back at 400 supply points with a 5,000 customer-year budget, as the ruling said'
-  proposal: 'Close the gap before going back to 400 households. First attribute the ~300-500 MB the run has gained since the
-    25 Oct curve, with one re-measured curve point at origin, and bisect if one commit carries the step. Then build whichever
-    of your two named fixes the attribution points at: streaming the settlement output (R8) or indexing once (R6). Go back
-    to households only when a re-measured 7,700 point sits outside the 5% line.'
-  recommendation: I recommend keeping the revert until the memory growth is attributed and fixed, and not raising the 0.25
-    share or the budget to make it fit.
-  based_on: d2a4696440
-  status: answered
-  resolution: 'Director, chat 29 Nov 19:02 GMT: "I don''t like the fact we can''t scale higher. The question is why not. Even
-    if we agree to scale down again for now. We should be more curious and less accepting of failure" (docs/staging/advisor/done/DIRECTOR_RULING_DEBT_CONCENTRATES_DD_COMPLAINTS_AT_002_AND_FIND_OUT_WHY_WE_CANNOT_SCALE_2026-11-29.md
-    §4). The revert to 400 supply points stands; ''cannot scale'' is not accepted as an outcome: measure memory per unit of
-    work, state the scaling law, and design for memory roughly flat in book size.'
-  evidence: 'sim-runner journal: largest process 5,750.2 MB on 20 Nov, then 5,920-6,058 MB on seven runs and 6,260 / 6,524
-    MB on two, with 693-874 MB in swap. On the 25 Oct curve these price 7,183-7,658 cy against 7,700. Ruling: docs/staging/advisor/done/DIRECTOR_RULING_FOUNDER_HOUSEHOLDS_WITH_BUDGET_RAISED_2026-10-20.md
-    step 3.'
-  resolved: '2026-11-30'
-  answer_code: changed
-  commitment:
-    work_id: seat-finding-why-the-book-cannot-scale-past-400-supply-points-is-unmeasured
-    done_means: heap profile at origin naming the three largest holders per customer-year, the scaling law and ceiling, K8
-      page on how comparable systems scale, and a flat-memory design with cost and a 3,000 or 10,000 household target
-    due: '2026-12-07'
+for_the_director: []
