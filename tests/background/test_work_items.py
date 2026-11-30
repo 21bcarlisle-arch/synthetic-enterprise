@@ -427,3 +427,16 @@ def test_the_live_findings_are_on_and_every_root_finding_is_one_valid_item():
     assert len(docs) == len(set(docs))
     root_findings = {Path(i["evidence"][0]).name for i in wi.items_from_staging()[0]}
     assert root_findings <= set(docs)
+
+
+def test_an_atom_step_the_pick_draws_can_be_parked_and_the_park_holds(tmp_path):
+    """Defect named: `transition` looked items up without the map's atoms, so `--park` refused
+    the very atom step `--pick` had drawn ("no item"), and nothing could stop it being redrawn."""
+    root, items_dir = _staging(tmp_path, {}), tmp_path / "items"
+    atoms = [_atom("W2_a", "W2_customer_generator")]
+    assert wi.next_item(wi.all_items(root, items_dir, atoms),
+                        {"world_feature": 1.0}).item["id"] == "atom-w2-a"   # it CAN be drawn
+    wi.transition("atom-w2-a", "parked", revisit="2027-01-11", reason="gated elsewhere",
+                  items_dir=items_dir, staging_root=root, now=NOW, atoms=atoms)
+    after = [i for i in wi.all_items(root, items_dir, atoms) if i["id"] == "atom-w2-a"]
+    assert [i["state"] for i in after] == ["parked"]

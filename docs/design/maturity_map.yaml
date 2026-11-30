@@ -282,7 +282,7 @@
   epoch: 2
   level_current: 1
   level_target: 3
-  loop_stage: idle   # PARKED 2026-07-20: the 5x3 archetype x regime frame + worst-cell scoring built (L1); ONE cell (A1_G2 affordability x crisis) live-fed via the fidelity bridge (live_fidelity_evidence.py). L1->L2 (feed real per-cell gaps from a live run) needs MORE live coupled consumers producing belief-vs-truth gaps for the other cells -- a broader coupled-triad build, not an A-scope increment (the fidelity grid can only score cells that have a live gap). No in-scope BUILD increment now. UNBLOCK: more live coupled consumers wired (each populates more cells). Parked so the BUILD draw stops re-offering live-consumer-gated work (Rule 0).
+  loop_stage: idle   # PARKED 2026-07-20: the 5x3 archetype x regime frame + worst-cell scoring built (L1); TWO cells (A1_G1, A1_G2) live-fed, both by the ONE payment consumer split by regime (live_fidelity_evidence.emit_live_fidelity_cells, 2026-11-30 check). L1->L2 (feed real per-cell gaps from a live run) needs MORE live coupled consumers producing belief-vs-truth gaps for the other cells -- a broader coupled-triad build, not an A-scope increment (the fidelity grid can only score cells that have a live gap). No in-scope BUILD increment now. UNBLOCK: more live coupled consumers wired (each populates more cells). Parked so the BUILD draw stops re-offering live-consumer-gated work (Rule 0).
   dial_inherited: 3
   file_scope: [background/scope_of_need_scoring_frame.py, tests/test_scope_of_need_scoring_frame.py]
   depends_on: [G1_fidelity_grid_scorer]

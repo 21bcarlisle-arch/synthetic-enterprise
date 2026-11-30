@@ -51,8 +51,8 @@ must not silently exit the MAX; a gap<=0 leak must flag red not green).
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import Dict, List, Mapping, Optional, Sequence, Tuple
+from dataclasses import dataclass
+from typing import Dict, List, Mapping, Optional, Tuple
 
 from background.fidelity_grid_scorer import (
     CellEvidence,
@@ -165,7 +165,8 @@ class ScopeOfNeedScore:
     fidelity_score: float                       # worst in-grid cell severity (lower is better)
     worst_cell: str
     q: float
-    middle_to_edge_spread: float                # MAX(edge severities) - mean(A5 severities)
+    # MAX(edge severities) - mean(MEASURED A5 severities); None when no A5 cell is measured.
+    middle_to_edge_spread: Optional[float]
     grid_aggregate: float                        # the CVaR aggregate at q (==fidelity_score when q==0)
     severities: Dict[str, float]
     all_measured: bool                           # every one of the 15 cells has a real gap
@@ -207,15 +208,21 @@ def build_grid_cells(
     return cells
 
 
-def _middle_to_edge_spread(severities: Mapping[str, float]) -> float:
-    """MAX(edge cell severities) - mean(A5 reference severities) (S3.3): the
-    'explains the middle, not the edges' pathology as a number. A large positive
-    spread is that exact pathology. Defined only when both sides are non-empty;
-    0.0 when there are no edge cells (structurally there always are)."""
+def _middle_to_edge_spread(severities: Mapping[str, float],
+                           measured: frozenset) -> Optional[float]:
+    """MAX(edge cell severities) - mean(MEASURED A5 reference severities) (S3.3):
+    the 'explains the middle, not the edges' pathology as a number.
+
+    The edge side keeps the fail-open floor (an untested edge is conservatively
+    worst). The reference side may not: an unmeasured A5 cell sits AT that floor,
+    so averaging it read the first live book (A1_G1, A1_G2 lit, A5 dark) as a
+    spread of exactly 0.0 -- "no middle-to-edge pathology" -- when the middle had
+    never been measured at all. With no measured A5 cell the spread is None:
+    the frame cannot tell, and says so."""
     edge = [s for cid, s in severities.items() if not is_reference_cell(cid)]
-    mid = [s for cid, s in severities.items() if is_reference_cell(cid)]
+    mid = [s for cid, s in severities.items() if is_reference_cell(cid) and cid in measured]
     if not edge or not mid:
-        return 0.0
+        return None
     return max(edge) - (sum(mid) / len(mid))
 
 
@@ -247,7 +254,8 @@ def score_scope_of_need(
         fidelity_score=gs.worst_severity,
         worst_cell=gs.worst_cell,
         q=q,
-        middle_to_edge_spread=_middle_to_edge_spread(gs.severities),
+        middle_to_edge_spread=_middle_to_edge_spread(
+            gs.severities, frozenset(c.cell_id for c in cells if c.measured)),
         grid_aggregate=gs.grid_aggregate,
         severities=dict(gs.severities),
         all_measured=all_measured,

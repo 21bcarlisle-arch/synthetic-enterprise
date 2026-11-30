@@ -139,3 +139,15 @@ def test_cvar_smoother_available_and_averages_the_worst_k():
 
 def test_equal_cell_weighting_default_is_true():
     assert F.EQUAL_CELL_WEIGHTING is True
+
+
+def test_an_unmeasured_middle_gives_no_spread_rather_than_a_zero_one():
+    """DEFECT: the reference mean averaged A5 cells sitting at the fail-open
+    floor, so the first live book (A1_G1, A1_G2 lit, A5 dark) read a spread of
+    exactly 0.0 -- 'no middle-to-edge pathology' -- about a middle never measured.
+    Control first: with one A5 cell measured the spread IS a number."""
+    lit = F.score_scope_of_need({"A1_G1": 0.2463451776649746, "A5_G1": 0.10})
+    assert lit.middle_to_edge_spread is not None
+    assert lit.middle_to_edge_spread > 0
+    dark = F.score_scope_of_need({"A1_G1": 0.2463451776649746, "A1_G2": 0.5})
+    assert dark.middle_to_edge_spread is None

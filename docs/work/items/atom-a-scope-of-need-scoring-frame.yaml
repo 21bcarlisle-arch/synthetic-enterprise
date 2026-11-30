@@ -1,0 +1,31 @@
+id: atom-a-scope-of-need-scoring-frame
+title: 'A_scope_of_need_scoring_frame: level 1 -> 3 (idle)'
+lane: supplier
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#A_scope_of_need_scoring_frame
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: A_scope_of_need_scoring_frame
+blocked_by: []
+occurrences: 1
+state: parked
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked:
+  reason: 'L1->L2 needs live coupled consumers beyond the payment one: 2 of 15 cells
+    lit (A1_G1, A1_G2), both from the single payment consumer split by regime; rows
+    A2-A5 have no belief-vs-truth gap anywhere. Not an A-scope increment (map park
+    note, 2026-07-20). Revisit when a second consumer emits a cell.'
+  revisit: '2027-01-11'
+obsolete: null
+finding_lane: G_data_learning

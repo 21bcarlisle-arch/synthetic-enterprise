@@ -373,8 +373,14 @@ def _refresh_from_document(item: dict, staging_root: Path, repo_root: Path) -> d
 # The lifecycle verbs (D5), for a source that is `on`
 # ---------------------------------------------------------------------------------------------
 
-def _find_item(item_id: str, staging_root: Path, items_dir: Path) -> dict:
-    for i in all_items(staging_root, items_dir):
+def _find_item(item_id: str, staging_root: Path, items_dir: Path,
+               atoms: list[dict] | None = None) -> dict:
+    # The pick reads the map's atom steps when that flag is in shadow; a transition that did not
+    # could never park or close the step the pick had just drawn (30 Nov: an atom step drawn,
+    # gated on other atoms' consumers, and `--park` refused it as "no item").
+    if atoms is None and items_dir == ITEMS_DIR and cutover_mode(source="maturity_map") == "shadow":
+        atoms = _live_atoms()
+    for i in all_items(staging_root, items_dir, atoms):
         if i["id"] == item_id:
             return i
     raise KeyError(f"no item {item_id!r} in {items_dir} or derived from {staging_root}")
@@ -383,7 +389,7 @@ def _find_item(item_id: str, staging_root: Path, items_dir: Path) -> dict:
 def transition(item_id: str, state: str, *, evidence: str | None = None,
                reason: str | None = None, revisit: str | None = None,
                items_dir: Path = ITEMS_DIR, staging_root: Path = STAGING_ROOT,
-               now: datetime | None = None) -> Path:
+               now: datetime | None = None, atoms: list[dict] | None = None) -> Path:
     """Move one item to `done`, `obsolete`, `parked` or back to `open`, and write it.
 
     This is how a finding is disposed of once its source is `on`: moving the document to
@@ -391,7 +397,7 @@ def transition(item_id: str, state: str, *, evidence: str | None = None,
     here, the first time its state changes.
     """
     now = now or datetime.now(timezone.utc)
-    item = dict(_find_item(item_id, staging_root, items_dir))
+    item = dict(_find_item(item_id, staging_root, items_dir, atoms))
     item["state"] = state
     if state == "done":
         item["done_evidence"], item["closed_at"] = evidence, now.isoformat(timespec="seconds")
