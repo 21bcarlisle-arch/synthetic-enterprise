@@ -158,3 +158,24 @@ The flip pair launches when the retention-netting pair has finished running and 
 netting pair's grade, because the grade reads a finished book. If W2's BLOCKING crisis-bad-debt finding is still open
 at launch time, it is read first: the switch is a W2 world change. The order is recorded on D48's
 simplification record and its map park in the same commit as this file.
+
+## 30 Nov: the five predecessors, read from origin
+
+1. **churn_roll's grade**: spent, `ed371fa35d` (15 Nov, s.10).
+2. **Candidate A**: spent, `33a0fb04c3` (17 Nov, graded against its twin). Its twelve-draw step 6
+   (`33bcf9f272`) is a later book. It is not the comparison this file names.
+3. **B11 M7**: spent, `95cec7822b` (25 Nov, graded on six fresh books; B11 at L3).
+4. **P0**: spent, `397cc8df3c` (15 Nov, a bill prints the meter in force on its read date).
+5. **The retention-netting pair**: **never launched.** `/var/tmp/retnet1114/` holds only the 14 Nov
+   smoke, its hand-off `launch-the-retention-netting-pair-when-m7-exits` aged out undone, and no
+   origin commit grades it. **Dropped from this chain, with this reason:** the flip pair runs on its
+   own pinned launch commit with the switch as a run-level flag, and the default stays off until the
+   readout lands. A netting pair run later, on a default-off commit, does not straddle the flip, and
+   its baseline (the 22 Oct pair) is pre-flip. The only thing that orders the two is memory, and
+   memory orders every long run anyway. If that pair is revived, the flip's *default* change (D48's
+   unpark) waits for it. The flip *pair* does not.
+
+**The one live blocker** is the run-level flag that §"The arms" says the launch commit adds. On
+origin, nothing passes `smart_meter_exchange` to `SimulatedReadFeed`: `run_phase4c_on_phase2b.py:468`
+passes only `instructed_read_arm`, and that is the pattern to copy. The run also waits on memory: it
+launches after the anchor15 arms exit (`/var/tmp/se-anchor15-arms/`), not beside them.

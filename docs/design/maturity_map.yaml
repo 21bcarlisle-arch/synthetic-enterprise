@@ -1701,7 +1701,7 @@
   level_current: 2
   level_target: 3
   loop_stage: harden
-  block_reason: "PARKED: L3 waits on the SMART_METER_EXCHANGE flip, sequenced 2026-11-15 after churn_roll, candidate A, B11 M7, retention-netting and P0 (bill meter type follows the meter in force): SEAT_PREREG_THE_SMART_METER_EXCHANGE_SWITCH_FOR_D48_2026-11-15.md. Then a blind Expert Hour."
+  block_reason: "PARKED: L3 waits on the SMART_METER_EXCHANGE flip pair, whose predecessors are spent (30 Nov note in SEAT_PREREG_THE_SMART_METER_EXCHANGE_SWITCH_FOR_D48_2026-11-15.md). Live blocker: the run flag that reaches SimulatedReadFeed is unbuilt. Then a blind Expert Hour."
   # L2 recorded 2026-10-13 on the published /capabilities/ figures (ed3dadd9d).
   # MINTED 2026-10-05, canon step 2's company half. "Debt and cashflow work rests on knowing
   # what was actually billed, which is why this comes before them." Steps 3 and 5 read it.
