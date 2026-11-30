@@ -90,6 +90,22 @@ class RhoGrade:
     reason: str
 
 
+def rms_by_unit(errors: dict[str, Sequence[float]], *, ddof: int = 0) -> dict[str, float]:
+    """Each unit's root-mean-square error. `ddof=1` when the errors are deviations from that unit's
+    own mean (a paired grade, where the mean is the best estimate of the effect)."""
+    return {u: math.sqrt(sum(e * e for e in es) / (len(es) - ddof))
+            for u, es in errors.items() if len(es) > ddof}
+
+
+def worst_unit(per_unit: dict[str, float]) -> str | None:
+    """The unit with the largest error; ties go to the first id in sorted order, so it is stable.
+    None when every error is zero: a placebo has no worst household, and naming one would point a
+    reader at an arbitrary id."""
+    if not per_unit or max(per_unit.values()) <= 0:
+        return None
+    return max(sorted(per_unit), key=per_unit.get)
+
+
 def _ratio(num: float, den: float) -> float | None:
     return None if den <= 0 else num / den
 
@@ -140,12 +156,10 @@ def grade_claim_type(
     usable = sorted(h for h, fs in by_hh.items() if len(fs) >= 2)
     all_forks = [f for h in usable for f in by_hh[h]]
 
-    per_hh = {
-        h: math.sqrt(sum(((f.estimate - f.observed) - (f.truth - f.observed)) ** 2 for f in by_hh[h])
-                     / len(by_hh[h]))
-        for h in usable
-    }
-    worst = max(per_hh, key=per_hh.get) if per_hh else None
+    # Claimed effect (estimate - observed) against the true one (truth - observed): the observed
+    # outcome cancels, so the error is estimate - truth.
+    per_hh = rms_by_unit({h: [f.estimate - f.truth for f in by_hh[h]] for h in usable})
+    worst = worst_unit(per_hh)
     claimed = sum(f.estimate - f.observed for f in all_forks)
     true = sum(f.truth - f.observed for f in all_forks)
 
@@ -178,6 +192,82 @@ def grade_claim_type(
                     "the claim's use of the observation is not shown to beat ignoring it")
     return done(rho_c, (lo, hi), rho_r, HOLDS,
                 f"rho {rho_c:.3f}, interval [{lo:.3f}, {hi:.3f}] stays below 1")
+
+
+# ---------------------------------------------------------------------------------------------------
+# Paired grades: no oracle fork, so the effect error is each household's spread across dice seeds.
+# ---------------------------------------------------------------------------------------------------
+
+def redraw_effect_error(columns: Sequence[dict[str, float]], *, top: int = 5) -> dict:
+    """Per-household effect error beside the book total, for a paired grade run over dice seeds.
+
+    `columns[k][h]` is household h's effect (arm A minus arm B, that household only) at seed k. A
+    household missing from a seed's column was in neither arm there and counts as zero effect.
+
+    Without an oracle fork a household's true effect is unknown; its mean across seeds is the best
+    estimate, and its effect error is the sample standard deviation of its effect about that mean.
+    `independent_total_stdev` is what the total's spread would be if households moved
+    independently; `total_to_independent` well below 1 means they cancel inside the total, which is
+    the shape Fork-JEPA warns of: a calm total over large per-household error.
+    """
+    seeds = len(columns)
+    totals = [sum(c.values()) for c in columns]
+    units = sorted(set().union(*columns)) if columns else []
+    out = {
+        "seeds": seeds,
+        "households": len(units),
+        "total_by_seed": totals,
+        "gross_abs_effect_by_seed": [sum(abs(v) for v in c.values()) for c in columns],
+        "largest_household_by_seed": [
+            (lambda u: None if u is None else {"household": u, "effect": c[u]})(
+                max(sorted(c), key=lambda h: abs(c[h])) if c else None)
+            for c in columns],
+    }
+    if seeds < 2:
+        return {**out, "available": False,
+                "why_not": f"an effect error is a spread across seeds and this grade has {seeds}; "
+                           "one seed is a reading, not an error bar"}
+    total_mean = sum(totals) / seeds
+    total_sd = math.sqrt(sum((t - total_mean) ** 2 for t in totals) / (seeds - 1))
+    deviations = {}
+    for u in units:
+        effects = [c.get(u, 0.0) for c in columns]
+        m = sum(effects) / seeds
+        deviations[u] = [e - m for e in effects]
+    per_unit = rms_by_unit(deviations, ddof=1)
+    worst = worst_unit(per_unit)
+    summed_var = sum(v * v for v in per_unit.values())
+    independent = math.sqrt(summed_var)
+    ranked = sorted(per_unit, key=lambda u: (-per_unit[u], u))[:top]
+    return {
+        **out,
+        "available": True,
+        "total_mean": total_mean,
+        "total_stdev": total_sd,
+        "per_household_effect_stdev": per_unit,
+        "worst_household": worst,
+        "worst_household_effect_stdev": per_unit.get(worst) if worst else None,
+        "worst_household_share_of_summed_variance": (
+            None if worst is None else per_unit[worst] ** 2 / summed_var),
+        "top_households": [{"household": u, "effect_stdev": per_unit[u]} for u in ranked],
+        "independent_total_stdev": independent,
+        "total_to_independent": None if independent <= 0 else total_sd / independent,
+    }
+
+
+def format_effect_error(e: dict, unit: str = "GBP") -> str:
+    """One line for a grade's printout: the book total and its households side by side."""
+    if not e.get("available"):
+        return f"per-household effect error: unavailable ({e.get('why_not')})"
+    ratio = e["total_to_independent"]
+    if e["worst_household"] is None:
+        return (f"book total {e['total_mean']:+,.0f} sd {e['total_stdev']:,.0f} {unit} | "
+                f"{e['households']} households, no household's effect moved across seeds")
+    return (f"book total {e['total_mean']:+,.0f} sd {e['total_stdev']:,.0f} {unit} | "
+            f"{e['households']} households, if independent sd {e['independent_total_stdev']:,.0f} "
+            f"(total/independent {'n/a' if ratio is None else f'{ratio:.2f}'}) | worst household "
+            f"{e['worst_household']} sd {e['worst_household_effect_stdev']:,.0f}, "
+            f"{100 * (e['worst_household_share_of_summed_variance'] or 0):.0f}% of summed variance")
 
 
 # ---------------------------------------------------------------------------------------------------

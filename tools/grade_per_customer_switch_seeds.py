@@ -36,6 +36,9 @@ The household nets sum to the run's realised `total_net_gbp`. The net the record
 `provisioned_net_gbp`, the clock the settlement loop froze before the arrears write-back, and its
 gap to the realised sum is a book-level provision no household owns: `book_level_gbp`, printed,
 never folded into a channel. `unattributed_gbp` (provisioned net minus gross) is kept as it was.
+Beside each pair's total, every household's own net effect is spread across the seeds and the worst
+one printed (`savings_claim_interaction_ratio.redraw_effect_error`, steer 1.4): a calm total can sit
+on households moving hundreds of pounds each way.
 
     python3 -m tools.grade_per_customer_switch_seeds LABEL:FLAT.json:ENDING_TERM.json:SAVE_ODDS.json ...
 """
@@ -45,6 +48,8 @@ import collections
 import json
 import math
 import sys
+
+from tools.savings_claim_interaction_ratio import format_effect_error, redraw_effect_error
 
 CHANNELS = ("departure", "parity", "other", "same_choice")
 ARM_NAMES = ("flat", "ending_term", "save_odds")
@@ -110,10 +115,12 @@ def split(a: dict, b: dict) -> dict:
     exactly one channel, so the channels' gross and net each sum to the total difference."""
     out = {c: {"households": 0, "gross_gbp": 0.0, "net_gbp": 0.0} for c in CHANNELS}
     drift = {"households": 0, "gross_gbp": 0.0, "net_gbp": 0.0}
+    by_household = {}
     for h in set(a["rows"]) | set(b["rows"]) | set(a["gross"]) | set(b["gross"]):
         c = channel(a["rows"].get(h, {}), b["rows"].get(h, {}))
         dg = a["gross"].get(h, 0.0) - b["gross"].get(h, 0.0)
         dn = a["hh_net"].get(h, 0.0) - b["hh_net"].get(h, 0.0)
+        by_household[h] = dn
         if c != "same_choice" or abs(dg) > 0.005 or abs(dn) > 0.005:
             out[c]["households"] += 1
         out[c]["gross_gbp"] += dg
@@ -128,7 +135,7 @@ def split(a: dict, b: dict) -> dict:
     net = a["net"] - b["net"]
     return {"net_gbp": net, "gross_gbp": gross, "unattributed_gbp": net - gross,
             "household_net_gbp": hh_net, "book_level_gbp": net - hh_net, "channels": out,
-            "drift_departure": drift,
+            "drift_departure": drift, "household_net_by_household": by_household,
             "departures": (a["departures"], b["departures"]), "offers": (a["offers"], b["offers"])}
 
 
@@ -160,7 +167,10 @@ def grade(seeds: dict[str, dict[str, str]]) -> dict:
                            for c in CHANNELS},
                         "drift_departure": mean_interval([r["drift_departure"]["gross_gbp"] for r in rows]),
                         "drift_departure_net": mean_interval([r["drift_departure"]["net_gbp"]
-                                                              for r in rows])}
+                                                              for r in rows]),
+                        # Steer 1.4: each household's net effect spread across seeds, beside the total.
+                        "effect_error": redraw_effect_error(
+                            [r["household_net_by_household"] for r in rows])}
     return {"per_seed": per_seed, "summary": summary, "seeds": len(per_seed)}
 
 
@@ -195,6 +205,7 @@ def cli(argv: list[str]) -> None:
         for c in CHANNELS:
             print(f"    {c:<12} gross {_fmt(s[c])}  net {_fmt(s[c + '_net'])}")
         print(f"    {'(drift)':<12} gross {_fmt(s['drift_departure'])}  net {_fmt(s['drift_departure_net'])}")
+        print(f"    household net, {format_effect_error(s['effect_error'])}")
 
 
 if __name__ == "__main__":

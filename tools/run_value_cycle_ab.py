@@ -129,6 +129,7 @@ from tools import book_seed_authorisation as _book_auth
 from tools.decisions_by_account_class import decisions_by_account_class
 from tools.decisions_that_existed import decisions_that_existed
 from tools.run_price_ladder import household_side, published_default_tariff
+from tools.savings_claim_interaction_ratio import redraw_effect_error
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 
@@ -6718,6 +6719,10 @@ def fold_floors(members: list[dict], sources: list[str] | None = None,
         },
         "seeds": rows,
         "selection_gbp_spread": selection,
+        #: EACH ACCOUNT'S OWN SELECTION SPREAD BESIDE THE TOTAL'S (steer 1.4, 30 Nov). A calm
+        #: `selection_gbp` can sit on accounts swinging hundreds each way; `total_to_independent`
+        #: well below 1 says they cancel. None plus a reason where any seed carries no column.
+        "selection_effect_error": selection_effect_error(rows),
         "level_share_spread": share,
         "selection_sem_gbp": shaped["sem_gbp"],
         "selection_distinguishable_from_zero": shaped["distinguishable_from_zero"],
@@ -6876,6 +6881,17 @@ def priced_decision_fingerprint(roster: list[dict] | None) -> str | None:
          for d in roster],
         sort_keys=False, separators=(",", ":"))
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
+
+
+def selection_effect_error(rows: list[dict]) -> dict:
+    """Per-account effect error of `selection_gbp` across the floor's seeds, beside the total."""
+    columns = [r.get("selection_by_account_gbp") for r in rows]
+    missing = [r.get("seed") for r, c in zip(rows, columns) if c is None]
+    if missing:
+        return {"available": False,
+                "why_not": f"seed(s) {missing} carry no `selection_by_account_gbp` column, and a "
+                           "spread over the seeds that do would be a different family"}
+    return redraw_effect_error(columns)
 
 
 def noise_floor(seeds: list[int], report_end: str | None = None,

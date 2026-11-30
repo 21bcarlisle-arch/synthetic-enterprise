@@ -2720,3 +2720,16 @@ def test_a_launcher_handing_a_floor_leg_over_after_a_bare_dash_dash_is_not_itsel
     })
     census = running_floor_legs(proc_root=tmp_path)
     assert [pid for pid, _rss, _peak in census] == [999102], repr(census)
+
+
+def test_the_floor_publishes_each_accounts_selection_spread_and_refuses_a_partial_family():
+    # Defect named (steer 1.4): a floor whose `selection_gbp` spread is calm while accounts cancel
+    # inside it. Both legs: the full family yields the per-account spread, and one seed without a
+    # column makes the whole block unavailable rather than a spread over a smaller family.
+    from tools.run_value_cycle_ab import selection_effect_error
+    rows = [{"seed": 1, "selection_by_account_gbp": {"A": 50.0, "B": -50.0}},
+            {"seed": 2, "selection_by_account_gbp": {"A": -50.0, "B": 50.0}}]
+    e = selection_effect_error(rows)
+    assert e["available"] and e["total_stdev"] == 0.0 and e["worst_household_effect_stdev"] > 70
+    gap = selection_effect_error(rows + [{"seed": 3, "selection_by_account_gbp": None}])
+    assert gap["available"] is False and "[3]" in gap["why_not"]

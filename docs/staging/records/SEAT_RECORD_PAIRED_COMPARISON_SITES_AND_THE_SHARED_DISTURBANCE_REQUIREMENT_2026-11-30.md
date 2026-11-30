@@ -63,6 +63,63 @@ dice with no test noticing. Filed as
 
 ## Still to do under the item
 
-- Per-household effect error beside totals in every paired grade (steer 1.4).
-- The K8 note on when the company's what-you-would-have-paid counterfactuals hold (steer 2).
-- ρ per savings-claim type against the world's exact fork, harness-only (steer 2.4, W7).
+- Per-household effect error beside totals in every paired grade (steer 1.4): increment 4, below.
+- The K8 note and ρ per savings-claim type (steer 2, 2.4): done in `897e15ec7`.
+
+## Increment 4: per-household effect error beside the book total (steer 1.4)
+
+**What it is.** A paired grade has no oracle fork, so a household's true effect is not known. Its
+best estimate is its mean effect across dice seeds. Its **effect error** is the standard deviation
+of its own effect (arm A minus arm B, that household only) across seeds. The **book total** is the
+sum over households, per seed. Both are printed side by side, with three more figures:
+`independent_total_stdev` = sqrt(sum of the per-household variances), which is what the total's
+spread would be if households moved independently; `total_to_independent`, the ratio of the
+total's real spread to that; and the worst household. A ratio well below 1 means households cancel
+inside the total. That is the Fork-JEPA shape: a calm total sitting on large per-household error.
+A household absent from a seed's column counts as zero effect there, because it was in neither arm.
+
+One shared function does this for every grade, `tools/savings_claim_interaction_ratio.redraw_effect_error`.
+It also carries `grade_claim_type`'s per-household RMSE, so there is one spelling of that.
+
+**Pre-registration (written 30 Nov, before the function had run on any real run).** The real
+family is the 24 Oct section 14 re-take, `/var/tmp/se-s14clean-out/s2..s5`, pair
+`ending_term − flat`, household net:
+- P1. `total_to_independent` lies in [0.7, 1.3]: 70%. Each household's roll is re-drawn on its own
+  key, so I expect roughly independent households.
+- P2. The worst household's effect error is above £500: 60%. One departure is worth hundreds to
+  low thousands net.
+- P3. The worst household holds under 25% of the summed per-household variance: 65%.
+
+
+**Result (30 Nov, `python3 -m tools.grade_per_customer_switch_seeds` over s2..s5, 23 s).**
+`ending_term − flat`, household net: book total **+£3,410, sd £1,795**. 775 households; if they
+moved independently the sd would be **£2,676**, so **total/independent 0.67**. The worst household
+is **SYN-2016-206, sd £1,811**, holding **46%** of the summed per-household variance.
+
+| | Prediction | Result | |
+|---|---|---|---|
+| P1 | total/independent in [0.7, 1.3] (70%) | 0.67 | **refuted**, just below |
+| P2 | worst household sd > £500 (60%) | £1,811 | held |
+| P3 | worst household < 25% of summed variance (65%) | 46% | **refuted** |
+
+What the worst household is: at seeds 3 and 5 it leaves in 2017 under both arms (effect £0). At
+seed 2 both arms keep it to 2025 (−£3.61). At **seed 4 flat loses it in 2018 while ending_term keeps
+it to 2025: +£3,621.26, which is 66% of seed 4's whole household net (+£5,501.71).** One household's
+departure carries most of one seed's reading, and its own spread across seeds is as large as the
+book's. So the four-seed interval in section 5 of the 24 Oct record is mostly a statement about
+this one household. The placebo pair (save_odds − ending_term) reads 0 and names no worst household.
+
+**The noise floor, on the s1 elasticity families on disk** (`selection_effect_error`, now on every
+floor artefact): `value_cycle_ab_s1_noise_floor_20261008r.json`, 3 seeds, `selection_gbp` +£6,765
+sd £1,770; 272 accounts, independent sd £1,538, ratio 1.15; worst account **PROS-2019-0136, sd
+£1,055, 47%** of summed variance. The 2017 placebo family (4 seeds, sd £117) is a single account,
+C5_2, holding all of it. I cannot yet say whether that is the placebo working as designed or a
+leak. That is a question for whoever next reads that family; I have not filed it as a finding.
+
+**Wired, this landing:** `grade_per_customer_switch_seeds` (each pair's summary carries
+`effect_error`, printed under the channels) and `run_value_cycle_ab.noise_floor`
+(`selection_effect_error`). `tools.savings_claim_interaction_ratio` leaves the orphan baseline.
+**Still open:** `size_term_paired_floor` (its legs do not keep a per-account column yet; each leg
+must capture the value arm's `net_by_billing_account_gbp`) and `run_price_ladder` (one seed,
+rungs not seeds: the per-household question there is each household's saving slope across rungs,
+not a spread across dice).

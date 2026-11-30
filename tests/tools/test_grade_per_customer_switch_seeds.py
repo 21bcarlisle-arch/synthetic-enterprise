@@ -138,3 +138,30 @@ def test_a_run_that_never_wrote_its_drift_exits_is_refused():
     with pytest.raises(SystemExit, match="svt_departures"):
         g.reduce_run({"customer_events": [], "per_cid_pnl": {}, "provisioned_net_gbp": 0.0,
                       "churned_billing_accounts": []})
+
+
+def test_each_pair_carries_every_households_net_effect_and_its_spread_across_seeds(tmp_path):
+    # Defect named (steer 1.4): the grade printed only channel totals, so one household's departure
+    # could carry most of a seed's net with nothing saying so (SYN-2016-206 held 46% of the summed
+    # household variance on the 24 Oct re-take). The column must sum to the household net, and the
+    # spread must be taken over it.
+    import json
+    def write(name, hh_net):
+        p = tmp_path / f"{name}.json"
+        p.write_text(json.dumps({
+            "svt_departures": [], "customer_events": [], "churned_billing_accounts": [],
+            "retention_log": [], "provisioned_net_gbp": sum(hh_net.values()),
+            "per_cid_pnl": {c: {"gross": v, "net": v} for c, v in hh_net.items()}}))
+        return str(p)
+    seeds = {}
+    for k, (x, y) in enumerate(((50.0, -40.0), (-50.0, 40.0))):
+        flat = write(f"f{k}", {"H1": 0.0, "H2": 0.0})
+        et = write(f"e{k}", {"H1": x, "H2": y})
+        seeds[f"s{k}"] = {"flat": flat, "ending_term": et, "save_odds": et}
+    out = g.grade(seeds)
+    for s in out["per_seed"].values():
+        col = s["ending_term-flat"]["household_net_by_household"]
+        assert abs(sum(col.values()) - s["ending_term-flat"]["household_net_gbp"]) < 1e-9
+    e = out["summary"]["ending_term-flat"]["effect_error"]
+    assert e["worst_household"] == "H1" and e["total_to_independent"] < 0.2
+    assert out["summary"]["save_odds-ending_term"]["effect_error"]["worst_household"] is None

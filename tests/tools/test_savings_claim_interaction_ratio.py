@@ -73,3 +73,29 @@ def test_household_value_share_today_is_the_worlds_silence_keyed_to_the_coupling
 # W7 (the company never reads rho or the fork) has no test here on purpose: the instrument imports
 # `simulation`, so any company/ or saas/ import of it is a company -> tools -> simulation path that
 # `tools.epistemic_wall.indirect_crossings` already refuses (tests/architecture/test_epistemic_wall_indirect_ratchet.py).
+
+
+def test_a_paired_grade_shows_households_cancelling_inside_a_calm_total():
+    # Defect named (steer 1.4): a paired grade that prints only the book total reads two households
+    # swinging +/-100 against each other as a total that never moves. Every leg of the result is
+    # asserted at once: the cancelling pair, the small mover, and the one absent from a seed.
+    from tools.savings_claim_interaction_ratio import redraw_effect_error
+    cols = [{"A": 100.0, "B": -100.0, "C": 5.0, "S": 1.0},
+            {"A": -100.0, "B": 100.0, "C": -5.0, "S": 1.0},
+            {"A": 100.0, "B": -100.0, "C": 5.0}]
+    e = redraw_effect_error(cols)
+    assert e["available"] and e["households"] == 4 and e["total_by_seed"] == [6.0, -4.0, 5.0]
+    assert e["worst_household"] == "A" and e["per_household_effect_stdev"]["B"] == e["worst_household_effect_stdev"]
+    assert e["per_household_effect_stdev"]["S"] > 0          # absent in seed 3 counts as zero effect
+    assert e["total_to_independent"] < 0.1                   # the total hides the households
+    assert 0.4 < e["worst_household_share_of_summed_variance"] < 0.5
+
+
+def test_a_placebo_has_no_worst_household_and_one_seed_has_no_error_bar():
+    from tools.savings_claim_interaction_ratio import redraw_effect_error
+    placebo = redraw_effect_error([{"A": 0.0, "B": 0.0}, {"A": 0.0, "B": 0.0}])
+    assert placebo["available"] and placebo["worst_household"] is None
+    assert placebo["worst_household_share_of_summed_variance"] is None
+    one = redraw_effect_error([{"A": 3.0}])
+    assert one["available"] is False and "one seed" in one["why_not"]
+    assert one["largest_household_by_seed"] == [{"household": "A", "effect": 3.0}]
