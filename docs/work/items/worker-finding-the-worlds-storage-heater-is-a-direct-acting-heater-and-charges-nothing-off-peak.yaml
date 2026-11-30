@@ -8,7 +8,7 @@ class: standard
 severity: LATENT
 source: finding
 evidence:
-- docs/staging/WORKER_FINDING_THE_WORLDS_STORAGE_HEATER_IS_A_DIRECT_ACTING_HEATER_AND_CHARGES_NOTHING_OFF_PEAK_2026-10-15.md
+- docs/staging/done/WORKER_FINDING_THE_WORLDS_STORAGE_HEATER_IS_A_DIRECT_ACTING_HEATER_AND_CHARGES_NOTHING_OFF_PEAK_2026-10-15.md
 knowledge_gap: null
 insight: null
 decider: machine
@@ -16,12 +16,12 @@ director_rank: null
 atom: null
 blocked_by: []
 occurrences: 1
-state: open
+state: done
 opened_at: '2026-10-15T00:00:00+00:00'
 chosen_at: null
-closed_at: null
+closed_at: '2026-11-30T23:01:09+00:00'
 chosen_by: null
-done_evidence: null
+done_evidence: 025ca62ae7
 parked: null
 obsolete: null
 finding_lane: W2_customer_generator
