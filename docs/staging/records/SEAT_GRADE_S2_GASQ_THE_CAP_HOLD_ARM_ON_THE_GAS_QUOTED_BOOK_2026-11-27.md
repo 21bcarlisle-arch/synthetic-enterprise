@@ -94,3 +94,44 @@ The pre-registration's decision rule binds both ways:
 **Graded:** G1 MISSED (28 ≥1p: 4 real, at the cap line, plus 24 feedback) · G2 HELD (18 of 24) · G3 HELD
 (22 of 73) · G4 count HELD (37 of 47), "most 2023–25 leave" MISSED narrowly (10 of 21) · G5 HELD
 exactly · all of it conditional on `check_rerun.py` reading DETERMINISTIC.
+
+## 30 Nov: the void rule reads DETERMINISTIC, and G1 HELD on the first book carrying 825c24de7
+
+**The re-run.** `/var/tmp/se-s2-gasq-grade/check_rerun.py` was read on 30 Nov (its continuation had
+expired untaken): `account_state_log`, `acquisition_funnel_log`, `bills`, net, revenue, EV and wins
+are all IDENTICAL, world `cdba75ebb9197b33` both sides. **The G1–G5 grade above stands; it is no
+longer conditional.**
+
+**G1′, graded against `SEAT_PREREG_G1_QUOTED_FIRST_TERMS_ON_THE_FIRST_BOOK_AFTER_825C24DE7_2026-11-30.md`**
+(filed before either book was read; it corrects the item's "before the book exists", which was
+already untrue).
+
+- **Book:** `docs/reports/run_output_825c24de74_20261127T163404Z.json`, the first published
+  full-window book after the fix (`_cache_meta.git_commit` = `825c24de74`). Second reading:
+  `run_output_4456eac706_20261130T034743Z.json` (no `simulation/`, `company/`, `sim/` or `saas/`
+  change between the two commits).
+- **Method:** quotes re-derived at `825c24de74` (worktree `/var/tmp/se-g1-825c`) for every won leg
+  carrying `QUOTED_FIRST_TERM_RATE_KEY`, both fuels, against the book's term-0
+  `unit_rate_gbp_per_mwh`. Script and output: `/var/tmp/se-g1-grade/g1.py`, `g1.out`.
+
+| fuel | quoted first terms | above quote (exact, >1e-6) | below | at quote |
+|---|---|---|---|---|
+| gas | 103 (= the pre-registered 103) | **0** | 0 | 103 |
+| electricity | 149 | **0** | 0 | 149 |
+
+Both books read identically. **G1′ HELD: 0 of 252 above quote, range 0–0.**
+
+**The check can fail.** The same script on the pre-fix off arm (`5e075efa94`,
+`g1_control_prefix.out`) reads gas **103 of 103 above** (up to 1.0243×) and electricity **145 of
+149 above**, 4 below (PROS-2021-0396 and 0399 at 0.934–0.964×, the 2021 legs the old hold clamped).
+
+**What it decides.** Billing accuracy on a quoted first term is no longer the reason B8's flip
+waits. **B8 is still held, by a different and named reason:** the flip's own STEP 0
+(`SEAT_RECORD_THE_DEFAULT_OFF_SWITCHES_AND_THE_ORDER_THEY_FLIP_IN_2026-11-24.md` §4 item 2) waits
+until #1 and #3 are on origin **and S3's book is read**. #1 (`CONTRACT_THE_FIRST_TERM_AT_THE_QUOTED_STRIKE`)
+and #3 (`SETTLEMENT_LOSSES_APPLIED`, 802a18f42) are on origin, but S3's grade
+(`s3-grade-the-losses-arm-against-s1s-book`) expired untaken, though its arm
+`/var/tmp/se-s3-losses/out/run_output_arm.json` has existed since 27 Nov 15:49. Both are handed on:
+S3's grade first, then B8's flip, embargoed on S3's grade file.
+
+**Graded 30 Nov:** void rule DETERMINISTIC · G1′ HELD (0/252 above quote; the control fires at 248/252).
