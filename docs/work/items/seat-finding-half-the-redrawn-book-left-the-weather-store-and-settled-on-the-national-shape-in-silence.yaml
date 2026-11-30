@@ -8,7 +8,7 @@ class: standard
 severity: LATENT
 source: finding
 evidence:
-- docs/staging/done/SEAT_FINDING_HALF_THE_REDRAWN_BOOK_LEFT_THE_WEATHER_STORE_AND_SETTLED_ON_THE_NATIONAL_SHAPE_IN_SILENCE_2026-10-11.md
+- docs/staging/SEAT_FINDING_HALF_THE_REDRAWN_BOOK_LEFT_THE_WEATHER_STORE_AND_SETTLED_ON_THE_NATIONAL_SHAPE_IN_SILENCE_2026-10-11.md
 knowledge_gap: null
 insight: null
 decider: machine
@@ -16,12 +16,12 @@ director_rank: null
 atom: W1_14_weather_cells_for_household_heat_load
 blocked_by: []
 occurrences: 1
-state: parked
+state: done
 opened_at: '2026-10-11T00:00:00+00:00'
 chosen_at: null
-closed_at: null
+closed_at: '2026-11-30T13:08:42+00:00'
 chosen_by: null
-done_evidence: null
+done_evidence: 2dcf6b7097
 parked:
   reason: 81010590b5 landed an unlanded 27 Nov 01:26Z ERA5 pull (922 -> 986 of 1,091
     cells, additive value for value); 12 domestic premises / 12 book cells are still
