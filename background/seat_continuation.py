@@ -466,12 +466,40 @@ def _window_opens(item: Mapping, now: float | None = None) -> float:
         until = None
     opens = max(written, until or 0.0)
     absent, satisfied = _file_hold(item)
-    if absent and at - written < FILE_HOLD_LIMIT_SECONDS:
+    if absent and _running_age(written, at) < FILE_HOLD_LIMIT_SECONDS:
         return max(opens, at)
     # An mtime is the LAST write, not the appearance: a held directory or a rewritten log keeps
     # moving it (`launch-the-retention-netting-pair-when-m7-exits`, held on /var/tmp/b11m7, read
     # 236 h old and "fresh"). So a satisfaction dated past the outer limit counts as at the limit.
     return max(opens, min(satisfied, written + FILE_HOLD_LIMIT_SECONDS))
+
+
+def _running_age(since: float, at: float) -> float:
+    """Seconds from `since` to `at` that the machine was RUNNING: tick mode `off` does not count.
+
+    A PAUSE THE DIRECTOR ASKS FOR MUST NOT SILENTLY CANCEL THE WORK IT PAUSED (2026-11-30). Tick
+    mode was `off` for 61 h from Fri 27 Nov; `s2-gasq-read-the-off-rerun-determinism` and
+    `fix0-2021-anchor-land-with-its-own-capture` had their held files land 2 h into it, and their
+    six hours ran out while nothing could draw them, so Monday's restart found the thesis
+    comparison's readers gone with every input on disk. Freshness is a measure of how far the tree
+    has moved under a judgement, and a paused tree does not move.
+    """
+    from background import tick_mode
+    return (at - since) - tick_mode.off_seconds(since, at)
+
+
+def _age(item: Mapping, at: float) -> float:
+    """How long this row has been offerable, in running time (see `_running_age`)."""
+    return _running_age(_window_opens(item, at), at)
+
+
+def _at(now) -> float:
+    if isinstance(now, Mapping):
+        # 30 Nov: `expired(row)` and `live(row)` raised `dict - int` from inside the cutoff, which
+        # read as a bug in `expiry_reason`. The row is `expiry_reason`'s argument, not these.
+        raise TypeError("live()/expired() take a timestamp as `now`, not a row; "
+                        "for one row's reason call expiry_reason(row)")
+    return time.time() if now is None else float(now)
 
 
 def expiry_reason(item: Mapping, now: float | None = None) -> str:
@@ -502,13 +530,12 @@ def live(now: float | None = None, path: Path | None = None) -> list[dict]:
     inside the window on an entry nobody has replaced, which is the commonest finished-continuation
     shape there is -- see `retire`.
     """
-    at = time.time() if now is None else now
-    cutoff = at - STALE_AFTER_SECONDS
+    at = _at(now)
     items = _load(path)
     dead = _superseded_ids(items)
     return [
         i for i in items
-        if _window_opens(i, at) >= cutoff
+        if _age(i, at) <= STALE_AFTER_SECONDS
         and i.get("id") not in dead
         and not i.get("retired_at")
     ]
@@ -537,13 +564,12 @@ def expired(now: float | None = None, path: Path | None = None) -> list[dict]:
     the seat had already replaced it, so printing it as "written and never taken" would report a
     correction as a drag. `superseded()` is where it goes instead.
     """
-    at = time.time() if now is None else now
-    cutoff = at - STALE_AFTER_SECONDS
+    at = _at(now)
     items = _load(path)
     dead = _superseded_ids(items)
     stale = [
         i for i in items
-        if _window_opens(i, at) < cutoff
+        if _age(i, at) > STALE_AFTER_SECONDS
         and i.get("id") not in dead
         and not i.get("retired_at")
     ]

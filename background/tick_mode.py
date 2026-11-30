@@ -129,6 +129,42 @@ def set_mode(mode: str, *, until: float | None = None, then: str = DEFAULT,
     return rec
 
 
+def off_seconds(start: float, end: float, history: Path | None = None) -> float:
+    """Seconds of [start, end] during which the mode in force was `off`, read from the history.
+
+    Each history record holds from its `set_at` until the earlier of its own `until` and the next
+    record's `set_at`. A queue that measures age in wall-clock time would otherwise spend the
+    director's pause running down the work the pause was meant to hold (30 Nov: three held rows,
+    every artefact on disk, aged out during a 61 h `off`). Never raises: an unreadable history
+    reads as no pause, which is the behaviour before this existed.
+    """
+    if end <= start:
+        return 0.0
+    try:
+        recs = []
+        for line in (history or HISTORY_FILE).read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                r = json.loads(line)
+                if isinstance(r, dict) and isinstance(r.get("set_at"), (int, float)):
+                    recs.append(r)
+    except (OSError, ValueError):
+        return 0.0
+    recs.sort(key=lambda r: r["set_at"])
+    total = 0.0
+    for k, r in enumerate(recs):
+        if r.get("mode") != "off":
+            continue
+        stop = float("inf")
+        if isinstance(r.get("until"), (int, float)):
+            stop = r["until"]
+        if k + 1 < len(recs):
+            stop = min(stop, recs[k + 1]["set_at"])
+        lo, hi = max(start, r["set_at"]), min(end, stop)
+        if hi > lo:
+            total += hi - lo
+    return total
+
+
 def note_spawn(route: str, now: float | None = None, path: Path | None = None) -> None:
     """Record that `route` started a model session. Called by the route at the spawn."""
     p = path or SPAWN_FILE
