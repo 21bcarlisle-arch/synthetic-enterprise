@@ -67,6 +67,7 @@ from saas.reporting.annual_report import (
 )
 from sim.risk_committee_agent import FAST_MODE_ENV, fast_mode_enabled
 from simulation.departure_level_anchor import world_level_identity
+from simulation.meter_reads import SMART_METER_EXCHANGE_ENV, smart_meter_exchange_in_force
 from simulation.run_phase2b import effective_report_end
 from simulation.run_phase4c_on_phase2b import main as run_phase4c_on_phase2b
 from simulation.settlement_clocks import reconcile_published_run_output
@@ -380,6 +381,12 @@ def _execution_mode(report_end: object, data: dict) -> dict:
             "the same predicate `sim.risk_committee_agent.invoke` branched on".format(
                 FAST_MODE_ENV)
         ),
+        # WHETHER A METER ON SUPPLY IS EVER EXCHANGED FOR A SMART ONE (D48's flip pair). The off and
+        # on books share a commit and a seed and differ in this one switch, so it is read through the
+        # predicate every `SimulatedReadFeed` in the run asked, and named as a word, not a bool,
+        # because the census drops a bool and the declaration would then say nothing.
+        "smart_meter_exchange": "on" if smart_meter_exchange_in_force() else "off",
+        "sim_smart_meter_exchange": os.environ.get(SMART_METER_EXCHANGE_ENV),
     }
 
 
@@ -584,6 +591,7 @@ def _run_identity_header(
             "producing_commit.resolved_at",
             "world_identity.digest",
             "execution_mode.risk_committee",
+            "execution_mode.smart_meter_exchange",
         ],
     }
     return {**header, **{k: v for k, v in data.items() if k not in header}}
@@ -637,7 +645,20 @@ def main() -> None:
         help="Set SIM_FAST_MODE=1: use the deterministic mock risk committee "
         "(no LLM calls). Cuts per-run time from ~hours to ~minutes.",
     )
+    parser.add_argument(
+        "--smart-meter-exchange",
+        choices=("0", "1"),
+        default=None,
+        help="Set {}: 1 exchanges a traditional meter on supply for a smart one at the DESNZ "
+        "hazard, 0 never does; unset keeps the module default "
+        "(`simulation.meter_reads.SMART_METER_EXCHANGE`).".format(SMART_METER_EXCHANGE_ENV),
+    )
     args = parser.parse_args()
+
+    if args.smart_meter_exchange is not None:
+        os.environ[SMART_METER_EXCHANGE_ENV] = args.smart_meter_exchange
+    # Read once before the world runs, so a malformed value refuses here and not 13 minutes in.
+    print(f"[WORLD] smart_meter_exchange={'on' if smart_meter_exchange_in_force() else 'off'}")
 
     if args.fast:
         os.environ["SIM_FAST_MODE"] = "1"

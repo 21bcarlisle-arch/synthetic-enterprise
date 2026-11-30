@@ -1593,6 +1593,12 @@ stated belief. It is a belief about an average, not a measured supplier rate.
   exchange date, which moves the world digest. The per-customer, opex-credit, bad-debt and
   retention-netting arms are being graded on the current world. So the switch lands off, and turning
   it on waits for those grades and the value-arms re-take that follows.
+- **The run-level switch (2026-11-30).** `SE_SMART_METER_EXCHANGE` (`1` on, `0` off, unset the
+  module default) is read by every read feed the run builds, so phase 2b's in-loop reads, the DD
+  review, the collection book and the published bills live in one world. `tools.run_annual_report
+  --smart-meter-exchange 0|1` sets it and the run output stamps it as
+  `execution_mode.smart_meter_exchange`, a declared run-identity field. This is how D48's off/on pair
+  runs at one commit without moving the default.
 - **Not built:** a smart meter that drops back into traditional mode (§K7, hazard unpublished), and
   a different hazard for gas, which follows the same series because the repository holds one.
 
