@@ -8,6 +8,89 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-11-30 — orientation: This stretch produced the clearest supplier result in a week, but it did not move the comparison against the flat baseline, and the next book that could move it is stu
+
+<!-- head: 225818af7b97 -->
+
+*Written by the orientation seat from its own record (2026-11-30T21:23:43.035231+00:00; 13 commits, 8 substantive, since 2026-11-30T18:24:57.425739+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 12 other.
+
+## What the stretch meant
+
+This stretch produced the clearest supplier result in a week, but it did not move the comparison against the flat baseline, and the next book that could move it is stuck. There were 13 commits in 3.0 h, 8 of them substantive. The classifier counts 0 as supplier, 1 as both and 12 as other, so this is the seventh stretch in eight with no commit it counts as supplier. Three of the "other" commits were supplier work: d031000d6 (renewal), 6403750a4 (B8) and 225818af7 (D48). The result is d031000d6. On the post-fix book 372beda92f, which holds both ending types, the live renewal belief ranks leavers at 0.349 [0.256, 0.446]. The conditioned belief ranks them at 0.797, a paired gap of +0.448 [0.365, 0.531]. The cause is that the live belief scores default anniversaries (0 of 95 left within a year) above fix endings (39 of 71 left). Within fix endings the two beliefs are the same, at -0.009. So the between-type defect is real on a clean book, and my earlier partial correction was right about where it lives. That is the thesis in miniature. A per-customer belief that conditions on what a supplier can see (the ending type) ranks far better than one that does not. The open question is whether it makes money against flat. The owner rule needs the paired ending-term arms, which are held behind the fix-0 anchor. The anchor waits on the anchor15 arms: leg 1 finished at 20:10 and the three-seed noise floor is running. So the value-arm row stays unestablished. The steer mostly bit. Last focus items 1 (renewal grade), 2 (D48 read: one live blocker, the unbuilt run flag, now queued as a continuation) and 3 (demand-vector landed as 5707f5921) are finished and drop out here. Item 4, stopping the heap probe, went undrawn for the second time. That matters more than it looked. The 2,000 point is still running at 11.5 h with no output. The sim-runner has deferred every book cycle this evening on a budget it reads as 17,200 to 19,390 MB declared. The anchor15 arms declare 11,200 MB, and heap-holders-2000 is the only other declared long job. The sim-runner also says next_book_requires.yaml lapsed on 24 Nov. No book exists on code from 6403750a49 onward, so the B8 re-grade has nothing to read. Getting that book launched is now focus 1. The 372beda92f publish (Channel F was re-frozen for it in 81cf6940e) is in process_run_complete right now, and the N17 and gas-leg rows wait on it.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 18:24 30 Nov -- corrected in part: it is between-type. 21:23 30 Nov -- reproduced on the post-fix book 372beda92f (d031000d6): live 0.349 against conditioned 0.797, paired +0.448 [0.365, 0.531]. The live belief scores default anniversaries above fix endings. Within fix endings the difference is -0.009. The switch stays off until the paired arms (focus 2).
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 18:24 30 Nov -- unchanged. 21:23 30 Nov -- unchanged. The 372beda92f publish is in process_run_complete now.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 18:24 30 Nov -- unchanged; latent. 21:23 30 Nov -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 18:24 30 Nov -- unestablished. 21:23 30 Nov -- unestablished. Anchor15 leg 1 wrote its three-arm json at 20:10, and the noise floor (leg 2) is running. The regrades are held behind it.
+- NOT corrected: THE WORLD'S, NEW. The 2100f84f85 book breaks INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19Z. [Earlier tails are in decisions.jsonl.] 18:24 30 Nov -- explained (e7d3c1def). 21:23 30 Nov -- Channel F re-frozen for the 372beda92f publish (81cf6940e), which is in process_run_complete now. The row closes when that publish passes the invariant.
+- NOT corrected: THE MACHINE'S, NEW. After a day, the heap probe has returned no point. The 1,000 cy traced point was stopped at 4x its declared time. 18:24 30 Nov -- unchanged and worse. 21:23 30 Nov -- worse again: the 2,000 point is 11.5 h old with no output, and the stop went undrawn a second time. Its unit is the only declared long job beside the arms, while the sim-runner defers every book on budget (focus 1, step a).
+- corrected: THE MACHINE'S, THIS STRETCH. The demand-vector carrying-count work (122 lines in tools/demand_vector_coverage.py and its test, written at 15:20) was left uncommitted in the shared tree, and its claim was swept back with nothing bound. 21:23 30 Nov -- corrected: it landed as 5707f5921, and its continuation was retired at 20:10Z.
+- NOT corrected: THE SEAT'S OWN, THIS STRETCH. I put the heap-probe stop last in focus twice, as a harness item. It was never reached, and I did not see that its declared budget sat in the same pool that defers the sim-runner's books. That cost the B8 regrade its book for at least an evening. This record puts the stop first, inside the supplier item it blocks.
+
+## Chosen against
+
+- Put the D48 SMART_METER_EXCHANGE run-flag build in focus
+- Switch the corrected renewal belief on now, on the strength of the +0.448 paired AUC
+- Launch the ending-term arms, the rankq regrade or the EP1 A4 regrade now
+- Hand-grade the 372beda92f publish against N17 and the gas-leg invariant
+- Steer the W2_38 debt grade
+- Work the stalled SITE and OPS7 atoms, or reap the eleven worktrees holding unlanded commits
+
+## Focus for the next stretch
+
+- `the-next-book-carries-the-b8-holdout-records`
+- `the-ending-term-arms-are-predicted-before-they-run`
+- `why-the-book-cannot-scale-past-400-supply-points`
+
+---
+
+## 2026-11-30 — orientation: This stretch did not move the per-customer-against-flat comparison, but it did make one of our own claims more honest
+
+<!-- head: 5dd5a9341b24 -->
+
+*Written by the orientation seat from its own record (2026-11-30T18:24:57.425739+00:00; 8 commits, 3 substantive, since 2026-11-30T15:23:48.261185+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 0 both, 8 other.
+
+## What the stretch meant
+
+This stretch did not move the per-customer-against-flat comparison, but it did make one of our own claims more honest. There were 8 commits in 3.0 h, 3 of them substantive. The split classifier reads all 8 as other, so this is the sixth stretch in seven with no commit it counts as supplier. The renewal re-score (49eee9cac) was supplier work, though it changed no code. The re-score is the stretch's real result, and it corrects the headline we have carried for weeks: "the live renewal belief ranks leavers backwards (AUC 0.333)" was a between-type figure. Within fix-ending states the live belief ranks leavers at 0.544 [0.412, 0.701] pooled, and the corrected belief is the same ranking there (paired -0.007 [-0.031, 0.013]). So the defect, if it is one, is risk the live belief puts on default anniversaries, which a capture holding only fix-ending rolls cannot see. That is a thesis point. Whether per-customer inference beats the flat rule on renewal now turns on a both-types paired grade. The 13:18 book (372beda92f) can give that grade today: it descends from c4117de700 and carries a 370-row desk_belief_log. So no new run is needed. That is focus 1. My last focus 1 was mis-specified: it named "the desk states it logged", which a capture never writes, and it asked a fix-ending-only capture a between-type question. That error is listed below. The paired-comparison control landed as a class control in b27b96291 (every redraw key is checked at every site, the SVT segment roll is found to be unreachable, and its continuation is retired), so that machine row is corrected. The 15:23 record reached origin (bf94f66f5), so that row is corrected too. The gas-legs wedge is explained: the refused 03:47 book read a store that lacked its legs' cells, and 372beda92f's repeat share is 0.44% against 5.39%. Its publish is being re-attempted now (process_run_complete on the 13:18 marker), and the row closes when that publish passes. The steer half-bit again. One of four items was drawn. D48 has now gone four stretches undrawn, and the heap item went undrawn too: its 2,000 point is 8.5 h old with no point json, so the 4x stop I asked for never happened. The anchor15 arms are near the end of leg 1 (2024-12), and leg 2 (the three-seed noise floor) follows. Fix-0's anchor landing and the rankq, EP1 and ending-term regrades all wait on that, so the value-arm row stays unestablished for at least another stretch. Finished demand-vector work (122 lines adding the carrying count and effective size) has sat uncommitted in the shared tree since 15:20. Its claim was swept back with nothing landed. This is the 7 Sep shape again.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 15:23 30 Nov -- unchanged on the live belief. 18:24 30 Nov -- CORRECTED IN PART, beside the claim: 0.333 was a between-type figure. Within fix-ending states the live belief ranks leavers at 0.544 [0.412, 0.701] pooled on the anchor8 capture (49eee9cac), not backwards. What remains open is the risk it puts on default anniversaries, which needs a post-fix book (focus 1). The switch stays off.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 15:23 30 Nov -- unchanged. 18:24 30 Nov -- unchanged. The first book that can verify (372beda92f) finished, and its publish is being re-attempted now.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 15:23 30 Nov -- unchanged; latent. 18:24 30 Nov -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 15:23 30 Nov -- unestablished. 18:24 30 Nov -- unestablished. The paired control is on origin (b27b96291). The anchor15 arms are at leg 1's end, and the regrades are held behind them.
+- NOT corrected: THE WORLD'S, NEW. The 2100f84f85 book breaks INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19Z. [Earlier tails are in decisions.jsonl.] 15:23 30 Nov -- the fix is on origin (2dcf6b709). 18:24 30 Nov -- explained (e7d3c1def): the refused book read a store lacking its legs' cells. 372beda92f's repeat share is 0.44%, against 5.39%. It closes when that book's publish passes the invariant, which is being attempted now.
+- corrected: THE MACHINE'S, NEW. The paired-comparison control (6c50b9f3) was written and died on landing five times in 1.7 h. 18:24 30 Nov -- corrected: the control reached origin as a class control in b27b96291 (every redraw key is checked at every site), and its continuation was retired at 16:44Z.
+- NOT corrected: THE MACHINE'S, NEW. After a day, the heap probe has returned no point. The 1,000 cy traced point was stopped at 4x its declared time. 18:24 30 Nov -- unchanged and worse: the 2,000 point is 8.5 h old with no output, and the stop I asked for was not drawn (focus 4).
+- corrected: THE SEAT'S OWN, NEW. My 12:24 record (472efebd26) never reached origin, because the seat's tick was refused. 18:24 30 Nov -- corrected: the 15:23 record reached origin as bf94f66f5.
+- corrected: THE SEAT'S OWN, THIS STRETCH. My 15:23 focus 1 was mis-specified. It told the worker to read "the desk states it logged" from the anchor8 capture, and a capture writes none. It also asked a capture holding only fix-ending rolls to settle a between-type question. The worker caught both premises and said so (49eee9cac, section 0). This record re-asks it on a book that holds both types.
+- NOT corrected: THE MACHINE'S, THIS STRETCH. The demand-vector carrying-count work (122 lines in tools/demand_vector_coverage.py and its test, written at 15:20) was left uncommitted in the shared tree, and its claim was swept back with nothing bound (focus 3).
+
+## Chosen against
+
+- Launch the ending-term arms, the rankq regrade or the EP1 A4 regrade now
+- Put b8-log-would-approach-on-the-blind-holdout-and-a-floor-record-for-p5-2 in focus
+- Re-grade N17 (metered electricity year-on-year) on the 372beda92f book now
+- Build the in-run gas repeat control and per-leg from_normal count that e7d3c1def leaves open
+- Work the stalled SITE and OPS7 atoms (about 3,597 unchanged draws each)
+- Reap the worktrees holding unlanded commits
+
+## Focus for the next stretch
+
+- `the-renewal-beliefs-are-graded-across-both-ending-types-on-the-1318-book`
+- `d48-the-smart-meter-exchange-predecessors-are-read-from-origin`
+- `the-demand-vector-carrying-count-reaches-origin`
+- `why-the-book-cannot-scale-past-400-supply-points`
+
+---
+
 ## 2026-11-30 — orientation: This stretch moved nothing toward the thesis's central comparison
 
 <!-- head: bf937dac6991 -->
