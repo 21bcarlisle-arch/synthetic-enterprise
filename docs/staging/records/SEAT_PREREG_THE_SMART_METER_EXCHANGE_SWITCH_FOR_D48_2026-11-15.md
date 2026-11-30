@@ -179,3 +179,26 @@ simplification record and its map park in the same commit as this file.
 origin, nothing passes `smart_meter_exchange` to `SimulatedReadFeed`: `run_phase4c_on_phase2b.py:468`
 passes only `instructed_read_arm`, and that is the pattern to copy. The run also waits on memory: it
 launches after the anchor15 arms exit (`/var/tmp/se-anchor15-arms/`), not beside them.
+
+## 30 Nov, later: the flag is built and the pair is armed
+
+**The flag** is `16a17bbf3`. `SE_SMART_METER_EXCHANGE` (`0`/`1`; `tools.run_annual_report
+--smart-meter-exchange`) is read by every `SimulatedReadFeed` the run builds, not threaded as a kwarg
+the `instructed_read_arm` way. The on arm would otherwise have run phase 2b's in-loop reads, the DD
+review and the collection book with the switch off and only the published bills with it on: two
+worlds in one arm. The run output stamps `execution_mode.smart_meter_exchange` (`on`/`off`) as a
+declared run-identity field, so "the one variable is the switch" is checked by diffing
+`run_identity_fields`, as §"The arms" asks. Control: `tests/simulation/test_the_meter_exchange_switch_reaches_the_run.py`.
+
+**The pair.** Long job `d48-flip-pair-16a17bbf3` (`/var/tmp/se-d48-flip/run.sh`, worktree
+`/var/tmp/se-d48-flip-wt` at `16a17bbf3`). It runs the default book, not fast, as the published
+run is. off runs first, then on, writing `/var/tmp/se-d48-flip/run_output_{off,on}.json`. It is
+queued until `/var/tmp/se-anchor15-arms/value_cycle_ab_s1_noise_floor_20261130a.json` exists, and
+does not run beside those arms.
+
+**Grading note, written before either arm runs.** The "off (measured)" column above is the
+`dc53f3311e` book. The pair's own off arm is a later commit. Every R row is graded as **pair on −
+pair off**. The prereg's off column is context only, and if the pair's off arm differs from it, that
+difference is reported and not graded. The R ranges stand as written. R1's 2024 ceiling of 0.45
+(refutation a) and R3's ±0.05 (the control) are read first, and if either fails, nothing else is
+graded.
