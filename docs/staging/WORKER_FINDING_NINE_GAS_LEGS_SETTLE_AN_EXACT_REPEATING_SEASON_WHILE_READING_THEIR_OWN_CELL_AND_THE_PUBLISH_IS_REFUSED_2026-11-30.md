@@ -1,0 +1,80 @@
+**Severity:** BLOCKING · **Lane:** W1_market_weather · **Epoch:** 3 · **Atom:** `W1_14_weather_cells_for_household_heat_load`
+
+# Nine gas legs settle an exact repeating season while reading their own cell, and the publish is refused
+
+Filed by the worker tick, 30 Nov 2026, while clearing the publish wedge.
+
+## How the wedge moved
+
+The publish wedge (8 failures, ~12 h, `commit_did_not_land`) was `behind_origin`: the shared tree
+was 15 behind origin, 0 ahead. `origin_reconcile` refused because 8 dirty paths were "live work".
+All 8 were OLDER drafts of what origin had since landed: the B8 switch-on (`61c00eeb50`), the
+OCC/SVT notify fix in `simulation/run_phase2b.py`, the toggle wording, the retention page's ¶7
+correction, and three advisor `done/` moves origin had already made. Their bytes are preserved at
+`refs/preserved/origin-reconcile-superseded/2026-11-30-worker` (`25d6c4cf2e`). They were then
+cleared to HEAD, and the reconciler fast-forwarded (15, then 1 more). To restore one:
+`git show 25d6c4cf2e:<path>`.
+
+The re-run publisher (`run_complete_20261130T034743Z`, book `4456eac706`) then reached a real gate:
+
+> Domain-invariant gate REFUSED the publish: INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR 9
+> (9 breaches exceed the exception's max_breached 4)
+
+The book's share is 118 repeats in 2,476 pairs (4.77%, bound 1%). On the 2100f84f85 book, when
+the exception was re-filed, it was 1.39%. The site now shows the last verified run
+(`601887d76a`), and the provenance banner says so.
+
+## What the breaches are
+
+From `docs/reports/domain_invariants.json` and the ledger raw export:
+
+| leg | meter | repeats | shape |
+|---|---|---|---|
+| SYN-2016-135g | M1929674433 | 40 | winter run from 2018-12 |
+| OCC-6d64d30c0993g | M1140690776 | 22 | repeats |
+| OCC-141c6d62ec12g | M6309787434 | 19 | winter run from 2020-11 |
+| OCC-3050f851c623g | M6309787434 | 9 | winter run from 2024-12 |
+| SYN-2016-068g | M6309787434 | 6 | repeats |
+| (4 more, not in the runner's 5 examples) | | | |
+
+**It is not the excepted heat-pump class.** That class settles flat at about 4.5 kWh a day all
+year. These legs follow a full seasonal shape that repeats to 0.1 kWh. SYN-2016-068g reads
+1,409.5 kWh every December, 1,169.8–1,169.9 every February, 888.8–888.9 every April, and 204.4–204.5
+every August, in 2016, 2017 and 2018. M6309787434 keeps the same shape under three successive
+occupants (2016–2025). SYN-2016-135g reads 768.4 every November and 144.6 every July from 2016 to 2024.
+
+## Hypotheses refuted (measured, not argued)
+
+1. **The drawn item's coverage hole** (`seat-finding-half-the-redrawn-book-left-the-weather-store-...`).
+   `python3 -m tools.build_weather_world --list` reports 480 book cells, "0 book cell(s) the store
+   has never held", and 0 incomplete. `tests/simulation/test_every_settling_domestic_premise_reads_a_complete_stored_cell.py`
+   passes (2 passed).
+2. **HDD falls back to the 1991–2020 normal.** With the runner's own `adopt_book(ELEC_CUSTOMERS +
+   GAS_CUSTOMERS + SUCCESSOR_ELEC_CUSTOMERS)` at HEAD `897e15ec7`, `sim.weather_hdd.hdd_reading` has
+   `from_normal=False` for 0 of 378 `GAS_CUSTOMERS` on normal and 0 of the successor gas legs.
+   SYN-2016-068g reads cell E242N0055, and SYN-2016-135g reads E443N0112.
+   (Without `adopt_book`, every id falls to the normal, including the control SYN-2016-001. A probe
+   that skips adoption cannot tell anything apart.)
+
+So these legs settle through a gas path that **never consults HDD**, or that consults it at a premise
+other than the one the probe resolves. A fixed AQ times a fixed seasonal profile repeats month for
+month (the invariant's own source: Xoserve's ALP). Candidates for the next trace, unranked because
+none has been measured: `simulation/run_phase2b.py` ~L749 (the `sum(ALP x (1 + DAF x WCF))`
+inversion); the `SeasonalGasSplit` trace path in `simulation/gas_settlement.py::resi_daily_gas_kwh`;
+a per-premise trace that is replayed, not driven. Also untested: whether the 03:47 run read a
+working tree carrying the uncommitted `run_phase2b.py` draft (last written ~03:50 UTC; the
+publisher's ledger-provenance check passed the run).
+
+## The control that should have caught it
+
+The coverage control asks whether a premise HAS a cell. Nothing asks whether the settled gas
+MOVES with that cell's weather. This invariant is the only thing that noticed, and only at publish.
+A one-leg check is to settle one founder's gas leg for two Decembers with different cell HDD and
+assert the kWh differ. That keys the check to the property, not to coverage.
+
+## What done means
+
+The trace names the path these legs settle through. The fix makes that path read the premise's
+cell. A fresh book's breach count is at or under the exception's ceiling, and the publish lands.
+If the path is a legitimate one the exception should cover, the exception is re-filed with the
+route named, never with its ceiling raised to the count.

@@ -1,0 +1,27 @@
+id: worker-finding-nine-gas-legs-settle-an-exact-repeating-season-while-reading-their-own-cell
+title: Nine gas legs settle an exact repeating season while reading their own cell, and
+  the publish is refused
+lane: world
+kind: correctness
+affects: null
+class: standard
+severity: BLOCKING
+source: finding
+evidence:
+- docs/staging/WORKER_FINDING_NINE_GAS_LEGS_SETTLE_AN_EXACT_REPEATING_SEASON_WHILE_READING_THEIR_OWN_CELL_AND_THE_PUBLISH_IS_REFUSED_2026-11-30.md
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: W1_14_weather_cells_for_household_heat_load
+blocked_by: []
+occurrences: 1
+state: open
+opened_at: '2026-11-30T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked: null
+obsolete: null
+finding_lane: W1_market_weather
