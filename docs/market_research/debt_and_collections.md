@@ -608,6 +608,39 @@ MET, HIGH (5.3-6.9%). The interval runs 0.9-1.5x Ofgem, so whether the world ove
 not established either way. No prepayment account is behind on any seed. Detail:
 `docs/staging/SEAT_FINDING_THE_DD_FAILURE_CORRECTION_MOVED_MEASURED_FACTS_2026-10-09.md`.
 
+**The crisis shape, on the world's truth (2026-11-30).** `shape` reads each Q4's GBP per behind
+account (every unpaid spell bill, of any age) as an index to Q4 2019. It grades that index against
+§2.1's arrears-plus-debt mean, weighted by accounts: GBP 553 (2019), 637 (2021), 764 (2022), 1,035
+(2023), 1,223 (2024). The heads index is printed beside Ofgem's count index and is not graded,
+because no denominator after 2019 is in this layer. It was read on the two existing 20 Oct
+captures to 2024-12-31 (default dice and dice seed 2, one cast, 346 electricity accounts). Those
+captures predate 84 commits to the payment world, so this is a **reading of the 20 Oct world, not
+of HEAD.**
+
+| Q4 | Behind | GBP per behind | GBP index [95%] | Ofgem GBP index | Verdict |
+|---|---|---|---|---|---|
+| 2019 | 6.6% | 81 | 1.00 | 1.00 | base |
+| 2021 | 8.2% | 100 | 1.24 [0.92-1.72] | 1.15 | MET |
+| 2022 | 10.2% | 205 | 2.55 [1.22-4.93] | 1.38 | MET |
+| 2023 | 10.4% | 366 | **4.54 [1.91-9.25]** | 1.87 | **NOT MET, HIGH** |
+| 2024 | 10.4% | 178 | 2.20 [1.28-3.82] | 2.21 | MET |
+
+What it shows, and what it corrects in the 15 Oct finding:
+- **The finding's "clears within three quarters" does not reproduce on the world's truth.** That
+  reading used the company's ledger at 30 days. On the world's truth the 2023 balance does not
+  clear inside the year: it runs GBP 253-488 per behind account through every 2023 quarter on
+  both captures.
+- **The world's crisis is too sharp and then it retreats.** At 2023 the index is above Ofgem's.
+  By 2024 it has halved, while Ofgem's keeps rising. The 2024 MET is a crossing on the way down,
+  not a match of the path.
+- **The level is about 7x low:** GBP 81 against 553 at 2019. Part of that is the lower bound,
+  because a bill paid 1-91 days late is not a spell. Most is that a world debtor owes about one
+  bill. This is what explanation 2 in the finding names: debt has no route to accumulate.
+- **Heads** rise x1.24-1.58 [intervals from about 0.8 to 2.6] against Ofgem's count x1.15-1.29.
+  No contradiction can be read at 11-23 debtors per quarter.
+
+Next: one capture at HEAD to 2024-12-31, read through `shape`, before any change to cure or driver.
+
 ### 7.2 The desk chases the bill the supplier issued, not true consumption (2026-10-28)
 
 **What the desk's figure is.** The collections desk's "overdue" is the sum of bills the account has

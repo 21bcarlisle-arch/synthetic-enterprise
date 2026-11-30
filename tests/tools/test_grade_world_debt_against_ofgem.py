@@ -179,3 +179,57 @@ def test_the_aged_share_grades_met_high_and_low_against_energy_uk_and_only_where
     assert verdicts == {"NOT MET, LOW", "MET", "NOT MET, HIGH"}
     assert age_grade([book(10, 10)], date(2022, 12, 31))["verdict"].startswith("NOT GRADED")
     assert age_grade([{}], q)["verdict"].startswith("CANNOT TELL")
+
+
+def _shape_capture(n_accounts, n_behind, gbp_2019, gbp_2023, young_gbp=0.0):
+    """Electricity accounts billed every December 2019-2023; the first n_behind hold one bill due
+    2019-06 never settled (gbp_2019) and, in 2023, also one due 2023-06 (gbp_2023 - gbp_2019). Each
+    behind account also holds a bill due 30 days before Q4 2023 (young_gbp), inside 91 days. The 2023
+    bill is 0.5x or 1.5x its share on alternate accounts, so the mean is gbp_2023."""
+    raw, bills = {}, {}
+    young = (date(2023, 12, 31) - timedelta(days=30)).isoformat()
+    for i in range(n_accounts):
+        a = f"ACC-{i}"
+        months = [f"{y}-12" for y in range(2019, 2024)]
+        spells = [["2019-06-01", None], ["2023-06-01", None], [young, None]] if i < n_behind else []
+        raw[a] = {"months": months, "method": "direct_debit", "spells": spells}
+        if i < n_behind:
+            spread = 0.5 if i % 2 else 1.5   # symmetric, so the mean is exact and the interval has width
+            bills[a] = [["2019-06-01", gbp_2019], ["2023-06-01", (gbp_2023 - gbp_2019) * spread],
+                        [young, young_gbp]]
+    return {"end": "2023-12-31", "raw": raw, "bills": bills}
+
+
+def test_the_shape_reads_the_whole_unpaid_balance_of_an_account_behind_including_young_bills():
+    """Reds if the balance drops the bills under 91 days (Ofgem's balance is the whole amount owed),
+    or counts an account with no 91-day bill as behind."""
+    from tools.grade_world_debt_against_ofgem import shape_reading
+    cap = _shape_capture(4, 1, 100.0, 300.0, young_gbp=50.0)   # ACC-0 is a 1.5x account
+    from tools.grade_world_debt_against_ofgem import _amounts
+    rows = shape_reading(cap["raw"], _amounts(cap), date(2023, 12, 31))
+    assert rows["ACC-0"] == (1, 1, 100.0 + 200.0 * 1.5 + 50.0)
+    assert rows["ACC-1"] == (1, 0, 0.0)
+    assert shape_reading(cap["raw"], _amounts(cap), date(2019, 12, 31))["ACC-0"] == (1, 1, 100.0)
+
+
+def test_the_shape_grades_the_pound_index_met_high_and_low_against_ofgem_and_refuses_without_pounds():
+    """The partition over 2023's GBP index, keyed to Ofgem's own index (not to a number), and the
+    refusal where a capture carries no pounds."""
+    from tools.grade_world_debt_against_ofgem import ofgem_shape, shape_grade
+    target = ofgem_shape(2023)["gbp_index"]
+    verdicts = {shape_grade([_shape_capture(200, 40, 100.0, 100.0 * k)], [2019, 2023])["years"][2023]["verdict"]
+                for k in (1.0, target, 5.0)}
+    assert verdicts == {"NOT MET, LOW", "MET", "NOT MET, HIGH"}
+    no_pounds = _shape_capture(10, 2, 100.0, 200.0)
+    no_pounds.pop("bills")
+    assert shape_grade([no_pounds], [2019, 2023])["verdict"].startswith("CANNOT TELL")
+
+
+def test_ofgem_shape_is_arrears_plus_debt_weighted_by_accounts():
+    """Reds if the comparator reverts to arrears-only (the world has no plans: THE COMPARATOR)."""
+    from tools.grade_world_debt_against_ofgem import OFGEM_Q4_ELECTRICITY, ofgem_shape
+    n_a, g_a, n_p, g_p = OFGEM_Q4_ELECTRICITY[2019]
+    s = ofgem_shape(2019)
+    assert s["accounts"] == n_a + n_p
+    assert abs(s["gbp_per_account"] - (n_a * g_a + n_p * g_p) / (n_a + n_p)) < 1e-9
+    assert s["gbp_index"] == 1.0 and g_a > s["gbp_per_account"] > g_p
