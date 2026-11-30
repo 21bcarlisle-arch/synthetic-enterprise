@@ -910,60 +910,61 @@ def record_draw(focus_id: str, when: float, *, path: Path | None = None,
     """
     try:
         store = _ledger_path(path or CLAIMS_FILE)
-        ledger = claims_mod._load(store)
-        row = ledger.get(focus_id)
-        if not isinstance(row, dict):
-            row = {"first_drawn_at": float(when)}
-        row["last_drawn_at"] = float(when)
-        # THE STAMP IS CAUGHT SEPARATELY FROM THE ROW, and it is the one place `_tracked_files`'
-        # raise had to be stopped rather than let run to the enclosing `except`. That `except`
-        # returns, so a git that would not answer `ls-files` would have cost this row its
-        # `last_drawn_at` -- the draw would not be REMEMBERED AT ALL, and every window, sweep and
-        # disposition downstream keys off that instant. Losing the optional stamp is the whole of
-        # what an unavailable git may cost here: the docstring above already says an empty
-        # extraction leaves the key absent so the reach-back still runs, so this is a state the
-        # design supports rather than a new one invented to swallow the exception.
-        try:
-            named = _paths_named_in(text) if text else []
-        except GitUnavailable:
-            named = []
-        if named:
-            row["named_paths"] = named
-        # WHERE THIS ROW CAME FROM, stamped ONCE beside `first_drawn_at` and for the same
-        # reason: it is a fact about the draw, and a version that re-derived it later would read
-        # a continuation store the drop/expiry has since emptied and call every past draw `focus`.
-        # `source_written_at` is what makes the chain measurable at all -- a continuation written
-        # AFTER the previous item was drawn was authored by the lane that drew it.
-        #
-        # IT IS THE ORIGIN AND NOT THE STORE THE ROW TRAVELLED THROUGH (2026-09-16). Asking only
-        # "is this id in the continuation store" made `source: focus` unreachable for every focus
-        # row the promoter had touched -- which is every focus row a tick ever runs, because
-        # `seat_executor._promote_to_handoff` is the route that gets one there. `_named_by_live
-        # _direction` is the missing half and its docstring carries the measurement.
-        if "source" not in row:
-            written = _continuation_written_at(focus_id)
-            named = _named_by_live_direction(focus_id)
-            row["source"] = "focus" if (named or written is None) else "continuation"
-            if written is not None:
-                row["source_written_at"] = written
-                # AUTHORSHIP, copied across at the same instant and for the same reason: the
-                # continuation store is emptied by `drop` and the expiry, so a chain re-derived
-                # later would read every past draw as authorless.
-                #
-                # AND THE SEAT'S OWN ROW IS NOT SELF-ISSUED however it travelled: the whole point
-                # of the limit is to notice the lane feeding itself WHILE DIRECTION GOES UNREAD,
-                # and a row the live record names is direction being read. Recorded as a field
-                # rather than folded silently into the flag so the ledger says WHY the run broke.
-                row["source_named_by_direction"] = named
-                row["source_self_issued"] = (
-                    bool(_continuation_written_while_holding(focus_id)) and not named)
-        ledger[focus_id] = row
-        if len(ledger) > MAX_REMEMBERED_DRAWS:
-            keep = sorted(ledger.items(),
-                          key=lambda kv: float((kv[1] or {}).get("last_drawn_at") or 0.0),
-                          reverse=True)[:MAX_REMEMBERED_DRAWS]
-            ledger = dict(keep)
-        claims_mod._save(ledger, store)
+        with claims_mod._exclusive(store):
+            ledger = claims_mod._load(store)
+            row = ledger.get(focus_id)
+            if not isinstance(row, dict):
+                row = {"first_drawn_at": float(when)}
+            row["last_drawn_at"] = float(when)
+            # THE STAMP IS CAUGHT SEPARATELY FROM THE ROW, and it is the one place `_tracked_files`'
+            # raise had to be stopped rather than let run to the enclosing `except`. That `except`
+            # returns, so a git that would not answer `ls-files` would have cost this row its
+            # `last_drawn_at` -- the draw would not be REMEMBERED AT ALL, and every window, sweep and
+            # disposition downstream keys off that instant. Losing the optional stamp is the whole of
+            # what an unavailable git may cost here: the docstring above already says an empty
+            # extraction leaves the key absent so the reach-back still runs, so this is a state the
+            # design supports rather than a new one invented to swallow the exception.
+            try:
+                named = _paths_named_in(text) if text else []
+            except GitUnavailable:
+                named = []
+            if named:
+                row["named_paths"] = named
+            # WHERE THIS ROW CAME FROM, stamped ONCE beside `first_drawn_at` and for the same
+            # reason: it is a fact about the draw, and a version that re-derived it later would read
+            # a continuation store the drop/expiry has since emptied and call every past draw `focus`.
+            # `source_written_at` is what makes the chain measurable at all -- a continuation written
+            # AFTER the previous item was drawn was authored by the lane that drew it.
+            #
+            # IT IS THE ORIGIN AND NOT THE STORE THE ROW TRAVELLED THROUGH (2026-09-16). Asking only
+            # "is this id in the continuation store" made `source: focus` unreachable for every focus
+            # row the promoter had touched -- which is every focus row a tick ever runs, because
+            # `seat_executor._promote_to_handoff` is the route that gets one there. `_named_by_live
+            # _direction` is the missing half and its docstring carries the measurement.
+            if "source" not in row:
+                written = _continuation_written_at(focus_id)
+                named = _named_by_live_direction(focus_id)
+                row["source"] = "focus" if (named or written is None) else "continuation"
+                if written is not None:
+                    row["source_written_at"] = written
+                    # AUTHORSHIP, copied across at the same instant and for the same reason: the
+                    # continuation store is emptied by `drop` and the expiry, so a chain re-derived
+                    # later would read every past draw as authorless.
+                    #
+                    # AND THE SEAT'S OWN ROW IS NOT SELF-ISSUED however it travelled: the whole point
+                    # of the limit is to notice the lane feeding itself WHILE DIRECTION GOES UNREAD,
+                    # and a row the live record names is direction being read. Recorded as a field
+                    # rather than folded silently into the flag so the ledger says WHY the run broke.
+                    row["source_named_by_direction"] = named
+                    row["source_self_issued"] = (
+                        bool(_continuation_written_while_holding(focus_id)) and not named)
+            ledger[focus_id] = row
+            if len(ledger) > MAX_REMEMBERED_DRAWS:
+                keep = sorted(ledger.items(),
+                              key=lambda kv: float((kv[1] or {}).get("last_drawn_at") or 0.0),
+                              reverse=True)[:MAX_REMEMBERED_DRAWS]
+                ledger = dict(keep)
+            claims_mod._save(ledger, store)
     except Exception:
         return
 
@@ -987,14 +988,15 @@ def _remember_landing(focus_id: str, when: float, paths: list[str], store: Path)
     """
     try:
         ledger_path = _ledger_path(store)
-        ledger = claims_mod._load(ledger_path)
-        row = ledger.get(focus_id)
-        if not isinstance(row, dict):
-            row = {"first_drawn_at": float(when)}
-        row["last_landing_at"] = float(when)
-        row["last_landing_paths"] = sorted(paths)
-        ledger[focus_id] = row
-        claims_mod._save(ledger, ledger_path)
+        with claims_mod._exclusive(ledger_path):
+            ledger = claims_mod._load(ledger_path)
+            row = ledger.get(focus_id)
+            if not isinstance(row, dict):
+                row = {"first_drawn_at": float(when)}
+            row["last_landing_at"] = float(when)
+            row["last_landing_paths"] = sorted(paths)
+            ledger[focus_id] = row
+            claims_mod._save(ledger, ledger_path)
     except Exception:
         return
 
@@ -3096,58 +3098,59 @@ def note_premise_spent(focus_id: str, commit: str, reason: str, *,
             return ("a disposition with no reason is the null it replaces -- say in one line what "
                     "spent the premise, because that sentence is the whole record")
         ledger_path = _ledger_path(path or CLAIMS_FILE)
-        ledger = claims_mod._load(ledger_path)
-        row = ledger.get(focus_id)
-        if not isinstance(row, dict):
-            # THE LEDGER IS NOT THE ONLY RECORD OF A DRAW, and "nothing was handed out" is simply
-            # false while the CLAIMS store holds a live claim for this id: a live claim IS the
-            # thing that was handed out. A draw that writes the claim without reaching the ledger
-            # is not hypothetical -- it is how `the-landed-binder-defaults-to-head-and-the-
-            # liveness-refusal-never-reaches-it` was handed out at 15:05 on 2026-09-21, 2h14m
-            # AFTER f382f8ace had already spent its premise, while the two claims beside it in the
-            # same store both had ledger rows.
-            #
-            # REFUSING COST MORE THAN IT SAVED, and in the one direction that never recovers. This
-            # is the only verb for "drawn after the work had already landed", so the refusal left
-            # exactly the population it exists for unable to reach it -- and the claim is not held
-            # by the refusal, it is swept at 100 minutes and redrawn. The seat re-orients every
-            # three hours, so the row goes back out before it can be dropped and buys another
-            # whole invocation re-deriving an answer that is already in origin/main. That is the
-            # third mint of this one subject.
-            #
-            # `_binding_instant` below already takes exactly this fallback for exactly this case
-            # ("falls back to `claimed_at` when the ledger has never heard of the id"), so this is
-            # the file's established reading of the two stores rather than a new one. Keyed to the
-            # PROPERTY -- was this id handed out? -- not to which store happened to record it.
-            #
-            # STILL FAILS CLOSED, and this is the branch that keeps the guard honest: an id in
-            # NEITHER store is refused exactly as before. A disposition that fired on every string
-            # would be a free eraser over the seat's most urgent list, which is the one thing
-            # `note_landing_under` says this family must never become.
-            claim = claims_mod._load(path or CLAIMS_FILE).get(focus_id)
-            claimed_at = float(claim.get("claimed_at") or 0.0) if isinstance(claim, dict) else 0.0
-            if claimed_at <= 0.0:
-                return (f"{focus_id} was never drawn -- neither the ledger nor the claims store "
-                        f"has heard of it, so there is no window for a spent premise to explain")
-            # NO `last_landing_at`: this row has never landed, which is the whole premise of the
-            # disposition being recorded, and the DELIVERED guard below reads it as such.
-            row = {"first_drawn_at": claimed_at, "last_drawn_at": claimed_at,
-                   "source": "claims_store_only"}
-        drawn = float(row.get("last_drawn_at") or 0.0)
-        if float(row.get("last_landing_at") or 0.0) >= drawn > 0.0:
-            return (f"{focus_id} already holds a landing at or after its last draw -- it "
-                    f"DELIVERED, and premise-spent is the weaker fact; nothing to record")
-        resolved = (_git("rev-parse", "--verify", "--quiet", commit + "^{commit}") or "").strip()
-        if not resolved:
-            return (f"{commit} does not resolve to a commit here -- evidence that cannot be read "
-                    f"is not evidence, so the row keeps its unnamed window")
-        if _git("merge-base", "--is-ancestor", resolved, "origin/main") is None:
-            return (f"{resolved[:9]} is NOT an ancestor of origin/main -- an unpublished spender "
-                    f"is a claim about the future, and it may still be rebased away")
-        row["premise_spent"] = {"commit": resolved, "reason": reason.strip(),
-                                "at": time.time()}
-        ledger[focus_id] = row
-        claims_mod._save(ledger, ledger_path)
+        with claims_mod._exclusive(ledger_path):
+            ledger = claims_mod._load(ledger_path)
+            row = ledger.get(focus_id)
+            if not isinstance(row, dict):
+                # THE LEDGER IS NOT THE ONLY RECORD OF A DRAW, and "nothing was handed out" is simply
+                # false while the CLAIMS store holds a live claim for this id: a live claim IS the
+                # thing that was handed out. A draw that writes the claim without reaching the ledger
+                # is not hypothetical -- it is how `the-landed-binder-defaults-to-head-and-the-
+                # liveness-refusal-never-reaches-it` was handed out at 15:05 on 2026-09-21, 2h14m
+                # AFTER f382f8ace had already spent its premise, while the two claims beside it in the
+                # same store both had ledger rows.
+                #
+                # REFUSING COST MORE THAN IT SAVED, and in the one direction that never recovers. This
+                # is the only verb for "drawn after the work had already landed", so the refusal left
+                # exactly the population it exists for unable to reach it -- and the claim is not held
+                # by the refusal, it is swept at 100 minutes and redrawn. The seat re-orients every
+                # three hours, so the row goes back out before it can be dropped and buys another
+                # whole invocation re-deriving an answer that is already in origin/main. That is the
+                # third mint of this one subject.
+                #
+                # `_binding_instant` below already takes exactly this fallback for exactly this case
+                # ("falls back to `claimed_at` when the ledger has never heard of the id"), so this is
+                # the file's established reading of the two stores rather than a new one. Keyed to the
+                # PROPERTY -- was this id handed out? -- not to which store happened to record it.
+                #
+                # STILL FAILS CLOSED, and this is the branch that keeps the guard honest: an id in
+                # NEITHER store is refused exactly as before. A disposition that fired on every string
+                # would be a free eraser over the seat's most urgent list, which is the one thing
+                # `note_landing_under` says this family must never become.
+                claim = claims_mod._load(path or CLAIMS_FILE).get(focus_id)
+                claimed_at = float(claim.get("claimed_at") or 0.0) if isinstance(claim, dict) else 0.0
+                if claimed_at <= 0.0:
+                    return (f"{focus_id} was never drawn -- neither the ledger nor the claims store "
+                            f"has heard of it, so there is no window for a spent premise to explain")
+                # NO `last_landing_at`: this row has never landed, which is the whole premise of the
+                # disposition being recorded, and the DELIVERED guard below reads it as such.
+                row = {"first_drawn_at": claimed_at, "last_drawn_at": claimed_at,
+                       "source": "claims_store_only"}
+            drawn = float(row.get("last_drawn_at") or 0.0)
+            if float(row.get("last_landing_at") or 0.0) >= drawn > 0.0:
+                return (f"{focus_id} already holds a landing at or after its last draw -- it "
+                        f"DELIVERED, and premise-spent is the weaker fact; nothing to record")
+            resolved = (_git("rev-parse", "--verify", "--quiet", commit + "^{commit}") or "").strip()
+            if not resolved:
+                return (f"{commit} does not resolve to a commit here -- evidence that cannot be read "
+                        f"is not evidence, so the row keeps its unnamed window")
+            if _git("merge-base", "--is-ancestor", resolved, "origin/main") is None:
+                return (f"{resolved[:9]} is NOT an ancestor of origin/main -- an unpublished spender "
+                        f"is a claim about the future, and it may still be rebased away")
+            row["premise_spent"] = {"commit": resolved, "reason": reason.strip(),
+                                    "at": time.time()}
+            ledger[focus_id] = row
+            claims_mod._save(ledger, ledger_path)
         if path is None or continuation_path is not None:
             seat_continuation.retire(focus_id, orientation=current_orientation(),
                                      path=continuation_path,
@@ -3530,11 +3533,12 @@ def _remember_tombstone_refusal(focus_id: str, reason: str, path: Path | None = 
     a landing rather than list it as one more silent miss. Never raises."""
     try:
         ledger_path = _ledger_path(path or CLAIMS_FILE)
-        ledger = claims_mod._load(ledger_path)
-        row = ledger.get(focus_id)
-        if isinstance(row, dict):
-            row[TOMBSTONE_REFUSED] = {"at": time.time(), "reason": reason}
-            claims_mod._save(ledger, ledger_path)
+        with claims_mod._exclusive(ledger_path):
+            ledger = claims_mod._load(ledger_path)
+            row = ledger.get(focus_id)
+            if isinstance(row, dict):
+                row[TOMBSTONE_REFUSED] = {"at": time.time(), "reason": reason}
+                claims_mod._save(ledger, ledger_path)
     except Exception:  # noqa: BLE001
         return
 
@@ -3819,34 +3823,35 @@ def note_landing_under(focus_id: str, other_id: str, *, path: Path | None = None
     """
     try:
         ledger_path = _ledger_path(path or CLAIMS_FILE)
-        ledger = claims_mod._load(ledger_path)
-        row = ledger.get(focus_id)
-        if not isinstance(row, dict):
-            return (f"{focus_id} was never drawn -- the ledger has no row for it, so there is no "
-                    f"draw for a landing to reach")
-        if other_id == focus_id:
-            return ("an id cannot lend itself a landing -- use `--landed` for work that landed "
-                    "under this id's own name")
-        lender = ledger.get(other_id)
-        if not isinstance(lender, dict):
-            return f"{other_id} was never drawn -- the ledger has no row for it to lend from"
-        when = float(lender.get("last_landing_at") or 0.0)
-        if when <= 0.0:
-            return (f"{other_id} holds NO landing to lend -- nothing is bound to it, so there is "
-                    f"no commit this row could be credited with")
-        first_drawn = float(row.get("first_drawn_at") or 0.0)
-        if when <= first_drawn:
-            return (f"{other_id}'s landing is not newer than {focus_id}'s first draw -- work that "
-                    f"predates the draw is somebody else's, the same rule as `--landed`")
-        row["last_landing_at"] = when
-        row["last_landing_paths"] = sorted(str(p) for p in (lender.get("last_landing_paths") or []))
-        # THE ONE-LINE REASON, ON THE ROW. Without it the credited row is indistinguishable from a
-        # row that landed under its own name, and the next reader auditing why an item vanished
-        # from the missed list has nothing to follow. It is written by the write that succeeded,
-        # never beside it.
-        row["landed_under"] = str(other_id)
-        ledger[focus_id] = row
-        claims_mod._save(ledger, ledger_path)
+        with claims_mod._exclusive(ledger_path):
+            ledger = claims_mod._load(ledger_path)
+            row = ledger.get(focus_id)
+            if not isinstance(row, dict):
+                return (f"{focus_id} was never drawn -- the ledger has no row for it, so there is no "
+                        f"draw for a landing to reach")
+            if other_id == focus_id:
+                return ("an id cannot lend itself a landing -- use `--landed` for work that landed "
+                        "under this id's own name")
+            lender = ledger.get(other_id)
+            if not isinstance(lender, dict):
+                return f"{other_id} was never drawn -- the ledger has no row for it to lend from"
+            when = float(lender.get("last_landing_at") or 0.0)
+            if when <= 0.0:
+                return (f"{other_id} holds NO landing to lend -- nothing is bound to it, so there is "
+                        f"no commit this row could be credited with")
+            first_drawn = float(row.get("first_drawn_at") or 0.0)
+            if when <= first_drawn:
+                return (f"{other_id}'s landing is not newer than {focus_id}'s first draw -- work that "
+                        f"predates the draw is somebody else's, the same rule as `--landed`")
+            row["last_landing_at"] = when
+            row["last_landing_paths"] = sorted(str(p) for p in (lender.get("last_landing_paths") or []))
+            # THE ONE-LINE REASON, ON THE ROW. Without it the credited row is indistinguishable from a
+            # row that landed under its own name, and the next reader auditing why an item vanished
+            # from the missed list has nothing to follow. It is written by the write that succeeded,
+            # never beside it.
+            row["landed_under"] = str(other_id)
+            ledger[focus_id] = row
+            claims_mod._save(ledger, ledger_path)
         return ""
     except Exception as exc:  # noqa: BLE001 - the caller prints this; a silent success is worse
         return f"the draw ledger could not be written: {exc}"
@@ -5898,21 +5903,22 @@ def record_held_refusals(skipped: list[tuple[dict, dict, str]], *, now: float | 
     when = time.time() if now is None else float(now)
     target = _refusals_path(path or CLAIMS_FILE)
     try:
-        rows = claims_mod._load(target)
-        rows = {k: v for k, v in (rows if isinstance(rows, dict) else {}).items()
-                if isinstance(v, dict)
-                and when - float(v.get("last_refused_at") or 0.0) < HELD_REFUSALS_KEEP_SECONDS}
-        for item, holder, reason in skipped:
-            fid = str(item.get("id") or "")
-            if not fid:
-                continue
-            prev = rows.get(fid) or {}
-            rows[fid] = {"first_refused_at": float(prev.get("first_refused_at") or when),
-                         "last_refused_at": when,
-                         "times": int(prev.get("times") or 0) + 1,
-                         "holder": holder.get("holder"), "artefact": holder.get("artefact"),
-                         "contested": reason, "diff_digest": holder.get("diff_digest")}
-        claims_mod._save(rows, target)
+        with claims_mod._exclusive(target):
+            rows = claims_mod._load(target)
+            rows = {k: v for k, v in (rows if isinstance(rows, dict) else {}).items()
+                    if isinstance(v, dict)
+                    and when - float(v.get("last_refused_at") or 0.0) < HELD_REFUSALS_KEEP_SECONDS}
+            for item, holder, reason in skipped:
+                fid = str(item.get("id") or "")
+                if not fid:
+                    continue
+                prev = rows.get(fid) or {}
+                rows[fid] = {"first_refused_at": float(prev.get("first_refused_at") or when),
+                             "last_refused_at": when,
+                             "times": int(prev.get("times") or 0) + 1,
+                             "holder": holder.get("holder"), "artefact": holder.get("artefact"),
+                             "contested": reason, "diff_digest": holder.get("diff_digest")}
+            claims_mod._save(rows, target)
     except Exception:  # noqa: BLE001 - `draw` never raises, and this sits inside it
         return
 

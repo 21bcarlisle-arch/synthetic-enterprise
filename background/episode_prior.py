@@ -237,11 +237,31 @@ def preserve_unreadable(path: Path | str, *, keep_original: bool = False) -> str
     sixth copy for `ntfy_responder` was the point at which the copies cost more than the seam, so
     the loop lives here, beside the classification it always follows, and the five keep their own
     names as thin wrappers because their docstrings carry per-carrier judgement this cannot.
+
+    A COPY ALREADY HOLDING THESE EXACT BYTES IS THE ANSWER, NOT A REASON TO SPEND A SLOT. A
+    `keep_original` caller on a cadence (`launch_liveness.check`, every deadman cycle) re-preserves
+    the same standing corruption each time; counting those as new losses filled all ten slots in
+    ~50 minutes, after which a DIFFERENT later corruption had nowhere to go and was lost.
     """
     source = Path(path)
+    try:
+        held = source.read_bytes()
+    except OSError:
+        held = None
     for suffix in ("", *(f".{n}" for n in range(1, MAX_PRESERVED_COPIES))):
         target = source.with_name(f"{source.name}.unreadable{suffix}")
         if target.exists():
+            try:
+                same = held is not None and target.read_bytes() == held
+            except OSError:
+                same = False
+            if same:
+                if not keep_original:
+                    try:
+                        source.unlink()
+                    except OSError:
+                        return None
+                return target.name
             continue
         try:
             if keep_original:

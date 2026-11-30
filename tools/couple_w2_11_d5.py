@@ -6513,11 +6513,16 @@ def measure_ageing_resolution(
     shape R15 names third)."""
     bounds = tuple(sorted(ageing_bucket_boundaries() if boundaries is None
                           else boundaries))
-    # The set the ageing truth side actually ages: the truly-failed invoices
-    # (`score_triad` labels every other case "current" without consulting a
-    # date, so no dating drift can move them across a boundary).
+    # The set the ageing truth side actually ages: the failed invoices still
+    # OWED at `as_of` (`score_triad` labels every other case "current" without
+    # consulting a date, so no dating drift can move them across a boundary).
+    # THE SCORER'S OWN PREDICATE, called rather than copied: a bare
+    # `result == "failed"` here outlived the scorer's switch to `is_unpaid_at`
+    # (471ab8960) and aged bills paid off later, which can only make the
+    # predicted resolution FINER than the scored figure has -- the fail-open
+    # direction for a caveat.
     ages = sorted((as_of - r.due_date).days
-                  for r in records if r.result == "failed")
+                  for r in records if r.is_unpaid_at(as_of))
     over: List[int] = []
     under: List[int] = []
     for a in ages:

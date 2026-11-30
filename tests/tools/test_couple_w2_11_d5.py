@@ -4760,6 +4760,25 @@ def test_an_empty_or_boundaryless_book_is_a_violation_not_a_pass():
                for v in pair.check_ageing_resolution(far))
 
 
+def test_the_predictor_ages_only_what_the_scorer_ages():
+    """Item 2 of WORKER_FINDING_A_BLIND_READING_REVIEWER_FOUND_THREE_DEFECTS_LIVE_AT_HEAD_2026-10-17.
+    `score_triad` ages a failed bill only while `is_unpaid_at(as_of)`; the predictor used a bare
+    `result == "failed"` and so aged bills paid off before `as_of`, a population the scored
+    figure never contains. Both halves of the partition are asserted: owed bills ARE aged."""
+    records, _c, _l, as_of = pair.build_scenario(120, seed=7)
+    failed = [r for r in records if r.result == "failed"]
+    assert failed, "the scenario must hold failed bills for this control to mean anything"
+    owed = pair.measure_ageing_resolution(records, as_of)
+    assert owed["n_aged"] == sum(1 for r in failed if r.is_unpaid_at(as_of)) > 0
+    settled = copy.deepcopy(records)
+    for r in settled:
+        if r.result == "failed":
+            r.settled_on = as_of - timedelta(days=1)
+    paid_off = pair.measure_ageing_resolution(settled, as_of)
+    assert paid_off["n_aged"] == 0, (
+        f"{paid_off['n_aged']} bill(s) paid off before as_of were aged by the predictor")
+
+
 def test_the_boundaries_are_derived_from_the_rule_not_retyped():
     """The D21 tautology in miniature, refused: hand-listing (30, 60, 90) would
     let an edit to the truth-side bucket rule move the boundaries the
