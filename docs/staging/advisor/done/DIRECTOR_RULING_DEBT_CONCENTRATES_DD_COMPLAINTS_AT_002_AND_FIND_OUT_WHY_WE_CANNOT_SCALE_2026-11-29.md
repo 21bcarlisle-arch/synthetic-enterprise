@@ -34,3 +34,27 @@ Set DD4b's complaint share at a material DD rise to 0.02, the evidence's low end
    Propose the design with its cost and a target, for example 3,000 or 10,000 households. Stop treating the memory allowance as a wall to fit under.
 4. **K8 and research first:** how comparable simulation and settlement systems handle scale (streaming, columnar on-disk stores, chunked processing). Keep it short and grounded.
 5. **Learning loop:** record "a capacity limit was treated as a fact rather than a question". Put this in the weekly review of 30 Nov as a harness item ranked high, because it gates the thesis test's sample size.
+
+## Done
+
+*Delivery seat, 30 Nov 2026. Each part now sits with an owner and a date. The work they name is
+not all finished yet, and this section does not say it is.*
+
+- **§1 (arrears concentration): answered `yes` on its row and carried.** `the-world-s-91-day-arrears-stock`
+  was resolved on 30 Nov in `docs/direction/DIRECTION.yaml`. Its commitment
+  (`seat-finding-sustained-arrears-do-not-concentrate-in-the-households-that-cannot-absorb-a-shock`,
+  due 11 Dec) has three steps: amend the knowledge page first, then derive V2 from the budget, then
+  grade on a fresh 2019 capture against RR 3.6 and 5.1%. None of the three has been built yet.
+- **§2 (DD4b complaint share 0.02): landed.** `c4117de700` moves `dd4b_complaint_share_at_shock`
+  from 0.0 to 0.02 in `docs/market_research/assumption_toggles.yaml`. The same commit re-keys the
+  test that read it to the property ("the shipped world runs the register's default row").
+- **§4 (why we cannot scale): carried, with its first instrument landed.** The revert to 400 supply
+  points stands. `c395e98f16` gives the ceiling probe `--heap`, which keys each holder to its repo
+  line, and pre-registers the 1,000/2,000 customer-year pair. Asks 1 to 4 (memory per unit of work,
+  the scaling law and ceiling, a flat-memory design with a 3,000 or 10,000 household target, and the
+  K8 page on how comparable systems scale) are work item
+  `seat-finding-why-the-book-cannot-scale-past-400-supply-points-is-unmeasured`, due 7 Dec.
+- **§5 (learning loop): recorded.** "A capacity limit was treated as a fact rather than a question"
+  is ranked first among harness items in `docs/operations/WEEKLY_BALANCE_REVIEW_2026-11-30.md`, §2.
+
+Decision: none -- his words answer three for_the_director rows, each coded on its row (fidelity yes, curriculum yes, curriculum changed); coding this file as well would count them twice
