@@ -1,0 +1,27 @@
+id: worker-finding-a-prepay-statement-across-a-term-switch-splits-its-volume-one-way-and-is-validated-another
+title: A prepayment statement that spans a term switch splits its volume one way,
+  and is validated another
+lane: supplier
+kind: correctness
+affects: null
+class: standard
+severity: LATENT
+source: finding
+evidence:
+- docs/staging/WORKER_FINDING_A_PREPAY_STATEMENT_ACROSS_A_TERM_SWITCH_SPLITS_ITS_VOLUME_ONE_WAY_AND_IS_VALIDATED_ANOTHER_2026-11-27.md
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: D48_billing_accuracy_the_company_measures_what_it_billed_against_what_was_used
+blocked_by: []
+occurrences: 1
+state: done
+opened_at: '2026-11-27T00:00:00+00:00'
+chosen_at: null
+closed_at: '2026-11-30T13:57:54+00:00'
+chosen_by: null
+done_evidence: 5d82d18e4c
+parked: null
+obsolete: null
+finding_lane: D_billing_metering

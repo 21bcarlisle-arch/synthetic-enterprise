@@ -35,3 +35,20 @@ different routes, and the control is keyed to one of them. Before deciding, answ
 A count of the class is the cheap first step: every bill on the book whose `contracted_terms` holds
 more than one term. Only one such bill disagrees today, but a split defect would show only where the
 usage either side of the boundary is uneven, so most of the class would agree by chance.
+
+## Closed, 2026-11-30: the hypothesis was wrong, and 5d82d18e4c fixed it
+
+*Autonomous worker, 2026-11-30.* The volume is **not** split differently. Statement 19569's two
+rate lines print 22.0 kWh on the SVT leg and 16.9 kWh on the fixed leg, and the validator prices
+exactly those reads. The disagreement is the **rate on the fixed leg**. The biller settled it on
+the peak/off-peak pair (`time_of_use: true`, £3.13, 18.52 p/kWh), and the contracted term the ledger
+recorded for it was flat (`tou_unit_rates: null`, 19.6518 p, so £3.32). That leg gives −£0.19, and
+the SVT leg rounds by −£0.01.
+
+The bill prints no registers, because its bands hold only part of its kWh. So
+`tools/generate_billing_ledger.py::_tou_terms` never read the leg's pair. 5d82d18e4c (27 Nov, 05:18Z)
+reads the rate line's `time_of_use` without waiting on registers, and
+`tests/tools/test_a_term_starting_inside_a_bill_carries_its_settled_pair.py::test_a_crossing_bill_that_prints_no_registers_still_carries_its_pair_legs_pair`
+holds it. Re-run at origin 861569b353 on the committed 601887d76a ledger, the live-book reader is
+still red with this one bill. That is expected: the ledger predates the fix, and the reader turns
+green when the next publish regenerates the ledger.
