@@ -90,6 +90,12 @@ in between, because it is where the campaign says what it committed.
 USAGE
     python3 -m tools.settlement_ceiling_probe --budgets 1200 2000 2800
     python3 -m tools.settlement_ceiling_probe --run-point 1200 --out FILE   # the child protocol
+    python3 -m tools.settlement_ceiling_probe --budgets 1500 3000 --heap      # name the holders
+
+`--heap` runs each child under `tracemalloc` and writes the largest holders at the traced peak,
+keyed by the innermost frame in this repo. It answers WHAT holds the memory, which RSS cannot.
+Its wall clock and RSS are inflated by the tracing itself and are not comparable with an
+untraced point; the traced bytes are the child's own and a co-resident producer cannot reach them.
 """
 from __future__ import annotations
 
@@ -121,7 +127,89 @@ PUBLISH_DURATION_LOG = PROJECT / "docs" / "observability" / "publish_gate_durati
 
 # ── The child ────────────────────────────────────────────────────────────────────────────────
 
-def run_point(budget: float, out_path: Path) -> int:
+#: Frames of traceback kept per allocation under `--heap`. Deep enough to step out of numpy and
+#: pandas internals into the repo frame that asked for the memory; each frame costs bytes per block.
+HEAP_NFRAMES = 16
+
+#: The sampler re-snapshots only when the traced total has grown this much past the last snapshot,
+#: so the holders reported are those at (within this ratio of) the traced peak.
+HEAP_RESNAP_RATIO = 1.10
+HEAP_SAMPLE_S = 15.0
+#: No snapshot below this: an import-time heap is not the book.
+HEAP_MIN_SNAP_MB = 64.0
+HEAP_TOP = 20
+
+
+def _repo_frame(tb) -> str | None:
+    """The innermost frame of `tb` inside this repo, as `path:line`, or None."""
+    root = str(PROJECT) + os.sep
+    for fr in reversed(list(tb)):       # tracemalloc orders oldest -> most recent
+        f = fr.filename
+        if f.startswith(root) and not f.endswith("settlement_ceiling_probe.py"):
+            return f"{f[len(root):]}:{fr.lineno}"
+    return None
+
+
+def _holders(snapshot, top: int = HEAP_TOP) -> dict:
+    """Traced bytes grouped by the repo frame that allocated them, and by its file."""
+    by_line: dict[str, int] = {}
+    by_file: dict[str, int] = {}
+    total = 0
+    for st in snapshot.statistics("traceback"):
+        total += st.size
+        key = _repo_frame(st.traceback) or "<outside repo: " + st.traceback[-1].filename + ">"
+        by_line[key] = by_line.get(key, 0) + st.size
+        fkey = key.rsplit(":", 1)[0] if not key.startswith("<") else key
+        by_file[fkey] = by_file.get(fkey, 0) + st.size
+    mb = lambda b: round(b / 2**20, 1)  # noqa: E731
+    return {
+        "traced_total_mb": mb(total),
+        "by_line": [[k, mb(v)] for k, v in sorted(by_line.items(), key=lambda kv: -kv[1])[:top]],
+        "by_file": [[k, mb(v)] for k, v in sorted(by_file.items(), key=lambda kv: -kv[1])[:top]],
+    }
+
+
+def _start_heap_sampler():
+    """Start tracemalloc and a thread that keeps the holders at the traced peak."""
+    import threading
+    import tracemalloc
+
+    tracemalloc.start(HEAP_NFRAMES)
+    state = {"snap_mb": 0.0, "holders": None, "at_s": None, "snapshots": 0}
+    stop = threading.Event()
+    t0 = time.monotonic()
+
+    def loop():
+        while not stop.wait(HEAP_SAMPLE_S):
+            cur, _peak = tracemalloc.get_traced_memory()
+            cur_mb = cur / 2**20
+            if cur_mb >= max(HEAP_MIN_SNAP_MB, state["snap_mb"] * HEAP_RESNAP_RATIO):
+                state["holders"] = _holders(tracemalloc.take_snapshot())
+                state["snap_mb"] = cur_mb
+                state["at_s"] = round(time.monotonic() - t0, 1)
+                state["snapshots"] += 1
+
+    th = threading.Thread(target=loop, name="heap-sampler", daemon=True)
+    th.start()
+
+    def finish() -> dict:
+        stop.set()
+        th.join(timeout=HEAP_SAMPLE_S * 4)
+        cur, peak = tracemalloc.get_traced_memory()
+        return {
+            "traced_peak_mb": round(peak / 2**20, 1),
+            "traced_at_end_mb": round(cur / 2**20, 1),
+            "holders_snapshot_mb": round(state["snap_mb"], 1),
+            "holders_snapshot_at_s": state["at_s"],
+            "snapshots_taken": state["snapshots"],
+            "nframes": HEAP_NFRAMES,
+            "holders_at_peak": state["holders"],
+            "holders_at_end": _holders(tracemalloc.take_snapshot()),
+        }
+    return finish
+
+
+def run_point(budget: float, out_path: Path, heap: bool = False) -> int:
     """IN THE CHILD. Set the ceiling, run the live path's compute, report what it committed.
 
     THE CAMPAIGN IS READ IN-PROCESS, AND THE FIRST DRAFT READ IT FROM DISK. That draft is the
@@ -151,9 +239,11 @@ def run_point(budget: float, out_path: Path) -> int:
     from tools.settlement_footprint_probe import a_run_is_in_flight
 
     producer_at_start = a_run_is_in_flight()
+    heap_finish = _start_heap_sampler() if heap else None
     t0 = time.monotonic()
     data = rar._run_and_extract(report_end=None)
     elapsed = time.monotonic() - t0
+    heap_row = heap_finish() if heap_finish else None
     producer_at_end = a_run_is_in_flight()
 
     by_year = LAST_CAMPAIGN.get("by_year", [])
@@ -193,6 +283,7 @@ def run_point(budget: float, out_path: Path) -> int:
         "producer_in_flight_at_end": producer_at_end,
         "campaign_record_agrees": (on_disk == committed),
         "campaign_record_on_disk_said": on_disk,
+        "heap": heap_row,
     }, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -230,11 +321,11 @@ def _wait_keeping_rss_peaks(pid: int) -> tuple[int, object, dict]:
         time.sleep(RSS_SAMPLE_INTERVAL_S)
 
 
-def measure(budget: float, scratch: Path) -> dict:
+def measure(budget: float, scratch: Path, heap: bool = False) -> dict:
     """Run one point in a child and return wall clock, peak RSS and what it committed."""
     out = scratch / f"point_{int(budget)}.json"
     argv = [sys.executable, "-m", "tools.settlement_ceiling_probe",
-            "--run-point", str(budget), "--out", str(out)]
+            "--run-point", str(budget), "--out", str(out)] + (["--heap"] if heap else [])
     err_path = scratch / f"point_{int(budget)}.stderr"
     t0 = time.monotonic()
     with err_path.open("w", encoding="utf-8") as err:
@@ -543,12 +634,16 @@ def main() -> int:
                          "quietly rounded instead of recomputed.")
     ap.add_argument("--run-point", type=float, help="CHILD PROTOCOL: measure one budget")
     ap.add_argument("--out", type=Path, help="CHILD PROTOCOL: where the child writes its row")
+    ap.add_argument("--heap", action="store_true",
+                    help="trace each child with tracemalloc and report its largest holders")
+    ap.add_argument("--scratch", type=Path, default=None,
+                    help="child scratch dir (default ~/.cache/...); one per concurrent probe")
     args = ap.parse_args()
 
     if args.run_point is not None:
         if args.out is None:
             ap.error("--run-point requires --out")
-        return run_point(args.run_point, args.out)
+        return run_point(args.run_point, args.out, heap=args.heap)
 
     from background.resource_headroom import sample
     from tools.settlement_footprint_probe import a_run_is_in_flight
@@ -573,7 +668,8 @@ def main() -> int:
         print(json.dumps(prior["recommendation"], indent=2))
         return 0
 
-    scratch = Path.home() / ".cache" / "synthetic-enterprise" / "settlement_ceiling_probe"
+    scratch = args.scratch or (
+        Path.home() / ".cache" / "synthetic-enterprise" / "settlement_ceiling_probe")
     scratch.mkdir(parents=True, exist_ok=True)
     snapshot = scratch / "book_growth_campaign.live.json"
     if CAMPAIGN_RECORD.exists():
@@ -590,7 +686,7 @@ def main() -> int:
                 print(f"[skip] budget {budget}: producer in flight (pid {in_flight})", flush=True)
                 continue
             print(f"[run ] budget {budget} ...", flush=True)
-            row = measure(budget, scratch)
+            row = measure(budget, scratch, heap=args.heap)
             rows.append(row)
             print(f"[done] budget {budget}: {row.get('wall_s')}s  {row.get('peak_rss_mb')}MB  "
                   f"cy={row.get('customer_years_committed')}  wins={row.get('wins')}  "
