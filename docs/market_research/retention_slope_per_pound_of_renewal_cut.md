@@ -139,11 +139,17 @@ is why they fitted a quadratic. The world's slope per £ also falls as the cut g
      most recently in Nov 2026 (*Renewing the ban on acquisition only tariffs after March 2027*,
      decision). Its renewal papers describe retention-only deals as cheaper than the tariffs open to
      new customers. **No search reached a licence text that sets a retention-offer holdout either
-     way.** The derogation's own conditions (Directions ¶7) were not read this pass, so whether they
-     require a retention tariff to be offered to *every* existing customer approaching the end of
-     a fix is **open**. If they do, a holdout may withhold only the proactive approach, and never
-     the tariff itself to a customer who asks. The end-of-fix notice is owed to every customer in
-     either case. Sources: ofgem.gov.uk, *Market-wide Derogation Direction and Decision letter*
+     way.** *(Corrected 2026-11-30: ¶7 is now read. It does not require an FRT to reach every customer.)*
+     The Directions' ¶7 sets two conditions, and both are reporting duties: report any change of
+     circumstances, and notify the Authority of reliance within 5 days. ¶3(a) limits who an FRT may be
+     available *to* (Existing Customers only). It does not set who it must reach. Ofgem's 13 Nov 2025
+     renewal decision leaves the Directions unchanged to 31 Mar 2027 (¶3.14) and records eligibility
+     as an open design question (¶3.7). The text and its citations are in the commons:
+     `docs/domain_artefact_library/regulatory/slc_22b_fixed_retention_tariff_derogation.md`. The
+     holdout as built still withholds only the proactive approach. It never withholds the re-fix
+     tariff or the reactive save from a customer who asks. The SLC 22C end-of-fix notice is owed to
+     every customer. GAP: SLC 0 (fair treatment), as it applies to a randomised approach, has not
+     been read. Sources: ofgem.gov.uk, *Market-wide Derogation Direction and Decision letter*
      (2022-04); *SLC 22B Derogations – Guidance* (2022-03); *Renewing the ban on acquisition only
      tariffs after March 2027 decision* (2026-11).
    - **Published practice is the design, not the share.** Ofgem's own trials hold out a no-contact
@@ -166,7 +172,9 @@ is why they fitted a quadratic. The world's slope per £ also falls as the cut g
      power-derived share. It needs no outside figure. What stays a practitioner question (raised
      with the director, 21 Nov) is narrower. Do GB suppliers hold renewals out of their retention
      offers at all? And does the Fixed Retention Tariff derogation's ¶7 allow withholding the
-     proactive offer? Until it is answered, the switch stays default-off, as built.
+     proactive offer? The director answered the first with "Yes to holdbacks" (22 Nov). ¶7 was read
+     on 30 Nov: it sets no reach requirement (above). The standing-policy switch flips on that
+     reading, under its pre-registered off-rule.
 
 ## 4. Sources tried and not used
 

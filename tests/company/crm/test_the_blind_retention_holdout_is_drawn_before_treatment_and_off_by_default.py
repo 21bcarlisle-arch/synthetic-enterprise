@@ -4,8 +4,9 @@ The defect each test names. The holdouts B8 already had were drawn AFTER the gua
 (the save-rate coin draws only among renewals the guard would offer on), so the desk's decision chose
 who could be held out. This one is drawn over every renewal the desk considers, ahead of the cut and
 the guard, at the power-derived share (`competitive_pressure.SAVE_HOLDOUT_SHARE`, not a share picked
-from practice: `docs/market_research/retention_slope_per_pound_of_renewal_cut.md` §3.5). It stays off
-on every standing policy, so no standing book carries a second variable.
+from practice: `docs/market_research/retention_slope_per_pound_of_renewal_cut.md` §3.5). The field
+defaults off. The standing policy takes it only through one named flag, which was flipped on
+2026-11-30 under its pre-registration.
 """
 
 from __future__ import annotations
@@ -58,14 +59,18 @@ def test_the_blind_coin_is_not_the_save_rate_coin():
         "account_id", "event_date"]
 
 
-def test_off_on_every_standing_policy_and_the_book_is_unchanged_when_off():
-    """Defect: the switch defaults on, or the book gains a key with it off, so a standing book is
-    no longer byte-identical to the one before the switch existed."""
+def test_off_by_default_on_only_through_the_flag_and_the_book_is_unchanged_when_off():
+    """Defect: the field defaults on, so a typed-out policy (NAIVE) carries it unasked; or a policy
+    carries it other than through the flag; or the book gains a key with it off. Keyed to the
+    property, not today's value: every standing policy's switch is either the flag (CURRENT and
+    what is built from it) or off (NAIVE), whichever way the flag points."""
     assert {f.name: f.default for f in dataclasses.fields(DecisionPolicy)}[SWITCH] is False
     policies = {name: p for name, p in vars(decision_policy).items()
                 if isinstance(p, DecisionPolicy)}
     assert {"CURRENT_POLICY", "NAIVE_POLICY", "FLAT_SUPPLIER_POLICY"} <= set(policies)
-    assert not [name for name, p in policies.items() if getattr(p, SWITCH)]
+    assert getattr(policies.pop("NAIVE_POLICY"), SWITCH) is False
+    flag = decision_policy.B8_BLIND_HOLDOUT_ON_IN_THE_STANDING_POLICY
+    assert {name: getattr(p, SWITCH) for name, p in policies.items()} == dict.fromkeys(policies, flag)
     before = retention_holdout_by_desk(renewal_offer_holdout=False, save_rate_holdout_on=False)
     off = retention_holdout_by_desk(renewal_offer_holdout=False, save_rate_holdout_on=False,
                                     blind_approach_rows=None)
@@ -73,11 +78,11 @@ def test_off_on_every_standing_policy_and_the_book_is_unchanged_when_off():
     assert "blind_approach" not in off
 
 
-def test_the_switch_on_is_one_named_flag_that_the_standing_policy_reads_and_it_is_off():
-    """Defect: the switch-on is made by editing CURRENT_POLICY's literal, so nothing names it and its
-    pre-registration cannot be checked against the commit that flips it; or the flag ships on before
-    the five queued grades are read (SEAT_PREREG_B8_THE_HOLDOUT_SWITCHED_ON_IN_THE_STANDING_POLICY_
-    2026-11-23.md). Keyed to the property: CURRENT_POLICY's switch IS the flag, whatever its value."""
+def test_the_switch_on_is_one_named_flag_that_the_standing_policy_reads():
+    """Defect: the switch-on is made by editing CURRENT_POLICY's literal, so nothing names it, and its
+    pre-registration (SEAT_PREREG_B8_THE_HOLDOUT_SWITCHED_ON_IN_THE_STANDING_POLICY_2026-11-23.md)
+    cannot be checked against the commit that flips it, or that flips it back under P5. Keyed to the
+    property: CURRENT_POLICY's switch IS the flag, whatever its value."""
     tree = ast.parse(inspect.getsource(decision_policy))
     current = next(n.value for n in tree.body if isinstance(n, ast.Assign)
                    and any(getattr(t, "id", None) == "CURRENT_POLICY" for t in n.targets))
@@ -85,7 +90,7 @@ def test_the_switch_on_is_one_named_flag_that_the_standing_policy_reads_and_it_i
     assert getattr(kw.get(SWITCH), "id", None) == "B8_BLIND_HOLDOUT_ON_IN_THE_STANDING_POLICY"
     assert decision_policy.CURRENT_POLICY.retention_holdout_drawn_blind_before_treatment is (
         decision_policy.B8_BLIND_HOLDOUT_ON_IN_THE_STANDING_POLICY)
-    assert decision_policy.B8_BLIND_HOLDOUT_ON_IN_THE_STANDING_POLICY is False
+    assert isinstance(decision_policy.B8_BLIND_HOLDOUT_ON_IN_THE_STANDING_POLICY, bool)
 
 
 def _run_loop_tree():

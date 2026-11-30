@@ -428,15 +428,15 @@ class DecisionPolicy:
         return 0.0
 
 
-#: (2026-11-23, B8) THE SWITCH-ON, ready and off. True puts the blind retention holdout on
-#: CURRENT_POLICY, and so on every arm built from it. It is pre-registered before any book carries
-#: it, with the rule that turns it back off:
+#: (2026-11-23, B8) THE SWITCH-ON. True puts the blind retention holdout on CURRENT_POLICY, and so
+#: on every arm built from it with `replace`. NAIVE_POLICY is typed out and stays off. Pre-registered,
+#: with the rule that turns it back off, in
 #: `docs/staging/records/SEAT_PREREG_B8_THE_HOLDOUT_SWITCHED_ON_IN_THE_STANDING_POLICY_2026-11-23.md`.
-#: It stays False until the five grades already queued on the coming book (D48, KNIFE3 I1-I5, the
-#: dual household's answers, won-switch P2-P5, the ending-term belief) are read, so no book they
-#: grade carries a second change. Flipping it reds `test_off_on_every_standing_policy...`; amend
-#: that leg in the same commit.
-B8_BLIND_HOLDOUT_ON_IN_THE_STANDING_POLICY: bool = False
+#: ON from 2026-11-30. Its P4 rule held: the five grades were read on f2c6979d01, a book that does
+#: not carry it. Its P5 step 1 held: the FRT Directions' para 7 sets reporting duties only and no
+#: reach requirement (`docs/domain_artefact_library/regulatory/slc_22b_fixed_retention_tariff_derogation.md`).
+#: P5's off-rule still binds every book that carries it.
+B8_BLIND_HOLDOUT_ON_IN_THE_STANDING_POLICY: bool = True
 
 #: (2026-11-24, EP1) The dated discount rate's switch-on, ready and off. It is off because the
 #: rankq, B8 and first-term pre-registrations each refuse a second decision change in the book
