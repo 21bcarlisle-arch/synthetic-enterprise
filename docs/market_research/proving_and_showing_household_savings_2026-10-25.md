@@ -214,6 +214,55 @@ trial on the believability of "you saved £X"; NEED's own modelled-vs-measured r
 baseline-accuracy figure against a true counterfactual; a GB heat-as-a-service or savings-share
 result with measured savings; SMETER data-duration requirements.
 
+## 11. When a "what you would have paid" counterfactual holds (K8, 30 Nov 2026)
+
+From the director's steer of 29 Nov
+(`docs/staging/advisor/done/DIRECTOR_STEER_EVERY_PAIRED_COMPARISON_SHARES_STATE_AND_DISTURBANCE_AND_WHEN_SAVINGS_COUNTERFACTUALS_HOLD_2026-11-29.md`),
+on Balestriero, LeCun & Varaku, "Counterfactual World Models" (arXiv 2611.24778). The paper's claims
+are as the advisor read them from the abstract and alphaxiv pages. **They have not been checked
+against the full text**, and are marked [unverified] until they are.
+
+**What a supplier can do.** It cannot re-run the world. Its savings claim is the observed outcome
+plus a predicted difference: the outcome under the action taken, plus (prediction under the
+alternative − prediction under the action). That is exact only when the action and the hidden
+disturbance (weather, occupancy, prices) act as separate, additive forces. The paper also says
+"factual logs alone cannot certify that the interaction is small" [unverified]. So the company
+cannot check this itself, and only the harness can.
+
+- **Valid (additive).** The same metered usage re-priced on another tariff: same weather, same
+  behaviour, so the disturbance cancels. This is `company/analytics/household_value_share.py`
+  (counterfactual = the published default tariff at the household's own settled volumes, §0).
+  The default tariff is a flat unit rate plus a standing charge, so even load moved between hours
+  re-prices exactly. **The one assumption it carries:** the household would have used the same
+  volume on the default tariff. Where our price changed how much it used, the figure is a range,
+  not a point. No module measures that response per household today (GAP).
+- **Unreliable (the paper's three failures)** [unverified]:
+  - *A response that scales with the disturbance.* Time-of-use shifting or heating set-back that
+    depends on cold or heat. The predicted difference learned in a mild month is wrong in a cold one.
+  - *Limits and folds.* A battery at full or empty charge; a direct debit reaching a cap or floor; a
+    prepayment meter at its emergency-credit limit. The response stops being linear where the
+    claim most needs it.
+  - *Discontinuities.* A heat pump, an EV, a new occupant or a home move arriving mid-period. The
+    "before" model describes a different home.
+- **What the company does in those cases:** it publishes a range, or says it cannot tell (fail
+  closed). It never publishes a point saving.
+
+**Existing company figures, read 30 Nov.** `household_value_share` is in the valid case, with the
+volume assumption above. `company/crm/switching_cba.py`'s `perceived_saving_gbp` is an input to a
+retention decision, not a claim made to a household. No advice, ToU, battery or heat-pump savings
+claim reaches a household yet (`C30_advice_reaches_a_household`, level 0), so none crosses into the
+unreliable cases **today**. The first one that does must arrive with a range.
+
+**Measured, not judged (steer 2.4).** The harness holds each household's exact fork: the same state,
+the same disturbance, the other action. For each type of savings claim it computes the interaction
+ratio ρ: the squared error of the observed-plus-difference estimate, divided by that of the
+predictor without the observed outcome. A claim type whose ρ is above 1, or whose bound crosses 1, is graded
+as overclaiming. **W7:** ρ and the true counterfactual are harness instruments, published as
+diagnostics. The company never reads either and must not tune to them. Not built yet: work item
+`seat-finding-paired-comparisons-are-not-checked-as-a-class-for-shared-state-and-disturbance`.
+The paired-site inventory it needs is
+`docs/staging/records/SEAT_RECORD_PAIRED_COMPARISON_SITES_AND_THE_SHARED_DISTURBANCE_REQUIREMENT_2026-11-30.md`.
+
 ## Second read: the advisor's verification pass, 25 Oct 2026 (gap-closure items only)
 
 An independent read by the advisor (GB-packs verification file, 25 Oct, pass 2 §5). It covers the
