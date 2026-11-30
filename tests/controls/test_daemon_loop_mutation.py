@@ -257,7 +257,7 @@ RUN_FOR_REAL_BY_DMS_ISOLATED = {
     "_self_drawable_undrawn":
         "reads `STAGING_DIR / in_progress` -- the PATCHED dir (its own docstring says it uses the "
         "live STAGING_DIR precisely so the test patch isolates it); read-only, never notifies",
-    "_usage_pause_active": "reads the PATCHED OBSERVABILITY_DIR pause file; read-only, never notifies",
+    "_usage_pause_active": "reads tick_mode.MODE_FILE, which tests/conftest.py patches to scratch; read-only, never notifies",
     "_misparked_actionable_in_progress":
         "read-only, no subprocess, cannot page. CAVEAT, stated rather than hidden: it reads the "
         "FROZEN `_IN_PROGRESS_DIR` (real docs/staging/in_progress/), which the STAGING_DIR patch "

@@ -239,3 +239,34 @@ rows in the four weeks to 22 Dec. More than 2 refutes the first leg as enough.
 *The rows marked "before 2026-11-22" carry the steer's account. Their exact dates are not yet traced
 to the commits, so they are the baseline and not graded rows. The prediction counts only rows dated
 after 22 Nov.*
+
+## W6. A deliberate pause left the machine idle after the director's restart (30 Nov 2026)
+
+**Status:** hypothesis, change landed with it. **Review by:** 28 Dec 2026.
+
+**The claim.** A pause is declared to end at a time, but the director may want it to end sooner, and
+he should not have to touch the box to say so. On 27 Nov the machine paused until the Monday reset
+(`tick_mode off --until 2026-11-30T03:00Z`). At 18:58 GMT on Sun 29 Nov he asked it to restart
+("restart to try and use tokens before weekly reset"). Nothing read the advisor channel while tick
+mode was off, so the steer was read at 03:06, after the reset. The points he wanted spent went
+unused.
+
+**A correction to the account that prompted this.** The advisor's note (30 Nov) blamed
+`.usage_pause.json`, still present at 05:53. That file did not hold anything after 03:00: both its
+readers compare `resume_at` to the clock, and the machine landed work at 05:21 and 05:36, before he
+removed it at 05:54. Tick mode was the hold, and it had already lapsed at 03:00 as declared. The file
+was a second declaration of the same pause. Its owner (`session_watchdog`) had been deleted in OPS1,
+so nothing ever removed it, and it misled a reader at the console.
+
+**The change (landed with this entry).** (1) A file that reaches the advisor channel after a hold
+was set admits one worker tick to read it, whatever the mode (`tick_mode._channel_admits`). That tick
+lifts the hold only if the file asks for it. (2) One declaration of a pause: the supervisor and the
+dead-man's switch now read tick mode `off`, and `.usage_pause.json` is no longer read by anything.
+(3) Held rows no longer run down their queue age while tick mode is off (102d24df5, from another
+lane).
+
+**The measure.** It counts **hours of unintended idle after a pause should have ended**: from the
+earlier of the declared end and his instruction to end it, to the first spawn that could act. The
+baseline is 8.0 h (18:58 Sun to the 03:00 revert). Prediction: the next pause he ends early has under
+0.5 h of idle, meaning one worker-tick interval after the steer lands on origin. **Refuted if** any
+pause shows more than 1 h of idle with a steer on origin.

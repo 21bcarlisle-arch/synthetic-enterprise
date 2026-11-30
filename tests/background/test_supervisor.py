@@ -53,7 +53,6 @@ def _reset_supervisor_state():
 def _isolate(tmp_path, monkeypatch):
     monkeypatch.setattr(supervisor, "STAGING_DIR", tmp_path / "staging")
     monkeypatch.setattr(supervisor, "LOG_FILE", tmp_path / "log.md")
-    monkeypatch.setattr(supervisor, "USAGE_PAUSE_FILE", tmp_path / ".usage_pause.json")
     monkeypatch.setattr(supervisor, "STUCK_STATE_FILE", tmp_path / ".supervisor_stuck_state.json")
     # R3_WORK_GRANTING_REDESIGN.md additions (2026-07-12): isolate the two
     # new state files the same way as STUCK_STATE_FILE above, and default
@@ -1764,41 +1763,23 @@ def test_find_work_resumed_from_pause_short_circuits():
     assert "usage-limit pause just ended" in reason
 
 
-# ── _pause_active_readonly() ──
-
-def test_pause_readonly_false_when_no_file():
-    assert supervisor._pause_active_readonly() is False
-
-
-def test_pause_readonly_true_when_future(tmp_path):
-    from datetime import datetime, timedelta, timezone
-    resume_at = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
-    supervisor.USAGE_PAUSE_FILE.write_text(json.dumps({"resume_at": resume_at}))
-    assert supervisor._pause_active_readonly() is True
-    # Read-only: must not delete the file (session_watchdog owns that).
-    assert supervisor.USAGE_PAUSE_FILE.exists()
-
-
-def test_pause_readonly_false_when_past():
-    from datetime import datetime, timedelta, timezone
-    resume_at = (datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat()
-    supervisor.USAGE_PAUSE_FILE.write_text(json.dumps({"resume_at": resume_at}))
-    assert supervisor._pause_active_readonly() is False
-    # Still read-only even when expired.
-    assert supervisor.USAGE_PAUSE_FILE.exists()
-
-
-def test_pause_readonly_false_on_malformed_file():
-    supervisor.USAGE_PAUSE_FILE.write_text("not json")
-    assert supervisor._pause_active_readonly() is False
-
-
 # ── run_cycle(): basic gating ──
 
+def test_the_pause_is_tick_mode_off_and_ends_at_its_expiry():
+    """Both answers reachable: off holds, a lapsed off and normal do not."""
+    from background import tick_mode
+    assert supervisor._pause_active_readonly() is False
+    tick_mode.set_mode("off", until=time.time() + 3600)
+    assert supervisor._pause_active_readonly() is True
+    tick_mode.set_mode("off", until=time.time() - 1800, now=time.time() - 3600)
+    assert supervisor._pause_active_readonly() is False
+    tick_mode.set_mode("slow")
+    assert supervisor._pause_active_readonly() is False
+
+
 def test_run_cycle_skips_when_paused(monkeypatch):
-    from datetime import datetime, timedelta, timezone
-    resume_at = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
-    supervisor.USAGE_PAUSE_FILE.write_text(json.dumps({"resume_at": resume_at}))
+    from background import tick_mode
+    tick_mode.set_mode("off", until=time.time() + 3600)
     grant_calls = []
     monkeypatch.setattr(supervisor, "grant_turn", lambda reason: grant_calls.append(reason) or True)
     supervisor.run_cycle()

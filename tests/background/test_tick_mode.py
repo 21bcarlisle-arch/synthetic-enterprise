@@ -11,6 +11,12 @@ H = 3600
 T0 = 1_790_000_000.0
 
 
+@pytest.fixture(autouse=True)
+def _no_real_channel(monkeypatch):
+    """The gate's default channel reader asks this repo's origin; a test must not."""
+    monkeypatch.setattr(tm, "channel_newest", lambda *a, **k: None)
+
+
 @pytest.fixture
 def files(tmp_path):
     return {"mode_path": tmp_path / "mode.json", "spawn_path": tmp_path / "spawns.json"}
@@ -37,6 +43,39 @@ def test_off_holds_every_route_and_normal_admits_every_route(files):
     assert "tick mode off" in _gate("worker-tick", T0 + 1, files)[2]
     tm.set_mode("normal", now=T0, path=files["mode_path"], history=h)
     assert all(_gate(r, T0 + 1, files)[0] for r in tm.ROUTES)
+
+
+def test_a_steer_that_arrives_during_a_hold_admits_one_worker_tick_and_only_that(files):
+    """Defect (29-30 Nov): `off --until 03:00Z` held every route, so the director's 18:58 restart
+    steer sat unread for 8 h. The partition: a file older than the hold admits nothing; a file
+    newer than the hold and the last spawn admits the worker tick (the route that reads rung
+    zero) and no other route; once a tick has spawned after it, the hold stands again."""
+    h = files["mode_path"].parent / "h"
+    tm.set_mode("off", now=T0, path=files["mode_path"], history=h)
+
+    def at(route, now, arrival):
+        return tm.gate(route, now, channel=lambda: arrival, **files)
+
+    before = ("PAUSE_STEER.md", T0 - 60)
+    after = ("RESTART_STEER.md", T0 + 5 * H)
+    assert at("worker-tick", T0 + 6 * H, before)[0] is False
+    ok, _m, why = at("worker-tick", T0 + 6 * H, after)
+    assert ok and "RESTART_STEER.md" in why and "tick mode off" in why
+    assert not any(at(r, T0 + 6 * H, after)[0] for r in tm.ROUTES if r != "worker-tick")
+    tm.note_spawn("worker-tick", now=T0 + 6 * H, path=files["spawn_path"])
+    assert at("worker-tick", T0 + 7 * H, after)[0] is False
+
+
+def test_a_steer_also_jumps_the_slow_spacing_and_a_broken_channel_leaves_the_hold(files):
+    h = files["mode_path"].parent / "h"
+    tm.set_mode("slow", now=T0, path=files["mode_path"], history=h)
+    tm.note_spawn("worker-tick", now=T0 + 60, path=files["spawn_path"])
+    assert tm.gate("worker-tick", T0 + H, channel=lambda: ("S.md", T0 + 120), **files)[0]
+    assert not tm.gate("worker-tick", T0 + H, channel=lambda: ("S.md", T0 + 30), **files)[0]
+
+    def broken():
+        raise OSError("no git")
+    assert not tm.gate("worker-tick", T0 + H, channel=broken, **files)[0]
 
 
 def test_fold_only_leaves_only_the_executor(files):

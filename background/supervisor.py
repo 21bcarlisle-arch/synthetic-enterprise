@@ -188,7 +188,6 @@ LOG_CAP_BYTES = 32 * 1024 * 1024
 LOG_KEEP_BYTES = 8 * 1024 * 1024
 LOG_ARCHIVE_DIR = Path.home() / "synthetic-enterprise-log-archive"
 STAGING_DIR = PROJECT_DIR / "docs" / "staging"
-USAGE_PAUSE_FILE = PROJECT_DIR / "docs" / "observability" / ".usage_pause.json"
 
 POLL_INTERVAL_SECONDS = 120  # 2 minutes -- polling is explicitly permitted (director, 2026-07-09)
 
@@ -816,21 +815,17 @@ def _real_staged_instructions() -> list[str]:
 
 
 def _pause_active_readonly() -> bool:
-    """Same check as session_watchdog.usage_pause_active(), but read-only
-    -- never deletes the file. session_watchdog remains the sole owner of
-    writing/clearing .usage_pause.json and of the enter/exit NTFY
-    transitions (background/session_watchdog.py); the supervisor only ever
-    reads it, so the two processes can't race on mutating the same file."""
-    if not USAGE_PAUSE_FILE.is_file():
-        return False
+    """True while the director's tick mode reads `off` -- the one declared pause.
+
+    It read `.usage_pause.json` until 30 Nov; that file's owner (session_watchdog) was deleted in
+    OPS1 and nothing removed it after its resume_at, so the same pause had two declarations and
+    only one of them ended itself (see deadmans_switch._usage_pause_active). An unreadable dial
+    reads as not paused."""
     try:
-        data = json.loads(USAGE_PAUSE_FILE.read_text(encoding="utf-8"))
-        resume_at = datetime.fromisoformat(data["resume_at"])
-    except (json.JSONDecodeError, KeyError, ValueError, OSError):
+        from background import tick_mode
+        return tick_mode.current()["mode"] == "off"
+    except Exception:  # noqa: BLE001
         return False
-    if resume_at.tzinfo is None:
-        resume_at = resume_at.replace(tzinfo=timezone.utc)
-    return datetime.now(timezone.utc) < resume_at
 
 
 PRIORITIES_PATH = PROJECT_DIR / "PRIORITIES.md"

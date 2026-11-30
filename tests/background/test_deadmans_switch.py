@@ -467,16 +467,13 @@ def test_rest_is_proven_legitimate_fails_safe_toward_alarm(monkeypatch):
 
 
 def test_usage_pause_suppresses_the_alarm(monkeypatch):
-    """A declared usage pause (.usage_pause.json, future resume_at) is a
-    KNOWN-quiet window -- no commit for hours is expected, so both tiers are
-    suppressed even with queued work and a very stale commit."""
-    from datetime import datetime, timedelta, timezone
+    """Tick mode `off` is a KNOWN-quiet window -- no commit for hours is
+    expected, so both tiers are suppressed even with queued work and a very
+    stale commit."""
+    from background import tick_mode
     (dms.STAGING_DIR / "STEER_INSTRUCTION.md").write_text("queued")
     monkeypatch.setattr(dms, "_last_meaningful_commit_epoch", lambda: time.time() - 6 * 3600)
-    resume_at = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
-    (dms.OBSERVABILITY_DIR / dms.USAGE_PAUSE_FILENAME).write_text(
-        json.dumps({"resume_at": resume_at})
-    )
+    tick_mode.set_mode("off", until=time.time() + 3600)
     calls = []
     monkeypatch.setattr("background.ntfy_utils.send_ntfy", lambda msg, **k: calls.append(msg))
     dms.run_cycle()
@@ -485,15 +482,12 @@ def test_usage_pause_suppresses_the_alarm(monkeypatch):
 
 
 def test_expired_usage_pause_does_not_suppress(monkeypatch):
-    """A usage pause whose resume_at has passed is NOT a live pause -- the
-    alarm must fire (fails toward alarming, never suppresses on a stale file)."""
-    from datetime import datetime, timedelta, timezone
+    """An `off` whose expiry has passed is NOT a live pause -- the alarm must
+    fire (fails toward alarming, never suppresses on a lapsed hold)."""
+    from background import tick_mode
     (dms.STAGING_DIR / "STEER_INSTRUCTION.md").write_text("queued")
     monkeypatch.setattr(dms, "_last_meaningful_commit_epoch", lambda: time.time() - 6 * 3600)
-    past = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()
-    (dms.OBSERVABILITY_DIR / dms.USAGE_PAUSE_FILENAME).write_text(
-        json.dumps({"resume_at": past})
-    )
+    tick_mode.set_mode("off", until=time.time() - 1800, now=time.time() - 3600)
     calls = []
     monkeypatch.setattr("background.ntfy_utils.send_ntfy", lambda msg, **k: calls.append(msg))
     dms.run_cycle()

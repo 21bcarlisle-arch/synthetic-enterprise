@@ -51,7 +51,6 @@ def _isolate(tmp_path, monkeypatch):
     redirected into tmp_path so a scratch map/staging can never reach the real tree."""
     monkeypatch.setattr(supervisor, "STAGING_DIR", tmp_path / "staging")
     monkeypatch.setattr(supervisor, "LOG_FILE", tmp_path / "log.md")
-    monkeypatch.setattr(supervisor, "USAGE_PAUSE_FILE", tmp_path / ".usage_pause.json")
     monkeypatch.setattr(supervisor, "STUCK_STATE_FILE", tmp_path / ".stuck.json")
     monkeypatch.setattr(supervisor, "MAP_EXHAUSTED_STATE_FILE", tmp_path / ".map_exhausted.json")
     monkeypatch.setattr(supervisor, "IDLE_TURN_COUNTER_FILE", tmp_path / ".idle_count.json")

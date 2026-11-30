@@ -178,24 +178,83 @@ def note_spawn(route: str, now: float | None = None, path: Path | None = None) -
         pass  # a lost stamp only lets the next spawn come sooner; it never stops one
 
 
+#: The one route that reads the advisor channel's rung zero (worker_tick.build_prompt).
+CHANNEL_READER = "worker-tick"
+
+
+def channel_newest(repo_root: Path | None = None) -> "tuple[str, float] | None":
+    """(name, origin commit time) of the newest drawable advisor-channel file, or None.
+
+    Read only when a hold would refuse the worker tick, so the git cost is paid only while held."""
+    import subprocess
+
+    from background import advisor_channel as ac
+    root = Path(repo_root) if repo_root is not None else ac.REPO_ROOT
+    best = None
+    for item in ac.scan(root):
+        if not item.drawable:
+            continue
+        rel = f"{ac.ADVISOR_DIR_REL}/{item.path.name}"
+        out = subprocess.run(["git", "-C", str(root), "log", "-1", "--format=%ct", "origin/main",
+                              "--", rel], capture_output=True, text=True).stdout.strip()
+        try:
+            ts = float(out) if out else item.path.stat().st_mtime
+        except (ValueError, OSError):
+            continue
+        if best is None or ts > best[1]:
+            best = (item.path.name, ts)
+    return best
+
+
+def _channel_admits(held_why: str, cur: dict, last: "float | None", channel) -> "str | None":
+    """The reason a held worker tick spawns anyway, or None.
+
+    Defect (29-30 Nov): `off --until 03:00Z` held every route, so the director's 18:58 restart
+    steer sat unread for 8 h -- nothing reads the advisor channel while held, so no steer could
+    lift a hold. Now a file that ARRIVED after the hold was set, and after the last worker spawn,
+    admits exactly one tick to read it; the tick lifts the mode only if the file says so. A file
+    present before the hold (the pause steer itself) admits nothing."""
+    try:
+        newest = channel() if channel is not None else channel_newest()
+    except Exception:  # noqa: BLE001 - an unreadable channel leaves the hold as it was
+        return None
+    if not newest:
+        return None
+    name, ts = newest
+    floor = max(x for x in (cur.get("set_at"), last, 0.0) if isinstance(x, (int, float)))
+    if ts <= floor:
+        return None
+    return (f"advisor channel: {name} arrived {_iso(ts)}, after the hold and the last spawn -- "
+            f"one tick reads it (held otherwise: {held_why})")
+
+
 def gate(route: str, now: float | None = None, *, mode_path: Path | None = None,
-         spawn_path: Path | None = None) -> tuple[bool, str, str]:
-    """(may_spawn, mode, reason). The reason names the mode on BOTH answers, so a log reads why."""
+         spawn_path: Path | None = None, channel=None) -> tuple[bool, str, str]:
+    """(may_spawn, mode, reason). The reason names the mode on BOTH answers, so a log reads why.
+
+    `channel` returns the newest advisor-channel arrival as (name, ts) -- injected by tests."""
     if route not in ROUTES:
         raise ValueError(f"unknown route {route!r}")
     now = time.time() if now is None else now
     cur = current(now, mode_path)
     mode = cur["mode"]
     spacing = CADENCE[mode][route]
+    last = _read_json(spawn_path or SPAWN_FILE, {})
+    last = last.get(route) if isinstance(last, dict) else None
+    last = last if isinstance(last, (int, float)) else None
+    held = None
     if spacing is None:
-        return False, mode, f"tick mode {mode}: {route} does not spawn ({cur['why']})"
-    if spacing:
-        last = _read_json(spawn_path or SPAWN_FILE, {})
-        last = last.get(route) if isinstance(last, dict) else None
-        if isinstance(last, (int, float)) and now - last < spacing:
-            return (False, mode, f"tick mode {mode}: {route} spawns at most every "
-                    f"{spacing // H}h; last spawn {_iso(last)}, next from {_iso(last + spacing)}")
-    return True, mode, f"tick mode {mode} ({cur['why']})"
+        held = f"tick mode {mode}: {route} does not spawn ({cur['why']})"
+    elif spacing and last is not None and now - last < spacing:
+        held = (f"tick mode {mode}: {route} spawns at most every "
+                f"{spacing // H}h; last spawn {_iso(last)}, next from {_iso(last + spacing)}")
+    if held is None:
+        return True, mode, f"tick mode {mode} ({cur['why']})"
+    if route == CHANNEL_READER:
+        admitted = _channel_admits(held, cur, last, channel)
+        if admitted:
+            return True, mode, admitted
+    return False, mode, held
 
 
 # ── product-only and fold-only: what each route may take ────────────────────────────────────────

@@ -43,8 +43,8 @@ _last_meaningful_commit_epoch() ignores flat auto-process run-complete
 commits, so a window of nothing-but-auto-process now looks as stale as it
 truly is and trips the alarm.
 
-Two alarm tiers, both suppressed only during a declared usage pause
-(.usage_pause.json -- a known-quiet window, not a stall):
+Two alarm tiers, both suppressed only while the director's tick mode is `off`
+(background/tick_mode.py -- a known-quiet window, not a stall):
   - [BLOCKED]: queued work on disk (docs/staging/ not yet in done/) AND no
     commit for BLOCKED_THRESHOLD_SECONDS. The 2026-07-14 outage class --
     fires within ~45min instead of never.
@@ -109,8 +109,6 @@ RACE_PERSISTENCE_SECONDS = BLOCKED_THRESHOLD_SECONDS
 OPEN_MINT_REST_THRESHOLD_SECONDS = 2 * 60 * 60   # any blocked mint open + rest > 2h -> [ACT]
 HARD_REST_CAP_SECONDS = 6 * 60 * 60              # rest > 6h regardless of mints/proven-rest -> [ACT]
 _PLANNER_MINTED_PREFIX = "PLANNER_MINTED_"
-
-USAGE_PAUSE_FILENAME = ".usage_pause.json"  # a declared known-quiet window
 
 _IGNORED_STAGING_NAMES = {".gitkeep"}
 
@@ -323,21 +321,20 @@ def last_activity_epoch() -> float:
 
 
 def _usage_pause_active() -> bool:
-    """True if a usage pause is currently declared (.usage_pause.json with a
-    future resume_at, written by the session when it self-pauses at ~90%). A
-    declared pause is a KNOWN-quiet window, not a stall, so both alarm tiers
-    are suppressed while it holds. Read directly (no session_watchdog import)
-    so this stays independent of that stack. Fails toward 'not paused' (alarm
-    active) on any malformed/absent file -- never suppresses on ambiguity."""
-    pause_file = OBSERVABILITY_DIR / USAGE_PAUSE_FILENAME
+    """True while the director's tick mode reads `off`: a KNOWN-quiet window, not a stall, so both
+    alarm tiers are suppressed while it holds.
+
+    Defect (27-30 Nov): the pause was declared twice, in tick mode and in a gitignored
+    `.usage_pause.json` whose owner (session_watchdog) had been deleted in OPS1. The file lapsed for
+    every reader at its resume_at but nothing removed it, so it read as "still paused" to a person
+    on the box for 3 h after the hold had ended. One declaration now: tick mode, which reverts at
+    its expiry by construction and can be lifted from the advisor channel. Fails toward 'not
+    paused' (alarm active) on an unreadable dial -- never suppresses on ambiguity."""
     try:
-        data = json.loads(pause_file.read_text(encoding="utf-8"))
-        resume_at = datetime.fromisoformat(data["resume_at"])
-    except (FileNotFoundError, json.JSONDecodeError, KeyError, ValueError, OSError):
+        from background import tick_mode
+        return tick_mode.current()["mode"] == "off"
+    except Exception:  # noqa: BLE001 - fail toward alarming
         return False
-    if resume_at.tzinfo is None:
-        resume_at = resume_at.replace(tzinfo=timezone.utc)
-    return datetime.now(timezone.utc) < resume_at
 
 
 def _is_daemon_marker(name: str) -> bool:
