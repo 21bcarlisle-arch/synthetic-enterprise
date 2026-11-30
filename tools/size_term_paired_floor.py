@@ -136,6 +136,7 @@ from tools.run_value_cycle_ab import (
     floor_run_headroom_refusal,
     run_value_cycle_ab,
 )
+from tools.savings_claim_interaction_ratio import format_effect_error, redraw_effect_error
 from tools.scale_probe_10k import _vm_hwm_bytes
 
 CHURN_MODEL_MODULE = "company.crm.churn_model"
@@ -301,6 +302,7 @@ def _one_leg(seed: int | None, blind: bool, report_end: str | None, runner) -> d
         #: the leg's elapsed time rather than folded into a single family-level number.
         "peak_rss_mb": round(_vm_hwm_bytes() / (1024 * 1024), 1),
         "realised_delta": {row: delta.get(row) for row in DELTA_ROWS},
+        "net_margin_by_account_gbp": _net_margin_by_account(result),
         "accounts_the_arm_priced": len(priced),
         "size_term_reached_calls": tally["reached"],
         "size_term_distinct_scales": len(tally["scales"]),
@@ -376,6 +378,35 @@ def _load_leg(leg_dir: Path, seed: int | None, blind: bool) -> dict | None:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _net_margin_by_account(result: dict) -> dict[str, float] | None:
+    """`realised_delta.net_margin_gbp` cut by billing account: value arm minus control, per account.
+    An account in one arm only counts as zero in the other. None when either arm has no column."""
+    value = (result.get("value_arm") or {}).get("net_by_billing_account_gbp")
+    control = (result.get("control_arm") or {}).get("net_by_billing_account_gbp")
+    if value is None or control is None:
+        return None
+    return {a: value.get(a, 0.0) - control.get(a, 0.0) for a in set(value) | set(control)}
+
+
+def _column_difference(seeing: dict | None, blind: dict | None) -> dict[str, float] | None:
+    if seeing is None or blind is None:
+        return None
+    return {a: seeing.get(a, 0.0) - blind.get(a, 0.0) for a in set(seeing) | set(blind)}
+
+
+def net_margin_effect_error(pairs: list[dict]) -> dict:
+    """Steer 1.4: each account's paired net-margin move spread across seeds, beside the total's.
+    Unavailable, with the seeds named, if any seeded leg was written before legs kept the column."""
+    seeded = [p for p in pairs if p["seed"] is not None]
+    columns = [p.get("net_margin_by_account_difference") for p in seeded]
+    missing = [p["seed"] for p, c in zip(seeded, columns) if c is None]
+    if missing:
+        return {"available": False,
+                "why_not": f"seed(s) {missing} carry no per-account net column (a leg written "
+                           "before 30 Nov, or an arm without `net_by_billing_account_gbp`)"}
+    return redraw_effect_error(columns)
+
+
 def _pair(seed: int | None, report_end: str | None, runner, leg_dir: Path,
           leg_executor=None) -> dict:
     """Both legs at ONE seed, blind first, and the per-row difference between them.
@@ -409,6 +440,8 @@ def _pair(seed: int | None, report_end: str | None, runner, leg_dir: Path,
         "blind": blind,
         "seeing": seeing,
         "difference_seeing_minus_blind": differences,
+        "net_margin_by_account_difference": _column_difference(
+            seeing.get("net_margin_by_account_gbp"), blind.get("net_margin_by_account_gbp")),
         #: NOT A REFUSAL. The two legs' books are EXPECTED to diverge -- the size term changes the
         #: belief, which changes prices, which changes who stays -- and a run that forced them to
         #: agree would have switched nothing. It is recorded because it is the direct measure of how
@@ -554,6 +587,10 @@ def build_report(pairs: list[dict], report_end: str | None, commit: str | None) 
         "seeds": [p for p in pairs if p["seed"] is not None],
         "paired_difference": rows,
         "pairing_bought": _pairing_bought(pairs, rows),
+        #: THE NET-MARGIN ROW'S MOVE, PER ACCOUNT (steer 1.4). A paired mean can sit still while
+        #: accounts swing each way inside it; the worst account and the ratio to the independent
+        #: spread say whether they do.
+        "net_margin_effect_error": net_margin_effect_error(pairs),
         #: WHAT A LEG ACTUALLY COST, which is the quantity `PAIRED_FLOOR_LEG_PEAK_MB` is currently
         #: only BOUNDED by. Published as the observed max across legs so the next session can
         #: replace that bound with a measurement rather than inherit an overestimate. `None` while
@@ -668,6 +705,9 @@ def print_report(report: dict) -> None:
                   _round(verdict.get("sems_from_zero")), _round(verdict.get("sems_needed")),
                   "yes" if verdict.get("distinguishable") else "NO",
                   summary.get("sign_is_unanimous"), bought.get("pairing_reduced_the_spread")))
+    effect = report.get("net_margin_effect_error")
+    if effect is not None:
+        print("  net_margin_gbp per account: " + format_effect_error(effect))
 
 
 def _round(value) -> str:

@@ -198,6 +198,25 @@ def grade_claim_type(
 # Paired grades: no oracle fork, so the effect error is each household's spread across dice seeds.
 # ---------------------------------------------------------------------------------------------------
 
+def effect_concentration(column: dict[str, float]) -> dict:
+    """One paired reading cut by household: the total beside the gross movement inside it.
+
+    One reading has no error bar, but it can still show a calm total sitting on households moving
+    each way: `total_to_gross` near 0 means they cancel. The largest household is None when nothing
+    moved."""
+    gross = sum(abs(v) for v in column.values())
+    largest = max(sorted(column), key=lambda h: abs(column[h])) if gross > 0 else None
+    return {
+        "households": len(column),
+        "total": sum(column.values()),
+        "gross_abs_effect": gross,
+        "total_to_gross": None if gross <= 0 else abs(sum(column.values())) / gross,
+        "largest_household": largest,
+        "largest_effect": None if largest is None else column[largest],
+        "largest_share_of_gross": None if largest is None else abs(column[largest]) / gross,
+    }
+
+
 def redraw_effect_error(columns: Sequence[dict[str, float]], *, top: int = 5) -> dict:
     """Per-household effect error beside the book total, for a paired grade run over dice seeds.
 
@@ -217,11 +236,7 @@ def redraw_effect_error(columns: Sequence[dict[str, float]], *, top: int = 5) ->
         "seeds": seeds,
         "households": len(units),
         "total_by_seed": totals,
-        "gross_abs_effect_by_seed": [sum(abs(v) for v in c.values()) for c in columns],
-        "largest_household_by_seed": [
-            (lambda u: None if u is None else {"household": u, "effect": c[u]})(
-                max(sorted(c), key=lambda h: abs(c[h])) if c else None)
-            for c in columns],
+        "by_seed": [effect_concentration(c) for c in columns],
     }
     if seeds < 2:
         return {**out, "available": False,

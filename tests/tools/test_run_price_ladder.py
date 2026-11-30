@@ -589,3 +589,25 @@ def test_a_rung_whose_household_side_is_unknown_is_dropped_not_zeroed():
     out = household_saving_curve(rungs)
     assert [r["multiplier"] for r in out["rungs"]] == [0.0, 1.0]
     assert out["gbp_saved_per_gbp_per_mwh_of_uplift"]["slope"] == pytest.approx(-20.0, rel=1e-6)
+
+
+def test_each_rungs_move_is_cut_by_supply_point_beside_the_total():
+    """Steer 1.4. Defect named: a rung whose total household saving barely moves while supply
+    points move hundreds each way inside it. The first rung's move from itself is all zero and names
+    no largest; the second is concentrated in C1; a rung without a column says None, not zero."""
+    def rung(m, total, column, uplift):
+        side = {"available": True, "household_saving_gbp": total}
+        if column is not None:
+            side["household_saving_by_customer_gbp"] = column
+        return {"multiplier": m, "household_side": side,
+                "decisions": [{"uplift_gbp_per_mwh": uplift}]}
+    out = household_saving_curve([
+        rung(0.0, 300.0, {"C1": 200.0, "C2": 100.0}, 0.0),
+        rung(1.0, 290.0, {"C1": -100.0, "C2": 390.0}, 10.0),
+        rung(2.0, 100.0, None, 20.0),
+    ])
+    first, second, third = (r["move_from_first_rung_by_customer"] for r in out["rungs"])
+    assert first["largest_household"] is None and first["gross_abs_effect"] == 0.0
+    assert second["total"] == pytest.approx(-10.0) and second["gross_abs_effect"] == pytest.approx(590.0)
+    assert second["largest_household"] == "C1" and second["total_to_gross"] == pytest.approx(10 / 590)
+    assert third is None

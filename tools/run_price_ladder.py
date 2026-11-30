@@ -90,6 +90,7 @@ from company.policy.decision_policy import (
 from company.pricing.ofgem_price_cap import get_cap_unit_rate_for_date
 from simulation.run_phase4c_on_phase2b import main as run_phase4c
 from simulation.svt_rates import get_svt_elec_rate_gbp_per_mwh
+from tools.savings_claim_interaction_ratio import effect_concentration
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_PATH = PROJECT_DIR / "docs" / "observability" / "value_cycle_price_ladder.json"
@@ -366,6 +367,10 @@ def household_side(result: dict) -> dict:
         "household_saving_pct_of_counterfactual": p.household_saving_pct_of_counterfactual,
         "our_gross_margin_gbp": p.our_gross_margin_gbp,
         "household_share_of_the_split_pct": p.household_share_of_the_split_pct,
+        # PER SUPPLY POINT, summed over its comparable periods (steer 1.4). The rung-vs-rung move
+        # in `household_saving_curve` is taken over this column, so a calm total can be seen to
+        # sit on supply points moving each way.
+        "household_saving_by_customer_gbp": _saving_by_customer(view),
         "what_this_is_not": (
             "NOT value created. Creation is a comparison of COSTS and the counterfactual "
             "supplier's cost is not observable to us; this is how a surplus whose size we "
@@ -621,6 +626,14 @@ def slopes(rungs: list[dict]) -> dict:
     }
 
 
+def _saving_by_customer(view) -> dict[str, float]:
+    out: dict[str, float] = {}
+    for (customer, _period), row in view.by_customer_period.items():
+        if row.household_saving_gbp is not None:
+            out[customer] = out.get(customer, 0.0) + float(row.household_saving_gbp)
+    return out
+
+
 def household_saving_curve(rungs: list[dict]) -> dict:
     """What the ladder costs the households on it — the second, continuous surface.
 
@@ -660,7 +673,17 @@ def household_saving_curve(rungs: list[dict]) -> dict:
             "our_gross_margin_gbp": side.get("our_gross_margin_gbp"),
             "household_share_of_the_split_pct":
                 side.get("household_share_of_the_split_pct"),
+            "_column": side.get("household_saving_by_customer_gbp"),
         })
+    # EACH RUNG'S MOVE FROM THE FIRST, PER SUPPLY POINT, beside the move in the total (steer 1.4).
+    # One seed, so this is concentration and not an error bar: how much of the gross movement the
+    # net keeps, and which supply point moved most.
+    first = out[0]["_column"] if out else None
+    for row in out:
+        column = row.pop("_column")
+        row["move_from_first_rung_by_customer"] = (
+            None if first is None or column is None else effect_concentration(
+                {c: column.get(c, 0.0) - first.get(c, 0.0) for c in set(column) | set(first)}))
 
     if len(out) < 2:
         return {"available": False,

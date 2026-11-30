@@ -119,7 +119,22 @@ leak. That is a question for whoever next reads that family; I have not filed it
 **Wired, this landing:** `grade_per_customer_switch_seeds` (each pair's summary carries
 `effect_error`, printed under the channels) and `run_value_cycle_ab.noise_floor`
 (`selection_effect_error`). `tools.savings_claim_interaction_ratio` leaves the orphan baseline.
-**Still open:** `size_term_paired_floor` (its legs do not keep a per-account column yet; each leg
-must capture the value arm's `net_by_billing_account_gbp`) and `run_price_ladder` (one seed,
-rungs not seeds: the per-household question there is each household's saving slope across rungs,
-not a spread across dice).
+**Second landing, the other two grades.**
+- `size_term_paired_floor`: each leg now keeps `net_margin_by_account_gbp`, the value arm's net
+  minus the control's for each account. Each pair keeps seeing − blind for each account, and the
+  report carries `net_margin_effect_error`. Shards written before today have no column, so they
+  read `available: false` and name their seeds. They do not read as a spread of zero.
+- `run_price_ladder`: it runs at one seed, with rungs instead of seeds, so there is no error bar.
+  Each rung carries `move_from_first_rung_by_customer` (`effect_concentration`): the total, the
+  gross absolute movement, `total_to_gross`, and the largest supply point. It is keyed by supply
+  point, because that is how the household-share view keys its rows.
+- `redraw_effect_error`'s per-seed fields are now `effect_concentration` per seed, so one function
+  spells both shapes.
+
+Neither has a real artefact that carries the new columns yet. Both need a fresh run, and I have
+started none. The next size-term family or ladder run prints these figures without any further
+change. Every new leg was mutation-checked. Dropping the blind leg from the size-term column at
+first did NOT fire. That was a missing test, not an equivalence: the stub's account C sits at −1 in
+both legs, so its paired move must be 0, and the test now asserts that.
+
+Steer 1.4 is wired into all five paired grades named in the inventory.

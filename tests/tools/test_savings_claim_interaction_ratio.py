@@ -98,4 +98,4 @@ def test_a_placebo_has_no_worst_household_and_one_seed_has_no_error_bar():
     assert placebo["worst_household_share_of_summed_variance"] is None
     one = redraw_effect_error([{"A": 3.0}])
     assert one["available"] is False and "one seed" in one["why_not"]
-    assert one["largest_household_by_seed"] == [{"household": "A", "effect": 3.0}]
+    assert one["by_seed"][0]["largest_household"] == "A" and one["by_seed"][0]["largest_effect"] == 3.0

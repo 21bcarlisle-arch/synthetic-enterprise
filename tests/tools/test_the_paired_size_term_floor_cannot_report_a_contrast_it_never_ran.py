@@ -155,3 +155,30 @@ def test_a_single_pair_is_not_reported_as_a_spread(tmp_path: Path):
     assert net["n"] == 1
     assert "at least two paired seeds" in net["unavailable_because"]
     assert "paired_mean" not in net, "a one-pair family must publish no centre at all"
+
+
+def test_each_accounts_paired_net_move_is_spread_across_seeds_beside_the_total(tmp_path: Path):
+    """Steer 1.4. Defect named: the paired mean of `net_margin_gbp` sits still while accounts
+    swing each way inside it, and the artefact cannot say so. The account columns must reach the
+    report, A and B must cancel in the total, and a stub without the arms' columns must read
+    unavailable rather than a spread of zero."""
+    calls = {"n": 0}
+
+    def runner(_report_end):
+        _roll_a_few()
+        calls["n"] += 1
+        b = _believe_across_the_book()
+        sign = 1.0 if calls["n"] % 4 in (1, 2) else -1.0
+        out = _result(b * 1000.0)
+        out["value_arm"] = {"net_by_billing_account_gbp": {"A": sign * b * 100, "B": -sign * b * 100}}
+        out["control_arm"] = {"net_by_billing_account_gbp": {"A": 0.0, "C": 1.0}}
+        return out
+
+    report = floor.run([9101, 9102], runner=runner, out=tmp_path / "floor.json")
+    e = report["net_margin_effect_error"]
+    assert e["available"] and e["households"] == 3 and e["worst_household"] in ("A", "B")
+    assert e["total_stdev"] < 1e-6 < e["worst_household_effect_stdev"]
+    # C sits at -1 in both legs: its PAIRED move is zero, so a column that dropped the blind leg reds.
+    assert all(p["net_margin_by_account_difference"]["C"] == 0.0 for p in report["seeds"])
+    bare = floor.run([9201, 9202], runner=_well_formed_runner, out=tmp_path / "bare.json")
+    assert bare["net_margin_effect_error"]["available"] is False
