@@ -2114,6 +2114,29 @@ def test_a_pathspec_landing_on_a_primary_checkout_behind_origin_is_refused(repo:
     assert "1 commit(s) behind origin/main" in said and "promote_worktree_landing" in said, said
 
 
+def test_origin_moving_while_the_gate_runs_is_refused_at_the_swap(repo: Path, monkeypatch):
+    """Reds if the behind-origin question is asked only before the gate: origin moves mid-gate
+    and the landing forks the shared branch (db96ae61b, 30 Nov 21:50, one ahead two behind)."""
+    real_run_gate = sl.run_gate
+
+    def gate(checkout, hook_rel=sl.HOOK_REL, gated_tree=None, merge_parent=None,
+             prior_green=None, label=''):
+        result = real_run_gate(checkout, hook_rel, gated_tree, merge_parent, prior_green)
+        # Origin gains a commit the checkout lacks; the working tree and HEAD are not touched.
+        head = _head(repo)
+        moved = _run(repo, "git", "commit-tree", head + "^{tree}", "-p", head, "-m", "upstream")
+        _run(repo, "git", "update-ref", sl.UPSTREAM_REF, moved.stdout.strip())
+        return result
+
+    monkeypatch.setattr(sl, "run_gate", gate)
+    (repo / "code.py").write_text("VALUE = 2\n")
+    before = _head(repo)
+    with pytest.raises(sl.LandingRefused) as exc:
+        sl.land(repo, ["code.py"], "origin moves mid-gate")
+    assert _head(repo) == before, "a landing that fell behind during its gate moved the branch"
+    assert "behind origin/main" in str(exc.value)
+
+
 def test_the_behind_origin_refusal_leaves_every_other_landing_route_open(repo: Path,
                                                                          tmp_path: Path):
     """The partition control: a guard that refused EVERY landing would pass the test above."""

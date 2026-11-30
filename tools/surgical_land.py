@@ -1560,6 +1560,13 @@ def _commit_and_swap(root: Path, result_tree: str, parent: str, message: str,
                 "HEAD moved from {} to {} while the gate ran, so the gated tree is no longer the "
                 "tree this commit would create. Nothing was committed; re-run and it will gate "
                 "the new base.".format(expected[:9], now[:9]), expected, now, green=green)
+        # ASKED AGAIN AT THE SWAP, not only before the gate. The gate takes minutes and origin
+        # moves on a median of minutes, so a landing that started level can finish behind -- and
+        # then the pre-gate answer lands it anyway and forks the shared branch. 30 Nov 21:49:48
+        # origin moved, db96ae61b landed on the primary at 21:50:29 one-ahead-two-behind, and the
+        # publisher's landing behind it was refused as behind (`commit_refused`) until a
+        # reconcile closed the fork.
+        _refuse_a_landing_a_behind_checkout_would_strand(root, parent, merge_parent)
         # READ THE DISPOSITIONS BEFORE THE REF MOVES, and that ordering is the whole correctness
         # of it. `git status` answers against HEAD; once HEAD is the merge commit every path the
         # merge changed reports as a STAGED difference (the index still holds the parent's), so
