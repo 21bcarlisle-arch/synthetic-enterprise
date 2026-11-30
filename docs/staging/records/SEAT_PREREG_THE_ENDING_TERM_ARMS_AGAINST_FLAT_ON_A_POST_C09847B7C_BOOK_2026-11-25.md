@@ -171,3 +171,66 @@ file `grade.rc` will never be written.
 step comes first: the rankq-against-twin re-grade on a base that descends from `a189c2824` and from
 focus 3's fix 0, using the regime-split predictions filed in `3e032230b`. The ending-term arms can
 be re-preregistered on a fixed base after that.
+
+## 6. Prediction filed after d031000d6, before the arms (2026-11-30)
+
+**Written 2026-11-30 by the delivery seat (executor), claim
+`the-ending-term-arms-are-predicted-before-they-run`.** No arm of the re-take had started. Its gate,
+`/var/tmp/se-fix0-anchor-refit-landed.sha`, did not exist. I did not open the void `s2`–`s5` outputs
+of §5. The input is the 372beda92f grade (`SEAT_RESULT_THE_RENEWAL_BELIEFS_ACROSS_BOTH_ENDING_TYPES_ON_372BEDA92F_2026-11-30.md`,
+landed `d031000d6`): pooled conditioned − live AUC +0.448 [0.365, 0.531], within fix endings −0.009.
+**§2 and §3 stand as filed.** This section adds to them and replaces nothing.
+
+### 6.1 Which offers the conditioned belief moves (counted on 372beda92f, not on the arms)
+
+The belief reaches an offer through one gate, `retention_considers_the_renewal`: belief > 0.30
+(`RETENTION_THRESHOLD`; both the at-the-flips cut and the skip are off in `CURRENT_POLICY`).
+Conditioning is `1 − (1 − p)^m`, and the 2019 multipliers are default 0.047, fixed 0.943 and
+default-after-declined 0.989. Every multiplier is ≤ 1, so conditioning can only take a renewal
+**out** of consideration. It can never bring one in. I counted the graded states against the 0.30
+cut, live belief against conditioned (`/var/tmp/se-seat-etpred/cross.py`, through the grader's own
+`_states`):
+
+| type | states | leavers | considered live → conditioned | lose consideration | gain |
+|---|---|---|---|---|---|
+| default | 95 | 0 | 42 → 7 | **35, all stayers** | 0 |
+| fixed | 71 | 39 | 16 → 16 (6 leavers) | 0 | **0** |
+| default after declined fix | 4 | 0 | 1 → 1 | 0 | 0 |
+
+**Correction to the item's own frame.** The item asked how many fix endings *gain* an offer.
+The answer is none, by construction. The fixed multiplier is below 1, and the 33 fix-ending
+leavers under the cut stay under it. What the belief does is stop considering 35 default-anniversary
+stayers. Consideration is not an offer, though. Downstream there are still the cut sizing, the
+market-beats-the-fix and can-buy gates, the B8 coin and the value test, and on this book only **23
+offers** were made in all. Four of those fell in graded states: 3 fixed and 1 default. So the
+offers the belief would actually remove are about **1 per run, at a default anniversary, to a
+household that P10c says does not leave**.
+
+### 6.2 What that predicts for `all_on_ending_term − flat` (per seed, six seeds)
+
+Flat makes no targeted offer, so this difference is mostly **the bundle's** (§0.1). The belief's
+own part is the ≈1 removed default offer: £0 of departure, and one offer's cost saved.
+Denominator: about 2,000–2,600 household-years per run (608 billing accounts and 3,192
+supply-point-years of terms on 372beda92f).
+
+| | prediction (sign, range) | confidence |
+|---|---|---|
+| **P6.1 the belief's mechanism** | in the arm, no retention offer goes to a fix-ending renewal whose unconditioned belief is ≤ 0.30, and default-anniversary offers fall to ≤ 2 per run | 85% |
+| **P6.2 departures, paired** | arm − flat is **negative** (fewer departures), −1 to −8 households per seed, with a mean near −3 (about −0.001 per household-year). Negative on ≥ 4 of 6 seeds | 60% |
+| **P6.3 departure gross, GBP per household-year** | positive, mean **+£0.5 to +£4**. The 6-seed 95% interval spans zero | 55% (the interval spans zero; E5 gives 45% that it clears) |
+| **P6.4 net, GBP per household-year** | mean **−£1 to +£2** | 70% |
+| **P6.5 no default-type departure money** | no departure difference falls on a default-anniversary household inside its 365-day window, except through `drift_departure` | 80% |
+
+### 6.3 What would refute it
+
+- **The mechanism is refuted (P6.1)** if the arm's `retention_log` holds a fix-ending offer whose
+  unconditioned belief is ≤ 0.30, or more than 2 default-anniversary offers per run. Either one
+  means the belief reaches offers by a route other than the 0.30 cut, and §6.1's counting is wrong.
+- **The thesis is refuted (P6.2, P6.3)** if arm − flat departures are **positive** (more
+  departures) on ≥ 4 of 6 seeds, or the mean departure gross per household-year is below zero. The
+  bundle would then lose departures against doing nothing.
+- **P6.5 is refuted** by any departure money at a default anniversary outside drift. That would
+  contradict P10c as the world applies it, and §0.3 would have to be read first.
+- Under every outcome, a **pass of §3 says nothing about the belief alone**. The 35 states it
+  removes carry no leaver, so its own departure effect is predicted at zero. Only the owed
+  `all_on` vs `all_on_ending_term` follow-on measures it.
