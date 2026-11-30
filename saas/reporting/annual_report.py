@@ -1094,6 +1094,10 @@ def extract_report_data(run_output: dict) -> dict:
         # (SEAT_PREREG_B8_THE_HOLDOUT_SWITCHED_ON_IN_THE_STANDING_POLICY_2026-11-23.md). `None` with
         # the switch off, which is every standing policy until that record's rule flips it.
         "retention_blind_holdout_log": phase2b.get("retention_blind_holdout_log"),
+        # Its P5.2 floor record: the core basket each household went without to meet its energy
+        # bill, per year (world truth, for grading only). `None` with the blind switch off.
+        "essentials_gone_without_by_household_year": phase2b.get(
+            "essentials_gone_without_by_household_year"),
         # Every renewal the churn desk priced: the belief it held, the term it ended and whether
         # the account left at the roll. The ending-term belief's grade on a standing book reads it
         # (SEAT_PREREG_THE_ENDING_TERM_BELIEF_ON_THE_COMING_BOOK_2026-11-22.md). `None` for a run

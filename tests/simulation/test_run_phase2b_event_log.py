@@ -165,8 +165,13 @@ def test_no_offer_churn_log_entries_have_reason(sim_result_2017):
     result = sim_result_2017
     for entry in result["no_offer_churn_log"]:
         assert "no_offer_reason" in entry, f"no_offer_reason missing from {entry}"
+        # Every reason the offer chain can name. B8's blind coin (on in the standing policy since
+        # 2026-11-30) names its own: a held renewal is not uneconomical, it was never asked.
         assert entry["no_offer_reason"] in (
-            "below_threshold", "uneconomical", "the_fix_has_no_room_above_its_cost_floor")
+            "below_threshold", "uneconomical", "the_fix_has_no_room_above_its_cost_floor",
+            "the_fix_already_meets_the_best_published_deal", "the_discount_cannot_win_the_fix",
+            "held_out", "held_out_to_learn_the_save_rate", "held_out_blind_before_treatment"
+        ), entry["no_offer_reason"]
 
 
 def test_retention_log_offers_are_economically_rational(sim_result_2017):

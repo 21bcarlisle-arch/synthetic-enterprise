@@ -164,6 +164,20 @@ def test_a_run_with_the_switch_on_holds_households_out_and_they_keep_the_re_fix(
     assert any(r["stayed_at_decision"] for r in log if r["arm"] == "holdout"), (
         "no held household stayed, so the run cannot show the re-fix is still theirs")
     assert "blind_approach" in run["retention_holdout_by_desk_year"]
+    # would_approach (2026-11-30) is pre-coin on both arms; on the treated arm it IS the approach.
+    # Defect: a conjunct dropped, so a treated renewal stopped at the market or the can-buy gate
+    # reads as approached, and the held arm's "would have been approached" count is over-stated.
+    # Only the blind coin may stand between the guard and the offer for this equality to be exact.
+    assert not (policy.retention_runs_holdout or policy.retention_save_rate_learned_against_holdout)
+    assert all("would_approach" in r for r in log)
+    treated_rows = [r for r in log if r["arm"] == "treated"]
+    assert any(r["would_approach"] for r in treated_rows), "no treated renewal was approached"
+    wrong = [r for r in treated_rows
+             if r["would_approach"] != ((r["customer_id"], r["event_date"]) in approached)]
+    assert not wrong, f"{len(wrong)} treated rows where would_approach is not the approach: {wrong[:3]}"
+    # P5.2's floor record reaches the run's output with the switch on.
+    floor = run["essentials_gone_without_by_household_year"]
+    assert floor["data_regime"] == "synthetic" and isinstance(floor["households"], dict)
 
 
 def test_a_held_household_that_asks_to_leave_can_still_be_saved():

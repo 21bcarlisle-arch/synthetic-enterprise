@@ -572,6 +572,8 @@ class BudgetPaymentBook:
                            else shared_on_demand)
         self._held_is_paid = HELD_MONEY_IS_A_PART_PAYMENT if held_is_paid is None else held_is_paid
         self._legs: Dict[str, dict] = {}
+        # (household, year) -> [GBP of the core basket gone without, leg-months short of it].
+        self._gone_without: Dict[Tuple[str, int], list] = {}
 
     def settle_month(self, *, supply_point: str, household: str, year: int, amount_gbp: float,
                      legs: int, ref) -> Tuple[bool, Tuple]:
@@ -600,9 +602,16 @@ class BudgetPaymentBook:
                 # A household that can meet this month's basket and bill keeps its basket whole and
                 # repays the backlog out of the rest; only this month's shortfall is shared.
                 bill = owed[-1][1]
-                cash = held + after_housing - min(core, core * after_housing / (core + bill))
+                basket_kept = min(core, core * after_housing / (core + bill))
+                cash = held + after_housing - basket_kept
             else:
                 cash = after_housing * owed_total / (core + owed_total)
+                basket_kept = after_housing - cash
+            gone = round(core - basket_kept, 2)
+            if gone > 0:
+                row = self._gone_without.setdefault((household, year), [0.0, 0])
+                row[0] += gone
+                row[1] += 1
         paid = allocate_debt_payments(cash, {"energy_arrears": owed_total})["energy_arrears"]
         cleared, spent = [], 0.0
         for bill_ref, amount in owed:
@@ -618,6 +627,18 @@ class BudgetPaymentBook:
         this_paid = bool(cleared) and cleared[-1] == ref
         earlier = tuple(cleared[:-1] if this_paid else cleared)
         return this_paid, earlier
+
+    def essentials_gone_without(self) -> Dict[str, Dict[str, dict]]:
+        """Per household, per year: the pounds of the core (ex-energy, ex-housing) basket it went
+        without because the month's money could not meet both the basket and the energy bill, and
+        in how many leg-months. The world's only per-household floor record in the run, and it reads
+        the bill, so a dearer tariff can deepen it. It is not self-rationing of heat
+        (`simulation.self_rationing` is not wired into the run). Households never short are absent."""
+        out: Dict[str, Dict[str, dict]] = {}
+        for (household, year), (gbp, months) in sorted(self._gone_without.items()):
+            out.setdefault(household, {})[str(year)] = {
+                "basket_gone_without_gbp": round(gbp, 2), "leg_months_short": months}
+        return out
 
     def unpaid_of(self, supply_point: str) -> Tuple:
         st = self._legs.get(supply_point)

@@ -43,6 +43,12 @@ GRADING_RECORDS = {
          "arm": "holdout", "company_churn_estimate": 0.41, "would_offer": True,
          "stayed_at_decision": False},
     ],
+    # 30 Nov: B8 P5.2's floor record, the core basket each household went without per year.
+    "essentials_gone_without_by_household_year": {
+        "data_regime": "synthetic",
+        "households": {"RESI00007": {"2022": {"basket_gone_without_gbp": 184.2,
+                                              "leg_months_short": 5}}},
+    },
     "riding_leg_answers": [
         {"customer_id": "C1g", "riding_leg": "gas", "answer": "renewed", "basis": "household"},
     ],

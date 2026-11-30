@@ -4855,6 +4855,11 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
                         # The guard's verdict on both arms, so the effect can also be read among
                         # the renewals it would have offered on. It did not choose the arm.
                         retention_blind_holdout_log[-1]["would_offer"] = _would_offer
+                        # would_offer is the value test only; a treated renewal is approached
+                        # only past the two gates below too. All three inputs are pre-coin, so
+                        # this names, on the held arm, the renewals that would have been approached.
+                        retention_blind_holdout_log[-1]["would_approach"] = (
+                            _would_offer and _market_beats_the_fix and _offer_can_buy)
                     if _blind_held:
                         _no_offer_reason = "held_out_blind_before_treatment"
                     elif not _market_beats_the_fix:
@@ -7068,7 +7073,13 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
             blind_approach_rows=(retention_blind_holdout_log
                                  if policy.retention_holdout_drawn_blind_before_treatment
                                  else None)),
-        **({"retention_blind_holdout_log": retention_blind_holdout_log}
+        **({"retention_blind_holdout_log": retention_blind_holdout_log,
+            # B8 P5.2's floor record: per household and year, the core basket the world's budget
+            # went without to meet the energy bill. World truth, published to grade held against
+            # treated; the company never reads it. Households never short are absent.
+            "essentials_gone_without_by_household_year": {
+                "data_regime": "synthetic",
+                "households": _payment_triad.essentials_gone_without()}}
            if policy.retention_holdout_drawn_blind_before_treatment else {}),
         "retention_save_rate_lower_bound_log": retention_save_rate_lower_bound_log,
         **({"retention_holdout_log": retention_holdout_log,

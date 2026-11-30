@@ -1377,6 +1377,12 @@ class LivePaymentTriad:
         """MHCMs the world started and ended this run (W2_45). An unended one is still in force."""
         return {"started": self._moratoria.mhcm_started, "ended": self._moratoria.mhcm_ended}
 
+    def essentials_gone_without(self) -> dict:
+        """World truth for the book's floor record: per household and year, the core basket it went
+        without to meet its energy bill (`BudgetPaymentBook.essentials_gone_without`). An
+        instrument for grading the company, never an input it reads."""
+        return self._budget_book.essentials_gone_without()
+
     def early_contact_summary(self) -> dict:
         """What contacts early in difficulty did, as the world knows it (never crosses)."""
         rows = self._early_responses

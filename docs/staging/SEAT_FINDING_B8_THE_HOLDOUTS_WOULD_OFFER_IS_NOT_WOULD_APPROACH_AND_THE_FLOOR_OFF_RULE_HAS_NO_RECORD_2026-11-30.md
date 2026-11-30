@@ -45,3 +45,38 @@ rather than passed.
 self-rationed, and against what threshold. Then grade P5.2 as held-against-treated on it. Before
 building that, check whether `self_rationing`'s output already exists per household inside the run
 and is only dropped at publication, as `retention_blind_holdout_log` was before 23 Nov.
+
+## What was done (delivery seat, 2026-11-30, later the same day)
+
+**Leg 1, built.** `retention_blind_holdout_log` rows now carry
+`would_approach = _would_offer and _market_beats_the_fix and _offer_can_buy`, written on both arms
+before the coin is read. The control sits in the switch-on run test
+(`test_a_run_with_the_switch_on_holds_households_out_and_they_keep_the_re_fix`). On every treated row,
+`would_approach` must equal membership of `retention_log`. The test first asserts that neither other
+coin runs, because the equality is exact only when the blind coin is the only thing between the guard
+and the offer. It also asserts that at least one treated row was approached.
+
+**Leg 2: the self-rationing state does not exist in the run, but a floor record did, and it was being
+dropped.** `simulation/self_rationing.py` is called only by the offline coupler
+(`tools/couple_w2_8_c10.py`), never by `run_phase2b`. Wiring it in would not close P5.2 anyway. Its
+onset reads the household's drawn budget and never its bill, so a held household and its treated
+twin would get the same state by construction. That would be another control that cannot fail.
+
+The world's budget (`household_budget.BudgetPaymentBook.settle_month`, called each month by
+`LivePaymentTriad`) already works out how much of the core basket a household short of money goes
+without in order to meet its energy bill. That is the core basket excluding energy and housing (JRF's
+essentials basket). Until now it threw the figure away. It is now kept per household per year as
+`essentials_gone_without_by_household_year` (pounds gone without, and leg-months short). The run
+publishes it with the blind switch on, and `extract_report_data` forwards it to the book. It reads the
+bill: at 2022 prices a 10% dearer monthly bill (£120 → £132) adds £85–115 a year gone without for a
+household under water. For a household just short, it moves it from none to £287–477
+(`tests/simulation/test_the_floor_record_reads_the_bill.py`, both named mutations fire).
+Payments are byte-for-byte unchanged: the money each branch hands to energy is computed by the same
+expression as before.
+
+**What it is not.** This is the health floor read as going without essentials. It is not
+under-heating. P5.2 can now be graded held-against-treated on the next book that carries it: a held
+household that appears in a renewal year's record (or goes deeper) where its treated twin did not.
+The heating floor stays a GAP. Closing it would need self-rationing onset to read the household's
+bill against its margin (as the budget book does), wired into the run per leg-month. That is a
+baseline fidelity change to W2_8 and needs its own two-seed grade.
