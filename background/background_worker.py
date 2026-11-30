@@ -378,6 +378,54 @@ def unchanged_refusal(marker: Path, fingerprint: str | None,
             f"regraded when they change, or after {REGRADE_AT_LEAST_EVERY_SECONDS // 3600}h")
 
 
+def overtaken_refused_book(marker: Path, done_dir: Path,
+                           latest_output: Path | None = None) -> str | None:
+    """The newer run that overtakes this domain-invariant-refused book, or None.
+
+    classify_markers retires a marker only behind a PUBLISHED run, so a refused book stayed queued
+    after a newer run became the latest output, and was regraded and refused on every tools/ commit
+    (30 Nov: 4456eac706, after 372beda92f carried the weather store its legs lacked). The queue is
+    a stack, so the newer run dominates however its own publish went; the older book is not owed."""
+    import filecmp
+    stamp = _marker_stamp(marker.name)
+    try:
+        text = marker.read_text(errors="replace")
+    except OSError:
+        return None
+    if not stamp or DOMAIN_INVARIANT_REFUSED_TAG not in text:
+        return None
+    latest = latest_output if latest_output is not None else RUN_OUTPUT_LATEST
+    for newer in sorted(Path(done_dir).glob("run_complete_*.md"), key=lambda p: p.name,
+                        reverse=True):
+        newer_stamp = _marker_stamp(newer.name)
+        if not newer_stamp or newer_stamp <= stamp:
+            break
+        try:
+            run_json = next((Path(line[6:].strip()) for line in newer.read_text(
+                errors="replace").splitlines() if line.startswith("JSON: ")), None)
+            if run_json and filecmp.cmp(run_json, latest, shallow=False):
+                return newer.name
+        except OSError:
+            continue
+    return None
+
+
+def retire_overtaken_refused_book(marker: Path, newer: str, done_dir: Path) -> bool:
+    try:
+        done_dir.mkdir(parents=True, exist_ok=True)
+        with open(marker, "a") as fh:
+            fh.write("\n\n## Overtaken while refused (not published)\n\n"
+                     f"Retired by background_worker.process_leftover_run_markers() at "
+                     f"{datetime.now(timezone.utc).isoformat()}. The domain-invariant gate refused "
+                     f"this book, and a newer run ({newer}) is now the latest run output, so the "
+                     f"newer run is the one owed a publish. No publish was performed.\n")
+        marker.rename(done_dir / marker.name)
+        return True
+    except OSError as exc:
+        log(f"Could not retire overtaken refused marker {marker.name}: {exc}")
+        return False
+
+
 def retire_superseded_marker(marker: Path, newest_published: str, done_dir: Path) -> bool:
     """Move a superseded marker to done/ with the reason RECORDED IN THE FILE.
 
@@ -670,6 +718,13 @@ def process_leftover_run_markers():
         )
         log(f"Retired {retired}/{len(superseded)} superseded run_complete marker(s) "
             f"— overtaken by published run {newest_published}, not republished")
+
+    for marker in [m for m in pending if m.parent == STAGING_DIR]:
+        newer = overtaken_refused_book(marker, done_dir)
+        if newer and retire_overtaken_refused_book(marker, newer, done_dir):
+            log(f"Retired {marker.name}: its book was refused by the domain invariants and "
+                f"{newer} is now the latest run output")
+            pending.remove(marker)
 
     _check_zero_progress(pending)
 
