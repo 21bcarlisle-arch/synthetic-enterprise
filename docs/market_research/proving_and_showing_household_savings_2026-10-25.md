@@ -219,14 +219,16 @@ result with measured savings; SMETER data-duration requirements.
 From the director's steer of 29 Nov
 (`docs/staging/advisor/done/DIRECTOR_STEER_EVERY_PAIRED_COMPARISON_SHARES_STATE_AND_DISTURBANCE_AND_WHEN_SAVINGS_COUNTERFACTUALS_HOLD_2026-11-29.md`),
 on Balestriero, LeCun & Varaku, "Counterfactual World Models" (arXiv 2611.24778). The paper's claims
-are as the advisor read them from the abstract and alphaxiv pages. **They have not been checked
-against the full text**, and are marked [unverified] until they are.
+were checked against the full text (arXiv 2611.24778 v1) on 30 Nov. All are verified, and the
+table is in `docs/staging/records/SEAT_RESULT_RHO_PER_SAVINGS_CLAIM_TYPE_AND_THE_PAPERS_CLAIMS_CHECKED_2026-11-30.md`.
+The first-order form is exact only for an additive response (Prop. 3.2).
 
 **What a supplier can do.** It cannot re-run the world. Its savings claim is the observed outcome
 plus a predicted difference: the outcome under the action taken, plus (prediction under the
 alternative − prediction under the action). That is exact only when the action and the hidden
-disturbance (weather, occupancy, prices) act as separate, additive forces. The paper also says
-"factual logs alone cannot certify that the interaction is small" [unverified]. So the company
+disturbance (weather, occupancy, prices) act as separate, additive forces. The paper says factual
+data "bound it only from below … Certifying a small interaction therefore needs another source of
+information" (§3.2). So the company
 cannot check this itself, and only the harness can.
 
 - **Valid (additive).** The same metered usage re-priced on another tariff: same weather, same
@@ -236,7 +238,7 @@ cannot check this itself, and only the harness can.
   re-prices exactly. **The one assumption it carries:** the household would have used the same
   volume on the default tariff. Where our price changed how much it used, the figure is a range,
   not a point. No module measures that response per household today (GAP).
-- **Unreliable (the paper's three failures)** [unverified]:
+- **Unreliable (the paper's three failures, Table 1 and App. E.4):**
   - *A response that scales with the disturbance.* Time-of-use shifting or heating set-back that
     depends on cold or heat. The predicted difference learned in a mild month is wrong in a cold one.
   - *Limits and folds.* A battery at full or empty charge; a direct debit reaching a cap or floor; a
@@ -258,8 +260,19 @@ the same disturbance, the other action. For each type of savings claim it comput
 ratio ρ: the squared error of the observed-plus-difference estimate, divided by that of the
 predictor without the observed outcome. A claim type whose ρ is above 1, or whose bound crosses 1, is graded
 as overclaiming. **W7:** ρ and the true counterfactual are harness instruments, published as
-diagnostics. The company never reads either and must not tune to them. Not built yet: work item
-`seat-finding-paired-comparisons-are-not-checked-as-a-class-for-shared-state-and-disturbance`.
+diagnostics. The company never reads either and must not tune to them.
+
+**Built 30 Nov** (`tools/savings_claim_interaction_ratio.py`). The paper's ρ is trVar(Δ)/trVar(Y(a′))
+(Eq. 14). Its denominator is the exact no-outcome oracle. The instrument reports ρ for the claim as
+computed and for the paper's residual reuse, with a household-bootstrap interval, and the
+per-household effect error beside the book total. **`household_value_share` grades
+`world_cannot_defeat`, not valid.** The world's demand never reads the household's own tariff. It
+responds to the cap rate (the W1_12 coupling gap), and ToU shifting conserves kWh. So the fork's
+volume is the observed volume, and ρ = 0 by construction. With the fork's volume moved by SERL's
+median own-price elasticity, a 30% saving with a 3% volume spread across draws reads ρ 1.16
+[1.10, 1.22]: **overclaiming**. The "same volume" assumption above is therefore the one that fails
+first. Finding:
+`docs/staging/SEAT_FINDING_THE_WORLDS_DEMAND_NEVER_READS_A_HOUSEHOLDS_OWN_TARIFF_SO_NO_FORK_CAN_DEFEAT_THE_SAVINGS_CLAIM_2026-11-30.md`.
 The paired-site inventory it needs is
 `docs/staging/records/SEAT_RECORD_PAIRED_COMPARISON_SITES_AND_THE_SHARED_DISTURBANCE_REQUIREMENT_2026-11-30.md`.
 
