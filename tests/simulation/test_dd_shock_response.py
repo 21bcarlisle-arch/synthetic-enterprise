@@ -67,9 +67,14 @@ def test_every_response_can_fire_and_can_fail_to_fire():
 
 
 def test_nothing_is_drawn_while_the_toggles_are_off():
-    assert d.DDShockStrengths().off and d.DDShockStrengths.at("default").off
-    assert d.STRENGTHS.off, "the shipped world must ship DD4b switched off"
+    assert d.DDShockStrengths().off
     assert _respond(0, strengths=d.DDShockStrengths()) is None
+
+
+def test_the_shipped_world_runs_the_registers_default_row():
+    # Keyed to the property (the run reads the register), not to today's values: the
+    # director's 29 Nov ruling moved the complaint share to 0.02 in the register alone.
+    assert d.STRENGTHS == d.DDShockStrengths.at("default")
 
 
 def test_only_a_material_rise_on_a_level_payment_is_answered():

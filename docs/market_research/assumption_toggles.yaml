@@ -1790,15 +1790,18 @@ toggles:
     meaning: >-
       Of fixed-DD households meeting a material DD rise at review, the share that complain about
       it, on top of the world's existing renewal complaint roll. Not scaled by income: nothing
-      published ties complaining to it. ESTIMATE range; shipped at 0.
-    default: 0.0
+      published ties complaining to it. ESTIMATE range; shipped at the low end, 0.02.
+    default: 0.02
     low: 0.02
     high: 0.24
     unit: probability_per_shocked_review
     basis_default: >-
-      Off. 0 is BELOW the evidence here: the low end is argued from published complaint shares,
-      not a floor. When DD4b is re-sited onto the told amount, the frozen world should take the
-      low end, 0.02 (recommended, the director's switch; staging WORLD_FREEZE_DD_SHOCK_SAVE_AND_MOVER_AT_THEIR_RANGE_ENDS_2026-10-12.md).
+      The evidence's low end, 0.02 (K2: 0 asserted a DD rise causes no complaints, which the
+      evidence says is wrong). Director's ruling, 29 Nov 2026: "Yes to ... 2"
+      (docs/staging/advisor/DIRECTOR_RULING_DEBT_CONCENTRATES_DD_COMPLAINTS_AT_002_AND_FIND_OUT_WHY_WE_CANNOT_SCALE_2026-11-29.md).
+      Was 0 (off) until then. The 12 Oct in-loop low run, all three DD4b responses at their low
+      ends together, moved total net by -0.145%
+      (docs/staging/records/SEAT_PREREG_DD4B_AT_THE_IN_LOOP_REVIEW_LOW_AND_HIGH_2026-10-12.md, P11).
     basis_low: >-
       The lowest published annual "made a complaint" share, 2% (Ofgem/Citizens Advice consumer
       survey, Jan-Feb 2026 wave; satisfaction_drivers_and_the_three_bill_shocks.md): a shock adds

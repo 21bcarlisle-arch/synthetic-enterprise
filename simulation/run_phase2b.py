@@ -3522,8 +3522,16 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
                                   points: list[tuple[str, str]] | None = None) -> None:
         # `points` names them where the schedules cannot: a won switch is pushed straight into the
         # heap and is in neither `elec_schedules` nor `gas_schedules`.
+        # An incoming occupant's legs are pushed straight into the heap and are in neither schedule
+        # either, so they are offered from the day their supply starts: without them an occupier
+        # who left on an SVT segment was never notified (OCC-537536facbde, 2017-01-01).
+        _occupant = {fuel: {leg: [{"acquisition_date": e["supply_start"]}]
+                            for leg, e in _move_in_entry.items()
+                            if e["household"] == household and e["commodity"] == fuel}
+                     for fuel in ("electricity", "gas")}
         _points = points if points is not None else supply_points_on_supply(
-            household, effective_from, elec_schedules, gas_schedules, _moved_out_on_by_leg)
+            household, effective_from, {**_occupant["electricity"], **elec_schedules},
+            {**_occupant["gas"], **gas_schedules}, _moved_out_on_by_leg)
         _departed_on[household] = effective_from
         # EACH LEG'S OWN DEPARTURE, for readers that count per supply point. Not
         # `customer_events_log`: its churned rows are counted as households leaving, and a second

@@ -190,3 +190,35 @@ already gone when this grade ran.
   `test_the_committed_rung_1_verdict_still_reproduces_and_names_every_year_it_fails` still holds when this
   capture replaces the committed one. If it reds, the record it holds has changed. That gets recorded,
   not edited to fit.
+
+## The capture under 2021 = 22.102960, graded (2026-11-30, `departure_factors_anchor7.json`)
+
+**The capture's base is not the one this page names.** The capture ran at `f23a540ae1`, which is a SALVAGE commit on a fork branch and not on origin. Above this page says `802a18f42e`. `f23a540ae1` is the one-line anchor patch on `802a18f42e`, and that does descend from `311939bb7e`: production went back to **400 supply points** under the director's 20 Oct stop rule. So **two things changed between the supplied-days capture and this one:** the 2021 anchor, and the book. The book is much smaller: 2017 has 266 accounts and 67 renewal decisions here, against 431 and 91 before, and there are 182 renewal rows against 246. Every grade below is read with that confound named. The levels are achieved levels: SVT expected departures plus renewal expected departures at the anchors in force, over accounts on the book. They come from `/var/tmp/se-seat-executor-p9.py`, which calls `fit_year_level_anchor`'s own `_sum_probability` and `union_by_year`.
+
+| year | accounts | renewals | SVT floor % | level % at anchors in force | supplied-days level % | record % |
+|---|---|---|---|---|---|---|
+| 2017 | 266 | 67 | 8.90 | 17.14 | 16.86 | 18.20 |
+| 2018 | 241 | 30 | 11.99 | 15.81 | 16.24 | 19.07 |
+| 2019 | 223 | 17 | 13.30 | 16.64 | 18.11 | 20.82 |
+| 2020 | 206 | 25 | 11.81 | 16.94 | 16.72 | 20.21 |
+| 2021 | 200 | 18 | 9.73 | **17.04** (at 22.102960) | 12.75 (at 7.733780) | 15.57 |
+| 2024 | 226 | 12 | 4.97 | 7.67 | 7.27 | 9.03 |
+
+- **P9: MISSED.** The 2021 achieved level at 22.102960 is **17.04%**, which is 1.47pp above 15.57%. The acceptance band is 0.3pp. **The anchor does not land.** `fit_whole_book` re-fits 2021 on this capture at **15.249529**. *Correction to my prediction, stated beside it:* I expected the one-year pass to be close to a fixed point. It overshot. On the smaller book the SVT floor is 9.73% (it was 10.02%), and the 18 renewal decisions carry the residual at a lower anchor.
+- **P10: MISSED, and it cannot be attributed.** 2017 moves +0.28pp, 2018 −0.44pp, 2019 **−1.47pp** and 2020 +0.22pp. The prediction assumed the book was unchanged before 2022. It was not, because the 400-supply-point revert reaches back to 2016. I cannot yet say how much of the miss is the anchor; the composition is the more likely carrier. The 2021 anchor acts only on 2021 decisions, and 2016's accounts already differ (80 against 151).
+- **P11: HELD.** There are 0 duplicate (customer_id, event_date) pairs in 182 rows, and 43 rows are re-asked. `account_denominator_refusal` returns `None`, and so does `svt_composition_refusal`.
+- **P12: not reached.** No landing, so the committed capture was not replaced and the rung-1 verdict test was not run against it.
+- **The other years on this book.** A whole-book re-fit gives 2017 7.130322, 2018 9.301793, 2019 **43.308182**, 2020 16.318225, 2021 15.249529 and 2024 **37.953020**. The live values are 6.20 / 4.30 / 8.08 / 8.40 / 7.73 / 20.82. 2019 and 2024 sit on 17 and 12 renewal decisions. An anchor that has to reach 43 to make 17 decisions carry a residual is fitting a sample, not a level. The blocker is that one-year passes on a 400-supply-point book do not converge. That is a sample-size result, and it sits on the same critical path as the director's 29 Nov "find out why we cannot scale" ruling (`memory-roughly-flat-in-book-size`).
+
+**What is queued.** The pre-registration says: if P9 misses, re-fit 2021 on this capture and capture once more. Unit `longjob-anchor8-capture` captures at origin, after this page and the 30 Nov advisor commit land, with 2021 = 15.249529. Its artefact is `/var/tmp/se-anchor8-capture/departure_factors_anchor8.json`. `/var/tmp/se-fix0-anchor-refit-landed.sha` stays unwritten, and the rankq and EP1 A4 re-grades stay held on it.
+
+## Pre-registration for the capture under 2021 = 15.249529 (written BEFORE it runs)
+
+The next capture also carries `dd4b_complaint_share_at_shock` = 0.02 (director, 29 Nov), plus the two first-term quote commits (`637c051d24`, `825c24de74`). Those are three changes beside the anchor, so a level shift before 2021 is **not** attributed to the anchor.
+
+- **P13.** The 2021 achieved level at 15.249529 is within 0.3pp of 15.57%. If it misses by more than 0.3pp, the miss is evidence that the 2021 level on this book is set by sample (18 decisions), not by the anchor. In that case the next step is the book size, not a fourth pass.
+- **P14.** The book is the same size as `anchor7` to within 2% of accounts per year. Same production setting, so the 400-supply-point revert is not a second time confounded with the anchor.
+- **P15.** P1, P3 and P5 still hold.
+- **P16.** No prediction on 2017-2020 or 2024.
+
+*Added 30 Nov, before the capture runs:* the base sha also carries a fourth change beside the anchor. An incoming occupant who leaves on an SVT segment now gets its registration-loss notice. On origin `102d24df5f` it got none (`OCC-537536facbde`, 2017-01-01), which was red on `test_every_departure_reaches_the_company_as_exactly_one_notice_per_supply_point`. The departure itself is unchanged. What changes is that the company now hears of it, and whatever the company does on hearing it. It is named here so that P14 and P15 are not read as the anchor alone.
