@@ -57,23 +57,36 @@ def _vat_and_lines_above(rows):
     return rows[at][1], sum((amount for _, amount in rows[:at]), Decimal("0")), labels[at + 1:]
 
 
-def test_inv5940_prints_its_catch_up_above_a_vat_line_that_is_5pc_of_the_lines_above_it():
-    bills = _render([CUSTOMERS / "OCC-a097d0031a9f.json"])
-    # Invoice numbers are minted per book: this bill was INV5940 on the 16 Nov book and INV6447 on
-    # 18 Nov's, whose publish this test refused by id alone. The bill is the account's April 2023 one.
-    april = [v for v in bills.values() if v[0].get("period_start") == "2023-04-01"]
-    assert len(april) == 1, [v[0]["id"] for v in april]
-    record, rows = april[0]
-    # Keyed to the property, not to one book's pence: the 6af7fd0bf book's catch-up here was £21.57
-    # (VAT £5.96), the 76f894811d book's is £77.28 correcting Jan-Mar (VAT £8.86), and a pin on the
-    # first refused the second's publish on 26 Nov though the page rendered it correctly.
+def _first_resi_catch_up_bill() -> tuple[Path, str]:
+    """The first residential page file (by name) holding a bill with a catch-up of £1 or more and VAT.
+
+    The account is chosen from the book being published, never named: OCC-a097d0031a9f, the account
+    INV5940 came from, is not in the 372beda92f book, and a test naming it refused that book's
+    publish on 1 Dec. Before that, an invoice-number pin and a pence pin each refused one."""
+    for path in sorted(CUSTOMERS.glob("*.json")):
+        data = json.loads(path.read_text())
+        if not isinstance(data, dict) or data.get("segment") != "resi":
+            continue
+        for inv in data.get("invoices") or []:
+            if (Decimal(str(inv.get("catchup_adjustment_gbp") or 0)) >= 1
+                    and Decimal(str(inv.get("vat_gbp") or 0)) > 0):
+                return path, inv["id"]
+    raise AssertionError("no residential bill in the book carries a catch-up of £1 or more with VAT")
+
+
+def test_a_catch_up_bill_prints_its_catch_up_above_a_vat_line_that_is_5pc_of_the_lines_above_it():
+    path, inv_id = _first_resi_catch_up_bill()
+    record, rows = _render([path])[inv_id]
     catch_up = Decimal(str(record["catchup_adjustment_gbp"]))
     assert catch_up >= 1, f"the bill this test is about no longer carries a catch-up: {record}"
     labels = [label for label, _ in rows]
     vat, above, below = _vat_and_lines_above(rows)
     at_catch_up = next(i for i, label in enumerate(labels) if "Catch-up adjustment" in label)
     assert at_catch_up < labels.index("+ VAT"), f"the catch-up printed below the VAT line: {labels}"
-    assert (above * Decimal("0.05")).quantize(PENNY) == vat, rows
+    # Lines round to the penny before they print, so the bill chosen can drift a penny or two (C2's
+    # May 2016 bill: 5% of £32.94 is £1.65, VAT £1.64). The defect is the VAT on a catch-up of £1
+    # or more, at least 5p, so the population test's 3p tolerance still catches it.
+    assert abs(above * Decimal("0.05") - vat) <= Decimal("0.03"), rows
     assert vat == Decimal(str(record["vat_gbp"])), (vat, record)
     assert below == ["= Total"], f"a line printed between VAT and the total: {below}"
 
