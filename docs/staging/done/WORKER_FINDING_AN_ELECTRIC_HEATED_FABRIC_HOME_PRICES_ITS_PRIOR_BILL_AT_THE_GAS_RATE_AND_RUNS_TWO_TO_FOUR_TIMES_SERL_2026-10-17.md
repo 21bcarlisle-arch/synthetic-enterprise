@@ -108,3 +108,52 @@ EP1 re-run. Its readout is `/var/tmp/se-elecprebound/readout.json`.
 My own prior, recorded so it can be wrong: P1-direction and P3 pass; P1's absolute band fails high
 for storage (25.6 in the pre book, and the unit test's pre-1919 home fell only 78 → 68); P4
 falls, but not into its band.
+
+## The grade (seat, 2026-12-01, read from `/var/tmp/se-elecprebound/readout.json`)
+
+Both arms ran the default book and seed. The pre arm's stamped `producing_commit` is `6a5b5c31bc`,
+which is `89b48166d^`, and the post arm's is `89b48166d1`. Both books have 578 accounts and 1,734.5
+premise-years. The gas class is identical to the last digit in both, so the pair is deterministic
+and every movement below comes from the one commit.
+
+| Quantity | Pre (`89b48166d^`) | Post (`89b48166d`) | Move |
+|---|---|---|---|
+| Fabric storage, 2022 median kWh/day (n) | 25.64 (9) | 24.73 (9) | −3.5% |
+| Fabric storage, 2023 median kWh/day (n) | 33.61 (8) | 31.35 (8) | −6.7% |
+| Fabric storage, DJ/JJA median (n) | 2.769 (11) | 2.677 (11) | −3.3% |
+| Fabric direct electric, 2022 median kWh/day (n) | 26.70 (3) | 26.18 (3) | −1.9% |
+| Own top ten by flags under 0.65, median DJ/JJA | 3.05 | 3.03 | −0.7% |
+| Own top ten, total flags under 0.65 | 321 | 339 | +18 |
+| Gas fabric, DJ/JJA median (n) / 2022 kWh/day (n) | 1.442 (255) / 6.67 (92) | 1.442 (255) / 6.67 (92) | 0 / 0 |
+| Occupied own-reads flags under 0.65 per 10k premise-years | 3,101.7 | 3,228.5 | **+4.1%** |
+| Empty-period row | none | none | — |
+
+**Verdicts, as the design above fixed them:**
+- **P1 band: FAILS HIGH.** Post storage is 24.73, above 22. Direct electric (26.18) is also above the
+  band, but with n = 3 it cannot settle a band.
+- **P1 direction: PASSES** for storage, and for direct electric as direction only (n = 3). The size
+  is small: 3.5% against the 25–50% fall the band asked for.
+- **P2': PASSES on its letter** (3.05 → 3.03), but the move is within rounding. The same ten
+  accounts lead both arms in nearly the same order, and none of them stopped being a flagger.
+- **P3: PASSES exactly.** No gas figure moved, so the arm touched one variable.
+- **P4 direction: FAILS.** Occupied flags ROSE, by 126.8 per 10k, which is about 22 flags. 18 of
+  them are in the top ten, and every one of the top ten is an electric or unlabelled fabric home.
+  **P4 band: FAILS**, as predicted before the run. **Empty-period row: PASSES** (0 in both).
+
+**Against my prior.** P1 direction, P3 and the P1 band failing high came out as predicted. I was
+wrong that P4 would fall: it rose.
+
+**What this says.** The design's own refutation clause applies: P1 failed high, so *the gas-rate price
+is not the main cause*. Pricing the prior bill at 17.72p moves an electric home's level by a few
+percent, not to SERL's 12.5. The defect stands. Storage still runs at about twice SERL in 2022 and
+about 2.6× in 2023. The next candidate is the one the clause names: the fabric heat demand of
+electric-heated dwellings.
+
+P4 rising is the second result, and it changes the frame. Lowering electric homes' consumption gave
+MORE occupied false positives, not fewer. This fits how the screen works. Its `own_reads` expectation
+(`tools/theft_void_screen_probe.occupied_windows`) is `estimate_unread_kwh` over the home's own
+trailing actual reads. Once bill pressure bites in the crisis years, a home that consumes less in
+those years falls further below its own trailing reads. If so, the false positives come from the year-on-year drop, not
+from the level. That is a hypothesis drawn from the direction of one pair. Nobody has measured it, and
+any fix for the level should be expected to move P4 the same way until the screen's expectation is
+read. I have not changed the 0.35 response, the £1,200 reference or the screen.
