@@ -116,3 +116,60 @@ pins a worktree to `e8aed6d01`, then runs seeds 61113–61118 at 40 founders, `a
 `/var/tmp/se-d48-flip/run_output_on.json` exists, so it waits behind D48, and gives up after 36 h.
 These are new books at a newer commit, not the M7 bytes. The B11 term they also stamp is not
 re-graded by this record.
+
+## Result, read 2026-12-01 from the armed re-run: EP1 ranks better at 98.3%. P1 HELD, on its 45% side. P2 REFUTED (3 of 6 books, not at least 4, cannot tell).
+
+**The run is whole.** Unit `longjob-ep1-m7-held-back-e8aed6d01` ran both waves (`order.log`: 17:23Z to
+18:44Z). All six members exited with rc=0, `readout rc=0`, `refused_members: []`, `readout.err` is empty,
+and every `member_6111[3-8].json` carries `commit e8aed6d01f`. No partial family is graded here.
+
+**Pooled, 2020 cut** (`readout.json` → `ep1_within_segment.2020`, 6 books, 6,108 same-segment pairs,
+equal to the sum of the per-book `within_pairs`):
+
+| | point | 95% | 98.3% (half-width × 2.394/1.960) |
+|---|---|---|---|
+| EP1 C − flat C | **+0.1359** | [+0.0919, +0.1799] | **[+0.0822, +0.1896]** |
+
+The rule fixed above, "clears 0 at 98.3%", is met: **EP1 ranks better.** I re-pooled the per-book cells
+by hand, with inverse variance and SE taken from the rounded 95% half-widths. That gives +0.1347
+[+0.0811, +0.1883] at 98.3%. It is the same verdict, and the gap comes from the rounding.
+
+**Per book, 2020** (`ep1_ranking.2020.within`, 95%):
+
+| seed | scored | EP1 unvalued | pairs | EP1 − flat [95%] | at 95% |
+|---|---|---|---|---|---|
+| 61113 | 64 | 40 | 1313 | +0.189 [+0.092, +0.286] | EP1 better |
+| 61114 | 54 | 43 | 819 | +0.085 [−0.030, +0.199] | cannot tell |
+| 61115 | 61 | 45 | 1230 | +0.141 [+0.046, +0.237] | EP1 better |
+| 61116 | 67 | 49 | 1119 | +0.145 [+0.040, +0.251] | EP1 better |
+| 61117 | 59 | 46 | 874 | +0.106 [−0.006, +0.219] | cannot tell |
+| 61118 | 47 | 46 | 753 | +0.110 [−0.022, +0.241] | cannot tell |
+
+**Grades.**
+- **P1, held.** The point, +0.136, is inside [0.00, +0.15], near its top. The interval excludes 0,
+  which is the side I gave about 45%. The mechanism P1 named, that most of the discovery effect would
+  vanish once L is held constant within a segment, did not show. EP1's rate alone keeps a within-segment
+  effect about the size of the +0.13 to +0.17 that legs-then-rate showed on the whole book.
+- **P2, refuted.** Three of six books cannot tell at 95%. I predicted at least four. Part of the miss
+  is the book-size basis: I assumed about 125–140 graded accounts per book. The books actually scored
+  47–67, because EP1 left 40–49 of each book's B11-graded accounts unvalued.
+
+**What this does and does not establish. Read it before quoting the number.**
+1. **The flat twin scores exactly 0.5 within a segment, by construction** (one margin per segment).
+   So the term is EP1's rate ranking against chance inside a segment. It is evidence that EP1's
+   inference carries per-customer information about realised held-back margin, which a flat rule
+   cannot. It is not evidence that EP1 beats a stronger per-account baseline. No such baseline was
+   tested.
+2. **The test only covers accounts EP1 valued.** Across the six books, 269 B11-graded accounts were
+   left unvalued (`tenure_expected` None) and 352 were scored, so about 43% were left out. If the
+   unvalued accounts are the ones hardest to rank (short history at the cut), the effect is measured on
+   the easier subset. This is untested. The direction is against the thesis, so per F11 the +0.136
+   should be read as an upper-side figure for the whole graded book.
+3. **Other cuts, not pre-registered and so not graded:** 2022 gives −0.041 [−0.071, −0.010], where
+   flat ranks better at 95%. 2023 gives +0.188 [+0.160, +0.217]. The 2022 reversal is the one shape
+   that matters here. 2022 was the year the wholesale shock repriced every account, and a rate learned
+   through 2022-12-31 may rank the crisis year's margins rather than the margins after it. That is a
+   hypothesis, not a finding. Grading it needs its own pre-registration before the 2022 per-account
+   rows (already in these member files) are read for cause.
+4. These are new books at `e8aed6d01`, not the M7 bytes. The B11 term in the same readout is not
+   re-graded here, as stated above.
