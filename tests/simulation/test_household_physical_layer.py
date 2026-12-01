@@ -455,8 +455,8 @@ def test_the_association_control_sees_a_merge_and_a_missing_declaration(
     (1-in-16 reads V 0.07-0.10 at p 1e-2 to 1e-4). It poisons a
     pair DECLARED ABSENT, so it is the contradiction leg that must see it. (It poisoned occupancy
     until 2026-10-03, when per-person births made occupancy a declared, carried path.)
-    MISSING: the same real draw with the build-era declaration deleted, which is exactly the tree
-    before 2026-09-30.
+    MISSING: the same real draw with a carried declaration deleted (build era until 2026-11-30,
+    occupancy since).
     """
     merged = []
     for i, (pid, drawn, at_date) in enumerate(homes_at_the_end_of_the_record):
@@ -469,8 +469,10 @@ def test_the_association_control_sees_a_merge_and_a_missing_declaration(
         "an asset field was merged into income stress and the control did not see it"
     )
 
+    # The build-era path it used to delete went on 2026-11-30 (retirement no longer moves income
+    # stress), so it deletes the birth path's declaration, the one carried row left.
     real = measure_layer_associations(homes_at_the_end_of_the_record)
-    without_era = tuple(r for r in LAYER_CORRELATIONS if r.physical != "build_era")
-    assert without_era != LAYER_CORRELATIONS, "the build-era declaration this poison deletes is gone"
-    undeclared, _ = _disagreements(real, without_era)
-    assert ("build_era", "income_stress") in undeclared
+    without = tuple(r for r in LAYER_CORRELATIONS if r.physical != "occupancy")
+    assert without != LAYER_CORRELATIONS, "the occupancy declaration this poison deletes is gone"
+    undeclared, _ = _disagreements(real, without)
+    assert {("occupancy", "income_stress"), ("bedrooms", "income_stress")} & set(undeclared)

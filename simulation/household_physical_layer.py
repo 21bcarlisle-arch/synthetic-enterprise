@@ -241,9 +241,12 @@ LAYER_CORRELATIONS: tuple[LayerCorrelation, ...] = (
             "cross-tab, or the retirement keyed on the drawn pensioner instead. Since B7 "
             "slice (d) a job loss leaves a five-year MODERATE scar in every era, which "
             "dilutes it: chi2 45.2/10 to 28.8/10 at n 1954 (p 1e-3, under the control's "
-            "1e-4), and 82.0/10 at n 3989 (seed 11, 2026-10-20)."
+            "1e-4), and 82.0/10 at n 3989 (seed 11, 2026-10-20). GONE since 2026-11-30: "
+            "retirement no longer moves income stress (retirees report less financial "
+            "difficulty than any working-age group, moderate_income_stress_duration_after_"
+            "birth_separation_retirement_2026-11-30.md), so the draw no longer carries it."
         ),
-        in_the_world=True,
+        in_the_world=False,
         measured_as=("build_era", "boiler_age"),
     ),
 )

@@ -98,7 +98,8 @@ TWIN_ATOM_ID = "C7_life_event_detection"
 _DISTRESS_HARM = {
     "illness": 4.0,            # -> HIGH stress + medical vulnerability
     "job_loss": 3.0,          # -> HIGH stress, income shock
-    "retirement_starts": 2.0,  # -> MODERATE stress, fixed income
+    # retirement_starts is not distress since 2026-11-30: it no longer moves income stress
+    # (moderate_income_stress_duration_after_birth_separation_retirement_2026-11-30.md).
     "divorce": 2.0,           # -> MODERATE stress, occupancy change
     "new_baby": 1.0,          # -> MODERATE stress, new dependent
 }
@@ -324,7 +325,7 @@ EXCLUSION_BASES: dict[str, ExclusionBasis] = {
         label="exclude carried-HIGH years, keep carried-MODERATE ones",
         holds_the_company_to=(
             "flagging severe carried distress is allowed; flagging carried "
-            "MODERATE distress (a new baby, a divorce, a retirement in a prior "
+            "MODERATE distress (a new baby or a divorce in a prior "
             "year) is still counted against it"
         ),
         negative_of=lambda p: (p.neither | p.must_not_flag) - p.carried_high,

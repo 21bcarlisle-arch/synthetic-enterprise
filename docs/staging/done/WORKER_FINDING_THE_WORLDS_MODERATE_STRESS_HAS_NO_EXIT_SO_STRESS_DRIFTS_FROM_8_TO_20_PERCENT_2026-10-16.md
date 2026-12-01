@@ -75,3 +75,77 @@ lands first, as the first world change after the publish. This fix goes in a lat
 move in the yearly table can be attributed to one change.
 
 **Fate:** open, for a build after the budget build. The page and the exit-rate research come first.
+
+## 2026-11-30: S1 and S2 graded at HEAD 723bbb4cf7, by cause
+
+**What changed since filing.** B7 (d)1 (`b1d3860b8d`, 20 Oct) gave ONE route into MODERATE an exit.
+A job loss now ends into a five-year scar (`reemployed` → MODERATE), and `income_scar_ended` returns
+the household to LOW. Birth, divorce and retirement still enter MODERATE with no exit. The HIGH coin
+(0.50) now applies only to illness and the opening stock, so the 0.50-against-0.75 point above
+applies to fewer households than when it was filed.
+
+**Instrument.** `generate_life_events` is run 2016-2025 on 2,000 households per build era, all opened
+at LOW (so this is the state machine's own drift, not the book's opening stock). The tier at each
+year-end is tagged with the event that put the household in MODERATE. Probe:
+`/tmp/rich_probe_stress/probe.py` (not committed). Shares are % of households:
+
+| Era | Year | MOD+HIGH | HIGH | MOD | of which birth | divorce | retirement | job-loss scar |
+|---|---|---|---|---|---|---|---|---|
+| post_2000 | 2017 | 9.0 | 1.7 | 7.3 | 4.6 | 0.6 | 0.0 | 2.1 |
+| post_2000 | 2024 | 27.8 | 2.5 | 25.2 | 15.6 | 2.5 | 0.0 | 7.2 |
+| 1965_1980 | 2017 | 10.1 | 2.0 | 8.1 | 3.8 | 0.5 | 1.5 | 2.3 |
+| 1965_1980 | 2024 | 29.7 | 2.2 | 27.5 | 13.4 | 2.1 | 5.2 | 6.8 |
+| 1945_1964 | 2017 | 15.4 | 2.4 | 13.0 | 4.0 | 0.6 | 6.5 | 1.9 |
+| 1945_1964 | 2024 | 46.3 | 2.0 | 44.3 | 14.1 | 1.9 | 20.2 | 8.1 |
+
+- **S1 holds.** MODERATE rises every year in every era, and it carries the whole rise: HIGH stays
+  within 1.5-2.8% throughout, inside ±3 points of 2017. The refutation clause (HIGH carries the rise)
+  does not fire.
+- **The causes, ranked.** Birth is the largest everywhere and still rising in 2025. Retirement comes
+  next in the 1945-64 era, and it is the reason that era reaches 46%. The scar plateaus at about 7%
+  from 2021: that is what an exit looks like, and it is the shape the other three lack. Divorce is
+  small (about 2.5%).
+- **S2 holds by construction, with one exception.** Apart from `income_scar_ended`, the only route
+  from MODERATE to LOW still runs through HIGH (job loss or illness, then the coin or a scar). So
+  S2 now reads "no MODERATE → LOW except by the scar ending".
+- **Not measured here:** the book's billed-account table (the original 8% → 20%), which starts from
+  the drawn opening stock and mixes eras by the real roster. The direction and its cause are settled.
+  The book's level is not.
+
+**Next (K8):** the exit-rate page for birth, separation and retirement is being researched as
+`docs/market_research/moderate_income_stress_duration_after_birth_separation_retirement_2026-11-30.md`.
+The fix is built from that page, not from a picked number.
+
+## 2026-11-30: the fix, and its prediction filed before it ran
+
+From the page above: retirement no longer moves LOW → MODERATE (retirees report less difficulty
+than any working-age group). A birth's MODERATE ends 52 weeks after it, the statutory leave (the
+years-since-birth path is a GAP). A separation's ends 5 years after it (Fisher & Low, Jenkins).
+Both use the job-loss scar's own dated end, `income_scar_ended`, which no longer waits on retirement.
+
+**Prediction, same probe, same seeds:** in every era, MOD+HIGH in 2018-2025 stays within ±3
+points of its own 2017 level (S3 as filed). The birth column is flat at about one year's birth
+hazard (2-5%), divorce rises to about 1.5-2% and levels off by 2021, and retirement reads 0.
+HIGH is unchanged to the decimal against the table above, because no HIGH gate reads a MODERATE
+cause and no draws move. *Refutation:* any era whose MOD+HIGH climbs more than 3 points over
+2017-2025.
+
+**Result (same probe, same seeds, 2,000 per era):**
+
+| Era | 2017 | 2019 | 2021 | 2023 | 2025 | before the fix, 2025 |
+|---|---|---|---|---|---|---|
+| post_2000 MOD+HIGH | 6.4 | 10.8 | 13.6 | 14.4 | 12.6 | 28.5 |
+| 1965_1980 MOD+HIGH | 6.8 | 10.7 | 11.0 | 12.4 | 12.1 | 31.4 |
+| 1945_1964 MOD+HIGH | 7.4 | 10.8 | 12.5 | 12.4 | 11.8 | 48.9 |
+
+- **The S3 prediction as filed is REFUTED.** MOD+HIGH rises 4-7 points from 2017 to 2021, more than
+  ±3. **What I missed:** every household opens at LOW, so a five-year spell (the job-loss scar,
+  now also separation) needs five years to fill from an empty stock. The scar column goes from 2%
+  in 2017 to 7% in 2021 and is flat from then on. Divorce does the same at about 1.5%. **From 2021
+  to 2025 every era stays within ±1.8 points**: the drift has stopped. What is left is warm-up.
+- Births are flat at 1.6-2.6% and retirement at 0, as predicted. HIGH matches the table above to
+  the decimal in every era and year, as predicted.
+- **What is left, filed separately:** the opening stock is all LOW (`Household.income_stress`
+  defaults to LOW and no roster draw sets it), so 2016-2020 understates MOD+HIGH against the world's
+  own steady state of about 12%. That is a fidelity defect of its own. It is not fixed here because
+  it would be a second variable in the same build.

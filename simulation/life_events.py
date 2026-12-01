@@ -17,10 +17,11 @@ Event types modelled:
 - insulation_upgraded: loft or wall insulation improved (upgrades InsulationLevel)
 - job_loss: economic life event (income_stress -> HIGH), and it draws its own spell
 - reemployed: the job-loss spell ends at its drawn date (HIGH -> MODERATE, the scar)
-- income_scar_ended: the scar fades about five years later (MODERATE -> LOW)
+- income_scar_ended: a reduced-income spell ends on its date (MODERATE -> LOW): five years after
+  re-employment or a separation, 52 weeks after a birth
 - income_recovery: the annual coin out of HIGH, now only for illness and the opening stock
 - new_baby: economic life event (income_stress LOW -> MODERATE)
-- retirement_starts: economic life event (income_stress LOW -> MODERATE)
+- retirement_starts: leaves income_stress alone (a level change, not a strain; see below)
 - illness: economic life event (income_stress -> HIGH, shares income_recovery's own
   HIGH->LOW transition -- W2_5_life_event_stream, 2026-07-13)
 - divorce: economic life event (income_stress LOW -> MODERATE -- W2_5_life_event_stream,
@@ -219,6 +220,21 @@ _DAYS_PER_MONTH = 365.25 / 12
 # error runs against the thesis (F11). GAP: the year-by-year UK path, in a full text not yet read.
 _INCOME_SCAR_YEARS = 5
 
+# Every route into MODERATE ends on a date. Until 2026-11-30 only the job-loss scar did, and MODERATE
+# rose every year in every build era (finding WORKER_FINDING_THE_WORLDS_MODERATE_STRESS_HAS_NO_EXIT_
+# SO_STRESS_DRIFTS_FROM_8_TO_20_PERCENT_2026-10-16.md). Evidence:
+# docs/market_research/moderate_income_stress_duration_after_birth_separation_retirement_2026-11-30.md.
+# A separation: a separating woman's household income is ~38% down in the split year, ~22% at year
+# 3, 10-18% at year 5+ (Fisher & Low 2016; Jenkins 2008); men's is not reduced on average. EVIDENCE
+# RANGE 3 years (low-income third) to never (high-income third); 5 matches the job-loss scar's
+# fade to ~10%.
+_SEPARATION_SCAR_YEARS = 5
+# A birth: no published years-since-birth household path (GAP), and the one UK household estimate
+# finds no average effect (Vagni & Breen 2021, abstract only). The strain carried is the leave: 52
+# weeks of statutory maternity leave, 39 of them paid. EVIDENCE RANGE 39-52 weeks; the top errs
+# towards more strain (F11).
+_BIRTH_STRAIN_DAYS = 52 * 7
+
 # New baby: UK crude birth rate 10.7 per 1,000 POPULATION (all ages, so every person in the home
 # counts toward it -- that is what makes the book's total births match the published rate).
 # Source: ONS Birth Summary Tables
@@ -336,7 +352,7 @@ _LIFE_EVENT_SUBSTREAMS: tuple[str, ...] = (
     "reemployed",
 )
 
-# Emitted, and draws nothing: its date is the spell's end plus the scar.
+# Emitted, and draws nothing: its date is the start of the reduced-income spell plus its length.
 _DRAW_FREE_EVENTS: frozenset[str] = frozenset({"income_scar_ended"})
 
 
@@ -625,8 +641,7 @@ def generate_life_events(
                 scar_end = spell_end + timedelta(days=round(_INCOME_SCAR_YEARS * 365.25))
                 year_floor, spell_end = spell_end + timedelta(days=1), None
             elif scar_end is not None and scar_end.year == year:
-                # A retirement during the scar keeps the home on reduced income.
-                if not is_retired and income_stress == IncomeStress.MODERATE:
+                if income_stress == IncomeStress.MODERATE:
                     events.append(LifeEvent(
                         customer_id=household.customer_id,
                         event_date=scar_end.isoformat(),
@@ -638,6 +653,7 @@ def generate_life_events(
 
             first_demographic = len(events)
             spell_days: int | None = None
+            strain: tuple[str, int] | None = None
             # Job loss (only when not already in high stress)
             if income_stress != IncomeStress.HIGH:
                 _s = sub["job_loss"]
@@ -675,6 +691,7 @@ def generate_life_events(
                         payload={},
                     ))
                     income_stress = IncomeStress.MODERATE
+                    strain = ("new_baby", _BIRTH_STRAIN_DAYS)
 
             # Retirement (era-calibrated, only fires once)
             if not is_retired:
@@ -687,9 +704,9 @@ def generate_life_events(
                         event_type="retirement_starts",
                         payload={},
                     ))
+                    # Retirees report LESS financial difficulty than any working-age group (FCA
+                    # FLS 2024: 13% low resilience against 24% of adults), so it is not a strain.
                     is_retired = True
-                    if income_stress == IncomeStress.LOW:
-                        income_stress = IncomeStress.MODERATE
 
             # Illness (serious/long-term; only when not already in high stress --
             # shares job_loss's own HIGH-stress gate and income_recovery's own
@@ -706,6 +723,7 @@ def generate_life_events(
                     ))
                     income_stress = IncomeStress.HIGH
                     scar_end = None
+                    strain = None
 
             # Divorce (only when stable income, same gate as new_baby/retirement)
             if income_stress == IncomeStress.LOW:
@@ -718,10 +736,19 @@ def generate_life_events(
                         payload={},
                     ))
                     income_stress = IncomeStress.MODERATE
+                    strain = ("divorce", round(_SEPARATION_SCAR_YEARS * 365.25))
 
             events[first_demographic:] = _dated_in_gate_order(
                 events[first_demographic:], year, year_floor,
             )
+            if strain is not None:
+                # Dated from the event's re-dated day; never inside its own year, whose gates
+                # have already read the state.
+                began = next(
+                    date.fromisoformat(e.event_date) for e in events[first_demographic:]
+                    if e.event_type == strain[0]
+                )
+                scar_end = max(began + timedelta(days=strain[1]), date(year + 1, 1, 1))
             if spell_days is not None:
                 job_loss_on = next(
                     date.fromisoformat(e.event_date) for e in events[first_demographic:]
@@ -899,8 +926,7 @@ def apply_events(household: Household, events: list[LifeEvent]) -> Household:
                 state["income_stress"] = IncomeStress.MODERATE
 
         elif event.event_type == "retirement_starts":
-            if state["income_stress"] == IncomeStress.LOW:
-                state["income_stress"] = IncomeStress.MODERATE
+            pass
 
         elif event.event_type == "illness":
             state["income_stress"] = IncomeStress.HIGH
