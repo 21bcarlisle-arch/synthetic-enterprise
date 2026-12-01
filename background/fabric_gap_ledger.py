@@ -6839,7 +6839,7 @@ def _coverage_caveats(
         f"({premises_without_belief / drawn:.0%} of the population) carry no company "
         f"fabric belief at all — no certificate on the register, and no property "
         f"attribute reaches the company off the simulation's truth object. Both gap "
-        f"figures, both money figures and every verdict below are measured on the "
+        f"figures, both money figures and every verdict on this pair are measured on the "
         f"{measured} that do. The company is WORSE on the excluded premises, not "
         f"absent from them: it declines every one. This figure is therefore NOT "
         f"comparable to a row measured at full belief coverage, and a fall in the "
@@ -6980,7 +6980,7 @@ def _bluntness_caveat(verdict: CompositionVerdict) -> list[str]:
         f"{verdict.panel_mirror_register_ratio_worst_breach:.2e}). The figure is a "
         f"mean weighted by each home's own error, so the worst-certified home carries "
         f"the most of it: read it as a statement about this stock, not about the "
-        f"instrument, and not as a reason the money verdict below is unsafe."
+        f"instrument, and not as a reason the money verdict on this pair is unsafe."
     ]
 
 
@@ -7352,7 +7352,7 @@ def _normaliser_caveat(verdict: CompositionVerdict) -> list[str]:
         f"yardstick moving, leaving "
         f"{verdict.panel_mirror_gap_difference_real:+.4f} that is a real change in "
         f"the register arm's error. "
-        f"The money verdict above is unaffected: it never divides by this baseline."
+        f"The money verdict on this pair is unaffected: it never divides by this baseline."
     ]
 
 

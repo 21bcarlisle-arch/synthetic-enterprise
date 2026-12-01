@@ -444,7 +444,8 @@ def test_the_margins_behind_WORSE_THAN_GUESSING_reach_the_reader(rendered):
             # THE PHRASE, NOT THE BARE NUMBER. Asserting `str(n) in body` passes on any body
             # containing that digit anywhere -- "20" is inside "152.9%" -- so it survived the
             # mutation that reports an unknown sample as 0 and renders "on 0 cases".
-            assert f"on {m['sample_size']} cases" in body
+            # The page renders the count with toLocaleString("en-GB"), so 1040 reads "1,040".
+            assert f"on {m['sample_size']:,} cases" in body
 
     # AND AN UNKNOWN SAMPLE IS NONE, NEVER ZERO. "We do not know how many cases this rests on" and
     # "it rests on no cases" are different sentences, and a producer returning 0 for the first

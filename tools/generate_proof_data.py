@@ -666,6 +666,8 @@ PLAIN_PAIR_NAMES = {
     "PB3_book_growth_as_earned_outcome": "how many customers the supplier wins and loses",
     "W2_2_population_draw": "who the households are",
     "WORLD_recontracting_relationship_start": "when a customer comes up for a new contract",
+    "WORLD_contact_propensity_response":
+        "how likely a customer is to phone or write to the supplier, by the kind of customer they are",
 }
 
 
