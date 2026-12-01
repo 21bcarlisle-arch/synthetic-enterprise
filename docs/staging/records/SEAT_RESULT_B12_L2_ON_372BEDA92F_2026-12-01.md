@@ -111,3 +111,24 @@ The run now returns `term_margin_log`, one row per ended term with `term_ended`'
 Control: `tests/simulation/test_the_run_logs_writer_ones_inputs_per_ended_term.py`. No settled
 figure moves. The map row's unpark condition is now met in code. The grade still needs a book
 produced on a commit that carries the log; no book on disk does yet, so leg 1 stays **ungraded**.
+
+## Addendum, 1 Dec 14:20Z: the grading book is queued
+
+No `run_output_*.json` yet descends from a98c92b46f. The newest default book, 3e91a1c323 (07:52Z),
+predates it. The book the drawn item named, `run_output_6a588a832f_20261120T134224Z.json`, cannot
+grade this either. 6a588a832f does not descend from a98c92b46f, and the file holds no
+`term_margin_log` (grep count 0). The sim-runner has deferred every cycle since 13:12Z on the memory
+budget. The D48 pair is running, and two queued jobs come behind it.
+
+So one default book is queued at b28fff8358, behind those jobs. The unit is
+`longjob-b12-default-book-b28fff8358`, from the worktree `/var/tmp/se-b12book/wt`. It awaits
+`/var/tmp/se-elecprebound/readout.json` and writes
+`/var/tmp/se-b12book/run_output_b28fff8358_b12.json`. If the sim-runner publishes a descendant book
+first, the grade takes whichever book arrives first.
+
+The grade is fixed now, before the book exists. Take the fixed electricity rows of
+`term_margin_log` with `admitted` true. Compute `standing_charge_cost / volume_mwh` per term, scaled
+to 3.1 MWh, and split the terms at 1 Apr 2023 by `term_start`. Print n, the median and the IQR per
+period before any prose. The prediction (a6de6f977c) passes only if the post-April-2023 median falls
+in GBP 34-42/MWh and the pre-2023 median falls in GBP 5-6/MWh. Any other outcome is graded refuted,
+with the measured figure.
