@@ -1160,12 +1160,32 @@ def findings_now() -> dict:
         rows = scan_staging_root(STAGING_DIR)
     except Exception as exc:
         return {"available": False, "why": repr(exc)}
+    # Since the 21 Nov cut-over the item store holds a finding's state and its document stays in
+    # the root. Read by the root alone, the brief counted five done findings and one parked one as
+    # BLOCKING on 1 Dec, and woke the seat on them every three hours.
+    closed = _findings_closed_in_store()
     by_sev: dict[str, list[str]] = {}
+    in_store: dict[str, list[str]] = {}
     for row in rows:
-        by_sev.setdefault(getattr(row, "severity", "UNCLASSIFIED"), []).append(
-            Path(getattr(row, "path", "?")).name)
+        name = Path(getattr(row, "path", "?")).name
+        if name in closed:
+            in_store.setdefault(closed[name], []).append(name)
+            continue
+        by_sev.setdefault(getattr(row, "severity", "UNCLASSIFIED"), []).append(name)
     return {"available": True, "counts": {k: len(v) for k, v in sorted(by_sev.items())},
-            "blocking": by_sev.get("BLOCKING", []), "unclassified": by_sev.get("UNCLASSIFIED", [])}
+            "blocking": by_sev.get("BLOCKING", []), "unclassified": by_sev.get("UNCLASSIFIED", []),
+            "closed_in_store": {k: len(v) for k, v in sorted(in_store.items())}}
+
+
+def _findings_closed_in_store() -> dict[str, str]:
+    """{document name: state} for every finding item the store has done, obsolete or parked.
+    Empty while the staging-findings flag is not `on`, because then the root is still the record."""
+    from background import work_items
+    if work_items.cutover_mode() != "on":
+        return {}
+    return {Path(e).name: i["state"] for i in work_items.stored_items()
+            if i.get("source") == "finding" and i.get("state") in ("done", "obsolete", "parked")
+            for e in i.get("evidence") or []}
 
 
 def live_alarms(staging_dir: Path | None = None) -> dict:
