@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import datetime
 import json
 import os
 import re
@@ -50,7 +51,7 @@ import tempfile
 from pathlib import Path
 
 from background.head_red_baseline import BASELINE_PATH, load_baseline
-from tools.head_census_progress import FIRST_ENV, PROGRESS_ENV
+from tools.head_census_progress import FIRST_ENV, MEMORY_ENV, PROGRESS_ENV
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 
@@ -266,6 +267,40 @@ def parse_progress(text: str) -> dict:
     return {"failures": sorted(n for n, o in outcome.items() if o == "failed"),
             "passed": sum(1 for o in outcome.values() if o == "passed"),
             "reached": sorted(outcome), "crash": crash}
+
+
+def memory_by_directory(text: str) -> dict:
+    """{top-level tests/ dir: {"entry", "peak", "rise"}} in cgroup MB, from the memory stream.
+
+    `entry` is the cgroup's `current` after the module BEFORE the directory began (0 for the
+    first), `peak` the highest `current` read after any of its modules, `rise` = peak - entry: an
+    estimate of what that directory alone adds to a process. The finding of 2026-10-21 is refuted
+    if a directory's `rise` alone exceeds the room beside an arm and a sim-runner cycle.
+    A reading is taken between tests, so a peak inside one test is not seen: `peak` is a floor.
+    """
+    out: dict[str, dict] = {}
+    previous = 0
+    for line in text.splitlines():
+        parts = line.split("\t")
+        if len(parts) != 4:
+            continue
+        try:
+            current = int(parts[3])
+        except ValueError:
+            continue
+        top = "/".join(parts[0].split("/")[:2])
+        row = out.setdefault(top, {"entry": previous, "peak": current})
+        row["peak"] = max(row["peak"], current)
+        previous = current
+    for row in out.values():
+        row["rise"] = row["peak"] - row["entry"]
+    return out
+
+
+def memory_stream_path(root: Path) -> Path:
+    """Outside the throwaway checkout, so it outlives the run; one per UTC day."""
+    return root / "head_census_memory_{}.tsv".format(
+        datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d"))
 
 
 def first_modules() -> list[str]:
@@ -618,6 +653,10 @@ def _run_admitted_suite(subject, env, timeout, observed: dict | None = None) -> 
                                      dir=env.get("TMPDIR") or None)[1])
     env = dict(env)
     env[PROGRESS_ENV] = str(progress)
+    memory = memory_stream_path(Path(env.get("TMPDIR") or tempfile.gettempdir()))
+    with contextlib.suppress(OSError):
+        memory.unlink()
+    env[MEMORY_ENV] = str(memory)
     env[FIRST_ENV] = "\n".join(first_modules())
     try:
         proc = subprocess.run(pytest_argv(), cwd=str(subject), env=env,
@@ -668,6 +707,17 @@ def _run_admitted_suite(subject, env, timeout, observed: dict | None = None) -> 
     finally:
         with contextlib.suppress(OSError):
             progress.unlink()
+        _report_memory(memory)
+
+
+def _report_memory(memory: Path) -> None:
+    by_dir = memory_by_directory(_read(memory))
+    if by_dir:
+        sys.stderr.write("[head-green-census] cgroup MB by directory (entry/peak/rise), stream {}: "
+                         "{}\n".format(memory, "; ".join(
+                             "{} {}/{}/{}".format(d, r["entry"], r["peak"], r["rise"])
+                             for d, r in by_dir.items())))
+        sys.stderr.flush()
 
 
 def _read(path: Path) -> str:

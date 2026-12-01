@@ -68,3 +68,62 @@ def pytest_runtest_logreport(report):
             if report.outcome == "failed":
                 row += "\t" + crash_line(report)
             fh.write(row + "\n")
+
+
+# THE MEMORY STREAM (2026-12-01). The census's cgroup peak (11.5-16.8 GB, Nov) is the one lever it
+# has on the arms it delays, and the seat's finding of 2026-10-21 predicted that splitting the
+# suite into one pytest per top-level `tests/` directory would bring it under ~8.9 GB, because the
+# growth is caches living for the whole process. Refuted if one directory's run alone exceeds it.
+# Testing that by running the suite again costs a whole night of box-hours; recording the unit's
+# own memory after each module costs nothing, and one ordinary night then says which shape it is:
+# a ramp across directories (the split works) or steps inside a few modules (it does not).
+#
+# The reading is the process's own CGROUP, not its RSS: tests start multiprocessing forkservers
+# (30 processes on 10-21), and the cgroup is what systemd's "memory peak" and admission both see.
+MEMORY_ENV = "HEAD_CENSUS_MEMORY"
+_last_module: list = [None, None]  # [module, reading taken after its latest test]
+
+
+def cgroup_memory_mb(root: str = "/sys/fs/cgroup") -> dict | None:
+    """{"anon", "file", "current"} in MB for this process's cgroup v2; None if unreadable."""
+    try:
+        with _OPEN("/proc/self/cgroup") as fh:
+            rel = next(ln.split(":", 2)[2].strip() for ln in fh if ln.startswith("0::"))
+        base = root + rel
+        stat = {}
+        with _OPEN(base + "/memory.stat") as fh:
+            for ln in fh:
+                key, _, value = ln.partition(" ")
+                if key in ("anon", "file"):
+                    stat[key] = int(value) // (1024 * 1024)
+        with _OPEN(base + "/memory.current") as fh:
+            stat["current"] = int(fh.read().strip()) // (1024 * 1024)
+    except (OSError, StopIteration, ValueError, IndexError):
+        return None
+    return stat if {"anon", "file"} <= set(stat) else None
+
+
+def _flush_module(path: str) -> None:
+    module, reading = _last_module
+    if module is None or reading is None:
+        return
+    with _OPEN(path, "a") as fh:
+        fh.write("{}\t{}\t{}\t{}\n".format(module, reading["anon"], reading["file"],
+                                           reading["current"]))
+
+
+def pytest_runtest_logfinish(nodeid, location):
+    path = os.environ.get(MEMORY_ENV)
+    if not path:
+        return
+    module = nodeid.split("::", 1)[0]
+    if module != _last_module[0]:
+        _flush_module(path)
+    _last_module[:] = [module, cgroup_memory_mb()]
+
+
+def pytest_sessionfinish(session, exitstatus):
+    path = os.environ.get(MEMORY_ENV)
+    if path:
+        _flush_module(path)
+        _last_module[:] = [None, None]
