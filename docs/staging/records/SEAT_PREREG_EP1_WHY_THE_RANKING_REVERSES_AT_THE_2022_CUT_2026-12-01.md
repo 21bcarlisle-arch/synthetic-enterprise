@@ -125,4 +125,4 @@ ordered it slightly backwards. The pre-crisis rate, which a real supplier also h
 would have ranked it well. The fix that suggests is a rate that a supplier in December 2022 could
 form without hindsight. One option weights or sets aside settled months under the shock, which was
 public knowledge by then. **That is a design choice, so it needs its own pre-registration, with the
-2022 cut as the test and 2020/2023 as controls that must not degrade.** It is handed on, not built
+2022 cut as the test and 2020/2023 as controls that must not degrade.** It is handed on, not built here.
