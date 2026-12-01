@@ -2119,3 +2119,45 @@ Not done, and not D27's to do in this commit. The live `W2_11` ledger row is `su
 live run stamps (`measured_resolution_floor_days`, 310 → 4) reaches the door only when that row is
 re-measured and landed. No level moved here. The note tenant for this atom is 32.7k of a 32,768 B
 ceiling, so this record lives here and not on the map row.
+
+## 31. The UNBLOCK read — 2026-12-01 (worker tick): L0 → L1, and why not L2
+
+The park's condition was "the live W2_11 row's `run_git_commit` descends from 913e69958 — then read
+its caveat and promote". It does: the row was written at 204b68cca (run of 26 Nov), and
+`git merge-base --is-ancestor 913e69958 204b68cca` holds. Read at HEAD 9ccb615e6c, the caveat says
+two things:
+
+- **What reached the door, as §30.6 said it would.** The published floor reads 4d ("no readable
+  difference for any memory error smaller than 4d of forgetting"), against 310d before the flip. The
+  offline instrument's exit criteria still hold at HEAD: `…is_inside_its_own_book`,
+  `…is_the_organs_own` and the recency node are 3 passed (54 s).
+- **What did not.** The live row is still SATURATED: "316 observed failure events, oldest 688d
+  before `as_of`, against a company window of 6000d … with 5312d of headroom". The live triad
+  builds its company with its own `_RUN_SPANNING_WINDOW_DAYS = 6000`
+  (`background/live_payment_triad.py:175`), not the organ's 90. So the belief figures on the
+  published door are still the never-forgets company's figures, and the caveat says so in plain
+  words. §4 left the live path a refusal on purpose ("the live path is such a caller"), so the
+  published `recency_contribution` is `None` there. Even a measured one would not reach the reader:
+  the component lift selects by the `_caveat` suffix (component-lift DISCOVER note).
+
+**Level.** L1 ("BUILT in any form") is earned: the reshape is in the tree and its controls are
+green. L2 ("passed … VERIFY") is not. The VERIFY reading on the live artefact shows the defect this
+atom names, still published (truthfully labelled). F11: erring against our own thesis is the safe
+direction.
+
+**One measured fact makes the live step cheap.** Nothing in a run acts on `arrears_risk_belief`.
+Its only reader outside the consumer is the scorer (`tools/couple_w2_11_d5.py`, `score_triad`'s
+`snapshot.arrears_risk_belief`). The window is read only inside `_arrears_risk_belief`, at read
+time (`company/billing/payment_observation_consumer.py` ~1969). So the never-forgets reading on the
+live book needs no second company and no second run. It is the same consumer read at a second
+window. The live triad's whole-run basis can then be kept as the never-forgets reference, with the
+scored company at the organ's default.
+
+**The step to L2, named.** (1) `LivePaymentTriad` scores at `organ_default_failure_window_days()`
+and re-reads the same consumer at the run-spanning window as the never-forgets reference. (2) Both
+belief dimensions publish `recency_contribution` from that subtraction, so the live path stops
+refusing. (3) The lift carries it to the published entry. (4) A run re-takes the W2_11 row, and the
+caveat's non-saturated branch is what the door shows. Prediction, filed before any of it is built:
+the live `belief` figure moves by more than the offline +0.006–0.019, because the live book's
+failures span 40–688d against a 90d window, so far more events change side than on the 3-period
+offline book. Direction: up (a forgetting company under-calls severity).

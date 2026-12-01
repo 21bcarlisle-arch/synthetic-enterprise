@@ -212,9 +212,9 @@
   lane: D_billing_metering
   value_stream: meter_to_cash
   epoch: 3
-  level_current: 0
+  level_current: 1   # 2026-12-01: unblock read (FRAME s31). Reshape built and green; NOT L2 -- the live row (204b68cca, descends from 913e69958) is still SATURATED at the live triad's own 6000d window.
   level_target: 2
-  loop_stage: idle   # PARKED 2026-10-03: the reshape LANDED (913e69958, pass 21: scored at the organ's 90d). L0->L2 waits on the live W2_11 ledger row re-measured at a run containing 913e69958 (last read b17da3db3, pre-flip). UNBLOCK: that row's run_git_commit descends from 913e69958 -- then read its caveat and promote.
+  loop_stage: build   # L1->L2 = FRAME s31's named step: LivePaymentTriad scores at the organ's 90d, re-reads the SAME consumer at 6000d as the never-forgets reference (nothing in a run acts on the belief), publishes recency_contribution, and a run re-takes W2_11.
   frame_saturated: true   # 2026-10-03: no FRAME left -- the reshape landed (913e69958). Lane 3 redrew it because the park lived only in loop_stage's comment. Nothing to frame; the UNBLOCK on loop_stage is a run, not a draw.
   dial_inherited: 3
   size: L  # 2026-08-23 XL->L when the last unmeasured item was measured (basis below)
