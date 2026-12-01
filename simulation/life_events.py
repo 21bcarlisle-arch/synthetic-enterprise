@@ -13,7 +13,7 @@ Event types modelled:
 - smart_meter_installed: smart meter fitted (if not already). Not emitted by the
   per-household generator loop below: `smart_meter_installed_event` emits it per
   PREMISE, and the read feed acts on it behind `meter_reads.SMART_METER_EXCHANGE`
-  (default off until the value arms are re-taken).
+  (default on since 2026-12-01, the D48 flip).
 - insulation_upgraded: loft or wall insulation improved (upgrades InsulationLevel)
 - job_loss: economic life event (income_stress -> HIGH), and it draws its own spell
 - reemployed: the job-loss spell ends at its drawn date (HIGH -> MODERATE, the scar)

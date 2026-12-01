@@ -437,9 +437,12 @@ MUST_READ_ARMS = ("register", "ceiling")
 
 # A traditional meter already on supply is exchanged for a smart one at the DESNZ stock's conditional
 # hazard (`life_events.smart_meter_installed_event`; unbilled_energy_and_revenue_assurance.md s.4e).
-# OFF until the per-customer, opex-credit, bad-debt and retention-netting arms are graded: turning it
-# on moves the world digest, so the value arms are re-taken with it.
-SMART_METER_EXCHANGE = False
+# ON since 2026-12-01: the off/on pair at 16a17bbf3 passed both gates (R1 not void, R3 within 0.039)
+# and its one refutation, R8's +1 barred account, traced to a two-way reshuffle among exchanged meters
+# (SEAT_TRACE_THE_D48_FLIP_PAIRS_R8_PLUS_ONE_IS_ELEVEN_ACCOUNTS_2026-12-01.md). Off is a world in
+# which no meter on supply is ever exchanged, which 2016-2025 refutes. Every book before the flip
+# commit is the old digest: a comparison straddling it is not one-variable.
+SMART_METER_EXCHANGE = True
 # The run-level override, so an off/on pair can run at one commit (D48 flip prereg, 2026-11-15, "The
 # arms"). An environment variable and not a constructor argument threaded down one path, because a run
 # builds read feeds in five places (phase 2b's in-loop reads, the DD review, the collection book's stop
@@ -897,7 +900,7 @@ class SimulatedReadFeed:
     def meter_in_force(self, customer_id: str, period_end: str, meter_type: str) -> str:
         """The meter on the wall at `period_end`. The world reads with it, not with what it was told.
 
-        Off (`SMART_METER_EXCHANGE`, the default), or for an account `meter_type_for` never saw, it
+        Off (`SMART_METER_EXCHANGE`; on by default since 2026-12-01), or for an account `meter_type_for` never saw, it
         is the meter type passed in, so every read is byte-identical to the switch's absence.
         """
         exchanged = self._exchanged_on.get(customer_id)

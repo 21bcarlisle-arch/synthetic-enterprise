@@ -202,3 +202,34 @@ pair off**. The prereg's off column is context only, and if the pair's off arm d
 difference is reported and not graded. The R ranges stand as written. R1's 2024 ceiling of 0.45
 (refutation a) and R3's ±0.05 (the control) are read first, and if either fails, nothing else is
 graded.
+
+## 1 Dec: the default flips, and three ranges are recorded as refuted
+
+The pair is graded (`SEAT_GRADE_THE_SMART_METER_EXCHANGE_FLIP_PAIR_FOR_D48_2026-12-01.md`) and its
+one refutation, R8's +1, is explained
+(`SEAT_TRACE_THE_D48_FLIP_PAIRS_R8_PLUS_ONE_IS_ELEVEN_ACCOUNTS_2026-12-01.md`: 6 accounts in, 5 out,
+all exchanged meters, £ barred down). By this file's own rule ("a refutation is explained"), the
+default flips: `simulation/meter_reads.py` `SMART_METER_EXCHANGE = True`.
+
+**Refuted ranges, kept as written and not re-fitted.** Each one missed for the same reason.
+
+| row | range | read | why it missed |
+|---|---|---|---|
+| R1 Δ (elec, 2020 / 2024) | −0.32…−0.16 / −0.53…−0.37 | −0.150 / −0.236 | the pair's off arm already started lower (0.64 traditional in 2024, against 0.79) |
+| R4 (abs error per billed kWh, elec / gas) | Δ −2.6…−1.0 / −2.8…−1.0 pp | −0.75 / −0.93 pp | exchanged accounts bill most of their kWh before the exchange |
+| R7 gas (21BA caps) | 6–22, ×0.23–0.85 | 4 → 4 | n = 4 in both arms, and the fall assumed for the error did not happen |
+
+**The mechanism is tenure selection.** The meters exchanged are the long-tenure traditional ones.
+Over their lifetime they bill 2,274 MWh, at 6.6% error, close to the traditional 6.5%. The
+survivors left in the traditional pool improve from 7.49% to 6.46%. The ranges assumed that a
+shift in the account mix carries through to kWh. It does not.
+
+These conclusions were drawn after the data, so they are post hoc. The next D48 prediction that
+uses the national stock reads it as an account share only.
+
+**Still open, from the trace (F11):** the 6 new bars are faithful only if a real annual review would
+seek those balances. That is the review rule's question, not the exchange's.
+
+**Next in this file's sequence:** the second blind D48 Expert Hour. It reads published figures, so
+it waits for a published run whose producing commit carries the flip.
+

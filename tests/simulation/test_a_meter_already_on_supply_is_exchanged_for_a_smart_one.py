@@ -10,7 +10,6 @@ from __future__ import annotations
 import datetime as dt
 import math
 
-from simulation import meter_reads
 from simulation.life_events import smart_meter_exchange_hazard, smart_meter_installed_event
 from simulation.meter_reads import SimulatedReadFeed, simulate_read
 from simulation.population_draw import _draw_smart_meter
@@ -66,10 +65,12 @@ def _read_types(feed: SimulatedReadFeed, customer: dict) -> list[str]:
             for y in range(2016, 2026) for m in range(1, 13)]
 
 
-def test_the_switch_is_off_by_default_and_reads_are_untouched():
-    """Defect: the exchange acts with the switch off, moving the world digest under the arms."""
-    assert meter_reads.SMART_METER_EXCHANGE is False
-    feed = SimulatedReadFeed()
+def test_with_the_switch_off_reads_are_untouched():
+    """Defect: the exchange acts with the switch off, so an off arm is not the world without it.
+
+    The default has been on since 2026-12-01 (the D48 flip); off stays the pair's control arm.
+    """
+    feed = SimulatedReadFeed(smart_meter_exchange=False)
     for i in range(200):
         cid = f"PROS-2016-{i:05d}"
         customer = _customer(cid, smart=False)

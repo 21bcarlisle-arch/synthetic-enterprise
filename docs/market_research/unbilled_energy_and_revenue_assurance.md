@@ -1589,10 +1589,23 @@ stated belief. It is a belief about an average, not a measured supplier rate.
   reads arrive from a smart meter. That is the observable, the same fact the acquisition stamp
   already rendered, and no future date crosses the wall: the company learns of an exchange only from
   a read taken after it.
-- **Behind a switch, default off.** Turning it on moves every traditional account's reads after its
-  exchange date, which moves the world digest. The per-customer, opex-credit, bad-debt and
-  retention-netting arms are being graded on the current world. So the switch lands off, and turning
-  it on waits for those grades and the value-arms re-take that follows.
+- **Behind a switch, now on by default (2026-12-01).** Turning it on moves every traditional
+  account's reads after its exchange date, which moves the world digest. It landed off while the
+  value arms were graded on the old world. It was flipped on once the off/on pair at `16a17bbf3`
+  had been graded (`SEAT_GRADE_THE_SMART_METER_EXCHANGE_FLIP_PAIR_FOR_D48_2026-12-01.md`):
+  - 103 of 577 electricity accounts are exchanged by 2024.
+  - The estimated share of billed kWh falls by about 10.5 points on both fuels. So the flat
+    estimated share was the book's meters, not its reading.
+  - R8's +1 barred account is a two-way reshuffle among exchanged meters (6 accounts in, 5 out,
+    £ barred down 3.2%). Its trace is
+    `SEAT_TRACE_THE_D48_FLIP_PAIRS_R8_PLUS_ONE_IS_ELEVEN_ACCOUNTS_2026-12-01.md`.
+  - Any book before the flip commit is on the old digest. A comparison that straddles the flip is
+    not a one-variable result.
+- **What the pair taught about this section's own reasoning.** The exchanged accounts are the
+  long-tenure ones. They bill most of their energy before the exchange, so the mix shift moves
+  accounts much more than it moves kWh. Read the national stock share as an account share. It does
+  not predict billed-kWh error. The prereg's R4 (error per billed kWh), R7 gas (21BA caps) and R1's
+  on − off fall assumed that it does. They are recorded as refuted ranges, not re-fitted.
 - **The run-level switch (2026-11-30).** `SE_SMART_METER_EXCHANGE` (`1` on, `0` off, unset the
   module default) is read by every read feed the run builds, so phase 2b's in-loop reads, the DD
   review, the collection book and the published bills live in one world. `tools.run_annual_report
