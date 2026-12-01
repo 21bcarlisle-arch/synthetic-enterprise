@@ -396,7 +396,6 @@ PHASE2B_KEYS_NOT_PUBLISHED: dict[str, str] = {
     "short_first_term_lookbacks": _NO_READER,
     "total_occupier_debt": _NO_READER,
     "total_void_owner_charge": _NO_READER,
-    "weather_refusal_by_customer": _NO_READER,
 }
 
 
@@ -1192,6 +1191,11 @@ def extract_report_data(run_output: dict) -> dict:
         # the code and published neither key.
         "gas_shape_provider_by_customer": phase2b.get("gas_shape_provider_by_customer", {}),
         "gas_shape_refusals": phase2b.get("gas_shape_refusals", []),
+        # FIFTH INSTANCE (1 Dec 2026): which premises the weather store could give no temperature, so
+        # their HDD -- and their gas -- read the 1991-2020 monthly normal. Dropped as "no reader" until
+        # nine gas legs settled the normal's season to 0.1 kWh on 30 Nov and the publish was refused;
+        # this record named them, and the book threw it away.
+        "weather_refusal_by_customer": phase2b.get("weather_refusal_by_customer", {}),
         "enterprise_value_gbp": enterprise_value.get("portfolio", {}).get("enterprise_value_gbp"),
         "enterprise_value_account_count": enterprise_value.get("portfolio", {}).get("account_count"),
         # WHAT THAT COUNT COUNTS, beside it rather than in a note (2026-08-29,

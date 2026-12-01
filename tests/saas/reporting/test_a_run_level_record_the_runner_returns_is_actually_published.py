@@ -38,7 +38,13 @@ RUNNER_MODULE = REPORT_MODULE.parents[2] / "simulation" / "run_phase2b.py"
 #: A run-level record naming which mechanism settled each account, or why one was refused. The
 #: pattern is deliberately about the SHAPE of the name rather than a list of today's keys: a list
 #: would have to be updated by the same person who forgot the whitelist.
-RECORD_PATTERN = re.compile(r"(provider_by_customer|_eligibility|_refusals)$")
+#:
+#: INSTANCE FIVE got past the shape (1 Dec 2026): `weather_refusal_by_customer` -- which premises the
+#: store could give no temperature, so their gas settled on the 1991-2020 normal -- is singular with a
+#: `_by_customer` tail, and was dropped as having no reader. On 30 Nov nine gas legs settled the
+#: normal's exact season, the publish was refused, and a day went on re-deriving what this record
+#: already said.
+RECORD_PATTERN = re.compile(r"(provider_by_customer|refusals?_by_customer|_eligibility|_refusals?)$")
 
 
 def _returned_keys(path: Path) -> set[str]:

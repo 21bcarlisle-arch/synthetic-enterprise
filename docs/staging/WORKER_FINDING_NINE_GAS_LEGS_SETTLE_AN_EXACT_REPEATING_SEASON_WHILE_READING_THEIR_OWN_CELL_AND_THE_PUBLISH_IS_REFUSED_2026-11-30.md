@@ -127,3 +127,47 @@ Three more things kept it out:
 
 All three are fixed in the landing that carries this note. See `docs/design/PUBLISH_DECOUPLING.md`,
 "Amended 30 Nov 2026".
+
+## Desk trace, 1 Dec 2026: the line, the cause, and the record that already named it
+
+**The line.** `sim/weather_hdd.py::hdd_reading`, the final `return` (L227): when the premise's cell
+holds no temperature for the day, it returns `REFERENCE_MONTHLY_HDD[month] / 30.0` with
+`from_normal=True`. `simulation/gas_settlement.py::resi_daily_gas_kwh` turns that HDD into kWh, so a
+fixed AQ times a fixed normal repeats to the 0.1 kWh in every year, under every occupant of the meter.
+
+**It is not N17's missing year-to-year term, and it is not a cache.** The two books for SYN-2016-068g,
+beside its cell's monthly HDD (the store at HEAD, `adopt_book` applied) and the DESNZ normal:
+
+| month | cell HDD | normal HDD | 4456eac706 (03:47, refused) kWh | 372beda92f (13:18) kWh |
+|---|---|---|---|---|
+| 2016-12 | 230.4 | 320.3 | 1,409.5 | 1,020.4 |
+| 2017-12 | 261.0 | 320.3 | 1,409.5 | 1,141.2 |
+| 2017-01 | 281.6 | 328.3 | 1,441.7 | 1,222.4 |
+| 2018-01 | 260.3 | 328.3 | 1,441.7 | 1,138.5 |
+| 2017-02 | 219.7 | 291.9 | 1,169.9 | 967.4 |
+| 2018-02 | 309.3 | 291.9 | 1,169.9 | 1,320.9 |
+
+The refused book follows the normal: identical in each calendar month, and in each its ratio follows the
+normal's. The newer book follows the cell: Feb 2018 rises with the Beast from the East, and Dec 2016
+sits below Dec 2017. The gas path has its year-to-year term, and it is the weather. The cause was the
+store gap traced above (the 03:47 store lacked E242N0055), reaching the normal through L227. **No W2_30
+build is owed by this finding.**
+
+**Why it looked silent: the run named it and the book dropped it.** `run_phase2b` returns
+`weather_refusal_by_customer` (`weather_refusals_for_book`, the premises the store cannot give a
+temperature, with the reason). `saas/reporting/annual_report.py` listed it in
+`PHASE2B_KEYS_NOT_PUBLISHED` as `_NO_READER`, so neither run output carries it. That makes five
+instances of the whitelist silent-drop class. The control written for that class
+(`tests/saas/reporting/test_a_run_level_record_the_runner_returns_is_actually_published.py`) keys on
+the record's name shape, `(provider_by_customer|_eligibility|_refusals)$`, and a singular
+`_refusal_by_customer` slipped past it.
+
+**Fixed in the landing that carries this section.** The pattern is widened to
+`refusals?_by_customer` and `_refusals?`, and it went red on the tree before the fix (1 failed,
+naming `weather_refusal_by_customer` and nothing else). The reducer now forwards the key and its
+`_NO_READER` entry is removed. The next run output names every premise that settled on the normal, with
+its cell.
+
+**Observed, not chased:** this cell's HDD runs well under the DESNZ GB normal (Dec 2016: 230 against
+320). That is plausible for a mild south-western cell, but it has not been measured against that
+region's published HDD here.
