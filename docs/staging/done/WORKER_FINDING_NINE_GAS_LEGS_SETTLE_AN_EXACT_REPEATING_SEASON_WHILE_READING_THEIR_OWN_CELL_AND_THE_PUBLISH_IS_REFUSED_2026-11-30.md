@@ -171,3 +171,12 @@ its cell.
 **Observed, not chased:** this cell's HDD runs well under the DESNZ GB normal (Dec 2016: 230 against
 320). That is plausible for a mild south-western cell, but it has not been measured against that
 region's published HDD here.
+
+## Done, 1 Dec 10:20Z (delivery seat)
+
+The cause is spent. `hdd_reading`'s fallback normal was reached only because the 03:47 store lacked
+cell E242N0055, and the store has that cell now (the 372beda92f book follows the cell). The record
+that should have named it reaches the book from bab2a1e6f. The store item was closed `done`
+(e7d3c1def) at 30 Nov 18:10Z. This file moved to `done/` only now, which is why the brief went on
+counting it as BLOCKING. Still owed, and not by this finding: the south-western cell's HDD against
+that region's published HDD (Observed, above).

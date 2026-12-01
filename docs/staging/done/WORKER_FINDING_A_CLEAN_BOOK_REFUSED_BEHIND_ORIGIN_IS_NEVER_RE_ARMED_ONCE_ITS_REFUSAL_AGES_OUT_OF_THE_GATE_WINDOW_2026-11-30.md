@@ -66,3 +66,20 @@ the anchor15 job has exited, unless a newer run has published first.
   `record_publish_gate_outcome`. The episode closed by `publish_landed` and `failures_since_landed_publish` is 0.
 - **Post-publish reader red** `test_JOIN_the_VAT_charged_is_the_rate_the_LAW_publishes`: the join left the
   catch-up's VAT out of its base. Fixed in 8e01a08eb.
+
+## Done, 1 Dec 10:20Z (delivery seat)
+
+- **Both legs are on origin.** Leg 2 is c924b610e (`_land_publish_commit`'s behind branch returns
+  `BEHIND_ORIGIN`). Leg 1 is `_marker_refusal` in `background/background_worker.py`, the fallback
+  `refused_marker_to_rearm` takes when the gate state no longer names the run. Its control is
+  `test_a_refusal_aged_out_of_the_gate_window_is_read_from_the_markers_own_stamp`. Re-run here:
+  12 passed. The store item has been `done` at 723bbb4cf7 since 02:29Z.
+- **The 3e91a1c323 book (`run_output_3e91a1c323_20261201T075225Z.json`, finished 09:10Z) is not
+  this defect.** Its marker (`done/run_complete_20261201T075225Z.md`) reads `publish-held` at
+  09:10:45Z. This week's figures reached origin at 02:11Z (c8a455f9d), so the weekly content window
+  is closed until Mon 7 Dec 04:00 GMT. If it is still the newest run then, `held_marker_to_offer`
+  offers it once. The JSON being uncommitted is by design: `.gitignore:56` ignores
+  `docs/reports/run_output_*.json`. It was never refused, so there is nothing to re-arm.
+- **Not answered here:** whether any grade queued before 7 Dec needs this book PUBLISHED rather than
+  read from `run_output_latest`. If one does, that is a cadence question for the director, not a
+  publisher defect.
