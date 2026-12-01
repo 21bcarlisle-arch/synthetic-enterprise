@@ -90,3 +90,29 @@ the within-segment, paired LEX(L, I1) minus flat concordance against held-back m
 happens anyway. Re-running these six seeds only for this is one book's worth of box (about 6 × 60–75
 min), and this record does not ask for it. The term should go onto the next run that uses these
 seeds or fresh ones.
+
+## Instrument and re-run, armed 2026-12-01 (before any re-run value exists; nothing above is revised)
+
+**The term** is `tools/seed_family.py::ep1_ranking` (landed `e8aed6d01`). Every member now stamps it.
+Two definitions the text above leaves open are fixed here, before the answer exists:
+
+- **I1 is EP1's rate, not its value.** I1 is `settled_year_margins` on records truncated at
+  `{cut}-12-31`. That is the `annual_margin_gbp` EP1's tenure-expected value multiplies, and it ranks
+  the same as the m_b = B / L_b the legs-then-rate finding graded (within-cutoff Spearman 1.000).
+  "EP1's own three-horizon value" above names the series. It does not name the horizon's GBP figure.
+  An account is scored only if EP1's own snapshot at the cut valued it (`tenure_expected` not None).
+  Any graded account EP1 left blank is counted in `ep1_unvalued`.
+- **The concordance** is paired Harrell's C against realised held-back margin, over same-segment pairs
+  of the B11 backtest's own graded accounts (segment = segment plus fuel). Its variance is a
+  leave-one-account-out jackknife per segment, pair-weighted across segments. The flat twin's margin
+  is one figure per segment, so it scores 0.5 within a segment. The term is therefore EP1's C minus
+  0.5. Because segment includes fuel, L is constant inside a segment. That is P1's stated mechanism,
+  and it is now true by construction.
+
+**The re-run** is unit `longjob-ep1-m7-held-back-e8aed6d01`, driver `/var/tmp/se-ep1m7/drive.sh`. It
+pins a worktree to `e8aed6d01`, then runs seeds 61113–61118 at 40 founders, `all_wins`,
+`value_arm`, in two waves of three, as M7 did, and writes `/var/tmp/se-ep1m7/readout.json`. Its
+`ep1_within_segment` is graded under P1, P2 and the rule above. It starts only after
+`/var/tmp/se-d48-flip/run_output_on.json` exists, so it waits behind D48, and gives up after 36 h.
+These are new books at a newer commit, not the M7 bytes. The B11 term they also stamp is not
+re-graded by this record.
