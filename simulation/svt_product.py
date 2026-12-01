@@ -208,7 +208,7 @@ def _next_cap_period_start(day: date) -> date:
 
 
 def inertia_hazard_for_term(
-    term: dict, *, stint_start: str | None, engagement_level: str,
+    term: dict, *, stint_start: str | None, engagement_level: str, payment_channel: str,
     supplied_until: str | None = None,
 ) -> float:
     """The inertia hazard this term carries, and **0.0 for anything that is not an SVT segment**.
@@ -241,9 +241,14 @@ def inertia_hazard_for_term(
     2026-11-27 capture on a hazard the recorded segment does not reproduce
     (`tools/fit_year_level_anchor.svt_composition_refusal`, which is the control that catches a
     caller forgetting to pass it).
+
+    `payment_channel` is the household's `PaymentChannel` VALUE, the one its renewal gate reads
+    (`household_segments.payment_channel_for_customer`). The drift takes the gate's own
+    normalised factor, so the two routes carry one statement of the gradient, not two (W-A).
     """
     if (term.get("tariff_type") or "") != SVT_TARIFF_TYPE:
         return 0.0
+    from simulation.household_segments import PaymentChannel, engagement_multiplier_for_channel
     segment_start = date.fromisoformat(term["acquisition_date"])
     segment_end = date.fromisoformat(term["term_end"][:10])
     if supplied_until is not None:
@@ -259,6 +264,7 @@ def inertia_hazard_for_term(
         segment_days=segment_days,
         market_switching_multiplier=market_switching_multiplier(segment_start.year),
         engagement_level=engagement_level,
+        payment_channel_factor=engagement_multiplier_for_channel(PaymentChannel(payment_channel)),
     )
 
 

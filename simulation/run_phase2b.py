@@ -4149,10 +4149,15 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
             # call a test can drive, rather than the condition of a 2,000-line loop that needs a
             # decade run to reach. `term` carries its own start and end, so the two are read from
             # the same record the settlement will use.
-            from simulation.household_segments import engagement_level_for_customer
+            from simulation.household_segments import (
+                engagement_level_for_customer,
+                payment_channel_for_customer,
+            )
             _svt_hazard = inertia_hazard_for_term(
                 term, stint_start=_stint_start,
                 engagement_level=engagement_level_for_customer(billing_account).value,
+                # The channel the renewal gate reads, so both exits carry one gradient (W-A).
+                payment_channel=payment_channel_for_customer(billing_account).value,
                 # `term_end_str` is the day supply really ends, after every cut above; `term`'s own
                 # end is the cap period's. Exposure is the days supplied, the same `_segment_days`
                 # this decision records.

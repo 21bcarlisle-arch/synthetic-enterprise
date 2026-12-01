@@ -65,7 +65,11 @@ from simulation.departure_risks import (
     svt_inertia_hazard,
     total_departure_probability,
 )
-from simulation.household_segments import engagement_level_for_customer
+from simulation.household_segments import (
+    engagement_level_for_customer,
+    engagement_multiplier_for_channel,
+    payment_channel_for_customer,
+)
 from simulation.market_switching_propensity import (
     market_departure_rate,
     market_switching_multiplier,
@@ -181,16 +185,21 @@ def svt_composition_refusal(svt_rows: list[dict]) -> str | None:
     particular, and nothing downstream would report it: every row would still be well-formed and
     the fitted table would still print.
     """
-    unanchored = anchored = neither = market_blind = engagement_blind = 0
+    unanchored = anchored = neither = market_blind = engagement_blind = channel_blind = 0
     example = None
     for row in svt_rows:
         engagement = engagement_level_for_customer(row["customer_id"]).value
+        channel = engagement_multiplier_for_channel(payment_channel_for_customer(row["customer_id"]))
         raw = svt_inertia_hazard(
             years_on_svt=row["sim_years_on_svt"],
             segment_days=row["sim_segment_days"],
             market_switching_multiplier=market_switching_multiplier(row["market_year"]),
             engagement_level=engagement,
+            payment_channel_factor=channel,
         )
+        # A capture taken before the drift carried the payment channel (W-A, 2026-12-01)
+        # reproduces with the channel factor divided back out: stale, not a disagreement.
+        channel_blind_raw = raw / channel
         # A capture taken before the drift gained its engagement gradient (2026-10-07) reproduces
         # with the archetype's factor divided back out. Named for the same reason as the
         # market-blind leg below: it is "re-run the capture", not a mechanism disagreement.
@@ -207,6 +216,7 @@ def svt_composition_refusal(svt_rows: list[dict]) -> str | None:
             segment_days=row["sim_segment_days"],
             market_switching_multiplier=svt_inertia_base_multiplier(),
             engagement_level=engagement,
+            payment_channel_factor=1.0,
         ) / svt_inertia_engagement_factor(engagement)
         propensity = row["sim_action_propensity"]
         recorded = row["realized_churn_probability"]
@@ -217,7 +227,9 @@ def svt_composition_refusal(svt_rows: list[dict]) -> str | None:
             anchored += 1
         elif abs(market_blind_raw * propensity - recorded) <= _COMPOSITION_TOLERANCE:
             market_blind += 1
-        elif abs(engagement_blind_raw * propensity - recorded) <= _COMPOSITION_TOLERANCE:
+        elif abs(channel_blind_raw * propensity - recorded) <= _COMPOSITION_TOLERANCE:
+            channel_blind += 1
+        elif abs(engagement_blind_raw / channel * propensity - recorded) <= _COMPOSITION_TOLERANCE:
             engagement_blind += 1
         else:
             neither += 1
@@ -235,6 +247,12 @@ def svt_composition_refusal(svt_rows: list[dict]) -> str | None:
         return (
             f"{engagement_blind} of {total} SVT rows reproduce under an ENGAGEMENT-BLIND hazard -- "
             f"this capture predates the drift's engagement gradient (2026-10-07) and is stale. "
+            f"Re-run `tools/capture_departure_factors.py`; do not fit this table."
+        )
+    if channel_blind:
+        return (
+            f"{channel_blind} of {total} SVT rows reproduce under a CHANNEL-BLIND hazard -- this "
+            f"capture predates the drift's payment-channel factor (W-A, 2026-12-01) and is stale. "
             f"Re-run `tools/capture_departure_factors.py`; do not fit this table."
         )
     if anchored:

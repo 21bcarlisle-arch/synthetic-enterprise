@@ -269,8 +269,18 @@ def svt_inertia_hazard(
     segment_days: float,
     market_switching_multiplier: float,
     engagement_level: str,
+    payment_channel_factor: float,
 ) -> float:
     """The drift off a standard variable tariff, over ONE cap period of `segment_days`.
+
+    `payment_channel_factor` IS THE SAME CIM w6 FACTOR THE RENEWAL GATE USES (W-A, 2026-12-01):
+    pass `household_segments.engagement_multiplier_for_channel(channel)`, normalised over the
+    drawn population's channel mix. Until now the gradient reached only the fixed-term end, while
+    this route carries ~3/4 of switching, so the book's drawn prepayment:DD ratio was 0.88 against
+    a published 0.55. The rules behind it (objections, the DAP) apply on every exit route. Taken
+    as a number rather than a channel so this module does not import the population draw.
+    Required, like the two terms above, for the same reason.
+    Design: `docs/market_research/switching_gradient_by_tariff_and_payment_what_the_record_can_grade.md` §2.
 
     C1b. Returns 0.0 for an account that is not on SVT -- the caller signals that by passing
     `segment_days <= 0`, which is what a fixed-term account's renewal point has: no cap period
@@ -337,6 +347,7 @@ def svt_inertia_hazard(
     # REQUIRED, like the market term and for the same reason: a default would keep every caller on
     # the engagement-blind drift while the signature advertised a gradient.
     annual *= svt_inertia_engagement_factor(engagement_level)
+    annual *= payment_channel_factor
     # A rate cannot be negative and cannot reach 1.0 without making `-log(1 - h)` infinite. The
     # published multiplier is positive in every year the record covers, so this guards a caller
     # passing a value the record never produced, not the record itself.

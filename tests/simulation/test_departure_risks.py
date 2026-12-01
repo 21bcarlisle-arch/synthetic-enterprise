@@ -377,7 +377,7 @@ def test_the_annual_anchor_recomposes_from_the_segment_hazard():
                              (SVT_INERTIA_ANNUAL_LONG_STAYER * _ENG_FACTOR, SVT_LONG_STAYER_YEARS)):
         survival_ = 1.0
         for days in year:
-            survival_ *= 1.0 - svt_inertia_hazard(engagement_level=_ENG, years_on_svt=years_on, segment_days=days,
+            survival_ *= 1.0 - svt_inertia_hazard(engagement_level=_ENG, payment_channel_factor=1.0, years_on_svt=years_on, segment_days=days,
             market_switching_multiplier=svt_inertia_base_multiplier())
         assert abs((1.0 - survival_) - annual) < 5e-4, (
             f"four cap quarters recompose to {1 - survival_:.5f}, not the published {annual}")
@@ -389,9 +389,9 @@ def test_the_annual_anchor_recomposes_from_the_segment_hazard():
 def test_a_partial_opening_segment_is_charged_for_its_own_length():
     """DEFECT: a flat per-quarter rate. A household arriving mid-quarter gets a 47-day segment;
     charging it a full quarter's hazard over-bills the one segment every SVT account has."""
-    short = svt_inertia_hazard(engagement_level=_ENG, years_on_svt=0.0, segment_days=47,
+    short = svt_inertia_hazard(engagement_level=_ENG, payment_channel_factor=1.0, years_on_svt=0.0, segment_days=47,
             market_switching_multiplier=svt_inertia_base_multiplier())
-    full = svt_inertia_hazard(engagement_level=_ENG, years_on_svt=0.0, segment_days=92,
+    full = svt_inertia_hazard(engagement_level=_ENG, payment_channel_factor=1.0, years_on_svt=0.0, segment_days=92,
             market_switching_multiplier=svt_inertia_base_multiplier())
     assert short < full
     assert abs(short / full - 47 / 92) < 0.02, "not proportional to elapsed time at these rates"
@@ -400,12 +400,12 @@ def test_a_partial_opening_segment_is_charged_for_its_own_length():
 def test_a_long_stayer_drifts_less_than_a_recent_arrival():
     """The published split (5-10% at 3+ years, 15-20% under 3) is the one piece of genuine
     per-household structure this anchor carries. Collapsing it to one rate loses it."""
-    recent = svt_inertia_hazard(engagement_level=_ENG, years_on_svt=1.0, segment_days=91,
+    recent = svt_inertia_hazard(engagement_level=_ENG, payment_channel_factor=1.0, years_on_svt=1.0, segment_days=91,
             market_switching_multiplier=svt_inertia_base_multiplier())
-    settled = svt_inertia_hazard(engagement_level=_ENG, years_on_svt=SVT_LONG_STAYER_YEARS, segment_days=91,
+    settled = svt_inertia_hazard(engagement_level=_ENG, payment_channel_factor=1.0, years_on_svt=SVT_LONG_STAYER_YEARS, segment_days=91,
             market_switching_multiplier=svt_inertia_base_multiplier())
     assert settled < recent
-    assert svt_inertia_hazard(engagement_level=_ENG, years_on_svt=SVT_LONG_STAYER_YEARS - 0.01, segment_days=91,
+    assert svt_inertia_hazard(engagement_level=_ENG, payment_channel_factor=1.0, years_on_svt=SVT_LONG_STAYER_YEARS - 0.01, segment_days=91,
             market_switching_multiplier=svt_inertia_base_multiplier()) == recent
 
 
@@ -414,7 +414,7 @@ def test_an_account_not_on_svt_carries_no_inertia_hazard():
     signals that with `segment_days <= 0` and must get exactly zero -- never a small default that
     would put an SVT cause on a household that has never been on SVT."""
     for days in (0, -1, -91):
-        assert svt_inertia_hazard(engagement_level=_ENG, years_on_svt=0.0, segment_days=days,
+        assert svt_inertia_hazard(engagement_level=_ENG, payment_channel_factor=1.0, years_on_svt=0.0, segment_days=days,
             market_switching_multiplier=svt_inertia_base_multiplier()) == 0.0
 
 
@@ -431,9 +431,9 @@ def test_the_market_term_reaches_the_hazard_and_is_not_merely_in_the_signature()
     domestic switching rate is 23.00% in 2020 and 4.30% in 2022, a 5.3x swing; the hazard must
     carry it.
     """
-    peak = svt_inertia_hazard(engagement_level=_ENG, years_on_svt=0.0, segment_days=91,
+    peak = svt_inertia_hazard(engagement_level=_ENG, payment_channel_factor=1.0, years_on_svt=0.0, segment_days=91,
                               market_switching_multiplier=market_switching_multiplier(2020))
-    trough = svt_inertia_hazard(engagement_level=_ENG, years_on_svt=0.0, segment_days=91,
+    trough = svt_inertia_hazard(engagement_level=_ENG, payment_channel_factor=1.0, years_on_svt=0.0, segment_days=91,
                                 market_switching_multiplier=market_switching_multiplier(2022))
     assert trough < peak, "the market term does not reach the hazard at all"
     assert peak / trough > 4.0, (
@@ -465,6 +465,7 @@ def test_the_published_rate_is_unchanged_inside_its_own_inference_window():
             for days in year:
                 survival_ *= 1.0 - svt_inertia_hazard(
                     engagement_level=_ENG,
+                    payment_channel_factor=1.0,
                     years_on_svt=years_on, segment_days=days,
                     market_switching_multiplier=market_switching_multiplier(y))
             realised = 1.0 - survival_
@@ -515,6 +516,7 @@ def test_the_least_engaged_drift_off_the_default_at_the_sourced_ratio_of_the_oth
                 years_on_svt=years_on, segment_days=365.25,
                 market_switching_multiplier=market_switching_multiplier(2017),
                 engagement_level=level,
+                payment_channel_factor=1.0,
             )
             for level in ("active", "passive", "disengaged")
         }
@@ -649,7 +651,7 @@ def test_the_level_anchor_scales_the_response_risks_and_never_the_svt_route():
                              (SVT_INERTIA_ANNUAL_LONG_STAYER * _ENG_FACTOR, SVT_LONG_STAYER_YEARS)):
         survival_ = 1.0
         for days in (90, 91, 92, 92):
-            hazard = svt_inertia_hazard(engagement_level=_ENG, years_on_svt=years_on, segment_days=days,
+            hazard = svt_inertia_hazard(engagement_level=_ENG, payment_channel_factor=1.0, years_on_svt=years_on, segment_days=days,
             market_switching_multiplier=svt_inertia_base_multiplier())
             survival_ *= 1.0 - _risks(
                 level_anchor=hi, svt_inertia=hazard, action_propensity=1.0

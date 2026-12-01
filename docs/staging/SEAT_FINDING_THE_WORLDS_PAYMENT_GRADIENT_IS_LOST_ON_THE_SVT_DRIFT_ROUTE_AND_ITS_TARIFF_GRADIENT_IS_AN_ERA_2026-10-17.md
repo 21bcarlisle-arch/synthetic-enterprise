@@ -153,6 +153,19 @@ where nothing on file says what the real split was.
 - Budget: the value-arms retake that any world-digest change costs (an anchor refit reds about 25
   value-arms controls).
 
+**BUILT 2026-12-01.** `svt_inertia_hazard` takes a required `payment_channel_factor`, and
+`inertia_hazard_for_term` takes a required `payment_channel`. Both are passed the gate's own
+`engagement_multiplier_for_channel(payment_channel_for_customer(...))` in the run loop and in
+`coin_drawn_decision_set`. `fit_year_level_anchor.svt_composition_refusal` names a capture taken
+before this change as CHANNEL-BLIND and stale. **Static read, NOT the grade.** On the newest
+committed SVT capture (`qep_e_corrected_record_fourth_pass_anchor`, 1,548 rows), the recorded
+drift probabilities are rescaled by the factor with no feedback through the run. The SVT route's
+PPM:DD goes from 0.93 to 0.515, SC:DD goes from 1.16 to 1.18, and total drift moves +0.15%. Mixed
+with the fixed-end route's 0.50, that puts the whole-book drawn ratio near **0.51**, just inside
+the filed band's floor of 0.50. The knowledge page's design choice 4 names the floor as the
+double-count suspect. The prediction above stands unchanged. It is graded on a fresh run, which
+this build did not make.
+
 **W-B. Active off the default: convert or shop. Named, with no proposal yet.**
 
 - An active household at an SVT anniversary converts to our fix with certainty.
