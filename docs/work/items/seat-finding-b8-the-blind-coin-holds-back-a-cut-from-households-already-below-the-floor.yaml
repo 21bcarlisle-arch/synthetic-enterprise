@@ -1,0 +1,27 @@
+id: seat-finding-b8-the-blind-coin-holds-back-a-cut-from-households-already-below-the-floor
+title: B8's blind coin can hold back a retention cut from a household already below
+  the floor, and nothing exempts observed payment difficulty
+lane: supplier
+kind: correctness
+affects: null
+class: standard
+severity: LATENT
+source: finding
+evidence:
+- docs/staging/SEAT_FINDING_B8_THE_BLIND_COIN_HOLDS_BACK_A_CUT_FROM_HOUSEHOLDS_ALREADY_BELOW_THE_FLOOR_2026-12-01.md
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: B8_discovered_price_sensitivity_holdout
+blocked_by: []
+occurrences: 1
+state: open
+opened_at: '2026-12-01T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked: null
+obsolete: null
+finding_lane: B_commercial
