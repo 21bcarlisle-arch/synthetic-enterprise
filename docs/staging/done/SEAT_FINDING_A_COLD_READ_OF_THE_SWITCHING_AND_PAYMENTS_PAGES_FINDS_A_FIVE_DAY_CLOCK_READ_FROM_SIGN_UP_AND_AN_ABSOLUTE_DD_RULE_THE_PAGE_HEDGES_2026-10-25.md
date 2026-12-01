@@ -143,3 +143,39 @@ rises.
   them otherwise (`payment_observation_consumer` reads only 0 and a terminal set).
 - **20, closed.** The page says no published run carries the rule yet (last run 19 Oct 2026).
 - Still open: 2, 3, 4, 7, 8, 19, 21 and the low items.
+
+## The rest actioned (delivery seat, 1 Dec 2026)
+
+Re-read on the current pages first; their records are in `site/data/knowledge_topics.json`.
+
+- **20, stale and corrected.** "No published run carries this rule yet" had stopped being true.
+  `43ef01107` is an ancestor of every run published since, and `debt_objection_active()` is on
+  unless `SE_DEBT_OBJECTION=0`. The page now says the runs published after 25 Oct carry the rule
+  and the ones before did not.
+- **2, closed.** The subtitle, the headline and the index card now say four grounds, almost always
+  debt in practice.
+- **3, closed.** The page says an objected switch fails for good: a blocked household is asked again
+  only at its next renewal, where the record has a repay-and-switch route (Ofgem 2016). No switch
+  fails for any other reason. It says "can pay and switch", not "usually": nothing read says how often.
+- **4, closed.** The £200 per fuel is named as this company's own threshold, the top of the informal
+  range, with no licence minimum.
+- **7, closed.** 18 July 2022 is named as the model's cut, not a rule's: the save rides CSS's
+  Invitation to Intervene. Pre-CSS losers also had notice, and SLC 22B allowed end-of-term retention
+  deals from April 2022, so earlier saves are not modelled rather than forbidden. The confusing
+  expected-shape bullet is now only the annulment rule.
+- **8, closed.** The 170k/430k are switch attempts by indebted households in a typical 2013-15 year,
+  at the suppliers with comparable data, both fuels together (Ofgem gives no split by fuel).
+- **10, closed.** The 3-4 points are DESNZ's Sep 2020 to Sep 2025 move. The 2017-18 figures are other
+  releases and another window, and the page now says so.
+- **12, 13, closed.** £57/£160/£19 are per dual-fuel customer a year. £80/£11 are standard credit
+  and DD in 2017-18 terms, now broken out (working capital, bad debt and administration). The £135 is
+  a secondary source's figure for the whole premium, which is not the £103 debt-allowance gap; the two
+  are not reconciled here. Why prepayment is lowest is not in the decision read, and the page says so.
+- **14, closed, as a stated gap.** The source (GoCardless) does not say whether "1%" is of debits or
+  of failures, and the page now says that instead of choosing.
+- **16, closed.** The gas 0.75 is named as a later DESNZ release than the 73%.
+- **19, 21, carried out.** They are about the shell all 62 Knowledge pages share, not about these two
+  pages: `SEAT_FINDING_EVERY_KNOWLEDGE_PAGE_SAYS_REVIEWED_FOR_ITS_AUTHORS_OWN_CHECK_AND_CITES_SOURCES_A_PUBLIC_READER_CANNOT_OPEN_2026-12-01.md`.
+- **Not touched:** `docs/market_research/switching_mechanics_2026-10-25.md`, which another lane
+  has uncommitted edits in. Its §0 already names the £200 as a design choice, so it does not
+  disagree with the page. The low items 9, 17 and 22 were left as the review graded them.
