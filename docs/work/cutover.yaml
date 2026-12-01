@@ -19,3 +19,8 @@ staging_findings: "on"  # quoted: YAML 1.1 reads a bare on as true
 # from the map on every read and written at their first transition; the map's level says whether the
 # gap is open. Reverse: set this back to shadow.
 maturity_map: "on"  # 1 Dec: the map lanes of the self-refill are retired; see above
+# The knowledge gaps the reading log lists (docs/institutional/reading_log_against_the_gaps.md): each
+# G-heading and each queue bullet is a `knowledge` item, `held` where the log marks it held until its
+# build (work_items.items_from_knowledge_gaps). On since 1 Dec, the same ruling. Nothing drew these
+# before, so there is no old draw to delete. Reverse: set this to off.
+knowledge_gaps: "on"

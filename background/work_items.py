@@ -32,6 +32,14 @@ What this increment is and is not:
   never picked. Atom steps are derived from the map on every read and written only when their
   state first changes: the map's level, not a copy of it, says whether the gap is still open.
 
+* **The third source: the knowledge gaps.** `items_from_knowledge_gaps()` reads the one place the
+  gaps are listed as work, `docs/institutional/reading_log_against_the_gaps.md`: each `### G<n>.`
+  heading and each bullet of its queue ("gaps with no candidates listed yet") is a `knowledge`
+  item. A heading marked `held` is held by the log's own just-in-time rule (read when its build
+  comes up). Behind `knowledge_gaps:` in the cut-over file; derived on each read like the atoms,
+  and a written item whose gap has left the log reads done. Nothing drew these before, so there is
+  no old draw to delete.
+
 Not yet here, and where each goes: the claim (D5) replaces the delivery-lane and seat claim stores
 in the migration that deletes them; the draw-count park needs that claim.
 """
@@ -334,6 +342,69 @@ def _live_atoms() -> list[dict]:
     return maturity_map_store.load_live_atoms()
 
 
+KNOWLEDGE_GAP_LOG = PROJECT_DIR / "docs" / "institutional" / "reading_log_against_the_gaps.md"
+#: The log was set up on the director's two steers of 11 Nov; every gap in it dates from then or later.
+KNOWLEDGE_GAP_OPENED_AT = "2026-11-11T00:00:00+00:00"
+_GAP_HEAD_RE = re.compile(r"(?m)^### (G\d+)\. (.+?) \((depth:[^)]*)\)[ \t]*$")
+_GAP_QUEUE_HEAD = "## The queue: gaps with no candidates listed yet"
+
+
+def _gap_item(item_id: str, title: str, lane: str, evidence: str, held: str | None) -> dict:
+    return {"id": item_id, "title": title, "lane": lane, "kind": "knowledge", "affects": None,
+            "class": "standard", "severity": "RECORDED", "source": "knowledge_gap",
+            "evidence": [evidence], "knowledge_gap": title, "insight": None, "decider": "machine",
+            "director_rank": None, "atom": None, "blocked_by": [], "occurrences": 1,
+            "state": "open", "opened_at": KNOWLEDGE_GAP_OPENED_AT, "chosen_at": None,
+            "closed_at": None, "chosen_by": None, "done_evidence": None, "parked": None,
+            "obsolete": None, "held": held}
+
+
+def items_from_knowledge_gaps(path: Path = KNOWLEDGE_GAP_LOG) -> tuple[list[dict], list[str]]:
+    """One `knowledge` item per gap the reading log lists, and what it refused.
+
+    A `### G<n>.` heading is a gap with candidates listed; its lane is the world, because the log's
+    first-in-line gaps are household responses and world quantities. A queue bullet is a gap with
+    none yet; its lane is the supplier, because the log says they are "GB rules or supplier
+    operations". A log with neither section is REFUSED by name rather than read as no gaps.
+    """
+    if path.suffix != ".md":  # the reader parses markdown headings and bullets, nothing else
+        return [], [f"{path.as_posix()}: not a markdown log"]
+    try:
+        rel = path.relative_to(PROJECT_DIR).as_posix()
+    except ValueError:
+        rel = path.as_posix()
+    text = path.read_text(encoding="utf-8")
+    items: list[dict] = []
+    for m in _GAP_HEAD_RE.finditer(text):
+        gid, title, depth = m.group(1), m.group(2).strip(), m.group(3)
+        held = ("held by the log's just-in-time rule: a gap is read when its build comes up"
+                if re.search(r"\bheld\b", depth) else None)
+        items.append(_gap_item(f"knowledge-{gid.lower()}-{_slug(title)[:60].strip('-')}",
+                               f"{gid}. {title} ({depth.strip()})", "world", f"{rel}#{gid}", held))
+    _, sep, after = text.partition(_GAP_QUEUE_HEAD)
+    section = re.split(r"(?m)^## ", after, maxsplit=1)[0] if sep else ""
+    for bullet in re.split(r"(?m)^- ", section)[1:]:
+        lines = [bullet.splitlines()[0]] + [ln.strip() for ln in bullet.splitlines()[1:]
+                                            if ln.startswith("  ")]
+        body = " ".join(lines).strip()
+        topic = body.split(":", 1)[0]
+        items.append(_gap_item(f"knowledge-queue-{_slug(topic)[:60].strip('-')}",
+                               f"{body} -- state its search question and list its candidates",
+                               "supplier", f"{rel}#the-queue", None))
+    refused = [] if items else [f"{rel}: no `### G<n>.` gap heading and no queue section"]
+    return items, refused
+
+
+def knowledge_gap_items(path: Path = CUTOVER_FILE) -> list[dict] | None:
+    """The reading log's gaps as items whenever their flag is not off, else None."""
+    if cutover_mode(path, "knowledge_gaps") not in ("shadow", "on"):
+        return None
+    items, refused = items_from_knowledge_gaps()
+    if refused:
+        raise ValueError("; ".join(refused))
+    return items
+
+
 def map_atoms(path: Path = CUTOVER_FILE) -> list[dict] | None:
     """The map's live atoms whenever its flag is not off (shadow OR on), else None."""
     return _live_atoms() if cutover_mode(path, "maturity_map") in ("shadow", "on") else None
@@ -351,7 +422,7 @@ def cutover_mode(path: Path = CUTOVER_FILE, source: str = "staging_findings") ->
 
 
 def all_items(staging_root: Path = STAGING_ROOT, items_dir: Path = ITEMS_DIR,
-              atoms: list[dict] | None = None) -> list[dict]:
+              atoms: list[dict] | None = None, gaps: list[dict] | None = None) -> list[dict]:
     """The store as the pick reads it: written items, plus derived ones not yet written. `atoms`
     is the map's live atoms when its flag is on in shadow, else None and no atom step is read.
 
@@ -382,24 +453,32 @@ def all_items(staging_root: Path = STAGING_ROOT, items_dir: Path = ITEMS_DIR,
         seen.add(i["id"])
     if atoms is not None:
         steps = {i["id"]: i for i in items_from_maturity_map(atoms, atom_holds(atoms))[0]}
-        stored = [_refresh_from_map(i, steps) for i in stored]
+        stored = [_refresh_derived(i, steps, "atom_step", "the map shows no level gap")
+                  for i in stored]
         fresh += [i for i in steps.values() if i["id"] not in seen]
+        seen |= set(steps)
+    if gaps is not None:
+        live = {i["id"]: i for i in gaps}
+        stored = [_refresh_derived(i, live, "knowledge_gap", "the gap has left the reading log")
+                  for i in stored]
+        fresh += [i for i in live.values() if i["id"] not in seen]
     return stored + fresh
 
 
-def _refresh_from_map(item: dict, steps: dict[str, dict]) -> dict:
-    """A written atom step takes its title and hold from the map on every read and keeps its
-    state, as a finding does from its document. One whose gap the map no longer shows reads as
-    done, because the level move is the done evidence and nobody else will write it."""
-    if item.get("source") != "atom_step":
+def _refresh_derived(item: dict, live_items: dict[str, dict], source: str, gone: str) -> dict:
+    """A written item of a derived source (map atom steps, knowledge gaps) takes its title and
+    hold from that source on every read and keeps its state, as a finding does from its document.
+    One the source no longer lists reads as done, because leaving the list is the done evidence
+    and nobody else will write it."""
+    if item.get("source") != source:
         return item
-    live = steps.get(item["id"])
+    live = live_items.get(item["id"])
     if live is not None:
         return {**item, "title": live["title"], "held": live["held"],
                 "blocked_by": live["blocked_by"]}
     if item["state"] in ("open", "chosen", "parked"):
         return {**item, "state": "done", "held": None,
-                "done_evidence": f"{item['evidence'][0]}: the map shows no level gap"}
+                "done_evidence": f"{item['evidence'][0]}: {gone}"}
     return item
 
 
@@ -441,9 +520,10 @@ def _find_item(item_id: str, staging_root: Path, items_dir: Path,
     # The pick reads the map's atom steps when that flag is in shadow; a transition that did not
     # could never park or close the step the pick had just drawn (30 Nov: an atom step drawn,
     # gated on other atoms' consumers, and `--park` refused it as "no item").
+    gaps = None
     if atoms is None and items_dir == ITEMS_DIR:
-        atoms = map_atoms()
-    for i in all_items(staging_root, items_dir, atoms):
+        atoms, gaps = map_atoms(), knowledge_gap_items()
+    for i in all_items(staging_root, items_dir, atoms, gaps):
         if i["id"] == item_id:
             return i
     raise KeyError(f"no item {item_id!r} in {items_dir} or derived from {staging_root}")
@@ -502,7 +582,9 @@ def doorbell_clause(items: list[dict], shares: dict[str, float],
     map_on = cutover_mode(source="maturity_map") == "on"
     steps = [i for i in items if map_on and i.get("source") == "atom_step"]
     live_steps = [i for i in steps if i["state"] in ("open", "chosen")]
-    pick = next_item(findings + steps, shares, now=now)
+    gaps_on = cutover_mode(source="knowledge_gaps") == "on"
+    gaps = [i for i in items if gaps_on and i.get("source") == "knowledge_gap"]
+    pick = next_item(findings + steps + gaps, shares, now=now)
     head = (f"open findings (docs/work/items/, the one work system) -- {len(live)} open "
             f"({by_sev['BLOCKING']} BLOCKING, {by_sev['LATENT']} LATENT, "
             f"{by_sev['RECORDED']} RECORDED)")
@@ -510,6 +592,10 @@ def doorbell_clause(items: list[dict], shares: dict[str, float],
         held = sum(bool(i.get("held")) for i in live_steps)
         head += (f"; map atom steps -- {len(live_steps)} open, {held} held by the old draw's "
                  "rules (coupled triad, pass ceiling)")
+    if gaps_on:
+        live_gaps = [i for i in gaps if i["state"] in ("open", "chosen")]
+        head += (f"; knowledge gaps -- {len(live_gaps)} open, "
+                 f"{sum(bool(i.get('held')) for i in live_gaps)} held until their build")
     if pick.item is None:
         return f"{head}; next_item(): {pick.reason}"
     return (f"{head}; next_item() picks {pick.item['id']} -- {pick.item['evidence'][0]} "
@@ -713,7 +799,7 @@ def shadow_record(ladder: str | None, *, log_path: Path | None = None,
     now = now or datetime.now(timezone.utc)
     if atoms is None:
         atoms = map_atoms(cutover_path)
-    items = all_items(staging_root, items_dir, atoms)
+    items = all_items(staging_root, items_dir, atoms, knowledge_gap_items(cutover_path))
     pick = next_item(items, load_shares(priority_path), now=now)
     picked = pick.item or {}
     evidence = picked.get("evidence") or []
@@ -837,7 +923,7 @@ def main(argv: list[str] | None = None) -> int:
         for r in refused:
             print(f"  refused {r}")
         return 0
-    pick = next_item(all_items(atoms=map_atoms()), load_shares())
+    pick = next_item(all_items(atoms=map_atoms(), gaps=knowledge_gap_items()), load_shares())
     print(pick.reason)
     return 0
 

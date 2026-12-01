@@ -243,7 +243,13 @@ The triage now under way is the migration, as the steer says
   transition, as a late finding is. The map's level is the one record of whether the gap is open; a
   written step whose gap has closed reads as done.
 
-Not covered yet: the knowledge row has no source, so it holds no items.
+**The knowledge gaps, the same day.** `knowledge_gaps: on`. The one place the gaps are listed as work
+is `docs/institutional/reading_log_against_the_gaps.md`. Each `### G<n>.` heading and each bullet in
+its queue is a `knowledge` item. A heading the log marks `held` is held by the log's own just-in-time
+rule. On the day there were 13 gaps, 3 of them held. With every source on, all five rows held open,
+pickable items. That is the first half of the ruling's done test. The second half, the draws, is
+pre-registered in
+`docs/staging/records/SEAT_PREREG_ONE_DAYS_DRAWS_AFTER_THE_MAP_CUT_OVER_AGAINST_THE_SHARES_2026-12-01.md`.
 
 ---
 

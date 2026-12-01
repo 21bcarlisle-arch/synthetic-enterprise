@@ -658,8 +658,9 @@ def _work_items_clause() -> str | None:
         if not _the_item_store_governs(STAGING_DIR):
             return None
         atoms = work_items.map_atoms() if _the_map_is_in_the_store() else None
-        return work_items.doorbell_clause(work_items.all_items(STAGING_DIR, atoms=atoms),
-                                          work_items.load_shares())
+        return work_items.doorbell_clause(
+            work_items.all_items(STAGING_DIR, atoms=atoms, gaps=work_items.knowledge_gap_items()),
+            work_items.load_shares())
     except Exception as exc:  # noqa: BLE001
         return (f"ONE WORK SYSTEM ITEMS UNREADABLE ({exc.__class__.__name__}: {exc}): the open "
                 "findings are in docs/work/items/ and could not be listed this cycle; run "
@@ -6652,7 +6653,8 @@ def _is_drained_and_gated() -> bool:
             # The map lanes are retired into the store at cut-over; an item next_item() would
             # pick is the work they used to draw, so rest is not legitimate beside one.
             from background import work_items
-            if work_items.next_item(work_items.all_items(atoms=work_items.map_atoms()),
+            if work_items.next_item(work_items.all_items(atoms=work_items.map_atoms(),
+                                                         gaps=work_items.knowledge_gap_items()),
                                     work_items.load_shares()).item is not None:
                 return False
         # BUILD empty (returned above if not) -> nothing was drawn, so exclude_ids is empty; an

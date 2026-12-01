@@ -503,3 +503,85 @@ def test_the_ladders_map_lanes_draw_nothing_once_the_store_governs_and_draw_whil
     assert any(lane() for lane in lanes)
     monkeypatch.setattr(sup, "_the_map_is_in_the_store", lambda: True)
     assert [lane() for lane in lanes] == [[], [], []]
+
+
+# ---------------------------------------------------------------------------------------------
+# The third source: the knowledge gaps (director ruling 1 Dec: the knowledge row holds items)
+# ---------------------------------------------------------------------------------------------
+
+_GAP_LOG = """# Reading log, part two
+
+## First in line
+
+### G1. Operating-mode shares of home batteries (depth: detailed, held)
+
+text
+
+### G5. Prepayment and self-disconnection (depth: detailed, 19 Nov steer)
+
+text
+
+## The queue: gaps with no candidates listed yet
+
+Intro.
+
+- acquisition and retention economics: whether a retention offer below cost pays for itself; what
+  the standing charge costs to serve
+- what a customer is worth: the discount rate
+
+## Next section
+
+- not a gap
+"""
+
+
+def test_each_listed_gap_is_one_knowledge_item_and_a_held_one_is_never_picked(tmp_path):
+    """Defect named: the knowledge row with no source, so next_item() can never draw it (the
+    third review's finding); a `held` gap drawn against the log's own just-in-time rule; or a bullet
+    from a later section read as a gap. Partition control: an unheld gap IS picked."""
+    log = tmp_path / "gaps.md"
+    log.write_text(_GAP_LOG)
+    items, refused = wi.items_from_knowledge_gaps(log)
+    assert refused == [] and all(wi.validate(i) == [] for i in items)
+    by_id = {i["id"]: i for i in items}
+    assert set(by_id) == {"knowledge-g1-operating-mode-shares-of-home-batteries",
+                          "knowledge-g5-prepayment-and-self-disconnection",
+                          "knowledge-queue-acquisition-and-retention-economics",
+                          "knowledge-queue-what-a-customer-is-worth"}
+    assert {wi.share_row(i) for i in items} == {"knowledge"}
+    assert "standing charge costs to serve" in by_id[
+        "knowledge-queue-acquisition-and-retention-economics"]["title"]
+    assert by_id["knowledge-g1-operating-mode-shares-of-home-batteries"]["held"]
+    assert by_id["knowledge-g5-prepayment-and-self-disconnection"]["held"] is None
+    g1 = [by_id["knowledge-g1-operating-mode-shares-of-home-batteries"]]
+    assert wi.next_item(g1, {"knowledge": 1.0}).item is None
+    assert wi.next_item(items, {"knowledge": 1.0}).item is not None
+    empty = tmp_path / "empty.md"
+    empty.write_text("# nothing here\n")
+    assert wi.items_from_knowledge_gaps(empty) == ([], [f"{empty.as_posix()}: no `### G<n>.` "
+                                                        "gap heading and no queue section"])
+
+
+def test_a_written_gap_reads_done_once_the_log_no_longer_lists_it(tmp_path):
+    """Defect named: a gap item outliving its gap, because a queue bullet leaves the queue when its
+    candidates are listed and nobody writes `--done` for it."""
+    root, items_dir = _staging(tmp_path, {}), tmp_path / "items"
+    log = tmp_path / "gaps.md"
+    log.write_text(_GAP_LOG)
+    gaps = wi.items_from_knowledge_gaps(log)[0]
+    gid = "knowledge-queue-what-a-customer-is-worth"
+    wi.write_item({**{i["id"]: i for i in gaps}[gid], "state": "chosen", "chosen_by": "seat"},
+                  items_dir)
+    assert {i["id"]: i for i in wi.all_items(root, items_dir, gaps=gaps)}[gid]["state"] == "chosen"
+    log.write_text(_GAP_LOG.replace("- what a customer is worth: the discount rate\n", ""))
+    after = {i["id"]: i for i in wi.all_items(root, items_dir,
+                                               gaps=wi.items_from_knowledge_gaps(log)[0])}[gid]
+    assert after["state"] == "done" and "left the reading log" in after["done_evidence"]
+
+
+def test_the_live_reading_log_gives_the_knowledge_row_open_items():
+    """The knowledge row's half of the ruling's done test: the live log yields valid items and at
+    least one that is not held, so the row can be drawn."""
+    items, refused = wi.items_from_knowledge_gaps()
+    assert refused == [] and all(wi.validate(i) == [] for i in items)
+    assert any(i["held"] is None for i in items)
