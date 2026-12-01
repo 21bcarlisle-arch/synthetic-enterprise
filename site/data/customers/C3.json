@@ -14,13 +14,13 @@
   },
   "mprn": null,
   "lifetime_revenue_gbp": 330.67,
-  "lifetime_gross_gbp": 226.35,
-  "lifetime_net_gbp": 41.73,
-  "lifetime_net_after_cts_gbp": -38.28,
+  "lifetime_gross_gbp": 216.45,
+  "lifetime_net_gbp": 31.83,
+  "lifetime_net_after_cts_gbp": -48.17,
   "cost_to_serve_gbp": 80.01,
   "pricing_action": {
     "flag": "NET_NEGATIVE",
-    "recommended_uplift_pct": 11.6
+    "recommended_uplift_pct": 14.6
   },
   "avg_hedge_fraction": 0.8918,
   "clv_gbp": null,
@@ -32,7 +32,7 @@
   "forward_looking_account_id": "C3",
   "commodity_split": {
     "electricity": {
-      "net_gbp": 41.73,
+      "net_gbp": 31.83,
       "revenue_gbp": 330.67
     },
     "gas": null
@@ -41,23 +41,23 @@
     "gas_account_id": "C3g",
     "gas_lifetime_net_gbp": 82.33,
     "gas_lifetime_revenue_gbp": 521.0,
-    "combined_net_gbp": 124.06,
+    "combined_net_gbp": 114.17,
     "combined_revenue_gbp": 851.67
   },
   "annual_pnl": [
     {
       "year": 2016,
       "revenue_gbp": 164.81,
-      "gross_gbp": 113.01,
-      "net_gbp": 22.59,
+      "gross_gbp": 108.1,
+      "net_gbp": 17.67,
       "tariff_min": 96.4,
       "tariff_max": 96.4
     },
     {
       "year": 2017,
       "revenue_gbp": 165.86,
-      "gross_gbp": 113.34,
-      "net_gbp": 19.14,
+      "gross_gbp": 108.35,
+      "net_gbp": 14.16,
       "tariff_min": 96.4,
       "tariff_max": 96.4
     }
@@ -875,7 +875,7 @@
     }
   ],
   "ledger": {
-    "as_of_date": "2025-07-04",
+    "as_of_date": "2025-06-23",
     "entries": [
       {
         "date": "2016-07-20",
@@ -1217,9 +1217,9 @@
       "customer_id": "C3",
       "date": "2017-07-01",
       "event_type": "outcome_churned",
-      "description": "Renewal outcome: CHURNED -- company believed 43% churn risk at decision time, SIM realized probability was 37%.",
-      "company_belief": 0.427,
-      "sim_truth": 0.372,
+      "description": "Renewal outcome: CHURNED -- company believed 44% churn risk at decision time, SIM realized probability was 37%.",
+      "company_belief": 0.44,
+      "sim_truth": 0.373,
       "amount_gbp": null,
       "outcome": "churned",
       "framing_type": null

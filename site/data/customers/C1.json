@@ -14,13 +14,13 @@
   },
   "mprn": null,
   "lifetime_revenue_gbp": 57.32,
-  "lifetime_gross_gbp": 44.04,
-  "lifetime_net_gbp": 19.47,
-  "lifetime_net_after_cts_gbp": -4.62,
+  "lifetime_gross_gbp": 42.79,
+  "lifetime_net_gbp": 18.21,
+  "lifetime_net_after_cts_gbp": -5.87,
   "cost_to_serve_gbp": 24.08,
   "pricing_action": {
     "flag": "NET_NEGATIVE",
-    "recommended_uplift_pct": 8.1
+    "recommended_uplift_pct": 10.2
   },
   "avg_hedge_fraction": 0.8567,
   "clv_gbp": null,
@@ -32,7 +32,7 @@
   "forward_looking_account_id": "C1",
   "commodity_split": {
     "electricity": {
-      "net_gbp": 19.47,
+      "net_gbp": 18.21,
       "revenue_gbp": 57.32
     },
     "gas": null
@@ -41,15 +41,15 @@
     "gas_account_id": "C1g",
     "gas_lifetime_net_gbp": 53.91,
     "gas_lifetime_revenue_gbp": 217.88,
-    "combined_net_gbp": 73.37,
+    "combined_net_gbp": 72.11,
     "combined_revenue_gbp": 275.2
   },
   "annual_pnl": [
     {
       "year": 2016,
       "revenue_gbp": 57.32,
-      "gross_gbp": 44.04,
-      "net_gbp": 19.47,
+      "gross_gbp": 42.79,
+      "net_gbp": 18.21,
       "tariff_min": 87.43,
       "tariff_max": 166.9
     }
@@ -373,7 +373,7 @@
     }
   ],
   "ledger": {
-    "as_of_date": "2025-07-04",
+    "as_of_date": "2025-06-23",
     "entries": [
       {
         "date": "2016-02-05",

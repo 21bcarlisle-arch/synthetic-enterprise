@@ -1,38 +1,38 @@
 {
-  "generated": "2026-11-27T03:09:21Z",
+  "generated": "2026-12-01T01:46:11Z",
   "simulation_window": "2016-2025",
   "portfolio_summary": {
-    "total_revenue_gbp": 3144180.0,
-    "total_gross_gbp": 1807830.0,
-    "total_net_gbp": 702471.0,
-    "total_bad_debt_gbp": 7908.0,
-    "final_treasury_gbp": 952471.0,
-    "enterprise_value_gbp": 262987.0,
-    "cost_to_serve_portfolio_gbp": 452403.0
+    "total_revenue_gbp": 2321897.0,
+    "total_gross_gbp": 1262282.0,
+    "total_net_gbp": 430254.0,
+    "total_bad_debt_gbp": 4756.0,
+    "final_treasury_gbp": 680254.0,
+    "enterprise_value_gbp": 169259.0,
+    "cost_to_serve_portfolio_gbp": 320459.0
   },
   "years": [
     {
       "year": 2016,
-      "revenue_gbp": 150974.0,
-      "gross_gbp": 100034.0,
-      "net_gbp": 32415.0,
-      "bad_debt_gbp": 39.0,
-      "treasury_end_gbp": 352714.0,
-      "active_customers": 743,
-      "policy_cost_gbp": 15212.0,
-      "network_cost_gbp": 32692.0,
+      "revenue_gbp": 100515.0,
+      "gross_gbp": 63866.0,
+      "net_gbp": 17814.0,
+      "bad_debt_gbp": 26.0,
+      "treasury_end_gbp": 307336.0,
+      "active_customers": 441,
+      "policy_cost_gbp": 10603.0,
+      "network_cost_gbp": 22390.0,
       "segment_split": {
         "resi electricity": {
-          "revenue_gbp": 92048.25027769028,
-          "gross_gbp": 62949.00224392941,
-          "capital_gbp": 671.9097278720615,
-          "net_gbp": 14444.100500000053
+          "revenue_gbp": 60959.35121073218,
+          "gross_gbp": 39245.43771226954,
+          "capital_gbp": 453.79770352475634,
+          "net_gbp": 6250.144607000014
         },
         "resi gas": {
-          "revenue_gbp": 55098.351592000785,
-          "gross_gbp": 34575.21155400068,
-          "capital_gbp": 301.813841810007,
-          "net_gbp": 17723.973750999736
+          "revenue_gbp": 35727.94324999929,
+          "gross_gbp": 22111.380678999547,
+          "capital_gbp": 197.51949773000584,
+          "net_gbp": 11316.651626000115
         },
         "SME electricity": {
           "revenue_gbp": 3827.2112544106985,
@@ -43,43 +43,43 @@
       },
       "commodity_split": {
         "electricity": {
-          "revenue_gbp": 95875.46153210266,
-          "wholesale_cost_gbp": 30417.16114316348,
-          "gross_gbp": 65458.30038893918,
-          "capital_gbp": 710.7896191701969,
-          "net_gbp": 14691.226744
+          "revenue_gbp": 64786.56246514353,
+          "wholesale_cost_gbp": 23031.826607865078,
+          "gross_gbp": 41754.73585727845,
+          "capital_gbp": 492.6775948228742,
+          "net_gbp": 6497.270851
         },
         "gas": {
-          "revenue_gbp": 55098.351592,
-          "wholesale_cost_gbp": 20523.140078,
-          "gross_gbp": 34575.211554,
-          "capital_gbp": 301.81384181,
-          "net_gbp": 17723.973751
+          "revenue_gbp": 35727.94325,
+          "wholesale_cost_gbp": 13616.562685,
+          "gross_gbp": 22111.380679,
+          "capital_gbp": 197.51949773,
+          "net_gbp": 11316.651626
         }
       }
     },
     {
       "year": 2017,
-      "revenue_gbp": 313208.0,
-      "gross_gbp": 205515.0,
-      "net_gbp": 74423.0,
-      "bad_debt_gbp": 1913.0,
-      "treasury_end_gbp": 421896.0,
-      "active_customers": 776,
-      "policy_cost_gbp": 33960.0,
-      "network_cost_gbp": 58743.0,
+      "revenue_gbp": 201467.0,
+      "gross_gbp": 127038.0,
+      "net_gbp": 41596.0,
+      "bad_debt_gbp": 286.0,
+      "treasury_end_gbp": 346066.0,
+      "active_customers": 484,
+      "policy_cost_gbp": 22862.0,
+      "network_cost_gbp": 39143.0,
       "segment_split": {
         "resi electricity": {
-          "revenue_gbp": 200281.50222897678,
-          "gross_gbp": 135740.03221067507,
-          "capital_gbp": 1589.8299968670924,
-          "net_gbp": 37482.64631299996
+          "revenue_gbp": 130048.41781582082,
+          "gross_gbp": 83050.50915063542,
+          "capital_gbp": 1065.0191589095123,
+          "net_gbp": 18427.06604800002
         },
         "resi gas": {
-          "revenue_gbp": 112118.28153399742,
-          "gross_gbp": 69271.08737199983,
-          "capital_gbp": 582.9739901300007,
-          "net_gbp": 36954.79776500037
+          "revenue_gbp": 70609.93195999795,
+          "gross_gbp": 43483.47723300027,
+          "capital_gbp": 371.30435162998856,
+          "net_gbp": 23183.24395599994
         },
         "SME electricity": {
           "revenue_gbp": 808.7045514358485,
@@ -90,346 +90,346 @@
       },
       "commodity_split": {
         "electricity": {
-          "revenue_gbp": 201090.20678041875,
-          "wholesale_cost_gbp": 64846.36700744832,
-          "gross_gbp": 136243.83977297044,
-          "capital_gbp": 1598.3536373494692,
-          "net_gbp": 37468.322528
+          "revenue_gbp": 130857.12236725804,
+          "wholesale_cost_gbp": 47302.80565432873,
+          "gross_gbp": 83554.31671292931,
+          "capital_gbp": 1073.5427993920782,
+          "net_gbp": 18412.742263
         },
         "gas": {
-          "revenue_gbp": 112118.281534,
-          "wholesale_cost_gbp": 42847.194293,
-          "gross_gbp": 69271.087372,
-          "capital_gbp": 582.97399013,
-          "net_gbp": 36954.797765
+          "revenue_gbp": 70609.93196,
+          "wholesale_cost_gbp": 27126.455263,
+          "gross_gbp": 43483.477233,
+          "capital_gbp": 371.30435163,
+          "net_gbp": 23183.243956
         }
       }
     },
     {
       "year": 2018,
-      "revenue_gbp": 305705.0,
-      "gross_gbp": 184372.0,
-      "net_gbp": 66437.0,
-      "bad_debt_gbp": 1354.0,
-      "treasury_end_gbp": 502597.0,
-      "active_customers": 655,
-      "policy_cost_gbp": 37415.0,
-      "network_cost_gbp": 47692.0,
+      "revenue_gbp": 203071.0,
+      "gross_gbp": 117414.0,
+      "net_gbp": 37482.0,
+      "bad_debt_gbp": 350.0,
+      "treasury_end_gbp": 395674.0,
+      "active_customers": 413,
+      "policy_cost_gbp": 26352.0,
+      "network_cost_gbp": 33274.0,
       "segment_split": {
-        "resi electricity": {
-          "revenue_gbp": 188180.5324559152,
-          "gross_gbp": 120847.76538594908,
-          "capital_gbp": 1092.8427701366381,
-          "net_gbp": 31425.339715999748
-        },
         "resi gas": {
-          "revenue_gbp": 117524.89040200476,
-          "gross_gbp": 63524.005804001405,
-          "capital_gbp": 702.736782210005,
-          "net_gbp": 35011.402131000104
+          "revenue_gbp": 73451.54183800027,
+          "gross_gbp": 39374.27567100011,
+          "capital_gbp": 443.9834027799686,
+          "net_gbp": 22310.007242000254
+        },
+        "resi electricity": {
+          "revenue_gbp": 129619.53093869769,
+          "gross_gbp": 78039.4086187937,
+          "capital_gbp": 782.0422730177991,
+          "net_gbp": 15171.556177000028
         }
       },
       "commodity_split": {
         "electricity": {
-          "revenue_gbp": 188180.53245591396,
-          "wholesale_cost_gbp": 67332.76706996314,
-          "gross_gbp": 120847.7653859508,
-          "capital_gbp": 1092.8427701366372,
-          "net_gbp": 31425.339716
+          "revenue_gbp": 129619.53093869833,
+          "wholesale_cost_gbp": 51580.12231990577,
+          "gross_gbp": 78039.40861879256,
+          "capital_gbp": 782.0422730178472,
+          "net_gbp": 15171.556177
         },
         "gas": {
-          "revenue_gbp": 117524.890402,
-          "wholesale_cost_gbp": 54000.885064,
-          "gross_gbp": 63524.005804,
-          "capital_gbp": 702.73678221,
-          "net_gbp": 35011.402131
+          "revenue_gbp": 73451.541838,
+          "wholesale_cost_gbp": 34077.266306,
+          "gross_gbp": 39374.275671,
+          "capital_gbp": 443.98340278,
+          "net_gbp": 22310.007242
         }
       }
     },
     {
       "year": 2019,
-      "revenue_gbp": 277406.0,
-      "gross_gbp": 190507.0,
-      "net_gbp": 79255.0,
-      "bad_debt_gbp": 2962.0,
-      "treasury_end_gbp": 572667.0,
-      "active_customers": 598,
-      "policy_cost_gbp": 38037.0,
-      "network_cost_gbp": 42808.0,
+      "revenue_gbp": 189150.0,
+      "gross_gbp": 126174.0,
+      "net_gbp": 47345.0,
+      "bad_debt_gbp": 2954.0,
+      "treasury_end_gbp": 442323.0,
+      "active_customers": 401,
+      "policy_cost_gbp": 27222.0,
+      "network_cost_gbp": 30438.0,
       "segment_split": {
-        "resi electricity": {
-          "revenue_gbp": 180707.91099621996,
-          "gross_gbp": 129675.23896662904,
-          "capital_gbp": 649.970861395962,
-          "net_gbp": 43676.88154100024
-        },
         "resi gas": {
-          "revenue_gbp": 96698.55235599616,
-          "gross_gbp": 60831.43778599965,
-          "capital_gbp": 457.29630480998617,
-          "net_gbp": 35578.02456100024
+          "revenue_gbp": 62357.191649999055,
+          "gross_gbp": 39239.45849800049,
+          "capital_gbp": 298.5110309000235,
+          "net_gbp": 21921.09922000044
+        },
+        "resi electricity": {
+          "revenue_gbp": 126792.85990104344,
+          "gross_gbp": 86934.60643048631,
+          "capital_gbp": 460.6399548160066,
+          "net_gbp": 25424.400185999755
         }
       },
       "commodity_split": {
         "electricity": {
-          "revenue_gbp": 180707.9109962204,
-          "wholesale_cost_gbp": 51032.67202959135,
-          "gross_gbp": 129675.23896662904,
-          "capital_gbp": 649.9708613960202,
-          "net_gbp": 43676.881541
+          "revenue_gbp": 126792.85990104428,
+          "wholesale_cost_gbp": 39858.25347055546,
+          "gross_gbp": 86934.60643048883,
+          "capital_gbp": 460.63995481602655,
+          "net_gbp": 25424.400186
         },
         "gas": {
-          "revenue_gbp": 96698.552356,
-          "wholesale_cost_gbp": 35867.114979,
-          "gross_gbp": 60831.437786,
-          "capital_gbp": 457.29630481,
-          "net_gbp": 35578.024561
+          "revenue_gbp": 62357.19165,
+          "wholesale_cost_gbp": 23117.733319,
+          "gross_gbp": 39239.458498,
+          "capital_gbp": 298.5110309,
+          "net_gbp": 21921.09922
         }
       }
     },
     {
       "year": 2020,
-      "revenue_gbp": 228256.0,
-      "gross_gbp": 175494.0,
-      "net_gbp": 79689.0,
-      "bad_debt_gbp": 172.0,
-      "treasury_end_gbp": 611041.0,
-      "active_customers": 519,
-      "policy_cost_gbp": 35105.0,
-      "network_cost_gbp": 38290.0,
+      "revenue_gbp": 166230.0,
+      "gross_gbp": 125319.0,
+      "net_gbp": 53148.0,
+      "bad_debt_gbp": 116.0,
+      "treasury_end_gbp": 464169.0,
+      "active_customers": 379,
+      "policy_cost_gbp": 26312.0,
+      "network_cost_gbp": 28592.0,
       "segment_split": {
         "resi electricity": {
-          "revenue_gbp": 156577.7206931309,
-          "gross_gbp": 122303.67603975977,
-          "capital_gbp": 620.4729310780501,
-          "net_gbp": 45350.02397799956
+          "revenue_gbp": 115640.47696752995,
+          "gross_gbp": 87614.04619754721,
+          "capital_gbp": 480.25816473791235,
+          "net_gbp": 29049.074283000366
         },
         "resi gas": {
-          "revenue_gbp": 71677.97155599964,
-          "gross_gbp": 53190.59419899957,
-          "capital_gbp": 228.8677994499987,
-          "net_gbp": 34339.101442999185
+          "revenue_gbp": 50589.3660970021,
+          "gross_gbp": 37705.27252599908,
+          "capital_gbp": 160.139842050008,
+          "net_gbp": 24099.132480000197
         }
       },
       "commodity_split": {
         "electricity": {
-          "revenue_gbp": 156577.72069313092,
-          "wholesale_cost_gbp": 34274.04465337153,
-          "gross_gbp": 122303.67603975939,
-          "capital_gbp": 620.4729310781099,
-          "net_gbp": 45350.023978
+          "revenue_gbp": 115640.47696752916,
+          "wholesale_cost_gbp": 28026.430769982646,
+          "gross_gbp": 87614.04619754652,
+          "capital_gbp": 480.258164737936,
+          "net_gbp": 29049.074283
         },
         "gas": {
-          "revenue_gbp": 71677.971556,
-          "wholesale_cost_gbp": 18487.37651,
-          "gross_gbp": 53190.594199,
-          "capital_gbp": 228.86779945,
-          "net_gbp": 34339.101443
+          "revenue_gbp": 50589.366097,
+          "wholesale_cost_gbp": 12884.094108,
+          "gross_gbp": 37705.272526,
+          "capital_gbp": 160.13984205,
+          "net_gbp": 24099.13248
         }
       }
     },
     {
       "year": 2021,
-      "revenue_gbp": 233927.0,
-      "gross_gbp": 128985.0,
-      "net_gbp": 30153.0,
-      "bad_debt_gbp": 146.0,
-      "treasury_end_gbp": 536919.0,
-      "active_customers": 476,
-      "policy_cost_gbp": 35386.0,
-      "network_cost_gbp": 38733.0,
+      "revenue_gbp": 176923.0,
+      "gross_gbp": 92757.0,
+      "net_gbp": 16743.0,
+      "bad_debt_gbp": 141.0,
+      "treasury_end_gbp": 394089.0,
+      "active_customers": 359,
+      "policy_cost_gbp": 27807.0,
+      "network_cost_gbp": 30363.0,
       "segment_split": {
         "resi electricity": {
-          "revenue_gbp": 162068.72073940243,
-          "gross_gbp": 99054.44260087101,
-          "capital_gbp": 1915.889660714184,
-          "net_gbp": 20293.41024600004
+          "revenue_gbp": 124689.81531373534,
+          "gross_gbp": 70934.81387956318,
+          "capital_gbp": 1469.5988274682911,
+          "net_gbp": 9540.564376000048
         },
         "resi gas": {
-          "revenue_gbp": 71858.08673199716,
-          "gross_gbp": 29930.421591000264,
-          "capital_gbp": 667.214111429967,
-          "net_gbp": 9860.027019000445
+          "revenue_gbp": 52233.327061000775,
+          "gross_gbp": 21822.596888000448,
+          "capital_gbp": 484.04860791999783,
+          "net_gbp": 7202.68438899996
         }
       },
       "commodity_split": {
         "electricity": {
-          "revenue_gbp": 162068.72073939964,
-          "wholesale_cost_gbp": 63014.278138528425,
-          "gross_gbp": 99054.44260087122,
-          "capital_gbp": 1915.889660714257,
-          "net_gbp": 20293.410246
+          "revenue_gbp": 124689.81531373569,
+          "wholesale_cost_gbp": 53755.00143417341,
+          "gross_gbp": 70934.81387956228,
+          "capital_gbp": 1469.5988274683136,
+          "net_gbp": 9540.564376
         },
         "gas": {
-          "revenue_gbp": 71858.086732,
-          "wholesale_cost_gbp": 41927.665043,
-          "gross_gbp": 29930.421591,
-          "capital_gbp": 667.21411143,
-          "net_gbp": 9860.027019
+          "revenue_gbp": 52233.327061,
+          "wholesale_cost_gbp": 30410.730002,
+          "gross_gbp": 21822.596888,
+          "capital_gbp": 484.04860792,
+          "net_gbp": 7202.684389
         }
       }
     },
     {
       "year": 2022,
-      "revenue_gbp": 424269.0,
-      "gross_gbp": 56428.0,
-      "net_gbp": -54657.0,
-      "bad_debt_gbp": 323.0,
-      "treasury_end_gbp": 773432.0,
-      "active_customers": 443,
-      "policy_cost_gbp": 33547.0,
-      "network_cost_gbp": 48497.0,
+      "revenue_gbp": 322454.0,
+      "gross_gbp": 25329.0,
+      "net_gbp": -60892.0,
+      "bad_debt_gbp": 55.0,
+      "treasury_end_gbp": 552744.0,
+      "active_customers": 340,
+      "policy_cost_gbp": 26182.0,
+      "network_cost_gbp": 37717.0,
       "segment_split": {
         "resi electricity": {
-          "revenue_gbp": 275728.42149003054,
-          "gross_gbp": 76323.5829955803,
-          "capital_gbp": 2843.10851670979,
-          "net_gbp": -12384.885846000101
+          "revenue_gbp": 212792.1709661429,
+          "gross_gbp": 40209.56222430265,
+          "capital_gbp": 2252.0367130631707,
+          "net_gbp": -29224.475572999418
         },
         "resi gas": {
-          "revenue_gbp": 148541.006712002,
-          "gross_gbp": -19895.525124999214,
-          "capital_gbp": 2419.084154530122,
-          "net_gbp": -42271.88361300125
+          "revenue_gbp": 109661.93595300286,
+          "gross_gbp": -14880.317740999575,
+          "capital_gbp": 1802.8021847100524,
+          "net_gbp": -31667.264470000944
         }
       },
       "commodity_split": {
         "electricity": {
-          "revenue_gbp": 275728.42149003455,
-          "wholesale_cost_gbp": 199404.8384944547,
-          "gross_gbp": 76323.58299557985,
-          "capital_gbp": 2843.1085167098663,
-          "net_gbp": -12384.885846
+          "revenue_gbp": 212792.17096614538,
+          "wholesale_cost_gbp": 172582.60874184256,
+          "gross_gbp": 40209.56222430281,
+          "capital_gbp": 2252.036713063197,
+          "net_gbp": -29224.475573
         },
         "gas": {
-          "revenue_gbp": 148541.006712,
-          "wholesale_cost_gbp": 168436.532002,
-          "gross_gbp": -19895.525125,
-          "capital_gbp": 2419.08415453,
-          "net_gbp": -42271.883613
+          "revenue_gbp": 109661.935953,
+          "wholesale_cost_gbp": 124542.253164,
+          "gross_gbp": -14880.317741,
+          "capital_gbp": 1802.80218471,
+          "net_gbp": -31667.26447
         }
       }
     },
     {
       "year": 2023,
-      "revenue_gbp": 606137.0,
-      "gross_gbp": 378279.0,
-      "net_gbp": 240689.0,
-      "bad_debt_gbp": 176.0,
-      "treasury_end_gbp": 905634.0,
-      "active_customers": 480,
-      "policy_cost_gbp": 40092.0,
-      "network_cost_gbp": 58709.0,
+      "revenue_gbp": 461819.0,
+      "gross_gbp": 275471.0,
+      "net_gbp": 165186.0,
+      "bad_debt_gbp": 320.0,
+      "treasury_end_gbp": 641163.0,
+      "active_customers": 389,
+      "policy_cost_gbp": 31427.0,
+      "network_cost_gbp": 45944.0,
       "segment_split": {
         "resi electricity": {
-          "revenue_gbp": 391890.95093841874,
-          "gross_gbp": 264980.54607114557,
-          "capital_gbp": 4348.883860067651,
-          "net_gbp": 159165.8222659988
+          "revenue_gbp": 300215.6344966855,
+          "gross_gbp": 191294.67292894365,
+          "capital_gbp": 3428.045337686896,
+          "net_gbp": 106696.98103499989
         },
         "resi gas": {
-          "revenue_gbp": 214246.1736810029,
-          "gross_gbp": 113298.5889559959,
-          "capital_gbp": 3223.211507529881,
-          "net_gbp": 81523.27612800119
+          "revenue_gbp": 161603.428125999,
+          "gross_gbp": 84176.42660499168,
+          "capital_gbp": 2443.7986372700734,
+          "net_gbp": 58489.04616099954
         }
       },
       "commodity_split": {
         "electricity": {
-          "revenue_gbp": 391890.95093842223,
-          "wholesale_cost_gbp": 126910.40486727738,
-          "gross_gbp": 264980.54607114487,
-          "capital_gbp": 4348.883860067413,
-          "net_gbp": 159165.822266
+          "revenue_gbp": 300215.6344966854,
+          "wholesale_cost_gbp": 108920.96156774236,
+          "gross_gbp": 191294.67292894307,
+          "capital_gbp": 3428.045337686779,
+          "net_gbp": 106696.981035
         },
         "gas": {
-          "revenue_gbp": 214246.173681,
-          "wholesale_cost_gbp": 100947.584301,
-          "gross_gbp": 113298.588956,
-          "capital_gbp": 3223.21150753,
-          "net_gbp": 81523.276128
+          "revenue_gbp": 161603.428126,
+          "wholesale_cost_gbp": 77427.001367,
+          "gross_gbp": 84176.426605,
+          "capital_gbp": 2443.79863727,
+          "net_gbp": 58489.046161
         }
       }
     },
     {
       "year": 2024,
-      "revenue_gbp": 400751.0,
-      "gross_gbp": 265347.0,
-      "net_gbp": 109815.0,
-      "bad_debt_gbp": 297.0,
-      "treasury_end_gbp": 949689.0,
-      "active_customers": 547,
-      "policy_cost_gbp": 52271.0,
-      "network_cost_gbp": 63835.0,
+      "revenue_gbp": 327816.0,
+      "gross_gbp": 208888.0,
+      "net_gbp": 78698.0,
+      "bad_debt_gbp": 507.0,
+      "treasury_end_gbp": 678470.0,
+      "active_customers": 454,
+      "policy_cost_gbp": 43705.0,
+      "network_cost_gbp": 52714.0,
       "segment_split": {
         "resi electricity": {
-          "revenue_gbp": 267317.9217389037,
-          "gross_gbp": 190746.77119821336,
-          "capital_gbp": 2478.61192205578,
-          "net_gbp": 67556.73197499926
+          "revenue_gbp": 218600.22253646515,
+          "gross_gbp": 148122.8264842275,
+          "capital_gbp": 2126.500575791141,
+          "net_gbp": 44591.48751900011
         },
         "resi gas": {
-          "revenue_gbp": 133433.43046300166,
-          "gross_gbp": 74600.32277599807,
-          "capital_gbp": 2236.49912756001,
-          "net_gbp": 42258.3958049992
+          "revenue_gbp": 109216.07877799793,
+          "gross_gbp": 60765.13815199906,
+          "capital_gbp": 1842.0376271198215,
+          "net_gbp": 34106.095675999684
         }
       },
       "commodity_split": {
         "electricity": {
-          "revenue_gbp": 267317.92173890246,
-          "wholesale_cost_gbp": 76571.15054068858,
-          "gross_gbp": 190746.7711982139,
-          "capital_gbp": 2478.6119220556943,
-          "net_gbp": 67556.731975
+          "revenue_gbp": 218600.2225364613,
+          "wholesale_cost_gbp": 70477.39605223262,
+          "gross_gbp": 148122.8264842287,
+          "capital_gbp": 2126.500575791093,
+          "net_gbp": 44591.487519
         },
         "gas": {
-          "revenue_gbp": 133433.430463,
-          "wholesale_cost_gbp": 58833.10716,
-          "gross_gbp": 74600.322776,
-          "capital_gbp": 2236.49912756,
-          "net_gbp": 42258.395805
+          "revenue_gbp": 109216.078778,
+          "wholesale_cost_gbp": 48450.940199,
+          "gross_gbp": 60765.138152,
+          "capital_gbp": 1842.03762712,
+          "net_gbp": 34106.095676
         }
       }
     },
     {
       "year": 2025,
-      "revenue_gbp": 203545.0,
-      "gross_gbp": 122870.0,
-      "net_gbp": 44251.0,
-      "bad_debt_gbp": 526.0,
-      "treasury_end_gbp": 952471.0,
-      "active_customers": 530,
-      "policy_cost_gbp": 26122.0,
-      "network_cost_gbp": 29095.0,
+      "revenue_gbp": 172451.0,
+      "gross_gbp": 100025.0,
+      "net_gbp": 33133.0,
+      "bad_debt_gbp": 0.0,
+      "treasury_end_gbp": 680254.0,
+      "active_customers": 441,
+      "policy_cost_gbp": 22920.0,
+      "network_cost_gbp": 25040.0,
       "segment_split": {
         "resi electricity": {
-          "revenue_gbp": 124865.05890026245,
-          "gross_gbp": 87107.1237654793,
-          "capital_gbp": 1734.3035687547283,
-          "net_gbp": 27851.68358199995
+          "revenue_gbp": 106657.06936448452,
+          "gross_gbp": 69836.19488249434,
+          "capital_gbp": 1559.433354446913,
+          "net_gbp": 18884.704332999943
         },
         "resi gas": {
-          "revenue_gbp": 78680.07173599933,
-          "gross_gbp": 35763.05451599963,
-          "capital_gbp": 1466.4410779399689,
-          "net_gbp": 16398.881408000037
+          "revenue_gbp": 65794.41709599948,
+          "gross_gbp": 30189.200207999987,
+          "capital_gbp": 1238.7747641099836,
+          "net_gbp": 14248.509238999979
         }
       },
       "commodity_split": {
         "electricity": {
-          "revenue_gbp": 124865.05890026211,
-          "wholesale_cost_gbp": 37757.93513478253,
-          "gross_gbp": 87107.12376547958,
-          "capital_gbp": 1734.3035687547297,
-          "net_gbp": 27851.683582
+          "revenue_gbp": 106657.06936448475,
+          "wholesale_cost_gbp": 36820.87448199015,
+          "gross_gbp": 69836.1948824946,
+          "capital_gbp": 1559.4333544469132,
+          "net_gbp": 18884.704333
         },
         "gas": {
-          "revenue_gbp": 78680.071736,
-          "wholesale_cost_gbp": 42917.017314,
-          "gross_gbp": 35763.054516,
-          "capital_gbp": 1466.44107794,
-          "net_gbp": 16398.881408
+          "revenue_gbp": 65794.417096,
+          "wholesale_cost_gbp": 35605.216943,
+          "gross_gbp": 30189.200208,
+          "capital_gbp": 1238.77476411,
+          "net_gbp": 14248.509239
         }
       }
     }
@@ -437,91 +437,91 @@
   "fra_ratio_series": [
     {
       "year": 2016,
-      "equity_gbp": 257488.17485086573,
-      "annual_revenue_gbp": 154675.65994751122,
-      "monthly_revenue_gbp": 12889.64,
-      "fra_ratio": 19.98,
+      "equity_gbp": 249977.09672336731,
+      "annual_revenue_gbp": 103287.34839285215,
+      "monthly_revenue_gbp": 8607.28,
+      "fra_ratio": 29.04,
       "rag": "GREEN",
       "is_compliant": true
     },
     {
       "year": 2017,
-      "equity_gbp": 281800.48773483356,
-      "annual_revenue_gbp": 312071.41926997603,
-      "monthly_revenue_gbp": 26005.95,
-      "fra_ratio": 10.84,
+      "equity_gbp": 257172.05071521175,
+      "annual_revenue_gbp": 200920.0727847765,
+      "monthly_revenue_gbp": 16743.34,
+      "fra_ratio": 15.36,
       "rag": "GREEN",
       "is_compliant": true
     },
     {
       "year": 2018,
-      "equity_gbp": 312257.68020591827,
-      "annual_revenue_gbp": 306950.68705558084,
-      "monthly_revenue_gbp": 25579.22,
-      "fra_ratio": 12.21,
+      "equity_gbp": 270708.3376245741,
+      "annual_revenue_gbp": 204774.4495739399,
+      "monthly_revenue_gbp": 17064.54,
+      "fra_ratio": 15.86,
       "rag": "GREEN",
       "is_compliant": true
     },
     {
       "year": 2019,
-      "equity_gbp": 354560.5596632608,
-      "annual_revenue_gbp": 275071.7729149717,
-      "monthly_revenue_gbp": 22922.65,
-      "fra_ratio": 15.47,
+      "equity_gbp": 293261.68915378774,
+      "annual_revenue_gbp": 187178.43400410417,
+      "monthly_revenue_gbp": 15598.2,
+      "fra_ratio": 18.8,
       "rag": "GREEN",
       "is_compliant": true
     },
     {
       "year": 2020,
-      "equity_gbp": 396995.97757023777,
-      "annual_revenue_gbp": 228380.1681910773,
-      "monthly_revenue_gbp": 19031.68,
-      "fra_ratio": 20.86,
+      "equity_gbp": 319814.14451241156,
+      "annual_revenue_gbp": 167037.25087422048,
+      "monthly_revenue_gbp": 13919.77,
+      "fra_ratio": 22.98,
       "rag": "GREEN",
       "is_compliant": true
     },
     {
       "year": 2021,
-      "equity_gbp": 397162.68949557404,
-      "annual_revenue_gbp": 235348.70786643217,
-      "monthly_revenue_gbp": 19612.39,
-      "fra_ratio": 20.25,
+      "equity_gbp": 312431.8405479615,
+      "annual_revenue_gbp": 177315.83481188148,
+      "monthly_revenue_gbp": 14776.32,
+      "fra_ratio": 21.14,
       "rag": "GREEN",
       "is_compliant": true
     },
     {
       "year": 2022,
-      "equity_gbp": 311958.9996040043,
-      "annual_revenue_gbp": 427621.36465194443,
-      "monthly_revenue_gbp": 35635.11,
-      "fra_ratio": 8.75,
+      "equity_gbp": 229294.40909449937,
+      "annual_revenue_gbp": 325605.2280379281,
+      "monthly_revenue_gbp": 27133.77,
+      "fra_ratio": 8.45,
       "rag": "GREEN",
       "is_compliant": true
     },
     {
       "year": 2023,
-      "equity_gbp": 520145.6078695454,
-      "annual_revenue_gbp": 605466.3331527503,
-      "monthly_revenue_gbp": 50455.53,
-      "fra_ratio": 10.31,
+      "equity_gbp": 373187.2719654165,
+      "annual_revenue_gbp": 463136.93636685103,
+      "monthly_revenue_gbp": 38594.74,
+      "fra_ratio": 9.67,
       "rag": "GREEN",
       "is_compliant": true
     },
     {
       "year": 2024,
-      "equity_gbp": 608998.593231199,
-      "annual_revenue_gbp": 397606.1326500862,
-      "monthly_revenue_gbp": 33133.84,
-      "fra_ratio": 18.38,
+      "equity_gbp": 435283.90729068057,
+      "annual_revenue_gbp": 325421.9613281199,
+      "monthly_revenue_gbp": 27118.5,
+      "fra_ratio": 16.05,
       "rag": "GREEN",
       "is_compliant": true
     },
     {
       "year": 2025,
-      "equity_gbp": 656049.4955672395,
-      "annual_revenue_gbp": 203185.25762908178,
-      "monthly_revenue_gbp": 16932.1,
-      "fra_ratio": 38.75,
+      "equity_gbp": 469090.7291833833,
+      "annual_revenue_gbp": 171230.7488012163,
+      "monthly_revenue_gbp": 14269.23,
+      "fra_ratio": 32.87,
       "rag": "GREEN",
       "is_compliant": true
     }

@@ -13,10 +13,10 @@
     "bottom_line": "2200833474890"
   },
   "mprn": null,
-  "lifetime_revenue_gbp": 2845.56,
-  "lifetime_gross_gbp": 1905.15,
-  "lifetime_net_gbp": 833.3,
-  "lifetime_net_after_cts_gbp": 422.86,
+  "lifetime_revenue_gbp": 2849.17,
+  "lifetime_gross_gbp": 1812.55,
+  "lifetime_net_gbp": 740.67,
+  "lifetime_net_after_cts_gbp": 330.23,
   "cost_to_serve_gbp": 410.44,
   "pricing_action": {
     "flag": "OK",
@@ -32,58 +32,58 @@
   "forward_looking_account_id": "PROS-2021-0385",
   "commodity_split": {
     "electricity": {
-      "net_gbp": 833.3,
-      "revenue_gbp": 2845.56
+      "net_gbp": 740.67,
+      "revenue_gbp": 2849.17
     },
     "gas": null
   },
   "dual_fuel_combined": {
     "gas_account_id": "PROS-2021-0385g",
-    "gas_lifetime_net_gbp": 826.22,
-    "gas_lifetime_revenue_gbp": 2602.99,
-    "combined_net_gbp": 1659.52,
-    "combined_revenue_gbp": 5448.55
+    "gas_lifetime_net_gbp": 816.24,
+    "gas_lifetime_revenue_gbp": 2593.01,
+    "combined_net_gbp": 1556.91,
+    "combined_revenue_gbp": 5442.18
   },
   "annual_pnl": [
     {
       "year": 2021,
-      "revenue_gbp": 75.51,
-      "gross_gbp": 35.84,
-      "net_gbp": 3.06,
-      "tariff_min": 144.62,
-      "tariff_max": 276.1
+      "revenue_gbp": 76.05,
+      "gross_gbp": 32.61,
+      "net_gbp": -0.18,
+      "tariff_min": 145.83,
+      "tariff_max": 278.4
     },
     {
       "year": 2022,
-      "revenue_gbp": 655.97,
-      "gross_gbp": 344.97,
-      "net_gbp": 89.87,
-      "tariff_min": 144.62,
+      "revenue_gbp": 658.7,
+      "gross_gbp": 316.96,
+      "net_gbp": 61.84,
+      "tariff_min": 145.83,
       "tariff_max": 494.19
     },
     {
       "year": 2023,
       "revenue_gbp": 1113.83,
-      "gross_gbp": 782.02,
-      "net_gbp": 476.75,
+      "gross_gbp": 748.39,
+      "net_gbp": 443.12,
       "tariff_min": 260.48,
       "tariff_max": 642.57
     },
     {
       "year": 2024,
-      "revenue_gbp": 718.43,
-      "gross_gbp": 544.35,
-      "net_gbp": 214.78,
-      "tariff_min": 152.65,
-      "tariff_max": 291.43
+      "revenue_gbp": 718.52,
+      "gross_gbp": 525.85,
+      "net_gbp": 196.28,
+      "tariff_min": 152.85,
+      "tariff_max": 291.8
     },
     {
       "year": 2025,
-      "revenue_gbp": 281.82,
-      "gross_gbp": 197.97,
-      "net_gbp": 48.85,
-      "tariff_min": 152.65,
-      "tariff_max": 291.43
+      "revenue_gbp": 282.07,
+      "gross_gbp": 188.74,
+      "net_gbp": 39.61,
+      "tariff_min": 152.85,
+      "tariff_max": 291.8
     }
   ],
   "timeline": [
@@ -91,8 +91,8 @@
       "date": "2024-11-15",
       "type": "renewed",
       "commodity": "electricity",
-      "detail": "Tariff renewed at 194.0 \u00a3/MWh",
-      "effect": "Unit rate stepped 15.93p/kWh -> 13.36p/kWh"
+      "detail": "Tariff renewed at 195.0 \u00a3/MWh",
+      "effect": "Unit rate stepped 15.93p/kWh -> 13.37p/kWh"
     }
   ],
   "world_life_events_outside_supply": [
@@ -106,20 +106,20 @@
   ],
   "invoices": [
     {
-      "id": "PROS-2021-0385-INV18551",
+      "id": "PROS-2021-0385-INV15982",
       "date": "2021-11-30",
       "period_start": "2021-11-16",
       "period_end": "2021-11-30",
       "commodity": "electricity",
       "consumption_kwh": 122.7,
-      "unit_rate_p_per_kwh": 11.45,
-      "commodity_amount_gbp": 14.05,
+      "unit_rate_p_per_kwh": 11.6,
+      "commodity_amount_gbp": 14.23,
       "standing_charge_gbp": 3.55,
       "days_in_period": 15,
       "standing_charge_gbp_per_day": 0.2367,
       "non_commodity_amount_gbp": 7.61,
-      "vat_gbp": 1.26,
-      "amount_gbp": 26.47,
+      "vat_gbp": 1.27,
+      "amount_gbp": 26.66,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -146,8 +146,8 @@
           "register_id": "2",
           "label": "Peak",
           "consumption_kwh": 29.7,
-          "amount_gbp": 6.37,
-          "unit_rate_p_per_kwh": 21.45,
+          "amount_gbp": 6.44,
+          "unit_rate_p_per_kwh": 21.68,
           "opening_read_kwh": 0.0,
           "closing_read_kwh": 29.7
         },
@@ -155,8 +155,8 @@
           "register_id": "3",
           "label": "Off-peak",
           "consumption_kwh": 93.0,
-          "amount_gbp": 7.68,
-          "unit_rate_p_per_kwh": 8.26,
+          "amount_gbp": 7.79,
+          "unit_rate_p_per_kwh": 8.38,
           "opening_read_kwh": 0.0,
           "closing_read_kwh": 93.0
         }
@@ -176,25 +176,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18551,
+      "invoice_number": 15982,
       "due_date": "2021-12-20",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18552",
+      "id": "PROS-2021-0385-INV15983",
       "date": "2021-12-31",
       "period_start": "2021-12-01",
       "period_end": "2021-12-31",
       "commodity": "electricity",
       "consumption_kwh": 239.3,
-      "unit_rate_p_per_kwh": 11.75,
-      "commodity_amount_gbp": 28.12,
+      "unit_rate_p_per_kwh": 11.9,
+      "commodity_amount_gbp": 28.48,
       "standing_charge_gbp": 7.34,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.2368,
       "non_commodity_amount_gbp": 14.83,
-      "vat_gbp": 2.51,
-      "amount_gbp": 52.8,
+      "vat_gbp": 2.53,
+      "amount_gbp": 53.18,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -221,8 +221,8 @@
           "register_id": "2",
           "label": "Peak",
           "consumption_kwh": 63.6,
-          "amount_gbp": 13.61,
-          "unit_rate_p_per_kwh": 21.4,
+          "amount_gbp": 13.75,
+          "unit_rate_p_per_kwh": 21.62,
           "opening_read_kwh": 29.7,
           "closing_read_kwh": 93.3
         },
@@ -230,8 +230,8 @@
           "register_id": "3",
           "label": "Off-peak",
           "consumption_kwh": 175.7,
-          "amount_gbp": 14.51,
-          "unit_rate_p_per_kwh": 8.26,
+          "amount_gbp": 14.73,
+          "unit_rate_p_per_kwh": 8.384,
           "opening_read_kwh": 93.0,
           "closing_read_kwh": 268.7
         }
@@ -251,25 +251,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18552,
+      "invoice_number": 15983,
       "due_date": "2022-01-17",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18553",
+      "id": "PROS-2021-0385-INV15984",
       "date": "2022-01-31",
       "period_start": "2022-01-01",
       "period_end": "2022-01-31",
       "commodity": "electricity",
       "consumption_kwh": 247.0,
-      "unit_rate_p_per_kwh": 10.215,
-      "commodity_amount_gbp": 25.23,
+      "unit_rate_p_per_kwh": 10.36,
+      "commodity_amount_gbp": 25.59,
       "standing_charge_gbp": 7.34,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.2368,
       "non_commodity_amount_gbp": 18.04,
-      "vat_gbp": 2.53,
-      "amount_gbp": 53.14,
+      "vat_gbp": 2.55,
+      "amount_gbp": 53.52,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -296,8 +296,8 @@
           "register_id": "2",
           "label": "Peak",
           "consumption_kwh": 57.3,
-          "amount_gbp": 11.64,
-          "unit_rate_p_per_kwh": 20.31,
+          "amount_gbp": 11.77,
+          "unit_rate_p_per_kwh": 20.54,
           "opening_read_kwh": 93.3,
           "closing_read_kwh": 150.6
         },
@@ -305,8 +305,8 @@
           "register_id": "3",
           "label": "Off-peak",
           "consumption_kwh": 189.7,
-          "amount_gbp": 13.59,
-          "unit_rate_p_per_kwh": 7.164,
+          "amount_gbp": 13.82,
+          "unit_rate_p_per_kwh": 7.285,
           "opening_read_kwh": 268.7,
           "closing_read_kwh": 458.4
         }
@@ -326,25 +326,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18553,
+      "invoice_number": 15984,
       "due_date": "2022-02-16",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18554",
+      "id": "PROS-2021-0385-INV15985",
       "date": "2022-02-28",
       "period_start": "2022-02-01",
       "period_end": "2022-02-28",
       "commodity": "electricity",
       "consumption_kwh": 215.5,
-      "unit_rate_p_per_kwh": 10.6,
-      "commodity_amount_gbp": 22.84,
+      "unit_rate_p_per_kwh": 10.747,
+      "commodity_amount_gbp": 23.16,
       "standing_charge_gbp": 6.63,
       "days_in_period": 28,
       "standing_charge_gbp_per_day": 0.2368,
       "non_commodity_amount_gbp": 15.74,
-      "vat_gbp": 2.42,
-      "amount_gbp": 50.88,
+      "vat_gbp": 2.44,
+      "amount_gbp": 51.25,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -371,8 +371,8 @@
           "register_id": "2",
           "label": "Peak",
           "consumption_kwh": 56.3,
-          "amount_gbp": 11.43,
-          "unit_rate_p_per_kwh": 20.3,
+          "amount_gbp": 11.56,
+          "unit_rate_p_per_kwh": 20.53,
           "opening_read_kwh": 150.6,
           "closing_read_kwh": 211.8,
           "catchup_kwh": 4.9
@@ -381,8 +381,8 @@
           "register_id": "3",
           "label": "Off-peak",
           "consumption_kwh": 159.2,
-          "amount_gbp": 11.41,
-          "unit_rate_p_per_kwh": 7.17,
+          "amount_gbp": 11.6,
+          "unit_rate_p_per_kwh": 7.286,
           "opening_read_kwh": 458.4,
           "closing_read_kwh": 631.3,
           "catchup_kwh": 13.7
@@ -396,40 +396,40 @@
       "catchup_period_end": "2022-01-31",
       "catchup_periods_covered": 1,
       "catchup_direction": "undercharge",
-      "catchup_raw_delta_gbp": 3.41,
-      "catchup_adjustment_gbp": 3.25,
+      "catchup_raw_delta_gbp": 3.44,
+      "catchup_adjustment_gbp": 3.28,
       "catchup_vat_gbp": 0.16,
       "catchup_lines_by_rate": [
         {
           "rate": 0.05,
-          "net_gbp": 3.25,
+          "net_gbp": 3.28,
           "vat_gbp": 0.16
         }
       ],
       "catchup_corrects_invoices": [
-        "PROS-2021-0385-INV18553"
+        "PROS-2021-0385-INV15984"
       ],
       "catchup_written_off_gbp": 0.0,
       "catchup_back_billing_cap_applied": false,
-      "invoice_number": 18554,
+      "invoice_number": 15985,
       "due_date": "2022-03-16",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18555",
+      "id": "PROS-2021-0385-INV15986",
       "date": "2022-03-31",
       "period_start": "2022-03-01",
       "period_end": "2022-03-31",
       "commodity": "electricity",
       "consumption_kwh": 215.2,
-      "unit_rate_p_per_kwh": 10.92,
-      "commodity_amount_gbp": 23.5,
+      "unit_rate_p_per_kwh": 11.073,
+      "commodity_amount_gbp": 23.83,
       "standing_charge_gbp": 7.33,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.2365,
       "non_commodity_amount_gbp": 15.71,
-      "vat_gbp": 2.33,
-      "amount_gbp": 48.87,
+      "vat_gbp": 2.34,
+      "amount_gbp": 49.21,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -456,8 +456,8 @@
           "register_id": "2",
           "label": "Peak",
           "consumption_kwh": 61.5,
-          "amount_gbp": 12.49,
-          "unit_rate_p_per_kwh": 20.31,
+          "amount_gbp": 12.63,
+          "unit_rate_p_per_kwh": 20.54,
           "opening_read_kwh": 211.8,
           "closing_read_kwh": 273.3
         },
@@ -465,8 +465,8 @@
           "register_id": "3",
           "label": "Off-peak",
           "consumption_kwh": 153.7,
-          "amount_gbp": 11.01,
-          "unit_rate_p_per_kwh": 7.163,
+          "amount_gbp": 11.2,
+          "unit_rate_p_per_kwh": 7.29,
           "opening_read_kwh": 631.3,
           "closing_read_kwh": 785.0
         }
@@ -486,25 +486,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18555,
+      "invoice_number": 15986,
       "due_date": "2022-04-15",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18556",
+      "id": "PROS-2021-0385-INV15987",
       "date": "2022-04-30",
       "period_start": "2022-04-01",
       "period_end": "2022-04-30",
       "commodity": "electricity",
       "consumption_kwh": 189.4,
-      "unit_rate_p_per_kwh": 10.61,
-      "commodity_amount_gbp": 20.1,
+      "unit_rate_p_per_kwh": 10.76,
+      "commodity_amount_gbp": 20.38,
       "standing_charge_gbp": 13.59,
       "days_in_period": 30,
       "standing_charge_gbp_per_day": 0.453,
       "non_commodity_amount_gbp": 13.82,
-      "vat_gbp": 2.38,
-      "amount_gbp": 49.89,
+      "vat_gbp": 2.39,
+      "amount_gbp": 50.18,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -531,8 +531,8 @@
           "register_id": "2",
           "label": "Peak",
           "consumption_kwh": 49.7,
-          "amount_gbp": 10.1,
-          "unit_rate_p_per_kwh": 20.32,
+          "amount_gbp": 10.21,
+          "unit_rate_p_per_kwh": 20.54,
           "opening_read_kwh": 273.3,
           "closing_read_kwh": 323.0
         },
@@ -540,8 +540,8 @@
           "register_id": "3",
           "label": "Off-peak",
           "consumption_kwh": 139.7,
-          "amount_gbp": 10.0,
-          "unit_rate_p_per_kwh": 7.16,
+          "amount_gbp": 10.17,
+          "unit_rate_p_per_kwh": 7.28,
           "opening_read_kwh": 785.0,
           "closing_read_kwh": 924.7
         }
@@ -561,25 +561,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18556,
+      "invoice_number": 15987,
       "due_date": "2022-05-15",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18557",
+      "id": "PROS-2021-0385-INV15988",
       "date": "2022-05-31",
       "period_start": "2022-05-01",
       "period_end": "2022-05-31",
       "commodity": "electricity",
       "consumption_kwh": 155.3,
-      "unit_rate_p_per_kwh": 10.68,
-      "commodity_amount_gbp": 16.59,
+      "unit_rate_p_per_kwh": 10.83,
+      "commodity_amount_gbp": 16.82,
       "standing_charge_gbp": 14.03,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.4526,
       "non_commodity_amount_gbp": 11.34,
-      "vat_gbp": 2.1,
-      "amount_gbp": 44.06,
+      "vat_gbp": 2.11,
+      "amount_gbp": 44.3,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -606,8 +606,8 @@
           "register_id": "2",
           "label": "Peak",
           "consumption_kwh": 41.6,
-          "amount_gbp": 8.45,
-          "unit_rate_p_per_kwh": 20.31,
+          "amount_gbp": 8.54,
+          "unit_rate_p_per_kwh": 20.53,
           "opening_read_kwh": 323.0,
           "closing_read_kwh": 364.6
         },
@@ -615,8 +615,8 @@
           "register_id": "3",
           "label": "Off-peak",
           "consumption_kwh": 113.7,
-          "amount_gbp": 8.14,
-          "unit_rate_p_per_kwh": 7.16,
+          "amount_gbp": 8.28,
+          "unit_rate_p_per_kwh": 7.28,
           "opening_read_kwh": 924.7,
           "closing_read_kwh": 1038.4
         }
@@ -636,25 +636,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18557,
+      "invoice_number": 15988,
       "due_date": "2022-06-15",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18558",
+      "id": "PROS-2021-0385-INV15989",
       "date": "2022-06-30",
       "period_start": "2022-06-01",
       "period_end": "2022-06-30",
       "commodity": "electricity",
       "consumption_kwh": 135.3,
-      "unit_rate_p_per_kwh": 10.42,
-      "commodity_amount_gbp": 14.1,
+      "unit_rate_p_per_kwh": 10.57,
+      "commodity_amount_gbp": 14.3,
       "standing_charge_gbp": 13.59,
       "days_in_period": 30,
       "standing_charge_gbp_per_day": 0.453,
       "non_commodity_amount_gbp": 9.88,
-      "vat_gbp": 1.88,
-      "amount_gbp": 39.45,
+      "vat_gbp": 1.89,
+      "amount_gbp": 39.66,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -681,8 +681,8 @@
           "register_id": "2",
           "label": "Peak",
           "consumption_kwh": 33.5,
-          "amount_gbp": 6.81,
-          "unit_rate_p_per_kwh": 20.33,
+          "amount_gbp": 6.89,
+          "unit_rate_p_per_kwh": 20.57,
           "opening_read_kwh": 364.6,
           "closing_read_kwh": 398.1
         },
@@ -690,8 +690,8 @@
           "register_id": "3",
           "label": "Off-peak",
           "consumption_kwh": 101.8,
-          "amount_gbp": 7.29,
-          "unit_rate_p_per_kwh": 7.16,
+          "amount_gbp": 7.41,
+          "unit_rate_p_per_kwh": 7.28,
           "opening_read_kwh": 1038.4,
           "closing_read_kwh": 1140.2
         }
@@ -711,25 +711,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18558,
+      "invoice_number": 15989,
       "due_date": "2022-07-17",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18559",
+      "id": "PROS-2021-0385-INV15990",
       "date": "2022-07-31",
       "period_start": "2022-07-01",
       "period_end": "2022-07-31",
       "commodity": "electricity",
       "consumption_kwh": 129.3,
-      "unit_rate_p_per_kwh": 10.38,
-      "commodity_amount_gbp": 13.42,
+      "unit_rate_p_per_kwh": 10.526,
+      "commodity_amount_gbp": 13.61,
       "standing_charge_gbp": 14.05,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.4532,
       "non_commodity_amount_gbp": 9.44,
       "vat_gbp": 1.85,
-      "amount_gbp": 38.76,
+      "amount_gbp": 38.95,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -756,8 +756,8 @@
           "register_id": "2",
           "label": "Peak",
           "consumption_kwh": 31.6,
-          "amount_gbp": 6.42,
-          "unit_rate_p_per_kwh": 20.32,
+          "amount_gbp": 6.49,
+          "unit_rate_p_per_kwh": 20.54,
           "opening_read_kwh": 398.1,
           "closing_read_kwh": 429.7
         },
@@ -765,8 +765,8 @@
           "register_id": "3",
           "label": "Off-peak",
           "consumption_kwh": 97.7,
-          "amount_gbp": 7.0,
-          "unit_rate_p_per_kwh": 7.16,
+          "amount_gbp": 7.12,
+          "unit_rate_p_per_kwh": 7.29,
           "opening_read_kwh": 1140.2,
           "closing_read_kwh": 1237.9
         }
@@ -786,25 +786,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18559,
+      "invoice_number": 15990,
       "due_date": "2022-08-21",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18560",
+      "id": "PROS-2021-0385-INV15991",
       "date": "2022-08-31",
       "period_start": "2022-08-01",
       "period_end": "2022-08-31",
       "commodity": "electricity",
       "consumption_kwh": 136.9,
-      "unit_rate_p_per_kwh": 10.57,
-      "commodity_amount_gbp": 14.47,
+      "unit_rate_p_per_kwh": 10.72,
+      "commodity_amount_gbp": 14.68,
       "standing_charge_gbp": 14.05,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.4532,
       "non_commodity_amount_gbp": 9.99,
-      "vat_gbp": 1.93,
-      "amount_gbp": 40.44,
+      "vat_gbp": 1.94,
+      "amount_gbp": 40.66,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -831,8 +831,8 @@
           "register_id": "2",
           "label": "Peak",
           "consumption_kwh": 35.5,
-          "amount_gbp": 7.21,
-          "unit_rate_p_per_kwh": 20.31,
+          "amount_gbp": 7.3,
+          "unit_rate_p_per_kwh": 20.56,
           "opening_read_kwh": 429.7,
           "closing_read_kwh": 465.2
         },
@@ -840,8 +840,8 @@
           "register_id": "3",
           "label": "Off-peak",
           "consumption_kwh": 101.4,
-          "amount_gbp": 7.26,
-          "unit_rate_p_per_kwh": 7.16,
+          "amount_gbp": 7.38,
+          "unit_rate_p_per_kwh": 7.28,
           "opening_read_kwh": 1237.9,
           "closing_read_kwh": 1339.3
         }
@@ -861,25 +861,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18560,
+      "invoice_number": 15991,
       "due_date": "2022-09-14",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18561",
+      "id": "PROS-2021-0385-INV15992",
       "date": "2022-09-30",
       "period_start": "2022-09-01",
       "period_end": "2022-09-30",
       "commodity": "electricity",
       "consumption_kwh": 165.3,
-      "unit_rate_p_per_kwh": 10.69,
-      "commodity_amount_gbp": 17.67,
+      "unit_rate_p_per_kwh": 10.835,
+      "commodity_amount_gbp": 17.91,
       "standing_charge_gbp": 13.59,
       "days_in_period": 30,
       "standing_charge_gbp_per_day": 0.453,
       "non_commodity_amount_gbp": 12.06,
-      "vat_gbp": 2.17,
-      "amount_gbp": 45.49,
+      "vat_gbp": 2.18,
+      "amount_gbp": 45.74,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -906,8 +906,8 @@
           "register_id": "2",
           "label": "Peak",
           "consumption_kwh": 44.3,
-          "amount_gbp": 9.01,
-          "unit_rate_p_per_kwh": 20.34,
+          "amount_gbp": 9.1,
+          "unit_rate_p_per_kwh": 20.54,
           "opening_read_kwh": 465.2,
           "closing_read_kwh": 509.5
         },
@@ -915,8 +915,8 @@
           "register_id": "3",
           "label": "Off-peak",
           "consumption_kwh": 121.0,
-          "amount_gbp": 8.66,
-          "unit_rate_p_per_kwh": 7.16,
+          "amount_gbp": 8.81,
+          "unit_rate_p_per_kwh": 7.28,
           "opening_read_kwh": 1339.3,
           "closing_read_kwh": 1460.3
         }
@@ -936,30 +936,30 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18561,
+      "invoice_number": 15992,
       "due_date": "2022-10-15",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18562",
+      "id": "PROS-2021-0385-INV15993",
       "date": "2022-10-31",
       "period_start": "2022-10-01",
       "period_end": "2022-10-31",
       "commodity": "electricity",
       "consumption_kwh": 153.4,
-      "unit_rate_p_per_kwh": 10.31,
-      "commodity_amount_gbp": 15.82,
+      "unit_rate_p_per_kwh": 10.46,
+      "commodity_amount_gbp": 16.05,
       "standing_charge_gbp": 14.33,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.4623,
       "non_commodity_amount_gbp": 11.2,
-      "vat_gbp": 1.99,
-      "amount_gbp": 41.76,
+      "vat_gbp": 2.0,
+      "amount_gbp": 41.99,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
       "scheme_credit_gbp": 66.0,
-      "scheme_credit_applied_gbp": 41.76,
+      "scheme_credit_applied_gbp": 41.99,
       "epg_discount_gbp": null,
       "epg_support_gbp": null,
       "meter_serial": "M6568536883",
@@ -981,8 +981,8 @@
           "register_id": "2",
           "label": "Peak",
           "consumption_kwh": 36.7,
-          "amount_gbp": 7.46,
-          "unit_rate_p_per_kwh": 20.33,
+          "amount_gbp": 7.55,
+          "unit_rate_p_per_kwh": 20.57,
           "opening_read_kwh": 509.5,
           "closing_read_kwh": 544.1,
           "catchup_kwh": -2.1
@@ -991,8 +991,8 @@
           "register_id": "3",
           "label": "Off-peak",
           "consumption_kwh": 116.7,
-          "amount_gbp": 8.36,
-          "unit_rate_p_per_kwh": 7.16,
+          "amount_gbp": 8.5,
+          "unit_rate_p_per_kwh": 7.28,
           "opening_read_kwh": 1460.3,
           "closing_read_kwh": 1570.3,
           "catchup_kwh": -6.7
@@ -1006,40 +1006,40 @@
       "catchup_period_end": "2022-09-30",
       "catchup_periods_covered": 1,
       "catchup_direction": "overcharge",
-      "catchup_raw_delta_gbp": -1.66,
-      "catchup_adjustment_gbp": -1.58,
+      "catchup_raw_delta_gbp": -1.67,
+      "catchup_adjustment_gbp": -1.59,
       "catchup_vat_gbp": -0.08,
       "catchup_lines_by_rate": [
         {
           "rate": 0.05,
-          "net_gbp": -1.58,
+          "net_gbp": -1.59,
           "vat_gbp": -0.08
         }
       ],
       "catchup_corrects_invoices": [
-        "PROS-2021-0385-INV18561"
+        "PROS-2021-0385-INV15992"
       ],
       "catchup_written_off_gbp": 0.0,
       "catchup_back_billing_cap_applied": false,
-      "invoice_number": 18562,
+      "invoice_number": 15993,
       "due_date": "2022-11-16",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18563",
+      "id": "PROS-2021-0385-INV15994",
       "date": "2022-11-30",
       "period_start": "2022-11-01",
       "period_end": "2022-11-30",
       "commodity": "electricity",
       "consumption_kwh": 190.9,
-      "unit_rate_p_per_kwh": 18.69,
-      "commodity_amount_gbp": 35.68,
+      "unit_rate_p_per_kwh": 18.76,
+      "commodity_amount_gbp": 35.81,
       "standing_charge_gbp": 13.88,
       "days_in_period": 30,
       "standing_charge_gbp_per_day": 0.4627,
       "non_commodity_amount_gbp": 13.94,
       "vat_gbp": 3.18,
-      "amount_gbp": 66.68,
+      "amount_gbp": 66.81,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -1065,8 +1065,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 190.9,
-          "amount_gbp": 35.68,
-          "unit_rate_p_per_kwh": 18.69,
+          "amount_gbp": 35.81,
+          "unit_rate_p_per_kwh": 18.76,
           "register_id": "1"
         }
       ],
@@ -1085,12 +1085,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18563,
+      "invoice_number": 15994,
       "due_date": "2022-12-15",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18564",
+      "id": "PROS-2021-0385-INV15995",
       "date": "2022-12-31",
       "period_start": "2022-12-01",
       "period_end": "2022-12-31",
@@ -1149,12 +1149,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18564,
+      "invoice_number": 15995,
       "due_date": "2023-01-16",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18565",
+      "id": "PROS-2021-0385-INV15996",
       "date": "2023-01-31",
       "period_start": "2023-01-01",
       "period_end": "2023-01-31",
@@ -1213,12 +1213,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18565,
+      "invoice_number": 15996,
       "due_date": "2023-02-16",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18566",
+      "id": "PROS-2021-0385-INV15997",
       "date": "2023-02-28",
       "period_start": "2023-02-01",
       "period_end": "2023-02-28",
@@ -1281,16 +1281,16 @@
         }
       ],
       "catchup_corrects_invoices": [
-        "PROS-2021-0385-INV18565"
+        "PROS-2021-0385-INV15996"
       ],
       "catchup_written_off_gbp": 0.0,
       "catchup_back_billing_cap_applied": false,
-      "invoice_number": 18566,
+      "invoice_number": 15997,
       "due_date": "2023-03-14",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18567",
+      "id": "PROS-2021-0385-INV15998",
       "date": "2023-03-31",
       "period_start": "2023-03-01",
       "period_end": "2023-03-31",
@@ -1349,12 +1349,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18567,
+      "invoice_number": 15998,
       "due_date": "2023-04-14",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18568",
+      "id": "PROS-2021-0385-INV15999",
       "date": "2023-04-30",
       "period_start": "2023-04-01",
       "period_end": "2023-04-30",
@@ -1413,12 +1413,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18568,
+      "invoice_number": 15999,
       "due_date": "2023-05-17",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18569",
+      "id": "PROS-2021-0385-INV16000",
       "date": "2023-05-31",
       "period_start": "2023-05-01",
       "period_end": "2023-05-31",
@@ -1477,12 +1477,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18569,
+      "invoice_number": 16000,
       "due_date": "2023-06-16",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18570",
+      "id": "PROS-2021-0385-INV16001",
       "date": "2023-06-30",
       "period_start": "2023-06-01",
       "period_end": "2023-06-30",
@@ -1541,12 +1541,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18570,
+      "invoice_number": 16001,
       "due_date": "2023-07-17",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18571",
+      "id": "PROS-2021-0385-INV16002",
       "date": "2023-07-31",
       "period_start": "2023-07-01",
       "period_end": "2023-07-31",
@@ -1605,12 +1605,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18571,
+      "invoice_number": 16002,
       "due_date": "2023-08-15",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18572",
+      "id": "PROS-2021-0385-INV16003",
       "date": "2023-08-31",
       "period_start": "2023-08-01",
       "period_end": "2023-08-31",
@@ -1669,12 +1669,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18572,
+      "invoice_number": 16003,
       "due_date": "2023-09-17",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18573",
+      "id": "PROS-2021-0385-INV16004",
       "date": "2023-09-30",
       "period_start": "2023-09-01",
       "period_end": "2023-09-30",
@@ -1733,12 +1733,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18573,
+      "invoice_number": 16004,
       "due_date": "2023-10-18",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18574",
+      "id": "PROS-2021-0385-INV16005",
       "date": "2023-10-31",
       "period_start": "2023-10-01",
       "period_end": "2023-10-31",
@@ -1797,12 +1797,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18574,
+      "invoice_number": 16005,
       "due_date": "2023-11-19",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18575",
+      "id": "PROS-2021-0385-INV16006",
       "date": "2023-11-30",
       "period_start": "2023-11-01",
       "period_end": "2023-11-30",
@@ -1861,12 +1861,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18575,
+      "invoice_number": 16006,
       "due_date": "2023-12-16",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18576",
+      "id": "PROS-2021-0385-INV16007",
       "date": "2023-12-31",
       "period_start": "2023-12-01",
       "period_end": "2023-12-31",
@@ -1925,12 +1925,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18576,
+      "invoice_number": 16007,
       "due_date": "2024-01-20",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18577",
+      "id": "PROS-2021-0385-INV16008",
       "date": "2024-01-31",
       "period_start": "2024-01-01",
       "period_end": "2024-01-31",
@@ -1989,12 +1989,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18577,
+      "invoice_number": 16008,
       "due_date": "2024-02-14",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18578",
+      "id": "PROS-2021-0385-INV16009",
       "date": "2024-02-29",
       "period_start": "2024-02-01",
       "period_end": "2024-02-29",
@@ -2053,12 +2053,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18578,
+      "invoice_number": 16009,
       "due_date": "2024-03-15",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18579",
+      "id": "PROS-2021-0385-INV16010",
       "date": "2024-03-31",
       "period_start": "2024-03-01",
       "period_end": "2024-03-31",
@@ -2117,12 +2117,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18579,
+      "invoice_number": 16010,
       "due_date": "2024-04-15",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18580",
+      "id": "PROS-2021-0385-INV16011",
       "date": "2024-04-30",
       "period_start": "2024-04-01",
       "period_end": "2024-04-30",
@@ -2181,12 +2181,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18580,
+      "invoice_number": 16011,
       "due_date": "2024-05-14",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18581",
+      "id": "PROS-2021-0385-INV16012",
       "date": "2024-05-31",
       "period_start": "2024-05-01",
       "period_end": "2024-05-31",
@@ -2245,12 +2245,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18581,
+      "invoice_number": 16012,
       "due_date": "2024-06-14",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18582",
+      "id": "PROS-2021-0385-INV16013",
       "date": "2024-06-30",
       "period_start": "2024-06-01",
       "period_end": "2024-06-30",
@@ -2309,12 +2309,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18582,
+      "invoice_number": 16013,
       "due_date": "2024-07-16",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18583",
+      "id": "PROS-2021-0385-INV16014",
       "date": "2024-07-31",
       "period_start": "2024-07-01",
       "period_end": "2024-07-31",
@@ -2373,12 +2373,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18583,
+      "invoice_number": 16014,
       "due_date": "2024-08-15",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18584",
+      "id": "PROS-2021-0385-INV16015",
       "date": "2024-08-31",
       "period_start": "2024-08-01",
       "period_end": "2024-08-31",
@@ -2437,12 +2437,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18584,
+      "invoice_number": 16015,
       "due_date": "2024-09-14",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18585",
+      "id": "PROS-2021-0385-INV16016",
       "date": "2024-09-30",
       "period_start": "2024-09-01",
       "period_end": "2024-09-30",
@@ -2501,12 +2501,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18585,
+      "invoice_number": 16016,
       "due_date": "2024-10-16",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18586",
+      "id": "PROS-2021-0385-INV16017",
       "date": "2024-10-31",
       "period_start": "2024-10-01",
       "period_end": "2024-10-31",
@@ -2565,25 +2565,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18586,
+      "invoice_number": 16017,
       "due_date": "2024-11-16",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18587",
+      "id": "PROS-2021-0385-INV16018",
       "date": "2024-11-30",
       "period_start": "2024-11-01",
       "period_end": "2024-11-30",
       "commodity": "electricity",
       "consumption_kwh": 214.3,
-      "unit_rate_p_per_kwh": 13.355,
-      "commodity_amount_gbp": 28.62,
+      "unit_rate_p_per_kwh": 13.37,
+      "commodity_amount_gbp": 28.65,
       "standing_charge_gbp": 17.87,
       "days_in_period": 30,
       "standing_charge_gbp_per_day": 0.5957,
       "non_commodity_amount_gbp": 15.85,
       "vat_gbp": 3.12,
-      "amount_gbp": 65.46,
+      "amount_gbp": 65.49,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -2609,8 +2609,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 214.3,
-          "amount_gbp": 28.62,
-          "unit_rate_p_per_kwh": 13.355,
+          "amount_gbp": 28.65,
+          "unit_rate_p_per_kwh": 13.37,
           "register_id": "1"
         }
       ],
@@ -2629,25 +2629,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18587,
+      "invoice_number": 16018,
       "due_date": "2024-12-15",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18588",
+      "id": "PROS-2021-0385-INV16019",
       "date": "2024-12-31",
       "period_start": "2024-12-01",
       "period_end": "2024-12-31",
       "commodity": "electricity",
       "consumption_kwh": 222.1,
-      "unit_rate_p_per_kwh": 11.355,
-      "commodity_amount_gbp": 25.22,
+      "unit_rate_p_per_kwh": 11.38,
+      "commodity_amount_gbp": 25.27,
       "standing_charge_gbp": 18.47,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.5958,
       "non_commodity_amount_gbp": 16.43,
       "vat_gbp": 3.01,
-      "amount_gbp": 63.13,
+      "amount_gbp": 63.18,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -2674,8 +2674,8 @@
           "register_id": "2",
           "label": "Peak",
           "consumption_kwh": 55.8,
-          "amount_gbp": 12.14,
-          "unit_rate_p_per_kwh": 21.76,
+          "amount_gbp": 12.16,
+          "unit_rate_p_per_kwh": 21.79,
           "opening_read_kwh": 5104.2,
           "closing_read_kwh": 5160.0
         },
@@ -2683,8 +2683,8 @@
           "register_id": "3",
           "label": "Off-peak",
           "consumption_kwh": 166.3,
-          "amount_gbp": 13.08,
-          "unit_rate_p_per_kwh": 7.865,
+          "amount_gbp": 13.11,
+          "unit_rate_p_per_kwh": 7.883,
           "opening_read_kwh": 1570.3,
           "closing_read_kwh": 1736.6
         }
@@ -2704,25 +2704,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18588,
+      "invoice_number": 16019,
       "due_date": "2025-01-19",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18589",
+      "id": "PROS-2021-0385-INV16020",
       "date": "2025-01-31",
       "period_start": "2025-01-01",
       "period_end": "2025-01-31",
       "commodity": "electricity",
       "consumption_kwh": 234.9,
-      "unit_rate_p_per_kwh": 13.42,
-      "commodity_amount_gbp": 31.52,
+      "unit_rate_p_per_kwh": 13.444,
+      "commodity_amount_gbp": 31.58,
       "standing_charge_gbp": 18.47,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.5958,
       "non_commodity_amount_gbp": 12.92,
       "vat_gbp": 3.15,
-      "amount_gbp": 66.06,
+      "amount_gbp": 66.12,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -2749,8 +2749,8 @@
           "register_id": "2",
           "label": "Peak",
           "consumption_kwh": 61.9,
-          "amount_gbp": 14.62,
-          "unit_rate_p_per_kwh": 23.62,
+          "amount_gbp": 14.65,
+          "unit_rate_p_per_kwh": 23.67,
           "opening_read_kwh": 5160.0,
           "closing_read_kwh": 5221.9
         },
@@ -2758,8 +2758,8 @@
           "register_id": "3",
           "label": "Off-peak",
           "consumption_kwh": 173.0,
-          "amount_gbp": 16.9,
-          "unit_rate_p_per_kwh": 9.77,
+          "amount_gbp": 16.93,
+          "unit_rate_p_per_kwh": 9.786,
           "opening_read_kwh": 1736.6,
           "closing_read_kwh": 1909.6
         }
@@ -2779,25 +2779,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18589,
+      "invoice_number": 16020,
       "due_date": "2025-02-15",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18590",
+      "id": "PROS-2021-0385-INV16021",
       "date": "2025-02-28",
       "period_start": "2025-02-01",
       "period_end": "2025-02-28",
       "commodity": "electricity",
       "consumption_kwh": 231.1,
-      "unit_rate_p_per_kwh": 13.345,
-      "commodity_amount_gbp": 30.84,
+      "unit_rate_p_per_kwh": 13.367,
+      "commodity_amount_gbp": 30.89,
       "standing_charge_gbp": 16.68,
       "days_in_period": 28,
       "standing_charge_gbp_per_day": 0.5957,
       "non_commodity_amount_gbp": 12.71,
       "vat_gbp": 3.28,
-      "amount_gbp": 68.93,
+      "amount_gbp": 68.98,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -2824,8 +2824,8 @@
           "register_id": "2",
           "label": "Peak",
           "consumption_kwh": 59.6,
-          "amount_gbp": 14.09,
-          "unit_rate_p_per_kwh": 23.64,
+          "amount_gbp": 14.11,
+          "unit_rate_p_per_kwh": 23.67,
           "opening_read_kwh": 5221.9,
           "closing_read_kwh": 5288.9,
           "catchup_kwh": 7.4
@@ -2834,8 +2834,8 @@
           "register_id": "3",
           "label": "Off-peak",
           "consumption_kwh": 171.5,
-          "amount_gbp": 16.75,
-          "unit_rate_p_per_kwh": 9.767,
+          "amount_gbp": 16.78,
+          "unit_rate_p_per_kwh": 9.784,
           "opening_read_kwh": 1909.6,
           "closing_read_kwh": 2102.4,
           "catchup_kwh": 21.3
@@ -2860,30 +2860,30 @@
         }
       ],
       "catchup_corrects_invoices": [
-        "PROS-2021-0385-INV18588",
-        "PROS-2021-0385-INV18589"
+        "PROS-2021-0385-INV16019",
+        "PROS-2021-0385-INV16020"
       ],
       "catchup_written_off_gbp": 0.0,
       "catchup_back_billing_cap_applied": false,
-      "invoice_number": 18590,
+      "invoice_number": 16021,
       "due_date": "2025-03-16",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18591",
+      "id": "PROS-2021-0385-INV16022",
       "date": "2025-03-31",
       "period_start": "2025-03-01",
       "period_end": "2025-03-31",
       "commodity": "electricity",
       "consumption_kwh": 213.5,
-      "unit_rate_p_per_kwh": 13.0,
-      "commodity_amount_gbp": 27.76,
+      "unit_rate_p_per_kwh": 13.026,
+      "commodity_amount_gbp": 27.81,
       "standing_charge_gbp": 18.44,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.5948,
       "non_commodity_amount_gbp": 11.74,
       "vat_gbp": 2.9,
-      "amount_gbp": 60.84,
+      "amount_gbp": 60.89,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -2910,8 +2910,8 @@
           "register_id": "2",
           "label": "Peak",
           "consumption_kwh": 49.7,
-          "amount_gbp": 11.76,
-          "unit_rate_p_per_kwh": 23.66,
+          "amount_gbp": 11.78,
+          "unit_rate_p_per_kwh": 23.7,
           "opening_read_kwh": 5288.9,
           "closing_read_kwh": 5338.6
         },
@@ -2919,8 +2919,8 @@
           "register_id": "3",
           "label": "Off-peak",
           "consumption_kwh": 163.8,
-          "amount_gbp": 16.0,
-          "unit_rate_p_per_kwh": 9.77,
+          "amount_gbp": 16.03,
+          "unit_rate_p_per_kwh": 9.786,
           "opening_read_kwh": 2102.4,
           "closing_read_kwh": 2266.2
         }
@@ -2940,25 +2940,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18591,
+      "invoice_number": 16022,
       "due_date": "2025-04-15",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18592",
+      "id": "PROS-2021-0385-INV16023",
       "date": "2025-04-30",
       "period_start": "2025-04-01",
       "period_end": "2025-04-30",
       "commodity": "electricity",
       "consumption_kwh": 173.5,
-      "unit_rate_p_per_kwh": 13.76,
-      "commodity_amount_gbp": 23.87,
+      "unit_rate_p_per_kwh": 13.78,
+      "commodity_amount_gbp": 23.91,
       "standing_charge_gbp": 14.89,
       "days_in_period": 30,
       "standing_charge_gbp_per_day": 0.4963,
       "non_commodity_amount_gbp": 9.54,
       "vat_gbp": 2.42,
-      "amount_gbp": 50.72,
+      "amount_gbp": 50.76,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -2985,8 +2985,8 @@
           "register_id": "2",
           "label": "Peak",
           "consumption_kwh": 49.9,
-          "amount_gbp": 11.8,
-          "unit_rate_p_per_kwh": 23.65,
+          "amount_gbp": 11.82,
+          "unit_rate_p_per_kwh": 23.69,
           "opening_read_kwh": 5338.6,
           "closing_read_kwh": 5388.5
         },
@@ -2994,8 +2994,8 @@
           "register_id": "3",
           "label": "Off-peak",
           "consumption_kwh": 123.6,
-          "amount_gbp": 12.07,
-          "unit_rate_p_per_kwh": 9.765,
+          "amount_gbp": 12.09,
+          "unit_rate_p_per_kwh": 9.78,
           "opening_read_kwh": 2266.2,
           "closing_read_kwh": 2389.8
         }
@@ -3015,25 +3015,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18592,
+      "invoice_number": 16023,
       "due_date": "2025-05-15",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18593",
+      "id": "PROS-2021-0385-INV16024",
       "date": "2025-05-31",
       "period_start": "2025-05-01",
       "period_end": "2025-05-31",
       "commodity": "electricity",
       "consumption_kwh": 130.7,
-      "unit_rate_p_per_kwh": 13.23,
-      "commodity_amount_gbp": 17.29,
+      "unit_rate_p_per_kwh": 13.25,
+      "commodity_amount_gbp": 17.32,
       "standing_charge_gbp": 15.39,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.4965,
       "non_commodity_amount_gbp": 7.19,
       "vat_gbp": 1.99,
-      "amount_gbp": 41.86,
+      "amount_gbp": 41.89,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -3060,8 +3060,8 @@
           "register_id": "2",
           "label": "Peak",
           "consumption_kwh": 32.6,
-          "amount_gbp": 7.71,
-          "unit_rate_p_per_kwh": 23.65,
+          "amount_gbp": 7.72,
+          "unit_rate_p_per_kwh": 23.68,
           "opening_read_kwh": 5388.5,
           "closing_read_kwh": 5421.1
         },
@@ -3069,8 +3069,8 @@
           "register_id": "3",
           "label": "Off-peak",
           "consumption_kwh": 98.1,
-          "amount_gbp": 9.58,
-          "unit_rate_p_per_kwh": 9.77,
+          "amount_gbp": 9.6,
+          "unit_rate_p_per_kwh": 9.79,
           "opening_read_kwh": 2389.8,
           "closing_read_kwh": 2487.9
         }
@@ -3090,12 +3090,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18593,
+      "invoice_number": 16024,
       "due_date": "2025-06-16",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2021-0385-INV18594",
+      "id": "PROS-2021-0385-INV16025",
       "date": "2025-06-07",
       "period_start": "2025-06-01",
       "period_end": "2025-06-07",
@@ -3165,1011 +3165,1011 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18594,
+      "invoice_number": 16025,
       "due_date": "2025-06-23",
       "document_type": "bill"
     }
   ],
   "ledger": {
-    "as_of_date": "2025-07-04",
+    "as_of_date": "2025-06-23",
     "entries": [
       {
         "date": "2021-11-16",
         "type": "payment_received",
-        "invoice_number": 18551,
-        "amount_gbp": -42.72,
+        "invoice_number": 15982,
+        "amount_gbp": -43.01,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -42.72
+        "running_balance_gbp": -43.01
       },
       {
         "date": "2021-12-06",
         "type": "invoice_raised",
-        "invoice_number": 18551,
-        "amount_gbp": 26.47,
+        "invoice_number": 15982,
+        "amount_gbp": 26.66,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18551 raised",
-        "running_balance_gbp": -16.25
+        "description": "Invoice INV15982 raised",
+        "running_balance_gbp": -16.35
       },
       {
         "date": "2021-12-13",
         "type": "payment_received",
-        "invoice_number": 18552,
-        "amount_gbp": -42.72,
+        "invoice_number": 15983,
+        "amount_gbp": -43.01,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -58.97
+        "running_balance_gbp": -59.36
       },
       {
         "date": "2022-01-03",
         "type": "invoice_raised",
-        "invoice_number": 18552,
-        "amount_gbp": 52.8,
+        "invoice_number": 15983,
+        "amount_gbp": 53.18,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18552 raised",
-        "running_balance_gbp": -6.17
+        "description": "Invoice INV15983 raised",
+        "running_balance_gbp": -6.18
       },
       {
         "date": "2022-01-11",
         "type": "payment_received",
-        "invoice_number": 18553,
-        "amount_gbp": -42.72,
+        "invoice_number": 15984,
+        "amount_gbp": -43.01,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -48.89
+        "running_balance_gbp": -49.19
       },
       {
         "date": "2022-02-02",
         "type": "invoice_raised",
-        "invoice_number": 18553,
-        "amount_gbp": 53.14,
+        "invoice_number": 15984,
+        "amount_gbp": 53.52,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18553 raised",
-        "running_balance_gbp": 4.25
+        "description": "Invoice INV15984 raised",
+        "running_balance_gbp": 4.33
       },
       {
         "date": "2022-02-11",
         "type": "payment_received",
-        "invoice_number": 18554,
-        "amount_gbp": -42.72,
+        "invoice_number": 15985,
+        "amount_gbp": -43.01,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -38.47
+        "running_balance_gbp": -38.68
       },
       {
         "date": "2022-03-02",
         "type": "invoice_raised",
-        "invoice_number": 18554,
-        "amount_gbp": 50.88,
+        "invoice_number": 15985,
+        "amount_gbp": 51.25,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18554 raised",
-        "running_balance_gbp": 12.41
+        "description": "Invoice INV15985 raised",
+        "running_balance_gbp": 12.57
       },
       {
         "date": "2022-03-11",
         "type": "payment_received",
-        "invoice_number": 18555,
-        "amount_gbp": -42.72,
+        "invoice_number": 15986,
+        "amount_gbp": -43.01,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -30.31
+        "running_balance_gbp": -30.44
       },
       {
         "date": "2022-04-01",
         "type": "invoice_raised",
-        "invoice_number": 18555,
-        "amount_gbp": 48.87,
+        "invoice_number": 15986,
+        "amount_gbp": 49.21,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18555 raised",
-        "running_balance_gbp": 18.56
+        "description": "Invoice INV15986 raised",
+        "running_balance_gbp": 18.77
       },
       {
         "date": "2022-04-11",
         "type": "payment_received",
-        "invoice_number": 18556,
-        "amount_gbp": -42.72,
+        "invoice_number": 15987,
+        "amount_gbp": -43.01,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -24.16
+        "running_balance_gbp": -24.24
       },
       {
         "date": "2022-05-01",
         "type": "invoice_raised",
-        "invoice_number": 18556,
-        "amount_gbp": 49.89,
+        "invoice_number": 15987,
+        "amount_gbp": 50.18,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18556 raised",
-        "running_balance_gbp": 25.73
+        "description": "Invoice INV15987 raised",
+        "running_balance_gbp": 25.94
       },
       {
         "date": "2022-05-11",
         "type": "payment_received",
-        "invoice_number": 18557,
-        "amount_gbp": -42.72,
+        "invoice_number": 15988,
+        "amount_gbp": -43.01,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -16.99
+        "running_balance_gbp": -17.07
       },
       {
         "date": "2022-06-01",
         "type": "invoice_raised",
-        "invoice_number": 18557,
-        "amount_gbp": 44.06,
+        "invoice_number": 15988,
+        "amount_gbp": 44.3,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18557 raised",
-        "running_balance_gbp": 27.07
+        "description": "Invoice INV15988 raised",
+        "running_balance_gbp": 27.23
       },
       {
         "date": "2022-06-13",
         "type": "payment_received",
-        "invoice_number": 18558,
-        "amount_gbp": -42.72,
+        "invoice_number": 15989,
+        "amount_gbp": -43.01,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -15.65
+        "running_balance_gbp": -15.78
       },
       {
         "date": "2022-07-03",
         "type": "invoice_raised",
-        "invoice_number": 18558,
-        "amount_gbp": 39.45,
+        "invoice_number": 15989,
+        "amount_gbp": 39.66,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18558 raised",
-        "running_balance_gbp": 23.8
+        "description": "Invoice INV15989 raised",
+        "running_balance_gbp": 23.88
       },
       {
         "date": "2022-07-11",
         "type": "payment_received",
-        "invoice_number": 18559,
-        "amount_gbp": -42.72,
+        "invoice_number": 15990,
+        "amount_gbp": -43.01,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -18.92
+        "running_balance_gbp": -19.13
       },
       {
         "date": "2022-08-07",
         "type": "invoice_raised",
-        "invoice_number": 18559,
-        "amount_gbp": 38.76,
+        "invoice_number": 15990,
+        "amount_gbp": 38.95,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18559 raised",
-        "running_balance_gbp": 19.84
+        "description": "Invoice INV15990 raised",
+        "running_balance_gbp": 19.82
       },
       {
         "date": "2022-08-11",
         "type": "payment_received",
-        "invoice_number": 18560,
-        "amount_gbp": -42.72,
+        "invoice_number": 15991,
+        "amount_gbp": -43.01,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -22.88
+        "running_balance_gbp": -23.19
       },
       {
         "date": "2022-08-31",
         "type": "invoice_raised",
-        "invoice_number": 18560,
-        "amount_gbp": 40.44,
+        "invoice_number": 15991,
+        "amount_gbp": 40.66,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18560 raised",
-        "running_balance_gbp": 17.56
+        "description": "Invoice INV15991 raised",
+        "running_balance_gbp": 17.47
       },
       {
         "date": "2022-09-12",
         "type": "payment_received",
-        "invoice_number": 18561,
-        "amount_gbp": -42.72,
+        "invoice_number": 15992,
+        "amount_gbp": -43.01,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -25.16
+        "running_balance_gbp": -25.54
       },
       {
         "date": "2022-10-01",
         "type": "invoice_raised",
-        "invoice_number": 18561,
-        "amount_gbp": 45.49,
+        "invoice_number": 15992,
+        "amount_gbp": 45.74,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18561 raised",
-        "running_balance_gbp": 20.33
+        "description": "Invoice INV15992 raised",
+        "running_balance_gbp": 20.2
       },
       {
         "date": "2022-10-11",
         "type": "payment_received",
-        "invoice_number": 18562,
-        "amount_gbp": -42.72,
+        "invoice_number": 15993,
+        "amount_gbp": -43.01,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -22.39
+        "running_balance_gbp": -22.81
       },
       {
         "date": "2022-11-02",
         "type": "invoice_raised",
-        "invoice_number": 18562,
-        "amount_gbp": 41.76,
+        "invoice_number": 15993,
+        "amount_gbp": 41.99,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18562 raised",
-        "running_balance_gbp": 19.37
+        "description": "Invoice INV15993 raised",
+        "running_balance_gbp": 19.18
       },
       {
         "date": "2022-11-02",
         "type": "scheme_credit",
-        "invoice_number": 18562,
+        "invoice_number": 15993,
         "amount_gbp": -66.0,
         "info_amount_gbp": null,
         "method": null,
         "description": "Energy Bills Support Scheme credit",
-        "running_balance_gbp": -46.63
+        "running_balance_gbp": -46.82
       },
       {
         "date": "2022-11-11",
         "type": "payment_received",
-        "invoice_number": 18563,
+        "invoice_number": 15994,
         "amount_gbp": -45,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -91.63
+        "running_balance_gbp": -91.82
       },
       {
         "date": "2022-12-01",
         "type": "invoice_raised",
-        "invoice_number": 18563,
-        "amount_gbp": 66.68,
+        "invoice_number": 15994,
+        "amount_gbp": 66.81,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18563 raised",
-        "running_balance_gbp": -24.95
+        "description": "Invoice INV15994 raised",
+        "running_balance_gbp": -25.01
       },
       {
         "date": "2022-12-01",
         "type": "scheme_credit",
-        "invoice_number": 18563,
+        "invoice_number": 15994,
         "amount_gbp": -66.0,
         "info_amount_gbp": null,
         "method": null,
         "description": "Energy Bills Support Scheme credit",
-        "running_balance_gbp": -90.95
+        "running_balance_gbp": -91.01
       },
       {
         "date": "2022-12-12",
         "type": "payment_received",
-        "invoice_number": 18564,
+        "invoice_number": 15995,
         "amount_gbp": -45,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -135.95
+        "running_balance_gbp": -136.01
       },
       {
         "date": "2023-01-02",
         "type": "invoice_raised",
-        "invoice_number": 18564,
+        "invoice_number": 15995,
         "amount_gbp": 103.76,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18564 raised",
-        "running_balance_gbp": -32.19
+        "description": "Invoice INV15995 raised",
+        "running_balance_gbp": -32.25
       },
       {
         "date": "2023-01-02",
         "type": "scheme_credit",
-        "invoice_number": 18564,
+        "invoice_number": 15995,
         "amount_gbp": -67.0,
         "info_amount_gbp": null,
         "method": null,
         "description": "Energy Bills Support Scheme credit",
-        "running_balance_gbp": -99.19
+        "running_balance_gbp": -99.25
       },
       {
         "date": "2023-02-02",
         "type": "invoice_raised",
-        "invoice_number": 18565,
+        "invoice_number": 15996,
         "amount_gbp": 96.03,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18565 raised",
-        "running_balance_gbp": -3.16
+        "description": "Invoice INV15996 raised",
+        "running_balance_gbp": -3.22
       },
       {
         "date": "2023-02-02",
         "type": "scheme_credit",
-        "invoice_number": 18565,
+        "invoice_number": 15996,
         "amount_gbp": -67.0,
         "info_amount_gbp": null,
         "method": null,
         "description": "Energy Bills Support Scheme credit",
-        "running_balance_gbp": -70.16
+        "running_balance_gbp": -70.22
       },
       {
         "date": "2023-02-13",
         "type": "payment_received",
-        "invoice_number": 18566,
+        "invoice_number": 15997,
         "amount_gbp": -45,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -115.16
+        "running_balance_gbp": -115.22
       },
       {
         "date": "2023-02-28",
         "type": "invoice_raised",
-        "invoice_number": 18566,
+        "invoice_number": 15997,
         "amount_gbp": 90.16,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18566 raised",
-        "running_balance_gbp": -25.0
+        "description": "Invoice INV15997 raised",
+        "running_balance_gbp": -25.06
       },
       {
         "date": "2023-02-28",
         "type": "scheme_credit",
-        "invoice_number": 18566,
+        "invoice_number": 15997,
         "amount_gbp": -67.0,
         "info_amount_gbp": null,
         "method": null,
         "description": "Energy Bills Support Scheme credit",
-        "running_balance_gbp": -92.0
+        "running_balance_gbp": -92.06
       },
       {
         "date": "2023-03-13",
         "type": "payment_received",
-        "invoice_number": 18567,
+        "invoice_number": 15998,
         "amount_gbp": -45,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -137.0
+        "running_balance_gbp": -137.06
       },
       {
         "date": "2023-03-31",
         "type": "invoice_raised",
-        "invoice_number": 18567,
+        "invoice_number": 15998,
         "amount_gbp": 84.89,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18567 raised",
-        "running_balance_gbp": -52.11
+        "description": "Invoice INV15998 raised",
+        "running_balance_gbp": -52.17
       },
       {
         "date": "2023-03-31",
         "type": "scheme_credit",
-        "invoice_number": 18567,
+        "invoice_number": 15998,
         "amount_gbp": -67.0,
         "info_amount_gbp": null,
         "method": null,
         "description": "Energy Bills Support Scheme credit",
-        "running_balance_gbp": -119.11
+        "running_balance_gbp": -119.17
       },
       {
         "date": "2023-04-11",
         "type": "payment_received",
-        "invoice_number": 18568,
+        "invoice_number": 15999,
         "amount_gbp": -45,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -164.11
+        "running_balance_gbp": -164.17
       },
       {
         "date": "2023-05-03",
         "type": "invoice_raised",
-        "invoice_number": 18568,
+        "invoice_number": 15999,
         "amount_gbp": 76.36,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18568 raised",
-        "running_balance_gbp": -87.75
+        "description": "Invoice INV15999 raised",
+        "running_balance_gbp": -87.81
       },
       {
         "date": "2023-05-08",
         "type": "payment_received",
-        "invoice_number": 18565,
-        "amount_gbp": -4.79,
+        "invoice_number": 15996,
+        "amount_gbp": -5.02,
         "info_amount_gbp": null,
         "method": null,
         "description": "Payment received towards a returned collection",
-        "running_balance_gbp": -92.54
+        "running_balance_gbp": -92.83
       },
       {
         "date": "2023-05-08",
         "type": "payment_received",
-        "invoice_number": 18565,
-        "amount_gbp": -40.21,
+        "invoice_number": 15996,
+        "amount_gbp": -39.98,
         "info_amount_gbp": null,
         "method": null,
         "description": "Payment received towards a returned collection",
-        "running_balance_gbp": -132.75
+        "running_balance_gbp": -132.81
       },
       {
         "date": "2023-05-11",
         "type": "payment_received",
-        "invoice_number": 18569,
+        "invoice_number": 16000,
         "amount_gbp": -45,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -177.75
+        "running_balance_gbp": -177.81
       },
       {
         "date": "2023-06-02",
         "type": "invoice_raised",
-        "invoice_number": 18569,
+        "invoice_number": 16000,
         "amount_gbp": 65.28,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18569 raised",
-        "running_balance_gbp": -112.47
+        "description": "Invoice INV16000 raised",
+        "running_balance_gbp": -112.53
       },
       {
         "date": "2023-06-12",
         "type": "payment_received",
-        "invoice_number": 18570,
+        "invoice_number": 16001,
         "amount_gbp": -45,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -157.47
+        "running_balance_gbp": -157.53
       },
       {
         "date": "2023-07-03",
         "type": "invoice_raised",
-        "invoice_number": 18570,
+        "invoice_number": 16001,
         "amount_gbp": 62.78,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18570 raised",
-        "running_balance_gbp": -94.69
+        "description": "Invoice INV16001 raised",
+        "running_balance_gbp": -94.75
       },
       {
         "date": "2023-07-11",
         "type": "payment_received",
-        "invoice_number": 18571,
+        "invoice_number": 16002,
         "amount_gbp": -45,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -139.69
+        "running_balance_gbp": -139.75
       },
       {
         "date": "2023-08-01",
         "type": "invoice_raised",
-        "invoice_number": 18571,
+        "invoice_number": 16002,
         "amount_gbp": 59.05,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18571 raised",
-        "running_balance_gbp": -80.64
+        "description": "Invoice INV16002 raised",
+        "running_balance_gbp": -80.7
       },
       {
         "date": "2023-08-11",
         "type": "payment_received",
-        "invoice_number": 18572,
+        "invoice_number": 16003,
         "amount_gbp": -45,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -125.64
+        "running_balance_gbp": -125.7
       },
       {
         "date": "2023-09-03",
         "type": "invoice_raised",
-        "invoice_number": 18572,
+        "invoice_number": 16003,
         "amount_gbp": 59.52,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18572 raised",
-        "running_balance_gbp": -66.12
+        "description": "Invoice INV16003 raised",
+        "running_balance_gbp": -66.18
       },
       {
         "date": "2023-09-11",
         "type": "payment_received",
-        "invoice_number": 18573,
+        "invoice_number": 16004,
         "amount_gbp": -45,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -111.12
+        "running_balance_gbp": -111.18
       },
       {
         "date": "2023-10-04",
         "type": "invoice_raised",
-        "invoice_number": 18573,
+        "invoice_number": 16004,
         "amount_gbp": 60.37,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18573 raised",
-        "running_balance_gbp": -50.75
+        "description": "Invoice INV16004 raised",
+        "running_balance_gbp": -50.81
       },
       {
         "date": "2023-10-11",
         "type": "payment_received",
-        "invoice_number": 18574,
+        "invoice_number": 16005,
         "amount_gbp": -45,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -95.75
+        "running_balance_gbp": -95.81
       },
       {
         "date": "2023-11-05",
         "type": "invoice_raised",
-        "invoice_number": 18574,
+        "invoice_number": 16005,
         "amount_gbp": 61.96,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18574 raised",
-        "running_balance_gbp": -33.79
+        "description": "Invoice INV16005 raised",
+        "running_balance_gbp": -33.85
       },
       {
         "date": "2023-11-13",
         "type": "payment_received",
-        "invoice_number": 18575,
-        "amount_gbp": -102.9,
+        "invoice_number": 16006,
+        "amount_gbp": -102.91,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -136.69
+        "running_balance_gbp": -136.76
       },
       {
         "date": "2023-12-02",
         "type": "invoice_raised",
-        "invoice_number": 18575,
+        "invoice_number": 16006,
         "amount_gbp": 74.79,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18575 raised",
-        "running_balance_gbp": -61.9
+        "description": "Invoice INV16006 raised",
+        "running_balance_gbp": -61.97
       },
       {
         "date": "2023-12-11",
         "type": "payment_received",
-        "invoice_number": 18576,
-        "amount_gbp": -102.9,
+        "invoice_number": 16007,
+        "amount_gbp": -102.91,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -164.8
+        "running_balance_gbp": -164.88
       },
       {
         "date": "2024-01-06",
         "type": "invoice_raised",
-        "invoice_number": 18576,
+        "invoice_number": 16007,
         "amount_gbp": 78.55,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18576 raised",
-        "running_balance_gbp": -86.25
+        "description": "Invoice INV16007 raised",
+        "running_balance_gbp": -86.33
       },
       {
         "date": "2024-01-11",
         "type": "payment_received",
-        "invoice_number": 18577,
-        "amount_gbp": -102.9,
+        "invoice_number": 16008,
+        "amount_gbp": -102.91,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -189.15
+        "running_balance_gbp": -189.24
       },
       {
         "date": "2024-01-31",
         "type": "invoice_raised",
-        "invoice_number": 18577,
+        "invoice_number": 16008,
         "amount_gbp": 90.45,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18577 raised",
-        "running_balance_gbp": -98.7
+        "description": "Invoice INV16008 raised",
+        "running_balance_gbp": -98.79
       },
       {
         "date": "2024-02-12",
         "type": "payment_received",
-        "invoice_number": 18578,
-        "amount_gbp": -102.9,
+        "invoice_number": 16009,
+        "amount_gbp": -102.91,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -201.6
+        "running_balance_gbp": -201.7
       },
       {
         "date": "2024-03-01",
         "type": "invoice_raised",
-        "invoice_number": 18578,
+        "invoice_number": 16009,
         "amount_gbp": 73.73,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18578 raised",
-        "running_balance_gbp": -127.87
+        "description": "Invoice INV16009 raised",
+        "running_balance_gbp": -127.97
       },
       {
         "date": "2024-03-11",
         "type": "payment_received",
-        "invoice_number": 18579,
-        "amount_gbp": -102.9,
+        "invoice_number": 16010,
+        "amount_gbp": -102.91,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -230.77
+        "running_balance_gbp": -230.88
       },
       {
         "date": "2024-04-01",
         "type": "invoice_raised",
-        "invoice_number": 18579,
+        "invoice_number": 16010,
         "amount_gbp": 69.8,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18579 raised",
-        "running_balance_gbp": -160.97
+        "description": "Invoice INV16010 raised",
+        "running_balance_gbp": -161.08
       },
       {
         "date": "2024-04-11",
         "type": "payment_received",
-        "invoice_number": 18580,
-        "amount_gbp": -102.9,
+        "invoice_number": 16011,
+        "amount_gbp": -102.91,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -263.87
+        "running_balance_gbp": -263.99
       },
       {
         "date": "2024-04-30",
         "type": "invoice_raised",
-        "invoice_number": 18580,
+        "invoice_number": 16011,
         "amount_gbp": 60.43,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18580 raised",
-        "running_balance_gbp": -203.44
+        "description": "Invoice INV16011 raised",
+        "running_balance_gbp": -203.56
       },
       {
         "date": "2024-05-13",
         "type": "payment_received",
-        "invoice_number": 18581,
-        "amount_gbp": -102.9,
+        "invoice_number": 16012,
+        "amount_gbp": -102.91,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -306.34
+        "running_balance_gbp": -306.47
       },
       {
         "date": "2024-05-31",
         "type": "invoice_raised",
-        "invoice_number": 18581,
+        "invoice_number": 16012,
         "amount_gbp": 57.01,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18581 raised",
-        "running_balance_gbp": -249.33
+        "description": "Invoice INV16012 raised",
+        "running_balance_gbp": -249.46
       },
       {
         "date": "2024-06-11",
         "type": "payment_received",
-        "invoice_number": 18582,
-        "amount_gbp": -102.9,
+        "invoice_number": 16013,
+        "amount_gbp": -102.91,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -352.23
+        "running_balance_gbp": -352.37
       },
       {
         "date": "2024-07-02",
         "type": "invoice_raised",
-        "invoice_number": 18582,
+        "invoice_number": 16013,
         "amount_gbp": 54.7,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18582 raised",
-        "running_balance_gbp": -297.53
+        "description": "Invoice INV16013 raised",
+        "running_balance_gbp": -297.67
       },
       {
         "date": "2024-07-11",
         "type": "payment_received",
-        "invoice_number": 18583,
-        "amount_gbp": -102.9,
+        "invoice_number": 16014,
+        "amount_gbp": -102.91,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -400.43
+        "running_balance_gbp": -400.58
       },
       {
         "date": "2024-08-01",
         "type": "invoice_raised",
-        "invoice_number": 18583,
+        "invoice_number": 16014,
         "amount_gbp": 51.11,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18583 raised",
-        "running_balance_gbp": -349.32
+        "description": "Invoice INV16014 raised",
+        "running_balance_gbp": -349.47
       },
       {
         "date": "2024-08-12",
         "type": "payment_received",
-        "invoice_number": 18584,
-        "amount_gbp": -102.9,
+        "invoice_number": 16015,
+        "amount_gbp": -102.91,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -452.22
+        "running_balance_gbp": -452.38
       },
       {
         "date": "2024-08-31",
         "type": "invoice_raised",
-        "invoice_number": 18584,
+        "invoice_number": 16015,
         "amount_gbp": 50.66,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18584 raised",
-        "running_balance_gbp": -401.56
+        "description": "Invoice INV16015 raised",
+        "running_balance_gbp": -401.72
       },
       {
         "date": "2024-09-11",
         "type": "payment_received",
-        "invoice_number": 18585,
-        "amount_gbp": -102.9,
+        "invoice_number": 16016,
+        "amount_gbp": -102.91,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -504.46
+        "running_balance_gbp": -504.63
       },
       {
         "date": "2024-10-02",
         "type": "invoice_raised",
-        "invoice_number": 18585,
+        "invoice_number": 16016,
         "amount_gbp": 53.82,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18585 raised",
-        "running_balance_gbp": -450.64
+        "description": "Invoice INV16016 raised",
+        "running_balance_gbp": -450.81
       },
       {
         "date": "2024-10-11",
         "type": "payment_received",
-        "invoice_number": 18586,
-        "amount_gbp": -102.9,
+        "invoice_number": 16017,
+        "amount_gbp": -102.91,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -553.54
+        "running_balance_gbp": -553.72
       },
       {
         "date": "2024-11-02",
         "type": "invoice_raised",
-        "invoice_number": 18586,
+        "invoice_number": 16017,
         "amount_gbp": 61.31,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18586 raised",
-        "running_balance_gbp": -492.23
+        "description": "Invoice INV16017 raised",
+        "running_balance_gbp": -492.41
       },
       {
         "date": "2024-11-11",
         "type": "payment_received",
-        "invoice_number": 18587,
+        "invoice_number": 16018,
         "amount_gbp": -65,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -557.23
+        "running_balance_gbp": -557.41
       },
       {
         "date": "2024-12-01",
         "type": "invoice_raised",
-        "invoice_number": 18587,
-        "amount_gbp": 65.46,
+        "invoice_number": 16018,
+        "amount_gbp": 65.49,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18587 raised",
-        "running_balance_gbp": -491.77
+        "description": "Invoice INV16018 raised",
+        "running_balance_gbp": -491.92
       },
       {
         "date": "2024-12-11",
         "type": "payment_received",
-        "invoice_number": 18588,
+        "invoice_number": 16019,
         "amount_gbp": -65,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -556.77
+        "running_balance_gbp": -556.92
       },
       {
         "date": "2025-01-05",
         "type": "invoice_raised",
-        "invoice_number": 18588,
-        "amount_gbp": 63.13,
+        "invoice_number": 16019,
+        "amount_gbp": 63.18,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18588 raised",
-        "running_balance_gbp": -493.64
+        "description": "Invoice INV16019 raised",
+        "running_balance_gbp": -493.74
       },
       {
         "date": "2025-01-13",
         "type": "payment_received",
-        "invoice_number": 18589,
+        "invoice_number": 16020,
         "amount_gbp": -65,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -558.64
+        "running_balance_gbp": -558.74
       },
       {
         "date": "2025-02-01",
         "type": "invoice_raised",
-        "invoice_number": 18589,
-        "amount_gbp": 66.06,
+        "invoice_number": 16020,
+        "amount_gbp": 66.12,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18589 raised",
-        "running_balance_gbp": -492.58
+        "description": "Invoice INV16020 raised",
+        "running_balance_gbp": -492.62
       },
       {
         "date": "2025-02-11",
         "type": "payment_received",
-        "invoice_number": 18590,
+        "invoice_number": 16021,
         "amount_gbp": -65,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -557.58
+        "running_balance_gbp": -557.62
       },
       {
         "date": "2025-03-02",
         "type": "invoice_raised",
-        "invoice_number": 18590,
-        "amount_gbp": 68.93,
+        "invoice_number": 16021,
+        "amount_gbp": 68.98,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18590 raised",
-        "running_balance_gbp": -488.65
+        "description": "Invoice INV16021 raised",
+        "running_balance_gbp": -488.64
       },
       {
         "date": "2025-03-11",
         "type": "payment_received",
-        "invoice_number": 18591,
+        "invoice_number": 16022,
         "amount_gbp": -65,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -553.65
+        "running_balance_gbp": -553.64
       },
       {
         "date": "2025-04-01",
         "type": "invoice_raised",
-        "invoice_number": 18591,
-        "amount_gbp": 60.84,
+        "invoice_number": 16022,
+        "amount_gbp": 60.89,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18591 raised",
-        "running_balance_gbp": -492.81
+        "description": "Invoice INV16022 raised",
+        "running_balance_gbp": -492.75
       },
       {
         "date": "2025-04-11",
         "type": "payment_received",
-        "invoice_number": 18592,
+        "invoice_number": 16023,
         "amount_gbp": -65,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -557.81
+        "running_balance_gbp": -557.75
       },
       {
         "date": "2025-05-01",
         "type": "invoice_raised",
-        "invoice_number": 18592,
-        "amount_gbp": 50.72,
+        "invoice_number": 16023,
+        "amount_gbp": 50.76,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18592 raised",
-        "running_balance_gbp": -507.09
+        "description": "Invoice INV16023 raised",
+        "running_balance_gbp": -506.99
       },
       {
         "date": "2025-05-12",
         "type": "payment_received",
-        "invoice_number": 18593,
+        "invoice_number": 16024,
         "amount_gbp": -65,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -572.09
+        "running_balance_gbp": -571.99
       },
       {
         "date": "2025-06-02",
         "type": "invoice_raised",
-        "invoice_number": 18593,
-        "amount_gbp": 41.86,
+        "invoice_number": 16024,
+        "amount_gbp": 41.89,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18593 raised",
-        "running_balance_gbp": -530.23
+        "description": "Invoice INV16024 raised",
+        "running_balance_gbp": -530.1
       },
       {
         "date": "2025-06-09",
         "type": "invoice_raised",
-        "invoice_number": 18594,
+        "invoice_number": 16025,
         "amount_gbp": 10.22,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18594 raised",
-        "running_balance_gbp": -520.01
+        "description": "Invoice INV16025 raised",
+        "running_balance_gbp": -519.88
       },
       {
         "date": "2025-06-11",
         "type": "payment_received",
-        "invoice_number": 18594,
+        "invoice_number": 16025,
         "amount_gbp": -65,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -585.01
+        "running_balance_gbp": -584.88
       }
     ],
-    "current_balance_gbp": -585.01,
-    "total_billed_gbp": 2622.43,
-    "total_collected_gbp": 2807.44,
+    "current_balance_gbp": -584.88,
+    "total_billed_gbp": 2626.16,
+    "total_collected_gbp": 2811.04,
     "total_written_off_gross_gbp": 0,
     "total_scheme_credit_gbp": 400.0,
     "total_deemed_gbp": 0,
@@ -4178,12 +4178,12 @@
     "total_epg_support_gbp": 347.96
   },
   "payment_record": {
-    "due": 44,
-    "payments": 43,
+    "due": 43,
+    "payments": 42,
     "returned": 0,
     "missed": 1,
     "missed_dd": 0,
-    "as_of": "2025-06-24"
+    "as_of": "2025-06-17"
   },
   "consumption": {
     "unit": "kWh",
@@ -4384,7 +4384,7 @@
       "date": "2024-11-15",
       "event_type": "outcome_renewed",
       "description": "Renewal outcome: RENEWED -- company believed 13% churn risk at decision time, SIM realized probability was 0%.",
-      "company_belief": 0.132,
+      "company_belief": 0.129,
       "sim_truth": 0.0,
       "amount_gbp": null,
       "outcome": "renewed",

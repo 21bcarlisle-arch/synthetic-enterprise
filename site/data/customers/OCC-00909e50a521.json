@@ -14,13 +14,13 @@
   },
   "mprn": null,
   "lifetime_revenue_gbp": 1211.71,
-  "lifetime_gross_gbp": 839.41,
-  "lifetime_net_gbp": 158.56,
-  "lifetime_net_after_cts_gbp": -54.23,
+  "lifetime_gross_gbp": 804.07,
+  "lifetime_net_gbp": 123.22,
+  "lifetime_net_after_cts_gbp": -89.57,
   "cost_to_serve_gbp": 212.8,
   "pricing_action": {
     "flag": "NET_NEGATIVE",
-    "recommended_uplift_pct": 4.5
+    "recommended_uplift_pct": 7.4
   },
   "avg_hedge_fraction": 0.8654,
   "clv_gbp": null,
@@ -32,7 +32,7 @@
   "forward_looking_account_id": "OCC-00909e50a521",
   "commodity_split": {
     "electricity": {
-      "net_gbp": 158.56,
+      "net_gbp": 123.22,
       "revenue_gbp": 1211.71
     },
     "gas": null
@@ -42,24 +42,24 @@
     {
       "year": 2019,
       "revenue_gbp": 10.42,
-      "gross_gbp": 9.26,
-      "net_gbp": -3.51,
+      "gross_gbp": 9.16,
+      "net_gbp": -3.61,
       "tariff_min": 170.0,
       "tariff_max": 170.0
     },
     {
       "year": 2020,
       "revenue_gbp": 454.52,
-      "gross_gbp": 370.04,
-      "net_gbp": 98.79,
+      "gross_gbp": 362.02,
+      "net_gbp": 90.78,
       "tariff_min": 163.71,
       "tariff_max": 170.0
     },
     {
       "year": 2021,
       "revenue_gbp": 746.76,
-      "gross_gbp": 460.11,
-      "net_gbp": 63.28,
+      "gross_gbp": 432.89,
+      "net_gbp": 36.06,
       "tariff_min": 163.71,
       "tariff_max": 198.1
     }
@@ -1722,7 +1722,7 @@
     }
   ],
   "ledger": {
-    "as_of_date": "2025-07-04",
+    "as_of_date": "2025-06-23",
     "entries": [
       {
         "date": "2020-01-02",

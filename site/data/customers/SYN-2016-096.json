@@ -13,16 +13,16 @@
     "bottom_line": "1039521849550"
   },
   "mprn": null,
-  "lifetime_revenue_gbp": 1902.48,
-  "lifetime_gross_gbp": 1373.19,
-  "lifetime_net_gbp": 540.81,
-  "lifetime_net_after_cts_gbp": 158.1,
+  "lifetime_revenue_gbp": 1908.04,
+  "lifetime_gross_gbp": 1329.52,
+  "lifetime_net_gbp": 497.12,
+  "lifetime_net_after_cts_gbp": 114.42,
   "cost_to_serve_gbp": 382.7,
   "pricing_action": {
     "flag": "OK",
     "recommended_uplift_pct": null
   },
-  "avg_hedge_fraction": 0.8821,
+  "avg_hedge_fraction": 0.8819,
   "clv_gbp": null,
   "churn_probability": null,
   "expected_lifetime_periods": null,
@@ -32,56 +32,56 @@
   "forward_looking_account_id": "SYN-2016-096",
   "commodity_split": {
     "electricity": {
-      "net_gbp": 540.81,
-      "revenue_gbp": 1902.48
+      "net_gbp": 497.12,
+      "revenue_gbp": 1908.04
     },
     "gas": null
   },
   "dual_fuel_combined": {
     "gas_account_id": "SYN-2016-096g",
-    "gas_lifetime_net_gbp": 855.07,
-    "gas_lifetime_revenue_gbp": 2192.66,
-    "combined_net_gbp": 1395.88,
-    "combined_revenue_gbp": 4095.15
+    "gas_lifetime_net_gbp": 849.18,
+    "gas_lifetime_revenue_gbp": 2186.77,
+    "combined_net_gbp": 1346.3,
+    "combined_revenue_gbp": 4094.81
   },
   "annual_pnl": [
     {
       "year": 2016,
       "revenue_gbp": 272.36,
-      "gross_gbp": 182.81,
-      "net_gbp": 43.25,
+      "gross_gbp": 174.32,
+      "net_gbp": 34.76,
       "tariff_min": 103.06,
       "tariff_max": 103.06
     },
     {
       "year": 2017,
       "revenue_gbp": 411.71,
-      "gross_gbp": 299.43,
-      "net_gbp": 123.46,
+      "gross_gbp": 288.78,
+      "net_gbp": 112.81,
       "tariff_min": 103.06,
       "tariff_max": 147.62
     },
     {
       "year": 2018,
-      "revenue_gbp": 446.46,
-      "gross_gbp": 292.86,
-      "net_gbp": 99.65,
-      "tariff_min": 146.81,
+      "revenue_gbp": 450.9,
+      "gross_gbp": 283.27,
+      "net_gbp": 90.04,
+      "tariff_min": 149.02,
       "tariff_max": 155.24
     },
     {
       "year": 2019,
-      "revenue_gbp": 504.76,
-      "gross_gbp": 382.91,
-      "net_gbp": 171.79,
-      "tariff_min": 146.81,
+      "revenue_gbp": 505.87,
+      "gross_gbp": 372.86,
+      "net_gbp": 161.74,
+      "tariff_min": 149.02,
       "tariff_max": 176.76
     },
     {
       "year": 2020,
       "revenue_gbp": 267.19,
-      "gross_gbp": 215.18,
-      "net_gbp": 102.65,
+      "gross_gbp": 210.3,
+      "net_gbp": 97.77,
       "tariff_min": 169.62,
       "tariff_max": 170.0
     }
@@ -91,8 +91,8 @@
       "date": "2018-03-01",
       "type": "renewed",
       "commodity": "electricity",
-      "detail": "Tariff renewed at 147.0 \u00a3/MWh",
-      "effect": "Unit rate stepped 10.23p/kWh -> 9.38p/kWh"
+      "detail": "Tariff renewed at 149.0 \u00a3/MWh",
+      "effect": "Unit rate stepped 10.23p/kWh -> 9.60p/kWh"
     },
     {
       "type": "final_bill",
@@ -105,7 +105,7 @@
   "world_life_events_outside_supply": [],
   "invoices": [
     {
-      "id": "SYN-2016-096-INV26842",
+      "id": "SYN-2016-096-INV22783",
       "date": "2016-03-31",
       "period_start": "2016-03-01",
       "period_end": "2016-03-31",
@@ -164,12 +164,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26842,
+      "invoice_number": 22783,
       "due_date": "2016-04-16",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26843",
+      "id": "SYN-2016-096-INV22784",
       "date": "2016-04-30",
       "period_start": "2016-04-01",
       "period_end": "2016-04-30",
@@ -228,12 +228,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26843,
+      "invoice_number": 22784,
       "due_date": "2016-05-16",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26844",
+      "id": "SYN-2016-096-INV22785",
       "date": "2016-05-31",
       "period_start": "2016-05-01",
       "period_end": "2016-05-31",
@@ -292,12 +292,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26844,
+      "invoice_number": 22785,
       "due_date": "2016-06-15",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26845",
+      "id": "SYN-2016-096-INV22786",
       "date": "2016-06-30",
       "period_start": "2016-06-01",
       "period_end": "2016-06-30",
@@ -356,12 +356,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26845,
+      "invoice_number": 22786,
       "due_date": "2016-07-14",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26846",
+      "id": "SYN-2016-096-INV22787",
       "date": "2016-07-31",
       "period_start": "2016-07-01",
       "period_end": "2016-07-31",
@@ -420,12 +420,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26846,
+      "invoice_number": 22787,
       "due_date": "2016-08-15",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26847",
+      "id": "SYN-2016-096-INV22788",
       "date": "2016-08-31",
       "period_start": "2016-08-01",
       "period_end": "2016-08-31",
@@ -484,12 +484,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26847,
+      "invoice_number": 22788,
       "due_date": "2016-09-17",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26848",
+      "id": "SYN-2016-096-INV22789",
       "date": "2016-09-30",
       "period_start": "2016-09-01",
       "period_end": "2016-09-30",
@@ -548,12 +548,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26848,
+      "invoice_number": 22789,
       "due_date": "2016-10-20",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26849",
+      "id": "SYN-2016-096-INV22790",
       "date": "2016-10-31",
       "period_start": "2016-10-01",
       "period_end": "2016-10-31",
@@ -612,12 +612,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26849,
+      "invoice_number": 22790,
       "due_date": "2016-11-15",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26850",
+      "id": "SYN-2016-096-INV22791",
       "date": "2016-11-30",
       "period_start": "2016-11-01",
       "period_end": "2016-11-30",
@@ -680,23 +680,23 @@
         }
       ],
       "catchup_corrects_invoices": [
-        "SYN-2016-096-INV26842",
-        "SYN-2016-096-INV26843",
-        "SYN-2016-096-INV26844",
-        "SYN-2016-096-INV26845",
-        "SYN-2016-096-INV26846",
-        "SYN-2016-096-INV26847",
-        "SYN-2016-096-INV26848",
-        "SYN-2016-096-INV26849"
+        "SYN-2016-096-INV22783",
+        "SYN-2016-096-INV22784",
+        "SYN-2016-096-INV22785",
+        "SYN-2016-096-INV22786",
+        "SYN-2016-096-INV22787",
+        "SYN-2016-096-INV22788",
+        "SYN-2016-096-INV22789",
+        "SYN-2016-096-INV22790"
       ],
       "catchup_written_off_gbp": 0.0,
       "catchup_back_billing_cap_applied": false,
-      "invoice_number": 26850,
+      "invoice_number": 22791,
       "due_date": "2016-12-16",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26851",
+      "id": "SYN-2016-096-INV22792",
       "date": "2016-12-31",
       "period_start": "2016-12-01",
       "period_end": "2016-12-31",
@@ -755,12 +755,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26851,
+      "invoice_number": 22792,
       "due_date": "2017-01-15",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26852",
+      "id": "SYN-2016-096-INV22793",
       "date": "2017-01-31",
       "period_start": "2017-01-01",
       "period_end": "2017-01-31",
@@ -819,12 +819,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26852,
+      "invoice_number": 22793,
       "due_date": "2017-02-15",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26853",
+      "id": "SYN-2016-096-INV22794",
       "date": "2017-02-28",
       "period_start": "2017-02-01",
       "period_end": "2017-02-28",
@@ -883,12 +883,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26853,
+      "invoice_number": 22794,
       "due_date": "2017-03-18",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26854",
+      "id": "SYN-2016-096-INV22795",
       "date": "2017-03-31",
       "period_start": "2017-03-01",
       "period_end": "2017-03-31",
@@ -947,12 +947,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26854,
+      "invoice_number": 22795,
       "due_date": "2017-04-14",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26855",
+      "id": "SYN-2016-096-INV22796",
       "date": "2017-04-30",
       "period_start": "2017-04-01",
       "period_end": "2017-04-30",
@@ -1011,12 +1011,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26855,
+      "invoice_number": 22796,
       "due_date": "2017-05-19",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26856",
+      "id": "SYN-2016-096-INV22797",
       "date": "2017-05-31",
       "period_start": "2017-05-01",
       "period_end": "2017-05-31",
@@ -1079,20 +1079,20 @@
         }
       ],
       "catchup_corrects_invoices": [
-        "SYN-2016-096-INV26851",
-        "SYN-2016-096-INV26852",
-        "SYN-2016-096-INV26853",
-        "SYN-2016-096-INV26854",
-        "SYN-2016-096-INV26855"
+        "SYN-2016-096-INV22792",
+        "SYN-2016-096-INV22793",
+        "SYN-2016-096-INV22794",
+        "SYN-2016-096-INV22795",
+        "SYN-2016-096-INV22796"
       ],
       "catchup_written_off_gbp": 0.0,
       "catchup_back_billing_cap_applied": false,
-      "invoice_number": 26856,
+      "invoice_number": 22797,
       "due_date": "2017-06-20",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26857",
+      "id": "SYN-2016-096-INV22798",
       "date": "2017-06-30",
       "period_start": "2017-06-01",
       "period_end": "2017-06-30",
@@ -1151,12 +1151,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26857,
+      "invoice_number": 22798,
       "due_date": "2017-07-17",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26858",
+      "id": "SYN-2016-096-INV22799",
       "date": "2017-07-31",
       "period_start": "2017-07-01",
       "period_end": "2017-07-31",
@@ -1215,12 +1215,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26858,
+      "invoice_number": 22799,
       "due_date": "2017-08-16",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26859",
+      "id": "SYN-2016-096-INV22800",
       "date": "2017-08-31",
       "period_start": "2017-08-01",
       "period_end": "2017-08-31",
@@ -1279,12 +1279,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26859,
+      "invoice_number": 22800,
       "due_date": "2017-09-17",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26860",
+      "id": "SYN-2016-096-INV22801",
       "date": "2017-09-30",
       "period_start": "2017-09-01",
       "period_end": "2017-09-30",
@@ -1343,12 +1343,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26860,
+      "invoice_number": 22801,
       "due_date": "2017-10-19",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26861",
+      "id": "SYN-2016-096-INV22802",
       "date": "2017-10-31",
       "period_start": "2017-10-01",
       "period_end": "2017-10-31",
@@ -1407,12 +1407,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26861,
+      "invoice_number": 22802,
       "due_date": "2017-11-15",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26862",
+      "id": "SYN-2016-096-INV22803",
       "date": "2017-11-30",
       "period_start": "2017-11-01",
       "period_end": "2017-11-30",
@@ -1471,12 +1471,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26862,
+      "invoice_number": 22803,
       "due_date": "2017-12-19",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26863",
+      "id": "SYN-2016-096-INV22804",
       "date": "2017-12-31",
       "period_start": "2017-12-01",
       "period_end": "2017-12-31",
@@ -1535,12 +1535,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26863,
+      "invoice_number": 22804,
       "due_date": "2018-01-19",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26864",
+      "id": "SYN-2016-096-INV22805",
       "date": "2018-01-31",
       "period_start": "2018-01-01",
       "period_end": "2018-01-31",
@@ -1599,12 +1599,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26864,
+      "invoice_number": 22805,
       "due_date": "2018-02-18",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26865",
+      "id": "SYN-2016-096-INV22806",
       "date": "2018-02-28",
       "period_start": "2018-02-01",
       "period_end": "2018-02-28",
@@ -1663,25 +1663,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26865,
+      "invoice_number": 22806,
       "due_date": "2018-03-20",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26866",
+      "id": "SYN-2016-096-INV22807",
       "date": "2018-03-31",
       "period_start": "2018-03-01",
       "period_end": "2018-03-31",
       "commodity": "electricity",
       "consumption_kwh": 241.3,
-      "unit_rate_p_per_kwh": 9.38,
-      "commodity_amount_gbp": 22.63,
+      "unit_rate_p_per_kwh": 9.6,
+      "commodity_amount_gbp": 23.16,
       "standing_charge_gbp": 5.85,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.1887,
       "non_commodity_amount_gbp": 12.79,
-      "vat_gbp": 2.06,
-      "amount_gbp": 43.33,
+      "vat_gbp": 2.09,
+      "amount_gbp": 43.89,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -1707,8 +1707,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 241.3,
-          "amount_gbp": 22.63,
-          "unit_rate_p_per_kwh": 9.38,
+          "amount_gbp": 23.16,
+          "unit_rate_p_per_kwh": 9.6,
           "register_id": "1"
         }
       ],
@@ -1727,25 +1727,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26866,
+      "invoice_number": 22807,
       "due_date": "2018-04-15",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26867",
+      "id": "SYN-2016-096-INV22808",
       "date": "2018-04-30",
       "period_start": "2018-04-01",
       "period_end": "2018-04-30",
       "commodity": "electricity",
       "consumption_kwh": 215.3,
-      "unit_rate_p_per_kwh": 9.38,
-      "commodity_amount_gbp": 20.2,
+      "unit_rate_p_per_kwh": 9.6,
+      "commodity_amount_gbp": 20.67,
       "standing_charge_gbp": 5.89,
       "days_in_period": 30,
       "standing_charge_gbp_per_day": 0.1963,
       "non_commodity_amount_gbp": 11.41,
-      "vat_gbp": 1.88,
-      "amount_gbp": 39.38,
+      "vat_gbp": 1.9,
+      "amount_gbp": 39.87,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -1771,8 +1771,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 215.3,
-          "amount_gbp": 20.2,
-          "unit_rate_p_per_kwh": 9.38,
+          "amount_gbp": 20.67,
+          "unit_rate_p_per_kwh": 9.6,
           "register_id": "1"
         }
       ],
@@ -1791,25 +1791,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26867,
+      "invoice_number": 22808,
       "due_date": "2018-05-15",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26868",
+      "id": "SYN-2016-096-INV22809",
       "date": "2018-05-31",
       "period_start": "2018-05-01",
       "period_end": "2018-05-31",
       "commodity": "electricity",
       "consumption_kwh": 191.7,
-      "unit_rate_p_per_kwh": 9.384,
-      "commodity_amount_gbp": 17.99,
+      "unit_rate_p_per_kwh": 9.604,
+      "commodity_amount_gbp": 18.41,
       "standing_charge_gbp": 6.09,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.1965,
       "non_commodity_amount_gbp": 10.16,
-      "vat_gbp": 1.71,
-      "amount_gbp": 35.95,
+      "vat_gbp": 1.73,
+      "amount_gbp": 36.39,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -1835,8 +1835,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 191.7,
-          "amount_gbp": 17.99,
-          "unit_rate_p_per_kwh": 9.384,
+          "amount_gbp": 18.41,
+          "unit_rate_p_per_kwh": 9.604,
           "register_id": "1"
         }
       ],
@@ -1855,25 +1855,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26868,
+      "invoice_number": 22809,
       "due_date": "2018-06-15",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26869",
+      "id": "SYN-2016-096-INV22810",
       "date": "2018-06-30",
       "period_start": "2018-06-01",
       "period_end": "2018-06-30",
       "commodity": "electricity",
       "consumption_kwh": 178.1,
-      "unit_rate_p_per_kwh": 9.377,
-      "commodity_amount_gbp": 16.7,
+      "unit_rate_p_per_kwh": 9.596,
+      "commodity_amount_gbp": 17.09,
       "standing_charge_gbp": 5.89,
       "days_in_period": 30,
       "standing_charge_gbp_per_day": 0.1963,
       "non_commodity_amount_gbp": 9.43,
-      "vat_gbp": 1.6,
-      "amount_gbp": 33.62,
+      "vat_gbp": 1.62,
+      "amount_gbp": 34.03,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -1899,8 +1899,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 178.1,
-          "amount_gbp": 16.7,
-          "unit_rate_p_per_kwh": 9.377,
+          "amount_gbp": 17.09,
+          "unit_rate_p_per_kwh": 9.596,
           "register_id": "1"
         }
       ],
@@ -1919,25 +1919,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26869,
+      "invoice_number": 22810,
       "due_date": "2018-07-14",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26870",
+      "id": "SYN-2016-096-INV22811",
       "date": "2018-07-31",
       "period_start": "2018-07-01",
       "period_end": "2018-07-31",
       "commodity": "electricity",
       "consumption_kwh": 179.3,
-      "unit_rate_p_per_kwh": 9.38,
-      "commodity_amount_gbp": 16.82,
+      "unit_rate_p_per_kwh": 9.604,
+      "commodity_amount_gbp": 17.22,
       "standing_charge_gbp": 6.09,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.1965,
       "non_commodity_amount_gbp": 9.5,
-      "vat_gbp": 1.62,
-      "amount_gbp": 34.03,
+      "vat_gbp": 1.64,
+      "amount_gbp": 34.45,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -1963,8 +1963,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 179.3,
-          "amount_gbp": 16.82,
-          "unit_rate_p_per_kwh": 9.38,
+          "amount_gbp": 17.22,
+          "unit_rate_p_per_kwh": 9.604,
           "register_id": "1"
         }
       ],
@@ -1983,25 +1983,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26870,
+      "invoice_number": 22811,
       "due_date": "2018-08-24",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26871",
+      "id": "SYN-2016-096-INV22812",
       "date": "2018-08-31",
       "period_start": "2018-08-01",
       "period_end": "2018-08-31",
       "commodity": "electricity",
       "consumption_kwh": 152.5,
-      "unit_rate_p_per_kwh": 9.384,
-      "commodity_amount_gbp": 14.31,
+      "unit_rate_p_per_kwh": 9.607,
+      "commodity_amount_gbp": 14.65,
       "standing_charge_gbp": 6.09,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.1965,
       "non_commodity_amount_gbp": 8.08,
-      "vat_gbp": -0.24,
-      "amount_gbp": -5.0,
+      "vat_gbp": -0.23,
+      "amount_gbp": -4.81,
       "status": "CREDITED",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -2027,8 +2027,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 152.5,
-          "amount_gbp": 14.31,
-          "unit_rate_p_per_kwh": 9.384,
+          "amount_gbp": 14.65,
+          "unit_rate_p_per_kwh": 9.607,
           "register_id": "1"
         }
       ],
@@ -2040,51 +2040,51 @@
       "catchup_period_end": "2018-07-31",
       "catchup_periods_covered": 12,
       "catchup_direction": "overcharge",
-      "catchup_raw_delta_gbp": -34.9,
-      "catchup_adjustment_gbp": -33.24,
-      "catchup_vat_gbp": -1.66,
+      "catchup_raw_delta_gbp": -35.07,
+      "catchup_adjustment_gbp": -33.4,
+      "catchup_vat_gbp": -1.67,
       "catchup_lines_by_rate": [
         {
           "rate": 0.05,
-          "net_gbp": -33.24,
-          "vat_gbp": -1.66
+          "net_gbp": -33.4,
+          "vat_gbp": -1.67
         }
       ],
       "catchup_corrects_invoices": [
-        "SYN-2016-096-INV26859",
-        "SYN-2016-096-INV26860",
-        "SYN-2016-096-INV26861",
-        "SYN-2016-096-INV26862",
-        "SYN-2016-096-INV26863",
-        "SYN-2016-096-INV26864",
-        "SYN-2016-096-INV26865",
-        "SYN-2016-096-INV26866",
-        "SYN-2016-096-INV26867",
-        "SYN-2016-096-INV26868",
-        "SYN-2016-096-INV26869",
-        "SYN-2016-096-INV26870"
+        "SYN-2016-096-INV22800",
+        "SYN-2016-096-INV22801",
+        "SYN-2016-096-INV22802",
+        "SYN-2016-096-INV22803",
+        "SYN-2016-096-INV22804",
+        "SYN-2016-096-INV22805",
+        "SYN-2016-096-INV22806",
+        "SYN-2016-096-INV22807",
+        "SYN-2016-096-INV22808",
+        "SYN-2016-096-INV22809",
+        "SYN-2016-096-INV22810",
+        "SYN-2016-096-INV22811"
       ],
       "catchup_written_off_gbp": 0.0,
       "catchup_back_billing_cap_applied": false,
-      "invoice_number": 26871,
+      "invoice_number": 22812,
       "due_date": "2018-09-17",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26872",
+      "id": "SYN-2016-096-INV22813",
       "date": "2018-09-30",
       "period_start": "2018-09-01",
       "period_end": "2018-09-30",
       "commodity": "electricity",
       "consumption_kwh": 175.6,
-      "unit_rate_p_per_kwh": 9.38,
-      "commodity_amount_gbp": 16.47,
+      "unit_rate_p_per_kwh": 9.6,
+      "commodity_amount_gbp": 16.86,
       "standing_charge_gbp": 5.89,
       "days_in_period": 30,
       "standing_charge_gbp_per_day": 0.1963,
       "non_commodity_amount_gbp": 9.31,
-      "vat_gbp": 1.58,
-      "amount_gbp": 33.25,
+      "vat_gbp": 1.6,
+      "amount_gbp": 33.66,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -2110,8 +2110,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 175.6,
-          "amount_gbp": 16.47,
-          "unit_rate_p_per_kwh": 9.38,
+          "amount_gbp": 16.86,
+          "unit_rate_p_per_kwh": 9.6,
           "register_id": "1"
         }
       ],
@@ -2130,25 +2130,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26872,
+      "invoice_number": 22813,
       "due_date": "2018-10-14",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26873",
+      "id": "SYN-2016-096-INV22814",
       "date": "2018-10-31",
       "period_start": "2018-10-01",
       "period_end": "2018-10-31",
       "commodity": "electricity",
       "consumption_kwh": 196.8,
-      "unit_rate_p_per_kwh": 9.38,
-      "commodity_amount_gbp": 18.46,
+      "unit_rate_p_per_kwh": 9.6,
+      "commodity_amount_gbp": 18.89,
       "standing_charge_gbp": 6.67,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.215,
       "non_commodity_amount_gbp": 10.43,
-      "vat_gbp": 1.78,
-      "amount_gbp": 37.34,
+      "vat_gbp": 1.8,
+      "amount_gbp": 37.79,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -2174,8 +2174,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 196.8,
-          "amount_gbp": 18.46,
-          "unit_rate_p_per_kwh": 9.38,
+          "amount_gbp": 18.89,
+          "unit_rate_p_per_kwh": 9.6,
           "register_id": "1"
         }
       ],
@@ -2194,25 +2194,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26873,
+      "invoice_number": 22814,
       "due_date": "2018-11-15",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26874",
+      "id": "SYN-2016-096-INV22815",
       "date": "2018-11-30",
       "period_start": "2018-11-01",
       "period_end": "2018-11-30",
       "commodity": "electricity",
       "consumption_kwh": 236.2,
-      "unit_rate_p_per_kwh": 9.38,
-      "commodity_amount_gbp": 22.16,
+      "unit_rate_p_per_kwh": 9.6,
+      "commodity_amount_gbp": 22.68,
       "standing_charge_gbp": 6.46,
       "days_in_period": 30,
       "standing_charge_gbp_per_day": 0.2153,
       "non_commodity_amount_gbp": 12.52,
-      "vat_gbp": 2.35,
-      "amount_gbp": 49.24,
+      "vat_gbp": 2.37,
+      "amount_gbp": 49.87,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -2238,8 +2238,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 236.2,
-          "amount_gbp": 22.16,
-          "unit_rate_p_per_kwh": 9.38,
+          "amount_gbp": 22.68,
+          "unit_rate_p_per_kwh": 9.6,
           "register_id": "1"
         }
       ],
@@ -2251,41 +2251,41 @@
       "catchup_period_end": "2018-10-31",
       "catchup_periods_covered": 2,
       "catchup_direction": "undercharge",
-      "catchup_raw_delta_gbp": 6.04,
-      "catchup_adjustment_gbp": 5.75,
+      "catchup_raw_delta_gbp": 6.13,
+      "catchup_adjustment_gbp": 5.84,
       "catchup_vat_gbp": 0.29,
       "catchup_lines_by_rate": [
         {
           "rate": 0.05,
-          "net_gbp": 5.75,
+          "net_gbp": 5.84,
           "vat_gbp": 0.29
         }
       ],
       "catchup_corrects_invoices": [
-        "SYN-2016-096-INV26872",
-        "SYN-2016-096-INV26873"
+        "SYN-2016-096-INV22813",
+        "SYN-2016-096-INV22814"
       ],
       "catchup_written_off_gbp": 0.0,
       "catchup_back_billing_cap_applied": false,
-      "invoice_number": 26874,
+      "invoice_number": 22815,
       "due_date": "2018-12-15",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26875",
+      "id": "SYN-2016-096-INV22816",
       "date": "2018-12-31",
       "period_start": "2018-12-01",
       "period_end": "2018-12-31",
       "commodity": "electricity",
       "consumption_kwh": 249.2,
-      "unit_rate_p_per_kwh": 9.382,
-      "commodity_amount_gbp": 23.38,
+      "unit_rate_p_per_kwh": 9.603,
+      "commodity_amount_gbp": 23.93,
       "standing_charge_gbp": 6.67,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.215,
       "non_commodity_amount_gbp": 13.21,
-      "vat_gbp": 2.16,
-      "amount_gbp": 45.42,
+      "vat_gbp": 2.19,
+      "amount_gbp": 46.0,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -2311,8 +2311,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 249.2,
-          "amount_gbp": 23.38,
-          "unit_rate_p_per_kwh": 9.382,
+          "amount_gbp": 23.93,
+          "unit_rate_p_per_kwh": 9.603,
           "register_id": "1"
         }
       ],
@@ -2331,25 +2331,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26875,
+      "invoice_number": 22816,
       "due_date": "2019-01-15",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26876",
+      "id": "SYN-2016-096-INV22817",
       "date": "2019-01-31",
       "period_start": "2019-01-01",
       "period_end": "2019-01-31",
       "commodity": "electricity",
       "consumption_kwh": 263.6,
-      "unit_rate_p_per_kwh": 9.18,
-      "commodity_amount_gbp": 24.2,
+      "unit_rate_p_per_kwh": 9.4,
+      "commodity_amount_gbp": 24.78,
       "standing_charge_gbp": 6.67,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.215,
       "non_commodity_amount_gbp": 14.5,
-      "vat_gbp": 2.27,
-      "amount_gbp": 47.64,
+      "vat_gbp": 2.3,
+      "amount_gbp": 48.25,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -2375,8 +2375,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 263.6,
-          "amount_gbp": 24.2,
-          "unit_rate_p_per_kwh": 9.18,
+          "amount_gbp": 24.78,
+          "unit_rate_p_per_kwh": 9.4,
           "register_id": "1"
         }
       ],
@@ -2395,25 +2395,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26876,
+      "invoice_number": 22817,
       "due_date": "2019-02-16",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26877",
+      "id": "SYN-2016-096-INV22818",
       "date": "2019-02-28",
       "period_start": "2019-02-01",
       "period_end": "2019-02-28",
       "commodity": "electricity",
       "consumption_kwh": 216.2,
-      "unit_rate_p_per_kwh": 9.186,
-      "commodity_amount_gbp": 19.86,
+      "unit_rate_p_per_kwh": 9.403,
+      "commodity_amount_gbp": 20.33,
       "standing_charge_gbp": 6.03,
       "days_in_period": 28,
       "standing_charge_gbp_per_day": 0.2154,
       "non_commodity_amount_gbp": 11.89,
-      "vat_gbp": 1.89,
-      "amount_gbp": 39.67,
+      "vat_gbp": 1.91,
+      "amount_gbp": 40.16,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -2439,8 +2439,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 216.2,
-          "amount_gbp": 19.86,
-          "unit_rate_p_per_kwh": 9.186,
+          "amount_gbp": 20.33,
+          "unit_rate_p_per_kwh": 9.403,
           "register_id": "1"
         }
       ],
@@ -2459,12 +2459,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26877,
+      "invoice_number": 22818,
       "due_date": "2019-03-15",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26878",
+      "id": "SYN-2016-096-INV22819",
       "date": "2019-03-31",
       "period_start": "2019-03-01",
       "period_end": "2019-03-31",
@@ -2523,12 +2523,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26878,
+      "invoice_number": 22819,
       "due_date": "2019-04-21",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26879",
+      "id": "SYN-2016-096-INV22820",
       "date": "2019-04-30",
       "period_start": "2019-04-01",
       "period_end": "2019-04-30",
@@ -2587,12 +2587,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26879,
+      "invoice_number": 22820,
       "due_date": "2019-05-17",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26880",
+      "id": "SYN-2016-096-INV22821",
       "date": "2019-05-31",
       "period_start": "2019-05-01",
       "period_end": "2019-05-31",
@@ -2604,8 +2604,8 @@
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.223,
       "non_commodity_amount_gbp": 9.55,
-      "vat_gbp": 2.7,
-      "amount_gbp": 56.75,
+      "vat_gbp": 2.71,
+      "amount_gbp": 56.87,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -2644,31 +2644,31 @@
       "catchup_period_end": "2019-04-30",
       "catchup_periods_covered": 5,
       "catchup_direction": "undercharge",
-      "catchup_raw_delta_gbp": 17.26,
-      "catchup_adjustment_gbp": 16.44,
-      "catchup_vat_gbp": 0.82,
+      "catchup_raw_delta_gbp": 17.38,
+      "catchup_adjustment_gbp": 16.55,
+      "catchup_vat_gbp": 0.83,
       "catchup_lines_by_rate": [
         {
           "rate": 0.05,
-          "net_gbp": 16.44,
-          "vat_gbp": 0.82
+          "net_gbp": 16.55,
+          "vat_gbp": 0.83
         }
       ],
       "catchup_corrects_invoices": [
-        "SYN-2016-096-INV26875",
-        "SYN-2016-096-INV26876",
-        "SYN-2016-096-INV26877",
-        "SYN-2016-096-INV26878",
-        "SYN-2016-096-INV26879"
+        "SYN-2016-096-INV22816",
+        "SYN-2016-096-INV22817",
+        "SYN-2016-096-INV22818",
+        "SYN-2016-096-INV22819",
+        "SYN-2016-096-INV22820"
       ],
       "catchup_written_off_gbp": 0.0,
       "catchup_back_billing_cap_applied": false,
-      "invoice_number": 26880,
+      "invoice_number": 22821,
       "due_date": "2019-06-15",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26881",
+      "id": "SYN-2016-096-INV22822",
       "date": "2019-06-30",
       "period_start": "2019-06-01",
       "period_end": "2019-06-30",
@@ -2727,12 +2727,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26881,
+      "invoice_number": 22822,
       "due_date": "2019-07-14",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26882",
+      "id": "SYN-2016-096-INV22823",
       "date": "2019-07-31",
       "period_start": "2019-07-01",
       "period_end": "2019-07-31",
@@ -2795,16 +2795,16 @@
         }
       ],
       "catchup_corrects_invoices": [
-        "SYN-2016-096-INV26881"
+        "SYN-2016-096-INV22822"
       ],
       "catchup_written_off_gbp": 0.0,
       "catchup_back_billing_cap_applied": false,
-      "invoice_number": 26882,
+      "invoice_number": 22823,
       "due_date": "2019-09-11",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26883",
+      "id": "SYN-2016-096-INV22824",
       "date": "2019-08-31",
       "period_start": "2019-08-01",
       "period_end": "2019-08-31",
@@ -2863,12 +2863,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26883,
+      "invoice_number": 22824,
       "due_date": "2019-09-22",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26884",
+      "id": "SYN-2016-096-INV22825",
       "date": "2019-09-30",
       "period_start": "2019-09-01",
       "period_end": "2019-09-30",
@@ -2927,12 +2927,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26884,
+      "invoice_number": 22825,
       "due_date": "2019-10-22",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26885",
+      "id": "SYN-2016-096-INV22826",
       "date": "2019-10-31",
       "period_start": "2019-10-01",
       "period_end": "2019-10-31",
@@ -2991,12 +2991,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26885,
+      "invoice_number": 22826,
       "due_date": "2019-11-17",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26886",
+      "id": "SYN-2016-096-INV22827",
       "date": "2019-11-30",
       "period_start": "2019-11-01",
       "period_end": "2019-11-30",
@@ -3055,12 +3055,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26886,
+      "invoice_number": 22827,
       "due_date": "2019-12-23",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26887",
+      "id": "SYN-2016-096-INV22828",
       "date": "2019-12-31",
       "period_start": "2019-12-01",
       "period_end": "2019-12-31",
@@ -3119,12 +3119,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26887,
+      "invoice_number": 22828,
       "due_date": "2020-01-14",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26888",
+      "id": "SYN-2016-096-INV22829",
       "date": "2020-01-31",
       "period_start": "2020-01-01",
       "period_end": "2020-01-31",
@@ -3183,12 +3183,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26888,
+      "invoice_number": 22829,
       "due_date": "2020-02-21",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26889",
+      "id": "SYN-2016-096-INV22830",
       "date": "2020-02-29",
       "period_start": "2020-02-01",
       "period_end": "2020-02-29",
@@ -3251,21 +3251,21 @@
         }
       ],
       "catchup_corrects_invoices": [
-        "SYN-2016-096-INV26883",
-        "SYN-2016-096-INV26884",
-        "SYN-2016-096-INV26885",
-        "SYN-2016-096-INV26886",
-        "SYN-2016-096-INV26887",
-        "SYN-2016-096-INV26888"
+        "SYN-2016-096-INV22824",
+        "SYN-2016-096-INV22825",
+        "SYN-2016-096-INV22826",
+        "SYN-2016-096-INV22827",
+        "SYN-2016-096-INV22828",
+        "SYN-2016-096-INV22829"
       ],
       "catchup_written_off_gbp": 0.0,
       "catchup_back_billing_cap_applied": false,
-      "invoice_number": 26889,
+      "invoice_number": 22830,
       "due_date": "2020-03-15",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26890",
+      "id": "SYN-2016-096-INV22831",
       "date": "2020-03-31",
       "period_start": "2020-03-01",
       "period_end": "2020-03-31",
@@ -3324,12 +3324,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26890,
+      "invoice_number": 22831,
       "due_date": "2020-04-15",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26891",
+      "id": "SYN-2016-096-INV22832",
       "date": "2020-04-30",
       "period_start": "2020-04-01",
       "period_end": "2020-04-30",
@@ -3388,12 +3388,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26891,
+      "invoice_number": 22832,
       "due_date": "2020-05-16",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26892",
+      "id": "SYN-2016-096-INV22833",
       "date": "2020-05-31",
       "period_start": "2020-05-01",
       "period_end": "2020-05-31",
@@ -3452,12 +3452,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26892,
+      "invoice_number": 22833,
       "due_date": "2020-06-20",
       "document_type": "bill"
     },
     {
-      "id": "SYN-2016-096-INV26893",
+      "id": "SYN-2016-096-INV22834",
       "date": "2020-06-30",
       "period_start": "2020-06-01",
       "period_end": "2020-06-30",
@@ -3473,7 +3473,7 @@
       "amount_gbp": 38.02,
       "status": "PAID",
       "outstanding_gbp": 0.0,
-      "credit_applied_gbp": 5.0,
+      "credit_applied_gbp": 4.81,
       "scheme_credit_gbp": null,
       "scheme_credit_applied_gbp": null,
       "epg_discount_gbp": null,
@@ -3516,18 +3516,18 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 26893,
+      "invoice_number": 22834,
       "due_date": "2020-07-15",
       "document_type": "bill"
     }
   ],
   "ledger": {
-    "as_of_date": "2025-07-04",
+    "as_of_date": "2025-06-23",
     "entries": [
       {
         "date": "2016-03-07",
         "type": "payment_received",
-        "invoice_number": 26842,
+        "invoice_number": 22783,
         "amount_gbp": -29.61,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3538,17 +3538,17 @@
       {
         "date": "2016-04-02",
         "type": "invoice_raised",
-        "invoice_number": 26842,
+        "invoice_number": 22783,
         "amount_gbp": 31.95,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26842 raised",
+        "description": "Invoice INV22783 raised",
         "running_balance_gbp": 2.34
       },
       {
         "date": "2016-04-06",
         "type": "payment_received",
-        "invoice_number": 26843,
+        "invoice_number": 22784,
         "amount_gbp": -29.61,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3559,17 +3559,17 @@
       {
         "date": "2016-05-02",
         "type": "invoice_raised",
-        "invoice_number": 26843,
+        "invoice_number": 22784,
         "amount_gbp": 29.2,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26843 raised",
+        "description": "Invoice INV22784 raised",
         "running_balance_gbp": 1.93
       },
       {
         "date": "2016-05-06",
         "type": "payment_received",
-        "invoice_number": 26844,
+        "invoice_number": 22785,
         "amount_gbp": -29.61,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3580,17 +3580,17 @@
       {
         "date": "2016-06-01",
         "type": "invoice_raised",
-        "invoice_number": 26844,
+        "invoice_number": 22785,
         "amount_gbp": 26.89,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26844 raised",
+        "description": "Invoice INV22785 raised",
         "running_balance_gbp": -0.79
       },
       {
         "date": "2016-06-06",
         "type": "payment_received",
-        "invoice_number": 26845,
+        "invoice_number": 22786,
         "amount_gbp": -29.61,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3601,27 +3601,27 @@
       {
         "date": "2016-06-30",
         "type": "invoice_raised",
-        "invoice_number": 26845,
+        "invoice_number": 22786,
         "amount_gbp": 25.2,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26845 raised",
+        "description": "Invoice INV22786 raised",
         "running_balance_gbp": -5.2
       },
       {
         "date": "2016-08-01",
         "type": "invoice_raised",
-        "invoice_number": 26846,
+        "invoice_number": 22787,
         "amount_gbp": 25.56,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26846 raised",
+        "description": "Invoice INV22787 raised",
         "running_balance_gbp": 20.36
       },
       {
         "date": "2016-08-08",
         "type": "payment_received",
-        "invoice_number": 26847,
+        "invoice_number": 22788,
         "amount_gbp": -29.61,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3632,17 +3632,17 @@
       {
         "date": "2016-09-03",
         "type": "invoice_raised",
-        "invoice_number": 26847,
+        "invoice_number": 22788,
         "amount_gbp": 26.06,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26847 raised",
+        "description": "Invoice INV22788 raised",
         "running_balance_gbp": 16.81
       },
       {
         "date": "2016-09-06",
         "type": "payment_received",
-        "invoice_number": 26848,
+        "invoice_number": 22789,
         "amount_gbp": -29.61,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3653,17 +3653,17 @@
       {
         "date": "2016-10-06",
         "type": "invoice_raised",
-        "invoice_number": 26848,
+        "invoice_number": 22789,
         "amount_gbp": 26.83,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26848 raised",
+        "description": "Invoice INV22789 raised",
         "running_balance_gbp": 14.03
       },
       {
         "date": "2016-10-06",
         "type": "payment_received",
-        "invoice_number": 26849,
+        "invoice_number": 22790,
         "amount_gbp": -29.61,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3674,17 +3674,17 @@
       {
         "date": "2016-11-01",
         "type": "invoice_raised",
-        "invoice_number": 26849,
+        "invoice_number": 22790,
         "amount_gbp": 29.55,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26849 raised",
+        "description": "Invoice INV22790 raised",
         "running_balance_gbp": 13.97
       },
       {
         "date": "2016-11-07",
         "type": "payment_received",
-        "invoice_number": 26850,
+        "invoice_number": 22791,
         "amount_gbp": -29.61,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3695,17 +3695,17 @@
       {
         "date": "2016-12-02",
         "type": "invoice_raised",
-        "invoice_number": 26850,
+        "invoice_number": 22791,
         "amount_gbp": 26.91,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26850 raised",
+        "description": "Invoice INV22791 raised",
         "running_balance_gbp": 11.27
       },
       {
         "date": "2016-12-06",
         "type": "payment_received",
-        "invoice_number": 26851,
+        "invoice_number": 22792,
         "amount_gbp": -29.61,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3716,17 +3716,17 @@
       {
         "date": "2017-01-01",
         "type": "invoice_raised",
-        "invoice_number": 26851,
+        "invoice_number": 22792,
         "amount_gbp": 34.38,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26851 raised",
+        "description": "Invoice INV22792 raised",
         "running_balance_gbp": 16.04
       },
       {
         "date": "2017-01-06",
         "type": "payment_received",
-        "invoice_number": 26852,
+        "invoice_number": 22793,
         "amount_gbp": -29.61,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3737,17 +3737,17 @@
       {
         "date": "2017-02-01",
         "type": "invoice_raised",
-        "invoice_number": 26852,
+        "invoice_number": 22793,
         "amount_gbp": 35.99,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26852 raised",
+        "description": "Invoice INV22793 raised",
         "running_balance_gbp": 22.42
       },
       {
         "date": "2017-02-06",
         "type": "payment_received",
-        "invoice_number": 26853,
+        "invoice_number": 22794,
         "amount_gbp": -29.61,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3758,17 +3758,17 @@
       {
         "date": "2017-03-04",
         "type": "invoice_raised",
-        "invoice_number": 26853,
+        "invoice_number": 22794,
         "amount_gbp": 30.06,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26853 raised",
+        "description": "Invoice INV22794 raised",
         "running_balance_gbp": 22.87
       },
       {
         "date": "2017-03-06",
         "type": "payment_received",
-        "invoice_number": 26854,
+        "invoice_number": 22795,
         "amount_gbp": -30,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3779,17 +3779,17 @@
       {
         "date": "2017-03-31",
         "type": "invoice_raised",
-        "invoice_number": 26854,
+        "invoice_number": 22795,
         "amount_gbp": 42.17,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26854 raised",
+        "description": "Invoice INV22795 raised",
         "running_balance_gbp": 35.04
       },
       {
         "date": "2017-04-06",
         "type": "payment_received",
-        "invoice_number": 26855,
+        "invoice_number": 22796,
         "amount_gbp": -30,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3800,17 +3800,17 @@
       {
         "date": "2017-05-05",
         "type": "invoice_raised",
-        "invoice_number": 26855,
+        "invoice_number": 22796,
         "amount_gbp": 37.92,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26855 raised",
+        "description": "Invoice INV22796 raised",
         "running_balance_gbp": 42.96
       },
       {
         "date": "2017-05-08",
         "type": "payment_received",
-        "invoice_number": 26856,
+        "invoice_number": 22797,
         "amount_gbp": -30,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3821,17 +3821,17 @@
       {
         "date": "2017-06-06",
         "type": "invoice_raised",
-        "invoice_number": 26856,
+        "invoice_number": 22797,
         "amount_gbp": 47.22,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26856 raised",
+        "description": "Invoice INV22797 raised",
         "running_balance_gbp": 60.18
       },
       {
         "date": "2017-06-06",
         "type": "payment_received",
-        "invoice_number": 26857,
+        "invoice_number": 22798,
         "amount_gbp": -30,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3842,17 +3842,17 @@
       {
         "date": "2017-07-03",
         "type": "invoice_raised",
-        "invoice_number": 26857,
+        "invoice_number": 22798,
         "amount_gbp": 29.69,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26857 raised",
+        "description": "Invoice INV22798 raised",
         "running_balance_gbp": 59.87
       },
       {
         "date": "2017-07-06",
         "type": "payment_received",
-        "invoice_number": 26858,
+        "invoice_number": 22799,
         "amount_gbp": -30,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3863,17 +3863,17 @@
       {
         "date": "2017-08-02",
         "type": "invoice_raised",
-        "invoice_number": 26858,
+        "invoice_number": 22799,
         "amount_gbp": 30.2,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26858 raised",
+        "description": "Invoice INV22799 raised",
         "running_balance_gbp": 60.07
       },
       {
         "date": "2017-08-07",
         "type": "payment_received",
-        "invoice_number": 26859,
+        "invoice_number": 22800,
         "amount_gbp": -30,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3884,17 +3884,17 @@
       {
         "date": "2017-09-03",
         "type": "invoice_raised",
-        "invoice_number": 26859,
+        "invoice_number": 22800,
         "amount_gbp": 34.65,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26859 raised",
+        "description": "Invoice INV22800 raised",
         "running_balance_gbp": 64.72
       },
       {
         "date": "2017-09-06",
         "type": "payment_received",
-        "invoice_number": 26860,
+        "invoice_number": 22801,
         "amount_gbp": -30,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3905,17 +3905,17 @@
       {
         "date": "2017-10-05",
         "type": "invoice_raised",
-        "invoice_number": 26860,
+        "invoice_number": 22801,
         "amount_gbp": 35.86,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26860 raised",
+        "description": "Invoice INV22801 raised",
         "running_balance_gbp": 70.58
       },
       {
         "date": "2017-10-06",
         "type": "payment_received",
-        "invoice_number": 26861,
+        "invoice_number": 22802,
         "amount_gbp": -30,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3926,17 +3926,17 @@
       {
         "date": "2017-11-01",
         "type": "invoice_raised",
-        "invoice_number": 26861,
+        "invoice_number": 22802,
         "amount_gbp": 39.69,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26861 raised",
+        "description": "Invoice INV22802 raised",
         "running_balance_gbp": 80.27
       },
       {
         "date": "2017-11-06",
         "type": "payment_received",
-        "invoice_number": 26862,
+        "invoice_number": 22803,
         "amount_gbp": -30,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3947,17 +3947,17 @@
       {
         "date": "2017-12-05",
         "type": "invoice_raised",
-        "invoice_number": 26862,
+        "invoice_number": 22803,
         "amount_gbp": 45.52,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26862 raised",
+        "description": "Invoice INV22803 raised",
         "running_balance_gbp": 95.79
       },
       {
         "date": "2017-12-06",
         "type": "payment_received",
-        "invoice_number": 26863,
+        "invoice_number": 22804,
         "amount_gbp": -30,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3968,17 +3968,17 @@
       {
         "date": "2018-01-05",
         "type": "invoice_raised",
-        "invoice_number": 26863,
+        "invoice_number": 22804,
         "amount_gbp": 48.06,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26863 raised",
+        "description": "Invoice INV22804 raised",
         "running_balance_gbp": 113.85
       },
       {
         "date": "2018-01-08",
         "type": "payment_received",
-        "invoice_number": 26864,
+        "invoice_number": 22805,
         "amount_gbp": -30,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -3989,17 +3989,17 @@
       {
         "date": "2018-02-04",
         "type": "invoice_raised",
-        "invoice_number": 26864,
+        "invoice_number": 22805,
         "amount_gbp": 52.75,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26864 raised",
+        "description": "Invoice INV22805 raised",
         "running_balance_gbp": 136.6
       },
       {
         "date": "2018-02-06",
         "type": "payment_received",
-        "invoice_number": 26865,
+        "invoice_number": 22806,
         "amount_gbp": -30,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -4010,17 +4010,17 @@
       {
         "date": "2018-03-06",
         "type": "invoice_raised",
-        "invoice_number": 26865,
+        "invoice_number": 22806,
         "amount_gbp": 43.8,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26865 raised",
+        "description": "Invoice INV22806 raised",
         "running_balance_gbp": 150.4
       },
       {
         "date": "2018-03-06",
         "type": "payment_received",
-        "invoice_number": 26866,
+        "invoice_number": 22807,
         "amount_gbp": -51.06,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -4031,604 +4031,604 @@
       {
         "date": "2018-04-01",
         "type": "invoice_raised",
-        "invoice_number": 26866,
-        "amount_gbp": 43.33,
+        "invoice_number": 22807,
+        "amount_gbp": 43.89,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26866 raised",
-        "running_balance_gbp": 142.67
+        "description": "Invoice INV22807 raised",
+        "running_balance_gbp": 143.23
       },
       {
         "date": "2018-04-06",
         "type": "payment_received",
-        "invoice_number": 26867,
+        "invoice_number": 22808,
         "amount_gbp": -51.06,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": 91.61
+        "running_balance_gbp": 92.17
       },
       {
         "date": "2018-05-01",
         "type": "invoice_raised",
-        "invoice_number": 26867,
-        "amount_gbp": 39.38,
+        "invoice_number": 22808,
+        "amount_gbp": 39.87,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26867 raised",
-        "running_balance_gbp": 130.99
+        "description": "Invoice INV22808 raised",
+        "running_balance_gbp": 132.04
       },
       {
         "date": "2018-05-08",
         "type": "payment_received",
-        "invoice_number": 26868,
+        "invoice_number": 22809,
         "amount_gbp": -51.06,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": 79.93
+        "running_balance_gbp": 80.98
       },
       {
         "date": "2018-06-01",
         "type": "invoice_raised",
-        "invoice_number": 26868,
-        "amount_gbp": 35.95,
+        "invoice_number": 22809,
+        "amount_gbp": 36.39,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26868 raised",
-        "running_balance_gbp": 115.88
+        "description": "Invoice INV22809 raised",
+        "running_balance_gbp": 117.37
       },
       {
         "date": "2018-06-03",
         "type": "payment_received",
-        "invoice_number": 26846,
+        "invoice_number": 22787,
         "amount_gbp": -25.56,
         "info_amount_gbp": null,
         "method": null,
         "description": "Payment received towards a returned collection",
-        "running_balance_gbp": 90.32
+        "running_balance_gbp": 91.81
       },
       {
         "date": "2018-06-03",
         "type": "payment_received",
-        "invoice_number": 26846,
+        "invoice_number": 22787,
         "amount_gbp": -4.05,
         "info_amount_gbp": null,
         "method": null,
         "description": "Payment received towards a returned collection",
-        "running_balance_gbp": 86.27
+        "running_balance_gbp": 87.76
       },
       {
         "date": "2018-06-06",
         "type": "payment_received",
-        "invoice_number": 26869,
+        "invoice_number": 22810,
         "amount_gbp": -51.06,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": 35.21
+        "running_balance_gbp": 36.7
       },
       {
         "date": "2018-06-30",
         "type": "invoice_raised",
-        "invoice_number": 26869,
-        "amount_gbp": 33.62,
+        "invoice_number": 22810,
+        "amount_gbp": 34.03,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26869 raised",
-        "running_balance_gbp": 68.83
+        "description": "Invoice INV22810 raised",
+        "running_balance_gbp": 70.73
       },
       {
         "date": "2018-07-06",
         "type": "payment_received",
-        "invoice_number": 26870,
+        "invoice_number": 22811,
         "amount_gbp": -51.06,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": 17.77
+        "running_balance_gbp": 19.67
       },
       {
         "date": "2018-08-06",
         "type": "payment_received",
-        "invoice_number": 26871,
+        "invoice_number": 22812,
         "amount_gbp": -51.06,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -33.29
+        "running_balance_gbp": -31.39
       },
       {
         "date": "2018-08-10",
         "type": "invoice_raised",
-        "invoice_number": 26870,
-        "amount_gbp": 34.03,
+        "invoice_number": 22811,
+        "amount_gbp": 34.45,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26870 raised",
-        "running_balance_gbp": 0.74
+        "description": "Invoice INV22811 raised",
+        "running_balance_gbp": 3.06
       },
       {
         "date": "2018-09-03",
         "type": "invoice_raised",
-        "invoice_number": 26871,
-        "amount_gbp": -5.0,
+        "invoice_number": 22812,
+        "amount_gbp": -4.81,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26871 raised",
-        "running_balance_gbp": -4.26
+        "description": "Invoice INV22812 raised",
+        "running_balance_gbp": -1.75
       },
       {
         "date": "2018-09-06",
         "type": "payment_received",
-        "invoice_number": 26872,
+        "invoice_number": 22813,
         "amount_gbp": -51.06,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -55.32
+        "running_balance_gbp": -52.81
       },
       {
         "date": "2018-09-30",
         "type": "invoice_raised",
-        "invoice_number": 26872,
-        "amount_gbp": 33.25,
+        "invoice_number": 22813,
+        "amount_gbp": 33.66,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26872 raised",
-        "running_balance_gbp": -22.07
+        "description": "Invoice INV22813 raised",
+        "running_balance_gbp": -19.15
       },
       {
         "date": "2018-10-08",
         "type": "payment_received",
-        "invoice_number": 26873,
+        "invoice_number": 22814,
         "amount_gbp": -51.06,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -73.13
+        "running_balance_gbp": -70.21
       },
       {
         "date": "2018-11-01",
         "type": "invoice_raised",
-        "invoice_number": 26873,
-        "amount_gbp": 37.34,
+        "invoice_number": 22814,
+        "amount_gbp": 37.79,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26873 raised",
-        "running_balance_gbp": -35.79
+        "description": "Invoice INV22814 raised",
+        "running_balance_gbp": -32.42
       },
       {
         "date": "2018-11-06",
         "type": "payment_received",
-        "invoice_number": 26874,
+        "invoice_number": 22815,
         "amount_gbp": -51.06,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -86.85
+        "running_balance_gbp": -83.48
       },
       {
         "date": "2018-12-01",
         "type": "invoice_raised",
-        "invoice_number": 26874,
-        "amount_gbp": 49.24,
+        "invoice_number": 22815,
+        "amount_gbp": 49.87,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26874 raised",
-        "running_balance_gbp": -37.61
+        "description": "Invoice INV22815 raised",
+        "running_balance_gbp": -33.61
       },
       {
         "date": "2018-12-06",
         "type": "payment_received",
-        "invoice_number": 26875,
+        "invoice_number": 22816,
         "amount_gbp": -51.06,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -88.67
+        "running_balance_gbp": -84.67
       },
       {
         "date": "2019-01-01",
         "type": "invoice_raised",
-        "invoice_number": 26875,
-        "amount_gbp": 45.42,
+        "invoice_number": 22816,
+        "amount_gbp": 46.0,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26875 raised",
-        "running_balance_gbp": -43.25
+        "description": "Invoice INV22816 raised",
+        "running_balance_gbp": -38.67
       },
       {
         "date": "2019-01-07",
         "type": "payment_received",
-        "invoice_number": 26876,
+        "invoice_number": 22817,
         "amount_gbp": -51.06,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -94.31
+        "running_balance_gbp": -89.73
       },
       {
         "date": "2019-02-02",
         "type": "invoice_raised",
-        "invoice_number": 26876,
-        "amount_gbp": 47.64,
+        "invoice_number": 22817,
+        "amount_gbp": 48.25,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26876 raised",
-        "running_balance_gbp": -46.67
+        "description": "Invoice INV22817 raised",
+        "running_balance_gbp": -41.48
       },
       {
         "date": "2019-02-06",
         "type": "payment_received",
-        "invoice_number": 26877,
+        "invoice_number": 22818,
         "amount_gbp": -51.06,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -97.73
+        "running_balance_gbp": -92.54
       },
       {
         "date": "2019-03-01",
         "type": "invoice_raised",
-        "invoice_number": 26877,
-        "amount_gbp": 39.67,
+        "invoice_number": 22818,
+        "amount_gbp": 40.16,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26877 raised",
-        "running_balance_gbp": -58.06
+        "description": "Invoice INV22818 raised",
+        "running_balance_gbp": -52.38
       },
       {
         "date": "2019-03-06",
         "type": "payment_received",
-        "invoice_number": 26878,
+        "invoice_number": 22819,
         "amount_gbp": -37,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -95.06
+        "running_balance_gbp": -89.38
       },
       {
         "date": "2019-04-07",
         "type": "invoice_raised",
-        "invoice_number": 26878,
+        "invoice_number": 22819,
         "amount_gbp": 43.74,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26878 raised",
-        "running_balance_gbp": -51.32
+        "description": "Invoice INV22819 raised",
+        "running_balance_gbp": -45.64
       },
       {
         "date": "2019-04-08",
         "type": "payment_received",
-        "invoice_number": 26879,
+        "invoice_number": 22820,
         "amount_gbp": -37,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -88.32
+        "running_balance_gbp": -82.64
       },
       {
         "date": "2019-05-03",
         "type": "invoice_raised",
-        "invoice_number": 26879,
+        "invoice_number": 22820,
         "amount_gbp": 43.87,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26879 raised",
-        "running_balance_gbp": -44.45
+        "description": "Invoice INV22820 raised",
+        "running_balance_gbp": -38.77
       },
       {
         "date": "2019-05-07",
         "type": "payment_received",
-        "invoice_number": 26880,
+        "invoice_number": 22821,
         "amount_gbp": -37,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -81.45
+        "running_balance_gbp": -75.77
       },
       {
         "date": "2019-06-01",
         "type": "invoice_raised",
-        "invoice_number": 26880,
-        "amount_gbp": 56.75,
+        "invoice_number": 22821,
+        "amount_gbp": 56.87,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26880 raised",
-        "running_balance_gbp": -24.7
+        "description": "Invoice INV22821 raised",
+        "running_balance_gbp": -18.9
       },
       {
         "date": "2019-06-06",
         "type": "payment_received",
-        "invoice_number": 26881,
+        "invoice_number": 22822,
         "amount_gbp": -37,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -61.7
+        "running_balance_gbp": -55.9
       },
       {
         "date": "2019-06-30",
         "type": "invoice_raised",
-        "invoice_number": 26881,
+        "invoice_number": 22822,
         "amount_gbp": 39.64,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26881 raised",
-        "running_balance_gbp": -22.06
+        "description": "Invoice INV22822 raised",
+        "running_balance_gbp": -16.26
       },
       {
         "date": "2019-07-08",
         "type": "payment_received",
-        "invoice_number": 26882,
+        "invoice_number": 22823,
         "amount_gbp": -37,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -59.06
+        "running_balance_gbp": -53.26
       },
       {
         "date": "2019-08-06",
         "type": "payment_received",
-        "invoice_number": 26883,
+        "invoice_number": 22824,
         "amount_gbp": -37,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -96.06
+        "running_balance_gbp": -90.26
       },
       {
         "date": "2019-08-28",
         "type": "invoice_raised",
-        "invoice_number": 26882,
+        "invoice_number": 22823,
         "amount_gbp": 30.39,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26882 raised",
-        "running_balance_gbp": -65.67
+        "description": "Invoice INV22823 raised",
+        "running_balance_gbp": -59.87
       },
       {
         "date": "2019-09-06",
         "type": "payment_received",
-        "invoice_number": 26884,
+        "invoice_number": 22825,
         "amount_gbp": -37,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -102.67
+        "running_balance_gbp": -96.87
       },
       {
         "date": "2019-09-08",
         "type": "invoice_raised",
-        "invoice_number": 26883,
+        "invoice_number": 22824,
         "amount_gbp": 40.26,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26883 raised",
-        "running_balance_gbp": -62.41
+        "description": "Invoice INV22824 raised",
+        "running_balance_gbp": -56.61
       },
       {
         "date": "2019-10-07",
         "type": "payment_received",
-        "invoice_number": 26885,
+        "invoice_number": 22826,
         "amount_gbp": -37,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -99.41
+        "running_balance_gbp": -93.61
       },
       {
         "date": "2019-10-08",
         "type": "invoice_raised",
-        "invoice_number": 26884,
+        "invoice_number": 22825,
         "amount_gbp": 41.64,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26884 raised",
-        "running_balance_gbp": -57.77
+        "description": "Invoice INV22825 raised",
+        "running_balance_gbp": -51.97
       },
       {
         "date": "2019-11-03",
         "type": "invoice_raised",
-        "invoice_number": 26885,
+        "invoice_number": 22826,
         "amount_gbp": 44.58,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26885 raised",
-        "running_balance_gbp": -13.19
+        "description": "Invoice INV22826 raised",
+        "running_balance_gbp": -7.39
       },
       {
         "date": "2019-11-06",
         "type": "payment_received",
-        "invoice_number": 26886,
+        "invoice_number": 22827,
         "amount_gbp": -37,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -50.19
+        "running_balance_gbp": -44.39
       },
       {
         "date": "2019-12-06",
         "type": "payment_received",
-        "invoice_number": 26887,
+        "invoice_number": 22828,
         "amount_gbp": -37,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -87.19
+        "running_balance_gbp": -81.39
       },
       {
         "date": "2019-12-09",
         "type": "invoice_raised",
-        "invoice_number": 26886,
+        "invoice_number": 22827,
         "amount_gbp": 51.05,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26886 raised",
-        "running_balance_gbp": -36.14
+        "description": "Invoice INV22827 raised",
+        "running_balance_gbp": -30.34
       },
       {
         "date": "2019-12-31",
         "type": "invoice_raised",
-        "invoice_number": 26887,
+        "invoice_number": 22828,
         "amount_gbp": 53.9,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26887 raised",
-        "running_balance_gbp": 17.76
+        "description": "Invoice INV22828 raised",
+        "running_balance_gbp": 23.56
       },
       {
         "date": "2020-01-06",
         "type": "payment_received",
-        "invoice_number": 26888,
+        "invoice_number": 22829,
         "amount_gbp": -37,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -19.24
+        "running_balance_gbp": -13.44
       },
       {
         "date": "2020-02-06",
         "type": "payment_received",
-        "invoice_number": 26889,
+        "invoice_number": 22830,
         "amount_gbp": -37,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -56.24
+        "running_balance_gbp": -50.44
       },
       {
         "date": "2020-02-07",
         "type": "invoice_raised",
-        "invoice_number": 26888,
+        "invoice_number": 22829,
         "amount_gbp": 56.58,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26888 raised",
-        "running_balance_gbp": 0.34
+        "description": "Invoice INV22829 raised",
+        "running_balance_gbp": 6.14
       },
       {
         "date": "2020-03-01",
         "type": "invoice_raised",
-        "invoice_number": 26889,
+        "invoice_number": 22830,
         "amount_gbp": 50.78,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26889 raised",
-        "running_balance_gbp": 51.12
+        "description": "Invoice INV22830 raised",
+        "running_balance_gbp": 56.92
       },
       {
         "date": "2020-03-06",
         "type": "payment_received",
-        "invoice_number": 26890,
-        "amount_gbp": -51.25,
+        "invoice_number": 22831,
+        "amount_gbp": -51.74,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -0.13
+        "running_balance_gbp": 5.18
       },
       {
         "date": "2020-04-01",
         "type": "invoice_raised",
-        "invoice_number": 26890,
+        "invoice_number": 22831,
         "amount_gbp": 54.26,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26890 raised",
-        "running_balance_gbp": 54.13
+        "description": "Invoice INV22831 raised",
+        "running_balance_gbp": 59.44
       },
       {
         "date": "2020-04-06",
         "type": "payment_received",
-        "invoice_number": 26891,
-        "amount_gbp": -51.25,
+        "invoice_number": 22832,
+        "amount_gbp": -51.74,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": 2.88
+        "running_balance_gbp": 7.7
       },
       {
         "date": "2020-05-02",
         "type": "invoice_raised",
-        "invoice_number": 26891,
+        "invoice_number": 22832,
         "amount_gbp": 44.46,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26891 raised",
-        "running_balance_gbp": 47.34
+        "description": "Invoice INV22832 raised",
+        "running_balance_gbp": 52.16
       },
       {
         "date": "2020-05-06",
         "type": "payment_received",
-        "invoice_number": 26892,
-        "amount_gbp": -51.25,
+        "invoice_number": 22833,
+        "amount_gbp": -51.74,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
         "level_dd": true,
-        "running_balance_gbp": -3.91
+        "running_balance_gbp": 0.42
       },
       {
         "date": "2020-06-06",
         "type": "invoice_raised",
-        "invoice_number": 26892,
+        "invoice_number": 22833,
         "amount_gbp": 40.64,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26892 raised",
-        "running_balance_gbp": 36.73
+        "description": "Invoice INV22833 raised",
+        "running_balance_gbp": 41.06
       },
       {
         "date": "2020-07-01",
         "type": "invoice_raised",
-        "invoice_number": 26893,
+        "invoice_number": 22834,
         "amount_gbp": 38.02,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV26893 raised",
-        "running_balance_gbp": 74.75
+        "description": "Invoice INV22834 raised",
+        "running_balance_gbp": 79.08
       },
       {
         "date": "2020-07-15",
         "type": "payment_received",
-        "invoice_number": 26893,
-        "amount_gbp": -69.75,
+        "invoice_number": 22834,
+        "amount_gbp": -74.27,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
-        "running_balance_gbp": 5.0
+        "running_balance_gbp": 4.81
       },
       {
         "date": "2020-07-30",
         "type": "set_off",
         "invoice_number": 0,
-        "amount_gbp": -5.0,
+        "amount_gbp": -4.81,
         "info_amount_gbp": null,
         "method": null,
         "description": "Paid from the closing credit on SYN-2016-096g",
@@ -4636,8 +4636,8 @@
       }
     ],
     "current_balance_gbp": 0.0,
-    "total_billed_gbp": 2000.54,
-    "total_collected_gbp": 2000.54,
+    "total_billed_gbp": 2006.34,
+    "total_collected_gbp": 2006.34,
     "total_written_off_gross_gbp": 0,
     "total_scheme_credit_gbp": 0,
     "total_deemed_gbp": 0,
@@ -4883,8 +4883,8 @@
       "customer_id": "SYN-2016-096",
       "date": "2018-03-01",
       "event_type": "outcome_renewed",
-      "description": "Renewal outcome: RENEWED -- company believed 55% churn risk at decision time, SIM realized probability was 0%.",
-      "company_belief": 0.551,
+      "description": "Renewal outcome: RENEWED -- company believed 54% churn risk at decision time, SIM realized probability was 0%.",
+      "company_belief": 0.536,
       "sim_truth": 0.0,
       "amount_gbp": null,
       "outcome": "renewed",

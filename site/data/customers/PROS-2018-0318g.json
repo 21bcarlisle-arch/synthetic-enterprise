@@ -10,13 +10,13 @@
   "profile_class": null,
   "mpan": null,
   "mprn": "4198813475",
-  "lifetime_revenue_gbp": 249.31,
-  "lifetime_gross_gbp": 98.15,
-  "lifetime_net_gbp": 37.25,
-  "lifetime_net_after_cts_gbp": 4.72,
+  "lifetime_revenue_gbp": 319.34,
+  "lifetime_gross_gbp": 168.18,
+  "lifetime_net_gbp": 107.27,
+  "lifetime_net_after_cts_gbp": 74.75,
   "cost_to_serve_gbp": 32.52,
   "pricing_action": {
-    "flag": "MARGIN_SQUEEZE",
+    "flag": "OK",
     "recommended_uplift_pct": null
   },
   "avg_hedge_fraction": 0.85,
@@ -30,27 +30,27 @@
   "commodity_split": {
     "electricity": null,
     "gas": {
-      "net_gbp": 37.25,
-      "revenue_gbp": 249.31
+      "net_gbp": 107.27,
+      "revenue_gbp": 319.34
     }
   },
   "dual_fuel_combined": null,
   "annual_pnl": [
     {
       "year": 2018,
-      "revenue_gbp": 152.64,
-      "gross_gbp": 60.87,
-      "net_gbp": 24.17,
-      "tariff_min": 36.05,
-      "tariff_max": 36.05
+      "revenue_gbp": 194.84,
+      "gross_gbp": 103.07,
+      "net_gbp": 66.37,
+      "tariff_min": 47.4,
+      "tariff_max": 47.4
     },
     {
       "year": 2019,
-      "revenue_gbp": 96.67,
-      "gross_gbp": 37.28,
-      "net_gbp": 13.08,
-      "tariff_min": 36.05,
-      "tariff_max": 36.05
+      "revenue_gbp": 124.5,
+      "gross_gbp": 65.11,
+      "net_gbp": 40.9,
+      "tariff_min": 47.4,
+      "tariff_max": 47.4
     }
   ],
   "timeline": [
@@ -59,7 +59,7 @@
       "date": "2019-02-03",
       "detail": "Final bill",
       "commodity": "gas",
-      "effect": "Closing read prepayment_meter; billed \u00a311.13"
+      "effect": "Closing read prepayment_meter; billed \u00a314.39"
     },
     {
       "type": "moved_out",
@@ -71,20 +71,20 @@
   "world_life_events_outside_supply": [],
   "invoices": [
     {
-      "id": "PROS-2018-0318g-INV13892",
+      "id": "PROS-2018-0318g-INV11212",
       "date": "2018-10-31",
       "period_start": "2018-10-17",
       "period_end": "2018-10-31",
       "commodity": "gas",
       "consumption_kwh": 688.4,
-      "unit_rate_p_per_kwh": 2.605,
-      "commodity_amount_gbp": 17.93,
+      "unit_rate_p_per_kwh": 3.74,
+      "commodity_amount_gbp": 25.75,
       "standing_charge_gbp": 3.69,
       "days_in_period": 15,
       "standing_charge_gbp_per_day": 0.246,
       "non_commodity_amount_gbp": 6.88,
-      "vat_gbp": 1.43,
-      "amount_gbp": 29.93,
+      "vat_gbp": 1.82,
+      "amount_gbp": 38.14,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -110,8 +110,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 688.4,
-          "amount_gbp": 17.93,
-          "unit_rate_p_per_kwh": 2.605,
+          "amount_gbp": 25.75,
+          "unit_rate_p_per_kwh": 3.74,
           "register_id": "1"
         }
       ],
@@ -130,25 +130,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 13892,
+      "invoice_number": 11212,
       "due_date": "2018-11-17",
       "document_type": "prepayment_statement"
     },
     {
-      "id": "PROS-2018-0318g-INV13893",
+      "id": "PROS-2018-0318g-INV11213",
       "date": "2018-11-30",
       "period_start": "2018-11-01",
       "period_end": "2018-11-30",
       "commodity": "gas",
       "consumption_kwh": 1392.4,
-      "unit_rate_p_per_kwh": 2.605,
-      "commodity_amount_gbp": 36.27,
+      "unit_rate_p_per_kwh": 3.74,
+      "commodity_amount_gbp": 52.08,
       "standing_charge_gbp": 7.38,
       "days_in_period": 30,
       "standing_charge_gbp_per_day": 0.246,
       "non_commodity_amount_gbp": 13.92,
-      "vat_gbp": 2.88,
-      "amount_gbp": 60.45,
+      "vat_gbp": 3.67,
+      "amount_gbp": 77.05,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -174,8 +174,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 1392.4,
-          "amount_gbp": 36.27,
-          "unit_rate_p_per_kwh": 2.605,
+          "amount_gbp": 52.08,
+          "unit_rate_p_per_kwh": 3.74,
           "register_id": "1"
         }
       ],
@@ -194,25 +194,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 13893,
+      "invoice_number": 11213,
       "due_date": "2018-12-15",
       "document_type": "prepayment_statement"
     },
     {
-      "id": "PROS-2018-0318g-INV13894",
+      "id": "PROS-2018-0318g-INV11214",
       "date": "2018-12-31",
       "period_start": "2018-12-01",
       "period_end": "2018-12-31",
       "commodity": "gas",
       "consumption_kwh": 1635.0,
-      "unit_rate_p_per_kwh": 2.605,
-      "commodity_amount_gbp": 42.59,
+      "unit_rate_p_per_kwh": 3.7407,
+      "commodity_amount_gbp": 61.16,
       "standing_charge_gbp": 7.62,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.2458,
       "non_commodity_amount_gbp": 16.35,
-      "vat_gbp": 3.33,
-      "amount_gbp": 69.89,
+      "vat_gbp": 4.26,
+      "amount_gbp": 89.39,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -238,8 +238,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 1635.0,
-          "amount_gbp": 42.59,
-          "unit_rate_p_per_kwh": 2.605,
+          "amount_gbp": 61.16,
+          "unit_rate_p_per_kwh": 3.7407,
           "register_id": "1"
         }
       ],
@@ -258,25 +258,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 13894,
+      "invoice_number": 11214,
       "due_date": "2019-01-17",
       "document_type": "prepayment_statement"
     },
     {
-      "id": "PROS-2018-0318g-INV13895",
+      "id": "PROS-2018-0318g-INV11215",
       "date": "2019-01-31",
       "period_start": "2019-01-01",
       "period_end": "2019-01-31",
       "commodity": "gas",
       "consumption_kwh": 2176.4,
-      "unit_rate_p_per_kwh": 2.5046,
-      "commodity_amount_gbp": 54.51,
+      "unit_rate_p_per_kwh": 3.6404,
+      "commodity_amount_gbp": 79.23,
       "standing_charge_gbp": 7.62,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.2458,
       "non_commodity_amount_gbp": 23.94,
-      "vat_gbp": 4.3,
-      "amount_gbp": 90.37,
+      "vat_gbp": 5.54,
+      "amount_gbp": 116.33,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -302,8 +302,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 2176.4,
-          "amount_gbp": 54.51,
-          "unit_rate_p_per_kwh": 2.5046,
+          "amount_gbp": 79.23,
+          "unit_rate_p_per_kwh": 3.6404,
           "register_id": "1"
         }
       ],
@@ -322,25 +322,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 13895,
+      "invoice_number": 11215,
       "due_date": "2019-02-16",
       "document_type": "prepayment_statement"
     },
     {
-      "id": "PROS-2018-0318g-INV13896",
+      "id": "PROS-2018-0318g-INV11216",
       "date": "2019-02-03",
       "period_start": "2019-02-01",
       "period_end": "2019-02-03",
       "commodity": "gas",
       "consumption_kwh": 273.6,
-      "unit_rate_p_per_kwh": 2.504,
-      "commodity_amount_gbp": 6.85,
+      "unit_rate_p_per_kwh": 3.64,
+      "commodity_amount_gbp": 9.96,
       "standing_charge_gbp": 0.74,
       "days_in_period": 3,
       "standing_charge_gbp_per_day": 0.247,
       "non_commodity_amount_gbp": 3.01,
-      "vat_gbp": 0.53,
-      "amount_gbp": 11.13,
+      "vat_gbp": 0.69,
+      "amount_gbp": 14.4,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -366,8 +366,8 @@
         {
           "label": "Anytime",
           "consumption_kwh": 273.6,
-          "amount_gbp": 6.85,
-          "unit_rate_p_per_kwh": 2.504,
+          "amount_gbp": 9.96,
+          "unit_rate_p_per_kwh": 3.64,
           "register_id": "1"
         }
       ],
@@ -386,29 +386,29 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 13896,
+      "invoice_number": 11216,
       "due_date": "2019-02-24",
       "document_type": "prepayment_statement"
     }
   ],
   "ledger": {
-    "as_of_date": "2025-07-04",
+    "as_of_date": "2025-06-23",
     "entries": [
       {
         "date": "2018-11-03",
         "type": "invoice_raised",
-        "invoice_number": 13892,
-        "amount_gbp": 29.93,
+        "invoice_number": 11212,
+        "amount_gbp": 38.14,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV13892 raised",
-        "running_balance_gbp": 29.93
+        "description": "Invoice INV11212 raised",
+        "running_balance_gbp": 38.14
       },
       {
         "date": "2018-11-17",
         "type": "payment_received",
-        "invoice_number": 13892,
-        "amount_gbp": -29.93,
+        "invoice_number": 11212,
+        "amount_gbp": -38.14,
         "info_amount_gbp": null,
         "method": "prepayment",
         "description": "Payment received",
@@ -417,18 +417,18 @@
       {
         "date": "2018-12-01",
         "type": "invoice_raised",
-        "invoice_number": 13893,
-        "amount_gbp": 60.45,
+        "invoice_number": 11213,
+        "amount_gbp": 77.05,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV13893 raised",
-        "running_balance_gbp": 60.45
+        "description": "Invoice INV11213 raised",
+        "running_balance_gbp": 77.05
       },
       {
         "date": "2018-12-15",
         "type": "payment_received",
-        "invoice_number": 13893,
-        "amount_gbp": -60.45,
+        "invoice_number": 11213,
+        "amount_gbp": -77.05,
         "info_amount_gbp": null,
         "method": "prepayment",
         "description": "Payment received",
@@ -437,18 +437,18 @@
       {
         "date": "2019-01-03",
         "type": "invoice_raised",
-        "invoice_number": 13894,
-        "amount_gbp": 69.89,
+        "invoice_number": 11214,
+        "amount_gbp": 89.39,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV13894 raised",
-        "running_balance_gbp": 69.89
+        "description": "Invoice INV11214 raised",
+        "running_balance_gbp": 89.39
       },
       {
         "date": "2019-01-17",
         "type": "payment_received",
-        "invoice_number": 13894,
-        "amount_gbp": -69.89,
+        "invoice_number": 11214,
+        "amount_gbp": -89.39,
         "info_amount_gbp": null,
         "method": "prepayment",
         "description": "Payment received",
@@ -457,38 +457,38 @@
       {
         "date": "2019-02-02",
         "type": "invoice_raised",
-        "invoice_number": 13895,
-        "amount_gbp": 90.37,
+        "invoice_number": 11215,
+        "amount_gbp": 116.33,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV13895 raised",
-        "running_balance_gbp": 90.37
+        "description": "Invoice INV11215 raised",
+        "running_balance_gbp": 116.33
       },
       {
         "date": "2019-02-10",
         "type": "invoice_raised",
-        "invoice_number": 13896,
-        "amount_gbp": 11.13,
+        "invoice_number": 11216,
+        "amount_gbp": 14.4,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV13896 raised",
-        "running_balance_gbp": 101.5
+        "description": "Invoice INV11216 raised",
+        "running_balance_gbp": 130.73
       },
       {
         "date": "2019-02-16",
         "type": "payment_received",
-        "invoice_number": 13895,
-        "amount_gbp": -90.37,
+        "invoice_number": 11215,
+        "amount_gbp": -116.33,
         "info_amount_gbp": null,
         "method": "prepayment",
         "description": "Payment received",
-        "running_balance_gbp": 11.13
+        "running_balance_gbp": 14.4
       },
       {
         "date": "2019-02-24",
         "type": "payment_received",
-        "invoice_number": 13896,
-        "amount_gbp": -11.13,
+        "invoice_number": 11216,
+        "amount_gbp": -14.4,
         "info_amount_gbp": null,
         "method": "prepayment",
         "description": "Payment received",
@@ -496,8 +496,8 @@
       }
     ],
     "current_balance_gbp": 0.0,
-    "total_billed_gbp": 261.77,
-    "total_collected_gbp": 261.77,
+    "total_billed_gbp": 335.31,
+    "total_collected_gbp": 335.31,
     "total_written_off_gross_gbp": 0,
     "total_scheme_credit_gbp": 0,
     "total_deemed_gbp": 0,

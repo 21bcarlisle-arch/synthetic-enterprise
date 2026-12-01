@@ -63,7 +63,7 @@
   "world_life_events_outside_supply": [],
   "invoices": [
     {
-      "id": "OCC-17113b3d3c1dg-INV690",
+      "id": "OCC-17113b3d3c1dg-INV630",
       "date": "2018-04-30",
       "period_start": "2018-04-23",
       "period_end": "2018-04-30",
@@ -122,12 +122,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 690,
+      "invoice_number": 630,
       "due_date": "2018-05-16",
       "document_type": "prepayment_statement"
     },
     {
-      "id": "OCC-17113b3d3c1dg-INV691",
+      "id": "OCC-17113b3d3c1dg-INV631",
       "date": "2018-05-31",
       "period_start": "2018-05-01",
       "period_end": "2018-05-31",
@@ -186,12 +186,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 691,
+      "invoice_number": 631,
       "due_date": "2018-06-14",
       "document_type": "prepayment_statement"
     },
     {
-      "id": "OCC-17113b3d3c1dg-INV692",
+      "id": "OCC-17113b3d3c1dg-INV632",
       "date": "2018-06-30",
       "period_start": "2018-06-01",
       "period_end": "2018-06-30",
@@ -250,12 +250,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 692,
+      "invoice_number": 632,
       "due_date": "2018-07-21",
       "document_type": "prepayment_statement"
     },
     {
-      "id": "OCC-17113b3d3c1dg-INV693",
+      "id": "OCC-17113b3d3c1dg-INV633",
       "date": "2018-07-31",
       "period_start": "2018-07-01",
       "period_end": "2018-07-31",
@@ -314,12 +314,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 693,
+      "invoice_number": 633,
       "due_date": "2018-08-22",
       "document_type": "prepayment_statement"
     },
     {
-      "id": "OCC-17113b3d3c1dg-INV694",
+      "id": "OCC-17113b3d3c1dg-INV634",
       "date": "2018-08-31",
       "period_start": "2018-08-01",
       "period_end": "2018-08-31",
@@ -378,12 +378,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 694,
+      "invoice_number": 634,
       "due_date": "2018-09-23",
       "document_type": "prepayment_statement"
     },
     {
-      "id": "OCC-17113b3d3c1dg-INV695",
+      "id": "OCC-17113b3d3c1dg-INV635",
       "date": "2018-09-30",
       "period_start": "2018-09-01",
       "period_end": "2018-09-30",
@@ -442,12 +442,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 695,
+      "invoice_number": 635,
       "due_date": "2018-10-18",
       "document_type": "prepayment_statement"
     },
     {
-      "id": "OCC-17113b3d3c1dg-INV696",
+      "id": "OCC-17113b3d3c1dg-INV636",
       "date": "2018-10-04",
       "period_start": "2018-10-01",
       "period_end": "2018-10-04",
@@ -506,28 +506,28 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 696,
+      "invoice_number": 636,
       "due_date": "2018-10-20",
       "document_type": "prepayment_statement"
     }
   ],
   "ledger": {
-    "as_of_date": "2025-07-04",
+    "as_of_date": "2025-06-23",
     "entries": [
       {
         "date": "2018-05-02",
         "type": "invoice_raised",
-        "invoice_number": 690,
+        "invoice_number": 630,
         "amount_gbp": 8.07,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV690 raised",
+        "description": "Invoice INV630 raised",
         "running_balance_gbp": 8.07
       },
       {
         "date": "2018-05-02",
         "type": "deemed_account",
-        "invoice_number": 690,
+        "invoice_number": 630,
         "amount_gbp": -8.07,
         "info_amount_gbp": null,
         "method": null,
@@ -537,17 +537,17 @@
       {
         "date": "2018-05-31",
         "type": "invoice_raised",
-        "invoice_number": 691,
+        "invoice_number": 631,
         "amount_gbp": 20.63,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV691 raised",
+        "description": "Invoice INV631 raised",
         "running_balance_gbp": 20.63
       },
       {
         "date": "2018-05-31",
         "type": "deemed_account",
-        "invoice_number": 691,
+        "invoice_number": 631,
         "amount_gbp": -20.63,
         "info_amount_gbp": null,
         "method": null,
@@ -557,17 +557,17 @@
       {
         "date": "2018-07-07",
         "type": "invoice_raised",
-        "invoice_number": 692,
+        "invoice_number": 632,
         "amount_gbp": 15.71,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV692 raised",
+        "description": "Invoice INV632 raised",
         "running_balance_gbp": 15.71
       },
       {
         "date": "2018-07-07",
         "type": "deemed_account",
-        "invoice_number": 692,
+        "invoice_number": 632,
         "amount_gbp": -15.71,
         "info_amount_gbp": null,
         "method": null,
@@ -577,17 +577,17 @@
       {
         "date": "2018-08-08",
         "type": "invoice_raised",
-        "invoice_number": 693,
+        "invoice_number": 633,
         "amount_gbp": 15.34,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV693 raised",
+        "description": "Invoice INV633 raised",
         "running_balance_gbp": 15.34
       },
       {
         "date": "2018-08-08",
         "type": "deemed_account",
-        "invoice_number": 693,
+        "invoice_number": 633,
         "amount_gbp": -10.89,
         "info_amount_gbp": null,
         "method": null,
@@ -597,7 +597,7 @@
       {
         "date": "2018-08-22",
         "type": "payment_received",
-        "invoice_number": 693,
+        "invoice_number": 633,
         "amount_gbp": -4.45,
         "info_amount_gbp": null,
         "method": "prepayment",
@@ -607,17 +607,17 @@
       {
         "date": "2018-09-09",
         "type": "invoice_raised",
-        "invoice_number": 694,
+        "invoice_number": 634,
         "amount_gbp": 16.2,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV694 raised",
+        "description": "Invoice INV634 raised",
         "running_balance_gbp": 16.2
       },
       {
         "date": "2018-09-23",
         "type": "payment_received",
-        "invoice_number": 694,
+        "invoice_number": 634,
         "amount_gbp": -16.2,
         "info_amount_gbp": null,
         "method": "prepayment",
@@ -627,27 +627,27 @@
       {
         "date": "2018-10-04",
         "type": "invoice_raised",
-        "invoice_number": 695,
+        "invoice_number": 635,
         "amount_gbp": 19.01,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV695 raised",
+        "description": "Invoice INV635 raised",
         "running_balance_gbp": 19.01
       },
       {
         "date": "2018-10-06",
         "type": "invoice_raised",
-        "invoice_number": 696,
+        "invoice_number": 636,
         "amount_gbp": 2.84,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV696 raised",
+        "description": "Invoice INV636 raised",
         "running_balance_gbp": 21.85
       },
       {
         "date": "2018-10-18",
         "type": "payment_received",
-        "invoice_number": 695,
+        "invoice_number": 635,
         "amount_gbp": -19.01,
         "info_amount_gbp": null,
         "method": "prepayment",
@@ -657,7 +657,7 @@
       {
         "date": "2018-10-20",
         "type": "payment_received",
-        "invoice_number": 696,
+        "invoice_number": 636,
         "amount_gbp": -2.84,
         "info_amount_gbp": null,
         "method": "prepayment",

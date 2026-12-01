@@ -14,9 +14,9 @@
   },
   "mprn": null,
   "lifetime_revenue_gbp": 4546.25,
-  "lifetime_gross_gbp": 2918.23,
-  "lifetime_net_gbp": 692.23,
-  "lifetime_net_after_cts_gbp": 396.69,
+  "lifetime_gross_gbp": 2766.53,
+  "lifetime_net_gbp": 540.53,
+  "lifetime_net_after_cts_gbp": 244.99,
   "cost_to_serve_gbp": 295.54,
   "pricing_action": {
     "flag": "OK",
@@ -32,7 +32,7 @@
   "forward_looking_account_id": "C7",
   "commodity_split": {
     "electricity": {
-      "net_gbp": 692.23,
+      "net_gbp": 540.53,
       "revenue_gbp": 4546.25
     },
     "gas": null
@@ -42,32 +42,32 @@
     {
       "year": 2016,
       "revenue_gbp": 1094.0,
-      "gross_gbp": 717.93,
-      "net_gbp": 144.44,
+      "gross_gbp": 682.25,
+      "net_gbp": 108.77,
       "tariff_min": 87.43,
       "tariff_max": 166.9
     },
     {
       "year": 2017,
       "revenue_gbp": 1418.47,
-      "gross_gbp": 980.74,
-      "net_gbp": 378.83,
+      "gross_gbp": 939.21,
+      "net_gbp": 337.3,
       "tariff_min": 95.27,
       "tariff_max": 147.62
     },
     {
       "year": 2018,
       "revenue_gbp": 1172.65,
-      "gross_gbp": 647.64,
-      "net_gbp": -21.05,
+      "gross_gbp": 599.39,
+      "net_gbp": -69.3,
       "tariff_min": 95.27,
       "tariff_max": 181.89
     },
     {
       "year": 2019,
       "revenue_gbp": 861.13,
-      "gross_gbp": 571.93,
-      "net_gbp": 190.01,
+      "gross_gbp": 545.68,
+      "net_gbp": 163.76,
       "tariff_min": 157.33,
       "tariff_max": 176.76
     }
@@ -3044,7 +3044,7 @@
     }
   ],
   "ledger": {
-    "as_of_date": "2025-07-04",
+    "as_of_date": "2025-06-23",
     "entries": [
       {
         "date": "2016-01-12",
@@ -7910,9 +7910,9 @@
       "customer_id": "C7",
       "date": "2018-12-31",
       "event_type": "outcome_renewed",
-      "description": "Renewal outcome: RENEWED -- company believed 88% churn risk at decision time, SIM realized probability was 32%.",
-      "company_belief": 0.884,
-      "sim_truth": 0.317,
+      "description": "Renewal outcome: RENEWED -- company believed 93% churn risk at decision time, SIM realized probability was 33%.",
+      "company_belief": 0.928,
+      "sim_truth": 0.333,
       "amount_gbp": null,
       "outcome": "renewed",
       "framing_type": null

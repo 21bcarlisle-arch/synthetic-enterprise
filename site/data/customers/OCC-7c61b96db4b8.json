@@ -14,13 +14,13 @@
   },
   "mprn": null,
   "lifetime_revenue_gbp": 299.08,
-  "lifetime_gross_gbp": 204.47,
-  "lifetime_net_gbp": -99.39,
-  "lifetime_net_after_cts_gbp": -132.44,
+  "lifetime_gross_gbp": 195.49,
+  "lifetime_net_gbp": -108.37,
+  "lifetime_net_after_cts_gbp": -141.41,
   "cost_to_serve_gbp": 33.05,
   "pricing_action": {
     "flag": "NET_NEGATIVE",
-    "recommended_uplift_pct": 44.3
+    "recommended_uplift_pct": 47.3
   },
   "avg_hedge_fraction": 0.85,
   "clv_gbp": null,
@@ -32,7 +32,7 @@
   "forward_looking_account_id": "OCC-7c61b96db4b8",
   "commodity_split": {
     "electricity": {
-      "net_gbp": -99.39,
+      "net_gbp": -108.37,
       "revenue_gbp": 299.08
     },
     "gas": null
@@ -41,23 +41,23 @@
     "gas_account_id": "OCC-7c61b96db4b8g",
     "gas_lifetime_net_gbp": -45.45,
     "gas_lifetime_revenue_gbp": 254.82,
-    "combined_net_gbp": -144.84,
+    "combined_net_gbp": -153.82,
     "combined_revenue_gbp": 553.9
   },
   "annual_pnl": [
     {
       "year": 2016,
       "revenue_gbp": 115.1,
-      "gross_gbp": 79.99,
-      "net_gbp": -85.19,
+      "gross_gbp": 76.65,
+      "net_gbp": -88.52,
       "tariff_min": 133.33,
       "tariff_max": 133.33
     },
     {
       "year": 2017,
       "revenue_gbp": 183.99,
-      "gross_gbp": 124.48,
-      "net_gbp": -14.2,
+      "gross_gbp": 118.84,
+      "net_gbp": -19.85,
       "tariff_min": 147.62,
       "tariff_max": 147.62
     }
@@ -74,7 +74,7 @@
   "world_life_events_outside_supply": [],
   "invoices": [
     {
-      "id": "OCC-7c61b96db4b8-INV4366",
+      "id": "OCC-7c61b96db4b8-INV3651",
       "date": "2016-11-30",
       "period_start": "2016-11-01",
       "period_end": "2016-11-30",
@@ -133,12 +133,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 4366,
+      "invoice_number": 3651,
       "due_date": "2016-12-17",
       "document_type": "bill"
     },
     {
-      "id": "OCC-7c61b96db4b8-INV4367",
+      "id": "OCC-7c61b96db4b8-INV3652",
       "date": "2016-12-31",
       "period_start": "2016-12-01",
       "period_end": "2016-12-31",
@@ -197,12 +197,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 4367,
+      "invoice_number": 3652,
       "due_date": "2017-01-28",
       "document_type": "bill"
     },
     {
-      "id": "OCC-7c61b96db4b8-INV4368",
+      "id": "OCC-7c61b96db4b8-INV3653",
       "date": "2017-01-31",
       "period_start": "2017-01-01",
       "period_end": "2017-01-31",
@@ -261,12 +261,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 4368,
+      "invoice_number": 3653,
       "due_date": "2017-02-20",
       "document_type": "bill"
     },
     {
-      "id": "OCC-7c61b96db4b8-INV4369",
+      "id": "OCC-7c61b96db4b8-INV3654",
       "date": "2017-02-28",
       "period_start": "2017-02-01",
       "period_end": "2017-02-28",
@@ -325,12 +325,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 4369,
+      "invoice_number": 3654,
       "due_date": "2017-03-14",
       "document_type": "bill"
     },
     {
-      "id": "OCC-7c61b96db4b8-INV4370",
+      "id": "OCC-7c61b96db4b8-INV3655",
       "date": "2017-03-31",
       "period_start": "2017-03-01",
       "period_end": "2017-03-31",
@@ -389,28 +389,28 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 4370,
+      "invoice_number": 3655,
       "due_date": "2017-04-16",
       "document_type": "bill"
     }
   ],
   "ledger": {
-    "as_of_date": "2025-07-04",
+    "as_of_date": "2025-06-23",
     "entries": [
       {
         "date": "2016-12-03",
         "type": "invoice_raised",
-        "invoice_number": 4366,
+        "invoice_number": 3651,
         "amount_gbp": 66.57,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV4366 raised",
+        "description": "Invoice INV3651 raised",
         "running_balance_gbp": 66.57
       },
       {
         "date": "2016-12-03",
         "type": "deemed_account",
-        "invoice_number": 4366,
+        "invoice_number": 3651,
         "amount_gbp": -66.57,
         "info_amount_gbp": null,
         "method": null,
@@ -420,17 +420,17 @@
       {
         "date": "2017-01-14",
         "type": "invoice_raised",
-        "invoice_number": 4367,
+        "invoice_number": 3652,
         "amount_gbp": 70.35,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV4367 raised",
+        "description": "Invoice INV3652 raised",
         "running_balance_gbp": 70.35
       },
       {
         "date": "2017-01-14",
         "type": "deemed_account",
-        "invoice_number": 4367,
+        "invoice_number": 3652,
         "amount_gbp": -70.35,
         "info_amount_gbp": null,
         "method": null,
@@ -440,17 +440,17 @@
       {
         "date": "2017-02-06",
         "type": "invoice_raised",
-        "invoice_number": 4368,
+        "invoice_number": 3653,
         "amount_gbp": 81.3,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV4368 raised",
+        "description": "Invoice INV3653 raised",
         "running_balance_gbp": 81.3
       },
       {
         "date": "2017-02-06",
         "type": "deemed_account",
-        "invoice_number": 4368,
+        "invoice_number": 3653,
         "amount_gbp": -78.67,
         "info_amount_gbp": null,
         "method": null,
@@ -460,17 +460,17 @@
       {
         "date": "2017-02-28",
         "type": "invoice_raised",
-        "invoice_number": 4369,
+        "invoice_number": 3654,
         "amount_gbp": 67.23,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV4369 raised",
+        "description": "Invoice INV3654 raised",
         "running_balance_gbp": 69.86
       },
       {
         "date": "2017-03-01",
         "type": "payment_received",
-        "invoice_number": 4368,
+        "invoice_number": 3653,
         "amount_gbp": -2.63,
         "info_amount_gbp": null,
         "method": "standard_credit",
@@ -480,7 +480,7 @@
       {
         "date": "2017-03-14",
         "type": "payment_received",
-        "invoice_number": 4369,
+        "invoice_number": 3654,
         "amount_gbp": -67.23,
         "info_amount_gbp": null,
         "method": "standard_credit",
@@ -490,17 +490,17 @@
       {
         "date": "2017-04-02",
         "type": "invoice_raised",
-        "invoice_number": 4370,
+        "invoice_number": 3655,
         "amount_gbp": 69.57,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV4370 raised",
+        "description": "Invoice INV3655 raised",
         "running_balance_gbp": 69.57
       },
       {
         "date": "2017-04-16",
         "type": "payment_received",
-        "invoice_number": 4370,
+        "invoice_number": 3655,
         "amount_gbp": -69.57,
         "info_amount_gbp": null,
         "method": "standard_credit",

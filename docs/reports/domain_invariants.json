@@ -1,6 +1,6 @@
 {
- "git": "601887d76a",
- "accounts": 1382,
+ "git": "372beda92f",
+ "accounts": 1028,
  "verdict": {
   "enforce": true,
   "refuse": false,
@@ -8,7 +8,7 @@
   "excepted": [
    {
     "id": "INV_UNIT_RATE_EPG_HOUSEHOLD",
-    "breached": 381,
+    "breached": 296,
     "retired_by": "the printed energy line priced on the printed kWh (the same volume the Treasury's share is computed on), graded 0 on a fresh run"
    },
    {
@@ -22,18 +22,13 @@
     "retired_by": "none. All six on the 001e4f680a book are (a), the row's lawful tail under a published practice (section 11). A gas run like (b) would leave under British Gas's same-period-last-year rule, which is not built (section 11)"
    },
    {
-    "id": "INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR",
-    "breached": 4,
-    "retired_by": "the gas half of W2_30 (a fitted seasonal split for the premises now refused it, or a hot-water term that moves year to year), and a post-heat-pump gas residual that carries cooking's season (the finding above), graded on a fresh run. If neither has landed by recheck_by, re-grade the newest book and re-file."
-   },
-   {
     "id": "INV_ELEC_MONTHLY_USE_MOVES_YEAR_ON_YEAR_LIKE_A_HOUSEHOLD",
     "breached": 1,
     "retired_by": "the W2_30 slice n17_year_on_year_slice_note (docs/design/simplifications/W2_30_per_household_half_hourly_electricity_and_seasonal_gas_shape.yaml), with the premises' weather cells from the ERA5 pull (W1_14_weather_cells_for_household_heat_load), graded on a fresh run. If neither has landed by recheck_by, re-grade the newest book and re-file this with the newest counts."
    },
    {
     "id": "INV_A_CLOSING_REFUND_IS_WITHIN_THE_HOUSEHOLD_CREDIT",
-    "breached": 7,
+    "breached": 5,
     "retired_by": "n29-close-set-off-nets-issued-debt: the set-off nets the other leg's issued, not-yet-collected final bill on the refund day (home_moves.md s.8.8e, next free choice), graded 0 on a fresh run."
    }
   ],
@@ -49,7 +44,7 @@
    "source": "docs/domain_artefact_library/regulatory/ofgem_cap_unit_rate_composition.json (by_payment_method.*.periods); docs/domain_artefact_library/regulatory/ofgem_default_tariff_cap_windows.json (cross-check, EPG); docs/domain_artefact_library/regulatory/slc_28ad_multi_register_cap_test.md",
    "status": "CLEAN",
    "unit": "SVT term x cap window it overlaps (single-register electricity)",
-   "checked": 5667,
+   "checked": 4256,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -63,7 +58,7 @@
    "source": "docs/domain_artefact_library/regulatory/ofgem_cap_unit_rate_composition.json; docs/market_research/svt_rates_active_passive_2016_2025.md",
    "status": "CLEAN",
    "unit": "SVT term x pre-cap half-year it overlaps (single-register electricity)",
-   "checked": 2191,
+   "checked": 1325,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -77,7 +72,7 @@
    "source": "docs/domain_artefact_library/regulatory/ofgem_default_tariff_cap_windows.json#windows[].gas, basis.vat; docs/domain_artefact_library/regulatory/ofgem_cap_unit_rate_composition.json#gas_by_payment_method",
    "status": "CLEAN",
    "unit": "SVT term x cap window it overlaps (gas)",
-   "checked": 4762,
+   "checked": 3337,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -91,7 +86,7 @@
    "source": "docs/market_research/svt_rates_active_passive_2016_2025.md",
    "status": "CLEAN",
    "unit": "SVT term x pre-cap half-year it overlaps (gas)",
-   "checked": 1385,
+   "checked": 806,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -105,7 +100,7 @@
    "source": "docs/domain_artefact_library/regulatory/ofgem_cap_multi_register_unit_rates.json; docs/domain_artefact_library/regulatory/slc_28ad_multi_register_cap_test.md",
    "status": "CLEAN",
    "unit": "SVT term x cap window it overlaps (multi-register electricity)",
-   "checked": 376,
+   "checked": 270,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -119,39 +114,39 @@
    "source": "docs/domain_artefact_library/regulatory/slc_28ad_multi_register_cap_test.md; docs/market_research/tariffs_and_the_default_tariff_2026-10-25.md; docs/domain_artefact_library/regulatory/ofgem_cap_unit_rate_composition.json",
    "status": "FLAGGED",
    "unit": "fixed term, graded once at the window it was struck in",
-   "checked": 1539,
+   "checked": 1108,
    "breached": 0,
-   "flagged": 55,
+   "flagged": 43,
    "unbounded": 0,
    "breach_examples": [],
    "flag_examples": [
     {
      "where": "PROS-2016-0264g gas fixed from 2019-09-16",
-     "value": 2.0932,
+     "value": 2.1421,
      "bound": 2.343,
      "side": "below"
     },
     {
      "where": "PROS-2016-0264g gas fixed from 2020-09-15",
-     "value": 1.648,
+     "value": 1.6023,
+     "bound": 1.719,
+     "side": "below"
+    },
+    {
+     "where": "PROS-2017-0237g gas fixed from 2020-08-06",
+     "value": 1.5247,
      "bound": 1.719,
      "side": "below"
     },
     {
      "where": "PROS-2017-0293g gas fixed from 2019-09-19",
-     "value": 2.0653,
+     "value": 2.1336,
      "bound": 2.343,
      "side": "below"
     },
     {
      "where": "PROS-2018-0176g gas fixed from 2020-06-11",
-     "value": 1.6626,
-     "bound": 1.719,
-     "side": "below"
-    },
-    {
-     "where": "PROS-2019-0180g gas fixed from 2020-06-18",
-     "value": 1.671,
+     "value": 1.6649,
      "bound": 1.719,
      "side": "below"
     }
@@ -164,11 +159,18 @@
    "source": "docs/domain_artefact_library/regulatory/ofgem_default_tariff_cap_windows.json#epg_note, windows[].elec_epg/gas_epg; docs/market_research/ofgem_cap_windows.md \u00a74",
    "status": "BREACHED",
    "unit": "domestic SVT bill period inside an EPG window (household all-in rate, ex-VAT)",
-   "checked": 3339,
-   "breached": 381,
+   "checked": 2540,
+   "breached": 296,
    "flagged": 0,
-   "unbounded": 114,
+   "unbounded": 79,
    "breach_examples": [
+    {
+     "where": "OCC-098b87646f61 electricity 2022-10-01",
+     "value": 32.388,
+     "bound": 32.381,
+     "side": "above",
+     "cls": "printed_kwh_off_the_priced_kwh_by_the_two_read_tenths"
+    },
     {
      "where": "OCC-10f57319ef96 electricity 2022-12-01",
      "value": 32.385999999999996,
@@ -184,22 +186,15 @@
      "cls": "printed_kwh_off_the_priced_kwh_by_the_two_read_tenths"
     },
     {
-     "where": "OCC-14d60fd5bb78 electricity 2022-10-01",
-     "value": 32.382999999999996,
-     "bound": 32.381,
-     "side": "above",
-     "cls": "printed_kwh_off_the_priced_kwh_by_the_two_read_tenths"
-    },
-    {
-     "where": "OCC-19925716ecd2 electricity 2022-10-01",
+     "where": "OCC-207cb936c6bf electricity 2022-10-01",
      "value": 32.385999999999996,
      "bound": 32.381,
      "side": "above",
      "cls": "printed_kwh_off_the_priced_kwh_by_the_two_read_tenths"
     },
     {
-     "where": "OCC-19925716ecd2 electricity 2023-02-01",
-     "value": 32.387,
+     "where": "OCC-207cb936c6bf electricity 2023-02-01",
+     "value": 32.39,
      "bound": 32.381,
      "side": "above",
      "cls": "printed_kwh_off_the_priced_kwh_by_the_two_read_tenths"
@@ -208,7 +203,7 @@
    "flag_examples": [],
    "book": null,
    "breached_by_class": {
-    "printed_kwh_off_the_priced_kwh_by_the_two_read_tenths": 381
+    "printed_kwh_off_the_priced_kwh_by_the_two_read_tenths": 296
    }
   },
   {
@@ -217,7 +212,7 @@
    "source": "docs/domain_artefact_library/regulatory/ofgem_cap_standing_charges.json; docs/domain_artefact_library/regulatory/ofgem_cap_unit_rate_composition.json (standard credit, prepayment SC)",
    "status": "CLEAN",
    "unit": "SVT bill period (electricity)",
-   "checked": 21291,
+   "checked": 15127,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -231,7 +226,7 @@
    "source": "docs/domain_artefact_library/regulatory/ofgem_cap_standing_charges.json#periods.gas",
    "status": "CLEAN",
    "unit": "SVT bill period (gas; ceiling in DD-only windows)",
-   "checked": 15703,
+   "checked": 10553,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -245,7 +240,7 @@
    "source": "docs/domain_artefact_library/regulatory/slc_28ad_multi_register_cap_test.md",
    "status": "CLEAN",
    "unit": "fixed bill period",
-   "checked": 18269,
+   "checked": 13016,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -259,48 +254,48 @@
    "source": "docs/market_research/need_domestic_electricity_high_tail.md",
    "status": "FLAGGED",
    "unit": "complete calendar account-year (electricity)",
-   "checked": 1781,
+   "checked": 1238,
    "breached": 0,
-   "flagged": 33,
+   "flagged": 34,
    "unbounded": 0,
    "breach_examples": [],
    "flag_examples": [
     {
-     "where": "OCC-6cad6f8e4a66 2023 12241 kWh",
-     "value": 12241.3,
+     "where": "PROS-2016-0203 2017 18815 kWh",
+     "value": 18815.3,
+     "bound": 18200.0,
+     "side": "above the class p99"
+    },
+    {
+     "where": "PROS-2016-0203 2020 18776 kWh",
+     "value": 18776.399999999998,
+     "bound": 18200.0,
+     "side": "above the class p99"
+    },
+    {
+     "where": "PROS-2016-0203 2021 18291 kWh",
+     "value": 18291.400000000005,
+     "bound": 18200.0,
+     "side": "above the class p99"
+    },
+    {
+     "where": "PROS-2019-0206 2020 12403 kWh",
+     "value": 12403.2,
      "bound": 12200.0,
      "side": "above the class p99"
     },
     {
-     "where": "OCC-c2c2a33d47d7 2021 21770 kWh",
-     "value": 21769.600000000006,
-     "bound": 18200.0,
-     "side": "above the class p99"
-    },
-    {
-     "where": "OCC-c2c2a33d47d7 2022 22482 kWh",
-     "value": 22482.099999999995,
-     "bound": 18200.0,
-     "side": "above the class p99"
-    },
-    {
-     "where": "OCC-c2c2a33d47d7 2023 20954 kWh",
-     "value": 20953.900000000005,
-     "bound": 18200.0,
-     "side": "above the class p99"
-    },
-    {
-     "where": "OCC-c2c2a33d47d7 2024 19831 kWh",
-     "value": 19830.800000000003,
-     "bound": 18200.0,
+     "where": "PROS-2019-0206 2021 12324 kWh",
+     "value": 12324.2,
+     "bound": 12200.0,
      "side": "above the class p99"
     }
    ],
    "book": {
-    "above_p99": 33,
-    "of": 1781,
-    "share": 0.0185,
-    "upper_999": 0.0173,
+    "above_p99": 34,
+    "of": 1238,
+    "share": 0.0275,
+    "upper_999": 0.0187,
     "flag": true
    }
   },
@@ -310,7 +305,7 @@
    "source": "docs/market_research/need_domestic_gas_high_tail.md",
    "status": "CLEAN",
    "unit": "complete calendar account-year (gas)",
-   "checked": 1438,
+   "checked": 952,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -318,9 +313,9 @@
    "flag_examples": [],
    "book": {
     "above_p99": 0,
-    "of": 1438,
+    "of": 952,
     "share": 0.0,
-    "upper_999": 0.0181,
+    "upper_999": 0.02,
     "flag": false
    }
   },
@@ -344,9 +339,9 @@
    "source": "docs/domain_artefact_library/regulatory/slc_21b_21ba_reads_and_back_billing.md",
    "status": "FLAGGED",
    "unit": "credit account (prepayment excluded): longest run without an actual read",
-   "checked": 1196,
+   "checked": 887,
    "breached": 0,
-   "flagged": 323,
+   "flagged": 237,
    "unbounded": 0,
    "breach_examples": [],
    "flag_examples": [
@@ -363,20 +358,20 @@
      "side": "above"
     },
     {
-     "where": "OCC-01f752dc9316 electricity 2019-04-23..2025-06-07",
-     "value": 396,
+     "where": "OCC-098b87646f61 electricity 2018-01-06..2025-06-07",
+     "value": 730,
      "bound": 366.0,
      "side": "above"
     },
     {
-     "where": "OCC-14d60fd5bb78 electricity 2019-02-18..2025-06-07",
-     "value": 485,
+     "where": "OCC-288aa561d534 electricity 2018-11-03..2025-06-07",
+     "value": 881,
      "bound": 366.0,
      "side": "above"
     },
     {
-     "where": "OCC-19925716ecd2 electricity 2019-02-26..2025-06-07",
-     "value": 486,
+     "where": "OCC-2d54ec9af707 electricity 2019-08-25..2025-06-07",
+     "value": 548,
      "bound": 366.0,
      "side": "above"
     }
@@ -396,8 +391,8 @@
    "breach_examples": [],
    "flag_examples": [
     {
-     "where": "book share 0.8494 of 7976705 kWh",
-     "value": 0.8493931942772456,
+     "where": "book share 0.8568 of 5855515 kWh",
+     "value": 0.8568093083260478,
      "bound": 0.97,
      "side": "below"
     }
@@ -410,7 +405,7 @@
    "source": "docs/domain_artefact_library/regulatory/slc_21b_21ba_reads_and_back_billing.md",
    "status": "CLEAN",
    "unit": "bill period of a domestic credit account",
-   "checked": 47317,
+   "checked": 33653,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -424,9 +419,9 @@
    "source": "docs/market_research/unbilled_energy_and_revenue_assurance.md",
    "status": "FLAGGED",
    "unit": "account: days from first period_start to its typed opening read",
-   "checked": 1382,
+   "checked": 1028,
    "breached": 0,
-   "flagged": 1382,
+   "flagged": 1028,
    "unbounded": 0,
    "breach_examples": [],
    "flag_examples": [
@@ -469,7 +464,7 @@
    "source": "docs/domain_artefact_library/regulatory/pricing_differentiation_permissions.md (SLC 27.1 payment methods incl. 'payment in advance through a Prepayment Meter'); docs/market_research/payments_and_direct_debit_2026-10-25.md",
    "status": "CLEAN",
    "unit": "account",
-   "checked": 1382,
+   "checked": 1028,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -483,7 +478,7 @@
    "source": "docs/market_research/payments_and_direct_debit_2026-10-25.md",
    "status": "CLEAN",
    "unit": "DD or prepayment payment",
-   "checked": 42561,
+   "checked": 30236,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -497,7 +492,7 @@
    "source": "docs/market_research/payments_and_direct_debit_2026-10-25.md",
    "status": "FLAGGED",
    "unit": "account-month with a DD payment",
-   "checked": 35805,
+   "checked": 25982,
    "breached": 0,
    "flagged": 1,
    "unbounded": 0,
@@ -518,9 +513,9 @@
    "source": "docs/market_research/payments_and_direct_debit_2026-10-25.md",
    "status": "FLAGGED",
    "unit": "successive pair of positive DD collections",
-   "checked": 34970,
+   "checked": 25358,
    "breached": 0,
-   "flagged": 575,
+   "flagged": 456,
    "unbounded": 0,
    "breach_examples": [],
    "flag_examples": [
@@ -543,14 +538,14 @@
      "side": "above"
     },
     {
-     "where": "OCC-01e79fcf2d4fg 2022-03-08->2022-04-20",
-     "value": 2.901,
+     "where": "OCC-10f57319ef96g 2023-07-25->2023-08-25",
+     "value": 2.751,
      "bound": 2.0,
      "side": "above"
     },
     {
-     "where": "OCC-01f752dc9316g 2023-03-10->2023-04-11",
-     "value": 2.482,
+     "where": "OCC-17ff099218d5 2020-03-16->2020-04-16",
+     "value": 5.583,
      "bound": 2.0,
      "side": "above"
     }
@@ -563,7 +558,7 @@
    "source": "docs/domain_artefact_library/regulatory/slc_21b_21ba_reads_and_back_billing.md (21B.4, 21B.5 carve-outs)",
    "status": "BREACHED",
    "unit": "period on a prepayment account",
-   "checked": 6670,
+   "checked": 4185,
    "breached": 12,
    "flagged": 0,
    "unbounded": 0,
@@ -608,7 +603,7 @@
    "source": "logic of GB meter-point identifiers (MPAN electricity, MPRN gas)",
    "status": "CLEAN",
    "unit": "bill period",
-   "checked": 54111,
+   "checked": 37934,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -622,7 +617,7 @@
    "source": "belief (strong logic): SLC 28AD's Multi-Register definitions are electricity-licence text (docs/domain_artefact_library/regulatory/slc_28ad_multi_register_cap_test.md); no domestic gas multi-register arrangement appears in any allowed source",
    "status": "CLEAN",
    "unit": "gas meter (account x meter_serial)",
-   "checked": 619,
+   "checked": 451,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -636,7 +631,7 @@
    "source": "docs/market_research/a_storage_heated_homes_default_tariff_is_two_rate.md R1 (class follows the meter; the supplier allocates it), R2 (SLC 1: the default follows meter type), R5 (SLC 22A.3: each rate is identified on the bill), \"The choice a build should make\" 2 and 4; docs/data-sources/profile-class-2.md \"Who was registered on it\" (PC1 is unrestricted, PC2 is Economy 7, the class follows the switched load); slc_28ad_multi_register_cap_test.md definition of Economy 7 Tariff (two separate Unit Rates, 17 day hours and 7 night hours)",
    "status": "CLEAN",
    "unit": "electricity period on profile class 1 or 2",
-   "checked": 27997,
+   "checked": 19887,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -650,7 +645,7 @@
    "source": "derived from INV_UNIT_RATE_SVT_ELEC and INV_UNIT_RATE_SVT_GAS rows; e.g. 2019-04 elec floor 8.024 > gas cap 3.943",
    "status": "CLEAN",
    "unit": "SVT term x cap window it overlaps (both fuels)",
-   "checked": 9994,
+   "checked": 7242,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -671,7 +666,7 @@
    "source": "logic of a meter-point account ledger",
    "status": "CLEAN",
    "unit": "bill period (day count) and successive pair (contiguity)",
-   "checked": 106840,
+   "checked": 74840,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -685,28 +680,16 @@
    "source": "docs/domain_artefact_library/regulatory/slc_21b_21ba_reads_and_back_billing.md; docs/market_research/back_billing_and_liability.md",
    "status": "FLAGGED",
    "unit": "bill period of a domestic account from 2018-05-01",
-   "checked": 39159,
+   "checked": 28805,
    "breached": 0,
-   "flagged": 146,
+   "flagged": 105,
    "unbounded": 0,
    "breach_examples": [],
    "flag_examples": [
     {
-     "where": "OCC-19925716ecd2 electricity 2024-02-01",
-     "value": 195.7,
-     "bound": 176.7,
-     "side": "catch-up after 486 days unread"
-    },
-    {
-     "where": "OCC-19925716ecd2g gas 2024-02-01",
-     "value": 1180.9,
-     "bound": 842.3,
-     "side": "catch-up after 425 days unread"
-    },
-    {
      "where": "OCC-288aa561d534 electricity 2023-02-01",
-     "value": 136.3,
-     "bound": 111.9,
+     "value": 124.5,
+     "bound": 107.0,
      "side": "catch-up after 881 days unread"
     },
     {
@@ -716,10 +699,22 @@
      "side": "catch-up after 517 days unread"
     },
     {
+     "where": "OCC-3ceb19fac703g gas 2024-10-01",
+     "value": 714.5,
+     "bound": 338.5,
+     "side": "catch-up after 397 days unread"
+    },
+    {
      "where": "OCC-4a57fd8f66fc electricity 2025-01-01",
      "value": 148.2,
      "bound": 145.3,
      "side": "catch-up after 397 days unread"
+    },
+    {
+     "where": "OCC-4a57fd8f66fcg gas 2023-01-01",
+     "value": 937.1,
+     "bound": 155.2,
+     "side": "catch-up after 488 days unread"
     }
    ],
    "book": null
@@ -730,7 +725,7 @@
    "source": "physics",
    "status": "CLEAN",
    "unit": "register-period",
-   "checked": 57586,
+   "checked": 40376,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -744,7 +739,7 @@
    "source": "physics",
    "status": "CLEAN",
    "unit": "successive pair of actual reads on one register",
-   "checked": 15986,
+   "checked": 11778,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -758,7 +753,7 @@
    "source": "logic",
    "status": "CLEAN",
    "unit": "period billed on reads",
-   "checked": 54111,
+   "checked": 37934,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -772,7 +767,7 @@
    "source": "docs/market_research/back_billing_and_liability.md",
    "status": "CLEAN",
    "unit": "successive pair of periods on one meter register",
-   "checked": 55906,
+   "checked": 39116,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -786,7 +781,7 @@
    "source": "docs/market_research/a_multi_register_meters_bands_add_up_to_its_total.md",
    "status": "CLEAN",
    "unit": "change of printed register set between contiguous periods on one serial",
-   "checked": 113,
+   "checked": 87,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -800,7 +795,7 @@
    "source": "docs/domain_artefact_library/regulatory/uk_vat_rates.json; docs/domain_artefact_library/regulatory/vat_fuel_and_power_de_minimis.json",
    "status": "CLEAN",
    "unit": "period",
-   "checked": 54111,
+   "checked": 37934,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -814,7 +809,7 @@
    "source": "logic",
    "status": "CLEAN",
    "unit": "period",
-   "checked": 54111,
+   "checked": 37934,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -828,7 +823,7 @@
    "source": "Elexon, Issue 79 Workgroup 1 slide pack v2.0, 20 May 2019, \"SSC/TPR to Meter Register mapping conventions (DTC)\" (slide 17): \"Register 1: Single rate; or peak for multi-rate SSCs; or heating load for secondary MPAN; 2: off-peak for multi-rate SSCs; 3: Evening/weekend ...; 4: Seasonal ...\". Example mappings (slides 18-19): SSC 0393 TPR 00001 register 1 Unrestricted; SSC 0151 TPR 00043 register 1 peak and TPR 00210 register 2 off-peak. Slide 20 (P302): \"All 48 ToU register readings plus Total Cumulative register reading\", \"Register readings for old SSC\" and \"Register readings for new SSC\". Slide 22: \"the new Supplier adopts a new SSC with fewer Time Pattern Regimes than losing Supplier's SSC\". https://assets.elexon.co.uk/wp-content/uploads/sites/11/2019/05/28155716/Issue-79-WG1-Slidestack-v2.0.pdf. Ofgem, BSC P302 decision, 18 Jun 2015, p.2: the new supplier collects \"the total cumulative and time of use meter register readings retrieved from the meter at the point that it is reconfigured\"; p.3: \"the ease with which the new supplier will be able to reconfigure the meter on CoS\". https://www.ofgem.gov.uk/sites/default/files/docs/2015/06/p302d.pdf",
    "status": "CLEAN",
    "unit": "register id on one period, and each relabel between periods on one serial",
-   "checked": 57586,
+   "checked": 40376,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -840,24 +835,17 @@
    "id": "INV_SERIAL_REGISTER_COUNT_STABLE",
    "family": "meter_physics",
    "source": "Elexon, Issue 79 WG1 slide pack v2.0, 20 May 2019, slide 22 \"Summary of Issue\": \"Will occur where the new Supplier adopts a new SSC with fewer Time Pattern Regimes than losing Supplier's SSC\"; slide 20 (P302): register readings \"for old SSC\" and \"for new SSC\" on one meter; slides 6-8: a Utilita SMETS single-rate tariff \"Creates separate blocks within the SMETS configuration for each rate\" (2 blocks single-rate, 3 E7), https://assets.elexon.co.uk/wp-content/uploads/sites/11/2019/05/28155716/Issue-79-WG1-Slidestack-v2.0.pdf. Ofgem BSC P302 decision, 18 Jun 2015, pp.2-3 (reconfiguration at CoS, no exchange), https://www.ofgem.gov.uk/sites/default/files/docs/2015/06/p302d.pdf. Elexon BSCP40/04 Issue 67 form \"Meter Timeswitch Code for Smart Meters\", 16 Jan 2017, Issue Description and Justification, https://assets.elexon.co.uk/wp-content/uploads/sites/11/2017/01/28161831/BSCP40_04-Issue-Meter-Timeswitch-Code-for-Smart-Meters_v1.0.pdf. SLC 1 definition of Multi-Register Metering Arrangement, docs/domain_artefact_library/regulatory/slc_28ad_multi_register_cap_test.md (Definitions, S1 verbatim). Traditional-meter half: belief (strong logic), no quoted rule.",
-   "status": "FLAGGED",
+   "status": "CLEAN",
    "unit": "period, and each successive pair of periods on one serial",
-   "checked": 106840,
+   "checked": 74840,
    "breached": 0,
-   "flagged": 1,
+   "flagged": 0,
    "unbounded": 0,
    "breach_examples": [],
-   "flag_examples": [
-    {
-     "where": "SYN-2016-345 M2676416678 2016-08-01",
-     "value": 2,
-     "bound": 1,
-     "side": "count changed without a tariff change"
-    }
-   ],
+   "flag_examples": [],
    "book": {
-    "count_changes_at_a_tariff_change": 113,
-    "serials": 76
+    "count_changes_at_a_tariff_change": 87,
+    "serials": 59
    }
   },
   {
@@ -866,10 +854,10 @@
    "source": "SLC 27.2A (a price difference between payment methods must reflect cost: docs/domain_artefact_library/regulatory/pricing_differentiation_permissions.md A1), which presumes one price per method. Cold-read objections O1 and O2: OCC-f6813bf9f05e (13.30 p/kWh) and SYN-2016-395 (10.16 p/kWh), both \"Standard Variable (Electricity)\" in autumn 2016 with the same \u00a30.1922/day standing charge.",
    "status": "CLEAN",
    "unit": "domestic account on an SVT term on the 1st of a month (unit rate; standing charge)",
-   "checked": 32683,
+   "checked": 22719,
    "breached": 0,
    "flagged": 0,
-   "unbounded": 3039,
+   "unbounded": 2095,
    "breach_examples": [],
    "flag_examples": [],
    "book": null
@@ -880,10 +868,10 @@
    "source": "docs/market_research/energy_bills_support_scheme_delivery.md (\"An occupier's deemed account\": BEIS EBSS guidance for electricity suppliers 5.4, a customer with a domestic supply contract \"or a deemed contract at 00:00 hours on the qualifying date\" is eligible for that month, and 5.8 makes the qualifying date the 1st of each month Oct 2022 to Mar 2023; \"What the scheme required\": per domestic electricity account, \u00a3400 in six instalments of \u00a366/\u00a367; secondary source ii.co.uk, BEIS guidance itself a GAP there). Cold-read objection O22: PROS-2019-0246's December 2022 bill of \u00a3596.06 shows no credit. On the 4ae8da9b0f book the credit reaches no named household.",
    "status": "CLEAN",
    "unit": "account-month on supply, Oct 2022 to Mar 2023",
-   "checked": 2343,
+   "checked": 1809,
    "breached": 0,
    "flagged": 0,
-   "unbounded": 133,
+   "unbounded": 83,
    "breach_examples": [],
    "flag_examples": [],
    "book": null
@@ -894,7 +882,7 @@
    "source": "SLC 22C.4(a), Ofgem notice of modifications, default tariffs at the end of fixed-term tariffs (2017), https://www.ofgem.gov.uk/system/files/docs/2017/10/notice_of_modifications_and_reasons_-_default_tariffs_for_domestic_customers_at_the_end_of_fixed-term_tariffs_electricity.pdf, quoted in docs/market_research/tariffs_and_the_default_tariff_2026-10-25.md. Cold-read objection O6: SYN-2016-031, \"24 Jan 2024 \u00b7 The renewal decision\" and \"24 Jan 2024 \u00b7 Renewed\", on the day a fix from 25 Jan 2019 ends.",
    "status": "CLEAN",
    "unit": "domestic fixed term owed a statement",
-   "checked": 1320,
+   "checked": 925,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -908,7 +896,7 @@
    "source": "Logic of an account ledger (an overdue sum is a subset of the balance). Cold-read objections O10, O16 and O18: SYN-2016-356 shows \"\u00a323.88 owed\" beside \"GBP71.73 overdue\", and \"\u00a359.77 owed\" beside \"GBP147.56 overdue\". PROS-2017-0264 shows \"Debt stage: Overdue balance cleared\" with \"0 returned, 0 missed\". For a level direct debit leg, docs/market_research/payments_and_direct_debit_2026-10-25.md, \"What is owed\": a DD customer is in debt only \"where they have fallen into debt while on direct debit by defaulting on one or more payments\" (Ofgem, letter of 20 Sep 2011, App. 2 para 2.8); and \"Leaving level direct debit with a debit\" on the same page for an ended scheme.",
    "status": "CLEAN",
    "unit": "collections journey opening",
-   "checked": 931,
+   "checked": 639,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -936,7 +924,7 @@
    "source": "docs/market_research/debt_and_collections.md (the GB collections sequence); SLC 27 ability-to-pay duty. Cold-read objection O17: SYN-2016-356, \"Decision log. 25 Nov 2016: Payment plan offered (SLC 27.8) -- \u00a3124.99 overdue\" before \"29 Nov 2016 \u00b7 Missed a payment\".",
    "status": "CLEAN",
    "unit": "collections journey",
-   "checked": 931,
+   "checked": 639,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -964,7 +952,7 @@
    "source": "Structure of the GB MPAN core under the MRA, now the REC (Elexon / Retail Energy Code). The reader cited it with high confidence, and it is NOT in the commons: a GAP until a commons page carries it. Cold-read objection O31: OCC-f6813bf9f05e prints \"Supply point 19494047720\" (11 digits), and the record's mpan bottom_line is 19494047720.",
    "status": "CLEAN",
    "unit": "electricity supply point (account, MPAN core)",
-   "checked": 763,
+   "checked": 577,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -978,10 +966,10 @@
    "source": "docs/market_research/energy_bills_support_scheme_delivery.md: \"How it reached the account, by payment route\", pay on receipt \"credited to the account, shown on the bill\" (ii.co.uk summary of the consumer guidance, a secondary source); \"A bill the credit covered in part\", pay on receipt, \"The bill that followed showed it. The household paid the balance, so it paid the bill less the credit\"; \"An occupier's deemed account\", BEIS guidance 5.4 and 5.8 for who is owed which month, and Annex C, the supplier credits the Owner/Occupier account \"on the bill\". Second cold read N1 (2026-10-28): PROS-2019-0246's ledger holds all six credits, GBP 400, and the page printed \"The electricity bill for December 2022 was \u00a3598.04\" with no credit line.",
    "status": "CLEAN",
    "unit": "bill covering a qualifying 1st, Oct 2022 to Mar 2023",
-   "checked": 2343,
+   "checked": 1809,
    "breached": 0,
    "flagged": 0,
-   "unbounded": 133,
+   "unbounded": 83,
    "breach_examples": [],
    "flag_examples": [],
    "book": null
@@ -992,7 +980,7 @@
    "source": "Logic of an account ledger: an overdue sum is a subset of the balance (INV_OVERDUE_WITHIN_BALANCE's source). Cold-read objections O10, O16 and O18: SYN-2016-356 shows \"\u00a323.88 owed\" beside \"GBP71.73 overdue\", and \"\u00a359.77 owed\" beside \"GBP147.56 overdue\". The second cold read, N1: the same shape behind O4 and O14.",
    "status": "CLEAN",
    "unit": "household collections step printing an overdue figure",
-   "checked": 5517,
+   "checked": 3684,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -1026,7 +1014,7 @@
    ],
    "status": "CLEAN",
    "unit": "account (page revenue against page bills before VAT)",
-   "checked": 1382,
+   "checked": 1028,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -1045,7 +1033,7 @@
    ],
    "status": "CLEAN",
    "unit": "account (printed payment counter against collections due)",
-   "checked": 1198,
+   "checked": 887,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -1063,7 +1051,7 @@
    ],
    "status": "CLEAN",
    "unit": "account-year on both panels",
-   "checked": 8878,
+   "checked": 6213,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -1085,7 +1073,7 @@
    "unit": "fuel-year of Smart bills",
    "checked": 20,
    "breached": 0,
-   "flagged": 27,
+   "flagged": 29,
    "unbounded": 0,
    "breach_examples": [],
    "flag_examples": [
@@ -1102,19 +1090,19 @@
      "side": "run"
     },
     {
-     "where": "OCC-0e333a3c003e gas from 2022-07-01",
+     "where": "OCC-47c266a6c73a electricity from 2025-03-01",
      "value": 7,
      "bound": 6,
      "side": "run"
     },
     {
-     "where": "OCC-0e333a3c003e gas from 2023-09-01",
+     "where": "OCC-4b4506a1fdd4 electricity from 2022-12-01",
      "value": 7,
      "bound": 6,
      "side": "run"
     },
     {
-     "where": "OCC-0e333a3c003e gas from 2024-06-01",
+     "where": "OCC-4b4506a1fdd4 electricity from 2023-08-01",
      "value": 7,
      "bound": 6,
      "side": "run"
@@ -1152,9 +1140,9 @@
    ],
    "status": "FLAGGED",
    "unit": "estimated bill on a rung its declared policy grades",
-   "checked": 30637,
+   "checked": 21362,
    "breached": 0,
-   "flagged": 249,
+   "flagged": 139,
    "unbounded": 0,
    "breach_examples": [],
    "flag_examples": [
@@ -1202,9 +1190,9 @@
    ],
    "status": "BREACHED",
    "unit": "run of estimated bills bounded by actual reads",
-   "checked": 4245,
+   "checked": 2863,
    "breached": 3,
-   "flagged": 28,
+   "flagged": 18,
    "unbounded": 0,
    "breach_examples": [
     {
@@ -1217,8 +1205,8 @@
      "side": "above"
     },
     {
-     "where": "SYN-2016-221 electricity M4399838460 run 2021-06-01 to 2021-07-31 (2 bills)",
-     "value": 5.307,
+     "where": "PROS-2017-0396g gas M6506969801 run 2019-02-01 to 2019-09-30 (8 bills)",
+     "value": 6.703,
      "bound": [
       0.333,
       3.0
@@ -1226,8 +1214,8 @@
      "side": "above"
     },
     {
-     "where": "SYN-2016-565 electricity M6449516781 run 2019-06-01 to 2019-07-31 (2 bills)",
-     "value": 4.663,
+     "where": "SYN-2016-116 electricity M1045869909 run 2018-05-01 to 2018-06-30 (2 bills)",
+     "value": 3.21,
      "bound": [
       0.333,
       3.0
@@ -1246,8 +1234,17 @@
      "side": "above"
     },
     {
-     "where": "OCC-c40aa0e30192 gas M5924007359 run 2021-04-01 to 2021-07-31 (4 bills)",
-     "value": 0.469,
+     "where": "OCC-8089f999ec9cg gas M6335918198 run 2021-10-01 to 2021-12-31 (3 bills)",
+     "value": 2.233,
+     "bound": [
+      0.5,
+      2.0
+     ],
+     "side": "above"
+    },
+    {
+     "where": "OCC-87715bf1d9e7 gas M4915781127 run 2023-06-01 to 2023-09-30 (4 bills)",
+     "value": 0.492,
      "bound": [
       0.5,
       2.0
@@ -1255,31 +1252,22 @@
      "side": "below"
     },
     {
-     "where": "PROS-2017-0297g gas M2253760604 run 2019-05-01 to 2019-06-30 (2 bills)",
-     "value": 0.489,
+     "where": "OCC-87715bf1d9e7 gas M4915781127 run 2023-12-01 to 2024-03-31 (4 bills)",
+     "value": 2.009,
      "bound": [
       0.5,
       2.0
      ],
-     "side": "below"
+     "side": "above"
     },
     {
-     "where": "PROS-2017-0396 electricity M0687616880 run 2018-04-01 to 2018-10-31 (7 bills)",
-     "value": 0.405,
+     "where": "OCC-c01c97fafaa5g gas M6335918198 run 2019-08-01 to 2020-01-31 (6 bills)",
+     "value": 2.037,
      "bound": [
       0.5,
       2.0
      ],
-     "side": "below"
-    },
-    {
-     "where": "PROS-2019-0121g gas M4479251373 run 2023-04-01 to 2023-07-31 (4 bills)",
-     "value": 0.484,
-     "bound": [
-      0.5,
-      2.0
-     ],
-     "side": "below"
+     "side": "above"
     }
    ],
    "book": null
@@ -1299,7 +1287,7 @@
    ],
    "status": "CLEAN",
    "unit": "supply points printing a meter type",
-   "checked": 1382,
+   "checked": 1028,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -1338,7 +1326,7 @@
    "source": "physics (one object, one place) plus belief (strong logic) on the identifiers: docs/market_research/home_moves.md, \"What a gas supply is, at a move\": \"A supply belongs to a meter point, not to a household: an MPAN for electricity, an MPRN for gas ... Nothing 'moves' with a household\", and design choice 6 \"The incoming occupier's account names the account it succeeded at the same meter point\" (successive occupiers share the supply point); docs/market_research/unbilled_energy_and_revenue_assurance.md K5 \"two premises' MPANs/MPRNs swapped ('crossed')\" and the Ofgem SPAA CP10/190 definition \"a customer billed for a meter point (MPRN) that is not measuring consumption at their premises\" (the defect the flag leg catches); same file, smart roll-out section: \"A meter exchange is a fact the supplier holds about its own supply point. The meter's details are on the national metering record and arrive in the industry flows\" (so an exchange is recordable and its absence is gradable); docs/domain_artefact_library/regulatory/mpan_core_structure_and_check_digit.md, \"Distributor ID\": the core \"consists of a two-digit Distributor ID\" with the fourteen DNO areas 10 to 23 and IDNOs from 24 upward [S] (the electricity region key); docs/market_research/a_tou_tariff_needs_the_households_choice_not_its_meter.md Item 7: a tariff change \"is not a meter exchange, and it issues no new serial\" and \"one register is one register for the life of the serial\"",
    "status": "CLEAN",
    "unit": "bill period (commodity, meter_serial, supply point)",
-   "checked": 54111,
+   "checked": 37934,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -1352,7 +1340,7 @@
    "source": "physics for the unit identity (1 kWh = 3,600,000 J = 3.6 MJ) and belief (strong logic) for the record shape. What the files read establish: docs/market_research/household_carbon_and_the_measures_that_save_it.md, \"Gas factor\" paragraph: \"GB gas meters are billed in kWh converted at the gross calorific value\"; docs/domain_artefact_library/regulatory/desnz_natural_gas_conversion_factor.json, basis.units: \"GB gas is billed in kWh converted at gross CV\" (this artefact is the DESNZ CARBON factor, kgCO2e per kWh gross CV, NOT the volume-to-energy conversion; it confirms only that the billed kWh is on a gross-CV basis); docs/market_research/unbilled_energy_and_revenue_assurance.md K5: \"a wrong multiplier or correction factor\" listed as a meter-fault class, and the Xoserve/AUG finding \"incorrect correction factors 40\" (a correction factor exists per supply point and can be wrong, so it is a field the record carries); docs/domain_artefact_library/scope_briefs/ADVISOR_SCOPE_BRIEF_GAS_2026-08-04.md: gas traded \"in pence per therm, roughly 29.3 kWh, which is a real conversion the model must get right rather than assume\" (the commons' stance on gas unit conversion); docs/market_research/a_tou_tariff_needs_the_households_choice_not_its_meter.md Item 6: SLC 31H.1 bills \"sufficient to enable that Domestic Customer to understand and manage the costs\", 31H.12(b) \"how any charges ... are calculated\" (electricity licence text, quoted there; its gas mirror was not read)",
    "status": "CLEAN",
    "unit": "gas read/bill record (one period's register advance)",
-   "checked": 24175,
+   "checked": 16569,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -1371,64 +1359,27 @@
    "id": "INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR",
    "family": "weather_driven_demand",
    "source": "Belief derived from the knowledge layer; no file read gives a repeat count. Physics of the driver: site/data/knowledge_topics.json, fabric topic \"How it works\": \"A home's space-heating demand is, to a good approximation, its heat-loss coefficient ... multiplied by how cold it has been over the season, less the heat the sun and the occupants supply for free\"; docs/market_research/gas_demand_what_drives_it_and_the_term_the_model_is_missing.md \"Controls and end-use split\": \"Domestic gas end use is roughly 75% space heating (DESNZ 2024), with hot water 12-25% and cooking 5-10%\"; docs/market_research/gas_demand_cumulative_hdd_cwv.md, National Grid Gas Demand Forecasting Methodology 2020: \"Effective temperature takes into account the previous day's temperature due to consumer behaviour\" (demand is regressed on weather). Year-to-year variation in the driver: docs/market_research/other_market_germany_2026-10-25.md (and other_market_japan): \"UK HDD 2,710-2,961 over 2018-2025 (2024: 2,812)\" (Eurostat nrg_chdd_a) - an annual spread of about 9%, and a single month averages fewer days than a year so its HDD varies at least as much (strong logic); docs/market_research/how_a_supplier_shapes_an_estimate_for_an_unread_month.md section 4: \"January 2025 ran markedly colder than January 2023-2024, visible in the per-year shares\", and January carries \"17.05%\" of domestic gas against July \"2.33%\" (DESNZ Energy Trends 4.2). Weather plus price in the record: docs/market_research/how_much_a_same_households_use_moves_year_on_year_and_in_2022.md section 2B, DESNZ ECUK Table C9, domestic gas 2021 to 2022 \"-11.6%\" temperature-corrected and \"-19.2%\" unadjusted (weather alone about 7.6 points of annual use in one year); section 2A SERL: gas \"10.8% lower than the previous winter (accounting for weather)\", IQR \"(1.19%, 22.44%)\"; section 1: \"some households continued to use up to around 1 kWh of electricity per day or 15-20% more than predicted throughout 2021/22, others decreased by similar levels\" (individual households swing by much more than the sample median). Why a repeat signals a shape, not a meter: how_a_supplier_shapes_an_estimate_for_an_unread_month.md section 3, Xoserve: AQ is \"An estimate of the amount of gas (in kWh) that a supply meter point will use in the coming year under 'seasonal normal' weather conditions\", spread monthly by the Annual Load Profile; a fixed AQ times a fixed seasonal-normal profile repeats month for month. Reasoning for the bounds (belief): on a ~1,400 kWh January, weather alone (annual ~5-9%, monthly more) and behaviour put the same-month year-on-year difference at a spread of tens of kWh; the chance that a difference with that spread lands inside a 0.1 kWh window is of order 0.1/50, about 0.2% per winter pair; summer months (~2-3% of annual use, smaller spread) perhaps nearer 1%. A leg of 2016-2025 has at most ~108 pairs, so the expected count is below 1, and 3 or more (or a winter run across 2022) is not credible. Leg B: weather alone moved national annual gas ~7.6 points in 2021-22 and individual households swing 15-20%, so a median winter year-on-year change below 1% across a leg is not a weather-driven home; the 1% floor is the lenient end of a 1-3% belief range (F11, erring against the thesis that the record is defective).",
-   "status": "BREACHED",
+   "status": "FLAGGED",
    "unit": "gas leg with a measured month a year after another",
-   "checked": 135,
-   "breached": 4,
-   "flagged": 3,
+   "checked": 96,
+   "breached": 0,
+   "flagged": 1,
    "unbounded": 0,
-   "breach_examples": [
-    {
-     "where": "PROS-2019-0208g M6537586704",
-     "value": 29,
-     "bound": 1,
-     "side": "winter run 2023-12-01"
-    },
-    {
-     "where": "PROS-2021-0396g M6774080497",
-     "value": 9,
-     "bound": 1,
-     "side": "repeats"
-    },
-    {
-     "where": "SYN-2016-206g M7836503741",
-     "value": 3,
-     "bound": 1,
-     "side": "repeats"
-    },
-    {
-     "where": "book",
-     "value": 0.0139,
-     "bound": 0.01,
-     "side": "book repeat share"
-    }
-   ],
+   "breach_examples": [],
    "flag_examples": [
     {
      "where": "PROS-2016-0188g M8221328797",
      "value": 2,
      "bound": 1,
      "side": "exactly two repeats"
-    },
-    {
-     "where": "PROS-2019-0208g M6537586704",
-     "value": 0.0007,
-     "bound": 0.01,
-     "side": "winter dispersion below floor"
-    },
-    {
-     "where": "SYN-2016-258g M5595226873",
-     "value": 2,
-     "bound": 1,
-     "side": "exactly two repeats"
     }
    ],
    "book": {
-    "repeats": 53,
-    "pairs": 3807,
-    "share": 0.0139,
+    "repeats": 9,
+    "pairs": 2410,
+    "share": 0.0037,
     "upper": 0.01,
-    "breach": true
+    "breach": false
    }
   },
   {
@@ -1439,12 +1390,12 @@
    "unit": "electricity book (measured month-pairs)",
    "checked": 1,
    "breached": 1,
-   "flagged": 11,
+   "flagged": 5,
    "unbounded": 0,
    "breach_examples": [
     {
-     "where": "book median |r-1| n=5011",
-     "value": 0.0348,
+     "where": "book median |r-1| n=3627",
+     "value": 0.0464,
      "bound": 0.05,
      "side": "below"
     }
@@ -1463,36 +1414,36 @@
      "side": "leg repeats within 0.1 kWh"
     },
     {
-     "where": "OCC-a1ab167c0bea M1597936555",
-     "value": 3,
+     "where": "SYN-2016-278 M1376028638",
+     "value": 4,
      "bound": 2,
      "side": "leg repeats within 0.1 kWh"
     },
     {
-     "where": "PROS-2017-0161 M4233024555",
-     "value": 12,
+     "where": "SYN-2016-368 M4329097871",
+     "value": 5,
      "bound": 2,
      "side": "leg repeats within 0.1 kWh"
     },
     {
-     "where": "PROS-2019-0206 M2115051876",
-     "value": 8,
+     "where": "SYN-2016-587 M5473850843",
+     "value": 4,
      "bound": 2,
      "side": "leg repeats within 0.1 kWh"
     }
    ],
    "book": {
-    "pairs": 5011,
-    "median_abs_r_minus_1": 0.0348,
+    "pairs": 3627,
+    "median_abs_r_minus_1": 0.0464,
     "band": [
      0.05,
      0.3
     ],
-    "within_1_kwh": 650,
-    "within_0_1_kwh": 119,
-    "share": 0.1831,
+    "within_1_kwh": 344,
+    "within_0_1_kwh": 51,
+    "share": 0.1483,
     "chance": 0.1429,
-    "upper_999": 0.1853
+    "upper_999": 0.2012
    }
   },
   {
@@ -1501,10 +1452,10 @@
    "source": "docs/market_research/back_billing_and_liability.md \u00a71: the supplier \"must only do so in respect of units \u2026 which could reasonably be considered to have been consumed within the 12 months preceding the date the charge recovery action was taken\" (SLC 21BA.1); \"The 12 months run back from the date of the demand, not from the read and not from when the error was found\"; \"For a customer who pays each bill on receipt, that comes to the same thing as the under-estimate.\" \u00a716: \"for an account that pays each bill on receipt, the bill is the demand and 21BA.1 bars energy more than 12 months before it. So the question is not 'how did the account first pay us' but how it pays the catch-up bill itself.\" \u00a72: \"From 1 May 2018 for domestic customers, and 1 November 2018 for microbusinesses\". Commons: docs/domain_artefact_library/regulatory/slc_21b_21ba_reads_and_back_billing.md.",
    "status": "CLEAN",
    "unit": "undercharge catch-up on a credit bill paid on receipt, issued with 21BA in force",
-   "checked": 527,
+   "checked": 324,
    "breached": 0,
    "flagged": 0,
-   "unbounded": 13,
+   "unbounded": 6,
    "breach_examples": [],
    "flag_examples": [],
    "book": null
@@ -1515,7 +1466,7 @@
    "source": "docs/market_research/company_debt_management.md, \"A further bill missed means the bill was not paid, not that a balance stood (2026-11-03)\": \"A bill counts as newly missed for the re-offer only when the cash that landed on the account between its issue and its due date, both inclusive, is short of the bill.\" \"Telling a household that paid a bill in full on its due date that it missed that bill is not accurate.\" \"What triggers a fresh 27.6 offer is fresh evidence of difficulty ... A newly missed bill is such a reason. A bill paid in full and on time is not.\" Accuracy: SLC 0, \"complete, accurate and not misleading\". The same page, \"Paid means what the bill asked (2026-11-04)\": \"The export's `credit_applied_gbp` on a failed bill is that later credit, not money that landed in the window\"; \"the window held a late payment for the previous bill, with its \u00a367 EBSS ... and the bill itself was paid 37 days late.\" The same page, \"A returned level instalment is a missed scheduled payment, and the bill it pays is not (2026-11-11)\": \"27.5B counts scheduled payments, not bills.\" \"Each instalment is a monthly scheduled payment. So a returned instalment is a missed scheduled payment.\" \"So it is fresh reason to believe, as a newly missed bill is (27.5 ...). The 27.6 offer is owed again.\" \"A re-presentation is the same payment. Under Bacs, a returned DD may be re-presented up to twice within 30 days, for the same amount ... If a re-presentation fails, the same scheduled payment has failed again. That is not a further miss.\" \"Each instalment counts once, whatever its re-presentations do.\" Part-paid: \"Paid means what the bill asked\" applied to the instalment (short by more than half a penny of what it asked). Attribution: account_hierarchy_payment_allocation.md s.1, a payment allocates to the invoices its remittance names, else oldest-first.",
    "status": "CLEAN",
    "unit": "re-offer of the repayment plan (a further bill missed)",
-   "checked": 1133,
+   "checked": 726,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -1529,7 +1480,7 @@
    "source": "site/knowledge/tariffs-and-the-default-tariff (site/data/knowledge_topics.json): \"A fixed deal locks the unit rate and standing charge for 12, 18 or 24 months ... and ends with a renewal letter 42-49 days before it expires.\" \"A GB household that does nothing at the end of a fixed deal moves to its supplier's default tariff\". So a household's tariff on a date is one term, fixed or default, and the bill records it. Accuracy of what the household is shown: docs/market_research/back_billing_and_liability.md \u00a712, SLC 0, communications must be \"complete, accurate and not misleading\".",
    "status": "FLAGGED",
    "unit": "Explore cast moment x fuel leg it prints a tariff for",
-   "checked": 38,
+   "checked": 41,
    "breached": 0,
    "flagged": 20,
    "unbounded": 0,
@@ -1574,7 +1525,7 @@
    "source": "docs/domain_artefact_library/regulatory/ofgem_cap_unit_rate_composition.json; docs/market_research/svt_rates_active_passive_2016_2025.md \u00a71a, \u00a71b",
    "status": "CLEAN",
    "unit": "SVT term x pre-cap half-year it overlaps (gas)",
-   "checked": 1385,
+   "checked": 806,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -1588,7 +1539,7 @@
    "source": "docs/domain_artefact_library/regulatory/ofgem_cap_unit_rate_composition.json; docs/market_research/svt_rates_active_passive_2016_2025.md \u00a71a",
    "status": "CLEAN",
    "unit": "SVT term x pre-cap half-year it overlaps (single-register electricity)",
-   "checked": 2191,
+   "checked": 1325,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -1601,7 +1552,7 @@
    "family": "bill_level",
    "source": "docs/market_research/cheapest_fix_against_the_default_tariff_gb_2016_2025.md; docs/market_research/svt_rates_active_passive_2016_2025.md \u00a71a, \u00a71b; docs/market_research/tariffs_and_the_default_tariff_2026-10-25.md \u00a74",
    "status": "CLEAN",
-   "unit": "year on year, DD default dual fuel at 3100/12000 kWh (months priced: 2016 9, 2017 12, 2018 12, 2019 12, 2020 12, 2021 12, 2022 12, 2023 12, 2024 12, 2025 6)",
+   "unit": "year on year, DD default dual fuel at 3100/12000 kWh (months priced: 2016 6, 2017 12, 2018 12, 2019 12, 2020 12, 2021 12, 2022 12, 2023 12, 2024 12, 2025 6)",
    "checked": 3,
    "breached": 0,
    "flagged": 0,
@@ -1615,11 +1566,11 @@
    "family": "unit_rate",
    "source": "docs/domain_artefact_library/regulatory/slc_28ad_multi_register_cap_test.md (SLC 28AD.4, .34, .36(a)); docs/domain_artefact_library/regulatory/ofgem_cap_multi_register_unit_rates.json",
    "status": "CLEAN",
-   "unit": "printed Day/Night bill on a default term (not graded: 476 not a default term, 283 pre-cap, 84 spans a term change)",
-   "checked": 850,
+   "unit": "printed Day/Night bill on a default term (not graded: 276 not a default term, 169 pre-cap, 55 spans a term change)",
+   "checked": 620,
    "breached": 0,
    "flagged": 0,
-   "unbounded": 843,
+   "unbounded": 500,
    "breach_examples": [],
    "flag_examples": [],
    "book": null
@@ -1629,11 +1580,11 @@
    "family": "unit_rate",
    "source": "docs/domain_artefact_library/regulatory/slc_28ad_multi_register_cap_test.md (SLC 28AD.4); the twin row's sources",
    "status": "CLEAN",
-   "unit": "printed Day/Night bill (g 843, no note, within 850)",
-   "checked": 850,
+   "unit": "printed Day/Night bill (g 500, no note, within 620)",
+   "checked": 620,
    "breached": 0,
    "flagged": 0,
-   "unbounded": 843,
+   "unbounded": 500,
    "breach_examples": [],
    "flag_examples": [],
    "book": null
@@ -1651,8 +1602,8 @@
    "breach_examples": [],
    "flag_examples": [
     {
-     "where": "book: 7522 of 34400 graded DD collections track the bill (0.219), 959 accounts",
-     "value": 0.219,
+     "where": "book: 5749 of 24971 graded DD collections track the bill (0.230), 726 accounts",
+     "value": 0.23,
      "bound": 0.3,
      "side": "Legs B and C not built"
     }
@@ -1665,9 +1616,9 @@
    "source": "docs/market_research/tariffs_and_the_default_tariff_2026-10-25.md: \"If the customer does nothing, they move to a default tariff.\" and \"In practice the rollover lands on the SVT\" (SLC 22C.7); \"SLC 31H.12(d) [H]: \\\"if the Domestic Supply Contract or Deemed Contract provides for a further change of the product or price this must be indicated on the bill together with the date on which the change takes place.\\\"\"; \"SLC 31H.1 and 31H.12(b) [H]: the bill must let the household \\\"understand and manage the costs associated with their Tariff\\\"\"; \"A period that crosses a term change prints one usage line per contracted rate\"; \"GAP, the line layout.\" | docs/market_research/company_debt_management.md: SLC 0, information to a domestic customer must be \"complete, accurate and not misleading\". Cold read eight, O33 and O34 (PROS-2016-0187, SYN-2016-185).",
    "status": "FLAGGED",
    "unit": "printed bill with a tariff label",
-   "checked": 47341,
+   "checked": 33677,
    "breached": 0,
-   "flagged": 1040,
+   "flagged": 701,
    "unbounded": 0,
    "breach_examples": [],
    "flag_examples": [
@@ -1725,40 +1676,40 @@
    "source": "docs/market_research/debt_and_collections.md \u00a77.5: \"A bill is missed from the day after its due date if no payment landed on it by that date. A later payment does not un-miss it, though it cures the journey.\"; \"No licence condition defines a \\\"missed payment\\\".\" (GAP); \"How a part-paid bill should count ... Not published.\" | docs/market_research/company_debt_management.md: \"A bill counts as newly missed for the re-offer only when the cash that landed on the account between its issue and its due date, both inclusive, is short of the bill.\"; \"A bill that asked \u00a30 cannot be missed.\"; \"The export's `credit_applied_gbp` on a failed bill is that later credit, not money that landed in the window\"; \"Telling a household that paid a bill in full on its due date that it missed that bill is not accurate.\" | docs/market_research/energy_bills_support_scheme_delivery.md: \"What changes is what the household owes.\" | docs/market_research/payments_and_direct_debit_2026-10-25.md: \"a DD has two outcomes on its date: collected, or returned.\" Cold read eight, O4 (SYN-2016-592).",
    "status": "FLAGGED",
    "unit": "Explore cast moment printing a household payment tally",
-   "checked": 22,
+   "checked": 25,
    "breached": 0,
-   "flagged": 13,
+   "flagged": 12,
    "unbounded": 0,
    "breach_examples": [],
    "flag_examples": [
     {
      "where": "PROS-2016-0059 2019-02-11",
      "value": 1,
-     "bound": 70,
+     "bound": 71,
      "side": "fewer missed than unsettled"
     },
     {
      "where": "PROS-2016-0059 2019-02-17",
      "value": 1,
-     "bound": 70,
+     "bound": 71,
      "side": "fewer missed than unsettled"
     },
     {
      "where": "PROS-2016-0059 2019-02-24",
      "value": 1,
-     "bound": 70,
+     "bound": 71,
      "side": "fewer missed than unsettled"
     },
     {
      "where": "PROS-2016-0059 2019-03-10",
      "value": 1,
-     "bound": 70,
+     "bound": 71,
      "side": "fewer missed than unsettled"
     },
     {
      "where": "PROS-2016-0059 2020-01-13",
      "value": 1,
-     "bound": 70,
+     "bound": 71,
      "side": "fewer missed than unsettled"
     }
    ],
@@ -1770,7 +1721,7 @@
    "source": "docs/market_research/dd_failure_basis_and_live_arrears_provision_rates.md, \"1. The collection cycle: ESTABLISHED [G]\" (Bacs glossary, https://www.bacs.co.uk/resources/glossary/): \"Day 1 (input) ... Day 2 (processing) ... Day 3 (entry): the payer is debited and the supplier credited on the same day. Days are English bank working days, which exclude weekends and public holidays.\" docs/market_research/payments_and_direct_debit_2026-10-25.md, section 3 \"Bacs direct debit mechanics\": \"Day 2: the payer is debited and the merchant credited\"; and \"A DD is never late\": \"A Bacs collection is taken on its processing day or returned through ARUDD.\" Bacs via CIPP, \"Tips for the bank holiday period from Bacs.co.uk\" (5 Apr 2023, https://www.cipp.org.uk/resources/news/tips-for-the-bank-holiday-period-from-bacs-co-uk.html): \"As bank holidays are Bacs non-processing days\"; \"ensure your software reflects Bacs non-processing days\". Pay.UK press release \"Payments and bank holiday processing\" (https://newseventsinsights.wearepay.uk/media-centre/press-releases/payments-and-bank-holiday-processing): \"bank holidays are non-payment processing days\".",
    "status": "CLEAN",
    "unit": "direct debit collection",
-   "checked": 35950,
+   "checked": 26094,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -1798,9 +1749,9 @@
    "source": "docs/market_research/a_new_accounts_first_months_2026-10-30.md, section 3: \"Since about 21 October 2022, SLC 27.15 requires a fixed DD on the 'best and most current information available'\", \"General practice [P]: annual cost / 12 ... notice of a change between 5 working days and a month, 14 days common\", and the Octopus row \"Smart history / the losing supplier's data after the switch completes | Octopus estimates first, then refines 'once the switch completes'\". docs/market_research/payments_and_direct_debit_2026-10-25.md, section 3: \"Advance notice. The default is '10 working days', which can be reduced by agreement with the payer\"; \"AUDDIS (setting up the instruction). Responses arrive about 3 working days after a Direct Debit Instruction (DDI) is submitted.\" docs/market_research/dd_failure_basis_and_live_arrears_provision_rates.md, section 1: \"Advance notice: the default is 10 working days plus postal time before the first collection or any change to amount, date or frequency [G][F][DDG]\"; \"First collection on a new AUDDIS mandate: possible 2 working days after the DDI is lodged. Bacs recommends 5\"; section 2 ARUDD code 8 \"amount not yet due\". docs/market_research/switching_mechanics_2026-10-25.md: \"a 'Cooling off period (14 days)' follows\"; \"SLC 14A.1 (as drafted): the gaining supplier completes a transfer 'within five Working Days'\"; \"Cooling-off cancellation: 'It is for the Gaining Supplier to withdraw the switch'\". Supplier help pages, fetched or searched 2026-11-08: Octopus (quoted above); So Energy \"we will take your first Direct Debit payment on or around the date that your energy supply starts (Supply Start Date)\" (search summary; the page redirected and was not re-fetched); E.ON Next and ScottishPower as above.",
    "status": "FLAGGED",
    "unit": "account paying by direct debit from its first payment",
-   "checked": 980,
+   "checked": 736,
    "breached": 0,
-   "flagged": 188,
+   "flagged": 141,
    "unbounded": 0,
    "breach_examples": [],
    "flag_examples": [
@@ -1817,20 +1768,20 @@
      "side": "late first collection"
     },
     {
-     "where": "OCC-01e79fcf2d4f first DD 2021-07-26 supply 2021-03-21",
-     "value": 127,
+     "where": "OCC-098b87646f61 first DD 2018-04-26 supply 2018-01-06",
+     "value": 110,
      "bound": 45.0,
      "side": "late first collection"
     },
     {
-     "where": "OCC-01e79fcf2d4fg first DD 2021-07-08 supply 2021-03-21",
-     "value": 109,
+     "where": "OCC-0c14a09454a9 first DD 2016-07-20 supply 2016-05-01",
+     "value": 80,
      "bound": 45.0,
      "side": "late first collection"
     },
     {
-     "where": "OCC-01f752dc9316 first DD 2019-08-27 supply 2019-04-23",
-     "value": 126,
+     "where": "OCC-0c14a09454a9g first DD 2016-07-04 supply 2016-05-01",
+     "value": 64,
      "bound": 45.0,
      "side": "late first collection"
     }
@@ -1878,39 +1829,39 @@
    "source": "docs/market_research/home_moves.md \u00a78.8 (GSoP 2015 reg 6D, inserted by SI 2019/218 reg 3, in force 1 May 2019: \"within 10 working days of issuing a customer's final bill ... refund any outstanding credit balance\"; SLC 27.17, the final bill is a statement of account), \u00a78.8a (one balance per fuel contract, SLC 27.16) and \u00a78.8b (one balance at close: refund, final collection or write-off). Working days from the commons' docs/domain_artefact_library/regulatory/england_and_wales_bank_holidays.json. Ninth cold read O7 and O20: SYN-2016-250 holds a credit four years after its 2021 final bill; SYN-2016-428 owes GBP 111.93 from 2019; SYN-2016-035 holds a credit on electricity and a debt on gas.",
    "status": "FLAGGED",
    "unit": "closed account (one fuel leg) and each write-off on one",
-   "checked": 1575,
+   "checked": 1088,
    "breached": 0,
-   "flagged": 26,
+   "flagged": 20,
    "unbounded": 0,
    "breach_examples": [],
    "flag_examples": [
     {
-     "where": "OCC-01e79fcf2d4fg debt standing on 2025-07-04 (final bill 2022-04-05)",
-     "value": 18.37,
+     "where": "PROS-2017-0297g debt standing on 2025-06-23 (final bill 2023-01-31)",
+     "value": 7.54,
      "bound": 0.0,
      "side": "above"
     },
     {
-     "where": "OCC-dfb3e7d88e36g debt standing on 2025-07-04 (final bill 2019-06-30)",
-     "value": 3.73,
+     "where": "PROS-2020-0223g debt standing on 2025-06-23 (final bill 2024-07-21)",
+     "value": 321.62,
      "bound": 0.0,
      "side": "above"
     },
     {
-     "where": "PROS-2017-0297g debt standing on 2025-07-04 (final bill 2023-01-31)",
-     "value": 7.62,
+     "where": "PROS-2021-0354g debt standing on 2025-06-23 (final bill 2023-12-31)",
+     "value": 81.39,
      "bound": 0.0,
      "side": "above"
     },
     {
-     "where": "PROS-2019-0318g debt standing on 2025-07-04 (final bill 2023-05-26)",
-     "value": 56.96,
+     "where": "PROS-2021-0362g debt standing on 2025-06-23 (final bill 2024-10-14)",
+     "value": 30.71,
      "bound": 0.0,
      "side": "above"
     },
     {
-     "where": "PROS-2020-0013g debt standing on 2025-07-04 (final bill 2025-01-08)",
-     "value": 49.48,
+     "where": "PROS-2023-0338 debt standing on 2025-06-23 (final bill 2024-11-15)",
+     "value": 21.06,
      "bound": 0.0,
      "side": "above"
     }
@@ -1923,7 +1874,7 @@
    "source": "docs/market_research/home_moves.md \u00a78.8 (GSoP 2015 reg 6D, SI 2019/218: \"refund any outstanding credit balance\"), \u00a78.8a (\"a credit is payments in excess of that contract's charges (SLC 27.16). So the refund and the closing balance are the same figure\"; SLC 27.17, the final bill is a statement of account). The class was found on the 068b5e3cc8 book by e6c1c11b4: six legs pushed into page debit by a final refund, and filed for a blind writer.",
    "status": "CLEAN",
    "unit": "refund line on one fuel leg's page ledger",
-   "checked": 188,
+   "checked": 128,
    "breached": 0,
    "flagged": 0,
    "unbounded": 0,
@@ -1965,10 +1916,10 @@
    "source": "docs/market_research/home_moves.md \u00a78.8e choices 21-24 (added 2026-11-12): 21 \"At closure, the company sets one fuel's closing credit against the same household's closing debt on its other fuel before it refunds. Only the remainder is refunded.\"; 22 \"It applies across the whole window, not only from 22 Jan 2021.\"; 23 \"The set-off happens on the credit leg's refund day, and both legs show it. The credit leg posts it as a debit, and the debt leg as a credit.\"; 24 \"Only closing balances are set against each other. Both legs must close. If one fuel stays on supply, its debt is not set against the leaving fuel's credit here\". The rules read there: SLC 27.8D (from 22 Jan 2021), SLC 27.16 (credit per contract, \"fair and reasonable\" ground), GSoP reg 6D, EDF residential terms cl. 17.e; the fuel page \u00a78b. The class was found by the eleventh cold read (O14) on the 6fe7827ab2 book; case PROS-2019-0318, electricity refunded GBP 111.33 on 26 Jun 2023 while its gas owes GBP 1,047.61.",
    "status": "BREACHED",
    "unit": "refund line on a fuel leg whose household prints another fuel leg",
-   "checked": 156,
-   "breached": 7,
+   "checked": 105,
+   "breached": 5,
    "flagged": 0,
-   "unbounded": 0,
+   "unbounded": 1,
    "breach_examples": [
     {
      "where": "OCC-6387bf64272ag refund on 2021-10-22",
@@ -1979,29 +1930,29 @@
     },
     {
      "where": "PROS-2017-0056g refund on 2019-11-04",
-     "value": 15.75,
-     "bound": 8.86,
+     "value": 24.89,
+     "bound": 18.0,
      "side": "above",
      "cls": "other_leg_debt_collected_after_the_refund"
     },
     {
      "where": "PROS-2020-0102 refund on 2023-07-14",
-     "value": 69.66,
+     "value": 69.54,
      "bound": 0.0,
      "side": "above",
      "cls": "other_leg_debt_collected_after_the_refund"
     },
     {
      "where": "PROS-2023-0166g refund on 2024-07-19",
-     "value": 14.44,
-     "bound": 3.07,
+     "value": 14.55,
+     "bound": 3.26,
      "side": "above",
      "cls": "other_leg_debt_collected_after_the_refund"
     },
     {
-     "where": "SYN-2016-182g refund on 2019-10-15",
-     "value": 7.03,
-     "bound": 0.0,
+     "where": "SYN-2016-351g refund on 2019-11-08",
+     "value": 36.53,
+     "bound": 20.64,
      "side": "above",
      "cls": "other_leg_debt_collected_after_the_refund"
     }
@@ -2009,7 +1960,7 @@
    "flag_examples": [],
    "book": null,
    "breached_by_class": {
-    "other_leg_debt_collected_after_the_refund": 7
+    "other_leg_debt_collected_after_the_refund": 5
    }
   }
  ]

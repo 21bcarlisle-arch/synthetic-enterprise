@@ -877,7 +877,7 @@
     }
   ],
   "ledger": {
-    "as_of_date": "2025-07-04",
+    "as_of_date": "2025-06-23",
     "entries": [
       {
         "date": "2016-07-18",
@@ -1219,9 +1219,9 @@
       "customer_id": "C3",
       "date": "2017-07-01",
       "event_type": "outcome_churned",
-      "description": "Renewal outcome: CHURNED -- company believed 43% churn risk at decision time, SIM realized probability was 37%.",
-      "company_belief": 0.427,
-      "sim_truth": 0.372,
+      "description": "Renewal outcome: CHURNED -- company believed 44% churn risk at decision time, SIM realized probability was 37%.",
+      "company_belief": 0.44,
+      "sim_truth": 0.373,
       "amount_gbp": null,
       "outcome": "churned",
       "framing_type": null

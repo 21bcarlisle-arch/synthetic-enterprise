@@ -10,14 +10,14 @@
   "profile_class": null,
   "mpan": null,
   "mprn": "6297007926",
-  "lifetime_revenue_gbp": 45.62,
-  "lifetime_gross_gbp": 30.1,
-  "lifetime_net_gbp": -22.94,
-  "lifetime_net_after_cts_gbp": -46.6,
+  "lifetime_revenue_gbp": 45.35,
+  "lifetime_gross_gbp": 29.99,
+  "lifetime_net_gbp": -22.71,
+  "lifetime_net_after_cts_gbp": -46.37,
   "cost_to_serve_gbp": 23.65,
   "pricing_action": {
     "flag": "NET_NEGATIVE",
-    "recommended_uplift_pct": 102.1
+    "recommended_uplift_pct": 102.2
   },
   "avg_hedge_fraction": 0.85,
   "clv_gbp": null,
@@ -30,17 +30,17 @@
   "commodity_split": {
     "electricity": null,
     "gas": {
-      "net_gbp": -22.94,
-      "revenue_gbp": 45.62
+      "net_gbp": -22.71,
+      "revenue_gbp": 45.35
     }
   },
   "dual_fuel_combined": null,
   "annual_pnl": [
     {
       "year": 2019,
-      "revenue_gbp": 45.62,
-      "gross_gbp": 30.1,
-      "net_gbp": -22.94,
+      "revenue_gbp": 45.35,
+      "gross_gbp": 29.99,
+      "net_gbp": -22.71,
       "tariff_min": 35.52,
       "tariff_max": 35.52
     }
@@ -51,26 +51,26 @@
       "date": "2019-03-31",
       "detail": "Final bill",
       "commodity": "gas",
-      "effect": "Closing read estimated; billed \u00a335.86"
+      "effect": "Closing read estimated; billed \u00a336.36"
     }
   ],
   "world_life_events_outside_supply": [],
   "invoices": [
     {
-      "id": "OCC-28592e7f9236g-INV1409",
+      "id": "OCC-28592e7f9236g-INV966",
       "date": "2019-01-31",
       "period_start": "2019-01-11",
       "period_end": "2019-01-31",
       "commodity": "gas",
-      "consumption_kwh": 701.3,
+      "consumption_kwh": 713.8,
       "unit_rate_p_per_kwh": 2.453,
-      "commodity_amount_gbp": 17.2,
+      "commodity_amount_gbp": 17.51,
       "standing_charge_gbp": 5.16,
       "days_in_period": 21,
       "standing_charge_gbp_per_day": 0.2457,
-      "non_commodity_amount_gbp": 7.71,
-      "vat_gbp": 1.5,
-      "amount_gbp": 31.57,
+      "non_commodity_amount_gbp": 7.85,
+      "vat_gbp": 1.53,
+      "amount_gbp": 32.05,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -83,11 +83,11 @@
       "mprn": "6297007926",
       "read_type": "E",
       "opening_read_kwh": 0.0,
-      "closing_read_kwh": 701.3,
+      "closing_read_kwh": 713.8,
       "read_unit": "m3",
       "opening_read_volume": 0.0,
-      "closing_read_volume": 62.504,
-      "volume_advance": 62.504,
+      "closing_read_volume": 63.619,
+      "volume_advance": 63.619,
       "calorific_value_mj_per_m3": 39.5,
       "calorific_value_basis": "fixed_stand_in",
       "correction_factor": 1.02264,
@@ -95,8 +95,8 @@
       "registers": [
         {
           "label": "Anytime",
-          "consumption_kwh": 701.3,
-          "amount_gbp": 17.2,
+          "consumption_kwh": 713.8,
+          "amount_gbp": 17.51,
           "unit_rate_p_per_kwh": 2.453,
           "register_id": "1"
         }
@@ -116,25 +116,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 1409,
+      "invoice_number": 966,
       "due_date": "2019-02-14",
       "document_type": "bill"
     },
     {
-      "id": "OCC-28592e7f9236g-INV1410",
+      "id": "OCC-28592e7f9236g-INV967",
       "date": "2019-02-28",
       "period_start": "2019-02-01",
       "period_end": "2019-02-28",
       "commodity": "gas",
-      "consumption_kwh": 814.9,
+      "consumption_kwh": 829.4,
       "unit_rate_p_per_kwh": 2.452,
-      "commodity_amount_gbp": 19.98,
+      "commodity_amount_gbp": 20.34,
       "standing_charge_gbp": 6.89,
       "days_in_period": 28,
       "standing_charge_gbp_per_day": 0.246,
-      "non_commodity_amount_gbp": 8.96,
-      "vat_gbp": 1.79,
-      "amount_gbp": 37.62,
+      "non_commodity_amount_gbp": 9.12,
+      "vat_gbp": 1.82,
+      "amount_gbp": 38.17,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -146,12 +146,12 @@
       "mpan": null,
       "mprn": "6297007926",
       "read_type": "E",
-      "opening_read_kwh": 701.3,
-      "closing_read_kwh": 1516.2,
+      "opening_read_kwh": 713.8,
+      "closing_read_kwh": 1543.2,
       "read_unit": "m3",
-      "opening_read_volume": 62.504,
-      "closing_read_volume": 135.129,
-      "volume_advance": 72.625,
+      "opening_read_volume": 63.619,
+      "closing_read_volume": 137.537,
+      "volume_advance": 73.918,
       "calorific_value_mj_per_m3": 39.5,
       "calorific_value_basis": "fixed_stand_in",
       "correction_factor": 1.02264,
@@ -159,8 +159,8 @@
       "registers": [
         {
           "label": "Anytime",
-          "consumption_kwh": 814.9,
-          "amount_gbp": 19.98,
+          "consumption_kwh": 829.4,
+          "amount_gbp": 20.34,
           "unit_rate_p_per_kwh": 2.452,
           "register_id": "1"
         }
@@ -180,25 +180,25 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 1410,
+      "invoice_number": 967,
       "due_date": "2019-03-20",
       "document_type": "bill"
     },
     {
-      "id": "OCC-28592e7f9236g-INV1411",
+      "id": "OCC-28592e7f9236g-INV968",
       "date": "2019-03-31",
       "period_start": "2019-03-01",
       "period_end": "2019-03-31",
       "commodity": "gas",
-      "consumption_kwh": 746.9,
-      "unit_rate_p_per_kwh": 2.453,
-      "commodity_amount_gbp": 18.32,
+      "consumption_kwh": 760.2,
+      "unit_rate_p_per_kwh": 2.452,
+      "commodity_amount_gbp": 18.64,
       "standing_charge_gbp": 7.62,
       "days_in_period": 31,
       "standing_charge_gbp_per_day": 0.2458,
-      "non_commodity_amount_gbp": 8.22,
-      "vat_gbp": 1.71,
-      "amount_gbp": 35.87,
+      "non_commodity_amount_gbp": 8.36,
+      "vat_gbp": 1.73,
+      "amount_gbp": 36.35,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -210,12 +210,12 @@
       "mpan": null,
       "mprn": "6297007926",
       "read_type": "E",
-      "opening_read_kwh": 1516.2,
-      "closing_read_kwh": 2263.1,
+      "opening_read_kwh": 1543.2,
+      "closing_read_kwh": 2303.4,
       "read_unit": "m3",
-      "opening_read_volume": 135.129,
-      "closing_read_volume": 201.692,
-      "volume_advance": 66.563,
+      "opening_read_volume": 137.537,
+      "closing_read_volume": 205.286,
+      "volume_advance": 67.749,
       "calorific_value_mj_per_m3": 39.5,
       "calorific_value_basis": "fixed_stand_in",
       "correction_factor": 1.02264,
@@ -223,9 +223,9 @@
       "registers": [
         {
           "label": "Anytime",
-          "consumption_kwh": 746.9,
-          "amount_gbp": 18.32,
-          "unit_rate_p_per_kwh": 2.453,
+          "consumption_kwh": 760.2,
+          "amount_gbp": 18.64,
+          "unit_rate_p_per_kwh": 2.452,
           "register_id": "1"
         }
       ],
@@ -244,29 +244,29 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 1411,
+      "invoice_number": 968,
       "due_date": "2019-04-15",
       "document_type": "bill"
     }
   ],
   "ledger": {
-    "as_of_date": "2025-07-04",
+    "as_of_date": "2025-06-23",
     "entries": [
       {
         "date": "2019-01-31",
         "type": "invoice_raised",
-        "invoice_number": 1409,
-        "amount_gbp": 31.57,
+        "invoice_number": 966,
+        "amount_gbp": 32.05,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV1409 raised",
-        "running_balance_gbp": 31.57
+        "description": "Invoice INV966 raised",
+        "running_balance_gbp": 32.05
       },
       {
         "date": "2019-01-31",
         "type": "deemed_account",
-        "invoice_number": 1409,
-        "amount_gbp": -31.57,
+        "invoice_number": 966,
+        "amount_gbp": -32.05,
         "info_amount_gbp": null,
         "method": null,
         "description": "Billed to the owner's deemed account",
@@ -275,18 +275,18 @@
       {
         "date": "2019-03-06",
         "type": "invoice_raised",
-        "invoice_number": 1410,
-        "amount_gbp": 37.62,
+        "invoice_number": 967,
+        "amount_gbp": 38.17,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV1410 raised",
-        "running_balance_gbp": 37.62
+        "description": "Invoice INV967 raised",
+        "running_balance_gbp": 38.17
       },
       {
         "date": "2019-03-06",
         "type": "deemed_account",
-        "invoice_number": 1410,
-        "amount_gbp": -37.62,
+        "invoice_number": 967,
+        "amount_gbp": -38.17,
         "info_amount_gbp": null,
         "method": null,
         "description": "Billed to the occupier's deemed account",
@@ -295,18 +295,18 @@
       {
         "date": "2019-04-01",
         "type": "invoice_raised",
-        "invoice_number": 1411,
-        "amount_gbp": 35.87,
+        "invoice_number": 968,
+        "amount_gbp": 36.35,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV1411 raised",
-        "running_balance_gbp": 35.87
+        "description": "Invoice INV968 raised",
+        "running_balance_gbp": 36.35
       },
       {
         "date": "2019-04-01",
         "type": "deemed_account",
-        "invoice_number": 1411,
-        "amount_gbp": -35.87,
+        "invoice_number": 968,
+        "amount_gbp": -36.35,
         "info_amount_gbp": null,
         "method": null,
         "description": "Billed to the occupier's deemed account",
@@ -314,11 +314,11 @@
       }
     ],
     "current_balance_gbp": 0.0,
-    "total_billed_gbp": 105.06,
+    "total_billed_gbp": 106.57,
     "total_collected_gbp": 0,
     "total_written_off_gross_gbp": 0,
     "total_scheme_credit_gbp": 0,
-    "total_deemed_gbp": 105.06,
+    "total_deemed_gbp": 106.57,
     "total_refunded_gbp": 0,
     "total_recovered_gbp": 0,
     "total_epg_support_gbp": 0.0
@@ -336,15 +336,15 @@
     "monthly": [
       {
         "month": "2019-01",
-        "kwh": 701.3
+        "kwh": 713.8
       },
       {
         "month": "2019-02",
-        "kwh": 814.9
+        "kwh": 829.4
       },
       {
         "month": "2019-03",
-        "kwh": 746.9
+        "kwh": 760.2
       }
     ],
     "has_hh_data": false

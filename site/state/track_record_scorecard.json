@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-27T03:09:27Z",
-  "wall_clock_today": "2026-11-27",
+  "generated_at": "2026-12-01T01:46:15Z",
+  "wall_clock_today": "2026-12-01",
   "clock_started": "2026-07-04",
-  "log_entry_count": 98,
+  "log_entry_count": 100,
   "unreadable_log_lines": 0,
   "renewal_tolerance_pct": 0.02,
   "renewal_grading": {
@@ -55,7 +55,7 @@
   },
   "hedge_grading": {
     "graded_count": 1,
-    "ungraded_count": 97,
+    "ungraded_count": 99,
     "current_market_data_stale_days": 1,
     "entries": [
       {
@@ -642,6 +642,18 @@
       },
       {
         "decision_run_at": "2026-11-27",
+        "hedge_recommendation": "INCREASE",
+        "market_data_stale_days_at_log_time": 1,
+        "outcome": "ungraded -- market data has not advanced"
+      },
+      {
+        "decision_run_at": "2026-11-30",
+        "hedge_recommendation": "INCREASE",
+        "market_data_stale_days_at_log_time": 1,
+        "outcome": "ungraded -- market data has not advanced"
+      },
+      {
+        "decision_run_at": "2026-12-01",
         "hedge_recommendation": "INCREASE",
         "market_data_stale_days_at_log_time": 1,
         "outcome": "ungraded -- market data has not advanced"

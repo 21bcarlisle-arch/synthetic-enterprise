@@ -1,21 +1,21 @@
 {
   "meta": {
-    "generated_at": "2026-11-27T03:03:27Z",
-    "git_commit": "601887d76a",
-    "household_count": 807,
+    "generated_at": "2026-12-01T01:40:02Z",
+    "git_commit": "372beda92f",
+    "household_count": 602,
     "note": "Auto-curated from real per-household timeline/reaction-chain/churn-accuracy data (WEBSITE_AS_SHOWCASE.md tab 4) -- no household is hand-picked."
   },
   "cases": [
     {
       "category": "Most eventful journey",
-      "headline": "339 timeline + reaction-chain entries on record",
+      "headline": "308 timeline + reaction-chain entries on record",
       "wall_side": "sim",
-      "account_id": "SYN-2016-206",
-      "base_account_id": "SYN-2016-206",
+      "account_id": "SYN-2016-012",
+      "base_account_id": "SYN-2016-012",
       "segment": "resi",
       "commodity": "electricity",
       "link": {
-        "acc": "SYN-2016-206",
+        "acc": "SYN-2016-012",
         "tab": "timeline"
       }
     },
@@ -37,54 +37,54 @@
       "category": "Retention save, then churned anyway",
       "headline": "The company offered retention and won, then lost the account regardless",
       "wall_side": "company",
-      "account_id": "SYN-2016-582",
-      "base_account_id": "SYN-2016-582",
+      "account_id": "SYN-2016-332",
+      "base_account_id": "SYN-2016-332",
       "segment": "resi",
-      "commodity": "electricity",
+      "commodity": "gas",
       "link": {
-        "acc": "SYN-2016-582",
+        "acc": "SYN-2016-332",
         "tab": "timeline",
-        "year": 2024
+        "year": 2021
       }
     },
     {
       "category": "Heaviest arrears cascade",
-      "headline": "25 debt write-off event(s) in the arrears cascade",
+      "headline": "5 debt write-off event(s) in the arrears cascade",
       "wall_side": "company",
-      "account_id": "SYN-2016-012",
-      "base_account_id": "SYN-2016-012",
+      "account_id": "SYN-2016-556",
+      "base_account_id": "SYN-2016-556",
       "segment": "resi",
       "commodity": "electricity",
       "link": {
-        "acc": "SYN-2016-012",
+        "acc": "SYN-2016-556",
         "tab": "timeline",
         "year": 2020
       }
     },
     {
       "category": "Notable life event",
-      "headline": "Income scar ended (2024) -- Real downstream drift: income stress moderate -> low",
+      "headline": "Reemployed (2025) -- Real downstream drift: income stress high -> moderate; late-payment rate 75% -> 57%",
       "wall_side": "sim",
-      "account_id": "SYN-2016-433",
-      "base_account_id": "SYN-2016-433",
+      "account_id": "SYN-2016-441",
+      "base_account_id": "SYN-2016-441",
       "segment": "resi",
       "commodity": "electricity",
       "link": {
-        "acc": "SYN-2016-433",
+        "acc": "SYN-2016-441",
         "tab": "timeline",
-        "year": 2024
+        "year": 2025
       }
     },
     {
       "category": "Silent-middle churn risk",
-      "headline": "True satisfaction fell 25.0 percentage points (70.5% in 2017 to 45.5% in 2025) but never once answered a survey -- invisible to the company's measurement instrument",
+      "headline": "True satisfaction fell 15.0 percentage points (73.2% in 2017 to 58.2% in 2025) but never once answered a survey -- invisible to the company's measurement instrument",
       "wall_side": "sim",
-      "account_id": "SYN-2016-201",
-      "base_account_id": "SYN-2016-201",
+      "account_id": "PROS-2016-0129",
+      "base_account_id": "PROS-2016-0129",
       "segment": "resi",
       "commodity": "electricity",
       "link": {
-        "acc": "SYN-2016-201",
+        "acc": "PROS-2016-0129",
         "tab": "timeline",
         "year": 2025
       }

@@ -14,9 +14,9 @@
   },
   "mprn": null,
   "lifetime_revenue_gbp": 182.66,
-  "lifetime_gross_gbp": 133.51,
-  "lifetime_net_gbp": 51.59,
-  "lifetime_net_after_cts_gbp": 35.64,
+  "lifetime_gross_gbp": 129.08,
+  "lifetime_net_gbp": 47.16,
+  "lifetime_net_after_cts_gbp": 31.21,
   "cost_to_serve_gbp": 15.94,
   "pricing_action": {
     "flag": "OK",
@@ -32,7 +32,7 @@
   "forward_looking_account_id": "PROS-2019-0135",
   "commodity_split": {
     "electricity": {
-      "net_gbp": 51.59,
+      "net_gbp": 47.16,
       "revenue_gbp": 182.66
     },
     "gas": null
@@ -42,8 +42,8 @@
     {
       "year": 2019,
       "revenue_gbp": 182.66,
-      "gross_gbp": 133.51,
-      "net_gbp": 51.59,
+      "gross_gbp": 129.08,
+      "net_gbp": 47.16,
       "tariff_min": 99.63,
       "tariff_max": 211.97
     }
@@ -66,7 +66,7 @@
   "world_life_events_outside_supply": [],
   "invoices": [
     {
-      "id": "PROS-2019-0135-INV14473",
+      "id": "PROS-2019-0135-INV11793",
       "date": "2019-05-31",
       "period_start": "2019-05-03",
       "period_end": "2019-05-31",
@@ -136,12 +136,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 14473,
+      "invoice_number": 11793,
       "due_date": "2019-06-19",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2019-0135-INV14474",
+      "id": "PROS-2019-0135-INV11794",
       "date": "2019-06-30",
       "period_start": "2019-06-01",
       "period_end": "2019-06-30",
@@ -213,18 +213,18 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 14474,
+      "invoice_number": 11794,
       "due_date": "2019-07-25",
       "document_type": "bill"
     }
   ],
   "ledger": {
-    "as_of_date": "2025-07-04",
+    "as_of_date": "2025-06-23",
     "entries": [
       {
         "date": "2019-05-28",
         "type": "payment_received",
-        "invoice_number": 14473,
+        "invoice_number": 11793,
         "amount_gbp": -147.99,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -235,27 +235,27 @@
       {
         "date": "2019-06-05",
         "type": "invoice_raised",
-        "invoice_number": 14473,
+        "invoice_number": 11793,
         "amount_gbp": 102.44,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV14473 raised",
+        "description": "Invoice INV11793 raised",
         "running_balance_gbp": -45.55
       },
       {
         "date": "2019-07-11",
         "type": "invoice_raised",
-        "invoice_number": 14474,
+        "invoice_number": 11794,
         "amount_gbp": 89.36,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV14474 raised",
+        "description": "Invoice INV11794 raised",
         "running_balance_gbp": 43.81
       },
       {
         "date": "2019-07-25",
         "type": "payment_received",
-        "invoice_number": 14474,
+        "invoice_number": 11794,
         "amount_gbp": -43.81,
         "info_amount_gbp": null,
         "method": "direct_debit",

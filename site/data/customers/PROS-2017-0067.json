@@ -14,9 +14,9 @@
   },
   "mprn": null,
   "lifetime_revenue_gbp": 835.99,
-  "lifetime_gross_gbp": 585.13,
-  "lifetime_net_gbp": 228.2,
-  "lifetime_net_after_cts_gbp": 181.33,
+  "lifetime_gross_gbp": 561.33,
+  "lifetime_net_gbp": 204.4,
+  "lifetime_net_after_cts_gbp": 157.53,
   "cost_to_serve_gbp": 46.87,
   "pricing_action": {
     "flag": "OK",
@@ -32,7 +32,7 @@
   "forward_looking_account_id": "PROS-2017-0067",
   "commodity_split": {
     "electricity": {
-      "net_gbp": 228.2,
+      "net_gbp": 204.4,
       "revenue_gbp": 835.99
     },
     "gas": null
@@ -41,15 +41,15 @@
     "gas_account_id": "PROS-2017-0067g",
     "gas_lifetime_net_gbp": 60.71,
     "gas_lifetime_revenue_gbp": 128.24,
-    "combined_net_gbp": 288.91,
+    "combined_net_gbp": 265.11,
     "combined_revenue_gbp": 964.24
   },
   "annual_pnl": [
     {
       "year": 2017,
       "revenue_gbp": 835.99,
-      "gross_gbp": 585.13,
-      "net_gbp": 228.2,
+      "gross_gbp": 561.33,
+      "net_gbp": 204.4,
       "tariff_min": 147.62,
       "tariff_max": 147.62
     }
@@ -66,7 +66,7 @@
   "world_life_events_outside_supply": [],
   "invoices": [
     {
-      "id": "PROS-2017-0067-INV11531",
+      "id": "PROS-2017-0067-INV8726",
       "date": "2017-03-31",
       "period_start": "2017-03-03",
       "period_end": "2017-03-31",
@@ -125,12 +125,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 11531,
+      "invoice_number": 8726,
       "due_date": "2017-04-18",
       "document_type": "prepayment_statement"
     },
     {
-      "id": "PROS-2017-0067-INV11532",
+      "id": "PROS-2017-0067-INV8727",
       "date": "2017-04-30",
       "period_start": "2017-04-01",
       "period_end": "2017-04-30",
@@ -189,12 +189,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 11532,
+      "invoice_number": 8727,
       "due_date": "2017-05-16",
       "document_type": "prepayment_statement"
     },
     {
-      "id": "PROS-2017-0067-INV11533",
+      "id": "PROS-2017-0067-INV8728",
       "date": "2017-05-31",
       "period_start": "2017-05-01",
       "period_end": "2017-05-31",
@@ -253,12 +253,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 11533,
+      "invoice_number": 8728,
       "due_date": "2017-06-15",
       "document_type": "prepayment_statement"
     },
     {
-      "id": "PROS-2017-0067-INV11534",
+      "id": "PROS-2017-0067-INV8729",
       "date": "2017-06-30",
       "period_start": "2017-06-01",
       "period_end": "2017-06-30",
@@ -317,12 +317,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 11534,
+      "invoice_number": 8729,
       "due_date": "2017-07-27",
       "document_type": "prepayment_statement"
     },
     {
-      "id": "PROS-2017-0067-INV11535",
+      "id": "PROS-2017-0067-INV8730",
       "date": "2017-07-31",
       "period_start": "2017-07-01",
       "period_end": "2017-07-31",
@@ -381,12 +381,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 11535,
+      "invoice_number": 8730,
       "due_date": "2017-08-14",
       "document_type": "prepayment_statement"
     },
     {
-      "id": "PROS-2017-0067-INV11536",
+      "id": "PROS-2017-0067-INV8731",
       "date": "2017-08-31",
       "period_start": "2017-08-01",
       "period_end": "2017-08-31",
@@ -445,12 +445,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 11536,
+      "invoice_number": 8731,
       "due_date": "2017-09-14",
       "document_type": "prepayment_statement"
     },
     {
-      "id": "PROS-2017-0067-INV11537",
+      "id": "PROS-2017-0067-INV8732",
       "date": "2017-09-30",
       "period_start": "2017-09-01",
       "period_end": "2017-09-30",
@@ -509,28 +509,28 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 11537,
+      "invoice_number": 8732,
       "due_date": "2017-10-15",
       "document_type": "prepayment_statement"
     }
   ],
   "ledger": {
-    "as_of_date": "2025-07-04",
+    "as_of_date": "2025-06-23",
     "entries": [
       {
         "date": "2017-04-04",
         "type": "invoice_raised",
-        "invoice_number": 11531,
+        "invoice_number": 8726,
         "amount_gbp": 124.43,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV11531 raised",
+        "description": "Invoice INV8726 raised",
         "running_balance_gbp": 124.43
       },
       {
         "date": "2017-04-18",
         "type": "payment_received",
-        "invoice_number": 11531,
+        "invoice_number": 8726,
         "amount_gbp": -124.43,
         "info_amount_gbp": null,
         "method": "prepayment",
@@ -540,17 +540,17 @@
       {
         "date": "2017-05-02",
         "type": "invoice_raised",
-        "invoice_number": 11532,
+        "invoice_number": 8727,
         "amount_gbp": 123.67,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV11532 raised",
+        "description": "Invoice INV8727 raised",
         "running_balance_gbp": 123.67
       },
       {
         "date": "2017-05-16",
         "type": "payment_received",
-        "invoice_number": 11532,
+        "invoice_number": 8727,
         "amount_gbp": -123.67,
         "info_amount_gbp": null,
         "method": "prepayment",
@@ -560,17 +560,17 @@
       {
         "date": "2017-06-01",
         "type": "invoice_raised",
-        "invoice_number": 11533,
+        "invoice_number": 8728,
         "amount_gbp": 128.79,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV11533 raised",
+        "description": "Invoice INV8728 raised",
         "running_balance_gbp": 128.79
       },
       {
         "date": "2017-06-15",
         "type": "payment_received",
-        "invoice_number": 11533,
+        "invoice_number": 8728,
         "amount_gbp": -128.79,
         "info_amount_gbp": null,
         "method": "prepayment",
@@ -580,17 +580,17 @@
       {
         "date": "2017-07-13",
         "type": "invoice_raised",
-        "invoice_number": 11534,
+        "invoice_number": 8729,
         "amount_gbp": 123.74,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV11534 raised",
+        "description": "Invoice INV8729 raised",
         "running_balance_gbp": 123.74
       },
       {
         "date": "2017-07-27",
         "type": "payment_received",
-        "invoice_number": 11534,
+        "invoice_number": 8729,
         "amount_gbp": -123.74,
         "info_amount_gbp": null,
         "method": "prepayment",
@@ -600,17 +600,17 @@
       {
         "date": "2017-07-31",
         "type": "invoice_raised",
-        "invoice_number": 11535,
+        "invoice_number": 8730,
         "amount_gbp": 119.25,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV11535 raised",
+        "description": "Invoice INV8730 raised",
         "running_balance_gbp": 119.25
       },
       {
         "date": "2017-08-14",
         "type": "payment_received",
-        "invoice_number": 11535,
+        "invoice_number": 8730,
         "amount_gbp": -119.25,
         "info_amount_gbp": null,
         "method": "prepayment",
@@ -620,17 +620,17 @@
       {
         "date": "2017-08-31",
         "type": "invoice_raised",
-        "invoice_number": 11536,
+        "invoice_number": 8731,
         "amount_gbp": 129.04,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV11536 raised",
+        "description": "Invoice INV8731 raised",
         "running_balance_gbp": 129.04
       },
       {
         "date": "2017-09-14",
         "type": "payment_received",
-        "invoice_number": 11536,
+        "invoice_number": 8731,
         "amount_gbp": -129.04,
         "info_amount_gbp": null,
         "method": "prepayment",
@@ -640,17 +640,17 @@
       {
         "date": "2017-10-01",
         "type": "invoice_raised",
-        "invoice_number": 11537,
+        "invoice_number": 8732,
         "amount_gbp": 128.88,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV11537 raised",
+        "description": "Invoice INV8732 raised",
         "running_balance_gbp": 128.88
       },
       {
         "date": "2017-10-15",
         "type": "payment_received",
-        "invoice_number": 11537,
+        "invoice_number": 8732,
         "amount_gbp": -128.88,
         "info_amount_gbp": null,
         "method": "prepayment",

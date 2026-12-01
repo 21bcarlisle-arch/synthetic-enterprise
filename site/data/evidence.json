@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-27T03:08:42Z",
-  "git_hash": "acacb660f",
+  "generated_at": "2026-12-01T01:45:23Z",
+  "git_hash": "d13c2d87b",
   "published_from": {
-    "commit": "acacb660f96a56982f6a63e85e6a59139e3a9336",
+    "commit": "d13c2d87b96552dc61ba23727601fa88d0361e09",
     "tree_was_clean": true,
     "inputs_are_the_committed_bytes": true,
     "inputs": [
@@ -338,11 +338,11 @@
               "resolved_path": "tests/background/test_supervisor.py",
               "raw": "tests/background/test_supervisor.py",
               "is_test": true,
-              "test_functions": 200
+              "test_functions": 197
             }
           ],
           "test_files": 1,
-          "test_functions": 200,
+          "test_functions": 197,
           "ledger": [],
           "missing": [
             "NO_LEDGER_RECORD"
@@ -2592,7 +2592,7 @@
           "id": "A_scope_of_need_scoring_frame",
           "name": "Scope-of-need scoring frame: 5x3 archetype x regime grid, fidelity = worst-explained cell (the joint tail of the fidelity surface, never the population average), tied to the belief-vs-truth gap metric",
           "lane": "G_data_learning",
-          "loop_stage": "idle   # PARKED 2026-07-20: the 5x3 archetype x regime frame + worst-cell scoring built (L1); ONE cell (A1_G2 affordability x crisis) live-fed via the fidelity bridge (live_fidelity_evidence.py). L1->L2 (feed real per-cell gaps from a live run) needs MORE live coupled consumers producing belief-vs-truth gaps for the other cells -- a broader coupled-triad build, not an A-scope increment (the fidelity grid can only score cells that have a live gap). No in-scope BUILD increment now. UNBLOCK: more live coupled consumers wired (each populates more cells). Parked so the BUILD draw stops re-offering live-consumer-gated work (Rule 0).",
+          "loop_stage": "idle   # PARKED 2026-07-20: the 5x3 archetype x regime frame + worst-cell scoring built (L1); TWO cells (A1_G1, A1_G2) live-fed, both by the ONE payment consumer split by regime (live_fidelity_evidence.emit_live_fidelity_cells, 2026-11-30 check). L1->L2 (feed real per-cell gaps from a live run) needs MORE live coupled consumers producing belief-vs-truth gaps for the other cells -- a broader coupled-triad build, not an A-scope increment (the fidelity grid can only score cells that have a live gap). No in-scope BUILD increment now. UNBLOCK: more live coupled consumers wired (each populates more cells). Parked so the BUILD draw stops re-offering live-consumer-gated work (Rule 0).",
           "level_current": 1,
           "level_target": 3,
           "at_target": false,

@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-11-27T03:08:38Z",
- "git_commit": "acacb660f96a56982f6a63e85e6a59139e3a9336",
+ "generated_at": "2026-12-01T01:45:18Z",
+ "git_commit": "d13c2d87b96552dc61ba23727601fa88d0361e09",
  "published_from": {
-  "commit": "acacb660f96a56982f6a63e85e6a59139e3a9336",
+  "commit": "d13c2d87b96552dc61ba23727601fa88d0361e09",
   "tree_was_clean": true,
   "inputs_are_the_committed_bytes": true,
   "inputs": [
@@ -1511,21 +1511,21 @@
  "scale": {
   "figures": [
    {
-    "value": 766,
+    "value": 807,
     "basis": "accounts in the live customer feed",
     "source": "site/data/customers.json",
-    "as_of": "2026-11-18T10:16:43Z"
+    "as_of": "2026-11-27T03:09:17Z"
    },
    {
-    "value": 1304,
+    "value": 1380,
     "basis": "book size used by the break-even analysis",
     "source": "site/data/dashboard.json",
     "as_of": "2016-2025"
    }
   ],
   "agree": false,
-  "low": 766,
-  "high": 1304,
+  "low": 807,
+  "high": 1380,
   "real_world": "A real GB supplier serves hundreds of thousands to millions of homes."
  },
  "gaps": [
@@ -1538,8 +1538,8 @@
     "when": "being worked on now",
     "waiting_on_count": 0
    },
-   "title": "The book is 766\u20131304 customers",
-   "what": "Everything on this page is true of a supplier with 766\u20131304 accounts. A real GB supplier serves hundreds of thousands to millions of homes. Scale is the largest single gap between this and a real energy retailer, and nothing above will tell you that, because every item can be genuinely built at this size. The project's own feeds do not currently agree on the exact figure \u2014 766 (accounts in the live customer feed), 1304 (book size used by the break-even analysis) \u2014 and that disagreement is itself unreconciled."
+   "title": "The book is 807\u20131380 customers",
+   "what": "Everything on this page is true of a supplier with 807\u20131380 accounts. A real GB supplier serves hundreds of thousands to millions of homes. Scale is the largest single gap between this and a real energy retailer, and nothing above will tell you that, because every item can be genuinely built at this size. The project's own feeds do not currently agree on the exact figure \u2014 807 (accounts in the live customer feed), 1380 (book size used by the break-even analysis) \u2014 and that disagreement is itself unreconciled."
   },
   {
    "plan": {
@@ -1592,9 +1592,9 @@
  ],
  "fixed_this_week": {
   "window_days": 7,
-  "as_of": "27 Nov 2026",
-  "published_run": "6af7fd0bfd",
+  "as_of": "01 Dec 2026",
+  "published_run": "601887d76a",
   "items": [],
-  "commits_to_the_model": 77
+  "commits_to_the_model": 41
  }
 }

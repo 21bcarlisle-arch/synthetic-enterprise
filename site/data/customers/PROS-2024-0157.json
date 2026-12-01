@@ -14,13 +14,13 @@
   },
   "mprn": null,
   "lifetime_revenue_gbp": 59.77,
-  "lifetime_gross_gbp": 44.3,
-  "lifetime_net_gbp": -27.52,
-  "lifetime_net_after_cts_gbp": -38.63,
+  "lifetime_gross_gbp": 42.63,
+  "lifetime_net_gbp": -29.19,
+  "lifetime_net_after_cts_gbp": -40.3,
   "cost_to_serve_gbp": 11.11,
   "pricing_action": {
     "flag": "NET_NEGATIVE",
-    "recommended_uplift_pct": 64.6
+    "recommended_uplift_pct": 67.4
   },
   "avg_hedge_fraction": 0.85,
   "clv_gbp": null,
@@ -32,7 +32,7 @@
   "forward_looking_account_id": "PROS-2024-0157",
   "commodity_split": {
     "electricity": {
-      "net_gbp": -27.52,
+      "net_gbp": -29.19,
       "revenue_gbp": 59.77
     },
     "gas": null
@@ -42,8 +42,8 @@
     {
       "year": 2024,
       "revenue_gbp": 59.77,
-      "gross_gbp": 44.3,
-      "net_gbp": -27.52,
+      "gross_gbp": 42.63,
+      "net_gbp": -29.19,
       "tariff_min": 212.95,
       "tariff_max": 233.33
     }
@@ -66,7 +66,7 @@
   "world_life_events_outside_supply": [],
   "invoices": [
     {
-      "id": "PROS-2024-0157-INV20680",
+      "id": "PROS-2024-0157-INV18285",
       "date": "2024-06-30",
       "period_start": "2024-06-24",
       "period_end": "2024-06-30",
@@ -125,12 +125,12 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 20680,
+      "invoice_number": 18285,
       "due_date": "2024-07-16",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2024-0157-INV20681",
+      "id": "PROS-2024-0157-INV18286",
       "date": "2024-07-27",
       "period_start": "2024-07-01",
       "period_end": "2024-07-27",
@@ -189,28 +189,28 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 20681,
+      "invoice_number": 18286,
       "due_date": "2024-08-27",
       "document_type": "bill"
     }
   ],
   "ledger": {
-    "as_of_date": "2025-07-04",
+    "as_of_date": "2025-06-23",
     "entries": [
       {
         "date": "2024-07-02",
         "type": "invoice_raised",
-        "invoice_number": 20680,
+        "invoice_number": 18285,
         "amount_gbp": 14.05,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV20680 raised",
+        "description": "Invoice INV18285 raised",
         "running_balance_gbp": 14.05
       },
       {
         "date": "2024-07-16",
         "type": "payment_received",
-        "invoice_number": 20680,
+        "invoice_number": 18285,
         "amount_gbp": -14.05,
         "info_amount_gbp": null,
         "method": "direct_debit",
@@ -220,17 +220,17 @@
       {
         "date": "2024-08-13",
         "type": "invoice_raised",
-        "invoice_number": 20681,
+        "invoice_number": 18286,
         "amount_gbp": 48.71,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV20681 raised",
+        "description": "Invoice INV18286 raised",
         "running_balance_gbp": 48.71
       },
       {
         "date": "2024-08-27",
         "type": "payment_failed",
-        "invoice_number": 20681,
+        "invoice_number": 18286,
         "amount_gbp": 0.0,
         "info_amount_gbp": null,
         "method": "direct_debit",

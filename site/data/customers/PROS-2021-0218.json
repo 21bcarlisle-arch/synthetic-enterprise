@@ -14,12 +14,12 @@
   },
   "mprn": null,
   "lifetime_revenue_gbp": 49.94,
-  "lifetime_gross_gbp": 31.16,
-  "lifetime_net_gbp": 7.16,
-  "lifetime_net_after_cts_gbp": 2.64,
+  "lifetime_gross_gbp": 29.43,
+  "lifetime_net_gbp": 5.42,
+  "lifetime_net_after_cts_gbp": 0.9,
   "cost_to_serve_gbp": 4.52,
   "pricing_action": {
-    "flag": "OK",
+    "flag": "MARGIN_SQUEEZE",
     "recommended_uplift_pct": null
   },
   "avg_hedge_fraction": 0.85,
@@ -32,7 +32,7 @@
   "forward_looking_account_id": "PROS-2021-0218",
   "commodity_split": {
     "electricity": {
-      "net_gbp": 7.16,
+      "net_gbp": 5.42,
       "revenue_gbp": 49.94
     },
     "gas": null
@@ -42,8 +42,8 @@
     {
       "year": 2021,
       "revenue_gbp": 49.94,
-      "gross_gbp": 31.16,
-      "net_gbp": 7.16,
+      "gross_gbp": 29.43,
+      "net_gbp": 5.42,
       "tariff_min": 100.35,
       "tariff_max": 213.51
     }
@@ -60,7 +60,7 @@
   "world_life_events_outside_supply": [],
   "invoices": [
     {
-      "id": "PROS-2021-0218-INV17857",
+      "id": "PROS-2021-0218-INV15268",
       "date": "2021-06-30",
       "period_start": "2021-06-15",
       "period_end": "2021-06-30",
@@ -132,28 +132,28 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 17857,
+      "invoice_number": 15268,
       "due_date": "2021-07-15",
       "document_type": "bill"
     }
   ],
   "ledger": {
-    "as_of_date": "2025-07-04",
+    "as_of_date": "2025-06-23",
     "entries": [
       {
         "date": "2021-07-01",
         "type": "invoice_raised",
-        "invoice_number": 17857,
+        "invoice_number": 15268,
         "amount_gbp": 52.44,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV17857 raised",
+        "description": "Invoice INV15268 raised",
         "running_balance_gbp": 52.44
       },
       {
         "date": "2021-07-15",
         "type": "payment_received",
-        "invoice_number": 17857,
+        "invoice_number": 15268,
         "amount_gbp": -52.44,
         "info_amount_gbp": null,
         "method": "direct_debit",

@@ -13,33 +13,33 @@
   },
   "figures_caveat": null,
   "last_verified": {
-    "generated_at": "2026-11-27T03:13:09Z",
-    "git_commit": "601887d76a",
+    "generated_at": "2026-12-01T01:49:49Z",
+    "git_commit": "372beda92f",
     "population": {
-      "accounts": 1382,
-      "bills": 54111,
-      "total_revenue_gbp": 3144179.72
+      "accounts": 1028,
+      "bills": 37934,
+      "total_revenue_gbp": 2321896.63
     },
-    "run_id": "run_output_601887d76a_20261126T232042Z.json",
+    "run_id": "run_output_372beda92f_20261130T131841Z.json",
     "run_retained": true,
-    "verified_at": "2026-11-27T03:13:09Z"
+    "verified_at": "2026-12-01T01:49:49Z"
   },
-  "paused_gate": "Refused by the domain-invariant check: 1 of its rules is broken and no dated exception covers it. Domestic gas use is mostly space heating, and space heating follows outdoor temperature, so a home's measured gas use in a calendar month moves from one year to the next with that month's heating\u2026 [INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR]: broken on 9 of 98 checked (unit: gas leg with a measured month a year after another).",
-  "paused_reason": "domain-invariant breaches at git=4456eac706 that no exception covers: INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR 9 (9 breaches exceed the exception's max_breached 4)",
-  "paused_since": "2026-11-30T19:31:51Z",
+  "paused_gate": null,
+  "paused_reason": null,
+  "paused_since": null,
   "schema": 1,
   "showing_run": {
-    "generated_at": "2026-11-27T03:13:09Z",
-    "git_commit": "601887d76a",
+    "generated_at": "2026-12-01T01:49:49Z",
+    "git_commit": "372beda92f",
     "population": {
-      "accounts": 1382,
-      "bills": 54111,
-      "total_revenue_gbp": 3144179.72
+      "accounts": 1028,
+      "bills": 37934,
+      "total_revenue_gbp": 2321896.63
     },
-    "run_id": "run_output_601887d76a_20261126T232042Z.json",
+    "run_id": "run_output_372beda92f_20261130T131841Z.json",
     "run_retained": true,
-    "verified_at": "2026-11-27T03:13:09Z"
+    "verified_at": "2026-12-01T01:49:49Z"
   },
-  "verification_state": "paused",
-  "written_at": "2026-11-30T20:10:55Z"
+  "verification_state": "verified",
+  "written_at": "2026-12-01T01:49:49Z"
 }

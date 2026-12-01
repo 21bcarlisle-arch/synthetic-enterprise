@@ -14,9 +14,9 @@
   },
   "mprn": null,
   "lifetime_revenue_gbp": 3165.22,
-  "lifetime_gross_gbp": 2048.74,
-  "lifetime_net_gbp": 550.41,
-  "lifetime_net_after_cts_gbp": 318.99,
+  "lifetime_gross_gbp": 1945.11,
+  "lifetime_net_gbp": 446.79,
+  "lifetime_net_after_cts_gbp": 215.37,
   "cost_to_serve_gbp": 231.42,
   "pricing_action": {
     "flag": "OK",
@@ -32,7 +32,7 @@
   "forward_looking_account_id": "C9",
   "commodity_split": {
     "electricity": {
-      "net_gbp": 550.41,
+      "net_gbp": 446.79,
       "revenue_gbp": 3165.22
     },
     "gas": null
@@ -42,32 +42,32 @@
     {
       "year": 2016,
       "revenue_gbp": 374.91,
-      "gross_gbp": 244.67,
-      "net_gbp": 34.79,
+      "gross_gbp": 232.31,
+      "net_gbp": 22.43,
       "tariff_min": 75.75,
       "tariff_max": 144.61
     },
     {
       "year": 2017,
       "revenue_gbp": 1013.82,
-      "gross_gbp": 692.1,
-      "net_gbp": 189.96,
+      "gross_gbp": 661.58,
+      "net_gbp": 159.43,
       "tariff_min": 75.75,
       "tariff_max": 147.62
     },
     {
       "year": 2018,
       "revenue_gbp": 1317.03,
-      "gross_gbp": 830.98,
-      "net_gbp": 252.62,
+      "gross_gbp": 786.31,
+      "net_gbp": 207.95,
       "tariff_min": 155.24,
       "tariff_max": 155.24
     },
     {
       "year": 2019,
       "revenue_gbp": 459.46,
-      "gross_gbp": 280.99,
-      "net_gbp": 73.05,
+      "gross_gbp": 264.91,
+      "net_gbp": 56.97,
       "tariff_min": 157.33,
       "tariff_max": 157.33
     }
@@ -2329,7 +2329,7 @@
     }
   ],
   "ledger": {
-    "as_of_date": "2025-07-04",
+    "as_of_date": "2025-06-23",
     "entries": [
       {
         "date": "2016-07-19",

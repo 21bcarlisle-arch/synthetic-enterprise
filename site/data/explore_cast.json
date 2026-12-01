@@ -1,10 +1,10 @@
 {
  "meta": {
-  "generated_at": "2026-11-27T03:08:45Z",
-  "run_generated_at": "2026-11-27T03:03:27Z",
-  "run_git_commit": "601887d76a",
-  "household_count": 807,
-  "default_account": "SYN-2016-050",
+  "generated_at": "2026-12-01T01:45:25Z",
+  "run_generated_at": "2026-12-01T01:40:02Z",
+  "run_git_commit": "372beda92f",
+  "household_count": 602,
+  "default_account": "SYN-2016-048",
   "default_account_rule": "An ordinary record: a dual-fuel home on supply from 2016 to the end of the run that passes every check above, with its electricity use nearest the book's median",
   "note": "Every household is chosen by the slot's stated rule at publish; nobody is hand-picked. The supplier column reads only records dated on or before the moment shown."
  },
@@ -320,65 +320,65 @@
    "rule": "The largest gap between the supplier's stored churn belief and the true probability at a renewal decision",
    "filled": true,
    "glossary": "Renewal: a fixed-price tariff is ending, or a household on the default tariff is due an offer, and the supplier decides what to offer before the household decides whether to stay.",
-   "household": "SYN-2016-042",
+   "household": "PROS-2016-0383",
    "fuels": [
-    "electricity"
+    "gas"
    ],
    "segment": "resi",
-   "span": "3 Feb 2016 to 30 Sep 2020",
+   "span": "18 Dec 2016 to 17 Dec 2017",
    "story": "At renewal the supplier's churn belief and the truth were furthest apart.",
    "opening": 1,
    "moments": [
     {
-     "iso": "2016-02-03",
-     "date": "3 Feb 2016",
+     "iso": "2016-12-18",
+     "date": "18 Dec 2016",
      "kind": "joined",
      "title": "Switched in",
-     "story": "The household joins Poesys for electricity.",
+     "story": "The household joins Poesys for gas.",
      "why": "The supplier knows the address, the meter points and how it will be paid. It knows nothing else yet.",
      "gap": null,
      "supplier": [
       {
        "k": "Customer since",
-       "v": "3 Feb 2016",
-       "drawn_from": "2016-02-03"
+       "v": "18 Dec 2016",
+       "drawn_from": "2016-12-18"
       },
       {
        "k": "Fuels",
-       "v": "Electricity",
-       "drawn_from": "2016-02-03"
+       "v": "Gas",
+       "drawn_from": "2016-12-18"
       },
       {
        "k": "How they pay",
        "v": "No payment yet",
-       "drawn_from": "2016-02-03"
+       "drawn_from": "2016-12-18"
       },
       {
        "k": "Tariff",
-       "v": "Fixed from 3 Feb 2016",
-       "drawn_from": "2016-02-03"
+       "v": "Fixed from 18 Dec 2016",
+       "drawn_from": "2016-12-18"
       },
       {
        "k": "Payment record",
        "v": "0 of 0 bills paid, 0 returned, 0 missed",
-       "drawn_from": "2016-02-03"
+       "drawn_from": "2016-12-18"
       },
       {
        "k": "Meter reads",
        "v": "0 bills, 0 on an actual read",
-       "drawn_from": "2016-02-03"
+       "drawn_from": "2016-12-18"
       },
       {
        "k": "Balance on the books",
        "v": "Nothing owed",
-       "drawn_from": "2016-02-03"
+       "drawn_from": "2016-12-18"
       }
      ],
      "decision": "No decision about this household is on record yet.",
      "truth": [
       {
        "k": "Household",
-       "v": "three to four person, owner occupier"
+       "v": "two person, private renter"
       },
       {
        "k": "Money",
@@ -394,8 +394,8 @@
       }
      ],
      "portal": {
-      "message": "Welcome to Poesys. Your electricity supply started on 3 Feb 2016.",
-      "tariff": "Fixed from 3 Feb 2016",
+      "message": "Welcome to Poesys. Your gas supply started on 18 Dec 2016.",
+      "tariff": "Fixed from 18 Dec 2016",
       "pays": "Set up at your first bill",
       "balance": "Nothing owed",
       "usage": [],
@@ -403,65 +403,70 @@
      }
     },
     {
-     "iso": "2018-02-02",
-     "date": "2 Feb 2018",
+     "iso": "2017-12-18",
+     "date": "18 Dec 2017",
      "kind": "renewal_decision",
      "title": "The renewal decision",
-     "story": "The supplier put this household's chance of leaving at renewal at 100.0% and offered 8% off, costing £209, against £241 of expected margin at risk over the new term. The offer was put as a saving. What the household did is the next moment.",
-     "why": "The simulation drew this household's real chance of leaving as 0.0%.",
+     "story": "The supplier put this household's chance of leaving at renewal at 100.0% and offered 8% off, costing £32, against £17 of expected margin at risk over the new term. The offer was put as a discount it would lose by leaving. What the household did is the next moment.",
+     "why": "The simulation drew this household's real chance of leaving as 31.3%.",
      "gap": {
       "believed": "100.0% chance it would leave",
-      "truth": "0.0% chance it would leave",
-      "meant": "100.0 percentage points apart, so the offer was spent on a household that was not leaving",
+      "truth": "31.3% chance it would leave",
+      "meant": "68.7 percentage points apart, so the offer was spent on a household that was not leaving",
       "tone": "bad"
      },
      "supplier": [
       {
        "k": "Customer since",
-       "v": "3 Feb 2016",
-       "drawn_from": "2016-02-03"
+       "v": "18 Dec 2016",
+       "drawn_from": "2016-12-18"
       },
       {
        "k": "Fuels",
-       "v": "Electricity",
-       "drawn_from": "2016-02-03"
+       "v": "Gas",
+       "drawn_from": "2016-12-18"
       },
       {
        "k": "How they pay",
-       "v": "Direct debit",
-       "drawn_from": "2018-01-08"
+       "v": "Pays each bill on receipt",
+       "drawn_from": "2017-12-15"
       },
       {
        "k": "Tariff",
-       "v": "Standard variable since 1 Mar 2017",
-       "drawn_from": "2017-03-01"
+       "v": "Fixed from 18 Dec 2016",
+       "drawn_from": "2016-12-18"
       },
       {
        "k": "Churn risk it held",
-       "v": "100.0% at the 2 Feb 2018 renewal",
-       "drawn_from": "2018-02-02"
+       "v": "100.0% at the 18 Dec 2017 renewal",
+       "drawn_from": "2017-12-18"
       },
       {
        "k": "Payment record",
-       "v": "23 of 23 bills paid, 0 returned, 0 missed",
-       "drawn_from": "2018-01-19"
+       "v": "11 of 12 bills paid, 0 returned, 1 missed",
+       "drawn_from": "2017-12-16"
       },
       {
        "k": "Meter reads",
-       "v": "24 bills, 7 on an actual read, last on 31 Dec 2017",
-       "drawn_from": "2018-01-31"
+       "v": "13 bills, 5 on an actual read, last on 17 Dec 2017",
+       "drawn_from": "2017-12-17"
       },
       {
        "k": "Balance on the books",
-       "v": "£669.39 owed",
-       "drawn_from": "2018-01-31"
+       "v": "£32.46 owed",
+       "drawn_from": "2017-12-17"
+      },
+      {
+       "k": "Debt stage",
+       "v": "Overdue balance cleared -- journey closed",
+       "drawn_from": "2017-03-25"
       }
      ],
-     "decision": "2 Feb 2018: Renewal window: company estimated 100% churn risk, decided to offer a 8% discount (cost £209.44) against £241.07 expected term margin at risk -- expected value of offering £31.63. Comms framed as a gain (save with this discount).",
+     "decision": "18 Dec 2017: Renewal window: company estimated 100% churn risk, decided to offer a 8% discount (cost £32.40) against £16.67 expected term margin at risk -- expected value of offering £-15.73. Comms framed as a loss (you will lose the discount).",
      "truth": [
       {
        "k": "Household",
-       "v": "three to four person, owner occupier"
+       "v": "two person, private renter"
       },
       {
        "k": "Money",
@@ -473,11 +478,11 @@
       },
       {
        "k": "Hidden mood",
-       "v": "CONTENT (resentment score 13.0)"
+       "v": "IRRITATED (resentment score 18.0)"
       },
       {
        "k": "True satisfaction",
-       "v": "65.0% in 2018"
+       "v": "65.0% in 2017"
       },
       {
        "k": "Smart meter",
@@ -485,164 +490,169 @@
       }
      ],
      "portal": {
-      "message": "You are on our standard variable tariff. We have an offer for you.",
-      "tariff": "Standard variable since 1 Mar 2017",
-      "pays": "Direct debit",
-      "balance": "£669.39 to pay",
+      "message": "Your fixed tariff is ending. We have an offer for you.",
+      "tariff": "Fixed from 18 Dec 2016",
+      "pays": "Pay on receipt of bill",
+      "balance": "£32.46 to pay",
       "usage": [
        {
+        "month": "2017-01",
+        "e": 0,
+        "g": 2255
+       },
+       {
         "month": "2017-02",
-        "e": 1490,
-        "g": 0
+        "e": 0,
+        "g": 1640
        },
        {
         "month": "2017-03",
-        "e": 1559,
-        "g": 0
+        "e": 0,
+        "g": 1503
        },
        {
         "month": "2017-04",
-        "e": 939,
-        "g": 0
+        "e": 0,
+        "g": 1124
        },
        {
         "month": "2017-05",
-        "e": 985,
-        "g": 0
+        "e": 0,
+        "g": 518
        },
        {
         "month": "2017-06",
-        "e": 762,
-        "g": 0
+        "e": 0,
+        "g": 319
        },
        {
         "month": "2017-07",
-        "e": 386,
-        "g": 0
+        "e": 0,
+        "g": 285
        },
        {
         "month": "2017-08",
-        "e": 394,
-        "g": 0
+        "e": 0,
+        "g": 280
        },
        {
         "month": "2017-09",
-        "e": 911,
-        "g": 0
+        "e": 0,
+        "g": 339
        },
        {
         "month": "2017-10",
-        "e": 1098,
-        "g": 0
+        "e": 0,
+        "g": 809
        },
        {
         "month": "2017-11",
-        "e": 1905,
-        "g": 0
+        "e": 0,
+        "g": 1389
        },
        {
         "month": "2017-12",
-        "e": 2612,
-        "g": 0
-       },
-       {
-        "month": "2018-01",
-        "e": 1979,
-        "g": 0
+        "e": 0,
+        "g": 1188
        }
       ],
       "bills": [
        {
-        "fuel": "electricity",
-        "when": "31 Jan 2018",
-        "kwh": 1979,
-        "amount": "£240.02, charged as Day 349.5 kWh at 19.97p and Night 1,629.5 kWh at 9.39p before VAT",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "electricity",
-        "when": "31 Dec 2017",
-        "kwh": 2612,
-        "amount": "£225.14, including a £59.02 credit correcting the estimated bills from 1 Sep 2017 to 30 Nov 2017, charged as Day 314.2 kWh at 18.99p and Night 2,298.2 kWh at 8.92p before VAT",
+        "fuel": "gas",
+        "when": "17 Dec 2017",
+        "kwh": 1188,
+        "amount": "£32.46, including a £2.99 credit correcting the estimated bills from 1 Oct 2017 to 30 Nov 2017",
         "badge": "Actual read"
        },
        {
-        "fuel": "electricity",
+        "fuel": "gas",
         "when": "30 Nov 2017",
-        "kwh": 1905,
-        "amount": "£221.01, charged as Day 346.2 kWh at 18.99p and Night 1,558.5 kWh at 8.92p before VAT",
+        "kwh": 1389,
+        "amount": "£43.72",
         "badge": "Estimated"
        },
        {
-        "fuel": "electricity",
+        "fuel": "gas",
         "when": "31 Oct 2017",
-        "kwh": 1098,
-        "amount": "£139.67, charged as Day 290.0 kWh at 18.99p and Night 807.8 kWh at 8.92p before VAT",
+        "kwh": 809,
+        "amount": "£28.53",
         "badge": "Estimated"
+       },
+       {
+        "fuel": "gas",
+        "when": "30 Sep 2017",
+        "kwh": 339,
+        "amount": "£3.70, including a £12.02 credit correcting the estimated bills from 1 Jun 2017 to 31 Aug 2017",
+        "badge": "Actual read"
        }
       ]
      }
     },
     {
-     "iso": "2018-02-02",
-     "date": "2 Feb 2018",
+     "iso": "2017-12-18",
+     "date": "18 Dec 2017",
      "kind": "outcome",
-     "title": "Renewed",
-     "story": "Renewal outcome: RENEWED -- company believed 100% churn risk at decision time",
-     "why": "The true probability on the day was 0.0%; the draw went for staying.",
+     "title": "Left",
+     "story": "Renewal outcome: CHURNED -- company believed 100% churn risk at decision time",
+     "why": "The true probability on the day was 31.3%; the draw went against staying.",
      "gap": {
       "believed": "100.0% chance of leaving",
-      "truth": "0.0% chance of leaving",
-      "meant": "It stayed",
-      "tone": "good"
+      "truth": "31.3% chance of leaving",
+      "meant": "It left",
+      "tone": "bad"
      },
      "supplier": [
       {
        "k": "Customer since",
-       "v": "3 Feb 2016",
-       "drawn_from": "2016-02-03"
+       "v": "18 Dec 2016",
+       "drawn_from": "2016-12-18"
       },
       {
        "k": "Fuels",
-       "v": "Electricity",
-       "drawn_from": "2016-02-03"
+       "v": "Gas",
+       "drawn_from": "2016-12-18"
       },
       {
        "k": "How they pay",
-       "v": "Direct debit",
-       "drawn_from": "2018-01-08"
+       "v": "Pays each bill on receipt",
+       "drawn_from": "2017-12-15"
       },
       {
        "k": "Tariff",
-       "v": "Fixed at 148.0 £/MWh from 2 Feb 2018",
-       "drawn_from": "2018-02-02"
+       "v": "Fixed from 18 Dec 2016",
+       "drawn_from": "2016-12-18"
       },
       {
        "k": "Churn risk it held",
-       "v": "100.0% at the 2 Feb 2018 renewal",
-       "drawn_from": "2018-02-02"
+       "v": "100.0% at the 18 Dec 2017 renewal",
+       "drawn_from": "2017-12-18"
       },
       {
        "k": "Payment record",
-       "v": "23 of 23 bills paid, 0 returned, 0 missed",
-       "drawn_from": "2018-01-19"
+       "v": "11 of 12 bills paid, 0 returned, 1 missed",
+       "drawn_from": "2017-12-16"
       },
       {
        "k": "Meter reads",
-       "v": "24 bills, 7 on an actual read, last on 31 Dec 2017",
-       "drawn_from": "2018-01-31"
+       "v": "13 bills, 5 on an actual read, last on 17 Dec 2017",
+       "drawn_from": "2017-12-17"
       },
       {
        "k": "Balance on the books",
-       "v": "£669.39 owed",
-       "drawn_from": "2018-01-31"
+       "v": "£32.46 owed",
+       "drawn_from": "2017-12-17"
+      },
+      {
+       "k": "Debt stage",
+       "v": "Overdue balance cleared -- journey closed",
+       "drawn_from": "2017-03-25"
       }
      ],
-     "decision": "2 Feb 2018: Renewal outcome: RENEWED -- company believed 100% churn risk at decision time",
+     "decision": "18 Dec 2017: Renewal outcome: CHURNED -- company believed 100% churn risk at decision time",
      "truth": [
       {
        "k": "Household",
-       "v": "three to four person, owner occupier"
+       "v": "two person, private renter"
       },
       {
        "k": "Money",
@@ -654,15 +664,15 @@
       },
       {
        "k": "Hidden mood",
-       "v": "CONTENT (resentment score 13.0)"
+       "v": "IRRITATED (resentment score 18.0)"
       },
       {
        "k": "True satisfaction",
-       "v": "65.0% in 2018"
+       "v": "65.0% in 2017"
       },
       {
        "k": "True chance of leaving",
-       "v": "0.0% at the 2 Feb 2018 renewal"
+       "v": "31.3% at the 18 Dec 2017 renewal"
       },
       {
        "k": "Smart meter",
@@ -670,100 +680,100 @@
       }
      ],
      "portal": {
-      "message": "Your new tariff has started.",
-      "tariff": "Fixed from 2 Feb 2018",
-      "pays": "Direct debit",
-      "balance": "£669.39 to pay",
+      "message": "Sorry to see you go. Your final bill will follow.",
+      "tariff": "Fixed from 18 Dec 2016",
+      "pays": "Pay on receipt of bill",
+      "balance": "£32.46 to pay",
       "usage": [
        {
+        "month": "2017-01",
+        "e": 0,
+        "g": 2255
+       },
+       {
         "month": "2017-02",
-        "e": 1490,
-        "g": 0
+        "e": 0,
+        "g": 1640
        },
        {
         "month": "2017-03",
-        "e": 1559,
-        "g": 0
+        "e": 0,
+        "g": 1503
        },
        {
         "month": "2017-04",
-        "e": 939,
-        "g": 0
+        "e": 0,
+        "g": 1124
        },
        {
         "month": "2017-05",
-        "e": 985,
-        "g": 0
+        "e": 0,
+        "g": 518
        },
        {
         "month": "2017-06",
-        "e": 762,
-        "g": 0
+        "e": 0,
+        "g": 319
        },
        {
         "month": "2017-07",
-        "e": 386,
-        "g": 0
+        "e": 0,
+        "g": 285
        },
        {
         "month": "2017-08",
-        "e": 394,
-        "g": 0
+        "e": 0,
+        "g": 280
        },
        {
         "month": "2017-09",
-        "e": 911,
-        "g": 0
+        "e": 0,
+        "g": 339
        },
        {
         "month": "2017-10",
-        "e": 1098,
-        "g": 0
+        "e": 0,
+        "g": 809
        },
        {
         "month": "2017-11",
-        "e": 1905,
-        "g": 0
+        "e": 0,
+        "g": 1389
        },
        {
         "month": "2017-12",
-        "e": 2612,
-        "g": 0
-       },
-       {
-        "month": "2018-01",
-        "e": 1979,
-        "g": 0
+        "e": 0,
+        "g": 1188
        }
       ],
       "bills": [
        {
-        "fuel": "electricity",
-        "when": "31 Jan 2018",
-        "kwh": 1979,
-        "amount": "£240.02, charged as Day 349.5 kWh at 19.97p and Night 1,629.5 kWh at 9.39p before VAT",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "electricity",
-        "when": "31 Dec 2017",
-        "kwh": 2612,
-        "amount": "£225.14, including a £59.02 credit correcting the estimated bills from 1 Sep 2017 to 30 Nov 2017, charged as Day 314.2 kWh at 18.99p and Night 2,298.2 kWh at 8.92p before VAT",
+        "fuel": "gas",
+        "when": "17 Dec 2017",
+        "kwh": 1188,
+        "amount": "£32.46, including a £2.99 credit correcting the estimated bills from 1 Oct 2017 to 30 Nov 2017",
         "badge": "Actual read"
        },
        {
-        "fuel": "electricity",
+        "fuel": "gas",
         "when": "30 Nov 2017",
-        "kwh": 1905,
-        "amount": "£221.01, charged as Day 346.2 kWh at 18.99p and Night 1,558.5 kWh at 8.92p before VAT",
+        "kwh": 1389,
+        "amount": "£43.72",
         "badge": "Estimated"
        },
        {
-        "fuel": "electricity",
+        "fuel": "gas",
         "when": "31 Oct 2017",
-        "kwh": 1098,
-        "amount": "£139.67, charged as Day 290.0 kWh at 18.99p and Night 807.8 kWh at 8.92p before VAT",
+        "kwh": 809,
+        "amount": "£28.53",
         "badge": "Estimated"
+       },
+       {
+        "fuel": "gas",
+        "when": "30 Sep 2017",
+        "kwh": 339,
+        "amount": "£3.70, including a £12.02 credit correcting the estimated bills from 1 Jun 2017 to 31 Aug 2017",
+        "badge": "Actual read"
        }
       ]
      }
@@ -778,14 +788,2143 @@
    "rule": "The longest run of estimated bills on one fuel that ends in a catch-up",
    "filled": true,
    "glossary": "An estimate trap: bills are worked out from guessed meter readings until a real reading arrives and corrects the account in one step.",
+   "household": "SYN-2016-211",
+   "fuels": [
+    "gas"
+   ],
+   "segment": "resi",
+   "span": "30 Apr 2016 to 30 Jun 2021",
+   "story": "A long run of estimated bills, ended by a meter read.",
+   "opening": 2,
+   "moments": [
+    {
+     "iso": "2016-04-30",
+     "date": "30 Apr 2016",
+     "kind": "joined",
+     "title": "Switched in",
+     "story": "The household joins Poesys for gas.",
+     "why": "The supplier knows the address, the meter points and how it will be paid. It knows nothing else yet.",
+     "gap": null,
+     "supplier": [
+      {
+       "k": "Customer since",
+       "v": "30 Apr 2016",
+       "drawn_from": "2016-04-30"
+      },
+      {
+       "k": "Fuels",
+       "v": "Gas",
+       "drawn_from": "2016-04-30"
+      },
+      {
+       "k": "How they pay",
+       "v": "No payment yet",
+       "drawn_from": "2016-04-30"
+      },
+      {
+       "k": "Tariff",
+       "v": "Fixed from 30 Apr 2016",
+       "drawn_from": "2016-04-30"
+      },
+      {
+       "k": "Payment record",
+       "v": "0 of 0 bills paid, 0 returned, 0 missed",
+       "drawn_from": "2016-04-30"
+      },
+      {
+       "k": "Meter reads",
+       "v": "1 bills, 0 on an actual read",
+       "drawn_from": "2016-04-30"
+      },
+      {
+       "k": "Balance on the books",
+       "v": "£1.09 owed",
+       "drawn_from": "2016-04-30"
+      }
+     ],
+     "decision": "No decision about this household is on record yet.",
+     "truth": [
+      {
+       "k": "Household",
+       "v": "two person, private renter"
+      },
+      {
+       "k": "Money",
+       "v": "Income stress low"
+      },
+      {
+       "k": "Life so far",
+       "v": "Nothing recorded"
+      },
+      {
+       "k": "Smart meter",
+       "v": "No"
+      }
+     ],
+     "portal": {
+      "message": "Welcome to Poesys. Your gas supply started on 30 Apr 2016.",
+      "tariff": "Fixed from 30 Apr 2016",
+      "pays": "Set up at your first bill",
+      "balance": "£1.09 to pay",
+      "usage": [
+       {
+        "month": "2016-04",
+        "e": 0,
+        "g": 31
+       }
+      ],
+      "bills": [
+       {
+        "fuel": "gas",
+        "when": "30 Apr 2016",
+        "kwh": 31,
+        "amount": "£1.09",
+        "badge": "Estimated"
+       }
+      ]
+     }
+    },
+    {
+     "iso": "2017-03-31",
+     "date": "31 Mar 2017",
+     "kind": "estimate_run",
+     "title": "Estimated, again",
+     "story": "12 gas bills in a row were estimated.",
+     "why": "The meter was not read; the bills are the supplier's estimate of use, not the use.",
+     "gap": {
+      "believed": "10,986 kWh across the estimated bills",
+      "truth": "The gas meter had not been read since the household joined",
+      "meant": "The difference lands on the next actual read",
+      "tone": "neutral"
+     },
+     "supplier": [
+      {
+       "k": "Customer since",
+       "v": "30 Apr 2016",
+       "drawn_from": "2016-04-30"
+      },
+      {
+       "k": "Fuels",
+       "v": "Gas",
+       "drawn_from": "2016-04-30"
+      },
+      {
+       "k": "How they pay",
+       "v": "Direct debit",
+       "drawn_from": "2017-03-06"
+      },
+      {
+       "k": "Tariff",
+       "v": "Fixed from 30 Apr 2016",
+       "drawn_from": "2016-04-30"
+      },
+      {
+       "k": "Payment record",
+       "v": "11 of 11 bills paid, 0 returned, 0 missed",
+       "drawn_from": "2017-03-15"
+      },
+      {
+       "k": "Meter reads",
+       "v": "12 bills, 0 on an actual read",
+       "drawn_from": "2017-03-31"
+      },
+      {
+       "k": "Balance on the books",
+       "v": "£31.38 in credit",
+       "drawn_from": "2017-03-31"
+      }
+     ],
+     "decision": "No decision about this household is on record yet.",
+     "truth": [
+      {
+       "k": "Household",
+       "v": "two person, private renter"
+      },
+      {
+       "k": "Money",
+       "v": "Income stress low"
+      },
+      {
+       "k": "Life so far",
+       "v": "Nothing recorded"
+      },
+      {
+       "k": "Smart meter",
+       "v": "No"
+      }
+     ],
+     "portal": {
+      "message": "Your gas bill is estimated. Send us a reading to make it accurate.",
+      "tariff": "Fixed from 30 Apr 2016",
+      "pays": "Direct debit",
+      "balance": "£31.38 in credit",
+      "usage": [
+       {
+        "month": "2016-04",
+        "e": 0,
+        "g": 31
+       },
+       {
+        "month": "2016-05",
+        "e": 0,
+        "g": 488
+       },
+       {
+        "month": "2016-06",
+        "e": 0,
+        "g": 310
+       },
+       {
+        "month": "2016-07",
+        "e": 0,
+        "g": 277
+       },
+       {
+        "month": "2016-08",
+        "e": 0,
+        "g": 272
+       },
+       {
+        "month": "2016-09",
+        "e": 0,
+        "g": 408
+       },
+       {
+        "month": "2016-10",
+        "e": 0,
+        "g": 848
+       },
+       {
+        "month": "2016-11",
+        "e": 0,
+        "g": 1456
+       },
+       {
+        "month": "2016-12",
+        "e": 0,
+        "g": 1810
+       },
+       {
+        "month": "2017-01",
+        "e": 0,
+        "g": 2028
+       },
+       {
+        "month": "2017-02",
+        "e": 0,
+        "g": 1596
+       },
+       {
+        "month": "2017-03",
+        "e": 0,
+        "g": 1463
+       }
+      ],
+      "bills": [
+       {
+        "fuel": "gas",
+        "when": "31 Mar 2017",
+        "kwh": 1463,
+        "amount": "£47.65",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "gas",
+        "when": "28 Feb 2017",
+        "kwh": 1596,
+        "amount": "£50.69",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "gas",
+        "when": "31 Jan 2017",
+        "kwh": 2028,
+        "amount": "£63.40",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "gas",
+        "when": "31 Dec 2016",
+        "kwh": 1810,
+        "amount": "£57.33",
+        "badge": "Estimated"
+       }
+      ]
+     }
+    },
+    {
+     "iso": "2017-04-30",
+     "date": "30 Apr 2017",
+     "kind": "catch_up",
+     "title": "The catch-up",
+     "story": "An actual read on 30 Apr 2017 corrects the estimates: £26.71 credited.",
+     "why": "The estimates were above the meter by £26.71.",
+     "gap": {
+      "believed": "The estimated bills",
+      "truth": "The meter read on 30 Apr 2017",
+      "meant": "£26.71 back to the customer",
+      "tone": "good"
+     },
+     "supplier": [
+      {
+       "k": "Customer since",
+       "v": "30 Apr 2016",
+       "drawn_from": "2016-04-30"
+      },
+      {
+       "k": "Fuels",
+       "v": "Gas",
+       "drawn_from": "2016-04-30"
+      },
+      {
+       "k": "How they pay",
+       "v": "Direct debit",
+       "drawn_from": "2017-04-05"
+      },
+      {
+       "k": "Tariff",
+       "v": "Fixed from 30 Apr 2016",
+       "drawn_from": "2016-04-30"
+      },
+      {
+       "k": "Payment record",
+       "v": "12 of 12 bills paid, 0 returned, 0 missed",
+       "drawn_from": "2017-04-19"
+      },
+      {
+       "k": "Meter reads",
+       "v": "13 bills, 1 on an actual read, last on 30 Apr 2017",
+       "drawn_from": "2017-04-30"
+      },
+      {
+       "k": "Balance on the books",
+       "v": "£53.00 in credit",
+       "drawn_from": "2017-04-30"
+      }
+     ],
+     "decision": "No decision about this household is on record yet.",
+     "truth": [
+      {
+       "k": "Household",
+       "v": "two person, private renter"
+      },
+      {
+       "k": "Money",
+       "v": "Income stress low"
+      },
+      {
+       "k": "Life so far",
+       "v": "Nothing recorded"
+      },
+      {
+       "k": "Smart meter",
+       "v": "No"
+      }
+     ],
+     "portal": {
+      "message": "We have a meter reading and your bill now reflects what you used.",
+      "tariff": "Fixed from 30 Apr 2016",
+      "pays": "Direct debit",
+      "balance": "£53.00 in credit",
+      "usage": [
+       {
+        "month": "2016-05",
+        "e": 0,
+        "g": 488
+       },
+       {
+        "month": "2016-06",
+        "e": 0,
+        "g": 310
+       },
+       {
+        "month": "2016-07",
+        "e": 0,
+        "g": 277
+       },
+       {
+        "month": "2016-08",
+        "e": 0,
+        "g": 272
+       },
+       {
+        "month": "2016-09",
+        "e": 0,
+        "g": 408
+       },
+       {
+        "month": "2016-10",
+        "e": 0,
+        "g": 848
+       },
+       {
+        "month": "2016-11",
+        "e": 0,
+        "g": 1456
+       },
+       {
+        "month": "2016-12",
+        "e": 0,
+        "g": 1810
+       },
+       {
+        "month": "2017-01",
+        "e": 0,
+        "g": 2028
+       },
+       {
+        "month": "2017-02",
+        "e": 0,
+        "g": 1596
+       },
+       {
+        "month": "2017-03",
+        "e": 0,
+        "g": 1463
+       },
+       {
+        "month": "2017-04",
+        "e": 0,
+        "g": 1080
+       }
+      ],
+      "bills": [
+       {
+        "fuel": "gas",
+        "when": "30 Apr 2017",
+        "kwh": 1080,
+        "amount": "£10.38, including a £26.71 credit correcting the estimated bills from 30 Apr 2016 to 31 Mar 2017",
+        "badge": "Actual read"
+       },
+       {
+        "fuel": "gas",
+        "when": "31 Mar 2017",
+        "kwh": 1463,
+        "amount": "£47.65",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "gas",
+        "when": "28 Feb 2017",
+        "kwh": 1596,
+        "amount": "£50.69",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "gas",
+        "when": "31 Jan 2017",
+        "kwh": 2028,
+        "amount": "£63.40",
+        "badge": "Estimated"
+       }
+      ]
+     }
+    }
+   ],
+   "breaches": [],
+   "breach_count": 0
+  },
+  {
+   "id": "mover",
+   "feature": "The mover",
+   "rule": "The longest-supplied household that moves out, is billed to the move on a closing read and settles, and whose meter point opens to a new occupant's account",
+   "filled": true,
+   "glossary": "A home move: the leaving occupant gets a final bill, and whoever moves in next opens a new account on the same meter.",
+   "household": "SYN-2016-368",
+   "fuels": [
+    "electricity",
+    "gas"
+   ],
+   "segment": "resi",
+   "span": "15 Aug 2016 to 22 Feb 2023",
+   "story": "Moves out, is billed to the move, settles, and the meter passes to the next occupant.",
+   "opening": 3,
+   "moments": [
+    {
+     "iso": "2016-08-15",
+     "date": "15 Aug 2016",
+     "kind": "joined",
+     "title": "Switched in",
+     "story": "The household joins Poesys for electricity and gas.",
+     "why": "The supplier knows the address, the meter points and how it will be paid. It knows nothing else yet.",
+     "gap": null,
+     "supplier": [
+      {
+       "k": "Customer since",
+       "v": "15 Aug 2016",
+       "drawn_from": "2016-08-15"
+      },
+      {
+       "k": "Fuels",
+       "v": "Electricity and Gas",
+       "drawn_from": "2016-08-15"
+      },
+      {
+       "k": "How they pay",
+       "v": "Direct debit",
+       "drawn_from": "2016-08-15"
+      },
+      {
+       "k": "Tariff",
+       "v": "Fixed from 15 Aug 2016",
+       "drawn_from": "2016-08-15"
+      },
+      {
+       "k": "Payment record",
+       "v": "0 of 0 bills paid, 0 returned, 0 missed",
+       "drawn_from": "2016-08-15"
+      },
+      {
+       "k": "Meter reads",
+       "v": "0 bills, 0 on an actual read",
+       "drawn_from": "2016-08-15"
+      },
+      {
+       "k": "Balance on the books",
+       "v": "£22.92 in credit",
+       "drawn_from": "2016-08-15"
+      }
+     ],
+     "decision": "No decision about this household is on record yet.",
+     "truth": [
+      {
+       "k": "Household",
+       "v": "two person, private renter"
+      },
+      {
+       "k": "Money",
+       "v": "Income stress low"
+      },
+      {
+       "k": "Life so far",
+       "v": "Nothing recorded"
+      },
+      {
+       "k": "Smart meter",
+       "v": "Yes"
+      }
+     ],
+     "portal": {
+      "message": "Welcome to Poesys. Your electricity and gas supply started on 15 Aug 2016.",
+      "tariff": "Fixed from 15 Aug 2016",
+      "pays": "Direct debit",
+      "balance": "£22.92 in credit",
+      "usage": [],
+      "bills": []
+     }
+    },
+    {
+     "iso": "2023-02-23",
+     "date": "23 Feb 2023",
+     "kind": "moved_out",
+     "title": "Moved out",
+     "story": "The household leaves the address on 23 Feb 2023, and its electricity and gas accounts close that day.",
+     "why": "The move is the household's; the supplier's record shows only the account closing.",
+     "gap": null,
+     "supplier": [
+      {
+       "k": "Customer since",
+       "v": "15 Aug 2016",
+       "drawn_from": "2016-08-15"
+      },
+      {
+       "k": "Fuels",
+       "v": "Electricity and Gas",
+       "drawn_from": "2016-08-15"
+      },
+      {
+       "k": "How they pay",
+       "v": "Direct debit",
+       "drawn_from": "2023-01-26"
+      },
+      {
+       "k": "Tariff",
+       "v": "Standard variable since 1 Sep 2019",
+       "drawn_from": "2019-09-01"
+      },
+      {
+       "k": "Churn risk it held",
+       "v": "31.6% at the 15 Aug 2018 renewal",
+       "drawn_from": "2018-08-15"
+      },
+      {
+       "k": "Payment record",
+       "v": "156 of 156 bills paid, 0 returned, 0 missed",
+       "drawn_from": "2023-02-21"
+      },
+      {
+       "k": "Meter reads",
+       "v": "158 bills, 154 on an actual read, last on 22 Feb 2023",
+       "drawn_from": "2023-02-22"
+      },
+      {
+       "k": "Balance on the books",
+       "v": "£471.12 owed",
+       "drawn_from": "2023-02-22"
+      }
+     ],
+     "decision": "15 Aug 2018: Renewal outcome: RENEWED -- company believed 32% churn risk at decision time",
+     "truth": [
+      {
+       "k": "Household",
+       "v": "two person, private renter"
+      },
+      {
+       "k": "Money",
+       "v": "Income stress low"
+      },
+      {
+       "k": "Life so far",
+       "v": "Nothing recorded"
+      },
+      {
+       "k": "Hidden mood",
+       "v": "CONTENT (resentment score 38.0)"
+      },
+      {
+       "k": "True satisfaction",
+       "v": "65.0% in 2018"
+      },
+      {
+       "k": "True chance of leaving",
+       "v": "23.6% at the 15 Aug 2018 renewal"
+      },
+      {
+       "k": "Smart meter",
+       "v": "Yes"
+      }
+     ],
+     "portal": {
+      "message": "Your account closes on your moving date. Your final bill will follow.",
+      "tariff": "Standard variable since 1 Sep 2019",
+      "pays": "Direct debit",
+      "balance": "£471.12 to pay",
+      "usage": [
+       {
+        "month": "2022-03",
+        "e": 148,
+        "g": 1354
+       },
+       {
+        "month": "2022-04",
+        "e": 154,
+        "g": 1063
+       },
+       {
+        "month": "2022-05",
+        "e": 133,
+        "g": 454
+       },
+       {
+        "month": "2022-06",
+        "e": 149,
+        "g": 239
+       },
+       {
+        "month": "2022-07",
+        "e": 160,
+        "g": 185
+       },
+       {
+        "month": "2022-08",
+        "e": 156,
+        "g": 185
+       },
+       {
+        "month": "2022-09",
+        "e": 139,
+        "g": 426
+       },
+       {
+        "month": "2022-10",
+        "e": 159,
+        "g": 498
+       },
+       {
+        "month": "2022-11",
+        "e": 152,
+        "g": 1089
+       },
+       {
+        "month": "2022-12",
+        "e": 164,
+        "g": 2102
+       },
+       {
+        "month": "2023-01",
+        "e": 163,
+        "g": 1923
+       },
+       {
+        "month": "2023-02",
+        "e": 112,
+        "g": 1164
+       }
+      ],
+      "bills": [
+       {
+        "fuel": "gas",
+        "when": "22 Feb 2023",
+        "kwh": 1164,
+        "amount": "£126.37",
+        "badge": "Actual read"
+       },
+       {
+        "fuel": "electricity",
+        "when": "22 Feb 2023",
+        "kwh": 112,
+        "amount": "£48.64, less its £48.64 Energy Bills Support Scheme credit",
+        "badge": "Actual read"
+       },
+       {
+        "fuel": "gas",
+        "when": "31 Jan 2023",
+        "kwh": 1923,
+        "amount": "£207.27",
+        "badge": "Actual read"
+       },
+       {
+        "fuel": "electricity",
+        "when": "31 Jan 2023",
+        "kwh": 163,
+        "amount": "£70.54, less its £67.00 Energy Bills Support Scheme credit",
+        "badge": "Actual read"
+       }
+      ]
+     }
+    },
+    {
+     "iso": "2023-02-23",
+     "date": "23 Feb 2023",
+     "kind": "new_occupant",
+     "title": "A new occupant",
+     "story": "A new account, OCC-e3e94f81161b, opens on the same electricity meter point.",
+     "why": "The supplier links the two accounts because the new one opens on a meter point it already supplies.",
+     "gap": null,
+     "supplier": [
+      {
+       "k": "Customer since",
+       "v": "15 Aug 2016",
+       "drawn_from": "2016-08-15"
+      },
+      {
+       "k": "Fuels",
+       "v": "Electricity and Gas",
+       "drawn_from": "2016-08-15"
+      },
+      {
+       "k": "How they pay",
+       "v": "Direct debit",
+       "drawn_from": "2023-01-26"
+      },
+      {
+       "k": "Tariff",
+       "v": "Standard variable since 1 Sep 2019",
+       "drawn_from": "2019-09-01"
+      },
+      {
+       "k": "Churn risk it held",
+       "v": "31.6% at the 15 Aug 2018 renewal",
+       "drawn_from": "2018-08-15"
+      },
+      {
+       "k": "Payment record",
+       "v": "156 of 156 bills paid, 0 returned, 0 missed",
+       "drawn_from": "2023-02-21"
+      },
+      {
+       "k": "Meter reads",
+       "v": "158 bills, 154 on an actual read, last on 22 Feb 2023",
+       "drawn_from": "2023-02-22"
+      },
+      {
+       "k": "Balance on the books",
+       "v": "£471.12 owed",
+       "drawn_from": "2023-02-22"
+      }
+     ],
+     "decision": "15 Aug 2018: Renewal outcome: RENEWED -- company believed 32% churn risk at decision time",
+     "truth": [
+      {
+       "k": "Household",
+       "v": "two person, private renter"
+      },
+      {
+       "k": "Money",
+       "v": "Income stress low"
+      },
+      {
+       "k": "Life so far",
+       "v": "Nothing recorded"
+      },
+      {
+       "k": "Hidden mood",
+       "v": "CONTENT (resentment score 38.0)"
+      },
+      {
+       "k": "True satisfaction",
+       "v": "65.0% in 2018"
+      },
+      {
+       "k": "True chance of leaving",
+       "v": "23.6% at the 15 Aug 2018 renewal"
+      },
+      {
+       "k": "Smart meter",
+       "v": "Yes"
+      }
+     ],
+     "portal": {
+      "message": "No message: this household has left.",
+      "tariff": "Standard variable since 1 Sep 2019",
+      "pays": "Direct debit",
+      "balance": "£471.12 to pay",
+      "usage": [
+       {
+        "month": "2022-03",
+        "e": 148,
+        "g": 1354
+       },
+       {
+        "month": "2022-04",
+        "e": 154,
+        "g": 1063
+       },
+       {
+        "month": "2022-05",
+        "e": 133,
+        "g": 454
+       },
+       {
+        "month": "2022-06",
+        "e": 149,
+        "g": 239
+       },
+       {
+        "month": "2022-07",
+        "e": 160,
+        "g": 185
+       },
+       {
+        "month": "2022-08",
+        "e": 156,
+        "g": 185
+       },
+       {
+        "month": "2022-09",
+        "e": 139,
+        "g": 426
+       },
+       {
+        "month": "2022-10",
+        "e": 159,
+        "g": 498
+       },
+       {
+        "month": "2022-11",
+        "e": 152,
+        "g": 1089
+       },
+       {
+        "month": "2022-12",
+        "e": 164,
+        "g": 2102
+       },
+       {
+        "month": "2023-01",
+        "e": 163,
+        "g": 1923
+       },
+       {
+        "month": "2023-02",
+        "e": 112,
+        "g": 1164
+       }
+      ],
+      "bills": [
+       {
+        "fuel": "gas",
+        "when": "22 Feb 2023",
+        "kwh": 1164,
+        "amount": "£126.37",
+        "badge": "Actual read"
+       },
+       {
+        "fuel": "electricity",
+        "when": "22 Feb 2023",
+        "kwh": 112,
+        "amount": "£48.64, less its £48.64 Energy Bills Support Scheme credit",
+        "badge": "Actual read"
+       },
+       {
+        "fuel": "gas",
+        "when": "31 Jan 2023",
+        "kwh": 1923,
+        "amount": "£207.27",
+        "badge": "Actual read"
+       },
+       {
+        "fuel": "electricity",
+        "when": "31 Jan 2023",
+        "kwh": 163,
+        "amount": "£70.54, less its £67.00 Energy Bills Support Scheme credit",
+        "badge": "Actual read"
+       }
+      ]
+     }
+    },
+    {
+     "iso": "2023-02-25",
+     "date": "25 Feb 2023",
+     "kind": "final_bill",
+     "title": "The final bill",
+     "story": "The final bills: electricity £48.64 for 112 kWh to 22 Feb 2023 (closing read actual), less its £48.64 Energy Bills Support Scheme credit; gas £126.37 for 1,164 kWh to 22 Feb 2023 (closing read actual).",
+     "why": "The account closes on the move date; the bill covers use up to it.",
+     "gap": null,
+     "supplier": [
+      {
+       "k": "Customer since",
+       "v": "15 Aug 2016",
+       "drawn_from": "2016-08-15"
+      },
+      {
+       "k": "Fuels",
+       "v": "Electricity and Gas",
+       "drawn_from": "2016-08-15"
+      },
+      {
+       "k": "How they pay",
+       "v": "Direct debit",
+       "drawn_from": "2023-01-26"
+      },
+      {
+       "k": "Tariff",
+       "v": "Standard variable since 1 Sep 2019",
+       "drawn_from": "2019-09-01"
+      },
+      {
+       "k": "Churn risk it held",
+       "v": "31.6% at the 15 Aug 2018 renewal",
+       "drawn_from": "2018-08-15"
+      },
+      {
+       "k": "Payment record",
+       "v": "156 of 156 bills paid, 0 returned, 0 missed",
+       "drawn_from": "2023-02-21"
+      },
+      {
+       "k": "Meter reads",
+       "v": "158 bills, 154 on an actual read, last on 22 Feb 2023",
+       "drawn_from": "2023-02-22"
+      },
+      {
+       "k": "Balance on the books",
+       "v": "£471.12 owed",
+       "drawn_from": "2023-02-22"
+      }
+     ],
+     "decision": "15 Aug 2018: Renewal outcome: RENEWED -- company believed 32% churn risk at decision time",
+     "truth": [
+      {
+       "k": "Household",
+       "v": "two person, private renter"
+      },
+      {
+       "k": "Money",
+       "v": "Income stress low"
+      },
+      {
+       "k": "Life so far",
+       "v": "Nothing recorded"
+      },
+      {
+       "k": "Hidden mood",
+       "v": "CONTENT (resentment score 38.0)"
+      },
+      {
+       "k": "True satisfaction",
+       "v": "65.0% in 2018"
+      },
+      {
+       "k": "True chance of leaving",
+       "v": "23.6% at the 15 Aug 2018 renewal"
+      },
+      {
+       "k": "Smart meter",
+       "v": "Yes"
+      }
+     ],
+     "portal": {
+      "message": "Your final bill is ready: electricity £48.64 and gas £126.37.",
+      "tariff": "Standard variable since 1 Sep 2019",
+      "pays": "Direct debit",
+      "balance": "£471.12 to pay",
+      "usage": [
+       {
+        "month": "2022-03",
+        "e": 148,
+        "g": 1354
+       },
+       {
+        "month": "2022-04",
+        "e": 154,
+        "g": 1063
+       },
+       {
+        "month": "2022-05",
+        "e": 133,
+        "g": 454
+       },
+       {
+        "month": "2022-06",
+        "e": 149,
+        "g": 239
+       },
+       {
+        "month": "2022-07",
+        "e": 160,
+        "g": 185
+       },
+       {
+        "month": "2022-08",
+        "e": 156,
+        "g": 185
+       },
+       {
+        "month": "2022-09",
+        "e": 139,
+        "g": 426
+       },
+       {
+        "month": "2022-10",
+        "e": 159,
+        "g": 498
+       },
+       {
+        "month": "2022-11",
+        "e": 152,
+        "g": 1089
+       },
+       {
+        "month": "2022-12",
+        "e": 164,
+        "g": 2102
+       },
+       {
+        "month": "2023-01",
+        "e": 163,
+        "g": 1923
+       },
+       {
+        "month": "2023-02",
+        "e": 112,
+        "g": 1164
+       }
+      ],
+      "bills": [
+       {
+        "fuel": "gas",
+        "when": "22 Feb 2023",
+        "kwh": 1164,
+        "amount": "£126.37",
+        "badge": "Actual read"
+       },
+       {
+        "fuel": "electricity",
+        "when": "22 Feb 2023",
+        "kwh": 112,
+        "amount": "£48.64, less its £48.64 Energy Bills Support Scheme credit",
+        "badge": "Actual read"
+       },
+       {
+        "fuel": "gas",
+        "when": "31 Jan 2023",
+        "kwh": 1923,
+        "amount": "£207.27",
+        "badge": "Actual read"
+       },
+       {
+        "fuel": "electricity",
+        "when": "31 Jan 2023",
+        "kwh": 163,
+        "amount": "£70.54, less its £67.00 Energy Bills Support Scheme credit",
+        "badge": "Actual read"
+       }
+      ]
+     }
+    },
+    {
+     "iso": "2023-03-13",
+     "date": "13 Mar 2023",
+     "kind": "settled",
+     "title": "Account settled",
+     "story": "The last payment clears the electricity and gas accounts: nothing owed and no credit left.",
+     "why": "The closing balance was collected, not written off.",
+     "gap": null,
+     "supplier": [
+      {
+       "k": "Customer since",
+       "v": "15 Aug 2016",
+       "drawn_from": "2016-08-15"
+      },
+      {
+       "k": "Fuels",
+       "v": "Electricity and Gas",
+       "drawn_from": "2016-08-15"
+      },
+      {
+       "k": "How they pay",
+       "v": "Direct debit",
+       "drawn_from": "2023-03-13"
+      },
+      {
+       "k": "Tariff",
+       "v": "Standard variable since 1 Sep 2019",
+       "drawn_from": "2019-09-01"
+      },
+      {
+       "k": "Churn risk it held",
+       "v": "31.6% at the 15 Aug 2018 renewal",
+       "drawn_from": "2018-08-15"
+      },
+      {
+       "k": "Payment record",
+       "v": "157 of 157 bills paid, 0 returned, 0 missed",
+       "drawn_from": "2023-03-12"
+      },
+      {
+       "k": "Meter reads",
+       "v": "158 bills, 154 on an actual read, last on 22 Feb 2023",
+       "drawn_from": "2023-02-22"
+      },
+      {
+       "k": "Balance on the books",
+       "v": "Nothing owed",
+       "drawn_from": "2023-03-13"
+      }
+     ],
+     "decision": "15 Aug 2018: Renewal outcome: RENEWED -- company believed 32% churn risk at decision time",
+     "truth": [
+      {
+       "k": "Household",
+       "v": "two person, private renter"
+      },
+      {
+       "k": "Money",
+       "v": "Income stress low"
+      },
+      {
+       "k": "Life so far",
+       "v": "Nothing recorded"
+      },
+      {
+       "k": "Hidden mood",
+       "v": "CONTENT (resentment score 38.0)"
+      },
+      {
+       "k": "True satisfaction",
+       "v": "65.0% in 2018"
+      },
+      {
+       "k": "True chance of leaving",
+       "v": "23.6% at the 15 Aug 2018 renewal"
+      },
+      {
+       "k": "Smart meter",
+       "v": "Yes"
+      }
+     ],
+     "portal": {
+      "message": "Your account is closed and fully paid. Thank you.",
+      "tariff": "Standard variable since 1 Sep 2019",
+      "pays": "Direct debit",
+      "balance": "Nothing owed",
+      "usage": [
+       {
+        "month": "2022-03",
+        "e": 148,
+        "g": 1354
+       },
+       {
+        "month": "2022-04",
+        "e": 154,
+        "g": 1063
+       },
+       {
+        "month": "2022-05",
+        "e": 133,
+        "g": 454
+       },
+       {
+        "month": "2022-06",
+        "e": 149,
+        "g": 239
+       },
+       {
+        "month": "2022-07",
+        "e": 160,
+        "g": 185
+       },
+       {
+        "month": "2022-08",
+        "e": 156,
+        "g": 185
+       },
+       {
+        "month": "2022-09",
+        "e": 139,
+        "g": 426
+       },
+       {
+        "month": "2022-10",
+        "e": 159,
+        "g": 498
+       },
+       {
+        "month": "2022-11",
+        "e": 152,
+        "g": 1089
+       },
+       {
+        "month": "2022-12",
+        "e": 164,
+        "g": 2102
+       },
+       {
+        "month": "2023-01",
+        "e": 163,
+        "g": 1923
+       },
+       {
+        "month": "2023-02",
+        "e": 112,
+        "g": 1164
+       }
+      ],
+      "bills": [
+       {
+        "fuel": "gas",
+        "when": "22 Feb 2023",
+        "kwh": 1164,
+        "amount": "£126.37",
+        "badge": "Actual read"
+       },
+       {
+        "fuel": "electricity",
+        "when": "22 Feb 2023",
+        "kwh": 112,
+        "amount": "£48.64, less its £48.64 Energy Bills Support Scheme credit",
+        "badge": "Actual read"
+       },
+       {
+        "fuel": "gas",
+        "when": "31 Jan 2023",
+        "kwh": 1923,
+        "amount": "£207.27",
+        "badge": "Actual read"
+       },
+       {
+        "fuel": "electricity",
+        "when": "31 Jan 2023",
+        "kwh": 163,
+        "amount": "£70.54, less its £67.00 Energy Bills Support Scheme credit",
+        "badge": "Actual read"
+       }
+      ]
+     }
+    }
+   ],
+   "breaches": [],
+   "breach_count": 0
+  },
+  {
+   "id": "debt",
+   "feature": "The debt journey",
+   "rule": "The arrears journey that goes deepest: missed payment, notices, then repaid, written off or passed to an agency",
+   "filled": true,
+   "glossary": "The debt journey: a bill goes unpaid, then reminders and a payment plan follow, and it ends repaid, written off or with a collection agency.",
+   "household": "PROS-2016-0059",
+   "fuels": [
+    "electricity",
+    "gas"
+   ],
+   "segment": "resi",
+   "span": "28 Feb 2016 to 10 Jan 2019",
+   "story": "From a missed payment to the end of the debt.",
+   "opening": 4,
+   "moments": [
+    {
+     "iso": "2019-02-11",
+     "date": "11 Feb 2019",
+     "kind": "debt",
+     "title": "Missed a payment",
+     "story": "A bill is unpaid past its due date -- collections journey opened -- £24.30 overdue",
+     "why": "No life event is on record before this; the record gives no reason.",
+     "gap": null,
+     "supplier": [
+      {
+       "k": "Customer since",
+       "v": "28 Feb 2016",
+       "drawn_from": "2016-02-28"
+      },
+      {
+       "k": "Fuels",
+       "v": "Electricity and Gas",
+       "drawn_from": "2016-02-28"
+      },
+      {
+       "k": "How they pay",
+       "v": "Direct debit",
+       "drawn_from": "2019-01-28"
+      },
+      {
+       "k": "Tariff",
+       "v": "Standard variable since 1 Mar 2017",
+       "drawn_from": "2017-03-01"
+      },
+      {
+       "k": "Payment record",
+       "v": "71 of 72 bills paid, 0 returned, 1 missed",
+       "drawn_from": "2019-01-29"
+      },
+      {
+       "k": "Meter reads",
+       "v": "72 bills, 10 on an actual read, last on 31 May 2018",
+       "drawn_from": "2019-01-10"
+      },
+      {
+       "k": "Balance on the books",
+       "v": "£24.30 owed",
+       "drawn_from": "2019-01-28"
+      },
+      {
+       "k": "Debt stage",
+       "v": "A bill is unpaid past its due date -- collections journey opened -- GBP24.30 overdue",
+       "drawn_from": "2019-02-11"
+      }
+     ],
+     "decision": "No decision about this household is on record yet.",
+     "truth": [
+      {
+       "k": "Household",
+       "v": "one person, social renter"
+      },
+      {
+       "k": "Money",
+       "v": "Income stress low"
+      },
+      {
+       "k": "Life so far",
+       "v": "Nothing recorded"
+      },
+      {
+       "k": "Smart meter",
+       "v": "No"
+      }
+     ],
+     "portal": {
+      "message": "Your account is overdue. Please pay or call us.",
+      "tariff": "Standard variable since 1 Mar 2017",
+      "pays": "Direct debit",
+      "balance": "£24.30 to pay",
+      "usage": [
+       {
+        "month": "2018-02",
+        "e": 316,
+        "g": 789
+       },
+       {
+        "month": "2018-03",
+        "e": 286,
+        "g": 875
+       },
+       {
+        "month": "2018-04",
+        "e": 299,
+        "g": 483
+       },
+       {
+        "month": "2018-05",
+        "e": 308,
+        "g": 266
+       },
+       {
+        "month": "2018-06",
+        "e": 249,
+        "g": 160
+       },
+       {
+        "month": "2018-07",
+        "e": 251,
+        "g": 143
+       },
+       {
+        "month": "2018-08",
+        "e": 258,
+        "g": 140
+       },
+       {
+        "month": "2018-09",
+        "e": 270,
+        "g": 210
+       },
+       {
+        "month": "2018-10",
+        "e": 303,
+        "g": 438
+       },
+       {
+        "month": "2018-11",
+        "e": 358,
+        "g": 751
+       },
+       {
+        "month": "2018-12",
+        "e": 379,
+        "g": 934
+       },
+       {
+        "month": "2019-01",
+        "e": 129,
+        "g": 337
+       }
+      ],
+      "bills": [
+       {
+        "fuel": "gas",
+        "when": "10 Jan 2019",
+        "kwh": 337,
+        "amount": "£15.17",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "electricity",
+        "when": "10 Jan 2019",
+        "kwh": 129,
+        "amount": "£23.59",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "gas",
+        "when": "31 Dec 2018",
+        "kwh": 934,
+        "amount": "£47.22",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "electricity",
+        "when": "31 Dec 2018",
+        "kwh": 379,
+        "amount": "£68.72",
+        "badge": "Estimated"
+       }
+      ]
+     }
+    },
+    {
+     "iso": "2019-02-17",
+     "date": "17 Feb 2019",
+     "kind": "debt",
+     "title": "Reminder",
+     "story": "Reminder sent -- £24.30 overdue",
+     "why": "No life event is on record before this; the record gives no reason.",
+     "gap": null,
+     "supplier": [
+      {
+       "k": "Customer since",
+       "v": "28 Feb 2016",
+       "drawn_from": "2016-02-28"
+      },
+      {
+       "k": "Fuels",
+       "v": "Electricity and Gas",
+       "drawn_from": "2016-02-28"
+      },
+      {
+       "k": "How they pay",
+       "v": "Direct debit",
+       "drawn_from": "2019-01-28"
+      },
+      {
+       "k": "Tariff",
+       "v": "Standard variable since 1 Mar 2017",
+       "drawn_from": "2017-03-01"
+      },
+      {
+       "k": "Payment record",
+       "v": "71 of 72 bills paid, 0 returned, 1 missed",
+       "drawn_from": "2019-01-29"
+      },
+      {
+       "k": "Meter reads",
+       "v": "72 bills, 10 on an actual read, last on 31 May 2018",
+       "drawn_from": "2019-01-10"
+      },
+      {
+       "k": "Balance on the books",
+       "v": "£24.30 owed",
+       "drawn_from": "2019-01-28"
+      },
+      {
+       "k": "Debt stage",
+       "v": "Reminder sent -- GBP24.30 overdue",
+       "drawn_from": "2019-02-17"
+      }
+     ],
+     "decision": "No decision about this household is on record yet.",
+     "truth": [
+      {
+       "k": "Household",
+       "v": "one person, social renter"
+      },
+      {
+       "k": "Money",
+       "v": "Income stress low"
+      },
+      {
+       "k": "Life so far",
+       "v": "Nothing recorded"
+      },
+      {
+       "k": "Smart meter",
+       "v": "No"
+      }
+     ],
+     "portal": {
+      "message": "Your account is overdue. Please pay or call us.",
+      "tariff": "Standard variable since 1 Mar 2017",
+      "pays": "Direct debit",
+      "balance": "£24.30 to pay",
+      "usage": [
+       {
+        "month": "2018-02",
+        "e": 316,
+        "g": 789
+       },
+       {
+        "month": "2018-03",
+        "e": 286,
+        "g": 875
+       },
+       {
+        "month": "2018-04",
+        "e": 299,
+        "g": 483
+       },
+       {
+        "month": "2018-05",
+        "e": 308,
+        "g": 266
+       },
+       {
+        "month": "2018-06",
+        "e": 249,
+        "g": 160
+       },
+       {
+        "month": "2018-07",
+        "e": 251,
+        "g": 143
+       },
+       {
+        "month": "2018-08",
+        "e": 258,
+        "g": 140
+       },
+       {
+        "month": "2018-09",
+        "e": 270,
+        "g": 210
+       },
+       {
+        "month": "2018-10",
+        "e": 303,
+        "g": 438
+       },
+       {
+        "month": "2018-11",
+        "e": 358,
+        "g": 751
+       },
+       {
+        "month": "2018-12",
+        "e": 379,
+        "g": 934
+       },
+       {
+        "month": "2019-01",
+        "e": 129,
+        "g": 337
+       }
+      ],
+      "bills": [
+       {
+        "fuel": "gas",
+        "when": "10 Jan 2019",
+        "kwh": 337,
+        "amount": "£15.17",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "electricity",
+        "when": "10 Jan 2019",
+        "kwh": 129,
+        "amount": "£23.59",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "gas",
+        "when": "31 Dec 2018",
+        "kwh": 934,
+        "amount": "£47.22",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "electricity",
+        "when": "31 Dec 2018",
+        "kwh": 379,
+        "amount": "£68.72",
+        "badge": "Estimated"
+       }
+      ]
+     }
+    },
+    {
+     "iso": "2019-02-24",
+     "date": "24 Feb 2019",
+     "kind": "debt",
+     "title": "Second reminder",
+     "story": "Second reminder sent -- £24.30 overdue",
+     "why": "No life event is on record before this; the record gives no reason.",
+     "gap": null,
+     "supplier": [
+      {
+       "k": "Customer since",
+       "v": "28 Feb 2016",
+       "drawn_from": "2016-02-28"
+      },
+      {
+       "k": "Fuels",
+       "v": "Electricity and Gas",
+       "drawn_from": "2016-02-28"
+      },
+      {
+       "k": "How they pay",
+       "v": "Direct debit",
+       "drawn_from": "2019-01-28"
+      },
+      {
+       "k": "Tariff",
+       "v": "Standard variable since 1 Mar 2017",
+       "drawn_from": "2017-03-01"
+      },
+      {
+       "k": "Payment record",
+       "v": "71 of 72 bills paid, 0 returned, 1 missed",
+       "drawn_from": "2019-01-29"
+      },
+      {
+       "k": "Meter reads",
+       "v": "72 bills, 10 on an actual read, last on 31 May 2018",
+       "drawn_from": "2019-01-10"
+      },
+      {
+       "k": "Balance on the books",
+       "v": "£24.30 owed",
+       "drawn_from": "2019-01-28"
+      },
+      {
+       "k": "Debt stage",
+       "v": "Second reminder sent -- GBP24.30 overdue",
+       "drawn_from": "2019-02-24"
+      }
+     ],
+     "decision": "No decision about this household is on record yet.",
+     "truth": [
+      {
+       "k": "Household",
+       "v": "one person, social renter"
+      },
+      {
+       "k": "Money",
+       "v": "Income stress low"
+      },
+      {
+       "k": "Life so far",
+       "v": "Nothing recorded"
+      },
+      {
+       "k": "Smart meter",
+       "v": "No"
+      }
+     ],
+     "portal": {
+      "message": "Your account is still overdue. Please pay or call us.",
+      "tariff": "Standard variable since 1 Mar 2017",
+      "pays": "Direct debit",
+      "balance": "£24.30 to pay",
+      "usage": [
+       {
+        "month": "2018-02",
+        "e": 316,
+        "g": 789
+       },
+       {
+        "month": "2018-03",
+        "e": 286,
+        "g": 875
+       },
+       {
+        "month": "2018-04",
+        "e": 299,
+        "g": 483
+       },
+       {
+        "month": "2018-05",
+        "e": 308,
+        "g": 266
+       },
+       {
+        "month": "2018-06",
+        "e": 249,
+        "g": 160
+       },
+       {
+        "month": "2018-07",
+        "e": 251,
+        "g": 143
+       },
+       {
+        "month": "2018-08",
+        "e": 258,
+        "g": 140
+       },
+       {
+        "month": "2018-09",
+        "e": 270,
+        "g": 210
+       },
+       {
+        "month": "2018-10",
+        "e": 303,
+        "g": 438
+       },
+       {
+        "month": "2018-11",
+        "e": 358,
+        "g": 751
+       },
+       {
+        "month": "2018-12",
+        "e": 379,
+        "g": 934
+       },
+       {
+        "month": "2019-01",
+        "e": 129,
+        "g": 337
+       }
+      ],
+      "bills": [
+       {
+        "fuel": "gas",
+        "when": "10 Jan 2019",
+        "kwh": 337,
+        "amount": "£15.17",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "electricity",
+        "when": "10 Jan 2019",
+        "kwh": 129,
+        "amount": "£23.59",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "gas",
+        "when": "31 Dec 2018",
+        "kwh": 934,
+        "amount": "£47.22",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "electricity",
+        "when": "31 Dec 2018",
+        "kwh": 379,
+        "amount": "£68.72",
+        "badge": "Estimated"
+       }
+      ]
+     }
+    },
+    {
+     "iso": "2019-03-10",
+     "date": "10 Mar 2019",
+     "kind": "debt",
+     "title": "Payment plan offered",
+     "story": "Payment plan offered (SLC 27.8) -- £24.30 overdue",
+     "why": "No life event is on record before this; the record gives no reason.",
+     "gap": null,
+     "supplier": [
+      {
+       "k": "Customer since",
+       "v": "28 Feb 2016",
+       "drawn_from": "2016-02-28"
+      },
+      {
+       "k": "Fuels",
+       "v": "Electricity and Gas",
+       "drawn_from": "2016-02-28"
+      },
+      {
+       "k": "How they pay",
+       "v": "Direct debit",
+       "drawn_from": "2019-01-28"
+      },
+      {
+       "k": "Tariff",
+       "v": "Standard variable since 1 Mar 2017",
+       "drawn_from": "2017-03-01"
+      },
+      {
+       "k": "Payment record",
+       "v": "71 of 72 bills paid, 0 returned, 1 missed",
+       "drawn_from": "2019-01-29"
+      },
+      {
+       "k": "Meter reads",
+       "v": "72 bills, 10 on an actual read, last on 31 May 2018",
+       "drawn_from": "2019-01-10"
+      },
+      {
+       "k": "Balance on the books",
+       "v": "£24.30 owed",
+       "drawn_from": "2019-01-28"
+      },
+      {
+       "k": "Debt stage",
+       "v": "Affordable arrangement put to the household -- GBP24.30 overdue; the household's answer is not known to the company: no published rate of plan take-up among domestic debtors offered one: no published source counts offers, and Ofgem's quarter-end stocks of accounts in arrears and in debt do not bound it (docs/market_research/domestic_repayment_plan_take_up_and_keep_rates.md)",
+       "drawn_from": "2019-03-10"
+      }
+     ],
+     "decision": "10 Mar 2019: Payment plan offered (SLC 27.8) -- £24.30 overdue",
+     "truth": [
+      {
+       "k": "Household",
+       "v": "one person, social renter"
+      },
+      {
+       "k": "Money",
+       "v": "Income stress low"
+      },
+      {
+       "k": "Life so far",
+       "v": "Nothing recorded"
+      },
+      {
+       "k": "Smart meter",
+       "v": "No"
+      }
+     ],
+     "portal": {
+      "message": "We can set up a payment plan you can afford.",
+      "tariff": "Standard variable since 1 Mar 2017",
+      "pays": "Direct debit",
+      "balance": "£24.30 to pay",
+      "usage": [
+       {
+        "month": "2018-02",
+        "e": 316,
+        "g": 789
+       },
+       {
+        "month": "2018-03",
+        "e": 286,
+        "g": 875
+       },
+       {
+        "month": "2018-04",
+        "e": 299,
+        "g": 483
+       },
+       {
+        "month": "2018-05",
+        "e": 308,
+        "g": 266
+       },
+       {
+        "month": "2018-06",
+        "e": 249,
+        "g": 160
+       },
+       {
+        "month": "2018-07",
+        "e": 251,
+        "g": 143
+       },
+       {
+        "month": "2018-08",
+        "e": 258,
+        "g": 140
+       },
+       {
+        "month": "2018-09",
+        "e": 270,
+        "g": 210
+       },
+       {
+        "month": "2018-10",
+        "e": 303,
+        "g": 438
+       },
+       {
+        "month": "2018-11",
+        "e": 358,
+        "g": 751
+       },
+       {
+        "month": "2018-12",
+        "e": 379,
+        "g": 934
+       },
+       {
+        "month": "2019-01",
+        "e": 129,
+        "g": 337
+       }
+      ],
+      "bills": [
+       {
+        "fuel": "gas",
+        "when": "10 Jan 2019",
+        "kwh": 337,
+        "amount": "£15.17",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "electricity",
+        "when": "10 Jan 2019",
+        "kwh": 129,
+        "amount": "£23.59",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "gas",
+        "when": "31 Dec 2018",
+        "kwh": 934,
+        "amount": "£47.22",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "electricity",
+        "when": "31 Dec 2018",
+        "kwh": 379,
+        "amount": "£68.72",
+        "badge": "Estimated"
+       }
+      ]
+     }
+    },
+    {
+     "iso": "2020-01-13",
+     "date": "13 Jan 2020",
+     "kind": "debt",
+     "title": "Written off",
+     "story": "Written off: the closed account's balance, a year after its final bill -- £24.30",
+     "why": "No life event is on record before this; the record gives no reason.",
+     "gap": null,
+     "supplier": [
+      {
+       "k": "Customer since",
+       "v": "28 Feb 2016",
+       "drawn_from": "2016-02-28"
+      },
+      {
+       "k": "Fuels",
+       "v": "Electricity and Gas",
+       "drawn_from": "2016-02-28"
+      },
+      {
+       "k": "How they pay",
+       "v": "Direct debit",
+       "drawn_from": "2019-01-28"
+      },
+      {
+       "k": "Tariff",
+       "v": "Standard variable since 1 Mar 2017",
+       "drawn_from": "2017-03-01"
+      },
+      {
+       "k": "Payment record",
+       "v": "71 of 72 bills paid, 0 returned, 1 missed",
+       "drawn_from": "2019-01-29"
+      },
+      {
+       "k": "Meter reads",
+       "v": "72 bills, 10 on an actual read, last on 31 May 2018",
+       "drawn_from": "2019-01-10"
+      },
+      {
+       "k": "Balance on the books",
+       "v": "Nothing owed",
+       "drawn_from": "2020-01-13"
+      },
+      {
+       "k": "Debt stage",
+       "v": "Written off: the closed account's balance, a year after its final bill -- GBP24.30",
+       "drawn_from": "2020-01-13"
+      }
+     ],
+     "decision": "13 Jan 2020: Written off: the closed account's balance, a year after its final bill -- £24.30",
+     "truth": [
+      {
+       "k": "Household",
+       "v": "one person, social renter"
+      },
+      {
+       "k": "Money",
+       "v": "Income stress low"
+      },
+      {
+       "k": "Life so far",
+       "v": "Nothing recorded"
+      },
+      {
+       "k": "Smart meter",
+       "v": "No"
+      }
+     ],
+     "portal": {
+      "message": "We have written off the old debt on your account.",
+      "tariff": "Standard variable since 1 Mar 2017",
+      "pays": "Direct debit",
+      "balance": "Nothing owed",
+      "usage": [
+       {
+        "month": "2018-02",
+        "e": 316,
+        "g": 789
+       },
+       {
+        "month": "2018-03",
+        "e": 286,
+        "g": 875
+       },
+       {
+        "month": "2018-04",
+        "e": 299,
+        "g": 483
+       },
+       {
+        "month": "2018-05",
+        "e": 308,
+        "g": 266
+       },
+       {
+        "month": "2018-06",
+        "e": 249,
+        "g": 160
+       },
+       {
+        "month": "2018-07",
+        "e": 251,
+        "g": 143
+       },
+       {
+        "month": "2018-08",
+        "e": 258,
+        "g": 140
+       },
+       {
+        "month": "2018-09",
+        "e": 270,
+        "g": 210
+       },
+       {
+        "month": "2018-10",
+        "e": 303,
+        "g": 438
+       },
+       {
+        "month": "2018-11",
+        "e": 358,
+        "g": 751
+       },
+       {
+        "month": "2018-12",
+        "e": 379,
+        "g": 934
+       },
+       {
+        "month": "2019-01",
+        "e": 129,
+        "g": 337
+       }
+      ],
+      "bills": [
+       {
+        "fuel": "gas",
+        "when": "10 Jan 2019",
+        "kwh": 337,
+        "amount": "£15.17",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "electricity",
+        "when": "10 Jan 2019",
+        "kwh": 129,
+        "amount": "£23.59",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "gas",
+        "when": "31 Dec 2018",
+        "kwh": 934,
+        "amount": "£47.22",
+        "badge": "Estimated"
+       },
+       {
+        "fuel": "electricity",
+        "when": "31 Dec 2018",
+        "kwh": 379,
+        "amount": "£68.72",
+        "badge": "Estimated"
+       }
+      ]
+     }
+    }
+   ],
+   "breaches": [],
+   "breach_count": 0
+  },
+  {
+   "id": "ev",
+   "feature": "The EV home",
+   "rule": "The household whose electric car moved its use the most, with the supplier's inference set against it",
+   "filled": false,
+   "glossary": "An EV home: an electric car arrives, and the supplier sees it only as more electricity on the meter.",
+   "matched": 2,
+   "failed_checks": {
+    "its electricity over the year after the car did not rise by the 1,750-3,300 kWh an EV adds": 1,
+    "the car's effect its record states is not the 1,750-3,300 kWh a year an EV adds": 1,
+    "it lacks a full year of electricity use either side of the car": 1
+   },
+   "reason": "No household in this run passes this example's checks yet. 2 households match the rule, and each fails at least one check an energy reader would apply: its electricity over the year after the car did not rise by the 1,750-3,300 kWh an EV adds (1 of 2); the car's effect its record states is not the 1,750-3,300 kWh a year an EV adds (1 of 2); it lacks a full year of electricity use either side of the car (1 of 2)."
+  },
+  {
+   "id": "storage_heating",
+   "feature": "Storage heating",
+   "rule": "The two-rate (profile class 2) home whose actual reads put the most of its use on the night register, where storage heaters charge",
+   "filled": true,
+   "glossary": "Storage heating: heaters that charge overnight on a two-rate meter (such as Economy 7), whose night units are billed cheaper.",
    "household": "PROS-2016-0347",
    "fuels": [
     "electricity"
    ],
    "segment": "resi",
    "span": "12 Nov 2016 to 7 Jun 2025",
-   "story": "A long run of estimated bills, ended by a meter read.",
-   "opening": 2,
+   "story": "Heaters that charge overnight: most of the use lands on the cheaper night register.",
+   "opening": 1,
    "moments": [
     {
      "iso": "2016-11-12",
@@ -861,411 +3000,55 @@
      }
     },
     {
-     "iso": "2018-07-31",
-     "date": "31 Jul 2018",
-     "kind": "estimate_run",
-     "title": "Estimated, again",
-     "story": "11 electricity bills in a row were estimated.",
-     "why": "The meter was not read; the bills are the supplier's estimate of use, not the use.",
-     "gap": {
-      "believed": "9,220 kWh across the estimated bills",
-      "truth": "The electricity meter had not been read since 31 Aug 2017",
-      "meant": "The difference lands on the next actual read",
-      "tone": "neutral"
-     },
-     "supplier": [
-      {
-       "k": "Customer since",
-       "v": "12 Nov 2016",
-       "drawn_from": "2016-11-12"
-      },
-      {
-       "k": "Fuels",
-       "v": "Electricity",
-       "drawn_from": "2016-11-12"
-      },
-      {
-       "k": "How they pay",
-       "v": "Direct debit",
-       "drawn_from": "2018-07-16"
-      },
-      {
-       "k": "Tariff",
-       "v": "Standard variable since 12 Nov 2016",
-       "drawn_from": "2016-11-12"
-      },
-      {
-       "k": "Payment record",
-       "v": "20 of 20 bills paid, 0 returned, 0 missed",
-       "drawn_from": "2018-07-24"
-      },
-      {
-       "k": "Meter reads",
-       "v": "21 bills, 1 on an actual read, last on 31 Aug 2017",
-       "drawn_from": "2018-07-31"
-      },
-      {
-       "k": "Balance on the books",
-       "v": "£200.13 owed",
-       "drawn_from": "2018-07-31"
-      }
-     ],
-     "decision": "No decision about this household is on record yet.",
-     "truth": [
-      {
-       "k": "Household",
-       "v": "two person, social renter"
-      },
-      {
-       "k": "Money",
-       "v": "Income stress low"
-      },
-      {
-       "k": "Life so far",
-       "v": "Nothing recorded"
-      },
-      {
-       "k": "Smart meter",
-       "v": "No"
-      }
-     ],
-     "portal": {
-      "message": "Your electricity bill is estimated. Send us a reading to make it accurate.",
-      "tariff": "Standard variable since 12 Nov 2016",
-      "pays": "Direct debit",
-      "balance": "£200.13 to pay",
-      "usage": [
-       {
-        "month": "2017-08",
-        "e": 292,
-        "g": 0
-       },
-       {
-        "month": "2017-09",
-        "e": 561,
-        "g": 0
-       },
-       {
-        "month": "2017-10",
-        "e": 672,
-        "g": 0
-       },
-       {
-        "month": "2017-11",
-        "e": 1147,
-        "g": 0
-       },
-       {
-        "month": "2017-12",
-        "e": 1185,
-        "g": 0
-       },
-       {
-        "month": "2018-01",
-        "e": 1185,
-        "g": 0
-       },
-       {
-        "month": "2018-02",
-        "e": 1082,
-        "g": 0
-       },
-       {
-        "month": "2018-03",
-        "e": 1132,
-        "g": 0
-       },
-       {
-        "month": "2018-04",
-        "e": 749,
-        "g": 0
-       },
-       {
-        "month": "2018-05",
-        "e": 593,
-        "g": 0
-       },
-       {
-        "month": "2018-06",
-        "e": 464,
-        "g": 0
-       },
-       {
-        "month": "2018-07",
-        "e": 450,
-        "g": 0
-       }
-      ],
-      "bills": [
-       {
-        "fuel": "electricity",
-        "when": "31 Jul 2018",
-        "kwh": 450,
-        "amount": "£69.37, charged as Day 167.3 kWh at 19.97p and Night 283.0 kWh at 9.39p before VAT",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "electricity",
-        "when": "30 Jun 2018",
-        "kwh": 464,
-        "amount": "£70.04, charged as Day 163.3 kWh at 19.96p and Night 300.6 kWh at 9.38p before VAT",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "electricity",
-        "when": "31 May 2018",
-        "kwh": 593,
-        "amount": "£84.65, charged as Day 178.7 kWh at 19.97p and Night 414.0 kWh at 9.38p before VAT",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "electricity",
-        "when": "30 Apr 2018",
-        "kwh": 749,
-        "amount": "£100.99, charged as Day 189.1 kWh at 19.96p and Night 559.8 kWh at 9.38p before VAT",
-        "badge": "Estimated"
-       }
-      ]
-     }
-    },
-    {
-     "iso": "2018-08-31",
-     "date": "31 Aug 2018",
-     "kind": "catch_up",
-     "title": "The catch-up",
-     "story": "An actual read on 31 Aug 2018 corrects the estimates: £70.55 added.",
-     "why": "The estimates were below the meter by £70.55.",
-     "gap": {
-      "believed": "The estimated bills",
-      "truth": "The meter read on 31 Aug 2018",
-      "meant": "£70.55 owed in one bill",
-      "tone": "bad"
-     },
-     "supplier": [
-      {
-       "k": "Customer since",
-       "v": "12 Nov 2016",
-       "drawn_from": "2016-11-12"
-      },
-      {
-       "k": "Fuels",
-       "v": "Electricity",
-       "drawn_from": "2016-11-12"
-      },
-      {
-       "k": "How they pay",
-       "v": "Direct debit",
-       "drawn_from": "2018-08-14"
-      },
-      {
-       "k": "Tariff",
-       "v": "Standard variable since 12 Nov 2016",
-       "drawn_from": "2016-11-12"
-      },
-      {
-       "k": "Payment record",
-       "v": "21 of 21 bills paid, 0 returned, 0 missed",
-       "drawn_from": "2018-08-15"
-      },
-      {
-       "k": "Meter reads",
-       "v": "22 bills, 2 on an actual read, last on 31 Aug 2018",
-       "drawn_from": "2018-08-31"
-      },
-      {
-       "k": "Balance on the books",
-       "v": "£222.12 owed",
-       "drawn_from": "2018-08-31"
-      }
-     ],
-     "decision": "No decision about this household is on record yet.",
-     "truth": [
-      {
-       "k": "Household",
-       "v": "two person, social renter"
-      },
-      {
-       "k": "Money",
-       "v": "Income stress low"
-      },
-      {
-       "k": "Life so far",
-       "v": "Nothing recorded"
-      },
-      {
-       "k": "Smart meter",
-       "v": "No"
-      }
-     ],
-     "portal": {
-      "message": "We have a meter reading and your bill now reflects what you used.",
-      "tariff": "Standard variable since 12 Nov 2016",
-      "pays": "Direct debit",
-      "balance": "£222.12 to pay",
-      "usage": [
-       {
-        "month": "2017-09",
-        "e": 561,
-        "g": 0
-       },
-       {
-        "month": "2017-10",
-        "e": 672,
-        "g": 0
-       },
-       {
-        "month": "2017-11",
-        "e": 1147,
-        "g": 0
-       },
-       {
-        "month": "2017-12",
-        "e": 1185,
-        "g": 0
-       },
-       {
-        "month": "2018-01",
-        "e": 1185,
-        "g": 0
-       },
-       {
-        "month": "2018-02",
-        "e": 1082,
-        "g": 0
-       },
-       {
-        "month": "2018-03",
-        "e": 1132,
-        "g": 0
-       },
-       {
-        "month": "2018-04",
-        "e": 749,
-        "g": 0
-       },
-       {
-        "month": "2018-05",
-        "e": 593,
-        "g": 0
-       },
-       {
-        "month": "2018-06",
-        "e": 464,
-        "g": 0
-       },
-       {
-        "month": "2018-07",
-        "e": 450,
-        "g": 0
-       },
-       {
-        "month": "2018-08",
-        "e": 295,
-        "g": 0
-       }
-      ],
-      "bills": [
-       {
-        "fuel": "electricity",
-        "when": "31 Aug 2018",
-        "kwh": 295,
-        "amount": "£129.49, including a £70.55 charge correcting the estimated bills from 1 Sep 2017 to 31 Jul 2018, charged as Day 211.0 kWh at 19.97p and Night 84.3 kWh at 9.38p before VAT",
-        "badge": "Actual read"
-       },
-       {
-        "fuel": "electricity",
-        "when": "31 Jul 2018",
-        "kwh": 450,
-        "amount": "£69.37, charged as Day 167.3 kWh at 19.97p and Night 283.0 kWh at 9.39p before VAT",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "electricity",
-        "when": "30 Jun 2018",
-        "kwh": 464,
-        "amount": "£70.04, charged as Day 163.3 kWh at 19.96p and Night 300.6 kWh at 9.38p before VAT",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "electricity",
-        "when": "31 May 2018",
-        "kwh": 593,
-        "amount": "£84.65, charged as Day 178.7 kWh at 19.97p and Night 414.0 kWh at 9.38p before VAT",
-        "badge": "Estimated"
-       }
-      ]
-     }
-    }
-   ],
-   "breaches": [],
-   "breach_count": 0
-  },
-  {
-   "id": "mover",
-   "feature": "The mover",
-   "rule": "The longest-supplied household that moves out, is billed to the move on a closing read and settles, and whose meter point opens to a new occupant's account",
-   "filled": true,
-   "glossary": "A home move: the leaving occupant gets a final bill, and whoever moves in next opens a new account on the same meter.",
-   "household": "SYN-2016-368",
-   "fuels": [
-    "electricity",
-    "gas"
-   ],
-   "segment": "resi",
-   "span": "13 Aug 2016 to 22 Feb 2023",
-   "story": "Moves out, is billed to the move, settles, and the meter passes to the next occupant.",
-   "opening": 3,
-   "moments": [
-    {
-     "iso": "2016-08-13",
-     "date": "13 Aug 2016",
-     "kind": "joined",
-     "title": "Switched in",
-     "story": "The household joins Poesys for electricity and gas.",
-     "why": "The supplier knows the address, the meter points and how it will be paid. It knows nothing else yet.",
+     "iso": "2016-11-30",
+     "date": "30 Nov 2016",
+     "kind": "first_bill",
+     "title": "First bill",
+     "story": "The first electricity bill: £94.15 for 690 kWh, estimated, charged as Day 333.9 kWh at 17.15p and Night 356.1 kWh at 8.06p before VAT.",
+     "why": "The amount follows from the reading and the tariff; nothing else is behind it.",
      "gap": null,
      "supplier": [
       {
        "k": "Customer since",
-       "v": "13 Aug 2016",
-       "drawn_from": "2016-08-13"
+       "v": "12 Nov 2016",
+       "drawn_from": "2016-11-12"
       },
       {
        "k": "Fuels",
-       "v": "Electricity and Gas",
-       "drawn_from": "2016-08-13"
+       "v": "Electricity",
+       "drawn_from": "2016-11-12"
       },
       {
        "k": "How they pay",
-       "v": "No payment yet",
-       "drawn_from": "2016-08-13"
+       "v": "Direct debit",
+       "drawn_from": "2016-11-14"
       },
       {
        "k": "Tariff",
-       "v": "Fixed from 13 Aug 2016",
-       "drawn_from": "2016-08-13"
+       "v": "Standard variable since 12 Nov 2016",
+       "drawn_from": "2016-11-12"
       },
       {
        "k": "Payment record",
        "v": "0 of 0 bills paid, 0 returned, 0 missed",
-       "drawn_from": "2016-08-13"
+       "drawn_from": "2016-11-12"
       },
       {
        "k": "Meter reads",
-       "v": "0 bills, 0 on an actual read",
-       "drawn_from": "2016-08-13"
+       "v": "1 bills, 0 on an actual read",
+       "drawn_from": "2016-11-30"
       },
       {
        "k": "Balance on the books",
-       "v": "Nothing owed",
-       "drawn_from": "2016-08-13"
+       "v": "£8.05 owed",
+       "drawn_from": "2016-11-30"
       }
      ],
      "decision": "No decision about this household is on record yet.",
      "truth": [
       {
        "k": "Household",
-       "v": "two person, private renter"
+       "v": "two person, social renter"
       },
       {
        "k": "Money",
@@ -1277,73 +3060,92 @@
       },
       {
        "k": "Smart meter",
-       "v": "Yes"
+       "v": "No"
       }
      ],
      "portal": {
-      "message": "Welcome to Poesys. Your electricity and gas supply started on 13 Aug 2016.",
-      "tariff": "Fixed from 13 Aug 2016",
-      "pays": "Set up at your first bill",
-      "balance": "Nothing owed",
-      "usage": [],
-      "bills": []
+      "message": "Your first electricity bill is ready: £94.15.",
+      "tariff": "Standard variable since 12 Nov 2016",
+      "pays": "Direct debit",
+      "balance": "£8.05 to pay",
+      "usage": [
+       {
+        "month": "2016-11",
+        "e": 690,
+        "g": 0
+       }
+      ],
+      "bills": [
+       {
+        "fuel": "electricity",
+        "when": "30 Nov 2016",
+        "kwh": 690,
+        "amount": "£94.15, charged as Day 333.9 kWh at 17.15p and Night 356.1 kWh at 8.06p before VAT",
+        "badge": "Estimated"
+       }
+      ]
      }
     },
     {
-     "iso": "2023-02-23",
-     "date": "23 Feb 2023",
-     "kind": "moved_out",
-     "title": "Moved out",
-     "story": "The household leaves the address on 23 Feb 2023, and its electricity and gas accounts close that day.",
-     "why": "The move is the household's; the supplier's record shows only the account closing.",
+     "iso": "2024-01-31",
+     "date": "31 Jan 2024",
+     "kind": "bill",
+     "title": "A winter bill",
+     "story": "The electricity bill of 31 Jan 2024: £416.68 for 2,084 kWh, on an actual read, charged as Day 271.0 kWh at 33.91p and Night 1,813.1 kWh at 15.94p before VAT.",
+     "why": "The amount follows from the reading and the tariff then in force.",
      "gap": null,
      "supplier": [
       {
        "k": "Customer since",
-       "v": "13 Aug 2016",
-       "drawn_from": "2016-08-13"
+       "v": "12 Nov 2016",
+       "drawn_from": "2016-11-12"
       },
       {
        "k": "Fuels",
-       "v": "Electricity and Gas",
-       "drawn_from": "2016-08-13"
+       "v": "Electricity",
+       "drawn_from": "2016-11-12"
       },
       {
        "k": "How they pay",
        "v": "Direct debit",
-       "drawn_from": "2023-01-26"
+       "drawn_from": "2024-01-15"
       },
       {
        "k": "Tariff",
-       "v": "Standard variable since 1 Sep 2019",
-       "drawn_from": "2019-09-01"
+       "v": "Standard variable since 12 Nov 2016",
+       "drawn_from": "2016-11-12"
       },
       {
        "k": "Churn risk it held",
-       "v": "34.8% at the 13 Aug 2018 renewal",
-       "drawn_from": "2018-08-13"
+       "v": "5.0% at the 12 Nov 2018 renewal",
+       "drawn_from": "2018-11-12"
       },
       {
        "k": "Payment record",
-       "v": "156 of 156 bills paid, 0 returned, 0 missed",
-       "drawn_from": "2023-02-21"
+       "v": "84 of 86 bills paid, 1 returned, 2 missed",
+       "drawn_from": "2024-01-16"
       },
       {
        "k": "Meter reads",
-       "v": "158 bills, 154 on an actual read, last on 22 Feb 2023",
-       "drawn_from": "2023-02-22"
+       "v": "87 bills, 15 on an actual read, last on 31 Jan 2024",
+       "drawn_from": "2024-01-31"
       },
       {
        "k": "Balance on the books",
-       "v": "£178.56 owed",
-       "drawn_from": "2023-02-22"
+       "v": "£658.32 owed",
+       "drawn_from": "2024-01-31"
+      },
+      {
+       "k": "Debt stage",
+       "v": "Account credit of GBP9.68 (the 2020-06-30 credit bill) netted against this bill -- GBP0.00 left owed",
+       "drawn_from": "2023-11-15"
       }
      ],
-     "decision": "13 Aug 2018: Renewal outcome: RENEWED -- company believed 35% churn risk at decision time",
+     "decision": "13 Nov 2023: Payment plan offered (SLC 27.8) -- £198.47 overdue",
      "truth": [
       {
        "k": "Household",
-       "v": "two person, private renter"
+       "v": "two person, social renter"
       },
       {
        "k": "Money",
@@ -1355,1515 +3157,111 @@
       },
       {
        "k": "Hidden mood",
-       "v": "CONTENT (resentment score 18.0)"
-      },
-      {
-       "k": "True satisfaction",
-       "v": "65.0% in 2018"
+       "v": "CONTENT (resentment score 0.0)"
       },
       {
        "k": "True chance of leaving",
-       "v": "24.0% at the 13 Aug 2018 renewal"
+       "v": "0.0% at the 12 Nov 2018 renewal"
       },
       {
        "k": "Smart meter",
-       "v": "Yes"
+       "v": "No"
       }
      ],
      "portal": {
-      "message": "Your account closes on your moving date. Your final bill will follow.",
-      "tariff": "Standard variable since 1 Sep 2019",
+      "message": "Your electricity bill is ready: £416.68.",
+      "tariff": "Standard variable since 12 Nov 2016",
       "pays": "Direct debit",
-      "balance": "£178.56 to pay",
+      "balance": "£658.32 to pay",
       "usage": [
-       {
-        "month": "2022-03",
-        "e": 148,
-        "g": 558
-       },
-       {
-        "month": "2022-04",
-        "e": 154,
-        "g": 461
-       },
-       {
-        "month": "2022-05",
-        "e": 133,
-        "g": 271
-       },
-       {
-        "month": "2022-06",
-        "e": 149,
-        "g": 198
-       },
-       {
-        "month": "2022-07",
-        "e": 160,
-        "g": 185
-       },
-       {
-        "month": "2022-08",
-        "e": 156,
-        "g": 185
-       },
-       {
-        "month": "2022-09",
-        "e": 139,
-        "g": 258
-       },
-       {
-        "month": "2022-10",
-        "e": 159,
-        "g": 285
-       },
-       {
-        "month": "2022-11",
-        "e": 152,
-        "g": 470
-       },
-       {
-        "month": "2022-12",
-        "e": 164,
-        "g": 797
-       },
-       {
-        "month": "2023-01",
-        "e": 163,
-        "g": 740
-       },
        {
         "month": "2023-02",
-        "e": 112,
-        "g": 461
+        "e": 1054,
+        "g": 0
+       },
+       {
+        "month": "2023-03",
+        "e": 1482,
+        "g": 0
+       },
+       {
+        "month": "2023-04",
+        "e": 914,
+        "g": 0
+       },
+       {
+        "month": "2023-05",
+        "e": 724,
+        "g": 0
+       },
+       {
+        "month": "2023-06",
+        "e": 566,
+        "g": 0
+       },
+       {
+        "month": "2023-07",
+        "e": 550,
+        "g": 0
+       },
+       {
+        "month": "2023-08",
+        "e": 477,
+        "g": 0
+       },
+       {
+        "month": "2023-09",
+        "e": 685,
+        "g": 0
+       },
+       {
+        "month": "2023-10",
+        "e": 821,
+        "g": 0
+       },
+       {
+        "month": "2023-11",
+        "e": 1400,
+        "g": 0
+       },
+       {
+        "month": "2023-12",
+        "e": 1771,
+        "g": 0
+       },
+       {
+        "month": "2024-01",
+        "e": 2084,
+        "g": 0
        }
       ],
       "bills": [
        {
-        "fuel": "gas",
-        "when": "22 Feb 2023",
-        "kwh": 461,
-        "amount": "£53.83",
+        "fuel": "electricity",
+        "when": "31 Jan 2024",
+        "kwh": 2084,
+        "amount": "£416.68, charged as Day 271.0 kWh at 33.91p and Night 1,813.1 kWh at 15.94p before VAT",
         "badge": "Actual read"
        },
        {
         "fuel": "electricity",
-        "when": "22 Feb 2023",
-        "kwh": 112,
-        "amount": "£48.64, less its £48.64 Energy Bills Support Scheme credit",
-        "badge": "Actual read"
-       },
-       {
-        "fuel": "gas",
-        "when": "31 Jan 2023",
-        "kwh": 740,
-        "amount": "£85.18",
+        "when": "31 Dec 2023",
+        "kwh": 1771,
+        "amount": "£161.80, including a £183.39 credit correcting the estimated bills from 1 Apr 2023 to 30 Nov 2023, charged as Day 259.4 kWh at 32.24p and Night 1,511.9 kWh at 15.15p before VAT",
         "badge": "Actual read"
        },
        {
         "fuel": "electricity",
-        "when": "31 Jan 2023",
-        "kwh": 163,
-        "amount": "£70.54, less its £67.00 Energy Bills Support Scheme credit",
-        "badge": "Actual read"
-       }
-      ]
-     }
-    },
-    {
-     "iso": "2023-02-23",
-     "date": "23 Feb 2023",
-     "kind": "new_occupant",
-     "title": "A new occupant",
-     "story": "A new account, OCC-e3e94f81161b, opens on the same electricity meter point.",
-     "why": "The supplier links the two accounts because the new one opens on a meter point it already supplies.",
-     "gap": null,
-     "supplier": [
-      {
-       "k": "Customer since",
-       "v": "13 Aug 2016",
-       "drawn_from": "2016-08-13"
-      },
-      {
-       "k": "Fuels",
-       "v": "Electricity and Gas",
-       "drawn_from": "2016-08-13"
-      },
-      {
-       "k": "How they pay",
-       "v": "Direct debit",
-       "drawn_from": "2023-01-26"
-      },
-      {
-       "k": "Tariff",
-       "v": "Standard variable since 1 Sep 2019",
-       "drawn_from": "2019-09-01"
-      },
-      {
-       "k": "Churn risk it held",
-       "v": "34.8% at the 13 Aug 2018 renewal",
-       "drawn_from": "2018-08-13"
-      },
-      {
-       "k": "Payment record",
-       "v": "156 of 156 bills paid, 0 returned, 0 missed",
-       "drawn_from": "2023-02-21"
-      },
-      {
-       "k": "Meter reads",
-       "v": "158 bills, 154 on an actual read, last on 22 Feb 2023",
-       "drawn_from": "2023-02-22"
-      },
-      {
-       "k": "Balance on the books",
-       "v": "£178.56 owed",
-       "drawn_from": "2023-02-22"
-      }
-     ],
-     "decision": "13 Aug 2018: Renewal outcome: RENEWED -- company believed 35% churn risk at decision time",
-     "truth": [
-      {
-       "k": "Household",
-       "v": "two person, private renter"
-      },
-      {
-       "k": "Money",
-       "v": "Income stress low"
-      },
-      {
-       "k": "Life so far",
-       "v": "Nothing recorded"
-      },
-      {
-       "k": "Hidden mood",
-       "v": "CONTENT (resentment score 18.0)"
-      },
-      {
-       "k": "True satisfaction",
-       "v": "65.0% in 2018"
-      },
-      {
-       "k": "True chance of leaving",
-       "v": "24.0% at the 13 Aug 2018 renewal"
-      },
-      {
-       "k": "Smart meter",
-       "v": "Yes"
-      }
-     ],
-     "portal": {
-      "message": "No message: this household has left.",
-      "tariff": "Standard variable since 1 Sep 2019",
-      "pays": "Direct debit",
-      "balance": "£178.56 to pay",
-      "usage": [
-       {
-        "month": "2022-03",
-        "e": 148,
-        "g": 558
-       },
-       {
-        "month": "2022-04",
-        "e": 154,
-        "g": 461
-       },
-       {
-        "month": "2022-05",
-        "e": 133,
-        "g": 271
-       },
-       {
-        "month": "2022-06",
-        "e": 149,
-        "g": 198
-       },
-       {
-        "month": "2022-07",
-        "e": 160,
-        "g": 185
-       },
-       {
-        "month": "2022-08",
-        "e": 156,
-        "g": 185
-       },
-       {
-        "month": "2022-09",
-        "e": 139,
-        "g": 258
-       },
-       {
-        "month": "2022-10",
-        "e": 159,
-        "g": 285
-       },
-       {
-        "month": "2022-11",
-        "e": 152,
-        "g": 470
-       },
-       {
-        "month": "2022-12",
-        "e": 164,
-        "g": 797
-       },
-       {
-        "month": "2023-01",
-        "e": 163,
-        "g": 740
-       },
-       {
-        "month": "2023-02",
-        "e": 112,
-        "g": 461
-       }
-      ],
-      "bills": [
-       {
-        "fuel": "gas",
-        "when": "22 Feb 2023",
-        "kwh": 461,
-        "amount": "£53.83",
-        "badge": "Actual read"
-       },
-       {
-        "fuel": "electricity",
-        "when": "22 Feb 2023",
-        "kwh": 112,
-        "amount": "£48.64, less its £48.64 Energy Bills Support Scheme credit",
-        "badge": "Actual read"
-       },
-       {
-        "fuel": "gas",
-        "when": "31 Jan 2023",
-        "kwh": 740,
-        "amount": "£85.18",
-        "badge": "Actual read"
-       },
-       {
-        "fuel": "electricity",
-        "when": "31 Jan 2023",
-        "kwh": 163,
-        "amount": "£70.54, less its £67.00 Energy Bills Support Scheme credit",
-        "badge": "Actual read"
-       }
-      ]
-     }
-    },
-    {
-     "iso": "2023-02-25",
-     "date": "25 Feb 2023",
-     "kind": "final_bill",
-     "title": "The final bill",
-     "story": "The final bills: electricity £48.64 for 112 kWh to 22 Feb 2023 (closing read actual), less its £48.64 Energy Bills Support Scheme credit; gas £53.83 for 461 kWh to 22 Feb 2023 (closing read actual).",
-     "why": "The account closes on the move date; the bill covers use up to it.",
-     "gap": null,
-     "supplier": [
-      {
-       "k": "Customer since",
-       "v": "13 Aug 2016",
-       "drawn_from": "2016-08-13"
-      },
-      {
-       "k": "Fuels",
-       "v": "Electricity and Gas",
-       "drawn_from": "2016-08-13"
-      },
-      {
-       "k": "How they pay",
-       "v": "Direct debit",
-       "drawn_from": "2023-01-26"
-      },
-      {
-       "k": "Tariff",
-       "v": "Standard variable since 1 Sep 2019",
-       "drawn_from": "2019-09-01"
-      },
-      {
-       "k": "Churn risk it held",
-       "v": "34.8% at the 13 Aug 2018 renewal",
-       "drawn_from": "2018-08-13"
-      },
-      {
-       "k": "Payment record",
-       "v": "156 of 156 bills paid, 0 returned, 0 missed",
-       "drawn_from": "2023-02-21"
-      },
-      {
-       "k": "Meter reads",
-       "v": "158 bills, 154 on an actual read, last on 22 Feb 2023",
-       "drawn_from": "2023-02-22"
-      },
-      {
-       "k": "Balance on the books",
-       "v": "£178.56 owed",
-       "drawn_from": "2023-02-22"
-      }
-     ],
-     "decision": "13 Aug 2018: Renewal outcome: RENEWED -- company believed 35% churn risk at decision time",
-     "truth": [
-      {
-       "k": "Household",
-       "v": "two person, private renter"
-      },
-      {
-       "k": "Money",
-       "v": "Income stress low"
-      },
-      {
-       "k": "Life so far",
-       "v": "Nothing recorded"
-      },
-      {
-       "k": "Hidden mood",
-       "v": "CONTENT (resentment score 18.0)"
-      },
-      {
-       "k": "True satisfaction",
-       "v": "65.0% in 2018"
-      },
-      {
-       "k": "True chance of leaving",
-       "v": "24.0% at the 13 Aug 2018 renewal"
-      },
-      {
-       "k": "Smart meter",
-       "v": "Yes"
-      }
-     ],
-     "portal": {
-      "message": "Your final bill is ready: electricity £48.64 and gas £53.83.",
-      "tariff": "Standard variable since 1 Sep 2019",
-      "pays": "Direct debit",
-      "balance": "£178.56 to pay",
-      "usage": [
-       {
-        "month": "2022-03",
-        "e": 148,
-        "g": 558
-       },
-       {
-        "month": "2022-04",
-        "e": 154,
-        "g": 461
-       },
-       {
-        "month": "2022-05",
-        "e": 133,
-        "g": 271
-       },
-       {
-        "month": "2022-06",
-        "e": 149,
-        "g": 198
-       },
-       {
-        "month": "2022-07",
-        "e": 160,
-        "g": 185
-       },
-       {
-        "month": "2022-08",
-        "e": 156,
-        "g": 185
-       },
-       {
-        "month": "2022-09",
-        "e": 139,
-        "g": 258
-       },
-       {
-        "month": "2022-10",
-        "e": 159,
-        "g": 285
-       },
-       {
-        "month": "2022-11",
-        "e": 152,
-        "g": 470
-       },
-       {
-        "month": "2022-12",
-        "e": 164,
-        "g": 797
-       },
-       {
-        "month": "2023-01",
-        "e": 163,
-        "g": 740
-       },
-       {
-        "month": "2023-02",
-        "e": 112,
-        "g": 461
-       }
-      ],
-      "bills": [
-       {
-        "fuel": "gas",
-        "when": "22 Feb 2023",
-        "kwh": 461,
-        "amount": "£53.83",
-        "badge": "Actual read"
-       },
-       {
-        "fuel": "electricity",
-        "when": "22 Feb 2023",
-        "kwh": 112,
-        "amount": "£48.64, less its £48.64 Energy Bills Support Scheme credit",
-        "badge": "Actual read"
-       },
-       {
-        "fuel": "gas",
-        "when": "31 Jan 2023",
-        "kwh": 740,
-        "amount": "£85.18",
-        "badge": "Actual read"
-       },
-       {
-        "fuel": "electricity",
-        "when": "31 Jan 2023",
-        "kwh": 163,
-        "amount": "£70.54, less its £67.00 Energy Bills Support Scheme credit",
-        "badge": "Actual read"
-       }
-      ]
-     }
-    },
-    {
-     "iso": "2023-03-13",
-     "date": "13 Mar 2023",
-     "kind": "settled",
-     "title": "Account settled",
-     "story": "The last payment clears the electricity and gas accounts: nothing owed and no credit left.",
-     "why": "The closing balance was collected, not written off.",
-     "gap": null,
-     "supplier": [
-      {
-       "k": "Customer since",
-       "v": "13 Aug 2016",
-       "drawn_from": "2016-08-13"
-      },
-      {
-       "k": "Fuels",
-       "v": "Electricity and Gas",
-       "drawn_from": "2016-08-13"
-      },
-      {
-       "k": "How they pay",
-       "v": "Direct debit",
-       "drawn_from": "2023-03-13"
-      },
-      {
-       "k": "Tariff",
-       "v": "Standard variable since 1 Sep 2019",
-       "drawn_from": "2019-09-01"
-      },
-      {
-       "k": "Churn risk it held",
-       "v": "34.8% at the 13 Aug 2018 renewal",
-       "drawn_from": "2018-08-13"
-      },
-      {
-       "k": "Payment record",
-       "v": "157 of 157 bills paid, 0 returned, 0 missed",
-       "drawn_from": "2023-03-12"
-      },
-      {
-       "k": "Meter reads",
-       "v": "158 bills, 154 on an actual read, last on 22 Feb 2023",
-       "drawn_from": "2023-02-22"
-      },
-      {
-       "k": "Balance on the books",
-       "v": "Nothing owed",
-       "drawn_from": "2023-03-13"
-      }
-     ],
-     "decision": "13 Aug 2018: Renewal outcome: RENEWED -- company believed 35% churn risk at decision time",
-     "truth": [
-      {
-       "k": "Household",
-       "v": "two person, private renter"
-      },
-      {
-       "k": "Money",
-       "v": "Income stress low"
-      },
-      {
-       "k": "Life so far",
-       "v": "Nothing recorded"
-      },
-      {
-       "k": "Hidden mood",
-       "v": "CONTENT (resentment score 18.0)"
-      },
-      {
-       "k": "True satisfaction",
-       "v": "65.0% in 2018"
-      },
-      {
-       "k": "True chance of leaving",
-       "v": "24.0% at the 13 Aug 2018 renewal"
-      },
-      {
-       "k": "Smart meter",
-       "v": "Yes"
-      }
-     ],
-     "portal": {
-      "message": "Your account is closed and fully paid. Thank you.",
-      "tariff": "Standard variable since 1 Sep 2019",
-      "pays": "Direct debit",
-      "balance": "Nothing owed",
-      "usage": [
-       {
-        "month": "2022-03",
-        "e": 148,
-        "g": 558
-       },
-       {
-        "month": "2022-04",
-        "e": 154,
-        "g": 461
-       },
-       {
-        "month": "2022-05",
-        "e": 133,
-        "g": 271
-       },
-       {
-        "month": "2022-06",
-        "e": 149,
-        "g": 198
-       },
-       {
-        "month": "2022-07",
-        "e": 160,
-        "g": 185
-       },
-       {
-        "month": "2022-08",
-        "e": 156,
-        "g": 185
-       },
-       {
-        "month": "2022-09",
-        "e": 139,
-        "g": 258
-       },
-       {
-        "month": "2022-10",
-        "e": 159,
-        "g": 285
-       },
-       {
-        "month": "2022-11",
-        "e": 152,
-        "g": 470
-       },
-       {
-        "month": "2022-12",
-        "e": 164,
-        "g": 797
-       },
-       {
-        "month": "2023-01",
-        "e": 163,
-        "g": 740
-       },
-       {
-        "month": "2023-02",
-        "e": 112,
-        "g": 461
-       }
-      ],
-      "bills": [
-       {
-        "fuel": "gas",
-        "when": "22 Feb 2023",
-        "kwh": 461,
-        "amount": "£53.83",
-        "badge": "Actual read"
-       },
-       {
-        "fuel": "electricity",
-        "when": "22 Feb 2023",
-        "kwh": 112,
-        "amount": "£48.64, less its £48.64 Energy Bills Support Scheme credit",
-        "badge": "Actual read"
-       },
-       {
-        "fuel": "gas",
-        "when": "31 Jan 2023",
-        "kwh": 740,
-        "amount": "£85.18",
-        "badge": "Actual read"
-       },
-       {
-        "fuel": "electricity",
-        "when": "31 Jan 2023",
-        "kwh": 163,
-        "amount": "£70.54, less its £67.00 Energy Bills Support Scheme credit",
-        "badge": "Actual read"
-       }
-      ]
-     }
-    }
-   ],
-   "breaches": [],
-   "breach_count": 0
-  },
-  {
-   "id": "debt",
-   "feature": "The debt journey",
-   "rule": "The arrears journey that goes deepest: missed payment, notices, then repaid, written off or passed to an agency",
-   "filled": true,
-   "glossary": "The debt journey: a bill goes unpaid, then reminders and a payment plan follow, and it ends repaid, written off or with a collection agency.",
-   "household": "PROS-2016-0059",
-   "fuels": [
-    "electricity",
-    "gas"
-   ],
-   "segment": "resi",
-   "span": "28 Feb 2016 to 10 Jan 2019",
-   "story": "From a missed payment to the end of the debt.",
-   "opening": 4,
-   "moments": [
-    {
-     "iso": "2019-02-11",
-     "date": "11 Feb 2019",
-     "kind": "debt",
-     "title": "Missed a payment",
-     "story": "A bill is unpaid past its due date -- collections journey opened -- £1.60 overdue",
-     "why": "No life event is on record before this; the record gives no reason.",
-     "gap": null,
-     "supplier": [
-      {
-       "k": "Customer since",
-       "v": "28 Feb 2016",
-       "drawn_from": "2016-02-28"
-      },
-      {
-       "k": "Fuels",
-       "v": "Electricity and Gas",
-       "drawn_from": "2016-02-28"
-      },
-      {
-       "k": "How they pay",
-       "v": "Direct debit",
-       "drawn_from": "2019-01-28"
-      },
-      {
-       "k": "Tariff",
-       "v": "Standard variable since 1 Mar 2017",
-       "drawn_from": "2017-03-01"
-      },
-      {
-       "k": "Payment record",
-       "v": "71 of 72 bills paid, 1 returned, 1 missed",
-       "drawn_from": "2019-01-29"
-      },
-      {
-       "k": "Meter reads",
-       "v": "72 bills, 10 on an actual read, last on 31 May 2018",
-       "drawn_from": "2019-01-10"
-      },
-      {
-       "k": "Balance on the books",
-       "v": "£1.60 owed",
-       "drawn_from": "2019-01-28"
-      },
-      {
-       "k": "Debt stage",
-       "v": "A bill is unpaid past its due date -- collections journey opened -- GBP1.60 overdue",
-       "drawn_from": "2019-02-11"
-      }
-     ],
-     "decision": "23 Jul 2018: Payment plan offered (SLC 27.8) -- £26.45 overdue",
-     "truth": [
-      {
-       "k": "Household",
-       "v": "one person, social renter"
-      },
-      {
-       "k": "Money",
-       "v": "Income stress low"
-      },
-      {
-       "k": "Life so far",
-       "v": "Nothing recorded"
-      },
-      {
-       "k": "Smart meter",
-       "v": "No"
-      }
-     ],
-     "portal": {
-      "message": "Your account is overdue. Please pay or call us.",
-      "tariff": "Standard variable since 1 Mar 2017",
-      "pays": "Direct debit",
-      "balance": "£1.60 to pay",
-      "usage": [
-       {
-        "month": "2018-02",
-        "e": 110,
-        "g": 751
-       },
-       {
-        "month": "2018-03",
-        "e": 118,
-        "g": 912
-       },
-       {
-        "month": "2018-04",
-        "e": 102,
-        "g": 483
-       },
-       {
-        "month": "2018-05",
-        "e": 91,
-        "g": 224
-       },
-       {
-        "month": "2018-06",
-        "e": 84,
-        "g": 158
-       },
-       {
-        "month": "2018-07",
-        "e": 84,
-        "g": 142
-       },
-       {
-        "month": "2018-08",
-        "e": 86,
-        "g": 139
-       },
-       {
-        "month": "2018-09",
-        "e": 91,
-        "g": 208
-       },
-       {
-        "month": "2018-10",
-        "e": 102,
-        "g": 433
-       },
-       {
-        "month": "2018-11",
-        "e": 120,
-        "g": 744
-       },
-       {
-        "month": "2018-12",
-        "e": 127,
-        "g": 925
-       },
-       {
-        "month": "2019-01",
-        "e": 43,
-        "g": 334
-       }
-      ],
-      "bills": [
-       {
-        "fuel": "gas",
-        "when": "10 Jan 2019",
-        "kwh": 334,
-        "amount": "£15.05",
+        "when": "30 Nov 2023",
+        "kwh": 1400,
+        "amount": "£292.37, charged as Day 297.1 kWh at 32.24p and Night 1,103.2 kWh at 15.15p before VAT",
         "badge": "Estimated"
        },
        {
         "fuel": "electricity",
-        "when": "10 Jan 2019",
-        "kwh": 43,
-        "amount": "£9.41",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "gas",
-        "when": "31 Dec 2018",
-        "kwh": 925,
-        "amount": "£46.84",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "electricity",
-        "when": "31 Dec 2018",
-        "kwh": 127,
-        "amount": "£27.70",
-        "badge": "Estimated"
-       }
-      ]
-     }
-    },
-    {
-     "iso": "2019-02-17",
-     "date": "17 Feb 2019",
-     "kind": "debt",
-     "title": "Reminder",
-     "story": "Reminder sent -- £1.60 overdue",
-     "why": "No life event is on record before this; the record gives no reason.",
-     "gap": null,
-     "supplier": [
-      {
-       "k": "Customer since",
-       "v": "28 Feb 2016",
-       "drawn_from": "2016-02-28"
-      },
-      {
-       "k": "Fuels",
-       "v": "Electricity and Gas",
-       "drawn_from": "2016-02-28"
-      },
-      {
-       "k": "How they pay",
-       "v": "Direct debit",
-       "drawn_from": "2019-01-28"
-      },
-      {
-       "k": "Tariff",
-       "v": "Standard variable since 1 Mar 2017",
-       "drawn_from": "2017-03-01"
-      },
-      {
-       "k": "Payment record",
-       "v": "71 of 72 bills paid, 1 returned, 1 missed",
-       "drawn_from": "2019-01-29"
-      },
-      {
-       "k": "Meter reads",
-       "v": "72 bills, 10 on an actual read, last on 31 May 2018",
-       "drawn_from": "2019-01-10"
-      },
-      {
-       "k": "Balance on the books",
-       "v": "£1.60 owed",
-       "drawn_from": "2019-01-28"
-      },
-      {
-       "k": "Debt stage",
-       "v": "Reminder sent -- GBP1.60 overdue",
-       "drawn_from": "2019-02-17"
-      }
-     ],
-     "decision": "23 Jul 2018: Payment plan offered (SLC 27.8) -- £26.45 overdue",
-     "truth": [
-      {
-       "k": "Household",
-       "v": "one person, social renter"
-      },
-      {
-       "k": "Money",
-       "v": "Income stress low"
-      },
-      {
-       "k": "Life so far",
-       "v": "Nothing recorded"
-      },
-      {
-       "k": "Smart meter",
-       "v": "No"
-      }
-     ],
-     "portal": {
-      "message": "Your account is overdue. Please pay or call us.",
-      "tariff": "Standard variable since 1 Mar 2017",
-      "pays": "Direct debit",
-      "balance": "£1.60 to pay",
-      "usage": [
-       {
-        "month": "2018-02",
-        "e": 110,
-        "g": 751
-       },
-       {
-        "month": "2018-03",
-        "e": 118,
-        "g": 912
-       },
-       {
-        "month": "2018-04",
-        "e": 102,
-        "g": 483
-       },
-       {
-        "month": "2018-05",
-        "e": 91,
-        "g": 224
-       },
-       {
-        "month": "2018-06",
-        "e": 84,
-        "g": 158
-       },
-       {
-        "month": "2018-07",
-        "e": 84,
-        "g": 142
-       },
-       {
-        "month": "2018-08",
-        "e": 86,
-        "g": 139
-       },
-       {
-        "month": "2018-09",
-        "e": 91,
-        "g": 208
-       },
-       {
-        "month": "2018-10",
-        "e": 102,
-        "g": 433
-       },
-       {
-        "month": "2018-11",
-        "e": 120,
-        "g": 744
-       },
-       {
-        "month": "2018-12",
-        "e": 127,
-        "g": 925
-       },
-       {
-        "month": "2019-01",
-        "e": 43,
-        "g": 334
-       }
-      ],
-      "bills": [
-       {
-        "fuel": "gas",
-        "when": "10 Jan 2019",
-        "kwh": 334,
-        "amount": "£15.05",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "electricity",
-        "when": "10 Jan 2019",
-        "kwh": 43,
-        "amount": "£9.41",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "gas",
-        "when": "31 Dec 2018",
-        "kwh": 925,
-        "amount": "£46.84",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "electricity",
-        "when": "31 Dec 2018",
-        "kwh": 127,
-        "amount": "£27.70",
-        "badge": "Estimated"
-       }
-      ]
-     }
-    },
-    {
-     "iso": "2019-02-24",
-     "date": "24 Feb 2019",
-     "kind": "debt",
-     "title": "Second reminder",
-     "story": "Second reminder sent -- £1.60 overdue",
-     "why": "No life event is on record before this; the record gives no reason.",
-     "gap": null,
-     "supplier": [
-      {
-       "k": "Customer since",
-       "v": "28 Feb 2016",
-       "drawn_from": "2016-02-28"
-      },
-      {
-       "k": "Fuels",
-       "v": "Electricity and Gas",
-       "drawn_from": "2016-02-28"
-      },
-      {
-       "k": "How they pay",
-       "v": "Direct debit",
-       "drawn_from": "2019-01-28"
-      },
-      {
-       "k": "Tariff",
-       "v": "Standard variable since 1 Mar 2017",
-       "drawn_from": "2017-03-01"
-      },
-      {
-       "k": "Payment record",
-       "v": "71 of 72 bills paid, 1 returned, 1 missed",
-       "drawn_from": "2019-01-29"
-      },
-      {
-       "k": "Meter reads",
-       "v": "72 bills, 10 on an actual read, last on 31 May 2018",
-       "drawn_from": "2019-01-10"
-      },
-      {
-       "k": "Balance on the books",
-       "v": "£1.60 owed",
-       "drawn_from": "2019-01-28"
-      },
-      {
-       "k": "Debt stage",
-       "v": "Second reminder sent -- GBP1.60 overdue",
-       "drawn_from": "2019-02-24"
-      }
-     ],
-     "decision": "23 Jul 2018: Payment plan offered (SLC 27.8) -- £26.45 overdue",
-     "truth": [
-      {
-       "k": "Household",
-       "v": "one person, social renter"
-      },
-      {
-       "k": "Money",
-       "v": "Income stress low"
-      },
-      {
-       "k": "Life so far",
-       "v": "Nothing recorded"
-      },
-      {
-       "k": "Smart meter",
-       "v": "No"
-      }
-     ],
-     "portal": {
-      "message": "Your account is still overdue. Please pay or call us.",
-      "tariff": "Standard variable since 1 Mar 2017",
-      "pays": "Direct debit",
-      "balance": "£1.60 to pay",
-      "usage": [
-       {
-        "month": "2018-02",
-        "e": 110,
-        "g": 751
-       },
-       {
-        "month": "2018-03",
-        "e": 118,
-        "g": 912
-       },
-       {
-        "month": "2018-04",
-        "e": 102,
-        "g": 483
-       },
-       {
-        "month": "2018-05",
-        "e": 91,
-        "g": 224
-       },
-       {
-        "month": "2018-06",
-        "e": 84,
-        "g": 158
-       },
-       {
-        "month": "2018-07",
-        "e": 84,
-        "g": 142
-       },
-       {
-        "month": "2018-08",
-        "e": 86,
-        "g": 139
-       },
-       {
-        "month": "2018-09",
-        "e": 91,
-        "g": 208
-       },
-       {
-        "month": "2018-10",
-        "e": 102,
-        "g": 433
-       },
-       {
-        "month": "2018-11",
-        "e": 120,
-        "g": 744
-       },
-       {
-        "month": "2018-12",
-        "e": 127,
-        "g": 925
-       },
-       {
-        "month": "2019-01",
-        "e": 43,
-        "g": 334
-       }
-      ],
-      "bills": [
-       {
-        "fuel": "gas",
-        "when": "10 Jan 2019",
-        "kwh": 334,
-        "amount": "£15.05",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "electricity",
-        "when": "10 Jan 2019",
-        "kwh": 43,
-        "amount": "£9.41",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "gas",
-        "when": "31 Dec 2018",
-        "kwh": 925,
-        "amount": "£46.84",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "electricity",
-        "when": "31 Dec 2018",
-        "kwh": 127,
-        "amount": "£27.70",
-        "badge": "Estimated"
-       }
-      ]
-     }
-    },
-    {
-     "iso": "2019-03-10",
-     "date": "10 Mar 2019",
-     "kind": "debt",
-     "title": "Payment plan offered",
-     "story": "Payment plan offered (SLC 27.8) -- £1.60 overdue",
-     "why": "No life event is on record before this; the record gives no reason.",
-     "gap": null,
-     "supplier": [
-      {
-       "k": "Customer since",
-       "v": "28 Feb 2016",
-       "drawn_from": "2016-02-28"
-      },
-      {
-       "k": "Fuels",
-       "v": "Electricity and Gas",
-       "drawn_from": "2016-02-28"
-      },
-      {
-       "k": "How they pay",
-       "v": "Direct debit",
-       "drawn_from": "2019-01-28"
-      },
-      {
-       "k": "Tariff",
-       "v": "Standard variable since 1 Mar 2017",
-       "drawn_from": "2017-03-01"
-      },
-      {
-       "k": "Payment record",
-       "v": "71 of 72 bills paid, 1 returned, 1 missed",
-       "drawn_from": "2019-01-29"
-      },
-      {
-       "k": "Meter reads",
-       "v": "72 bills, 10 on an actual read, last on 31 May 2018",
-       "drawn_from": "2019-01-10"
-      },
-      {
-       "k": "Balance on the books",
-       "v": "£1.60 owed",
-       "drawn_from": "2019-01-28"
-      },
-      {
-       "k": "Debt stage",
-       "v": "Affordable arrangement put to the household -- GBP1.60 overdue; the household's answer is not known to the company: no published rate of plan take-up among domestic debtors offered one: no published source counts offers, and Ofgem's quarter-end stocks of accounts in arrears and in debt do not bound it (docs/market_research/domestic_repayment_plan_take_up_and_keep_rates.md)",
-       "drawn_from": "2019-03-10"
-      }
-     ],
-     "decision": "10 Mar 2019: Payment plan offered (SLC 27.8) -- £1.60 overdue",
-     "truth": [
-      {
-       "k": "Household",
-       "v": "one person, social renter"
-      },
-      {
-       "k": "Money",
-       "v": "Income stress low"
-      },
-      {
-       "k": "Life so far",
-       "v": "Nothing recorded"
-      },
-      {
-       "k": "Smart meter",
-       "v": "No"
-      }
-     ],
-     "portal": {
-      "message": "We can set up a payment plan you can afford.",
-      "tariff": "Standard variable since 1 Mar 2017",
-      "pays": "Direct debit",
-      "balance": "£1.60 to pay",
-      "usage": [
-       {
-        "month": "2018-02",
-        "e": 110,
-        "g": 751
-       },
-       {
-        "month": "2018-03",
-        "e": 118,
-        "g": 912
-       },
-       {
-        "month": "2018-04",
-        "e": 102,
-        "g": 483
-       },
-       {
-        "month": "2018-05",
-        "e": 91,
-        "g": 224
-       },
-       {
-        "month": "2018-06",
-        "e": 84,
-        "g": 158
-       },
-       {
-        "month": "2018-07",
-        "e": 84,
-        "g": 142
-       },
-       {
-        "month": "2018-08",
-        "e": 86,
-        "g": 139
-       },
-       {
-        "month": "2018-09",
-        "e": 91,
-        "g": 208
-       },
-       {
-        "month": "2018-10",
-        "e": 102,
-        "g": 433
-       },
-       {
-        "month": "2018-11",
-        "e": 120,
-        "g": 744
-       },
-       {
-        "month": "2018-12",
-        "e": 127,
-        "g": 925
-       },
-       {
-        "month": "2019-01",
-        "e": 43,
-        "g": 334
-       }
-      ],
-      "bills": [
-       {
-        "fuel": "gas",
-        "when": "10 Jan 2019",
-        "kwh": 334,
-        "amount": "£15.05",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "electricity",
-        "when": "10 Jan 2019",
-        "kwh": 43,
-        "amount": "£9.41",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "gas",
-        "when": "31 Dec 2018",
-        "kwh": 925,
-        "amount": "£46.84",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "electricity",
-        "when": "31 Dec 2018",
-        "kwh": 127,
-        "amount": "£27.70",
-        "badge": "Estimated"
-       }
-      ]
-     }
-    },
-    {
-     "iso": "2020-01-13",
-     "date": "13 Jan 2020",
-     "kind": "debt",
-     "title": "Written off",
-     "story": "Written off: the closed account's balance, a year after its final bill -- £1.60",
-     "why": "No life event is on record before this; the record gives no reason.",
-     "gap": null,
-     "supplier": [
-      {
-       "k": "Customer since",
-       "v": "28 Feb 2016",
-       "drawn_from": "2016-02-28"
-      },
-      {
-       "k": "Fuels",
-       "v": "Electricity and Gas",
-       "drawn_from": "2016-02-28"
-      },
-      {
-       "k": "How they pay",
-       "v": "Direct debit",
-       "drawn_from": "2019-01-28"
-      },
-      {
-       "k": "Tariff",
-       "v": "Standard variable since 1 Mar 2017",
-       "drawn_from": "2017-03-01"
-      },
-      {
-       "k": "Payment record",
-       "v": "71 of 72 bills paid, 1 returned, 1 missed",
-       "drawn_from": "2019-01-29"
-      },
-      {
-       "k": "Meter reads",
-       "v": "72 bills, 10 on an actual read, last on 31 May 2018",
-       "drawn_from": "2019-01-10"
-      },
-      {
-       "k": "Balance on the books",
-       "v": "Nothing owed",
-       "drawn_from": "2020-01-13"
-      },
-      {
-       "k": "Debt stage",
-       "v": "Written off: the closed account's balance, a year after its final bill -- GBP1.60",
-       "drawn_from": "2020-01-13"
-      }
-     ],
-     "decision": "13 Jan 2020: Written off: the closed account's balance, a year after its final bill -- £1.60",
-     "truth": [
-      {
-       "k": "Household",
-       "v": "one person, social renter"
-      },
-      {
-       "k": "Money",
-       "v": "Income stress low"
-      },
-      {
-       "k": "Life so far",
-       "v": "Nothing recorded"
-      },
-      {
-       "k": "Smart meter",
-       "v": "No"
-      }
-     ],
-     "portal": {
-      "message": "We have written off the old debt on your account.",
-      "tariff": "Standard variable since 1 Mar 2017",
-      "pays": "Direct debit",
-      "balance": "Nothing owed",
-      "usage": [
-       {
-        "month": "2018-02",
-        "e": 110,
-        "g": 751
-       },
-       {
-        "month": "2018-03",
-        "e": 118,
-        "g": 912
-       },
-       {
-        "month": "2018-04",
-        "e": 102,
-        "g": 483
-       },
-       {
-        "month": "2018-05",
-        "e": 91,
-        "g": 224
-       },
-       {
-        "month": "2018-06",
-        "e": 84,
-        "g": 158
-       },
-       {
-        "month": "2018-07",
-        "e": 84,
-        "g": 142
-       },
-       {
-        "month": "2018-08",
-        "e": 86,
-        "g": 139
-       },
-       {
-        "month": "2018-09",
-        "e": 91,
-        "g": 208
-       },
-       {
-        "month": "2018-10",
-        "e": 102,
-        "g": 433
-       },
-       {
-        "month": "2018-11",
-        "e": 120,
-        "g": 744
-       },
-       {
-        "month": "2018-12",
-        "e": 127,
-        "g": 925
-       },
-       {
-        "month": "2019-01",
-        "e": 43,
-        "g": 334
-       }
-      ],
-      "bills": [
-       {
-        "fuel": "gas",
-        "when": "10 Jan 2019",
-        "kwh": 334,
-        "amount": "£15.05",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "electricity",
-        "when": "10 Jan 2019",
-        "kwh": 43,
-        "amount": "£9.41",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "gas",
-        "when": "31 Dec 2018",
-        "kwh": 925,
-        "amount": "£46.84",
-        "badge": "Estimated"
-       },
-       {
-        "fuel": "electricity",
-        "when": "31 Dec 2018",
-        "kwh": 127,
-        "amount": "£27.70",
+        "when": "31 Oct 2023",
+        "kwh": 821,
+        "amount": "£192.06, charged as Day 248.9 kWh at 32.24p and Night 571.8 kWh at 15.15p before VAT",
         "badge": "Estimated"
        }
       ]
@@ -2872,42 +3270,6 @@
    ],
    "breaches": [],
    "breach_count": 0
-  },
-  {
-   "id": "ev",
-   "feature": "The EV home",
-   "rule": "The household whose electric car moved its use the most, with the supplier's inference set against it",
-   "filled": false,
-   "glossary": "An EV home: an electric car arrives, and the supplier sees it only as more electricity on the meter.",
-   "matched": 6,
-   "failed_checks": {
-    "it lacks a full year of electricity use either side of the car": 2,
-    "its electricity over the year after the car did not rise by the 1,750-3,300 kWh an EV adds": 3,
-    "the car's effect its record states is not the 1,750-3,300 kWh a year an EV adds": 3,
-    "it holds no electricity supply with us": 1
-   },
-   "reason": "No household in this run passes this example's checks yet. 6 households match the rule, and each fails at least one check an energy reader would apply: its electricity over the year after the car did not rise by the 1,750-3,300 kWh an EV adds (3 of 6); the car's effect its record states is not the 1,750-3,300 kWh a year an EV adds (3 of 6); it lacks a full year of electricity use either side of the car (2 of 6); it holds no electricity supply with us (1 of 6)."
-  },
-  {
-   "id": "storage_heating",
-   "feature": "Storage heating",
-   "rule": "The two-rate (profile class 2) home whose actual reads put the most of its use on the night register, where storage heaters charge",
-   "filled": false,
-   "glossary": "Storage heating: heaters that charge overnight on a two-rate meter (such as Economy 7), whose night units are billed cheaper.",
-   "matched": 162,
-   "failed_checks": {
-    "its account id is not in the public format": 20,
-    "the record names no profile class 2 (Economy 7) meter for it": 125,
-    "it has no full calendar year of electricity on record": 73,
-    "its actual reads do not cover both a winter and a summer bill, so its night share is not measured": 81,
-    "it has no winter bill on an actual read of its two registers to show": 71,
-    "its gas use is outside the book's 1st-99th percentile": 2,
-    "it uses less electricity than a home that does not heat with it": 33,
-    "its electricity use is outside the book's 1st-99th percentile": 5,
-    "it uses no more electricity in winter than in summer": 8,
-    "its actual reads put less than 53% of its use on the night register, the least a storage-heated home was measured at": 2
-   },
-   "reason": "No household in this run passes this example's checks yet. 162 households match the rule, and each fails at least one check an energy reader would apply: the record names no profile class 2 (Economy 7) meter for it (125 of 162); its actual reads do not cover both a winter and a summer bill, so its night share is not measured (81 of 162); it has no full calendar year of electricity on record (73 of 162); it has no winter bill on an actual read of its two registers to show (71 of 162)."
   },
   {
    "id": "shock_2022",
@@ -3029,7 +3391,7 @@
       },
       {
        "k": "Payment record",
-       "v": "0 of 4 bills paid, 0 returned, 4 missed",
+       "v": "1 of 4 bills paid, 0 returned, 3 missed",
        "drawn_from": "2021-12-16"
       },
       {
@@ -3044,11 +3406,11 @@
       },
       {
        "k": "Debt stage",
-       "v": "Affordable arrangement put to the household -- GBP265.62 overdue; the household's answer is not known to the company: no published rate of plan take-up among domestic debtors offered one: no published source counts offers, and Ofgem's quarter-end stocks of accounts in arrears and in debt do not bound it (docs/market_research/domestic_repayment_plan_take_up_and_keep_rates.md)",
+       "v": "Affordable arrangement put to the household -- GBP235.25 overdue; the household's answer is not known to the company: no published rate of plan take-up among domestic debtors offered one: no published source counts offers, and Ofgem's quarter-end stocks of accounts in arrears and in debt do not bound it (docs/market_research/domestic_repayment_plan_take_up_and_keep_rates.md)",
        "drawn_from": "2021-12-16"
       }
      ],
-     "decision": "16 Dec 2021: A further bill missed past the top rung: payment plan offered again -- £265.62 overdue",
+     "decision": "16 Dec 2021: A further bill missed past the top rung: payment plan offered again -- £235.25 overdue",
      "truth": [
       {
        "k": "Household",
@@ -3143,7 +3505,7 @@
       {
        "k": "How they pay",
        "v": "Pays each bill on receipt",
-       "drawn_from": "2022-12-19"
+       "drawn_from": "2022-12-16"
       },
       {
        "k": "Tariff",
@@ -3152,7 +3514,7 @@
       },
       {
        "k": "Payment record",
-       "v": "8 of 28 bills paid, 0 returned, 20 missed",
+       "v": "16 of 28 bills paid, 0 returned, 12 missed",
        "drawn_from": "2022-12-17"
       },
       {
@@ -3162,16 +3524,16 @@
       },
       {
        "k": "Balance on the books",
-       "v": "£835.49 owed",
+       "v": "£561.65 owed",
        "drawn_from": "2022-12-31"
       },
       {
        "k": "Debt stage",
-       "v": "Affordable arrangement put to the household -- GBP397.75 overdue; the household's answer is not known to the company: no published rate of plan take-up among domestic debtors offered one: no published source counts offers, and Ofgem's quarter-end stocks of accounts in arrears and in debt do not bound it (docs/market_research/domestic_repayment_plan_take_up_and_keep_rates.md)",
-       "drawn_from": "2022-12-16"
+       "v": "Second reminder sent -- GBP403.28 overdue",
+       "drawn_from": "2022-12-08"
       }
      ],
-     "decision": "16 Dec 2022: A further bill missed past the top rung: payment plan offered again -- £397.75 overdue",
+     "decision": "18 May 2022: A further bill missed past the top rung: payment plan offered again -- £314.03 overdue",
      "truth": [
       {
        "k": "Household",
@@ -3194,7 +3556,7 @@
       "message": "Your bill has changed because energy prices have changed.",
       "tariff": "Electricity: Standard variable since 16 Oct 2021; Gas: Standard variable since 1 Nov 2022",
       "pays": "Pay on receipt of bill",
-      "balance": "£835.49 to pay",
+      "balance": "£561.65 to pay",
       "usage": [
        {
         "month": "2022-01",
@@ -3295,11 +3657,10 @@
   }
  ],
  "coverage": {
-  "filled": 6,
+  "filled": 7,
   "of": 8,
   "empty": [
-   "ev",
-   "storage_heating"
+   "ev"
   ],
   "book_breaches": {}
  }

@@ -1,5 +1,5 @@
 ## CURRENT SYSTEM (declared truth) — bounded-parallel autonomy, gate-governed
-Last updated: 2026-11-27T02:59:41Z
+Last updated: 2026-12-01T01:36:53Z
 
 **H_harness — THE BY-CONSTRUCTION GATE'S ESCAPE HATCH NOW NAMES ITS SUBJECT, AND THE `0` IT
 PUBLISHED WAS NOT ONE (this commit).** Rung-1c blocker discharged out of
@@ -2477,11 +2477,11 @@ belief-vs-truth). Adapter+consumer run bounded-parallel, gap last. Deliberately 
 
 ---
 
-**Latest simulation results (2016–2025)** — auto-processed (7044s / 117 min) // run 601887d76a, 2026-11-27:
-- Net margin: £702,470.55 | Gross: £1,013,978.51 | Capital: £30,279
-- Treasury: £250,000 → £952,471 | 0 committee interventions | 54111 bills issued
-- Enterprise value: £262,986.91 | Net after CTS: £250,067
-- Retention: 35 offers, 18/35 retained | 92 no-offer churns | 360 total churned accounts
+**Latest simulation results (2016–2025)** — auto-processed (8748s / 146 min) // run 372beda92f, 2026-12-01:
+- Net margin: £430,253.51 | Gross: £674,287.80 | Capital: £23,408
+- Treasury: £250,000 → £680,254 | 0 committee interventions | 37934 bills issued
+- Enterprise value: £169,258.61 | Net after CTS: £109,794
+- Retention: 23 offers, 15/23 retained | 75 no-offer churns | 250 total churned accounts
 
 <!-- NAIVE_ORGAN_ASKS -->
 **NAIVE ORGAN asks:** — open questions; answer WITH EVIDENCE (`answer_question`) or mark a miss. Never actions.
