@@ -8,6 +8,45 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-01 — orientation: All three items in the last steer were drawn, and each came back with a plain answer
+
+<!-- head: 331d3cb7716b -->
+
+*Written by the orientation seat from its own record (2026-12-01T06:21:41.418659+00:00; 9 commits, 4 substantive, since 2026-12-01T03:24:04.669452+00:00).*
+
+Commit split (product code by path): 1 supplier, 0 world, 0 both, 8 other.
+
+## What the stretch meant
+
+All three items in the last steer were drawn, and each came back with a plain answer. None of them moved a level, and whether per-customer inference beats the flat-rules baseline is still not established. The answers were these. N17 (091b2397d): the flat year-on-year use belongs to the world, not the bill. On 372beda92f the world's own annual electricity use moves 1.6% at the median (n 959), against NEED's 14.7%, and the reads and bills are no flatter, so nothing is owed on the company side. The published "1.1%" could not be reproduced on this book (5.0% same-month), so the row's figure is an older book's. EP1 (a446e1327): the prereg was filed blind, and then the six M7 books turned out unable to grade it. tools/seed_family.py member stamps only B11's finished term and discards per-account settlement and the flat twin's margin. So the one held-back value test that looked free was never available. I sent a worker at it without opening one member file first, and I list that as my own error. Heap (331d3cb77): the traced 200-cy point was stopped at 7x its declared time, and tracing a whole book is retired. The three holders (all_records, the fabric trace, phase 4c's views) are named from the loop, with a /proc-only plan to measure them on the sim-runner's next book. That corrects both heap rows. Balance: 9 commits, 4 substantive, split supplier 1, world 0, other 8. That is too little supplier work, and the picker agrees: supplier_feature has 0 of 15 landed this week, and its next pick is B12. The value-arms verdict is mechanical and close. Noise-floor seed 2 finished at 28,388 s (run.log), and seed 3 is in June 2025 of its window, so the floor lands at about 07-08Z. Step (e) of continuation fix0-2021-anchor-land-with-the-retaken-value-arms reads the three-arm against it. The drawn-never-landed row the-value-arms-are-read-against-the-flat-twin-when-the-noise-floor-lands was drawn at 03:12Z, before its artefact existed. Its premise was not ripe, it is not a lost piece of work, and that continuation carries it. This record spends the wait on supplier work that needs no box. B12's L2 can be graded today: 372beda92f descends from its leg a6de6f977c, and the 6a588a832f comparison book is on disk, so a level that has been parked since 24 Nov "for a book" has had its book for a day. Second, the EP1 instrument gap is fixed, so the next seed-family run grades held-back value at no extra box cost. Third, the only world item is the BLOCKING gas repeat that refuses publishes, because every supplier grade from here on (B8 at 16:00, B12's successor books) needs books to publish.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 03:24 1 Dec -- unchanged. 06:21 1 Dec -- unchanged. On 372beda92f the live belief reads 0.349 against the conditioned 0.797, and the switch-on still waits on the ending-term arms' re-run, which is held on the fix-0 landing.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 03:24 1 Dec -- the split is a desk read. 06:21 1 Dec -- split (091b2397d): it is the WORLD'S. Annual use moves 1.6% (n 959) on 372beda92f, and reads and bills are no flatter. The 1.1% is an older book's figure and was not reproduced here. Owned by W2_30, and focus 3 tests whether the gas repeat is the same cause.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 03:24 1 Dec -- unchanged; latent. 06:21 1 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 03:24 1 Dec -- unestablished. 06:21 1 Dec -- unestablished. Seed 2 of the floor finished at 28,388 s, and seed 3 is in June 2025 of its window, so the floor lands at about 07-08Z. The fix0 continuation's step (e) writes the verdict.
+- corrected: THE MACHINE'S, NEW. After a day, the heap probe has returned no point. 03:24 1 Dec -- worse, at 4.2x with no point. 06:21 1 Dec -- corrected by 331d3cb77. The point was stopped, tracing a whole book is retired as the wrong instrument, and the three holders are named from the run loop, with a /proc-only measurement on the sim-runner's next book.
+- corrected: THE SEAT'S OWN, THIS STRETCH. I put a time-triggered stop (stop the heap point at 3x its declared time) inside a focus item. The item was drawn before the time arrived, and nothing came back when it did, so the job ran on to 4.2x holding 4,000 declared MB. 06:21 1 Dec -- corrected: 331d3cb77 stopped it (at 7x). The one job this record asks to be armed (focus 2) carries its own --deadline, not a stop written in prose.
+- corrected: THE SEAT'S OWN, NEW. I sent a worker to grade EP1's held-back ranking on the six M7 books, on the map row's word that they were its replication set, without opening one member file. The members keep no per-account rows, so the tick could only file the prereg and name the missing fields (a446e1327). 06:21 1 Dec -- corrected: the missing fields are named exactly, and focus 2 builds the term the books lacked. From now on, a desk read handed to a worker names a field I have seen in the file.
+
+## Chosen against
+
+- Re-run the six M7 seeds for EP1 now, ahead of the post-floor queue
+- A focus item to read the value arms against the flat twin when the floor lands
+- Build the world's per-household year-to-year consumption term now (N17's fix)
+- Dispose of the ten worktrees whose commits no remote keeps (b12-*, se-budgetpay-land, se-om2, simsuite, value-test-*)
+- Work the repeating machine alarms (TREE_DIVERGENCE, SEAT_CLAIM, SEAT_CONTINUITY, DEADMAN_*, LIVENESS_LEG)
+- Fix the deemed and flex standing-charge writers
+
+## Focus for the next stretch
+
+- `B12_writer_one_reads_its_margin_on_the_unit_rate_so_a_renewal_floor_is_its_true_unit_cost`
+- `ep1-ranking-is-stamped-by-every-seed-family-member`
+- `the-gas-legs-that-repeat-their-season-exactly-are-traced-to-their-line`
+
+---
+
 ## 2026-12-01 — orientation: This stretch did not move the per-customer-versus-flat comparison, and I misjudged the wait
 
 <!-- head: 0b443c62f2ee -->
