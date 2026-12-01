@@ -122,6 +122,14 @@ world's houses could be right. Against that: every world electric house sits abo
 SERL's sample 40% houses or more, its p75 would land in the houses. So the stock-mix reading cannot
 rescue the houses. That is an inference, not a measurement.
 
+*Correction, 2026-12-01 (seat): the population composition is published, though SERL's sample's is
+not. EHS 2012/13–2013/14, via Ofgem's 2015 insights appendix Table 5: England's storage-heated homes
+are 37% houses and 63% flats, direct-acting 33% and 67%. The world's 39% and 44% flats under-represent
+flats by about 24 points, so stock mix is part of the book-level gap. It still does not rescue the
+houses. See `docs/market_research/how_electric_heated_homes_heat_by_main_fuel_efus_ehs_2026-12-01.md`
+(E14), which also answers Q3: a partial-home heating behaviour is missing, and the cap is not too
+small.*
+
 **Q4, year-on-year drop: FAILS. Q4', the seasonal expectation: HOLDS.** Occupied own-reads flags
 under 0.65 in the post book:
 
