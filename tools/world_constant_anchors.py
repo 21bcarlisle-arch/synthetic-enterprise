@@ -121,7 +121,12 @@ def registered(path: Path = REGISTER) -> set[str]:
 
 
 _HEADER = """\
-# Constants the world draws from that cite no anchor and carry no labelled range.
+# Constants the world draws from that are BARE BY THIS SCAN'S PATTERN: no `docs/` path, publisher
+# from the company scan's list, or URL in the comment block, and no labelled range. This is not
+# "unsourced": the list is the company's, so a block naming only EHS, EFUS, SAP, DUKES, NEED or UK
+# ETS reads bare. 28 of 417 rows did on 2026-12-01 (112 more within 15 lines), most in premise_trace,
+# fabric_physics and premise_population. The list is not widened, since naming a survey is not
+# citing a figure; anchor a row by pointing it at the knowledge page that holds its value.
 # Written by `python3 -m tools.world_constant_anchors --write`; controlled as an EXACT SET by
 # tests/architecture/test_a_world_constant_cites_its_anchor_or_is_a_labelled_range.py.
 # Anchor one (cite its page or source, or label it EVIDENCE RANGE) and strike its line here.
@@ -150,7 +155,8 @@ def _main() -> int:  # pragma: no cover - operator surface
         counts[r["anchor"]] = counts.get(r["anchor"], 0) + 1
     print(f"world constants in {'/, '.join(SCOPE)}/: {len(rows)}  "
           f"cited {counts.get('cited', 0)}  range {counts.get('range', 0)}  "
-          f"bare {counts.get(None, 0)}  unparseable files {len(unreadable)}")
+          f"bare by this scan's pattern (not 'unsourced', see the register header) "
+          f"{counts.get(None, 0)}  unparseable files {len(unreadable)}")
     new, struck = bare() - registered(), registered() - bare()
     for k in sorted(new):
         print(f"  NEW BARE   {k}")
