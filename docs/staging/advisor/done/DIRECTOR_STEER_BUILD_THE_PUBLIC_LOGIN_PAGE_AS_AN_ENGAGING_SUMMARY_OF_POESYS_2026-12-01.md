@@ -194,3 +194,42 @@ return { accent: this.props.accent ?? '#0047FF' };
 </html>
 
 ```
+
+## Done
+
+Built 1 Dec by the delivery seat. The password gate's 401 body in `functions/_middleware.js` is now
+the v0.1 summary, as plain HTML and CSS, in the designed order: the question with the sign-in box,
+five figures, the world, the wall and the supplier scored on the five needs, the galaxy, six honesty
+cards, where it stands, and the footer. The form posts to `/__gate` with `password` and `next`, as
+before. Every gate behaviour is unchanged: every route gated, `noindex`, `no-store`, the fail-closed
+503, the `X-Poesys-Gate` reader header used by the deploy check, and the side-door sweep workflow.
+`/code/galaxy.png` is the one path added to the open set, beside `/robots.txt`. No scripts are on
+the page. The colours are the `site/brand/tokens.css` values, copied into the page because that file
+sits behind the gate. The accent on the black galaxy band is `--blue-soft`, because `--blue-bright`
+on black is about 3:1, under the 4.5:1 the steer sets.
+
+**Figures, recounted from origin and rounded down** (sources in `functions/SIGN_IN_FIGURES.md`).
+Three design figures stood above origin and were cut: tests 40,000 → **35,000** (35,887 collected),
+domain invariants 90 → **50** (`len(ALL_INVARIANTS)`), research notes 289 → **270** (276 Markdown
+notes). Commits 16,673 → 16,500 as designed.
+
+**Copy changed for truth, for the advisor to relay** (the director may still change any of it):
+- The commits line now says "since June 2026, each one *now* gated": the first commits predate the hooks.
+- The tests line no longer says each test names its fault. Many do, not all.
+- "Every check is proven able to catch its fault" became "a check is not trusted until it has been
+  shown to catch the fault it exists for". That is the rule, and not every check has been mutated.
+- The expert reviewer reads "published work", not "each published run".
+- The galaxy is "redrawn from the code itself", not "every week". I did not establish its cadence.
+- The footer adds the analytics sentence, without the privacy link, which is behind the gate.
+
+**Done, as measured** by driving the real middleware in Chromium (every poesys.net request through
+`onRequest`): `/` answers 401 with `X-Robots-Tag: noindex, nofollow`; the galaxy answers 200 without
+auth; `scrollWidth` equals `clientWidth` at 390 px and at 1440 px, so there is no horizontal scroll.
+Screenshots: `docs/design/sign_in_page/sign_in_desktop_2026-12-01.png` and `sign_in_phone_2026-12-01.png`.
+`tests/tools/test_the_password_gate_refuses_a_stranger.py` adds a control. It checks that the page
+and the form are what a stranger gets, that the galaxy opens and `/code/galaxy.png.bak` and `/code/` do
+not, and that the page claims nothing is proven. Taking the galaxy out of the open set reds it
+(mutation run). The live reading after deploy, and the right password still admitting on poesys.net,
+are read by the deploy workflow's own check through the gate.
+
+Decision: harness yes

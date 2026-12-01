@@ -172,3 +172,13 @@ The Actions log was searched for every 6-character fragment of the password, and
 pre-existing test's assertion diff printed a fragment of it into a local gate log on this box,
 because `reader_headers()` read the real file during the test. That test is now isolated from the
 file, the log is deleted, and the live password has never been printed.
+
+## Amendment, 1 Dec: the 401 page is the Poesys summary, and the galaxy picture is open
+
+The director's steer of 1 Dec (`docs/staging/advisor/done/DIRECTOR_STEER_BUILD_THE_PUBLIC_LOGIN_PAGE_AS_AN_ENGAGING_SUMMARY_OF_POESYS_2026-12-01.md`)
+replaces the bare password page with a public summary of the project, with the same form built in.
+**One more path is open: `/code/galaxy.png`,** an exact match beside `/robots.txt`, so the summary
+can show it. The picture is already public in the repository. Nothing else changes: every other
+route, `/code/` included, still answers 401. Every line of the page is a public claim, so its
+figures are fixed and rounded down from origin, with their commands in `functions/SIGN_IN_FIGURES.md`.
+To reverse it, take the path out of `OPEN_PATHS` and put the old `page()` body back from git.

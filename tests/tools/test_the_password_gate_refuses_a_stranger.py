@@ -93,3 +93,31 @@ def test_the_login_is_not_an_open_redirect(tmp_path):
         r = _drive(tmp_path, [{"path": "/__gate", "method": "POST", "env": ENV,
                                "form": {"password": PW, "next": target}}])[0]
         assert r["status"] == 303 and r["location"] == "/", target
+
+
+def test_the_stranger_meets_the_summary_and_only_the_galaxy_is_open(tmp_path):
+    # Director's steer, 1 Dec: the 401 page is the Poesys summary with the form built in, and
+    # site/code/galaxy.png is the ONE asset served without the password.
+    page, galaxy, near_galaxy, code_page, wrong = _drive(tmp_path, [
+        {"path": "/proof/?x=1", "env": ENV},
+        {"path": "/code/galaxy.png", "env": ENV},
+        {"path": "/code/galaxy.png.bak", "env": ENV},
+        {"path": "/code/", "env": ENV},
+        {"path": "/__gate", "method": "POST", "env": ENV, "form": {"password": "guess", "next": "/x"}},
+    ])
+    # Defect: the exemption missing, so the page shows a broken picture.
+    assert galaxy["served"]
+    # Defect: the exemption written as a prefix, opening its neighbours.
+    for gated in (near_galaxy, code_page):
+        assert gated["status"] == 401 and not gated["served"]
+    body = page["body"]
+    assert page["status"] == 401 and page["robots"] == "noindex, nofollow"
+    # Defect: the summary page losing the form, or the form no longer posting as the gate reads it.
+    assert '<form method="post" action="/__gate">' in body
+    assert 'name="password"' in body and '<label for="pw">' in body and '<button type="submit">' in body
+    assert 'name="next" value="/proof/?x=1"' in body
+    assert 'src="/code/galaxy.png"' in body and 'alt="A network map' in body
+    assert "<script" not in body
+    # The thesis is an open question on a public page, never a proven one.
+    assert "still open" in body and "proven" not in body.lower()
+    assert 'role="alert"' in wrong["body"] and "not right" in wrong["body"]
