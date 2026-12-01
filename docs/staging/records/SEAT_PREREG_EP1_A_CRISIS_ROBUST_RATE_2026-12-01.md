@@ -68,3 +68,27 @@ candidate for a G9-visible design note, not a build.
 ## Result
 
 *Appended below after the read. No line above is to be edited.*
+
+## Result for P1, read 2026-12-01 after the prereg was committed (`023766150`, 19:20Z): R3 lifts the 2022 ranking, but by itself it is not shown above flat
+
+Script: `/var/tmp/ep1_2022/r3.py`. It reproduces R0 at 2022 as −0.0407 [−0.0710, −0.0095] on 651
+accounts (277 veterans).
+
+| measure, 2022 cut, 651 accounts | result | prediction | grade |
+|---|---|---|---|
+| R3 − R0 (same accounts, same pairs) | **+0.071 [+0.052, +0.092]** | > 0, excludes 0 (≈85%) | **supported** |
+| R3's own term | +0.030 [−0.004, +0.066] | > 0, excludes 0 (≈55%) | **cannot tell**, so this prediction missed |
+| books where R3 > R0 | 6 of 6 | (not registered) | |
+| books where R3 < 0 | 2 of 6 (61114 −0.016, 61117 −0.060) | (not registered) | |
+
+**What it says.** Carrying the pre-shock rate forward removes the reversal: every book moves up,
+and the pooled term goes from below flat to not distinguishable from flat. It does **not** restore
+"inference beats flat" at the 2022 cut. The newcomers still carry R0's crisis rate, and 374 of the
+651 accounts are newcomers. The unregistered cross pairs (one veteran and one newcomer in the same
+segment) move from +0.009 to +0.042, so mixing two rates formed over different years does not by
+itself order the cross pairs badly. R3 has no answer for an account acquired inside the shock.
+That is the gap R1 is meant to test. R1 keeps a newcomer's months before September 2021, and only
+for a newcomer that has some.
+
+R3's controls are R0 by its rule (see above), so this result says nothing about 2020 or 2023.
+P2 to P5 wait for the re-run.
