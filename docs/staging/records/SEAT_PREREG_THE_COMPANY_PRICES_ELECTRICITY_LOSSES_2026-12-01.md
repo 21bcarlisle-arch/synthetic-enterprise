@@ -81,3 +81,8 @@ that grade stands.
 - On arm: `/var/tmp/se-losspricing/on/run_output.json`, awaiting the off arm's artefact. It runs in its
   own worktree at the same commit, with the switch's one line set to True before the run.
 - Both arms use `python3 -m tools.run_annual_report`, the default book that B12 uses.
+
+**Queued 2026-12-01 at 4734b6fb2** (on origin): `longjob-losspricing-off-4734b6fb2-queued`, awaiting the
+B12 artefact, and `longjob-losspricing-on-4734b6fb2-queued`, awaiting the off arm's. Worktrees are
+`/var/tmp/se-losspricing/wt-{off,on}`. The two differ only in line 40 of `company/pricing/settlement_losses.py`,
+checked with `diff -r` over `company/`.
