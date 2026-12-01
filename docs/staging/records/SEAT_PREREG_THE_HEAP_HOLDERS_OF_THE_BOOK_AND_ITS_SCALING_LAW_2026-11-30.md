@@ -139,3 +139,64 @@ inherited tracing, not the frame count. The probe now calls
 `os.register_at_fork(after_in_child=tracemalloc.stop)`. Checked both ways in a fork pool: workers
 trace without the hook (`[True, True]`), do not with it (`[False, False]`), and the parent keeps
 tracing. Relaunched unchanged otherwise. P6 to P8' stand.
+
+## Deviation, 1 Dec 05:34Z: the fork fix did not save the 2017 point, and tracing a book is retired
+
+`longjob-heap-holders-200-e2017b` (launched 00:12:48Z, with the at-fork stop) was stopped by the seat at
+05:34Z after 5 h 21 min wall clock, against 45 min declared: 7x, past the 3x stop rule. It used 5 h 26 min
+CPU, peaked at 5.9 GB and 584 MB swap, and held 1.8 GB resident when stopped. Its only output is
+`s200e2017b/point_200.stderr`, the same 240-byte PyTensor warning. There was no `point_200.json` and no
+holder snapshot. P5 is **refuted**: the at-fork stop was real but was not the cost. CPU time roughly equal
+to wall time means the parent alone was tracing for five hours. P6, P7 and P8' stay **ungraded**.
+
+So no traced point on any window has returned: 1,000, 2,000, 200-to-2017 and 200-to-2017 with untraced
+workers. **tracemalloc on a book is the wrong instrument, and no third traced point is launched.** The
+holders are named below by reading what the run loop keeps across years. They are sized by arithmetic,
+and that arithmetic is checked against an RSS curve that only observes.
+
+## The three holders that grow with customer-years, named by reading the loop
+
+1. **The settled book `all_records`** (`simulation/run_phase2b.py:6360`). `fold_to_days` turns each term
+   into one `dict` per (customer, commodity, day), and the list keeps every row until phase 4c closes the
+   books (`simulation/run_phase4c_on_phase2b.py:421`). The term record has 23 literal fields
+   (`simulation/hedged_settlement.py:122-381`). The loop adds 11 more (`rec["..."] =` in `run_phase2b`)
+   and the fold adds 4, so there are at least 38. With `sys.getsizeof` on a 40-field float dict, a row is
+   1,792 B, which is **0.65 MB per commodity-customer-year**. At 60 fields it is 3,024 B, or 1.10 MB. Most
+   of that is the dict shell and boxed floats, not the content: the same row as a 40-column float32
+   array is 160 B. This is **accidental in representation**, P8's class with a different holder.
+   - **P9 (arithmetic, before any measurement):** `all_records` is the largest holder. It holds 0.6 to
+     1.2 MB per settled customer-year, enough to carry the whole 1.00 MB/cy marginal measured on 25 Oct
+     by itself.
+2. **The fabric trace** (`FabricDemandSeries`, built by `build_fabric_series_for_site` in `_main`,
+   `run_phase2b.py:2255`). It is 0.36 MB per fabric-eligible premise-year as built today (P8', above). It
+   is built for the whole window **before** settlement starts, so it scales with premises x window, not
+   with settled years.
+3. **Phase 4c's per-account views, built while 1 and 2 are still held.** These are `bills`,
+   `billed_read_events`, the DD collection, balance and level books, and `credit_refund_log`
+   (`run_phase4c_on_phase2b.py:34-216`). Each is a dict per account-month or per event: about 12 to 30
+   dicts per customer-year, so about 0.05 to 0.15 MB/cy at 2 to 5 KB a dict. They are smaller per cy
+   than 1. They matter because they **stack on top of** 1 at the one moment the run peaks. Peak RSS is
+   1 + 2 + 3 together, not the largest of them.
+
+None of the three is obviously superlinear, so P4 (convexity) has no named home yet. The candidate to
+check first is a phase-4c pass that re-walks `all_records` per account.
+
+## Measurement plan: no traced job, no new job
+
+The plan is to observe the **sim-runner's next book** once it launches, not a new run. An observer in the
+shape of `tools/sample_gate_rss_premium.py` (VmHWM plus the tree-sum VmRSS from `/proc`, every 10 s,
+with a deadline) is pointed at the producer's pid. Each sample is joined by timestamp to the run's own
+stdout progress lines. The three holders separate **in time**, so a single RSS curve sizes each one:
+
+- **Holder 2:** the RSS step between the end of the population build and the first settled term,
+  divided by fabric premise-years (the run's own counts).
+- **Holder 1:** the RSS slope across the settlement loop, per settled customer-year on the campaign's
+  own `customer_years_committed` by year, after holder 2's step is taken off. P9 is graded here.
+- **Holder 3:** the rise from the end of phase 2b to the run's VmHWM inside phase 4c, divided by
+  customer-years.
+
+The cross-check is arithmetic: the row count (settled customer-commodity-days, from the campaign's own
+committed customer-years) x the `getsizeof` of one real folded row. No run output carries `all_records`,
+so the row's size comes from `fold_to_days` on one in-process term in a test, not from a book. If holder 1's slope and that product
+disagree by more than 30%, the field count above is wrong, and that disagreement is the next thing to
+read. This plan was written before the curve was taken, and P9 is graded against it.
