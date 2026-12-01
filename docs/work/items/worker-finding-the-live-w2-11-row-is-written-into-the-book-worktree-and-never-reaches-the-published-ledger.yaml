@@ -1,0 +1,27 @@
+id: worker-finding-the-live-w2-11-row-is-written-into-the-book-worktree-and-never-reaches-the-published-ledger
+title: The live W2_11 row is written into the book's worktree and never reaches the published
+  ledger, so neither route RUNG 4b knows can refresh it
+lane: building
+kind: harness
+affects: null
+class: standard
+severity: LATENT
+source: finding
+evidence:
+- docs/staging/WORKER_FINDING_THE_LIVE_W2_11_ROW_IS_WRITTEN_INTO_THE_BOOK_WORKTREE_AND_NEVER_REACHES_THE_PUBLISHED_LEDGER_2026-12-01.md
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: null
+blocked_by: []
+occurrences: 1
+state: open
+opened_at: '2026-12-01T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked: null
+obsolete: null
+finding_lane: H_harness

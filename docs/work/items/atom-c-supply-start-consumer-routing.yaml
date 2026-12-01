@@ -1,0 +1,34 @@
+id: atom-c-supply-start-consumer-routing
+title: 'C_supply_start_consumer_routing: level 0 -> 2 (idle)'
+lane: supplier
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#C_supply_start_consumer_routing
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: C_supply_start_consumer_routing
+blocked_by: []
+occurrences: 1
+state: parked
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked:
+  reason: 'Re-measured 2026-12-01 on run_output_latest (09:10, producing commit 3e91a1c323):
+    1,030 of 1,030 legs'' acquisition_date equals their first bill''s period_start,
+    won_successor_activations is {}. Nothing to route; the map block_reason park is
+    not read by the draw (third draw: 11-14, 11-15, 12-01). Unpark if any book has
+    a non-empty won_successor_activations or a leg whose acquisition_date predates
+    its first bill.'
+  revisit: '2026-12-15'
+obsolete: null
+finding_lane: C_customer_ops
+held: null
