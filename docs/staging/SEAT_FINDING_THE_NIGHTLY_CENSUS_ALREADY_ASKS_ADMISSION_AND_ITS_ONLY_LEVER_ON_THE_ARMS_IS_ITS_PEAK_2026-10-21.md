@@ -75,3 +75,23 @@ the box right now. The verdict parser also has to sum several pytest summaries w
 an UNPROVEN, and that change needs its own controls. It is handed on as a continuation.
 `/var/tmp/census_mem_20261021.log` is sampling tonight's anon/file split every 20 s until the unit
 exits. It gives the first reading of how much of the peak is page cache.
+
+## 2026-12-01: the peak grew, and the prediction now gets a test at no cost
+
+**The peak has grown past the weight.** systemd's peaks: 11-27 12.4G, 11-28 16.8G, 11-29 12.1G,
+11-30 9.5G. The declared weight is still 11,981 MB, so on three of the four nights the reservation
+was below the peak.
+
+**A correction to "Pytest workers: one".** That is still true of pytest, but the
+`census_mem_20261021b.log` sample shows **30 processes** in the unit, multiprocessing forkservers
+the tests start. It also shows the split the 10-21 run never reported: **anon peaked at 6.2 GB and
+file (page cache) at 4.3 GB**, against a total of 10.3 GB. Roughly a third to two-fifths of the
+"peak" is reclaimable cache. If admission's budget is compared with declared weights rather than
+with MemAvailable, sizing the weight to the cgroup peak over-reserves. That question should be
+settled before the weight is re-derived again.
+
+**Built instead of a re-run.** The progress plugin now records the unit's cgroup anon/file/current
+after every module, to `/var/tmp/head_census_memory_<date>.tsv`. The census prints each top-level
+directory's entry, peak and rise to the journal (`memory_by_directory`). The next ordinary run
+settles the prediction above. A per-directory rise never above ~8.9 GB supports it. One directory
+rising past that refutes it and names the directory.

@@ -8,7 +8,7 @@ class: standard
 severity: LATENT
 source: finding
 evidence:
-- docs/staging/SEAT_FINDING_THE_NIGHTLY_CENSUS_ALREADY_ASKS_ADMISSION_AND_ITS_ONLY_LEVER_ON_THE_ARMS_IS_ITS_PEAK_2026-10-21.md
+- docs/staging/done/SEAT_FINDING_THE_NIGHTLY_CENSUS_ALREADY_ASKS_ADMISSION_AND_ITS_ONLY_LEVER_ON_THE_ARMS_IS_ITS_PEAK_2026-10-21.md
 knowledge_gap: null
 insight: null
 decider: machine
@@ -16,12 +16,18 @@ director_rank: null
 atom: null
 blocked_by: []
 occurrences: 1
-state: open
+state: parked
 opened_at: '2026-10-21T00:00:00+00:00'
 chosen_at: null
 closed_at: null
 chosen_by: null
 done_evidence: null
-parked: null
+parked:
+  reason: Memory stream landed at 7584c9ad3; the next completed census prints per-directory
+    cgroup entry/peak/rise to the journal and /var/tmp/head_census_memory_<date>.tsv.
+    Read it to confirm or refute the <=8.9 GB per-directory prediction. First settle
+    whether admission should size the weight to anon (6.2 GB on 10-21) or to the cgroup
+    peak, which includes ~4 GB of page cache.
+  revisit: '2026-12-03'
 obsolete: null
 finding_lane: H_harness
