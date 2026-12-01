@@ -2795,14 +2795,14 @@
     },
     "g0": 0.10548273974204082,
     "gap": 0.19693348462092186,
-    "measured_at": "2026-12-01T12:17:44.770117+00:00",
+    "measured_at": "2026-12-01T23:12:41.650573+00:00",
     "metric": "prediction",
     "normalisation": "divisor",
     "normalisation_reason": "",
     "note": "EPC-vs-actual fabric gap: register HLC against SIM truth",
     "raw_gap": 0.0207730835047619,
     "raw_gap_is": "the numerator of gap = raw_gap / g0",
-    "run_git_commit": "30f4aed5d27d9b21b72f7aa8830221e5573e0892",
+    "run_git_commit": "7808a5bfdb65c77844bc1a3b08799c69372a3671",
     "twin_atom_id": "C14_thermal_parameter_inference"
   },
   "W1_12_premise_trace_generator": {
@@ -3158,14 +3158,14 @@
     },
     "g0": 0.10548273974204082,
     "gap": 0.17795360394140317,
-    "measured_at": "2026-12-01T12:17:44.770117+00:00",
+    "measured_at": "2026-12-01T23:12:41.650573+00:00",
     "metric": "prediction",
     "normalisation": "divisor",
     "normalisation_reason": "",
     "note": "inferred-vs-actual fabric gap: C14 posterior against SIM truth",
     "raw_gap": 0.01877103369070924,
     "raw_gap_is": "the numerator of gap = raw_gap / g0",
-    "run_git_commit": "30f4aed5d27d9b21b72f7aa8830221e5573e0892",
+    "run_git_commit": "7808a5bfdb65c77844bc1a3b08799c69372a3671",
     "twin_atom_id": "C14_thermal_parameter_inference"
   },
   "W1_14_weather_cells_for_household_heat_load": {
