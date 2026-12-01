@@ -207,3 +207,70 @@ predictions did not rule that out, and it may add refusals on `consent_ppm_offer
 | 4 | open (D lane) |
 | 6 | closed, 8aa5aa350a |
 | 7 | closed, 2026-11-18 |
+
+## Class 1, the 2021-12-31 window, beside its prediction (worker, 2026-12-01)
+
+`longjob-c32-class1-window-2021` finished on 22 Nov at 13:54Z (3,003 s), on origin/main
+`b9ca3a24c9`. That is before 1d10593509 (no premise step after supply ended). The artefact is
+`/var/tmp/c32c1/r2021.json`, read for the first time today. The pre-registration was unchanged.
+
+| action | predicted | printed |
+|---|---|---|
+| `consent_ppm_offer` | both | asked 94: 51 permitted, 43 refused (31 on 27.5-27.8, 21 on 27.6(a)(iii); some on both) |
+| `recovery_through_the_meter` | permitted ≥1, refused ≥1, on 27A or Breathing Space | asked 16: 2 permitted, 14 refused, all on `slc_27a_self_disconnection`; Breathing Space named 0 times |
+| `debt_objection_on_switching` | asked ≥1, permitted ≥1, refused 0 | asked 1 (SYN-2016-206, 2018-04-25): permitted |
+| `own_hold_winter_moratorium` | named in 0 | named in 0 |
+
+**The prediction held on every row.** Class 1's done-means asked for both legs of both actions:
+- **Meter recovery:** met.
+- **Debt objection:** its refuse leg is still not taken in operation. As pre-registered, that is a
+  finding about how far the world reaches, so the window is not lengthened. One objection request
+  in six years is the binding fact. Breathing Space × a switch × debt over the de-minimis did not
+  occur.
+
+**New, and more important than the tally (class 8, owner C32 with the payment triad).** All 16
+meter-recovery asks are dated **2021-12-31**, the run's last day. The 2016 window's one ask was
+dated 2016-12-31 too. The desk asks the recovery row at every advance
+(`collections_journey._read_meter_recoveries` → `_pause_recovery`). In the live run, though, an
+account's journey is advanced only:
+- by a `record_period` walk when one of its bills posts (`background/live_payment_triad.py:2137`), or
+- by the `run_end` walk (`:2152`).
+
+A refused ask pauses deductions only **after** the day it is asked. So all 14 27A refusals land
+after every deduction the run counted has been posted as cash. **In operation, the gate decides the
+meter row both ways, and its refusal changes nothing.**
+
+Explanations, ranked by the evidence:
+1. **Most likely: no bill is posted on these accounts after the move,** so no `record_period` walk
+   comes back to them before `run_end`. Two things support it:
+   - the desk's own docstring: "a household on a meter misses none, so nothing else would bring
+     this desk back";
+   - every ask in both windows sits on the report end.
+
+   It is not yet tested. The test is to count `record_period` walks per moved account after its
+   `moved_on`.
+2. Walks do happen, but `advance` returns early (`through <= after`) because the Consent day's walk
+   already passed `through`. This is less likely, because a later bill would move `through` forward.
+3. The probe's wrapper missed mid-run asks. This is ruled out: the wrapper replaces
+   `winter_moratorium.may_take`, the name `_pause_recovery` resolves through `_gate.may_take` at
+   call time.
+
+There is also a second oddity: 14 of 16 moved households are on the 27A watch at the end. That is
+consistent with a watch counting interruptions over up to five years with no lapse. It is
+unestablished, and it is worth reading once class 8's walk is fixed, because the refusal share
+depends on when the question is asked.
+
+*Done means for class 8:* a live run in which a moved meter's recovery row is asked on a date
+before the run's end, and a 27A refusal pauses at least one deduction the run would otherwise
+have posted. This needs a walk trigger for accounts on a meter, and that sits in
+`background/live_payment_triad.py`, outside this atom's file_scope. It changes live books, so it
+lands after a pre-registered prediction of which book columns move.
+
+| class | state |
+|---|---|
+| 1 | meter recovery met (2 permitted, 14 refused); debt objection refuse leg not reached by the world in six years, recorded, not chased |
+| 3 | open (W2 meter book, with C32's check (e)) |
+| 4 | open (D lane) |
+| 6 | closed, 8aa5aa350a |
+| 7 | closed, 2026-11-18 |
+| 8 | **open: the meter-recovery gate is asked only at run end, so its refusals pause nothing (C32, with the triad)** |
