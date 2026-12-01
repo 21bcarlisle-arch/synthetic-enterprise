@@ -123,3 +123,18 @@ def test_a_new_commit_is_read_fresh_so_the_cache_never_serves_a_stale_split(tmp_
     after = pms.split(window=5, repo=tmp_path)
     assert (before["product"], before["machinery"]) == (1, 0)
     assert (after["product"], after["machinery"]) == (1, 1)
+
+
+def test_a_records_commit_counts_and_a_close_out_folded_into_the_work_does_not(tmp_path):
+    """The records share counts commits that are ONLY bookkeeping (director ruling 1 Dec, item 2).
+    Both sides at once: if `is_records_commit` read everything as records, or nothing, this fails,
+    and a close-out folded into a code commit (what the ruling asks for) must not count."""
+    commit = _repo_with_commit(tmp_path, "docs/staging/A_FINDING.md")
+    commit("docs/work/items/x.json")
+    commit("company/a.py")
+    r = pms.records_share("2020-01-01", "2030-01-01", repo=tmp_path, rev="HEAD")
+    assert (r["n"], r["records"]) == (3, 2)
+    assert pms.is_records_commit(["docs/staging/A.md", "docs/observability/.x.json"])
+    assert not pms.is_records_commit(["docs/staging/A.md", "background/work_items.py"])
+    assert not pms.is_records_commit([]), "an empty commit is not evidence of bookkeeping"
+    assert r["enough_to_judge"] is False and r["over_cap"] is False, "3 commits cannot judge a cap"

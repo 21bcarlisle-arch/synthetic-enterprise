@@ -462,3 +462,37 @@ def test_the_anchor_set_check_is_wired_into_the_gate(monkeypatch):
     assert saf.main(["--gate"]) == 1
     monkeypatch.setattr(saf, "anchor_set_refusal", lambda: None)
     assert saf.main(["--gate"]) == 0
+
+
+def test_the_floor_leaves_out_a_directory_its_conftest_ignores_and_nothing_else():
+    """`archive/conftest.py` sets `collect_ignore_glob = ["*"]`, so pytest collects none of its
+    tests. Counting them put the floor (39,947) above a real collection (35,885) on 1 Dec and
+    refused every honest figure. Both sides: the ignored tree drops out, and a conftest that
+    ignores something narrower, or a sibling tree, keeps counting."""
+    from tools import startup_anchor_freshness as saf
+    counts = {"archive/tests/test_a.py": 40, "tests/test_b.py": 7, "tests/sub/test_c.py": 3}
+    conftests = {"archive/conftest.py": b'collect_ignore_glob = ["*"]\n',
+                 "tests/conftest.py": b'collect_ignore_glob = ["*_slow.py"]\n',
+                 "tests/sub/conftest.py": b'# collect_ignore_glob = ["*"]\nX = "*"\n'}
+    assert saf._floor_over(counts, conftests) == 10
+    assert saf._floor_over(counts, {}) == 50, "with no conftest every test file counts"
+
+
+def test_a_build_line_corrected_down_to_a_real_collection_is_inside_the_band(monkeypatch):
+    """On 1 Dec the Build line was corrected from 39,465 to a real collection of 35,885. The band
+    folded the tree being committed in as a MAX only, so it read 39,465-39,465: the honest figure
+    was UNDERSTATES and the old one was over the cap, and no figure could pass. The committed tree
+    is an end of the window on both sides; a missing live Build line (read as 0) is not."""
+    import datetime as dt
+
+    from tools import startup_anchor_freshness as saf
+    declared = dt.date(2026, 12, 1)
+    low_before = f"--before={declared - dt.timedelta(days=saf.DECLARED_DATE_TOLERANCE_DAYS)} 00:00:00"
+    monkeypatch.setattr(saf, "_git", lambda *a: "low" if a[0] == "rev-list" and a[2] == low_before
+                        else "head")
+    figs = {"commits": 10, "modules": 5, "lines": 100, "tests_floor": 30_000, "tests": 39_465}
+    monkeypatch.setattr(saf, "_figures_at", lambda rev: dict(figs))
+    monkeypatch.setattr(saf, "_figures_in_working_tree", lambda: {**figs, "tests": 35_885})
+    assert saf._band_and_ends(declared)[0]["tests"] == (35_885, 39_465)
+    monkeypatch.setattr(saf, "_figures_in_working_tree", lambda: {**figs, "tests": 0})
+    assert saf._band_and_ends(declared)[0]["tests"] == (39_465, 39_465)

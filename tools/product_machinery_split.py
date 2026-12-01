@@ -182,6 +182,56 @@ def split(window: int = 200, repo: Path | None = None) -> dict:
     }
 
 
+#: RECORDS: a commit every one of whose paths is bookkeeping -- staging and finding documents, the
+#: work store, observability state, status and hand-off notes, weekly reviews and map rows. Asked
+#: by the director's 1 Dec ruling, item 2: "Records and staging commits should be a minority of the
+#: week". A commit that also touches code, world, supplier, knowledge or site is the work, and a
+#: close-out folded into it is what the ruling asks for, so it does not count here.
+RECORD_PREFIXES = ("docs/staging/", "docs/observability/", "docs/work/", "docs/status/",
+                   "docs/claude/", "docs/direction/", "docs/context-handshake", "docs/operations/",
+                   "docs/design/maturity_map.yaml", "docs/design/simplifications/",
+                   "CLAUDE_HISTORY.md", "background/.")
+#: The cap is the ruling's own word, "a minority": strictly under half of the week's commits.
+RECORDS_SHARE_CAP = 0.50
+#: The target the machine sets. No published benchmark exists for a bookkeeping share of commits,
+#: so it is taken from our own record: the median of the eight weeks before the 23 Nov spike
+#: (28 Sep to 22 Nov, origin, non-merge, measured 1 Dec): 32.1 29.7 46.3 39.8 30.1 35.1 35.5 33.4%,
+#: median 34.25%, rounded down. It asks for a level the machine has reached while doing the work,
+#: and it may itself be lax: a third of all commits as bookkeeping was never judged right.
+RECORDS_SHARE_TARGET = 0.34
+
+
+def is_records_commit(paths: list[str]) -> bool:
+    """True when the commit touched paths and every one of them is bookkeeping."""
+    kept = [p.strip() for p in paths if p.strip()]
+    return bool(kept) and all(p.startswith(RECORD_PREFIXES) for p in kept)
+
+
+def records_share(since: str, until: str, repo: Path | None = None,
+                  rev: str = "origin/main") -> dict:
+    """The records share of `rev`'s non-merge commits in [since, until), with its n."""
+    r = subprocess.run(
+        ["git", "log", rev, "--no-merges", f"--since={since}", f"--until={until}",
+         "--pretty=%x1e%h", "--name-only"],
+        cwd=str(repo or PROJECT), capture_output=True, text=True, timeout=120)
+    if r.returncode != 0:
+        raise RuntimeError(f"git log {rev} failed: {r.stderr.strip()[:200]}")
+    n = records = 0
+    for block in r.stdout.split("\x1e"):
+        lines = [ln for ln in block.splitlines() if ln.strip()]
+        if not lines:
+            continue
+        n += 1
+        records += is_records_commit(lines[1:])
+    share = records / n if n else None
+    return {"since": since, "until": until, "n": n, "records": records,
+            "share": round(share, 4) if share is not None else None,
+            "cap": RECORDS_SHARE_CAP, "target": RECORDS_SHARE_TARGET,
+            "over_cap": bool(share is not None and n >= MIN_CLASSIFIED
+                             and share >= RECORDS_SHARE_CAP),
+            "enough_to_judge": n >= MIN_CLASSIFIED}
+
+
 def main() -> int:
     for window in (50, 100, 200, 400):
         r = split(window)
@@ -194,5 +244,18 @@ def main() -> int:
     return 0
 
 
+def main_records(since: str, until: str) -> int:
+    r = records_share(since, until)
+    share = "n/a" if r["share"] is None else f"{r['share']:.1%}"
+    verdict = ("too thin to judge" if not r["enough_to_judge"]
+               else "OVER CAP" if r["over_cap"] else "under cap")
+    print(f"  {since} to {until}: records {r['records']} of n={r['n']} non-merge commits on "
+          f"origin/main = {share}   cap <{r['cap']:.0%} ({verdict})   target {r['target']:.0%}")
+    return 0
+
+
 if __name__ == "__main__":
+    import sys
+    if len(sys.argv) == 4 and sys.argv[1] == "--records":
+        raise SystemExit(main_records(sys.argv[2], sys.argv[3]))
     raise SystemExit(main())

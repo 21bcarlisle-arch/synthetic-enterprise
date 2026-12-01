@@ -217,6 +217,37 @@ def _collectible_test_functions(source: bytes) -> int:
             total += sum(m.name.startswith("test_") for m in node.body
                          if isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef)))
     return total
+
+def _ignores_its_whole_directory(conftest_source: bytes) -> bool:
+    """True when a conftest sets `collect_ignore_glob` to a list holding `"*"`, read as CODE.
+
+    That is how `archive/conftest.py` keeps pytest out of the archived supplier: its 399 test files
+    carry about 4,000 test functions that no run collects. Counting them put the floor at 39,947
+    against a real collection of 35,885 on 1 Dec, so every honest figure was refused.
+    """
+    try:
+        tree = ast.parse(conftest_source)
+    except (SyntaxError, ValueError):
+        return False  # an unreadable conftest excludes nothing: the floor stays a floor
+    for node in tree.body:
+        if (isinstance(node, ast.Assign)
+                and any(isinstance(t, ast.Name) and t.id == "collect_ignore_glob"
+                        for t in node.targets)
+                and isinstance(node.value, (ast.List, ast.Tuple))
+                and any(isinstance(e, ast.Constant) and e.value == "*" for e in node.value.elts)):
+            return True
+    return False
+
+
+def _floor_over(test_counts: dict[str, int], conftests: dict[str, bytes]) -> int:
+    """The test functions pytest can reach: a file under a directory whose conftest ignores
+    everything is not collected, so it does not count toward a floor on what is."""
+    ignored = [rel.rpartition("/")[0] + "/" for rel, body in conftests.items()
+               if _ignores_its_whole_directory(body)]
+    return sum(n for rel, n in test_counts.items()
+               if not any(rel.startswith(d) for d in ignored))
+
+
 #: Matched on the NUMBER AND ITS NOUN, so rewording the sentence around a figure keeps passing and
 #: deleting the figure refuses. Each pattern is anchored on the words the header uses to say what
 #: the quantity IS -- never on its current value.
@@ -527,7 +558,8 @@ def _figures_at(rev: str) -> dict[str, int]:
     names = _git("ls-tree", "-r", "--name-only", rev).splitlines()
     modules = [n for n in names if n.endswith(".py")]
     lines = 0
-    test_funcs = 0
+    test_counts: dict[str, int] = {}
+    conftests: dict[str, bytes] = {}
     if modules:
         spec = "".join(f"{rev}:{n}\n" for n in modules).encode()
         done = subprocess.run(("git", "cat-file", "--batch"), cwd=str(PROJECT),
@@ -542,9 +574,12 @@ def _figures_at(rev: str) -> dict[str, int]:
             body = blob[j + 1:j + 1 + size]
             lines += body.count(b"\n")
             if _is_test_file(modules[k]):
-                test_funcs += _collectible_test_functions(body)
+                test_counts[modules[k]] = _collectible_test_functions(body)
+            elif modules[k].rpartition("/")[2] == "conftest.py":
+                conftests[modules[k]] = body
             i = j + 1 + size + 1
             k += 1
+    test_funcs = _floor_over(test_counts, conftests)
     out = {
         "commits": int(_git("rev-list", "--count", rev)),
         "modules": len(modules),
@@ -570,7 +605,8 @@ def _figures_in_working_tree() -> dict[str, int]:
     """
     modules = [n for n in _git("ls-files", "--", "*.py").splitlines() if n]
     lines = 0
-    test_funcs = 0
+    test_counts: dict[str, int] = {}
+    conftests: dict[str, bytes] = {}
     for rel in modules:
         try:
             body = (PROJECT / rel).read_bytes()
@@ -578,7 +614,10 @@ def _figures_in_working_tree() -> dict[str, int]:
             continue  # deleted-but-tracked: the committed copy already sets the other bound
         lines += body.count(b"\n")
         if _is_test_file(rel):
-            test_funcs += _collectible_test_functions(body)
+            test_counts[rel] = _collectible_test_functions(body)
+        elif rel.rpartition("/")[2] == "conftest.py":
+            conftests[rel] = body
+    test_funcs = _floor_over(test_counts, conftests)
     tests = _tests_figure((PROJECT / "CLAUDE.md").read_text(encoding="utf-8", errors="replace"))
     return {
         "commits": int(_git("rev-list", "--count", "HEAD")),
@@ -608,12 +647,21 @@ def _band_and_ends(declared: dt.date) -> tuple[dict[str, tuple], dict[str, tuple
                     "HEAD")
     head = _git("rev-parse", "HEAD")
     low, high = _figures_at(low_rev), _figures_at(high_rev or head)
+    live: dict = {}
     if not high_rev or high_rev == head:
+        # The tree this commit creates is an END of the window, on BOTH sides. Folded in as a max
+        # only, it assumed the suite always grows: on 1 Dec the Build line was corrected DOWN to a
+        # real collection (39,465 -> 35,885) and the band stayed 39,465-39,465, so the corrected
+        # figure read UNDERSTATES while the cap refused the old one. The floor and the cap still
+        # bound it independently of what anyone types.
         live = _figures_in_working_tree()
-        high = {k: v if (v is None or live[k] is None) else max(v, live[k])
-                for k, v in high.items()}
-    band = {k: (None, None) if (low[k] is None or high[k] is None)
-            else (min(low[k], high[k]), max(low[k], high[k])) for k in low}
+    band = {}
+    for k in low:
+        if low[k] is None or high[k] is None:
+            band[k] = (None, None)
+            continue
+        ends_k = [low[k], high[k]] + ([live[k]] if live.get(k) else [])  # 0 = no Build line
+        band[k] = (min(ends_k), max(ends_k))
     ends = {k: (low[k] is not None, high[k] is not None) for k in low}
     return band, ends
 
