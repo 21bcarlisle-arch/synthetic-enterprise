@@ -1179,116 +1179,160 @@ def collapse_cohort_tenure(cohort_tenure: str) -> TenureType:
 
 # ---------------------------------------------------------------------------
 # The COUPLED OBSERVED BLOCK: accommodation/cars/nssec sampled from
-# P(A|T)·P(C|T)·P(S|T) given the tenure spine T (cohort_schema.json's own
-# "block" grouping). HONEST SIMPLIFICATION (R10, dated 2026-07-21): no full
-# published conditional cross-tab at this exact 4x5 / 4x3 / 4x4 granularity is
-# checked into this repo (none exists in open UK data at this joint
-# granularity -- see the fusion register's own tenure×fabric/cars/nssec
-# entries). These are DOCUMENTED SHAPES that reproduce the DIRECTION and the
-# real measured Cramér's V from `population_fusion_assumptions_register.json`
-# (tenure×fabric V=0.273, tenure×cars V=0.303 -- the strongest measured pair,
-# tenure×nssec V=0.229), NOT a cited conditional-percentage table -- the same
-# "shape reproduces the anchor" discipline `household_budget.py` already uses
-# for its income ladder. Base national marginals are order-of-magnitude
-# EHS/Census-consistent estimates (R10), tilted per tenure by direction only.
+# P(A|T)·P(C|T)·P(S|T) given the tenure spine T (cohort_schema.json's "block"),
+# and heating_fuel from P(fuel|region). All four are the OBSERVED Census 2021
+# E&W conditionals the commons has held since 2026-07-20
+# (`docs/market_research/population_coverage/crosstabs.json`: RM003 accom x
+# tenure, RM131 tenure x cars, RM138 tenure x NS-SEC, TS046 fuel x region, with
+# `marginals.json` for the Bayes inversions), banded to the cohort levels by the
+# commons' own banding (`build_value_frontier.py`). They replace hand-set
+# national-times-tilt SHAPES whose national base was itself off (oil 0.02 vs
+# 0.035, heat networks 0.03 vs 0.009), so the tilts drew Wales 61% mains gas
+# against Census 72% and London 11% heat network against 3.4%.
+# Derived on first use, not transcribed, so the table cannot drift from its source.
+# A missing or malformed commons file RAISES (R15): there is no fallback shape.
 # ---------------------------------------------------------------------------
 
-_ACCOMMODATION_NATIONAL: Dict[str, float] = {
-    "detached": 0.23, "semi": 0.26, "terraced": 0.26, "flat": 0.24, "caravan": 0.01,
+_POPULATION_COVERAGE_DIR = (
+    Path(__file__).resolve().parents[1] / "docs" / "market_research" / "population_coverage"
+)
+
+_TENURE_BAND = {
+    "Owned: Owns outright": "own_outright",
+    "Owned: Owns with a mortgage or loan or shared ownership": "own_mortgage",
+    "Rented: Private rented or lives rent free": "private_rent",
+    "Rented: Social rented": "social_rent",
 }
-# Tenure×fabric V=0.273 (register, evidenced): owner tenures skew to
-# houses/better fabric, rented tenures skew to flats (register's own prior,
-# not refuted by the measurement, just weaker than "strong").
-_ACCOMMODATION_TILT_BY_TENURE: Dict[str, Dict[str, float]] = {
-    "own_outright": {"detached": 1.6, "semi": 1.2, "terraced": 0.9, "flat": 0.30, "caravan": 1.5},
-    "own_mortgage": {"detached": 1.4, "semi": 1.3, "terraced": 1.0, "flat": 0.40, "caravan": 0.5},
-    "private_rent": {"detached": 0.5, "semi": 0.7, "terraced": 1.1, "flat": 1.8, "caravan": 0.5},
-    "social_rent": {"detached": 0.3, "semi": 0.8, "terraced": 1.2, "flat": 1.9, "caravan": 0.3},
+_ACCOMMODATION_BAND = {
+    "Whole house or bungalow: Detached": "detached",
+    "Whole house or bungalow: Semi-detached": "semi",
+    "Whole house or bungalow: Terraced": "terraced",
+    "Flat, maisonette or apartment": "flat",
+    "A caravan or other mobile or temporary structure": "caravan",
+}
+_CARS_BAND = {
+    "No cars or vans in household": "0",
+    "1 car or van in household": "1",
+    "2 or more cars or vans in household": "2plus",
+}
+# The ONS NS-SEC THREE-CLASS version: class 1 "Higher managerial, administrative and professional
+# occupations" is analytic classes 1-2 (L1-L6), class 2 "Intermediate" is 3-4 (L7-L9), class 3
+# "Routine and manual" is 5-7 (L10-L13); L14 and L15 sit outside it. The commons builder
+# (`build_value_frontier.py`) bands L4-L6 as intermediate instead, which halves "higher" to 0.16;
+# this follows the published collapse whose name the level carries.
+_NSSEC_BAND = {
+    "L1, L2 and L3: Higher managerial, administrative and professional occupations": "higher",
+    "L4, L5 and L6: Lower managerial, administrative and professional occupations": "higher",
+    "L7: Intermediate occupations": "intermediate",
+    "L8 and L9: Small employers and own account workers": "intermediate",
+    "L10 and L11: Lower supervisory and technical occupations": "routine_semi",
+    "L12: Semi-routine occupations": "routine_semi",
+    "L13: Routine occupations": "routine_semi",
+    "L14.1 and L14.2: Never worked and long-term unemployed": "unemployed_student",
+    "L15: Full-time students": "unemployed_student",
+}
+# "No central heating" (1.48% of E&W) bands to other_offgas, as the commons does.
+_HEATING_FUEL_BAND = {
+    "Mains gas only": "mains_gas",
+    "Two or more types of central heating (not including renewable energy)": "mixed",
+    "Two or more types of central heating (including renewable energy)": "mixed",
+    "Electric only": "electric",
+    "Oil only": "oil",
+    "Tank or bottled gas only": "lpg_bottled",
+    "District or communal heat networks only": "heat_network",
+    "Other central heating only": "other_offgas",
+    "Renewable energy only": "other_offgas",
+    "Solid fuel only": "other_offgas",
+    "Wood only": "other_offgas",
+    "No central heating": "other_offgas",
 }
 
-_CARS_NATIONAL: Dict[str, float] = {"0": 0.235, "1": 0.424, "2plus": 0.341}
-# Tenure×cars V=0.303 (register, evidenced -- the STRONGEST measured pair);
-# tail cell "no cars | social_rented" 2.1x lift.
-_CARS_TILT_BY_TENURE: Dict[str, Dict[str, float]] = {
-    "own_outright": {"0": 0.6, "1": 1.0, "2plus": 1.4},
-    "own_mortgage": {"0": 0.5, "1": 0.9, "2plus": 1.5},
-    "private_rent": {"0": 1.4, "1": 1.1, "2plus": 0.6},
-    "social_rent": {"0": 2.1, "1": 1.0, "2plus": 0.35},
-}
-
-_NSSEC_NATIONAL: Dict[str, float] = {
-    "higher": 0.35, "intermediate": 0.24, "routine_semi": 0.29, "unemployed_student": 0.12,
-}
-# Tenure×nssec V=0.229 (register, evidenced); tail cell "full-time students |
-# private rented" 3.3x lift.
-_NSSEC_TILT_BY_TENURE: Dict[str, Dict[str, float]] = {
-    "own_outright": {"higher": 1.5, "intermediate": 1.1, "routine_semi": 0.7, "unemployed_student": 0.3},
-    "own_mortgage": {"higher": 1.6, "intermediate": 1.2, "routine_semi": 0.6, "unemployed_student": 0.3},
-    "private_rent": {"higher": 0.8, "intermediate": 0.9, "routine_semi": 1.0, "unemployed_student": 1.9},
-    "social_rent": {"higher": 0.3, "intermediate": 0.6, "routine_semi": 1.5, "unemployed_student": 1.6},
+# SCOTLAND is not in the E&W cross-tab. Its row is Scotland's Census 2022 UV407 (central heating by
+# output area, the pack `weather_cell_weights.pull_scotland` caches), banded to these seven levels
+# over the 2,456,487 households WITH central heating, stated as shares. Unlike the E&W bands it
+# carries no "no central heating" mass in other_offgas -- a known, small difference in scope.
+# Measured and banded in docs/staging/done/SEAT_RESULT_THE_CURRICULUM_NOW_DRAWS_SCOTLAND_AND_THE_REGION_IT_ADMITTED_IS_THE_ONE_WHOSE_HEATING_WAS_MEASURED_2026-09-07.md.
+_HEATING_FUEL_SCOTLAND_UV407: Dict[str, float] = {
+    "mains_gas": 0.7499, "mixed": 0.0626, "electric": 0.0922, "oil": 0.0519,
+    "lpg_bottled": 0.0135, "heat_network": 0.0055, "other_offgas": 0.0243,
 }
 
 
-def _tilted_weights(national: Mapping[str, float], tilt: Mapping[str, float]) -> Dict[str, float]:
-    """A tenure-tilted, renormalised weight table: raw_k = national_k *
-    tilt_k (default 1.0), then normalised to sum to 1. The tenure-agnostic
-    `national` marginal is recovered exactly when every tilt is 1.0."""
-    raw = {k: v * tilt.get(k, 1.0) for k, v in national.items()}
-    total = sum(raw.values())
-    return {k: v / total for k, v in raw.items()}
+def _normalised(d: Mapping[str, float]) -> Dict[str, float]:
+    total = sum(d.values())
+    return {k: v / total for k, v in d.items()}
 
 
-# ---------------------------------------------------------------------------
-# heating_fuel PINNED TO REGION (BUILD_PLAN step 1; the fusion register's own
-# "open_data_degradation_finding" -- the 2021 Census DROPPED the fuel x
-# tenure/dwelling cross-tab 2011 had, so fuel is crossed against the BLOCK and
-# pinned to region only). HONEST SIMPLIFICATION (R10, dated 2026-07-21):
-# aggregate fuel x region is near-uniform (V=0.070, register-evidenced) BUT
-# the off-gas TAIL is strongly regional (oil-only 0.12% London vs 7.83% Wales,
-# ~65x; heat_network tail concentrated in London, 3.8x) -- both DIRECTLY cited
-# in the register. The table below is a documented SHAPE reproducing that
-# DIRECTION (mains_gas bulk stays near-uniform; the off-gas tail is pinned to
-# the regions the register names), not a cited full 7-level x 10-region table
-# (none is published at this granularity -- the register's own finding).
-# ---------------------------------------------------------------------------
+@functools.lru_cache(maxsize=1)
+def _census_block_tables() -> Dict[str, Dict[str, Dict[str, float]]]:
+    """The observed conditionals, banded: {"accommodation"|"cars"|"nssec": {tenure: P(.|tenure)},
+    "heating_fuel": {region: P(fuel|region)}, "heating_fuel_national": {"": P(fuel)}}."""
+    xt = json.loads((_POPULATION_COVERAGE_DIR / "crosstabs.json").read_text(encoding="utf-8"))
+    marg = json.loads((_POPULATION_COVERAGE_DIR / "marginals.json").read_text(encoding="utf-8"))
 
-_HEATING_FUEL_NATIONAL: Dict[str, float] = {
-    "mains_gas": 0.74, "mixed": 0.09, "electric": 0.08,
-    "oil": 0.02, "lpg_bottled": 0.005, "heat_network": 0.03, "other_offgas": 0.035,
-}
-# Region tilt multipliers (default 1.0 = national). Only regions the register
-# names a real tail effect for get a non-trivial tilt; every other region
-# stays at the near-uniform national shape (matching the evidenced aggregate
-# V=0.070 finding -- region barely moves the mains_gas bulk).
-#
-# SCOTLAND (added 2026-09-07 with the eleventh region) IS THE ONE MEASURED ROW AND THE OTHERS ARE
-# NOT, WHICH IS WHY IT SAYS SO HERE. The four English/Welsh tilts above are documented SHAPES; the
-# Scotland row is Scotland's Census 2022 UV407 (central heating by output area, the pack
-# `weather_cell_weights.pull_scotland` already caches), banded to these seven levels over the
-# 2,456,487 households with central heating and divided by `_HEATING_FUEL_NATIONAL`. Measured
-# Scottish shares: mains_gas 0.7499, mixed 0.0626, electric 0.0922, oil 0.0519, lpg 0.0135,
-# heat_network 0.0055, other_offgas 0.0243. Defaulting Scotland to the national shape -- which is
-# what `.get(region, {})` would have done silently -- would have understated its oil at 2.0%
-# against a measured 5.2% and its bottled gas at 0.5% against 1.35%, in the exact drivers the
-# weather cells exist to carry. That is not a gap; it is a measurement, and it moves 9.19% of the
-# book. E&W has no equivalent row here because TS046 is not in the cache pack -- filed, not assumed.
-_HEATING_FUEL_TILT_BY_REGION: Dict[str, Dict[str, float]] = {
-    "Scotland": {"mains_gas": 1.013, "mixed": 0.696, "electric": 1.152, "oil": 2.597,
-                 "lpg_bottled": 2.709, "heat_network": 0.185, "other_offgas": 0.695},
-    "Wales": {"oil": 6.0, "lpg_bottled": 4.0, "other_offgas": 2.5, "mains_gas": 0.85, "heat_network": 0.3},
-    "South West": {"oil": 4.0, "lpg_bottled": 3.0, "other_offgas": 2.0, "mains_gas": 0.9, "heat_network": 0.3},
-    "North East": {"oil": 2.0, "lpg_bottled": 1.5, "mains_gas": 0.97, "heat_network": 0.5},
-    "London": {"heat_network": 4.0, "electric": 1.3, "mains_gas": 0.95, "oil": 0.03, "lpg_bottled": 0.1},
-}
+    # RM003 cells are P(tenure | accommodation): weight by the accommodation marginal, then
+    # condition on tenure.
+    accom_share = {k: v["share"] for k, v in marg["accommodation_type"]["levels"].items()}
+    accom: Dict[str, Dict[str, float]] = {t: {} for t in _TENURE_BAND.values()}
+    for a_raw, row in xt["accom_x_tenure"]["table"].items():
+        a = _ACCOMMODATION_BAND[a_raw]
+        for t_raw, p_t_given_a in row.items():
+            cell = accom[_TENURE_BAND[t_raw]]
+            cell[a] = cell.get(a, 0.0) + p_t_given_a * accom_share[a_raw]
+
+    def by_tenure(table: Mapping[str, Mapping[str, float]], band: Mapping[str, str]):
+        out: Dict[str, Dict[str, float]] = {}
+        for t_raw, row in table.items():
+            cell: Dict[str, float] = {}
+            for k_raw, p in row.items():
+                cell[band[k_raw]] = cell.get(band[k_raw], 0.0) + p
+            out[_TENURE_BAND[t_raw]] = _normalised(cell)
+        return out
+
+    # TS046 cells are P(region | fuel): weight by the 12-level fuel marginal, band, condition on
+    # region.
+    fuel_share = {k: v["share"] for k, v in marg["heating_fuel_type"]["levels"].items()}
+    fuel: Dict[str, Dict[str, float]] = {}
+    national: Dict[str, float] = {}
+    for f_raw, row in xt["heatingfuel_x_region"]["table"].items():
+        f = _HEATING_FUEL_BAND[f_raw]
+        national[f] = national.get(f, 0.0) + fuel_share[f_raw]
+        for region, p_r_given_f in row.items():
+            cell = fuel.setdefault(region, {})
+            cell[f] = cell.get(f, 0.0) + p_r_given_f * fuel_share[f_raw]
+    fuel = {r: _normalised(d) for r, d in fuel.items()}
+    fuel["Scotland"] = _normalised(_HEATING_FUEL_SCOTLAND_UV407)
+
+    return {
+        "accommodation": {t: _normalised(d) for t, d in accom.items()},
+        "cars": by_tenure(xt["tenure_x_cars"]["table"], _CARS_BAND),
+        "nssec": by_tenure(xt["tenure_x_nssec"]["table"], _NSSEC_BAND),
+        "heating_fuel": fuel,
+        "heating_fuel_national": {"": _normalised(national)},
+    }
+
+
+def block_weights_for_tenure(trait: str, tenure: str) -> Dict[str, float]:
+    """P(trait | cohort tenure) for trait in accommodation/cars/nssec, from the observed Census
+    2021 cross-tab. An unknown tenure raises: every cohort tenure has an observed row."""
+    return dict(_census_block_tables()[trait][tenure])
+
+
+def heating_fuel_national_weights() -> Dict[str, float]:
+    """The E&W Census 2021 TS046 fuel marginal, banded to the seven cohort levels."""
+    return dict(_census_block_tables()["heating_fuel_national"][""])
 
 
 def heating_fuel_weights_for_region(region: str) -> Dict[str, float]:
-    """The region-pinned heating_fuel weight table (public function so the
-    company-discovery twin's own EPC/region prior can be built consistently,
-    though it must derive its own independent copy per the WALL DISCIPLINE
-    duplication convention rather than importing this one)."""
-    tilt = _HEATING_FUEL_TILT_BY_REGION.get(region, {})
-    return _tilted_weights(_HEATING_FUEL_NATIONAL, tilt)
+    """P(heating_fuel | region): the observed TS046 conditional for the nine English regions and
+    Wales, UV407 shares for Scotland. A region with no observed row (the `UNKNOWN_SYNTHETIC`
+    placeholder) draws on the E&W national marginal -- an observed shape, named here, never a
+    tilt nobody measured. (Public so the company-discovery twin's own prior can be built
+    consistently; per the WALL DISCIPLINE it derives its own copy rather than importing this.)"""
+    fuel = _census_block_tables()["heating_fuel"]
+    if region in fuel:
+        return dict(fuel[region])
+    return heating_fuel_national_weights()
 
 
 # ---------------------------------------------------------------------------
@@ -1704,15 +1748,15 @@ def assign_cohort(customer_id: str, base_seed: int, *, region: Optional[str] = N
 
     accommodation = _weighted_choice(
         _cohort_substream(customer_id, base_seed, "accommodation"),
-        _tilted_weights(_ACCOMMODATION_NATIONAL, _ACCOMMODATION_TILT_BY_TENURE.get(tenure, {})),
+        block_weights_for_tenure("accommodation", tenure),
     )
     cars = _weighted_choice(
         _cohort_substream(customer_id, base_seed, "cars"),
-        _tilted_weights(_CARS_NATIONAL, _CARS_TILT_BY_TENURE.get(tenure, {})),
+        block_weights_for_tenure("cars", tenure),
     )
     nssec = _weighted_choice(
         _cohort_substream(customer_id, base_seed, "nssec"),
-        _tilted_weights(_NSSEC_NATIONAL, _NSSEC_TILT_BY_TENURE.get(tenure, {})),
+        block_weights_for_tenure("nssec", tenure),
     )
 
     if region is None:

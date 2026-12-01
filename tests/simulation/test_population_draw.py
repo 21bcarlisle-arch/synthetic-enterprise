@@ -542,15 +542,60 @@ def test_scotland_is_not_drawn_on_the_national_heating_shape():
     tilts may be re-measured and this stays green, and it goes red the moment the row is dropped,
     because then every share below is exactly the national one and no strict inequality holds.
     """
-    national = pd._tilted_weights(pd._HEATING_FUEL_NATIONAL, {})
+    national = pd.heating_fuel_national_weights()
     scotland = pd.heating_fuel_weights_for_region("Scotland")
-    # UV407: oil 5.2% and bottled gas 1.35% of Scottish central heating, against a 2.0%/0.5%
-    # national shape -- the off-gas tail the frame calls the cold, windy end.
+    # UV407: oil 5.2% and bottled gas 1.35% of Scottish central heating, against E&W TS046's
+    # 3.5% / 1.1% -- the off-gas tail the frame calls the cold, windy end.
     assert scotland["oil"] > national["oil"]
     assert scotland["lpg_bottled"] > national["lpg_bottled"]
-    # And in the other direction, which a tilt table written to make Scotland uniformly off-gas
-    # would fail: communal heat is 0.55% in Scotland against a London-inflated 3.0% national shape.
+    # And in the other direction, which a table written to make Scotland uniformly off-gas would
+    # fail: communal heat is 0.55% in Scotland against a London-weighted 0.9% in E&W.
     assert scotland["heat_network"] < national["heat_network"]
+
+
+def test_the_cohort_block_reproduces_the_census_marginals_it_is_derived_from():
+    """DEFECT: the cohort's tenure-conditioned traits and region-conditioned fuel drifting from
+    the observed Census 2021 tables the commons holds -- as the hand-set national-times-tilt
+    shapes did (Wales drawn 61% mains gas against 72%, London 11% heat network against 3.4%).
+
+    Keyed to the property, not to today's numbers: mixing P(trait | tenure) over the Census tenure
+    marginal must give back the Census trait marginal, and P(fuel | region) over the Census region
+    marginal must give back the TS046 fuel marginal, both read here from the committed commons.
+    Any re-introduced tilt, or a Bayes inversion done the wrong way round, breaks the identity.
+    """
+    d = Path(__file__).resolve().parents[2] / "docs" / "market_research" / "population_coverage"
+    marg = json.loads((d / "marginals.json").read_text())
+
+    def banded(axis, band):
+        out = {}
+        for raw, v in marg[axis]["levels"].items():
+            out[band[raw]] = out.get(band[raw], 0.0) + v["share"]
+        total = sum(out.values())
+        return {k: v / total for k, v in out.items()}
+
+    tenure = banded("tenure", pd._TENURE_BAND)
+    for trait, axis, band in (
+        ("accommodation", "accommodation_type", pd._ACCOMMODATION_BAND),
+        ("cars", "cars_or_vans", pd._CARS_BAND),
+        ("nssec", "nssec_hrp", pd._NSSEC_BAND),
+    ):
+        mixed = {}
+        for t, w in tenure.items():
+            for k, p in pd.block_weights_for_tenure(trait, t).items():
+                mixed[k] = mixed.get(k, 0.0) + w * p
+        for k, share in banded(axis, band).items():
+            assert abs(mixed[k] - share) < 0.006, (trait, k, mixed[k], share)
+
+    region = {k: v["share"] for k, v in marg["region"]["levels"].items()}
+    total = sum(region.values())
+    fuel = {}
+    for r, w in region.items():
+        for k, p in pd.heating_fuel_weights_for_region(r).items():
+            fuel[k] = fuel.get(k, 0.0) + w / total * p
+    for k, share in pd.heating_fuel_national_weights().items():
+        assert abs(fuel[k] - share) < 0.003, (k, fuel[k], share)
+    # The control can fail: a region drawn on the national shape is not the observed row.
+    assert pd.heating_fuel_weights_for_region("Wales")["oil"] > 2 * fuel["oil"]
 
 
 def test_the_region_marginal_draws_exactly_the_regions_the_committed_frame_can_site():
