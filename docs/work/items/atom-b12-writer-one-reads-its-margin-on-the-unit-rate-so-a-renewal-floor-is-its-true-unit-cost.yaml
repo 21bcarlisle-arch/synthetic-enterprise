@@ -1,0 +1,33 @@
+id: atom-b12-writer-one-reads-its-margin-on-the-unit-rate-so-a-renewal-floor-is-its-true-unit-cost
+title: 'B12_writer_one_reads_its_margin_on_the_unit_rate_so_a_renewal_floor_is_its_true_unit_cost:
+  level 1 -> 2 (build)'
+lane: supplier
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#B12_writer_one_reads_its_margin_on_the_unit_rate_so_a_renewal_floor_is_its_true_unit_cost
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: B12_writer_one_reads_its_margin_on_the_unit_rate_so_a_renewal_floor_is_its_true_unit_cost
+blocked_by: []
+occurrences: 1
+state: parked
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked:
+  reason: 'grade is fixed and awaits a book carrying term_margin_log: longjob-b12-default-book-b28fff8358
+    writes /var/tmp/se-b12book/run_output_b28fff8358_b12.json, queued behind D48 pair
+    -> EP1 M7 -> elec-prebound pair (300 min est); no code work remains (SEAT_RESULT_B12_L2_ON_372BEDA92F_2026-12-01
+    addenda)'
+  revisit: '2026-12-03'
+obsolete: null
+finding_lane: B_commercial
+held: null
