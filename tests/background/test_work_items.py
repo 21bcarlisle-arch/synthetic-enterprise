@@ -312,7 +312,7 @@ def test_the_map_flag_feeds_atom_steps_into_the_shadow_and_off_feeds_none(tmp_pa
     assert "the ladder drew a map atom in 1 of 2" in wi.compare(log)
 
 
-def test_the_live_cutover_file_puts_the_map_in_shadow_and_the_live_map_maps_whole():
+def test_the_live_cutover_file_reads_a_known_mode_and_the_live_map_maps_whole():
     assert wi.cutover_mode(source="maturity_map") in wi.CUTOVER_MODES
     items, refused = wi.items_from_maturity_map(wi._live_atoms())
     assert refused == [] and all(wi.validate(i) == [] for i in items)
@@ -440,3 +440,66 @@ def test_an_atom_step_the_pick_draws_can_be_parked_and_the_park_holds(tmp_path):
                   items_dir=items_dir, staging_root=root, now=NOW, atoms=atoms)
     after = [i for i in wi.all_items(root, items_dir, atoms) if i["id"] == "atom-w2-a"]
     assert [i["state"] for i in after] == ["parked"]
+
+
+# ---------------------------------------------------------------------------------------------
+# Cut-over (D9 step 3): maturity_map `on` (director ruling, 1 Dec)
+# ---------------------------------------------------------------------------------------------
+
+def test_a_held_atom_step_is_never_picked_and_an_unheld_one_is(tmp_path):
+    """Defect named: the old draw's rules (coupled triad, pass ceiling) dropped at cut-over, so a
+    world atom the director's binding rule 1 holds back is drawn as work. Partition control: the
+    same step without its hold IS picked, so a pick that refuses every atom fails here too."""
+    atoms = [_atom("W2_a", "W2_customer_generator")]
+    held = wi.items_from_maturity_map(atoms, {"W2_a": "coupled triad binding rule 1: x"})[0]
+    free = wi.items_from_maturity_map(atoms)[0]
+    assert held[0]["held"] and free[0]["held"] is None
+    assert wi.next_item(free, {"world_feature": 1.0}).item["id"] == "atom-w2-a"
+    assert wi.next_item(held, {"world_feature": 1.0}).item is None
+
+
+def test_a_written_step_reads_done_once_the_map_shows_no_gap_and_keeps_its_state_while_it_does(
+        tmp_path):
+    """Defect named: a step written at its first transition outliving its atom's level move, so a
+    finished atom stays open (or parked) in the store for ever, because nobody writes `--done`."""
+    root, items_dir = _staging(tmp_path, {}), tmp_path / "items"
+    gapped = [_atom("W2_a", "W2_customer_generator")]
+    wi.transition("atom-w2-a", "parked", revisit="2027-01-11", reason="r",
+                  items_dir=items_dir, staging_root=root, now=NOW, atoms=gapped)
+    still = {i["id"]: i for i in wi.all_items(root, items_dir, gapped)}["atom-w2-a"]
+    assert still["state"] == "parked"
+    moved = [_atom("W2_a", "W2_customer_generator", cur=3, tgt=3)]
+    after = {i["id"]: i for i in wi.all_items(root, items_dir, moved)}["atom-w2-a"]
+    assert after["state"] == "done" and "no level gap" in after["done_evidence"]
+
+
+def test_the_draw_clause_picks_atom_steps_only_when_the_map_is_on(tmp_path, monkeypatch):
+    """Defect named: the map `on` while the clause still picks among findings alone, so the share
+    rows the atoms fill are never drawn (the third review's finding); or the atoms reaching the
+    pick while the map is only in shadow and the ladder still draws them too."""
+    finding = item("f1")
+    step = wi.items_from_maturity_map([_atom("W2_a", "W2_customer_generator")])[0][0]
+    shares = {"correctness": 0.05, "world_feature": 0.95}
+    for mode, picked in (("on", "atom-w2-a"), ("shadow", "f1")):
+        monkeypatch.setattr(wi, "cutover_mode",
+                            lambda path=None, source="staging_findings", m=mode:
+                            m if source == "maturity_map" else "on")
+        line = wi.doorbell_clause([finding, step], shares, now=NOW)
+        assert f"next_item() picks {picked}" in line
+        assert ("map atom steps -- 1 open" in line) is (mode == "on")
+
+
+def test_the_ladders_map_lanes_draw_nothing_once_the_store_governs_and_draw_while_it_does_not(
+        monkeypatch):
+    """Defect named: both systems drawing map atoms after cut-over (the self-refill was to be
+    retired in the same commit), or the guard firing always and the lanes never drawing again
+    when the flag is set back. Partition control on the real map: with the store not governing,
+    at least one of the three lanes draws."""
+    from background import supervisor as sup
+    monkeypatch.setattr(sup, "log", lambda *a, **k: None)
+    lanes = (sup._maturity_map_draw_concurrent, sup._site_lane_draw_concurrent,
+             sup._idle_discover_frame_draw_concurrent)
+    monkeypatch.setattr(sup, "_the_map_is_in_the_store", lambda: False)
+    assert any(lane() for lane in lanes)
+    monkeypatch.setattr(sup, "_the_map_is_in_the_store", lambda: True)
+    assert [lane() for lane in lanes] == [[], [], []]

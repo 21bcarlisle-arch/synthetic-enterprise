@@ -330,6 +330,21 @@ def _no_daemon_state_reaches_the_live_record(tmp_path, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _the_map_lanes_are_tested_as_lanes(monkeypatch):
+    """Default the map's cut-over to OFF for the ladder in this directory.
+
+    Since 1 Dec `maturity_map: on` retires the ladder's three map lanes into the live item store
+    (`supervisor._the_map_is_in_the_store`). Every legacy draw/rest test here drives those lanes
+    against the real map with the lanes it is not about patched empty; with the flag read live,
+    the store's real items leak in as one more lane nobody patched (first seen:
+    `test_may_rest_with_genuinely_empty_authorized_set` refused rest beside 76 live atom steps).
+    The lanes still run whenever the flag is set back to shadow, so they stay tested; a test of
+    the cut-over itself sets this back to True in its body, which runs after this and wins.
+    """
+    monkeypatch.setattr(supervisor, "_the_map_is_in_the_store", lambda: False)
+
+
+@pytest.fixture(autouse=True)
 def _refused_book_fingerprint_untaken(monkeypatch):
     """Default the sweep's grader-input fingerprint to None, so every marker is graded.
 

@@ -12,5 +12,10 @@
 # `python3 -m background.work_items --done|--obsolete|--park`, not by moving its document.
 staging_findings: "on"  # quoted: YAML 1.1 reads a bare on as true
 # The maturity map's atom steps, without their dials (the 21 Nov ruling retired them, D7 a). In
-# shadow the share table ranks them beside the dial-weighted self-refill; at `on` that draw is deleted.
-maturity_map: shadow
+# shadow the share table ranked them beside the dial-weighted self-refill. On since 1 Dec (director
+# ruling: the cut-over is the first job by Fri 4 Dec): the steps are items picked by next_item(), the
+# ladder's BUILD, SITE and DISCOVER/FRAME lanes draw nothing (supervisor._the_map_is_in_the_store),
+# and the old draw's rules travel as each step's `held` (work_items.atom_holds). Steps are derived
+# from the map on every read and written at their first transition; the map's level says whether the
+# gap is open. Reverse: set this back to shadow.
+maturity_map: "on"  # 1 Dec: the map lanes of the self-refill are retired; see above

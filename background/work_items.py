@@ -27,6 +27,10 @@ What this increment is and is not:
   map atom reaches the pick only through its share row, like any other item. In shadow this is
   the side-by-side of the dial-weighted self-refill against the share table; at cut-over the
   supervisor's `_maturity_map_draw` is deleted in the same commit (D9 step 3).
+  The old draw's RULES travel with the atoms as `held` (not its dials, which are retired):
+  coupled-triad binding rule 1 and the pass ceilings. A held step is visible in the store and
+  never picked. Atom steps are derived from the map on every read and written only when their
+  state first changes: the map's level, not a copy of it, says whether the gap is still open.
 
 Not yet here, and where each goes: the claim (D5) replaces the delivery-lane and seat claim stores
 in the migration that deletes them; the draw-count park needs that claim.
@@ -234,7 +238,42 @@ def atom_item_id(atom_id: str) -> str:
     return "atom-" + re.sub(r"[^a-z0-9]+", "-", str(atom_id).lower()).strip("-")
 
 
-def items_from_maturity_map(atoms: list[dict]) -> tuple[list[dict], list[str]]:
+def atom_holds(atoms: list[dict]) -> dict[str, str]:
+    """The old map draw's hard exclusions, carried into the store as each atom's `held` reason.
+
+    These are RULES the director made, not dials: coupled-triad binding rule 1 (a world atom
+    stepping to L3 waits for its company twin and a measured belief-vs-truth gap; it fails closed
+    in its own helper) and the pass ceilings (19 Aug, extended to build 24 Aug: an atom past its
+    stage's ceiling of passes since its level last moved is a decision, not another pass). The
+    ceilings fail OPEN, as they did in the draw, and say so on the hold-less result's log line.
+    """
+    from background import supervisor
+    holds: dict[str, str] = {}
+    ledger = supervisor._coupled_load_gap_ledger()
+    for a in atoms:
+        blocked, reason = supervisor._coupled_world_l3_blocked(a, atoms, ledger)
+        if blocked:
+            holds[a["id"]] = f"coupled triad binding rule 1: {reason}"
+    try:
+        from tools.discovery_pass_ceiling import core_draw_exclusions, saturated_ids
+        over = core_draw_exclusions()
+        idle_over = saturated_ids()
+    except Exception as exc:  # noqa: BLE001 - the draw's own fail-open; named, never silent
+        supervisor.log(f"WORK ITEMS: pass ceiling unreadable, no ceiling holds this read ({exc})")
+        return holds
+    for a in atoms:
+        stage = a.get("loop_stage")
+        if a["id"] in holds:
+            continue
+        if (stage in ("build", "harden") and a["id"] in over) or (stage == "idle" and a["id"] in idle_over):
+            holds[a["id"]] = (f"pass ceiling ({stage}): past its passes since the level last moved; "
+                              "land the level, retarget it or close it "
+                              "(`python3 -m tools.discovery_pass_ceiling`)")
+    return holds
+
+
+def items_from_maturity_map(atoms: list[dict],
+                            holds: dict[str, str] | None = None) -> tuple[list[dict], list[str]]:
     """One `atom_step` item per live atom whose level is below its target, and the atoms refused.
 
     The rule is the old draw's own candidacy (a real gap; `level_current: null` is unassessed and
@@ -285,6 +324,7 @@ def items_from_maturity_map(atoms: list[dict]) -> tuple[list[dict], list[str]]:
             "parked": None,
             "obsolete": None,
             "finding_lane": a.get("lane"),
+            "held": (holds or {}).get(aid),
         })
     return items, refused
 
@@ -292,6 +332,11 @@ def items_from_maturity_map(atoms: list[dict]) -> tuple[list[dict], list[str]]:
 def _live_atoms() -> list[dict]:
     from tools import maturity_map_store
     return maturity_map_store.load_live_atoms()
+
+
+def map_atoms(path: Path = CUTOVER_FILE) -> list[dict] | None:
+    """The map's live atoms whenever its flag is not off (shadow OR on), else None."""
+    return _live_atoms() if cutover_mode(path, "maturity_map") in ("shadow", "on") else None
 
 
 def cutover_mode(path: Path = CUTOVER_FILE, source: str = "staging_findings") -> str:
@@ -336,8 +381,26 @@ def all_items(staging_root: Path = STAGING_ROOT, items_dir: Path = ITEMS_DIR,
         fresh.append(i)
         seen.add(i["id"])
     if atoms is not None:
-        fresh += [i for i in items_from_maturity_map(atoms)[0] if i["id"] not in seen]
+        steps = {i["id"]: i for i in items_from_maturity_map(atoms, atom_holds(atoms))[0]}
+        stored = [_refresh_from_map(i, steps) for i in stored]
+        fresh += [i for i in steps.values() if i["id"] not in seen]
     return stored + fresh
+
+
+def _refresh_from_map(item: dict, steps: dict[str, dict]) -> dict:
+    """A written atom step takes its title and hold from the map on every read and keeps its
+    state, as a finding does from its document. One whose gap the map no longer shows reads as
+    done, because the level move is the done evidence and nobody else will write it."""
+    if item.get("source") != "atom_step":
+        return item
+    live = steps.get(item["id"])
+    if live is not None:
+        return {**item, "title": live["title"], "held": live["held"],
+                "blocked_by": live["blocked_by"]}
+    if item["state"] in ("open", "chosen", "parked"):
+        return {**item, "state": "done", "held": None,
+                "done_evidence": f"{item['evidence'][0]}: the map shows no level gap"}
+    return item
 
 
 def _locate_document(evidence: str, staging_root: Path, repo_root: Path) -> Path | None:
@@ -378,8 +441,8 @@ def _find_item(item_id: str, staging_root: Path, items_dir: Path,
     # The pick reads the map's atom steps when that flag is in shadow; a transition that did not
     # could never park or close the step the pick had just drawn (30 Nov: an atom step drawn,
     # gated on other atoms' consumers, and `--park` refused it as "no item").
-    if atoms is None and items_dir == ITEMS_DIR and cutover_mode(source="maturity_map") == "shadow":
-        atoms = _live_atoms()
+    if atoms is None and items_dir == ITEMS_DIR:
+        atoms = map_atoms()
     for i in all_items(staging_root, items_dir, atoms):
         if i["id"] == item_id:
             return i
@@ -430,15 +493,23 @@ def finding_documents_in_store(items: list[dict]) -> set[str]:
 
 def doorbell_clause(items: list[dict], shares: dict[str, float],
                     now: datetime | None = None) -> str:
-    """The draw's line for the findings once they are `on`: how many are open, by severity, and
-    the one `next_item()` picks, with the verb that closes it."""
+    """The draw's line once findings are `on`: how many are open, by severity, and the one
+    `next_item()` picks, with the verb that closes it. Once the map is `on` too, its atom steps
+    are in the pick and the count, so every share row can be drawn (D9 step 3)."""
     findings = [i for i in items if i.get("source") == "finding"]
     live = [i for i in findings if i["state"] in ("open", "chosen")]
     by_sev = {s: sum(i["severity"] == s for i in live) for s in SEVERITIES}
-    pick = next_item(findings, shares, now=now)
+    map_on = cutover_mode(source="maturity_map") == "on"
+    steps = [i for i in items if map_on and i.get("source") == "atom_step"]
+    live_steps = [i for i in steps if i["state"] in ("open", "chosen")]
+    pick = next_item(findings + steps, shares, now=now)
     head = (f"open findings (docs/work/items/, the one work system) -- {len(live)} open "
             f"({by_sev['BLOCKING']} BLOCKING, {by_sev['LATENT']} LATENT, "
             f"{by_sev['RECORDED']} RECORDED)")
+    if map_on:
+        held = sum(bool(i.get("held")) for i in live_steps)
+        head += (f"; map atom steps -- {len(live_steps)} open, {held} held by the old draw's "
+                 "rules (coupled triad, pass ceiling)")
     if pick.item is None:
         return f"{head}; next_item(): {pick.reason}"
     return (f"{head}; next_item() picks {pick.item['id']} -- {pick.item['evidence'][0]} "
@@ -521,6 +592,8 @@ def _eligible(item: dict, done_ids: set[str], today: date) -> bool:
         if not _revisit_passed(item, today):
             return False
     elif state != "open":
+        return False
+    if item.get("held"):
         return False
     return item.get("decider") == "machine" and all(b in done_ids for b in item.get("blocked_by") or [])
 
@@ -638,8 +711,8 @@ def shadow_record(ladder: str | None, *, log_path: Path | None = None,
         from background.live_ledger_guard import guard_live_ledger_write
         path = guard_live_ledger_write(shadow_log_path(), writer="work_items.shadow_record")
     now = now or datetime.now(timezone.utc)
-    if atoms is None and cutover_mode(cutover_path, "maturity_map") == "shadow":
-        atoms = _live_atoms()
+    if atoms is None:
+        atoms = map_atoms(cutover_path)
     items = all_items(staging_root, items_dir, atoms)
     pick = next_item(items, load_shares(priority_path), now=now)
     picked = pick.item or {}
@@ -764,8 +837,7 @@ def main(argv: list[str] | None = None) -> int:
         for r in refused:
             print(f"  refused {r}")
         return 0
-    atoms = _live_atoms() if cutover_mode(source="maturity_map") == "shadow" else None
-    pick = next_item(all_items(atoms=atoms), load_shares())
+    pick = next_item(all_items(atoms=map_atoms()), load_shares())
     print(pick.reason)
     return 0
 

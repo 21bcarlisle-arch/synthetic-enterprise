@@ -620,6 +620,21 @@ def _the_item_store_governs(root: Path) -> bool:
     return same and work_items.cutover_mode() == "on"
 
 
+def _the_map_is_in_the_store() -> bool:
+    """True when `maturity_map` is `on` AND the draw reads the real map. Then the map's atom steps
+    are items, `next_item()` picks them through `_work_items_clause`, and the three map lanes of the
+    ladder (BUILD, SITE, DISCOVER/FRAME) draw nothing: the dial-weighted self-refill is retired
+    (D9 step 3; director ruling 1 Dec). A fixture map keeps the old lanes, as a fixture staging root
+    keeps the old root. Any failure reads False, so the old draw stands rather than none."""
+    from background import work_items
+    try:
+        real = Path(MATURITY_MAP_PATH).resolve() == (PROJECT_DIR / "docs" / "design"
+                                                    / "maturity_map.yaml").resolve()
+        return real and work_items.cutover_mode(source="maturity_map") == "on"
+    except Exception:  # noqa: BLE001 - see docstring
+        return False
+
+
 def _staging_documents_that_are_items() -> set[str]:
     """Root documents the item store now holds as findings (`staging_findings: on`), which the
     root listing therefore drops: their queue is `work_items`, named by `_work_items_clause`.
@@ -642,7 +657,8 @@ def _work_items_clause() -> str | None:
         from background import work_items
         if not _the_item_store_governs(STAGING_DIR):
             return None
-        return work_items.doorbell_clause(work_items.all_items(STAGING_DIR),
+        atoms = work_items.map_atoms() if _the_map_is_in_the_store() else None
+        return work_items.doorbell_clause(work_items.all_items(STAGING_DIR, atoms=atoms),
                                           work_items.load_shares())
     except Exception as exc:  # noqa: BLE001
         return (f"ONE WORK SYSTEM ITEMS UNREADABLE ({exc.__class__.__name__}: {exc}): the open "
@@ -1577,6 +1593,8 @@ def _maturity_map_draw_concurrent(rng: Any = None, exclude_stalled: bool = False
     SECONDS's own hourly escalation, not silently report false exhaustion
     here). Records this cycle's primary pick into the tracker afterward,
     so the NEXT cycle's check reflects this draw."""
+    if _the_map_is_in_the_store():
+        return []  # retired at cut-over: the atom steps are items, picked by next_item()
     try:
         import yaml
     except ImportError:
@@ -2262,6 +2280,8 @@ def _idle_discover_frame_draw_concurrent(
     pure waste). `exclude_stalled` mirrors `_maturity_map_draw_concurrent`'s
     own opt-in parameter exactly (default False preserves every other
     caller's behaviour; `_self_refill_draw()` opts in)."""
+    if _the_map_is_in_the_store():
+        return []  # retired at cut-over: the atom steps are items, picked by next_item()
     try:
         import yaml
     except ImportError:
@@ -2404,6 +2424,8 @@ def _site_lane_draw_concurrent(
     opt-in anti-livelock backoff exactly (default False preserves every
     non-production caller). Same graceful-degradation contract as the other
     draws: returns [] on a missing/unreadable/malformed map or no candidate."""
+    if _the_map_is_in_the_store():
+        return []  # retired at cut-over: the atom steps are items, picked by next_item()
     try:
         import yaml
     except ImportError:
@@ -6626,6 +6648,13 @@ def _is_drained_and_gated() -> bool:
             return False
         if _maturity_map_draw_concurrent(exclude_stalled=True):
             return False
+        if _the_map_is_in_the_store():
+            # The map lanes are retired into the store at cut-over; an item next_item() would
+            # pick is the work they used to draw, so rest is not legitimate beside one.
+            from background import work_items
+            if work_items.next_item(work_items.all_items(atoms=work_items.map_atoms()),
+                                    work_items.load_shares()).item is not None:
+                return False
         # BUILD empty (returned above if not) -> nothing was drawn, so exclude_ids is empty; an
         # emptiness check is RNG-independent (a lane is empty or not regardless of which atom it
         # would pick), so re-running the same draws the refill uses cannot flap.

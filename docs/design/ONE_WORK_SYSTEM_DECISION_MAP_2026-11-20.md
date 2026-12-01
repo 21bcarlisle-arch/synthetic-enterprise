@@ -229,6 +229,22 @@ The triage now under way is the migration, as the steer says
    commit.** Done includes deletion, as the steer says.
 4. Close the 2,038 continuations last, as obsolete with a reason, except for the ones still open.
 
+**The map's cut-over, 1 Dec (director ruling of that day).** `maturity_map: on`. Three choices, and why:
+
+- *Retired behind the flag, deleted after the day.* The ladder's BUILD, SITE and DISCOVER/FRAME lanes
+  return nothing while the flag is on (`supervisor._the_map_is_in_the_store`). The code goes once one
+  day's draws show the rows picked in proportion, the ruling's own done test; until then setting the
+  flag back to shadow is the whole reversal. The lanes carry about 200 test references.
+- *The old draw's rules travel, its dials do not.* Coupled-triad binding rule 1 and the pass ceilings
+  are rulings, so each step carries them as `held` and is never picked while held
+  (`work_items.atom_holds`). On the day: 95 gapped atoms, 19 held, 76 open across the supplier,
+  world and harness rows.
+- *Derived, not copied.* A step is derived from the map on every read and written at its first
+  transition, as a late finding is. The map's level is the one record of whether the gap is open; a
+  written step whose gap has closed reads as done.
+
+Not covered yet: the knowledge row has no source, so it holds no items.
+
 ---
 
 ## Done for item 6, and what item 11 inherits
