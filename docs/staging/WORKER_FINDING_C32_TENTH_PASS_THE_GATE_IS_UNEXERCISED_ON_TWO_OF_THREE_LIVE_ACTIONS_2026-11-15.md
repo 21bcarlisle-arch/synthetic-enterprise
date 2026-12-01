@@ -274,3 +274,46 @@ lands after a pre-registered prediction of which book columns move.
 | 6 | closed, 8aa5aa350a |
 | 7 | closed, 2026-11-18 |
 | 8 | **open: the meter-recovery gate is asked only at run end, so its refusals pause nothing (C32, with the triad)** |
+
+## Class 8, explanation 1 tested, and corrected (worker, 2026-12-01, later the same day)
+
+Explanation 1 above was right that no bill posts after the move, but it gave the wrong reason. I read
+the 2021 log (`/var/tmp/c32c1/r2021.log`), taking the last electricity term per account:
+
+- **All 16 moved accounts had already left supply when their meter was moved.** Examples:
+  - ACC-SYN-2016-005: its last term ends 2016-07-01 (CHURN-SVT); its Consent offer is 2016-10-26.
+  - ACC-SYN-2016-028: last term ends 2019-07-01; Consent offer 2019-11-03.
+  - Fourteen more, with the same shape. Fourteen of the sixteen show a `[CHURN]`/`[CHURN-SVT]`
+    departure. Two (453, 484) end without a churn line.
+- **The same holds for 47 of the 51 permitted Consent offers.** Their asks are dated after the
+  account's last electricity term ended. Three of the 51 have no electricity term in the log.
+  This is a proxy: the gate reads the company's own closure, not the log.
+
+So the end-of-run asks are not a missing walk trigger. These are meters at premises the company no
+longer supplied. 1d10593509 (23 Nov, after this run's `b9ca3a24c9`) now refuses that Consent offer
+by name (`SUPPLY_ENDED`).
+
+On a SUPPLIED moved account, the code already walks mid-run:
+1. `record_period` keeps posting its bills, as PREPAYMENT (`on_meter`, `background/live_payment_triad.py:1563`).
+2. Each bill walks the journey (`:2137`).
+3. Each advance asks the meter row (`_read_meter_recoveries`).
+
+**The proposed walk-trigger fix is withdrawn: its premise was the closed-account defect, already
+fixed at its source.**
+
+**Pre-registered before the run launched** (2021-12-31 window, the same probe, origin/main
+`412e6fd7bf`, which contains 1d10593509):
+
+| row | prediction | refutes |
+|---|---|---|
+| consent_ppm_offer permitted | 4 (0 to 10) | more than 15 |
+| consent refused on the supply-ended ground | about 47 (30 to 70) | fewer than 20 |
+| accounts asked recovery_through_the_meter | 1 (0 to 4) | more than 8 |
+| any meter-row ask dated before 2021-12-31, given at least one account asked whose supply ran past its move | yes | every ask dated 2021-12-31 (then the walk-trigger defect is real after all) |
+
+The runs diverge (the world answers the company's actions), which is why the ranges are wide.
+
+The honest risk is in the third row. If the run asks the meter row on 0 accounts, class 8
+dissolves, but class 1's meter leg goes back to *unexercised in operation*. The 2 permitted and
+14 refused asks in the 2021 read were all on closed premises. **That read no longer counts as
+operation of the gate on a live customer, and is withdrawn as class 1 evidence for the meter row.**
