@@ -23,7 +23,13 @@ import pytest
 
 from simulation import fabric_demand_path as fdp
 from simulation import premise_trace as pt
-from simulation.household import BuildEra, IncomeStress, InsulationLevel, PropertyType
+from simulation.household import (
+    BuildEra,
+    HeatingSystem,
+    IncomeStress,
+    InsulationLevel,
+    PropertyType,
+)
 from tests.simulation.test_premise_trace import make_household
 
 # Short windows keep this suite cheap (~1.2 ms per premise-day). The prebound
@@ -1436,3 +1442,75 @@ def test_the_settlement_door_applies_the_2022_price_response(weather, monkeypatc
         monkeypatch.setattr(fdp, "SETTLED_BOOK_PRICE_RESPONSE", False)
         build()
     assert seen == [True, True, False]
+
+
+# ---------------------------------------------------------------------------
+# An electric-heated home's prior bill is priced at an ELECTRICITY rate
+# ---------------------------------------------------------------------------
+# Until 2026-12-01 its whole electricity was priced at the 4.0p gas reference, so a pre-1919
+# detached storage home 'paid' ~£1,140 for 78 kWh/day, stayed under the £1,200 reference and never
+# turned anything down. Knowledge:
+# docs/market_research/what_an_electric_heated_home_paid_last_year_is_priced_at_electricity_rates_2026-12-01.md
+
+
+def _electric_detached(heating_system):
+    return make_household(
+        "C9", property_type=PropertyType.DETACHED, build_era=BuildEra.PRE_1919,
+        insulation=InsulationLevel.POOR, bedrooms=4, heating_system=heating_system,
+    )
+
+
+def _rations_in_year_two(series) -> bool:
+    """The property both electric tests key to. `prebound_channel_is_fed` is too weak to see this
+    defect: the gas-rate mutant's intensity moves 0.050 -> 0.051, which it counts as fed."""
+    years = sorted(series.constraint_by_year)
+    return series.constraint_by_year[years[1]].rationing_intensity > (
+        series.constraint_by_year[years[0]].rationing_intensity + 0.1)
+
+
+def test_the_electricity_reference_is_read_from_the_cap_model_not_the_gas_rate():
+    rate = pt.REFERENCE_ELECTRICITY_UNIT_PRICE_P_PER_KWH
+    # The pre-crisis single-rate DD cap, inc VAT, sat at 16.5-18.9p; the gas rate is 4.0p.
+    assert 16.0 < rate < 19.0
+    assert pt.reference_unit_price_for("electricity") == rate
+    assert pt.reference_unit_price_for("gas") == pt.REFERENCE_UNIT_PRICE_P_PER_KWH
+    with pytest.raises(ValueError):
+        pt.reference_unit_price_for("oil")
+
+
+@pytest.mark.parametrize("heating_system",
+                         [HeatingSystem.ELECTRIC_STORAGE, HeatingSystem.ELECTRIC_DIRECT])
+def test_an_electric_heated_home_feels_its_electricity_bill(two_year_weather, heating_system):
+    """The channel CAN fire for an electric home: its second year rations."""
+    series = fdp.build_fabric_series(
+        customer_id="C9",
+        household_at_date=constant_household(_electric_detached(heating_system)),
+        weather=two_year_weather, latitude_deg=LATITUDE,
+    )
+    assert series.heating_commodity == "electricity"
+    assert _rations_in_year_two(series)
+
+
+def test_MUTATION_pricing_an_electric_home_at_the_gas_rate_goes_red(two_year_weather):
+    """THE DEFECT: the electric home's bill priced at 4.0p. It stays under the reference and does
+    not ration."""
+    mutant = fdp.build_fabric_series(
+        customer_id="C9",
+        household_at_date=constant_household(_electric_detached(HeatingSystem.ELECTRIC_STORAGE)),
+        weather=two_year_weather, latitude_deg=LATITUDE,
+        reference_electricity_unit_price_p_per_kwh=pt.REFERENCE_UNIT_PRICE_P_PER_KWH,
+    )
+    assert not _rations_in_year_two(mutant)
+
+
+def test_the_electricity_rate_does_not_touch_a_gas_home(expensive_dwelling_series, two_year_weather):
+    """One variable: a gas home's constraints are identical whatever the electricity rate."""
+    other = fdp.build_fabric_series(
+        customer_id="C4",
+        household_at_date=constant_household(make_household(
+            "C4", property_type=PropertyType.DETACHED, build_era=BuildEra.PRE_1919,
+            insulation=InsulationLevel.POOR, bedrooms=4)),
+        weather=two_year_weather, latitude_deg=LATITUDE,
+        reference_electricity_unit_price_p_per_kwh=pt.REFERENCE_UNIT_PRICE_P_PER_KWH,
+    )
+    assert other.constraint_by_year == expensive_dwelling_series.constraint_by_year

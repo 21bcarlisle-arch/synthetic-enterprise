@@ -92,6 +92,7 @@ from simulation.household import Household
 # third answer to "how many people live here".
 from simulation.household_physical_layer import people_count_for
 from simulation.premise_trace import (
+    REFERENCE_ELECTRICITY_UNIT_PRICE_P_PER_KWH,
     REFERENCE_UNIT_PRICE_P_PER_KWH,
     ComfortConstraint,
     TraceWeatherDay,
@@ -301,6 +302,7 @@ def build_fabric_series(
     latitude_deg: float,
     seed: int = DEFAULT_TRACE_SEED,
     reference_unit_price_p_per_kwh: float = REFERENCE_UNIT_PRICE_P_PER_KWH,
+    reference_electricity_unit_price_p_per_kwh: float = REFERENCE_ELECTRICITY_UNIT_PRICE_P_PER_KWH,
     price_response: bool = False,
 ) -> FabricDemandSeries:
     """Generate one customer's whole-window fabric trace, segment by segment.
@@ -334,9 +336,12 @@ def build_fabric_series(
     (1) the reference price is FIXED, so the prebound bill does not see the
     2021-22 crisis prices. The crisis response is the separate price-response leg
     below, at the cap rate rather than the tariff the company charged (that coupling
-    belongs to W1_12, not to this seam); (2) the bill is priced at a GAS reference rate, so an electrically
-    heated premise's bill is understated here and its prebound response correspondingly
-    weak. Both are recorded, not hidden: the whole book is gas-heated today.
+    belongs to W1_12, not to this seam); (2) an electrically heated premise's whole electricity
+    is priced at the pre-crisis ELECTRICITY rate (`reference_electricity_unit_price_p_per_kwh`).
+    Until 2026-12-01 it took the gas rate, so a 26 MWh storage home 'paid' £1,040, felt no
+    pressure, and ran at two to four times SERL's level. A home whose heat reaches no register
+    (oil, LPG, solid fuel) still prices its electricity at the gas rate, as before: that is wrong
+    too, and it was left alone so the electric correction moved one variable.
 
     THE 2022 PRICE RESPONSE (`price_response`)
     ------------------------------------------
@@ -348,8 +353,8 @@ def build_fabric_series(
     """
     if not weather:
         raise ValueError("cannot build a fabric series with no weather days")
-    if not (reference_unit_price_p_per_kwh > 0):
-        raise ValueError("the reference unit price must be positive")
+    if not (reference_unit_price_p_per_kwh > 0 and reference_electricity_unit_price_p_per_kwh > 0):
+        raise ValueError("the reference unit prices must be positive")
     dates = [day.date for day in weather]
     segments = household_segments(household_at_date, dates)
 
@@ -386,16 +391,13 @@ def build_fabric_series(
     gas: dict[str, array] = {}
     gas_space_heating: dict[str, float] = {}
     constraint_by_year: dict[int, ComfortConstraint] = {}
-    heating_kwh_by_year: dict[int, float] = {}
+    heating_bill_gbp_by_year: dict[int, float] = {}
     state: ThermalState | None = None
     heating_commodity = ""
     for segment in segments:
-        prior = heating_kwh_by_year.get(segment.year - 1)
         constraint = comfort_constraint_for(
             income_stress=segment.household.income_stress,
-            prior_year_bill_gbp=(
-                None if prior is None else prior * reference_unit_price_p_per_kwh / 100.0
-            ),
+            prior_year_bill_gbp=heating_bill_gbp_by_year.get(segment.year - 1),
         )
         constraint_by_year[segment.year] = constraint
         trace = generate_premise_trace(
@@ -411,6 +413,10 @@ def build_fabric_series(
         )
         state = trace.final_state
         heating_commodity = trace.heating_commodity
+        # Priced at the rate of the fuel the kWh was used in, so a mid-window boiler swap carries
+        # each year at its own rate.
+        p_per_kwh = (reference_electricity_unit_price_p_per_kwh
+                     if heating_commodity == "electricity" else reference_unit_price_p_per_kwh)
         for day in trace.days:
             key = day.date.isoformat()
             gross[key] = array("f", day.electricity_kwh)
@@ -419,9 +425,10 @@ def build_fabric_series(
             gas_space_heating[key] = (
                 sum(day.heating_fuel_kwh) if heating_commodity == "gas" else 0.0
             )
-            heating_kwh_by_year[segment.year] = heating_kwh_by_year.get(segment.year, 0.0) + (
+            heating_bill_gbp_by_year[segment.year] = heating_bill_gbp_by_year.get(
+                segment.year, 0.0) + (
                 day.gas_total_kwh if heating_commodity == "gas" else day.electricity_total_kwh
-            )
+            ) * p_per_kwh / 100.0
 
     if price_response:
         from simulation.price_response import household_multipliers
@@ -1261,10 +1268,13 @@ def prebound_channel_is_fed(series: FabricDemandSeries) -> bool:
     if len(years) < 2:
         raise ValueError("the prebound channel needs at least two years to be observable")
     intensities = [series.constraint_by_year[y].rationing_intensity for y in years]
-    annual_bill = series.annual_gas_kwh if series.heating_commodity == "gas" else (
-        series.annual_electricity_kwh
-    )
-    annual_bill *= REFERENCE_UNIT_PRICE_P_PER_KWH / 100.0
+    annual_bill = (
+        series.annual_gas_kwh * REFERENCE_UNIT_PRICE_P_PER_KWH
+        if series.heating_commodity == "gas"
+        else series.annual_electricity_kwh * (
+            REFERENCE_ELECTRICITY_UNIT_PRICE_P_PER_KWH
+            if series.heating_commodity == "electricity" else REFERENCE_UNIT_PRICE_P_PER_KWH)
+    ) / 100.0
     if annual_bill <= _AFFORDABLE_BILL_REFERENCE_GBP:
         return True
     return max(intensities) > intensities[0] + 1e-9

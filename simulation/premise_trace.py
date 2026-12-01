@@ -507,7 +507,52 @@ _INCOME_STRESS_INTENSITY: dict[IncomeStress, float] = {
 # SERL elasticity in `simulation.price_response`, applied after the trace by `fabric_demand_path`.
 REFERENCE_UNIT_PRICE_P_PER_KWH = 4.0
 """Pre-crisis domestic gas unit rate, at which `fabric_demand_path` prices last year's heating
-bill for the prebound constraint. The household's own reference point, not a market datum."""
+bill for the prebound constraint. The household's own reference point, not a market datum.
+UNSOURCED: on the cap model's basis it is 3.59p (see the electricity rate below), so it is ~11% high;
+left alone so the electricity correction moves one variable."""
+
+
+def _pre_crisis_electricity_unit_price_p_per_kwh() -> float:
+    """The electricity counterpart of the gas reference, READ, not picked: the median single-rate
+    direct-debit cap unit rate over the capped periods before the October 2021 rise, including VAT.
+
+    Before this, an electric-heated home's whole electricity was priced at the 4.0p GAS rate, so a
+    26 MWh storage home 'paid' £1,040, never felt bill pressure, and heated to SAP comfort at two to
+    four times SERL's level. Knowledge:
+    docs/market_research/what_an_electric_heated_home_paid_last_year_is_priced_at_electricity_rates_2026-12-01.md
+    """
+    import json
+    from statistics import median
+
+    from simulation.price_cap_enforcement import DOMESTIC_VAT_RATE
+
+    artefact = (Path(__file__).resolve().parents[1] / "docs" / "domain_artefact_library"
+                / "regulatory" / "ofgem_cap_unit_rate_composition.json")
+    periods = json.loads(artefact.read_text())["by_payment_method"]["direct_debit"]["periods"]
+    rates = [float(p["unit_rate_p_per_kwh_ex_vat"]) for p in periods
+             if p.get("cap_in_force") and p["starts"] < _CRISIS_STARTS]
+    if not rates:
+        raise ValueError(f"{artefact}: no capped electricity period before {_CRISIS_STARTS}")
+    return median(rates) * (1.0 + DOMESTIC_VAT_RATE)
+
+
+#: The first cap period of the crisis (19.8p ex-VAT against 16-18p before it). "Pre-crisis" in the
+#: gas constant's own definition ends here.
+_CRISIS_STARTS = "2021-10-01"
+
+REFERENCE_ELECTRICITY_UNIT_PRICE_P_PER_KWH = _pre_crisis_electricity_unit_price_p_per_kwh()
+"""17.72p today. What an electric-heated home's prior-year bill is priced at, for the same
+prebound constraint the gas rate feeds."""
+
+
+def reference_unit_price_for(heating_commodity: str) -> float:
+    """The prior-year bill's unit rate for a home heated by `heating_commodity`. Refuses an
+    unknown commodity rather than pricing it at gas, which is the defect this exists to end."""
+    if heating_commodity == "gas":
+        return REFERENCE_UNIT_PRICE_P_PER_KWH
+    if heating_commodity == "electricity":
+        return REFERENCE_ELECTRICITY_UNIT_PRICE_P_PER_KWH
+    raise ValueError(f"no reference unit price for heating commodity {heating_commodity!r}")
 
 
 @dataclass(frozen=True)
