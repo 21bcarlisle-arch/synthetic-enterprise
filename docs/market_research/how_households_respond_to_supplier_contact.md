@@ -559,6 +559,18 @@ an uncontacted one cannot. Reading the wired route before building it (`run_phas
   company lost less than households gained is unattributed, and it is not read as value created.
   The world's decline-and-stay rule now reaches the re-fix: a woken stayer never re-fixes above
   the default it pays on the contact day. On the first ungraded arm, 6 did, 5 of them in 2021.
+- **Across seeds (25 Oct, `2e14c5ce0b`, `f667c576e7`).** On three book seeds at `9bb30c4de5` the letter plus
+  re-fix costs the company every time: -£5,851, -£9,919 and -£4,865 against no letter. Households on the
+  re-fix gain £896 to £1,442 a book, none negative. Most of the company's loss is the letter waking leavers
+  (§7.5a: on this route a contact can only wake a household to leave or to re-fix), and what a leaver gains at a
+  rival is not recorded (GAP). Counting both exit routes, the re-fix keeps customers on one seed of three, and
+  briefly: a re-fixed household meets the world's fix-end roll when its fix ends. **So the letter, sent to all
+  SVT stock, transfers more than it creates on the company's side, and the next act is choosing within that
+  stock.** Ascarza (2018) says to pick by the letter's effect (uplift) measured on a held-out twin, not by churn
+  risk; B8's blind holdout coin is the company's existing way to hold one out. The world's fix-end leave rate
+  that the re-fix's tail meets is being re-fitted by regime
+  (`what_happens_at_the_end_of_a_fix_and_whether_the_world_does_it_2026-11-25.md` §7), so this is graded on the
+  refit world, not today's. *(Note added 1 Dec, delivery seat.)*
 **7.5b A dual household's re-fix covers its gas too (B13 L2, 2026-10-26, delivery seat).** Written
 before the build (K8). The director's basics ruling of 24 Oct, as B13 carries it: "a dual-fuel customer
 who rings to fix and is moved onto the same fix for gas and electricity on one call, with one direct

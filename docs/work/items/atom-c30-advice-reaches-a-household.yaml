@@ -1,0 +1,32 @@
+id: atom-c30-advice-reaches-a-household
+title: 'C30_advice_reaches_a_household: level 1 -> 3 (idle)'
+lane: supplier
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#C30_advice_reaches_a_household
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: C30_advice_reaches_a_household
+blocked_by: []
+occurrences: 1
+state: parked
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked:
+  reason: L1 recorded (built 23 Oct, graded on 3 seeds 25 Oct). Its next act, picking
+    within SVT stock by uplift on a held-out twin, is graded on the fix-0/regime refit
+    world, whose anchor lands with its arms (longjob-anchor10-arms, ~2 Dec); an arm
+    pair run before that is taken on a world digest about to move (R5).
+  revisit: '2026-12-04'
+obsolete: null
+finding_lane: C_customer_ops
+held: null
