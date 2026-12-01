@@ -56,3 +56,55 @@ first. Nothing else changes, including the 0.35 response and the £1,200 referen
 is a 0.35 coefficient tuned on gas, and it is filed rather than adjusted. If P1 fails high (over
 22), the gas-rate price is not the main cause, and dwelling heat demand is next. If P3 fails, the
 arm has touched more than one variable.
+
+## The grade's design, and the baseline it is read against (worker, 2026-12-01, before any post-fix value)
+
+Continuation `electric-prebound-p1-p4-graded-on-a-book`. Written while no book at or after
+`89b48166d` exists, so nothing below has seen the answer.
+
+**Why the "was" figures cannot be the comparator.** They come from `78f77c34e` (October). Graded
+with the same method on the last pre-fix published book (`372beda92`, the one now on
+`run_output_latest.json`), the world has moved a long way since:
+
+| Quantity | P-ref | 78f77c34e ("was") | 372beda92 (pre-fix, now) |
+|---|---|---|---|
+| Fabric storage, 2022 median kWh/day (n) | P1 | 19.6 | 25.64 (9) |
+| Fabric direct electric, 2022 median kWh/day (n) | P1 | 29 | 26.70 (3) |
+| The named ten's median DJ/JJA | P2 | 4.9 | ungradeable: 8 of the 10 are not in this book |
+| This book's own top ten by flags under 0.65, median DJ/JJA | P2' | — | 3.04 |
+| Gas-heated fabric homes, DJ/JJA median (n) | P3 | 1.16 (204) | 1.443 (256) |
+| Gas-heated fabric homes, 2022 median kWh/day | P3 | — | 6.72 |
+| Occupied own-reads flags under 0.65 per 10,000 premise-years | P4 | 1,796 | 3,138.3 |
+| Empty-period row | P4 | 0 | 0 (none) |
+
+Also, `d04d7b2949` (income stress ends on a date) landed between `372beda92` and the fix, and
+income stress feeds `build_fabric_series`. So the next published book set beside `372beda92` would
+change two things at once.
+
+**So the grade is a one-variable pair, not a before/after across publishes.** The default book and
+seed run twice: once at `89b48166d^` (pre) and once at `89b48166d` (post). The only difference is
+the 17.72p commit. Each arm is graded from its own worktree by `/var/tmp/se-elecprebound/grade.py`,
+which uses the GAP 1 method: true electricity kWh/day over whole calendar-month billed periods,
+heating from the world register at 2020-01-01 (any `gas_*` system counts as gas), and provider from
+the run. P4 is the same file's call to `tools.theft_void_screen_probe`'s `occupied_screen_table`
+and `structural_run_table`. The job is `longjob-elec-prebound-pair-89b48166d`, queued behind the
+EP1 re-run. Its readout is `/var/tmp/se-elecprebound/readout.json`.
+
+**How each prediction is read, fixed now:**
+- **P1** is graded twice. First on the absolute band as written: the post arm's storage and direct
+  2022 medians must be between 12 and 22. Second on direction: post must be lower than pre for
+  both. Direct electric has n = 3, so P1 for that class can show which way it moves and no more.
+  It cannot settle a band.
+- **P2** cannot be graded as written: its subject (the ten named accounts) has left the book.
+  **P2'** replaces it: the post arm's own top ten by own-reads flags under 0.65 has a median DJ/JJA
+  lower than the pre arm's own top ten. PROS-2017-0336's "above 8" has no subject and is withdrawn.
+- **P3** as written: the gas-heated fabric homes' DJ/JJA median and 2022 level stay within ±1%,
+  post against pre. It is now a true one-variable test.
+- **P4**: the post arm's occupied own-reads flags under 0.65 fall against the pre arm, and the
+  empty-period row stays at 0. The 900–1,500 band was set from 1,796 and is graded too. The pre
+  arm is expected near 3,100, so I expect it to fail even if the fix works. **That prediction is
+  written here before the run.**
+
+My own prior, recorded so it can be wrong: P1-direction and P3 pass; P1's absolute band fails high
+for storage (25.6 in the pre book, and the unit test's pre-1919 home fell only 78 → 68); P4
+falls, but not into its band.
