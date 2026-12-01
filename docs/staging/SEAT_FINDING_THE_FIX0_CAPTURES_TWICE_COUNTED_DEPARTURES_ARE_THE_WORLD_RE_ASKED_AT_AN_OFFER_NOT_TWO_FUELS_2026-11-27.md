@@ -295,3 +295,17 @@ Beside the anchor, this base also carries `115e591a59`, which draws the cohort's
 - No prediction on 2016-2020, on the book size, or on the rung-1 margins.
 
 **What lands when anchor10 holds.** The anchor at 12.570731, anchor10 as the committed capture, and the rung-1 verdict regenerated. The `CURRENT_WORLD_*` arms pointer stays on what origin has until arms are taken at the landed anchor.
+
+## P20 and P21 graded on `anchor10`, 2026-12-01
+
+Capture: `/var/tmp/se-anchor10-capture/departure_factors_anchor10.json` (origin `ccbf092701` + 2021 = 12.570731; 184 renewal rows, 6,321 SVT decisions, 164 departed). The script is `/var/tmp/se-seat-exec-p20.py`: P18's script with B pointed at anchor10 under 12.570731 and A at anchor9 under 15.249529.
+
+- **P20: HELD.** 2021's achieved level is **15.571%** against 15.571%, a miss of 0.000pp inside a 0.3pp band. `fit_whole_book` on anchor10 returns 12.570731 for 2021, so it is a fixed point. The 2016-2021 account counts are identical to anchor9's (2021: 199 accounts, 19 renewal decisions, floor 10.03%). The one world commit after the base, `a98c92b46f`, is supplier-side logging that moves no settled figure.
+- **P21: HELD.** `svt_composition_refusal` and `account_denominator_refusal` both return `None`. There are 0 duplicate pairs, and 25 rows are re-asked.
+- **Not predicted, recorded.** 2017-2020 and 2024 are unchanged from anchor9, at 0.8 to 3.6pp under target. 2022 and 2023 each gain one account. The rung-1 verdict is regenerated: LOW in 6 of 6 years, with the worst gap -7.67pp (was -8.50pp).
+- **Not landed yet, and the pre-registration above was wrong about why it could.** It said the `CURRENT_WORLD_*` arms pointer could stay on origin's `20261008r` while the anchor landed. It cannot. The anchor moves `world_level_digest` from `cdba75ebb9197b33` to `3f5d1f61f355e9a3`. Five controls in `tests/tools/test_generate_value_arms_data.py` require a current-world block, and they are green on origin but red with the anchor alone. `20261008r` ran in `cdba75…`, and `20261130a` was taken at 15.249529, so neither block fits the new digest. The anchor, capture and arms land together, as P13 first planned.
+  - The anchor, the anchor10 capture and its six regenerated readings are held as one patch, `/var/tmp/se-fix0-anchor10-land/anchor_capture_and_readings.patch`. The readings are `--emergent-verdict`, `--route-attribution`, `--svt-shortfall`, `--composition`, `--internal-return` and `published_route_split --write`.
+  - The arms are queued as `longjob-anchor10-arms` (`/var/tmp/se-anchor10-arms/run.sh`). It is origin `38a06c0efd` + 12.570731, with the same two legs as `20261130a` (about 18h). It writes `value_cycle_ab_s1_{three_arm,noise_floor}_20261201a.json`.
+  - When both exist, one landing carries: the patch; the two arms files; and the pointer move plus the `CURRENT_WORLD_CHANGED_SINCE_THE_LAST_READING` sentence in `tools/generate_value_arms_data.py`. Reuse the sentence shape in `/var/tmp/se-fix0-land/anchor_and_arms_pointer.patch`, but not its words.
+  - Re-check the patch against origin before applying it. A capture newer than this one supersedes it.
+  - `test_this_world_has_filed_evidence_and_it_is_the_entry_measured_in_it` is red on origin `38a06c0efd` already, because the homes digest moved with `115e591a59`. It is not this landing's.
