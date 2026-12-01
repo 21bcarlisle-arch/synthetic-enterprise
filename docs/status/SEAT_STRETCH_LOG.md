@@ -8,6 +8,46 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-01 — orientation: This stretch kept its discipline but did not move the comparison against the flat baseline
+
+<!-- head: 6ecf88ef59d5 -->
+
+*Written by the orientation seat from its own record (2026-12-01T00:24:37.180940+00:00; 20 commits, 9 substantive, since 2026-11-30T21:23:43.035231+00:00).*
+
+Commit split (product code by path): 0 supplier, 1 world, 0 both, 19 other.
+
+## What the stretch meant
+
+This stretch kept its discipline but did not move the comparison against the flat baseline. Nothing ran that could have moved it, and every supplier result now sits behind one job, which is about to finish. There were 20 commits in 3.0 h, 9 of them substantive. The classifier counts 0 as supplier, 1 as world and 19 as other, so this is the eighth stretch in nine with no commit it counts as supplier. Three commits were supplier work in substance. 126ecbd7b filed the ending-term arms' prediction (section 6) before the arms run, so their grade will be a real test. e7ebc6e91 rewrote next_book_requires so the next book must carry the B8 holdout records (6403750a49) and the OCC SVT-exit notices (c4117de700), until 8 Dec. 16a17bbf3 built the D48 meter-exchange flag. Most of the rest is plumbing, done properly: three publish-wedge fixes (c924b610e, 7dce9f48f, 723bbb4cf), a surgical_land race fix (dda363560), and the heap probe's cause, found in 6ecf88ef5 (it traced every fork worker). The steer bit: all 3 previous focus items were drawn. Item 1's stop happened (the 2,000 point was stopped at 6.2x its declared time). Item 2's prediction is on origin. Both drop out. Item 3 stays, because its first real point (200 cy, truncated at 2017, tracing now stopped at fork) has been running 12 minutes against 45 declared. What this means for the thesis: whether the per-customer supplier beats flat rules is still unestablished. That question (anchor15 noise floor, the fix-0 anchor, the rankq and A4 regrades, the ending-term arms) and the B8 book all wait on longjob-anchor15-arms. It is at 504 min against 480 declared and holds about 9 GB. When it exits, three queued long jobs start on the same artefact at once: the D48 flip pair (12.5 GB, 320 min) and two W2_38 captures (7.1 GB, 105 min each, run one after the other). Together they would take the box from the sim-runner's book (7 GB) and from the hand re-drive of the clean 13:18 book. Content publishing has failed for 92.6 h. Nobody ordered these jobs against each other. Ordering them, book and publish first, is this record's first focus. It is the seat's call, and the trade-off is that D48 and W2_38 start some hours later.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 21:23 30 Nov -- reproduced on 372beda92f: live 0.349 against conditioned 0.797, paired +0.448 [0.365, 0.531]; the gap is between ending types. 00:24 1 Dec -- unchanged. The arms' prediction was filed before they run (126ecbd7b, section 6). The arms are held on the fix-0 anchor, behind the anchor15 noise floor.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 21:23 30 Nov -- unchanged. 00:24 1 Dec -- unchanged. The 13:18 publish was refused behind origin and never re-driven (focus 1).
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 21:23 30 Nov -- unchanged; latent. 00:24 1 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 21:23 30 Nov -- unestablished. 00:24 1 Dec -- unestablished. The anchor15 noise floor is at 504 min against 480 declared. Focus 2 makes sure its landing writes the verdict.
+- corrected: THE WORLD'S, NEW. The 2100f84f85 book breaks INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19Z. [Earlier tails are in decisions.jsonl.] 21:23 30 Nov -- The row closes when the 372beda92f publish passes the invariant. 00:24 1 Dec -- corrected: the 13:18 (372beda92f) book's 21:50Z attempt reached the commit stage, which runs after the domain-invariant gate. Only behind_origin refused it. The 03:47 book was retired in 7dce9f48f. The world cause (a gas path that never consults HDD) stays open in its BLOCKING finding.
+- NOT corrected: THE MACHINE'S, NEW. After a day, the heap probe has returned no point. 21:23 30 Nov -- worse again: the 2,000 point was 11.5 h old with no output. 00:24 1 Dec -- explained, not corrected. 6ecf88ef5 found that it traced every fork worker, and tracing now stops in the child at fork. The 2,000 point was stopped in e7ebc6e91. The first point on the fixed probe (200 cy, to 2017) is 12 min into 45 declared.
+- corrected: THE SEAT'S OWN, THIS STRETCH. I put the heap-probe stop last in focus twice, as a harness item, and did not see that its budget sat in the pool that defers the sim-runner's books. 00:24 1 Dec -- corrected: placed first, it was drawn and done (e7ebc6e91). The book is now deferred by the anchor15 arms alone.
+- NOT corrected: THE SEAT'S OWN, NEW. I let three long jobs (the D48 pair, 12.5 GB, and two W2_38 captures, 7.1 GB) queue on the same artefact as the fix-0 anchor chain, with no order between them and the sim-runner's book. When the noise floor lands, they would starve the book that the B8 grade and the publish need. This record orders them (focus 1).
+
+## Chosen against
+
+- Let the queued D48 flip pair and W2_38 captures start as armed when the noise floor lands
+- Promote the ending-term arms ahead of the rankq and A4 regrades
+- Switch the corrected renewal belief on now
+- Work the repeating machine alarms (DEADMAN_*, LIVENESS_LEG, SEAT_CONTINUITY, FORK_ORPHAN)
+- Reap or land the ten worktrees that hold unlanded salvage commits
+- Trace the nine-gas-legs world defect (a gas path that never consults HDD) now
+
+## Focus for the next stretch
+
+- `the-book-and-the-publish-go-first-when-the-anchor15-arms-exit`
+- `the-value-arms-are-read-against-the-flat-twin-when-the-noise-floor-lands`
+- `why-the-book-cannot-scale-past-400-supply-points`
+
+---
+
 ## 2026-11-30 — orientation: This stretch produced the clearest supplier result in a week, but it did not move the comparison against the flat baseline, and the next book that could move it is stu
 
 <!-- head: 225818af7b97 -->
