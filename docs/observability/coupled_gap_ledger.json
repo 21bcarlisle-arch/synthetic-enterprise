@@ -1,8 +1,8 @@
 {
   "EP1_clv_three_horizon": {
-    "baseline": "no-skill = assign every account the MEAN realised lifetime margin OF THE GRADED POPULATION (GBP 240.96); g0 = that predictor's mean absolute error (GBP 356.62). gap>1 means the company's per-customer CLV carries less information than that mean. NOT the book's mean: the graded population is the accounts whose life ENDED inside the run, so this divisor is fitted on a population selected on the outcome, and the baseline is handed a figure the company could not have formed at belief time. See `components.population_selection` for how far the two populations are apart before reading the ratio.",
+    "baseline": "no-skill = assign every account the MEAN realised lifetime margin OF THE GRADED POPULATION (GBP 44.02); g0 = that predictor's mean absolute error (GBP 111.66). gap>1 means the company's per-customer CLV carries less information than that mean. NOT the book's mean: the graded population is the accounts whose life ENDED inside the run, so this divisor is fitted on a population selected on the outcome, and the baseline is handed a figure the company could not have formed at belief time. See `components.population_selection` for how far the two populations are apart before reading the ratio.",
     "components": {
-      "available_accounts": 248,
+      "available_accounts": 1040,
       "belief_provenance": {
         "atom_estimator_imported_by_series": true,
         "atom_estimator_module": "company.analytics.clv_three_horizon",
@@ -40,1207 +40,2362 @@
         "series_uses_the_shared_view_builder": true,
         "tree_wires_ep1": true
       },
-      "counted_accounts": 69,
-      "crosscheck_snapshot_coverage": 128,
+      "counted_accounts": 140,
+      "crosscheck_snapshot_coverage": 394,
       "error_decomposition": {
         "available": true,
-        "best_single_scale": 0.6013922616156716,
-        "gap_after_best_single_scale": 0.9909053010036094,
+        "best_single_scale": 0.2527152554203885,
+        "gap_after_best_single_scale": 0.9129427489845587,
         "in_sample": true,
-        "magnitude_inflated_accounts": 43,
-        "population": 69,
+        "magnitude_inflated_accounts": 96,
+        "population": 140,
         "reading": "share of the headline one scalar absorbs = the share NOT explained by per-account error. Fitted in-sample: an attribution, never a skill estimate and never a correction to apply (R12)."
       },
-      "excluded_accounts": 179,
-      "excluded_right_censored": 158,
+      "excluded_accounts": 900,
+      "excluded_right_censored": 790,
       "grades_atom_estimator": true,
       "hazard_calibration": {
         "available": true,
         "by_believed_hazard": [
           {
             "believed_hazard": 0.05,
-            "believed_over_realised": 0.13571428571428573,
+            "believed_over_realised": 0.10400000000000001,
             "believed_tenure_years": 20.0,
-            "churned": 14,
-            "decisions": 38,
-            "realised_rate": 0.3684210526315789
+            "churned": 50,
+            "decisions": 104,
+            "realised_rate": 0.4807692307692308
           },
           {
             "believed_hazard": 0.08,
-            "believed_over_realised": 0.56,
+            "believed_over_realised": 0.16,
             "believed_tenure_years": 12.5,
-            "churned": 1,
-            "decisions": 7,
-            "realised_rate": 0.14285714285714285
+            "churned": 2,
+            "decisions": 4,
+            "realised_rate": 0.5
           },
           {
             "believed_hazard": 0.11,
-            "believed_over_realised": 0.44,
+            "believed_over_realised": 0.18333333333333335,
             "believed_tenure_years": 9.090909090909092,
-            "churned": 1,
-            "decisions": 4,
-            "realised_rate": 0.25
+            "churned": 3,
+            "decisions": 5,
+            "realised_rate": 0.6
           },
           {
             "believed_hazard": 0.14,
-            "believed_over_realised": 0.35000000000000003,
+            "believed_over_realised": 0.28,
             "believed_tenure_years": 7.142857142857142,
-            "churned": 2,
-            "decisions": 5,
-            "realised_rate": 0.4
+            "churned": 3,
+            "decisions": 6,
+            "realised_rate": 0.5
           },
           {
             "believed_hazard": 0.17,
-            "believed_over_realised": 0.22666666666666668,
+            "believed_over_realised": 0.5100000000000001,
             "believed_tenure_years": 5.88235294117647,
             "churned": 3,
-            "decisions": 4,
-            "realised_rate": 0.75
+            "decisions": 9,
+            "realised_rate": 0.3333333333333333
           },
           {
             "believed_hazard": 0.2,
-            "believed_over_realised": 0.7000000000000001,
+            "believed_over_realised": 0.35000000000000003,
             "believed_tenure_years": 5.0,
+            "churned": 4,
+            "decisions": 7,
+            "realised_rate": 0.5714285714285714
+          },
+          {
+            "believed_hazard": 0.23,
+            "believed_over_realised": 0.805,
+            "believed_tenure_years": 4.3478260869565215,
             "churned": 2,
             "decisions": 7,
             "realised_rate": 0.2857142857142857
           },
           {
-            "believed_hazard": 0.23,
-            "believed_over_realised": 0.92,
-            "believed_tenure_years": 4.3478260869565215,
-            "churned": 2,
-            "decisions": 8,
-            "realised_rate": 0.25
-          },
-          {
             "believed_hazard": 0.26,
-            "believed_over_realised": 0.52,
+            "believed_over_realised": 0.43333333333333335,
             "believed_tenure_years": 3.846153846153846,
-            "churned": 1,
-            "decisions": 2,
-            "realised_rate": 0.5
+            "churned": 3,
+            "decisions": 5,
+            "realised_rate": 0.6
           },
           {
             "believed_hazard": 0.29,
-            "believed_over_realised": null,
+            "believed_over_realised": 1.4499999999999997,
             "believed_tenure_years": 3.4482758620689657,
+            "churned": 1,
+            "decisions": 5,
+            "realised_rate": 0.2
+          },
+          {
+            "believed_hazard": 0.32,
+            "believed_over_realised": null,
+            "believed_tenure_years": 3.125,
             "churned": 0,
             "decisions": 3,
             "realised_rate": 0.0
           },
           {
-            "believed_hazard": 0.32,
-            "believed_over_realised": 1.28,
-            "believed_tenure_years": 3.125,
-            "churned": 2,
-            "decisions": 8,
-            "realised_rate": 0.25
-          },
-          {
             "believed_hazard": 0.35,
-            "believed_over_realised": 1.05,
+            "believed_over_realised": 0.4666666666666666,
             "believed_tenure_years": 2.857142857142857,
-            "churned": 2,
-            "decisions": 6,
-            "realised_rate": 0.3333333333333333
+            "churned": 6,
+            "decisions": 8,
+            "realised_rate": 0.75
           },
           {
             "believed_hazard": 0.38,
-            "believed_over_realised": 0.6839999999999999,
+            "believed_over_realised": 1.0133333333333334,
             "believed_tenure_years": 2.6315789473684212,
-            "churned": 5,
-            "decisions": 9,
-            "realised_rate": 0.5555555555555556
+            "churned": 6,
+            "decisions": 16,
+            "realised_rate": 0.375
           },
           {
             "believed_hazard": 0.41,
-            "believed_over_realised": 0.6833333333333333,
+            "believed_over_realised": 1.025,
             "believed_tenure_years": 2.4390243902439024,
-            "churned": 3,
+            "churned": 2,
             "decisions": 5,
-            "realised_rate": 0.6
+            "realised_rate": 0.4
           }
         ],
-        "churn_events": 38,
-        "decision_points": 106,
+        "churn_events": 85,
+        "decision_points": 184,
         "distinct_believed_hazards": 13,
-        "implied_realised_mean_tenure_years": 2.7894736842105265,
-        "mean_believed_hazard": 0.17962264150943397,
-        "mean_believed_tenure_years": 10.461785541860257,
+        "implied_realised_mean_tenure_years": 2.164705882352941,
+        "mean_believed_hazard": 0.14179347826086958,
+        "mean_believed_tenure_years": 13.367893064664909,
         "reading": "`believed_over_realised` above 1 means the company thinks the customer is likelier to leave than they proved to be, which makes its believed tenure -- and therefore its CLV -- too SHORT, not too long. Compare `mean_believed_tenure_years` with `implied_realised_mean_tenure_years` for the portfolio-level direction. Buckets with small `decisions` carry a realised rate that is mostly noise; `decisions` is published so a reader can see which rows are worth reading. R12: diagnostic, never a target.",
-        "realised_per_renewal_churn_rate": 0.3584905660377358
+        "realised_per_renewal_churn_rate": 0.46195652173913043
       },
       "lifetime_level": {
         "available": true,
-        "discount_rate": 0.1,
-        "distinct_hazards": 6,
+        "discount_rate": 0.123,
+        "distinct_hazards": 9,
         "hazard_histogram": {
-          "0.1403": 2,
-          "0.1543": 54,
-          "0.1917": 3,
-          "0.2406": 4,
-          "0.2495": 3,
-          "0.2519": 3
+          "0.0987": 2,
+          "0.1227": 1,
+          "0.1474": 3,
+          "0.1582": 7,
+          "0.1599": 4,
+          "0.2117": 93,
+          "0.2352": 19,
+          "0.2382": 4,
+          "0.2491": 7
         },
         "hazard_is_constant_across_graded_population": false,
-        "median_believed_tenure_years": 6.480922803904172,
+        "median_believed_tenure_years": 4.724050553648832,
         "per_account": [
-          {
-            "account": "C1",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
           {
             "account": "C2",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "C3_2",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "C4",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "C5",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
             "account": "C7",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "C8",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
             "account": "C9",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "PROS-2016-0024",
+            "account": "OCC-00909e50a521",
+            "belief_year": "2020",
+            "believed_tenure_years": 4.014643303226905,
+            "hazard": 0.24908813173917996,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "OCC-0c14a09454a9",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "PROS-2016-0042",
+            "account": "OCC-17ff099218d5",
+            "belief_year": "2020",
+            "believed_tenure_years": 4.014643303226905,
+            "hazard": 0.24908813173917996,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "OCC-371b33ca4bdf",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "PROS-2016-0046",
+            "account": "OCC-4b4506a1fdd4",
+            "belief_year": "2023",
+            "believed_tenure_years": 6.784027893900708,
+            "hazard": 0.14740505428921755,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "OCC-654d4bb148da",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "PROS-2016-0067",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "PROS-2016-0075",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "PROS-2016-0098",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "PROS-2016-0104",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "PROS-2016-0121",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "PROS-2016-0133",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "PROS-2017-0036",
+            "account": "OCC-6df5aebcd2fe",
             "belief_year": "2018",
-            "believed_tenure_years": 5.215979808488914,
-            "hazard": 0.191718533567273,
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "OCC-731d3b63ba00",
+            "belief_year": "2018",
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "OCC-7c2500b09b7b",
+            "belief_year": "2018",
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "OCC-86e666eb2f01",
+            "belief_year": "2020",
+            "believed_tenure_years": 4.014643303226905,
+            "hazard": 0.24908813173917996,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "OCC-a87f4a30c46f",
+            "belief_year": "2020",
+            "believed_tenure_years": 4.014643303226905,
+            "hazard": 0.24908813173917996,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "OCC-aa54c89d8dae",
+            "belief_year": "2019",
+            "believed_tenure_years": 4.197579891744029,
+            "hazard": 0.23823251154000444,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "OCC-b4543cf114c8",
+            "belief_year": "2018",
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "OCC-b82957c68a7f",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "OCC-b9d91212fb63",
+            "belief_year": "2019",
+            "believed_tenure_years": 4.197579891744029,
+            "hazard": 0.23823251154000444,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "OCC-dbfb5a98d04d",
+            "belief_year": "2018",
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "OCC-f989e7736913",
+            "belief_year": "2018",
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "OCC-fcd651787b15",
+            "belief_year": "2020",
+            "believed_tenure_years": 4.014643303226905,
+            "hazard": 0.24908813173917996,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2016-0204",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2016-0275",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2016-0383",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2017-0045",
+            "belief_year": "2018",
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
             "hazard_source": "published_book_exit_life_table"
           },
           {
             "account": "PROS-2017-0049",
             "belief_year": "2018",
-            "believed_tenure_years": 5.215979808488914,
-            "hazard": 0.191718533567273,
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "PROS-2017-0117",
+            "account": "PROS-2017-0116",
             "belief_year": "2018",
-            "believed_tenure_years": 5.215979808488914,
-            "hazard": 0.191718533567273,
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "PROS-2018-0120",
+            "account": "PROS-2017-0144",
+            "belief_year": "2018",
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2017-0150",
+            "belief_year": "2018",
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2017-0166",
+            "belief_year": "2018",
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2017-0192",
+            "belief_year": "2018",
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2017-0237",
+            "belief_year": "2018",
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2017-0293",
+            "belief_year": "2018",
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2017-0341",
+            "belief_year": "2018",
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2017-0376",
+            "belief_year": "2018",
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2017-0396",
+            "belief_year": "2018",
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2018-0216",
             "belief_year": "2019",
-            "believed_tenure_years": 3.9703191141525456,
-            "hazard": 0.25186892318942666,
+            "believed_tenure_years": 4.197579891744029,
+            "hazard": 0.23823251154000444,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "PROS-2018-0188",
+            "account": "PROS-2018-0359",
             "belief_year": "2019",
-            "believed_tenure_years": 3.9703191141525456,
-            "hazard": 0.25186892318942666,
+            "believed_tenure_years": 4.197579891744029,
+            "hazard": 0.23823251154000444,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "PROS-2018-0192",
-            "belief_year": "2019",
-            "believed_tenure_years": 3.9703191141525456,
-            "hazard": 0.25186892318942666,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "PROS-2019-0167",
+            "account": "PROS-2019-0063",
             "belief_year": "2020",
-            "believed_tenure_years": 4.155797598326831,
-            "hazard": 0.2406276957286396,
+            "believed_tenure_years": 4.014643303226905,
+            "hazard": 0.24908813173917996,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "PROS-2019-0207",
+            "account": "PROS-2019-0270",
             "belief_year": "2020",
-            "believed_tenure_years": 4.155797598326831,
-            "hazard": 0.2406276957286396,
+            "believed_tenure_years": 4.014643303226905,
+            "hazard": 0.24908813173917996,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "PROS-2019-0309",
-            "belief_year": "2020",
-            "believed_tenure_years": 4.155797598326831,
-            "hazard": 0.2406276957286396,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "PROS-2019-0321",
-            "belief_year": "2020",
-            "believed_tenure_years": 4.155797598326831,
-            "hazard": 0.2406276957286396,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "PROS-2020-0009",
+            "account": "PROS-2020-0013",
             "belief_year": "2021",
-            "believed_tenure_years": 4.008259546177052,
-            "hazard": 0.24948484210653665,
+            "believed_tenure_years": 6.321687094161897,
+            "hazard": 0.15818562119651636,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "PROS-2020-0032",
+            "account": "PROS-2020-0102",
             "belief_year": "2021",
-            "believed_tenure_years": 4.008259546177052,
-            "hazard": 0.24948484210653665,
+            "believed_tenure_years": 6.321687094161897,
+            "hazard": 0.15818562119651636,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "PROS-2020-0304",
+            "account": "PROS-2020-0152",
             "belief_year": "2021",
-            "believed_tenure_years": 4.008259546177052,
-            "hazard": 0.24948484210653665,
+            "believed_tenure_years": 6.321687094161897,
+            "hazard": 0.15818562119651636,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "PROS-2021-0139",
+            "account": "PROS-2020-0223",
+            "belief_year": "2021",
+            "believed_tenure_years": 6.321687094161897,
+            "hazard": 0.15818562119651636,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2020-0232",
+            "belief_year": "2021",
+            "believed_tenure_years": 6.321687094161897,
+            "hazard": 0.15818562119651636,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2021-0100",
             "belief_year": "2022",
-            "believed_tenure_years": 7.127328978248164,
-            "hazard": 0.14030501511181703,
+            "believed_tenure_years": 6.25365509632227,
+            "hazard": 0.15990648422361714,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "SYN-2016-001",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "account": "PROS-2021-0279",
+            "belief_year": "2022",
+            "believed_tenure_years": 6.25365509632227,
+            "hazard": 0.15990648422361714,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "SYN-2016-002",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "account": "PROS-2021-0354",
+            "belief_year": "2022",
+            "believed_tenure_years": 6.25365509632227,
+            "hazard": 0.15990648422361714,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2021-0362",
+            "belief_year": "2022",
+            "believed_tenure_years": 6.25365509632227,
+            "hazard": 0.15990648422361714,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2022-0137",
+            "belief_year": "2023",
+            "believed_tenure_years": 6.784027893900708,
+            "hazard": 0.14740505428921755,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2022-0237",
+            "belief_year": "2023",
+            "believed_tenure_years": 6.784027893900708,
+            "hazard": 0.14740505428921755,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2023-0089",
+            "belief_year": "2024",
+            "believed_tenure_years": 8.147522791505903,
+            "hazard": 0.12273669256163816,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2024-0116",
+            "belief_year": "2025",
+            "believed_tenure_years": 10.13471471487394,
+            "hazard": 0.09867075967440672,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "PROS-2024-0122",
+            "belief_year": "2025",
+            "believed_tenure_years": 10.13471471487394,
+            "hazard": 0.09867075967440672,
             "hazard_source": "published_book_exit_life_table"
           },
           {
             "account": "SYN-2016-003",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "SYN-2016-007",
+            "account": "SYN-2016-009",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-011",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-013",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-014",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
             "account": "SYN-2016-015",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "SYN-2016-019",
+            "account": "SYN-2016-017",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
             "account": "SYN-2016-020",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-021",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-026",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-027",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-028",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
             "account": "SYN-2016-029",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-030",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
             "account": "SYN-2016-031",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-032",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
             "account": "SYN-2016-034",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-035",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-036",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
             "account": "SYN-2016-040",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-042",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-043",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-046",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-047",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-048",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-050",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-052",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-054",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
             "account": "SYN-2016-057",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
-            "hazard_source": "published_book_exit_life_table"
-          },
-          {
-            "account": "SYN-2016-058",
-            "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
             "account": "SYN-2016-059",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "SYN-2016-060",
+            "account": "SYN-2016-062",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "SYN-2016-063",
+            "account": "SYN-2016-071",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "SYN-2016-064",
+            "account": "SYN-2016-079",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "SYN-2016-065",
+            "account": "SYN-2016-090",
             "belief_year": "2017",
-            "believed_tenure_years": 6.480922803904172,
-            "hazard": 0.15429901423877324,
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           },
           {
-            "account": "SYN-2021-001",
-            "belief_year": "2022",
-            "believed_tenure_years": 7.127328978248164,
-            "hazard": 0.14030501511181703,
+            "account": "SYN-2016-096",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-107",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-110",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-124",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-127",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-130",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-138",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-144",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-149_3",
+            "belief_year": "2018",
+            "believed_tenure_years": 4.252187788547404,
+            "hazard": 0.23517305672466815,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-160",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-166",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-175",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-177",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-191",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-197",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-205",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-205_3",
+            "belief_year": "2021",
+            "believed_tenure_years": 6.321687094161897,
+            "hazard": 0.15818562119651636,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-211",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-222",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-225",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-231",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-267",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-270",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-284",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-292",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-298",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-304",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-306",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-320",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-332",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-334",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-340",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-371",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-374",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-377",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-393",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-405",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-410",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-413",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-416",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-419",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-427",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-436",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-452",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-458",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-461",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-466",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-472",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-478",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-489",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-492",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-497",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-506",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-506_3",
+            "belief_year": "2021",
+            "believed_tenure_years": 6.321687094161897,
+            "hazard": 0.15818562119651636,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-517",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-523",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-539",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-542",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-545",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-548",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-551",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-553",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-559",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-567",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-573",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-576",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-579",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-581",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-584",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-590",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
+            "hazard_source": "published_book_exit_life_table"
+          },
+          {
+            "account": "SYN-2016-598",
+            "belief_year": "2017",
+            "believed_tenure_years": 4.724050553648832,
+            "hazard": 0.2116827473888071,
             "hazard_source": "published_book_exit_life_table"
           }
         ],
         "reading": "`hazard_is_constant_across_graded_population` true means the tenure horizon contributed NO per-account variation to the graded CLV -- every ranking it produced came from the margin term alone. Recovered by inverting the published `tenure_expected`/`contract_term` ratio, which depends on the hazard alone; no company-side private state is read. R12: diagnostic, never a target.",
-        "recovered_accounts": 69,
+        "recovered_accounts": 140,
         "unrecoverable": [],
         "unrecoverable_accounts": 0
       },
-      "mean_absolute_error_gbp": 385.5114535643943,
-      "mean_belief_gbp": 265.68661036414477,
-      "mean_realised_gbp": 240.9565990710736,
+      "mean_absolute_error_gbp": 156.88765416092042,
+      "mean_belief_gbp": 6.763701113761591,
+      "mean_realised_gbp": 44.02107300877641,
       "per_account": [
         {
-          "account": "C1",
-          "belief_gbp": 334.91141529309294,
-          "belief_year": "2017",
-          "realised_gbp": 153.99042611872267,
-          "sign_disagrees": false
-        },
-        {
           "account": "C2",
-          "belief_gbp": 441.04707031747995,
+          "belief_gbp": 261.22964675395997,
           "belief_year": "2017",
-          "realised_gbp": 91.72083631050347,
+          "realised_gbp": 36.06244556620868,
           "sign_disagrees": false
-        },
-        {
-          "account": "C3_2",
-          "belief_gbp": 644.5206085120315,
-          "belief_year": "2017",
-          "realised_gbp": 231.98984692237485,
-          "sign_disagrees": false
-        },
-        {
-          "account": "C4",
-          "belief_gbp": 395.3470628101088,
-          "belief_year": "2017",
-          "realised_gbp": 77.193980392696,
-          "sign_disagrees": false
-        },
-        {
-          "account": "C5",
-          "belief_gbp": 175.4373895144668,
-          "belief_year": "2017",
-          "realised_gbp": -302.9523710136861,
-          "sign_disagrees": true
         },
         {
           "account": "C7",
-          "belief_gbp": 1076.4841247005538,
+          "belief_gbp": 361.1280049991472,
           "belief_year": "2017",
-          "realised_gbp": 647.3892223470327,
-          "sign_disagrees": false
-        },
-        {
-          "account": "C8",
-          "belief_gbp": 474.30604198121756,
-          "belief_year": "2017",
-          "realised_gbp": 4082.5434037944988,
+          "realised_gbp": 244.9890396621007,
           "sign_disagrees": false
         },
         {
           "account": "C9",
-          "belief_gbp": 238.55745411484506,
+          "belief_gbp": 102.67326186953888,
           "belief_year": "2017",
-          "realised_gbp": 268.40009131050607,
+          "realised_gbp": 215.36735694977605,
           "sign_disagrees": false
         },
         {
-          "account": "PROS-2016-0024",
-          "belief_gbp": 356.0352487736538,
-          "belief_year": "2017",
-          "realised_gbp": 1240.4638812008848,
+          "account": "OCC-00909e50a521",
+          "belief_gbp": -44.15019961174606,
+          "belief_year": "2020",
+          "realised_gbp": -89.5731545616461,
           "sign_disagrees": false
         },
         {
-          "account": "PROS-2016-0042",
-          "belief_gbp": 474.03441851226006,
+          "account": "OCC-0c14a09454a9",
+          "belief_gbp": 112.74018086939687,
           "belief_year": "2017",
-          "realised_gbp": 385.1559756940663,
-          "sign_disagrees": false
-        },
-        {
-          "account": "PROS-2016-0046",
-          "belief_gbp": 202.95457421812267,
-          "belief_year": "2017",
-          "realised_gbp": 248.46531331050608,
-          "sign_disagrees": false
-        },
-        {
-          "account": "PROS-2016-0067",
-          "belief_gbp": 265.38261196102457,
-          "belief_year": "2017",
-          "realised_gbp": 74.98363538356301,
-          "sign_disagrees": false
-        },
-        {
-          "account": "PROS-2016-0075",
-          "belief_gbp": 342.2498200212314,
-          "belief_year": "2017",
-          "realised_gbp": 201.4463352009168,
-          "sign_disagrees": false
-        },
-        {
-          "account": "PROS-2016-0098",
-          "belief_gbp": 772.0948642245274,
-          "belief_year": "2017",
-          "realised_gbp": -5955.691090689495,
+          "realised_gbp": -26.624485557074337,
           "sign_disagrees": true
         },
         {
-          "account": "PROS-2016-0104",
-          "belief_gbp": 409.92591392998645,
-          "belief_year": "2017",
-          "realised_gbp": 314.6206841187233,
+          "account": "OCC-17ff099218d5",
+          "belief_gbp": -184.70756673219122,
+          "belief_year": "2020",
+          "realised_gbp": -17.99972683105932,
           "sign_disagrees": false
         },
         {
-          "account": "PROS-2016-0121",
-          "belief_gbp": 329.56901363927943,
+          "account": "OCC-371b33ca4bdf",
+          "belief_gbp": -863.6098364537836,
           "belief_year": "2017",
-          "realised_gbp": 148.56288710502665,
+          "realised_gbp": -426.81465743378953,
           "sign_disagrees": false
         },
         {
-          "account": "PROS-2016-0133",
-          "belief_gbp": 562.6455908692647,
-          "belief_year": "2017",
-          "realised_gbp": 554.2770897762603,
+          "account": "OCC-4b4506a1fdd4",
+          "belief_gbp": 398.2001131160129,
+          "belief_year": "2023",
+          "realised_gbp": 267.59910167579903,
           "sign_disagrees": false
         },
         {
-          "account": "PROS-2017-0036",
-          "belief_gbp": 383.09696167545604,
+          "account": "OCC-654d4bb148da",
+          "belief_gbp": 34.97969696060855,
+          "belief_year": "2017",
+          "realised_gbp": -22.64260258447372,
+          "sign_disagrees": true
+        },
+        {
+          "account": "OCC-6df5aebcd2fe",
+          "belief_gbp": -299.78692287055395,
           "belief_year": "2018",
-          "realised_gbp": 543.2334861735205,
+          "realised_gbp": -50.279304374426374,
           "sign_disagrees": false
+        },
+        {
+          "account": "OCC-731d3b63ba00",
+          "belief_gbp": -159.10590462417144,
+          "belief_year": "2018",
+          "realised_gbp": 45.45796900913274,
+          "sign_disagrees": true
+        },
+        {
+          "account": "OCC-7c2500b09b7b",
+          "belief_gbp": -64.74402115154895,
+          "belief_year": "2018",
+          "realised_gbp": -65.72381289041127,
+          "sign_disagrees": false
+        },
+        {
+          "account": "OCC-86e666eb2f01",
+          "belief_gbp": 152.30832541572371,
+          "belief_year": "2020",
+          "realised_gbp": 166.5822055342445,
+          "sign_disagrees": false
+        },
+        {
+          "account": "OCC-a87f4a30c46f",
+          "belief_gbp": -322.7014975152398,
+          "belief_year": "2020",
+          "realised_gbp": -370.7724334840194,
+          "sign_disagrees": false
+        },
+        {
+          "account": "OCC-aa54c89d8dae",
+          "belief_gbp": -186.08946842922745,
+          "belief_year": "2019",
+          "realised_gbp": 47.371061324201776,
+          "sign_disagrees": true
+        },
+        {
+          "account": "OCC-b4543cf114c8",
+          "belief_gbp": -178.40462948854815,
+          "belief_year": "2018",
+          "realised_gbp": 163.7696501324258,
+          "sign_disagrees": true
+        },
+        {
+          "account": "OCC-b82957c68a7f",
+          "belief_gbp": -278.21654101884803,
+          "belief_year": "2017",
+          "realised_gbp": 166.20872260274416,
+          "sign_disagrees": true
+        },
+        {
+          "account": "OCC-b9d91212fb63",
+          "belief_gbp": -19.238694201043483,
+          "belief_year": "2019",
+          "realised_gbp": 50.975492557078155,
+          "sign_disagrees": true
+        },
+        {
+          "account": "OCC-dbfb5a98d04d",
+          "belief_gbp": -54.94514439275326,
+          "belief_year": "2018",
+          "realised_gbp": 90.66293075342674,
+          "sign_disagrees": true
+        },
+        {
+          "account": "OCC-f989e7736913",
+          "belief_gbp": -138.3729063855269,
+          "belief_year": "2018",
+          "realised_gbp": -43.80495597716828,
+          "sign_disagrees": false
+        },
+        {
+          "account": "OCC-fcd651787b15",
+          "belief_gbp": -101.51315364593364,
+          "belief_year": "2020",
+          "realised_gbp": 14.64112643835432,
+          "sign_disagrees": true
+        },
+        {
+          "account": "PROS-2016-0204",
+          "belief_gbp": 357.2453727012904,
+          "belief_year": "2017",
+          "realised_gbp": 188.40303461644362,
+          "sign_disagrees": false
+        },
+        {
+          "account": "PROS-2016-0275",
+          "belief_gbp": 237.7736929160823,
+          "belief_year": "2017",
+          "realised_gbp": 40.74986359360855,
+          "sign_disagrees": false
+        },
+        {
+          "account": "PROS-2016-0383",
+          "belief_gbp": 8.767750746213885,
+          "belief_year": "2017",
+          "realised_gbp": 3.755450424657411,
+          "sign_disagrees": false
+        },
+        {
+          "account": "PROS-2017-0045",
+          "belief_gbp": 151.48038583110247,
+          "belief_year": "2018",
+          "realised_gbp": -17.68652157077409,
+          "sign_disagrees": true
         },
         {
           "account": "PROS-2017-0049",
-          "belief_gbp": 326.4900658826387,
+          "belief_gbp": 125.72302006659369,
           "belief_year": "2018",
-          "realised_gbp": 104.43480415525194,
+          "realised_gbp": 101.70833287671357,
           "sign_disagrees": false
         },
         {
-          "account": "PROS-2017-0117",
-          "belief_gbp": 360.121110501597,
+          "account": "PROS-2017-0116",
+          "belief_gbp": -90.56911293660555,
           "belief_year": "2018",
-          "realised_gbp": 307.9059900730635,
+          "realised_gbp": -1.5024414429203432,
           "sign_disagrees": false
         },
         {
-          "account": "PROS-2018-0120",
-          "belief_gbp": 570.4985786698851,
+          "account": "PROS-2017-0144",
+          "belief_gbp": -30.415365862168457,
+          "belief_year": "2018",
+          "realised_gbp": -32.42935382191689,
+          "sign_disagrees": false
+        },
+        {
+          "account": "PROS-2017-0150",
+          "belief_gbp": 57.868927593779574,
+          "belief_year": "2018",
+          "realised_gbp": -19.41644616438242,
+          "sign_disagrees": true
+        },
+        {
+          "account": "PROS-2017-0166",
+          "belief_gbp": 67.1710796922207,
+          "belief_year": "2018",
+          "realised_gbp": 46.608014808218854,
+          "sign_disagrees": false
+        },
+        {
+          "account": "PROS-2017-0192",
+          "belief_gbp": 89.3092675162002,
+          "belief_year": "2018",
+          "realised_gbp": 28.43761886301391,
+          "sign_disagrees": false
+        },
+        {
+          "account": "PROS-2017-0237",
+          "belief_gbp": 126.02317818336255,
+          "belief_year": "2018",
+          "realised_gbp": 36.28407338356135,
+          "sign_disagrees": false
+        },
+        {
+          "account": "PROS-2017-0293",
+          "belief_gbp": -24.32959030819646,
+          "belief_year": "2018",
+          "realised_gbp": -54.176410963469834,
+          "sign_disagrees": false
+        },
+        {
+          "account": "PROS-2017-0341",
+          "belief_gbp": 149.5519207735973,
+          "belief_year": "2018",
+          "realised_gbp": -20.228917977169203,
+          "sign_disagrees": true
+        },
+        {
+          "account": "PROS-2017-0376",
+          "belief_gbp": 212.03719415354874,
+          "belief_year": "2018",
+          "realised_gbp": 10.384790123286521,
+          "sign_disagrees": false
+        },
+        {
+          "account": "PROS-2017-0396",
+          "belief_gbp": 286.84510637501353,
+          "belief_year": "2018",
+          "realised_gbp": 461.7291100091319,
+          "sign_disagrees": false
+        },
+        {
+          "account": "PROS-2018-0216",
+          "belief_gbp": 85.9446271226327,
           "belief_year": "2019",
-          "realised_gbp": 349.59068824657794,
+          "realised_gbp": 35.934612365298534,
           "sign_disagrees": false
         },
         {
-          "account": "PROS-2018-0188",
-          "belief_gbp": -77.05986554590802,
+          "account": "PROS-2018-0359",
+          "belief_gbp": 331.3093377393732,
           "belief_year": "2019",
-          "realised_gbp": 142.4171260684936,
-          "sign_disagrees": true
-        },
-        {
-          "account": "PROS-2018-0192",
-          "belief_gbp": 299.26469575381134,
-          "belief_year": "2019",
-          "realised_gbp": 406.3018339589049,
+          "realised_gbp": 42.34692581735072,
           "sign_disagrees": false
         },
         {
-          "account": "PROS-2019-0167",
-          "belief_gbp": 337.2891965897523,
+          "account": "PROS-2019-0063",
+          "belief_gbp": 359.0738468758078,
           "belief_year": "2020",
-          "realised_gbp": 230.30856842465832,
+          "realised_gbp": 754.825881634707,
           "sign_disagrees": false
         },
         {
-          "account": "PROS-2019-0207",
-          "belief_gbp": 407.31346263208343,
+          "account": "PROS-2019-0270",
+          "belief_gbp": -36.61559976664675,
           "belief_year": "2020",
-          "realised_gbp": 98.27855742465835,
+          "realised_gbp": -71.99100899543495,
           "sign_disagrees": false
         },
         {
-          "account": "PROS-2019-0309",
-          "belief_gbp": 223.6553319489547,
-          "belief_year": "2020",
-          "realised_gbp": 157.01454467123287,
-          "sign_disagrees": false
-        },
-        {
-          "account": "PROS-2019-0321",
-          "belief_gbp": 129.8565967526492,
-          "belief_year": "2020",
-          "realised_gbp": 138.49460261643915,
-          "sign_disagrees": false
-        },
-        {
-          "account": "PROS-2020-0009",
-          "belief_gbp": 192.74872226529388,
+          "account": "PROS-2020-0013",
+          "belief_gbp": -326.63703026223635,
           "belief_year": "2021",
-          "realised_gbp": -42.385619150682956,
+          "realised_gbp": 539.5668606483944,
           "sign_disagrees": true
         },
         {
-          "account": "PROS-2020-0032",
-          "belief_gbp": 216.8934353187488,
+          "account": "PROS-2020-0102",
+          "belief_gbp": -59.08409261592662,
           "belief_year": "2021",
-          "realised_gbp": -235.23986495890176,
+          "realised_gbp": 66.38308108675369,
           "sign_disagrees": true
         },
         {
-          "account": "PROS-2020-0304",
-          "belief_gbp": -1.8737110017255998,
+          "account": "PROS-2020-0152",
+          "belief_gbp": -142.90663424466817,
           "belief_year": "2021",
-          "realised_gbp": 1845.6144995570817,
+          "realised_gbp": 219.40880237442633,
           "sign_disagrees": true
         },
         {
-          "account": "PROS-2021-0139",
-          "belief_gbp": -11.911609341330543,
+          "account": "PROS-2020-0223",
+          "belief_gbp": -100.6434428538432,
+          "belief_year": "2021",
+          "realised_gbp": 155.37276479908144,
+          "sign_disagrees": true
+        },
+        {
+          "account": "PROS-2020-0232",
+          "belief_gbp": -135.44429949494656,
+          "belief_year": "2021",
+          "realised_gbp": 123.32659407305954,
+          "sign_disagrees": true
+        },
+        {
+          "account": "PROS-2021-0100",
+          "belief_gbp": -94.47536636826771,
           "belief_year": "2022",
-          "realised_gbp": 804.538105849319,
-          "sign_disagrees": true
-        },
-        {
-          "account": "SYN-2016-001",
-          "belief_gbp": 147.86031185060213,
-          "belief_year": "2017",
-          "realised_gbp": -33.99315488127672,
-          "sign_disagrees": true
-        },
-        {
-          "account": "SYN-2016-002",
-          "belief_gbp": 134.878328763598,
-          "belief_year": "2017",
-          "realised_gbp": 110.76890387671426,
+          "realised_gbp": -33.731572383564526,
           "sign_disagrees": false
+        },
+        {
+          "account": "PROS-2021-0279",
+          "belief_gbp": -347.2730296464152,
+          "belief_year": "2022",
+          "realised_gbp": 16.692015456623267,
+          "sign_disagrees": true
+        },
+        {
+          "account": "PROS-2021-0354",
+          "belief_gbp": -1000.9177941833374,
+          "belief_year": "2022",
+          "realised_gbp": 635.7532825388137,
+          "sign_disagrees": true
+        },
+        {
+          "account": "PROS-2021-0362",
+          "belief_gbp": -1854.2931027833558,
+          "belief_year": "2022",
+          "realised_gbp": 247.17949556620795,
+          "sign_disagrees": true
+        },
+        {
+          "account": "PROS-2022-0137",
+          "belief_gbp": -180.7221324064372,
+          "belief_year": "2023",
+          "realised_gbp": 67.50957547031095,
+          "sign_disagrees": true
+        },
+        {
+          "account": "PROS-2022-0237",
+          "belief_gbp": -918.3534370767038,
+          "belief_year": "2023",
+          "realised_gbp": 219.62378963926471,
+          "sign_disagrees": true
+        },
+        {
+          "account": "PROS-2023-0089",
+          "belief_gbp": 733.5879490957795,
+          "belief_year": "2024",
+          "realised_gbp": 135.12635216894944,
+          "sign_disagrees": false
+        },
+        {
+          "account": "PROS-2024-0116",
+          "belief_gbp": 387.9478862683258,
+          "belief_year": "2025",
+          "realised_gbp": 92.31513660730651,
+          "sign_disagrees": false
+        },
+        {
+          "account": "PROS-2024-0122",
+          "belief_gbp": 23.783821279675205,
+          "belief_year": "2025",
+          "realised_gbp": -8.94156726940578,
+          "sign_disagrees": true
         },
         {
           "account": "SYN-2016-003",
-          "belief_gbp": 178.73618443050094,
+          "belief_gbp": 450.6260336634909,
           "belief_year": "2017",
-          "realised_gbp": 95.6113848904121,
+          "realised_gbp": 113.88007319634568,
           "sign_disagrees": false
         },
         {
-          "account": "SYN-2016-007",
-          "belief_gbp": 234.3687978069985,
+          "account": "SYN-2016-009",
+          "belief_gbp": 51.993213340681,
           "belief_year": "2017",
-          "realised_gbp": 57.51664507762639,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-011",
-          "belief_gbp": 119.36225473063504,
-          "belief_year": "2017",
-          "realised_gbp": 127.78917164383782,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-013",
-          "belief_gbp": 154.20044044079245,
-          "belief_year": "2017",
-          "realised_gbp": 44.27023300000238,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-014",
-          "belief_gbp": 436.6571080100917,
-          "belief_year": "2017",
-          "realised_gbp": 359.9222280000024,
+          "realised_gbp": 57.880093013700446,
           "sign_disagrees": false
         },
         {
           "account": "SYN-2016-015",
-          "belief_gbp": 169.60600389833596,
+          "belief_gbp": 98.50736372110323,
           "belief_year": "2017",
-          "realised_gbp": 198.71362072603026,
-          "sign_disagrees": false
+          "realised_gbp": -44.829888164383476,
+          "sign_disagrees": true
         },
         {
-          "account": "SYN-2016-019",
-          "belief_gbp": 364.004333687898,
+          "account": "SYN-2016-017",
+          "belief_gbp": 332.83230435124426,
           "belief_year": "2017",
-          "realised_gbp": 119.75620569406624,
-          "sign_disagrees": false
+          "realised_gbp": -33.66713861643977,
+          "sign_disagrees": true
         },
         {
           "account": "SYN-2016-020",
-          "belief_gbp": 432.1821713771415,
+          "belief_gbp": 592.5815443006273,
           "belief_year": "2017",
-          "realised_gbp": 368.09800969862704,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-021",
-          "belief_gbp": 226.08541260358987,
-          "belief_year": "2017",
-          "realised_gbp": 881.2676524383223,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-026",
-          "belief_gbp": 179.8980846368369,
-          "belief_year": "2017",
-          "realised_gbp": 167.863746041099,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-027",
-          "belief_gbp": 326.82343170111113,
-          "belief_year": "2017",
-          "realised_gbp": 180.4008360776264,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-028",
-          "belief_gbp": 214.76056450622949,
-          "belief_year": "2017",
-          "realised_gbp": 172.8945292876743,
+          "realised_gbp": 364.19822024201426,
           "sign_disagrees": false
         },
         {
           "account": "SYN-2016-029",
-          "belief_gbp": 393.18015438409446,
+          "belief_gbp": 12.264992161278283,
           "belief_year": "2017",
-          "realised_gbp": 318.6078268310522,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-030",
-          "belief_gbp": 194.81379749166442,
-          "belief_year": "2017",
-          "realised_gbp": 193.67619969406627,
-          "sign_disagrees": false
+          "realised_gbp": -3.9063498493150917,
+          "sign_disagrees": true
         },
         {
           "account": "SYN-2016-031",
-          "belief_gbp": 186.61841672287736,
+          "belief_gbp": 198.49309243167684,
           "belief_year": "2017",
-          "realised_gbp": 266.3499429634736,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-032",
-          "belief_gbp": 152.21117069137966,
-          "belief_year": "2017",
-          "realised_gbp": 307.4561658995475,
+          "realised_gbp": 168.52117465296965,
           "sign_disagrees": false
         },
         {
           "account": "SYN-2016-034",
-          "belief_gbp": 537.9445065522406,
+          "belief_gbp": 403.0781574145574,
           "belief_year": "2017",
-          "realised_gbp": -75.4405693059337,
-          "sign_disagrees": true
-        },
-        {
-          "account": "SYN-2016-035",
-          "belief_gbp": 153.26306174676185,
-          "belief_year": "2017",
-          "realised_gbp": 200.81811513698932,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-036",
-          "belief_gbp": 154.11700117558635,
-          "belief_year": "2017",
-          "realised_gbp": 95.52730507762638,
+          "realised_gbp": 6.964285570777378,
           "sign_disagrees": false
         },
         {
           "account": "SYN-2016-040",
-          "belief_gbp": 98.61987502608451,
+          "belief_gbp": 35.941149570463494,
           "belief_year": "2017",
-          "realised_gbp": 16.2618530684949,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-042",
-          "belief_gbp": 142.19565474663517,
-          "belief_year": "2017",
-          "realised_gbp": 94.83725707762639,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-043",
-          "belief_gbp": 119.1878574456391,
-          "belief_year": "2017",
-          "realised_gbp": 56.745601990867726,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-046",
-          "belief_gbp": 108.28940660839712,
-          "belief_year": "2017",
-          "realised_gbp": 416.2704946301077,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-047",
-          "belief_gbp": 209.44290226409484,
-          "belief_year": "2017",
-          "realised_gbp": 1499.3042224291994,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-048",
-          "belief_gbp": 144.6567645898706,
-          "belief_year": "2017",
-          "realised_gbp": 476.7175654291992,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-050",
-          "belief_gbp": 99.28995604932638,
-          "belief_year": "2017",
-          "realised_gbp": 242.04074200000196,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-052",
-          "belief_gbp": 329.53077958010226,
-          "belief_year": "2017",
-          "realised_gbp": 601.9803376712375,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-054",
-          "belief_gbp": 142.05956587259743,
-          "belief_year": "2017",
-          "realised_gbp": 9.467253406393027,
-          "sign_disagrees": false
+          "realised_gbp": -13.441727712328714,
+          "sign_disagrees": true
         },
         {
           "account": "SYN-2016-057",
-          "belief_gbp": 188.09649644471617,
+          "belief_gbp": 89.70955294710846,
           "belief_year": "2017",
-          "realised_gbp": 424.1739581187233,
-          "sign_disagrees": false
-        },
-        {
-          "account": "SYN-2016-058",
-          "belief_gbp": 163.1664479122342,
-          "belief_year": "2017",
-          "realised_gbp": 64.82866365296863,
+          "realised_gbp": 92.14292840184157,
           "sign_disagrees": false
         },
         {
           "account": "SYN-2016-059",
-          "belief_gbp": 300.09044688511864,
+          "belief_gbp": 425.2001276743243,
           "belief_year": "2017",
-          "realised_gbp": 118.0588750776264,
+          "realised_gbp": 239.86911532876607,
           "sign_disagrees": false
         },
         {
-          "account": "SYN-2016-060",
-          "belief_gbp": 147.17319623202522,
+          "account": "SYN-2016-062",
+          "belief_gbp": -85.66954810050615,
           "belief_year": "2017",
-          "realised_gbp": 10.690847077626387,
+          "realised_gbp": -84.22443986301474,
           "sign_disagrees": false
         },
         {
-          "account": "SYN-2016-063",
-          "belief_gbp": 356.25398474516123,
+          "account": "SYN-2016-071",
+          "belief_gbp": 252.35929137485607,
           "belief_year": "2017",
-          "realised_gbp": 208.24362631050332,
+          "realised_gbp": 133.3675147808203,
           "sign_disagrees": false
         },
         {
-          "account": "SYN-2016-064",
-          "belief_gbp": 93.3940577464282,
+          "account": "SYN-2016-079",
+          "belief_gbp": 438.76665789177486,
           "belief_year": "2017",
-          "realised_gbp": 648.4897673105058,
+          "realised_gbp": 398.21991874430864,
           "sign_disagrees": false
         },
         {
-          "account": "SYN-2016-065",
-          "belief_gbp": 148.07559506603545,
+          "account": "SYN-2016-090",
+          "belief_gbp": 156.36094241360152,
           "belief_year": "2017",
-          "realised_gbp": 59.36767800456593,
+          "realised_gbp": 48.18887605483269,
           "sign_disagrees": false
         },
         {
-          "account": "SYN-2021-001",
-          "belief_gbp": -400.6046047924967,
-          "belief_year": "2022",
-          "realised_gbp": 207.5841243881287,
+          "account": "SYN-2016-096",
+          "belief_gbp": 186.81558765324274,
+          "belief_year": "2017",
+          "realised_gbp": 114.29163270776507,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-107",
+          "belief_gbp": 358.00801524712324,
+          "belief_year": "2017",
+          "realised_gbp": 34.43941841095932,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-110",
+          "belief_gbp": 93.87641620896589,
+          "belief_year": "2017",
+          "realised_gbp": 152.35653645205724,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-124",
+          "belief_gbp": -18.902049656575908,
+          "belief_year": "2017",
+          "realised_gbp": 44.127870625573905,
           "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-127",
+          "belief_gbp": 326.2924581526929,
+          "belief_year": "2017",
+          "realised_gbp": 53.389888968038974,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-130",
+          "belief_gbp": 392.6301980854308,
+          "belief_year": "2017",
+          "realised_gbp": 277.18836671236704,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-138",
+          "belief_gbp": 128.67167886375142,
+          "belief_year": "2017",
+          "realised_gbp": -38.35846069862734,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-144",
+          "belief_gbp": 55.17314664433545,
+          "belief_year": "2017",
+          "realised_gbp": -12.331356602731603,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-149_3",
+          "belief_gbp": -2.1333080126088495,
+          "belief_year": "2018",
+          "realised_gbp": 17.168455150687066,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-160",
+          "belief_gbp": 65.68644928249446,
+          "belief_year": "2017",
+          "realised_gbp": -43.22430402282927,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-166",
+          "belief_gbp": -5.649450682553484,
+          "belief_year": "2017",
+          "realised_gbp": -21.637542995430692,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-175",
+          "belief_gbp": -479.19593652830906,
+          "belief_year": "2017",
+          "realised_gbp": -428.5524812694075,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-177",
+          "belief_gbp": 134.35222284537065,
+          "belief_year": "2017",
+          "realised_gbp": 17.43169841096892,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-191",
+          "belief_gbp": 199.94491955224413,
+          "belief_year": "2017",
+          "realised_gbp": 149.50947511418428,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-197",
+          "belief_gbp": 136.53838792252094,
+          "belief_year": "2017",
+          "realised_gbp": 24.534684059360103,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-205",
+          "belief_gbp": 25.450678344932264,
+          "belief_year": "2017",
+          "realised_gbp": -65.27300402739371,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-205_3",
+          "belief_gbp": -85.52106650208329,
+          "belief_year": "2021",
+          "realised_gbp": -52.25012163471166,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-211",
+          "belief_gbp": 132.74630729727616,
+          "belief_year": "2017",
+          "realised_gbp": 337.36083871233086,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-222",
+          "belief_gbp": -60.20961396189935,
+          "belief_year": "2017",
+          "realised_gbp": -68.55797180365296,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-225",
+          "belief_gbp": -426.2172354588635,
+          "belief_year": "2017",
+          "realised_gbp": -379.87312658447297,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-231",
+          "belief_gbp": -36.477200506270115,
+          "belief_year": "2017",
+          "realised_gbp": -23.492613105021974,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-267",
+          "belief_gbp": 92.28210366279268,
+          "belief_year": "2017",
+          "realised_gbp": 47.115874826503386,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-270",
+          "belief_gbp": 32.08856592086907,
+          "belief_year": "2017",
+          "realised_gbp": 62.10560160274051,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-284",
+          "belief_gbp": -50.52138233433023,
+          "belief_year": "2017",
+          "realised_gbp": 27.67408062100887,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-292",
+          "belief_gbp": 47.610752108543025,
+          "belief_year": "2017",
+          "realised_gbp": -15.286356981730336,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-298",
+          "belief_gbp": -15.88257807425069,
+          "belief_year": "2017",
+          "realised_gbp": 188.03147449772905,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-304",
+          "belief_gbp": -83.93434125178416,
+          "belief_year": "2017",
+          "realised_gbp": -85.97293497259454,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-306",
+          "belief_gbp": -86.05765755528691,
+          "belief_year": "2017",
+          "realised_gbp": -112.68930862553975,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-320",
+          "belief_gbp": -19.567238530600985,
+          "belief_year": "2017",
+          "realised_gbp": -33.40015868036363,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-332",
+          "belief_gbp": -29.949448191477632,
+          "belief_year": "2017",
+          "realised_gbp": 175.18756739726166,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-334",
+          "belief_gbp": 122.19683366178539,
+          "belief_year": "2017",
+          "realised_gbp": -156.31170754337384,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-340",
+          "belief_gbp": -123.58315286550136,
+          "belief_year": "2017",
+          "realised_gbp": -116.94470436529161,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-371",
+          "belief_gbp": -37.553019337228285,
+          "belief_year": "2017",
+          "realised_gbp": 102.36747503196892,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-374",
+          "belief_gbp": 1.5030048366375204,
+          "belief_year": "2017",
+          "realised_gbp": 17.742272931512616,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-377",
+          "belief_gbp": 124.21699788594022,
+          "belief_year": "2017",
+          "realised_gbp": 80.50744648401897,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-393",
+          "belief_gbp": 309.15401600693605,
+          "belief_year": "2017",
+          "realised_gbp": 199.9521141095978,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-405",
+          "belief_gbp": 62.42577257679911,
+          "belief_year": "2017",
+          "realised_gbp": 231.45330367580263,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-410",
+          "belief_gbp": 20.79061974376519,
+          "belief_year": "2017",
+          "realised_gbp": -33.5091360228305,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-413",
+          "belief_gbp": 312.8187042741507,
+          "belief_year": "2017",
+          "realised_gbp": 248.58586467123843,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-416",
+          "belief_gbp": 116.85160126702947,
+          "belief_year": "2017",
+          "realised_gbp": 110.50362687671793,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-419",
+          "belief_gbp": -39.57432752359582,
+          "belief_year": "2017",
+          "realised_gbp": -40.27850487211424,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-427",
+          "belief_gbp": -41.74564514155454,
+          "belief_year": "2017",
+          "realised_gbp": 5.531175082197251,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-436",
+          "belief_gbp": 194.7291345526821,
+          "belief_year": "2017",
+          "realised_gbp": 112.58697908675849,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-452",
+          "belief_gbp": 24.610363015138187,
+          "belief_year": "2017",
+          "realised_gbp": -61.67615824200675,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-458",
+          "belief_gbp": -186.2186337771942,
+          "belief_year": "2017",
+          "realised_gbp": -343.5738073013622,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-461",
+          "belief_gbp": -142.86605227056944,
+          "belief_year": "2017",
+          "realised_gbp": -125.42164658903644,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-466",
+          "belief_gbp": 54.9181984683453,
+          "belief_year": "2017",
+          "realised_gbp": 27.141761333333662,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-472",
+          "belief_gbp": 44.23422385925335,
+          "belief_year": "2017",
+          "realised_gbp": -40.85292979451597,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-478",
+          "belief_gbp": 22.20814216691912,
+          "belief_year": "2017",
+          "realised_gbp": 17.37051492237643,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-489",
+          "belief_gbp": -54.04830825183166,
+          "belief_year": "2017",
+          "realised_gbp": -54.502473351597935,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-492",
+          "belief_gbp": 30.432869906106365,
+          "belief_year": "2017",
+          "realised_gbp": 5.352218904113329,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-497",
+          "belief_gbp": -28.519646076393734,
+          "belief_year": "2017",
+          "realised_gbp": -35.78121568036478,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-506",
+          "belief_gbp": -109.76724271856993,
+          "belief_year": "2017",
+          "realised_gbp": -145.43832036985725,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-506_3",
+          "belief_gbp": -171.10325836947428,
+          "belief_year": "2021",
+          "realised_gbp": 189.16314531963178,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-517",
+          "belief_gbp": -60.87376406639501,
+          "belief_year": "2017",
+          "realised_gbp": 48.628164876714266,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-523",
+          "belief_gbp": 166.2488690798614,
+          "belief_year": "2017",
+          "realised_gbp": 115.0996401506888,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-539",
+          "belief_gbp": -130.97649610904185,
+          "belief_year": "2017",
+          "realised_gbp": -54.952272611872125,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-542",
+          "belief_gbp": -175.95617644457926,
+          "belief_year": "2017",
+          "realised_gbp": -27.33904491323915,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-545",
+          "belief_gbp": -340.1411609028821,
+          "belief_year": "2017",
+          "realised_gbp": -161.18153394063927,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-548",
+          "belief_gbp": -95.49147890863865,
+          "belief_year": "2017",
+          "realised_gbp": -33.224088831050224,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-551",
+          "belief_gbp": -191.31226589774764,
+          "belief_year": "2017",
+          "realised_gbp": -53.896908721461216,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-553",
+          "belief_gbp": -42.28040214642246,
+          "belief_year": "2017",
+          "realised_gbp": -47.377844721461216,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-559",
+          "belief_gbp": -146.18420267895146,
+          "belief_year": "2017",
+          "realised_gbp": 10.04521833333527,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-567",
+          "belief_gbp": -99.48682873667005,
+          "belief_year": "2017",
+          "realised_gbp": -53.994484707762616,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-573",
+          "belief_gbp": -56.55909100685107,
+          "belief_year": "2017",
+          "realised_gbp": -27.471323844748994,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-576",
+          "belief_gbp": 30.881481535165328,
+          "belief_year": "2017",
+          "realised_gbp": 13.20436996347135,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-579",
+          "belief_gbp": -108.655964969513,
+          "belief_year": "2017",
+          "realised_gbp": -49.834413872140544,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-581",
+          "belief_gbp": -98.31921119699409,
+          "belief_year": "2017",
+          "realised_gbp": -97.09770930136824,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-584",
+          "belief_gbp": -77.93566108704502,
+          "belief_year": "2017",
+          "realised_gbp": 27.381373383565176,
+          "sign_disagrees": true
+        },
+        {
+          "account": "SYN-2016-590",
+          "belief_gbp": 96.43020958497765,
+          "belief_year": "2017",
+          "realised_gbp": 15.970836977170478,
+          "sign_disagrees": false
+        },
+        {
+          "account": "SYN-2016-598",
+          "belief_gbp": 333.98777070268534,
+          "belief_year": "2017",
+          "realised_gbp": 156.0733837990866,
+          "sign_disagrees": false
         }
       ],
       "population_selection": {
         "available": true,
         "by_segment": {
           "SME": {
-            "excluded_over_graded_mean": 0.3408599709067754,
+            "excluded_over_graded_mean": null,
             "excluded_still_supplied": {
-              "mean_gbp": -103.26433636986367,
-              "median_gbp": -103.26433636986367,
-              "n": 1
+              "mean_gbp": -3.5816472123294147,
+              "median_gbp": -3.5816472123294147,
+              "n": 2
             },
             "graded": {
-              "mean_gbp": -302.9523710136861,
-              "median_gbp": -302.9523710136861,
-              "n": 1
+              "mean_gbp": null,
+              "median_gbp": null,
+              "n": 0
             }
           },
           "resi": {
-            "excluded_over_graded_mean": 2.266218585561687,
+            "excluded_over_graded_mean": 2.5945002871273233,
             "excluded_still_supplied": {
-              "mean_gbp": 564.1870380824234,
-              "median_gbp": 354.49849591781157,
-              "n": 174
+              "mean_gbp": 114.21268656092326,
+              "median_gbp": 29.071083906392474,
+              "n": 888
             },
             "graded": {
-              "mean_gbp": 248.95526039584948,
-              "median_gbp": 196.19491021004825,
-              "n": 68
+              "mean_gbp": 44.02107300877641,
+              "median_gbp": 17.401106666672675,
+              "n": 140
             }
           }
         },
         "dominant_graded_segment": "resi",
-        "dominant_segment_share_of_graded": 0.9855072463768116,
+        "dominant_segment_share_of_graded": 1.0,
         "excluded_side_is_censored": true,
         "excluded_still_supplied": {
-          "mean_gbp": 560.3730302284105,
-          "median_gbp": 354.0135496301406,
-          "n": 175
+          "mean_gbp": 113.94798019289347,
+          "median_gbp": 29.071083906392474,
+          "n": 890
         },
         "graded": {
-          "mean_gbp": 240.9565990710736,
-          "median_gbp": 193.67619969406627,
-          "n": 69
+          "mean_gbp": 44.02107300877641,
+          "median_gbp": 17.401106666672675,
+          "n": 140
         },
-        "like_for_like_excluded_over_graded": 2.266218585561687,
+        "like_for_like_excluded_over_graded": 2.5945002871273233,
         "reading": "The graded population is selected ON THE OUTCOME -- an account is counted only once its life has ENDED. Where the two populations differ in realised value, a perfectly calibrated estimator scores as a uniform over-estimate, so `error_decomposition.best_single_scale` cannot be read as an estimator fault without this row beside it. The excluded side is still accruing, so `like_for_like_excluded_over_graded` is a LOWER BOUND. Read the like-for-like ratio, not the whole-book one: segments differ by orders of magnitude in this book. R12: diagnostic, never a target.",
-        "whole_book_excluded_over_graded": 2.32561810877452
+        "whole_book_excluded_over_graded": 2.588487113209981
       },
       "roster_never_snapshotted": [
         "C3",
+        "C5",
         "C6",
+        "OCC-201c01026d86",
+        "OCC-28592e7f9236",
+        "OCC-33c7f31198b0",
+        "OCC-342ec9718f09",
+        "OCC-46974fa17195",
+        "OCC-5252e39e8dd7",
+        "OCC-537536facbde",
+        "OCC-572ca03b11d1",
+        "OCC-6731d8650876",
+        "OCC-6c12db918166",
+        "OCC-78e0b832f791",
+        "OCC-7c61b96db4b8",
+        "OCC-87206d346f15",
+        "OCC-94aa458f329a",
+        "OCC-adc2479a0bd9",
+        "OCC-c0afcdf9fce8",
         "PROS-2016-0003",
-        "PROS-2016-0092",
+        "PROS-2016-0054",
+        "PROS-2016-0112",
+        "PROS-2016-0118",
+        "PROS-2016-0147",
+        "PROS-2016-0179",
+        "PROS-2016-0213",
         "PROS-2017-0065",
-        "PROS-2018-0002",
-        "PROS-2019-0255",
-        "PROS-2020-0132",
-        "PROS-2020-0221",
-        "SYN-2016-005",
-        "SYN-2016-008",
-        "SYN-2016-009",
+        "PROS-2017-0067",
+        "PROS-2017-0069",
+        "PROS-2017-0117",
+        "PROS-2017-0151",
+        "PROS-2017-0160",
+        "PROS-2017-0187",
+        "PROS-2017-0194",
+        "PROS-2017-0367",
+        "PROS-2018-0039",
+        "PROS-2018-0071",
+        "PROS-2018-0096",
+        "PROS-2018-0149",
+        "PROS-2018-0169",
+        "PROS-2018-0277",
+        "PROS-2019-0079",
+        "PROS-2019-0135",
+        "PROS-2019-0175",
+        "PROS-2019-0240",
+        "PROS-2019-0247",
+        "PROS-2019-0266",
+        "PROS-2019-0310",
+        "PROS-2019-0327",
+        "PROS-2020-0086",
+        "PROS-2020-0099",
+        "PROS-2020-0110",
+        "PROS-2020-0118",
+        "PROS-2020-0177",
+        "PROS-2020-0248",
+        "PROS-2020-0259",
+        "PROS-2020-0291",
+        "PROS-2021-0218",
+        "PROS-2023-0146",
+        "PROS-2023-0153",
+        "PROS-2023-0162",
+        "PROS-2023-0166",
+        "PROS-2023-0180",
+        "PROS-2023-0222",
+        "PROS-2023-0311",
+        "PROS-2023-0338",
+        "PROS-2023-0377",
+        "SYN-2016-002",
+        "SYN-2016-004",
         "SYN-2016-018",
-        "SYN-2016-022",
-        "SYN-2016-023",
-        "SYN-2016-024",
-        "SYN-2016-039",
-        "SYN-2016-041",
-        "SYN-2016-044",
-        "SYN-2016-045",
-        "SYN-2016-053"
+        "SYN-2016-026",
+        "SYN-2016-043",
+        "SYN-2016-099",
+        "SYN-2016-102",
+        "SYN-2016-121",
+        "SYN-2016-146",
+        "SYN-2016-149",
+        "SYN-2016-152",
+        "SYN-2016-163",
+        "SYN-2016-163_3",
+        "SYN-2016-194",
+        "SYN-2016-233",
+        "SYN-2016-242",
+        "SYN-2016-245",
+        "SYN-2016-247",
+        "SYN-2016-262",
+        "SYN-2016-276",
+        "SYN-2016-290",
+        "SYN-2016-301",
+        "SYN-2016-349",
+        "SYN-2016-354",
+        "SYN-2016-354_3",
+        "SYN-2016-363",
+        "SYN-2016-365",
+        "SYN-2016-379",
+        "SYN-2016-391",
+        "SYN-2016-396",
+        "SYN-2016-402",
+        "SYN-2016-407",
+        "SYN-2016-421",
+        "SYN-2016-430",
+        "SYN-2016-438",
+        "SYN-2016-444",
+        "SYN-2016-455",
+        "SYN-2016-494",
+        "SYN-2016-500",
+        "SYN-2016-508",
+        "SYN-2016-514",
+        "SYN-2016-534",
+        "SYN-2016-537"
       ],
       "roster_only_in_churn_list": [
-        "PROS-2021-0139"
+        "PROS-2024-0116",
+        "PROS-2024-0122"
       ],
-      "roster_only_in_snapshot_drop": [],
+      "roster_only_in_snapshot_drop": [
+        "C8",
+        "OCC-141c6d62ec12",
+        "OCC-2974d725d75a",
+        "OCC-3c129eb3d0a6",
+        "OCC-561d240ea21a",
+        "OCC-6387bf64272a",
+        "OCC-7443a00139c0",
+        "OCC-9e6651ebae9f",
+        "OCC-c01c97fafaa5",
+        "PROS-2016-0059",
+        "PROS-2016-0188",
+        "PROS-2017-0056",
+        "PROS-2017-0099",
+        "PROS-2017-0185",
+        "PROS-2017-0297",
+        "PROS-2017-0341_3",
+        "PROS-2018-0035",
+        "PROS-2019-0024",
+        "PROS-2019-0180",
+        "PROS-2019-0318",
+        "PROS-2019-0356",
+        "PROS-2020-0292",
+        "PROS-2021-0117",
+        "PROS-2021-0168",
+        "PROS-2022-0327",
+        "SYN-2016-006",
+        "SYN-2016-012",
+        "SYN-2016-037",
+        "SYN-2016-051",
+        "SYN-2016-068",
+        "SYN-2016-076",
+        "SYN-2016-132",
+        "SYN-2016-172",
+        "SYN-2016-175_3",
+        "SYN-2016-180",
+        "SYN-2016-183",
+        "SYN-2016-189",
+        "SYN-2016-203",
+        "SYN-2016-219",
+        "SYN-2016-250",
+        "SYN-2016-259",
+        "SYN-2016-281",
+        "SYN-2016-287",
+        "SYN-2016-326",
+        "SYN-2016-337",
+        "SYN-2016-346",
+        "SYN-2016-351",
+        "SYN-2016-368",
+        "SYN-2016-385",
+        "SYN-2016-399",
+        "SYN-2016-452_3",
+        "SYN-2016-464",
+        "SYN-2016-469",
+        "SYN-2016-475",
+        "SYN-2016-486",
+        "SYN-2016-511",
+        "SYN-2016-520",
+        "SYN-2016-556",
+        "SYN-2016-562",
+        "SYN-2016-565",
+        "SYN-2016-593",
+        "SYN-2016-595",
+        "SYN-2016-601",
+        "SYN-2016-607"
+      ],
       "roster_sources_agree": false,
-      "sign_disagreements": 10,
-      "sign_errors_robust_to_window_bias": 6,
+      "sign_disagreements": 47,
+      "sign_errors_robust_to_window_bias": 19,
       "still_supplied_disagrees_with_roster": [
+        "C1",
+        "C4",
+        "C8",
         "C_IC1",
         "C_IC2",
         "C_IC3",
@@ -1248,16 +2403,16 @@
       ],
       "truth_window_bias": "realised total spans the WHOLE lifetime; the belief is taken at the first year-end snapshot. Truth is therefore measured over a longer window than the belief forecasts, which flatters an over-estimating belief -- the headline is conservative for those cases. No per-account-per-year margin is published, so the pre-snapshot slice cannot be removed."
     },
-    "g0": 356.61886967860744,
-    "gap": 1.081018101795414,
-    "measured_at": "2026-10-01T10:42:57.208168+00:00",
+    "g0": 111.66395233904048,
+    "gap": 1.404998218982695,
+    "measured_at": "2026-12-01T12:13:22.885966+00:00",
     "metric": "belief",
     "normalisation": "divisor",
     "normalisation_reason": "",
-    "note": "Point-in-time backtest of a company CLV belief against realised lifetime margin, over accounts whose life COMPLETED inside the run. WHOSE BELIEF: the graded field is `three_horizon_clv_snapshots` -- EP1's OWN estimator (company/analytics/clv_three_horizon.py), recorded at each year end from the records observable then, on the `tenure_expected` horizon at a discount rate of 0.1. This row grades the atom it is keyed to, which it did NOT before 2026-08-25: pass 17 measured that deleting EP1's entire published output left the headline bit-identical. The belief taken is the EARLIEST year-end snapshot, which is also the only one a ceased account has -- EP1 blanks the forward horizons once an account stops settling, so a terminal table alone would grade an empty population. TRUTH-WINDOW BIAS: the realised total spans the whole lifetime while the belief is taken at the first snapshot, so truth is measured over a longer window than the belief forecasts, which flatters an over-estimating belief. SURVIVORSHIP: the graded population is every account whose life ENDED inside the run and no other, so it is selected on the quantity being predicted, and the no-skill divisor is fitted on that same selected population. A calibrated estimator scores as a uniform over-estimate here; read `components.population_selection` for the size of the shift and `components.hazard_calibration` for which way the lifetime term is actually wrong, before attributing the headline to the estimator. R12: diagnostic, never a target.",
-    "raw_gap": 385.5114535643943,
+    "note": "Point-in-time backtest of a company CLV belief against realised lifetime margin, over accounts whose life COMPLETED inside the run. WHOSE BELIEF: the graded field is `three_horizon_clv_snapshots` -- EP1's OWN estimator (company/analytics/clv_three_horizon.py), recorded at each year end from the records observable then, on the `tenure_expected` horizon at a discount rate of 0.123. This row grades the atom it is keyed to, which it did NOT before 2026-08-25: pass 17 measured that deleting EP1's entire published output left the headline bit-identical. The belief taken is the EARLIEST year-end snapshot, which is also the only one a ceased account has -- EP1 blanks the forward horizons once an account stops settling, so a terminal table alone would grade an empty population. TRUTH-WINDOW BIAS: the realised total spans the whole lifetime while the belief is taken at the first snapshot, so truth is measured over a longer window than the belief forecasts, which flatters an over-estimating belief. SURVIVORSHIP: the graded population is every account whose life ENDED inside the run and no other, so it is selected on the quantity being predicted, and the no-skill divisor is fitted on that same selected population. A calibrated estimator scores as a uniform over-estimate here; read `components.population_selection` for the size of the shift and `components.hazard_calibration` for which way the lifetime term is actually wrong, before attributing the headline to the estimator. R12: diagnostic, never a target.",
+    "raw_gap": 156.88765416092042,
     "raw_gap_is": "the numerator of gap = raw_gap / g0",
-    "run_git_commit": "af4709ff1",
+    "run_git_commit": "3e91a1c323",
     "twin_atom_id": "EP1_clv_three_horizon"
   },
   "PB3_book_growth_as_earned_outcome": {
@@ -1265,215 +2420,221 @@
     "components": {
       "belief_organ": "saas/growth_mandate.py via company/interfaces/growth_desk.py",
       "belief_organ_atom": null,
-      "customer_year_budget": 1200.0,
+      "customer_year_budget": 5000.0,
       "excluded_machine_bound_years": [],
-      "mean_abs_error_learned": 0.040942,
-      "mean_abs_error_no_skill": 0.033327,
+      "mean_abs_error_learned": 0.06679,
+      "mean_abs_error_no_skill": 0.080578,
       "n_dropped_undefined": 0,
       "n_excluded_machine_bound": 0,
       "n_scored_market_decided": 10,
+      "n_scored_planning_on_learned_rate": 9,
       "n_years_in_record": 10
     },
-    "g0": 0.03332722903616442,
-    "gap": 1.2284860159617352,
-    "measured_at": "2026-08-25T17:31:02.641232+00:00",
+    "g0": 0.08057793042777765,
+    "gap": 0.8288860396051906,
+    "measured_at": "2026-12-01T12:13:23.384890+00:00",
     "metric": "belief",
     "normalisation": "divisor",
     "normalisation_reason": "",
     "note": "PB3 exit (d): the company's belief about its win rate against the rate the world actually granted it, year by year. The belief is point-in-time correct by construction -- `plan_growth_campaign` books each year's running quote book AFTER writing that year's row, so the belief carried into year Y is built from years < Y and cannot contain the outcome it is scored on. Years stopped by SETTLEMENT_CUSTOMER_YEAR_BUDGET (this machine's customer-year ceiling, not a commercial limit) are EXCLUDED and counted separately: scoring the supplier's forecast against a year our engine truncated charges it for our box. gap > 1 means the learned belief did worse than never updating -- read it with the caveat in this module's docstring, because this company's founding 0.20 sits close to its long-run realised rate and is therefore an unusually strong blind arm. R12: a diagnostic, never a target.",
-    "raw_gap": 0.04094203482168189,
+    "raw_gap": 0.0667899216318632,
     "raw_gap_is": "the numerator of gap = raw_gap / g0",
-    "run_git_commit": "d62a8e158668d2a429fbdd0b8338d93aeac400dc",
+    "run_git_commit": "30f4aed5d27d9b21b72f7aa8830221e5573e0892",
     "twin_atom_id": "PB3_book_growth_as_earned_outcome"
   },
   "W1_11_fabric_physics_core": {
-    "baseline": "no-skill = predict the climatological mean truth (0.192); MAE_noskill=0.1049",
+    "baseline": "no-skill = predict the climatological mean truth (0.187); MAE_noskill=0.1055",
     "components": {
       "arm_agreement": {
-        "epc_gap_all": 0.42690864157617536,
-        "epc_gap_informed": 0.30011209127724764,
-        "identical_arm_premises": 166,
-        "improvement_all": 0.02269926440394976,
-        "improvement_informed": 0.12331701572936538,
-        "inferred_gap_all": 0.4042093771722256,
-        "inferred_gap_informed": 0.17679507554788226,
+        "epc_gap_all": 0.19693348462092186,
+        "epc_gap_informed": 0.23261179420558314,
+        "identical_arm_premises": 84,
+        "improvement_all": 0.018979880679518696,
+        "improvement_informed": 0.08752878454738502,
+        "inferred_gap_all": 0.17795360394140317,
+        "inferred_gap_informed": 0.14508300965819812,
         "informed_but_identical": 0,
-        "informed_fraction": 0.17,
-        "informed_premises": 34,
-        "premises": 200,
-        "tie_fraction": 0.83
+        "informed_fraction": 0.2,
+        "informed_premises": 21,
+        "premises": 105,
+        "tie_fraction": 0.8
       },
       "belief_bias": {
         "epc": {
           "belief": "epc",
           "direction": "under",
           "is_systematic": true,
-          "mean_agrees_with_majority": false,
-          "n_above": 74,
-          "n_below": 126,
+          "mean_agrees_with_majority": true,
+          "n_above": 20,
+          "n_below": 85,
           "n_exact": 0,
-          "premises": 200,
-          "share_above": 0.37,
-          "sign_test_p": 0.0002892752637870559,
-          "signed_mean_error_kw_per_k": 0.0038768047000000082,
-          "signed_mean_relative_error": 0.19594197303000055
+          "premises": 105,
+          "share_above": 0.19047619047619047,
+          "sign_test_p": 1.0083009487496136e-10,
+          "signed_mean_error_kw_per_k": -0.0151146595047619,
+          "signed_mean_relative_error": -0.08892556786450319
         },
         "inferred": {
           "belief": "inferred",
-          "direction": "none",
-          "is_systematic": false,
+          "direction": "under",
+          "is_systematic": true,
           "mean_agrees_with_majority": true,
-          "n_above": 87,
-          "n_below": 113,
+          "n_above": 28,
+          "n_below": 77,
           "n_exact": 0,
-          "premises": 200,
-          "share_above": 0.435,
-          "sign_test_p": 0.07683763213126037,
-          "signed_mean_error_kw_per_k": 0.008823041447759097,
-          "signed_mean_relative_error": 0.20562563405941878
+          "premises": 105,
+          "share_above": 0.26666666666666666,
+          "sign_test_p": 1.8534768352189494e-06,
+          "signed_mean_error_kw_per_k": -0.009649874829949522,
+          "signed_mean_relative_error": -0.06676453976216193
         }
       },
       "belief_form": "EPC register prior HLC (kW/K), company-side",
       "belief_source": "EPC register prior only",
-      "bias_model": 0.003877,
+      "bias_model": -0.015115,
       "composition": "DRAWN from published stock marginals (n=200, population_seed=17)",
       "composition_verdict": {
         "accuracy_aggregate_favours": "inferred",
         "accuracy_aggregate_overstated": false,
-        "accuracy_aggregate_relative_gap": 0.053171246007442136,
-        "accuracy_ci_hi": 0.004715113993841535,
-        "accuracy_ci_lo": 0.0005218161029983463,
+        "accuracy_aggregate_relative_gap": 0.09637711289196528,
+        "accuracy_ci_hi": 0.004179520291277444,
+        "accuracy_ci_lo": 0.00019797998791954522,
         "accuracy_favours": "inferred",
-        "accuracy_mean_advantage_kw_per_k": 0.00238068405373946,
-        "accuracy_tied_premises": 166,
+        "accuracy_mean_advantage_kw_per_k": 0.002002049814052661,
+        "accuracy_tied_premises": 84,
         "composition_decided": false,
-        "confidence_bought": true,
-        "confidence_mirror_forgone_epc_gbp": 451649.89608876,
-        "confidence_mirror_forgone_inferred_gbp": 548919.331340925,
-        "confidence_mirror_money_aggregate_favours": "epc",
-        "confidence_mirror_money_ci_hi": -185.85929995503113,
-        "confidence_mirror_money_ci_lo": -855.7198240217523,
+        "confidence_bought": false,
+        "confidence_mirror_forgone_epc_gbp": 90110.98390842327,
+        "confidence_mirror_forgone_inferred_gbp": 94359.52016159896,
+        "confidence_mirror_money_aggregate_favours": "neither",
+        "confidence_mirror_money_ci_hi": -3.2801119844003574,
+        "confidence_mirror_money_ci_lo": -89.8912105024543,
         "confidence_mirror_money_favours": "epc",
-        "declined_epc": 89,
-        "declined_inferred": 73,
+        "declined_epc": 21,
+        "declined_inferred": 17,
         "direction_bought": false,
-        "epc_gap": 0.42690864157617536,
-        "epc_register_mae": 0.044773900039999995,
-        "forgone_epc_gbp": 548919.331340925,
-        "forgone_inferred_gbp": 451831.9029197303,
-        "improvement": 0.02269926440394976,
+        "epc_gap": 0.19693348462092186,
+        "epc_register_mae": 0.0207730835047619,
+        "forgone_epc_gbp": 92934.69814729187,
+        "forgone_inferred_gbp": 86544.7635093873,
+        "improvement": 0.018979880679518696,
         "money_aggregate_favours": "inferred",
-        "money_aggregate_overstated": false,
-        "money_aggregate_relative_gap": 0.1768701207589558,
-        "money_ci_hi": 882.7932047264918,
-        "money_ci_lo": 196.1476616417446,
-        "money_favours": "inferred",
-        "money_largest_premise_share": 0.22506091820805257,
-        "money_mean_advantage_gbp": 485.43714210597324,
-        "money_tied_premises": 184,
-        "panel_mirror_accuracy_drift": 0.08856516109344098,
-        "panel_mirror_artefact_evidence_premises": 18,
+        "money_aggregate_overstated": true,
+        "money_aggregate_relative_gap": 0.06875725391368023,
+        "money_ci_hi": 142.22302272738625,
+        "money_ci_lo": -9.189049376407299,
+        "money_favours": "neither",
+        "money_largest_premise_share": 0.37703823803310527,
+        "money_mean_advantage_gbp": 60.856520360996015,
+        "money_tied_premises": 97,
+        "panel_mirror_accuracy_drift": 0.08101493083674915,
+        "panel_mirror_artefact_evidence_premises": 9,
         "panel_mirror_attribution": "unresolved",
-        "panel_mirror_epc_gap": 0.43505490526108265,
-        "panel_mirror_epc_gap_drift": 0.008146263684907284,
-        "panel_mirror_forgone_epc_gbp": 632443.1919803721,
-        "panel_mirror_forgone_inferred_gbp": 573339.6233871971,
+        "panel_mirror_epc_gap": 0.21821552787166995,
+        "panel_mirror_epc_gap_drift": 0.02128204325074809,
+        "panel_mirror_forgone_epc_gbp": 83654.15911649137,
+        "panel_mirror_forgone_inferred_gbp": 84556.31732129991,
         "panel_mirror_gap_difference_real": 0.0,
-        "panel_mirror_gap_difference_relative": 0.018724679543651153,
-        "panel_mirror_improvement": -0.06586589668949122,
+        "panel_mirror_gap_difference_relative": 0.09752762994604039,
+        "panel_mirror_improvement": -0.06203505015723046,
         "panel_mirror_infeasible_premises": 0,
         "panel_mirror_instrument_channel": "attributable",
         "panel_mirror_is_attributable": false,
-        "panel_mirror_margin_cancellation": 0.39602951798826813,
-        "panel_mirror_margin_move_gbp": 314.4512932279522,
-        "panel_mirror_money_aggregate_favours": "inferred",
-        "panel_mirror_money_ci_hi": 514.0296009116556,
-        "panel_mirror_money_ci_lo": 109.85392983741023,
-        "panel_mirror_money_favours": "inferred",
-        "panel_mirror_money_unresolved": false,
-        "panel_mirror_moved_premises": 18,
-        "panel_mirror_normaliser_drift": 0.018724679543651226,
+        "panel_mirror_margin_cancellation": 0.47517771024708444,
+        "panel_mirror_margin_move_gbp": 132.32765570347732,
+        "panel_mirror_money_aggregate_favours": "neither",
+        "panel_mirror_money_ci_hi": 102.42001264267819,
+        "panel_mirror_money_ci_lo": -147.12122715681133,
+        "panel_mirror_money_favours": "neither",
+        "panel_mirror_money_unresolved": true,
+        "panel_mirror_moved_premises": 9,
+        "panel_mirror_normaliser_drift": 0.0975276299460404,
         "panel_mirror_reflection": "level_preserving",
         "panel_mirror_register_bluntness": null,
         "panel_mirror_register_breaching_premises": 0,
         "panel_mirror_register_channel": "attributable",
-        "panel_mirror_register_infidelity": 3.099526240826989e-17,
-        "panel_mirror_register_mad": 1.3877787807814458e-18,
-        "panel_mirror_register_mae": 0.044773900039999995,
+        "panel_mirror_register_infidelity": 1.9087595878075577e-17,
+        "panel_mirror_register_mad": 3.9650822308041304e-19,
+        "panel_mirror_register_mae": 0.0207730835047619,
         "panel_mirror_register_ratio_breaching_premises": null,
         "panel_mirror_register_ratio_worst_breach": null,
         "panel_mirror_register_refusal": "",
         "panel_mirror_register_worst_breach": 1.7878678477512092e-15,
-        "panel_mirror_relative_infidelity": 0.01908198357107678,
+        "panel_mirror_relative_infidelity": 0.10806716436117499,
         "panel_mirror_switch_borne_by": null,
+        "panel_mirror_switch_carriage_margin": null,
         "panel_mirror_switch_carried_by": null,
         "panel_mirror_switch_cost_gbp": null,
+        "panel_mirror_switch_cost_ratio": null,
         "panel_mirror_switch_counterfactual_gbp": null,
         "panel_mirror_switch_counterfactual_interval_gbp": null,
         "panel_mirror_switch_error_bar_gbp": null,
         "panel_mirror_switch_favours": null,
         "panel_mirror_switch_published_gbp": null,
-        "panel_mirror_weight_artefact": 0.7307274039727366,
-        "panel_mirror_weight_artefact_aggregate": 0.9043427855080338,
+        "panel_mirror_weight_artefact": 0.6099741813550871,
+        "panel_mirror_weight_artefact_aggregate": 0.3708177442485493,
         "panel_mirror_weight_artefact_interval": [
-          0.35852087183926185,
-          0.9023495582410281
+          0.27240673419919204,
+          0.9966044167705719
         ],
         "panel_mirror_weight_artefact_resolution": "unresolved",
         "panel_mirror_yardstick_share": 1.0,
-        "premises": 200,
-        "revision_agrees_with_panel_share": 0.8235294117647058,
-        "revision_mirror_forgone_epc_gbp": 548919.331340925,
-        "revision_mirror_forgone_inferred_gbp": 449536.3842492332,
-        "revision_mirror_improvement": -0.05407130033289531,
-        "revision_mirror_money_aggregate_favours": "inferred",
-        "revision_mirror_money_ci_hi": 870.4424934628775,
-        "revision_mirror_money_ci_lo": 193.28079705977393,
+        "premises": 105,
+        "revision_agrees_with_panel_share": 0.8571428571428571,
+        "revision_mirror_forgone_epc_gbp": 92923.11834299678,
+        "revision_mirror_forgone_inferred_gbp": 88789.36897288823,
+        "revision_mirror_improvement": -0.046914383043215796,
+        "revision_mirror_money_aggregate_favours": "neither",
+        "revision_mirror_money_ci_hi": 83.06015817636597,
+        "revision_mirror_money_ci_lo": 4.995435590501797,
         "revision_mirror_money_favours": "inferred",
-        "truth_above_epc_share": 0.63,
+        "truth_above_epc_share": 0.8095238095238095,
         "verdicts_agree": true,
-        "weight_null_forgone_epc_gbp": 622902.1520474581,
-        "weight_null_forgone_inferred_gbp": 560165.1532274815,
-        "weight_null_margin_cancellation": 0.2525306357779651,
-        "weight_null_margin_move_gbp": 229.77817717633127
+        "weight_null_forgone_epc_gbp": 94590.0781662788,
+        "weight_null_forgone_inferred_gbp": 90904.1809471601,
+        "weight_null_margin_cancellation": 0.680948106385107,
+        "weight_null_margin_move_gbp": 80.7164534583664
       },
       "headline_caveats": [
-        "DILUTED: the inference ran on 34 of 200 premises (83% carry no information about it). Improvement over the register is +0.0227 as published and +0.1233 where the inference ran; the published figure moves with EPC lodgement coverage even when the estimator does not.",
-        "ONE-SIGNED (epc): the belief is under-stated in 126 of 200 decided premises (sign-test p=0.0003, signed mean +19.6%). The company is wrong about the STOCK in a fixed direction, not merely imprecise about houses; the |gap| headline cannot see this.",
-        "SKEWED (epc): that count and that average point OPPOSITE ways \u2014 under-stated on 126 of 200 premises, yet a signed mean of +19.6%. A minority of large errors outweighs the majority of small ones, so a supplier reading the mean would target different houses from one reading the median. Read the line above as a majority, not an average.",
-        "MIRROR INCONCLUSIVE: the panel mirror did NOT move the money verdict off inferred, and that null carries no weight here \u2014 73% of the mirror's movement in the deciding margin is reproduced by a null panel carrying the same re-weighting with NO sign flip in it (GBP 230 of 314 per PANEL premise \u2014 both means are over all 200, not over the movers, 95% interval [36%, 90%], across the 18 of 200 premises the mirror moved; the totals-based rule would have said 90%, with 40% of the mirror's and 25% of the null's movement cancelling inside its two sums), and this panel cannot resolve which side of the 50% band that share sits on, so 'the instrument is clean' is not something it measured, so 'no composition effect' is not a finding on this population.",
-        "CONFIDENCE-BOUGHT: swapping the two arms' ERROR BARS and bases \u2014 every point estimate untouched, so both accuracy gaps are unchanged by construction \u2014 moves the money verdict from inferred to epc. The arm that forgoes less is the arm ALLOWED TO ACT more often (declined-where-value-existed 89 on the register vs 73 on the posterior), which is a claim about the company's confidence, not about its accuracy. This is the sense in which the two headlines disagree: they are not two views of one quantity."
+        "MEASURED ON A SUBSET: 105 of 200 premises (48% of the population) carry no company fabric belief at all \u2014 no certificate on the register, and no property attribute reaches the company off the simulation's truth object. Both gap figures, both money figures and every verdict below are measured on the 105 that do. The company is WORSE on the excluded premises, not absent from them: it declines every one. This figure is therefore NOT comparable to a row measured at full belief coverage, and a fall in the gap across such a change is the population moving, not the belief improving.",
+        "DILUTED: the inference ran on 21 of 105 premises (80% carry no information about it). Improvement over the register is +0.0190 as published and +0.0875 where the inference ran; the published figure moves with EPC lodgement coverage even when the estimator does not.",
+        "ONE-SIGNED (epc): the belief is under-stated in 85 of 105 decided premises (sign-test p=0.0000, signed mean -8.9%). The company is wrong about the STOCK in a fixed direction, not merely imprecise about houses; the |gap| headline cannot see this.",
+        "ONE-SIGNED (inferred): the belief is under-stated in 77 of 105 decided premises (sign-test p=0.0000, signed mean -6.7%). The company is wrong about the STOCK in a fixed direction, not merely imprecise about houses; the |gap| headline cannot see this.",
+        "MONEY VERDICT UNRESOLVED: comparing the two arms' total forgone value names inferred (6.9% of the larger), but per premise the advantage is GBP +61 with a 95% interval of [-9, +142] \u2014 it straddles zero, so these homes cannot tell the two arms apart (97 of 105 premises forgo the same amount under both). A difference of two sums is not evidence about homes.",
+        "MIRROR YARDSTICK MOVED: the two gap figures either side of the panel mirror (0.1969 -> 0.2182) are normalised to the truth population's own spread, and reflecting the truth moved that no-skill baseline by 9.8%. That is the mirror working, not the mirror failing \u2014 the register arm's raw error is preserved to 0.00% \u2014 but the two gaps are not on one scale and the difference between them is not an accuracy change: 100% of the +0.0213 between them is the yardstick moving, leaving +0.0000 that is a real change in the register arm's error. The money verdict above is unaffected: it never divides by this baseline."
       ],
-      "inference_improvement": 0.02269926440394976,
-      "mae_model": 0.044774,
-      "mae_noskill": 0.104879,
+      "inference_improvement": 0.018979880679518696,
+      "mae_model": 0.020773,
+      "mae_noskill": 0.105483,
       "money_consequence_epc": {
         "basis": "PROVISIONAL \u2014 lifetime net value at 7.4 p/kWh on domain-knowledge retrofit capex; savings from reduced or time-shifted kWh only, never from discounting. Belief = epc. Decided by company.pricing.fabric_intervention.decide in BOTH arms.",
-        "declined_where_value_existed": 89,
-        "forgone_annual_kg_co2e": 135396.0613648739,
-        "forgone_annual_kwh": 739869.1877861961,
-        "forgone_lifetime_gbp": 548919.331340925,
-        "gbp_per_tonne_co2e": 4054.1750314409983,
-        "misrank_rate": 0.05,
-        "misranked_premises": 10,
-        "premises": 200,
+        "declined_where_value_existed": 21,
+        "forgone_annual_kg_co2e": 13500.344109228095,
+        "forgone_annual_kwh": 73772.37218157429,
+        "forgone_lifetime_gbp": 92934.69814729187,
+        "gbp_per_tonne_co2e": 6883.876247551853,
+        "misrank_rate": 0.10476190476190476,
+        "misranked_premises": 11,
+        "premises": 105,
         "value_destroying_recommendations": 0
       },
       "money_consequence_inferred": {
         "basis": "PROVISIONAL \u2014 lifetime net value at 7.4 p/kWh on domain-knowledge retrofit capex; savings from reduced or time-shifted kWh only, never from discounting. Belief = inferred. Decided by company.pricing.fabric_intervention.decide in BOTH arms.",
-        "declined_where_value_existed": 73,
-        "forgone_annual_kg_co2e": 113049.54519066731,
-        "forgone_annual_kwh": 617757.0775446302,
-        "forgone_lifetime_gbp": 451831.9029197303,
-        "gbp_per_tonne_co2e": 3996.760023737192,
-        "misrank_rate": 0.055,
-        "misranked_premises": 11,
-        "premises": 200,
+        "declined_where_value_existed": 17,
+        "forgone_annual_kg_co2e": 14466.851566146113,
+        "forgone_annual_kwh": 79053.8336947875,
+        "forgone_lifetime_gbp": 86544.7635093873,
+        "gbp_per_tonne_co2e": 5982.2804646666,
+        "misrank_rate": 0.09523809523809523,
+        "misranked_premises": 10,
+        "premises": 105,
         "value_destroying_recommendations": 0
       },
-      "n": 200,
-      "premises": 200,
-      "prior": 0.191811,
+      "n": 105,
+      "premises": 105,
+      "premises_drawn": 200,
+      "premises_without_belief": 95,
+      "prior": 0.186703,
       "refresh_args": [
         "--seed",
         "17",
@@ -1489,12 +2650,47 @@
           "L1.1_half_hourly_texture": {
             "homes_judged": 200,
             "homes_unjudged": 0,
-            "homes_violating": 0,
-            "resolution": 0.015,
-            "value": 0.0,
+            "homes_violating": null,
+            "quantiles": [
+              {
+                "below": 16,
+                "expected": 20.0,
+                "p": 0.4149552026748634,
+                "q": 0.1,
+                "real": 0.072,
+                "world": 0.07835599546082733
+              },
+              {
+                "below": 48,
+                "expected": 50.0,
+                "p": 0.8165550360925374,
+                "q": 0.25,
+                "real": 0.117,
+                "world": 0.11887451434889923
+              },
+              {
+                "below": 94,
+                "expected": 100.0,
+                "p": 0.43675348955129856,
+                "q": 0.5,
+                "real": 0.158,
+                "world": 0.16530682895325952
+              },
+              {
+                "below": 140,
+                "expected": 150.0,
+                "p": 0.1249444621129228,
+                "q": 0.75,
+                "real": 0.208,
+                "world": 0.2222222661720156
+              }
+            ],
+            "real_source": "docs/market_research/the_half_hourly_texture_of_real_homes_electricity_read_from_low_carbon_london.md",
+            "resolution": null,
+            "value": 0.4997778484516912,
             "verdict": "pass",
-            "worst_home": "P0009",
-            "worst_value": 0.15475522969332095
+            "worst_home": "P0019",
+            "worst_value": 0.033215074922286515
           },
           "L1.1n_half_hourly_texture_null_ratio": {
             "homes_judged": 200,
@@ -1503,8 +2699,8 @@
             "resolution": 0.015,
             "value": 0.0,
             "verdict": "pass",
-            "worst_home": "P0175",
-            "worst_value": 1.9626068218612254
+            "worst_home": "P0181",
+            "worst_value": 1.0466296610787587
           },
           "L1.2_day_to_day_shape_correlation": {
             "homes_judged": 200,
@@ -1513,18 +2709,18 @@
             "resolution": 0.015,
             "value": 0.0,
             "verdict": "pass",
-            "worst_home": "P0170",
-            "worst_value": 0.4194475928479521
+            "worst_home": "P0024",
+            "worst_value": 0.587158494776027
           },
           "L1.2h_heating_shape_repeatability": {
             "homes_judged": 0,
             "homes_unjudged": 10,
             "homes_violating": 0,
             "resolution": null,
-            "value": 0.9199578498728419,
+            "value": 0.9953946720450305,
             "verdict": "unvalidated",
             "worst_home": "P0197",
-            "worst_value": 0.9199578498728419
+            "worst_value": 0.9953946720450305
           },
           "L1.3_away_days_per_year": {
             "homes_judged": 200,
@@ -1537,55 +2733,57 @@
             "worst_value": 6.0875
           },
           "L1.4_weekday_weekend_separation": {
-            "value": 0.1657451035333465,
+            "value": 0.13698269812720437,
             "verdict": "unvalidated"
           },
           "L1.4n_weekday_weekend_null_ratio": {
             "homes_judged": 200,
             "homes_unjudged": 0,
-            "homes_violating": 24,
+            "homes_violating": 30,
             "resolution": 0.015,
-            "value": 0.12,
+            "value": 0.15,
             "verdict": "pass",
-            "worst_home": "P0051",
-            "worst_value": 0.8255169829964268
+            "worst_home": "P0197",
+            "worst_value": 0.6004531350510215
           },
           "L1.5_max_multiplicity_share": {
             "homes_judged": 200,
             "homes_unjudged": 0,
-            "homes_violating": 0,
+            "homes_violating": 2,
             "resolution": 0.015,
-            "value": 0.0,
-            "verdict": "pass",
-            "worst_home": "P0197",
-            "worst_value": 0.075
+            "value": 0.01,
+            "verdict": "fail",
+            "worst_home": "P0061",
+            "worst_value": 0.13333333333333333
           },
           "L2.1_smoothing_ratio": {
-            "value": 0.20939548815884726,
+            "value": 0.19587499114524815,
             "verdict": "pass"
           },
           "L2.2_between_home_correlation": {
-            "value": 0.018492113801328078,
+            "value": 0.04398990120671087,
             "verdict": "pass"
           },
           "L2.3_timing_diversity_periods": {
-            "value": 1.1051917812144139,
+            "value": 0.8133823830411291,
             "verdict": "unvalidated"
           },
           "L2.3n_timing_diversity_null_ratio": {
-            "value": 2.673816426988256,
+            "value": 1.8614780283910828,
             "verdict": "pass"
           },
           "L2.4_scale_spread_p90_p10": {
-            "value": 1.7981110234118327,
+            "value": 4.353857391059197,
             "verdict": "fail"
           }
         },
         "days": 120,
         "failed": [
+          "L1.5_max_multiplicity_share",
           "L2.4_scale_spread_p90_p10"
         ],
         "failed_levels": [
+          "L1",
           "L2"
         ],
         "generator": "premise_trace.generate_premise_trace (W1_12)",
@@ -1595,203 +2793,211 @@
         "is_red": true
       }
     },
-    "g0": 0.10487934813100001,
-    "gap": 0.42690864157617536,
-    "measured_at": "2026-08-12T09:44:12.754238+00:00",
+    "g0": 0.10548273974204082,
+    "gap": 0.19693348462092186,
+    "measured_at": "2026-12-01T12:17:44.770117+00:00",
     "metric": "prediction",
+    "normalisation": "divisor",
+    "normalisation_reason": "",
     "note": "EPC-vs-actual fabric gap: register HLC against SIM truth",
-    "raw_gap": 0.04477390004,
-    "run_git_commit": "c959f3ac7c25c29aeeba574c1b23875973c31a1b",
+    "raw_gap": 0.0207730835047619,
+    "raw_gap_is": "the numerator of gap = raw_gap / g0",
+    "run_git_commit": "30f4aed5d27d9b21b72f7aa8830221e5573e0892",
     "twin_atom_id": "C14_thermal_parameter_inference"
   },
   "W1_12_premise_trace_generator": {
-    "baseline": "no-skill = predict the climatological mean truth (0.192); MAE_noskill=0.1049",
+    "baseline": "no-skill = predict the climatological mean truth (0.187); MAE_noskill=0.1055",
     "components": {
       "arm_agreement": {
-        "epc_gap_all": 0.42690864157617536,
-        "epc_gap_informed": 0.30011209127724764,
-        "identical_arm_premises": 166,
-        "improvement_all": 0.02269926440394976,
-        "improvement_informed": 0.12331701572936538,
-        "inferred_gap_all": 0.4042093771722256,
-        "inferred_gap_informed": 0.17679507554788226,
+        "epc_gap_all": 0.19693348462092186,
+        "epc_gap_informed": 0.23261179420558314,
+        "identical_arm_premises": 84,
+        "improvement_all": 0.018979880679518696,
+        "improvement_informed": 0.08752878454738502,
+        "inferred_gap_all": 0.17795360394140317,
+        "inferred_gap_informed": 0.14508300965819812,
         "informed_but_identical": 0,
-        "informed_fraction": 0.17,
-        "informed_premises": 34,
-        "premises": 200,
-        "tie_fraction": 0.83
+        "informed_fraction": 0.2,
+        "informed_premises": 21,
+        "premises": 105,
+        "tie_fraction": 0.8
       },
       "belief_bias": {
         "epc": {
           "belief": "epc",
           "direction": "under",
           "is_systematic": true,
-          "mean_agrees_with_majority": false,
-          "n_above": 74,
-          "n_below": 126,
+          "mean_agrees_with_majority": true,
+          "n_above": 20,
+          "n_below": 85,
           "n_exact": 0,
-          "premises": 200,
-          "share_above": 0.37,
-          "sign_test_p": 0.0002892752637870559,
-          "signed_mean_error_kw_per_k": 0.0038768047000000082,
-          "signed_mean_relative_error": 0.19594197303000055
+          "premises": 105,
+          "share_above": 0.19047619047619047,
+          "sign_test_p": 1.0083009487496136e-10,
+          "signed_mean_error_kw_per_k": -0.0151146595047619,
+          "signed_mean_relative_error": -0.08892556786450319
         },
         "inferred": {
           "belief": "inferred",
-          "direction": "none",
-          "is_systematic": false,
+          "direction": "under",
+          "is_systematic": true,
           "mean_agrees_with_majority": true,
-          "n_above": 87,
-          "n_below": 113,
+          "n_above": 28,
+          "n_below": 77,
           "n_exact": 0,
-          "premises": 200,
-          "share_above": 0.435,
-          "sign_test_p": 0.07683763213126037,
-          "signed_mean_error_kw_per_k": 0.008823041447759097,
-          "signed_mean_relative_error": 0.20562563405941878
+          "premises": 105,
+          "share_above": 0.26666666666666666,
+          "sign_test_p": 1.8534768352189494e-06,
+          "signed_mean_error_kw_per_k": -0.009649874829949522,
+          "signed_mean_relative_error": -0.06676453976216193
         }
       },
       "belief_form": "C14 posterior HLC (kW/K): EPC prior shrunk toward meter evidence",
       "belief_source": "C14 posterior (EPC + meter evidence)",
-      "bias_model": 0.008823,
+      "bias_model": -0.00965,
       "composition": "DRAWN from published stock marginals (n=200, population_seed=17)",
       "composition_verdict": {
         "accuracy_aggregate_favours": "inferred",
         "accuracy_aggregate_overstated": false,
-        "accuracy_aggregate_relative_gap": 0.053171246007442136,
-        "accuracy_ci_hi": 0.004715113993841535,
-        "accuracy_ci_lo": 0.0005218161029983463,
+        "accuracy_aggregate_relative_gap": 0.09637711289196528,
+        "accuracy_ci_hi": 0.004179520291277444,
+        "accuracy_ci_lo": 0.00019797998791954522,
         "accuracy_favours": "inferred",
-        "accuracy_mean_advantage_kw_per_k": 0.00238068405373946,
-        "accuracy_tied_premises": 166,
+        "accuracy_mean_advantage_kw_per_k": 0.002002049814052661,
+        "accuracy_tied_premises": 84,
         "composition_decided": false,
-        "confidence_bought": true,
-        "confidence_mirror_forgone_epc_gbp": 451649.89608876,
-        "confidence_mirror_forgone_inferred_gbp": 548919.331340925,
-        "confidence_mirror_money_aggregate_favours": "epc",
-        "confidence_mirror_money_ci_hi": -185.85929995503113,
-        "confidence_mirror_money_ci_lo": -855.7198240217523,
+        "confidence_bought": false,
+        "confidence_mirror_forgone_epc_gbp": 90110.98390842327,
+        "confidence_mirror_forgone_inferred_gbp": 94359.52016159896,
+        "confidence_mirror_money_aggregate_favours": "neither",
+        "confidence_mirror_money_ci_hi": -3.2801119844003574,
+        "confidence_mirror_money_ci_lo": -89.8912105024543,
         "confidence_mirror_money_favours": "epc",
-        "declined_epc": 89,
-        "declined_inferred": 73,
+        "declined_epc": 21,
+        "declined_inferred": 17,
         "direction_bought": false,
-        "epc_gap": 0.42690864157617536,
-        "epc_register_mae": 0.044773900039999995,
-        "forgone_epc_gbp": 548919.331340925,
-        "forgone_inferred_gbp": 451831.9029197303,
-        "improvement": 0.02269926440394976,
+        "epc_gap": 0.19693348462092186,
+        "epc_register_mae": 0.0207730835047619,
+        "forgone_epc_gbp": 92934.69814729187,
+        "forgone_inferred_gbp": 86544.7635093873,
+        "improvement": 0.018979880679518696,
         "money_aggregate_favours": "inferred",
-        "money_aggregate_overstated": false,
-        "money_aggregate_relative_gap": 0.1768701207589558,
-        "money_ci_hi": 882.7932047264918,
-        "money_ci_lo": 196.1476616417446,
-        "money_favours": "inferred",
-        "money_largest_premise_share": 0.22506091820805257,
-        "money_mean_advantage_gbp": 485.43714210597324,
-        "money_tied_premises": 184,
-        "panel_mirror_accuracy_drift": 0.08856516109344098,
-        "panel_mirror_artefact_evidence_premises": 18,
+        "money_aggregate_overstated": true,
+        "money_aggregate_relative_gap": 0.06875725391368023,
+        "money_ci_hi": 142.22302272738625,
+        "money_ci_lo": -9.189049376407299,
+        "money_favours": "neither",
+        "money_largest_premise_share": 0.37703823803310527,
+        "money_mean_advantage_gbp": 60.856520360996015,
+        "money_tied_premises": 97,
+        "panel_mirror_accuracy_drift": 0.08101493083674915,
+        "panel_mirror_artefact_evidence_premises": 9,
         "panel_mirror_attribution": "unresolved",
-        "panel_mirror_epc_gap": 0.43505490526108265,
-        "panel_mirror_epc_gap_drift": 0.008146263684907284,
-        "panel_mirror_forgone_epc_gbp": 632443.1919803721,
-        "panel_mirror_forgone_inferred_gbp": 573339.6233871971,
+        "panel_mirror_epc_gap": 0.21821552787166995,
+        "panel_mirror_epc_gap_drift": 0.02128204325074809,
+        "panel_mirror_forgone_epc_gbp": 83654.15911649137,
+        "panel_mirror_forgone_inferred_gbp": 84556.31732129991,
         "panel_mirror_gap_difference_real": 0.0,
-        "panel_mirror_gap_difference_relative": 0.018724679543651153,
-        "panel_mirror_improvement": -0.06586589668949122,
+        "panel_mirror_gap_difference_relative": 0.09752762994604039,
+        "panel_mirror_improvement": -0.06203505015723046,
         "panel_mirror_infeasible_premises": 0,
         "panel_mirror_instrument_channel": "attributable",
         "panel_mirror_is_attributable": false,
-        "panel_mirror_margin_cancellation": 0.39602951798826813,
-        "panel_mirror_margin_move_gbp": 314.4512932279522,
-        "panel_mirror_money_aggregate_favours": "inferred",
-        "panel_mirror_money_ci_hi": 514.0296009116556,
-        "panel_mirror_money_ci_lo": 109.85392983741023,
-        "panel_mirror_money_favours": "inferred",
-        "panel_mirror_money_unresolved": false,
-        "panel_mirror_moved_premises": 18,
-        "panel_mirror_normaliser_drift": 0.018724679543651226,
+        "panel_mirror_margin_cancellation": 0.47517771024708444,
+        "panel_mirror_margin_move_gbp": 132.32765570347732,
+        "panel_mirror_money_aggregate_favours": "neither",
+        "panel_mirror_money_ci_hi": 102.42001264267819,
+        "panel_mirror_money_ci_lo": -147.12122715681133,
+        "panel_mirror_money_favours": "neither",
+        "panel_mirror_money_unresolved": true,
+        "panel_mirror_moved_premises": 9,
+        "panel_mirror_normaliser_drift": 0.0975276299460404,
         "panel_mirror_reflection": "level_preserving",
         "panel_mirror_register_bluntness": null,
         "panel_mirror_register_breaching_premises": 0,
         "panel_mirror_register_channel": "attributable",
-        "panel_mirror_register_infidelity": 3.099526240826989e-17,
-        "panel_mirror_register_mad": 1.3877787807814458e-18,
-        "panel_mirror_register_mae": 0.044773900039999995,
+        "panel_mirror_register_infidelity": 1.9087595878075577e-17,
+        "panel_mirror_register_mad": 3.9650822308041304e-19,
+        "panel_mirror_register_mae": 0.0207730835047619,
         "panel_mirror_register_ratio_breaching_premises": null,
         "panel_mirror_register_ratio_worst_breach": null,
         "panel_mirror_register_refusal": "",
         "panel_mirror_register_worst_breach": 1.7878678477512092e-15,
-        "panel_mirror_relative_infidelity": 0.01908198357107678,
+        "panel_mirror_relative_infidelity": 0.10806716436117499,
         "panel_mirror_switch_borne_by": null,
+        "panel_mirror_switch_carriage_margin": null,
         "panel_mirror_switch_carried_by": null,
         "panel_mirror_switch_cost_gbp": null,
+        "panel_mirror_switch_cost_ratio": null,
         "panel_mirror_switch_counterfactual_gbp": null,
         "panel_mirror_switch_counterfactual_interval_gbp": null,
         "panel_mirror_switch_error_bar_gbp": null,
         "panel_mirror_switch_favours": null,
         "panel_mirror_switch_published_gbp": null,
-        "panel_mirror_weight_artefact": 0.7307274039727366,
-        "panel_mirror_weight_artefact_aggregate": 0.9043427855080338,
+        "panel_mirror_weight_artefact": 0.6099741813550871,
+        "panel_mirror_weight_artefact_aggregate": 0.3708177442485493,
         "panel_mirror_weight_artefact_interval": [
-          0.35852087183926185,
-          0.9023495582410281
+          0.27240673419919204,
+          0.9966044167705719
         ],
         "panel_mirror_weight_artefact_resolution": "unresolved",
         "panel_mirror_yardstick_share": 1.0,
-        "premises": 200,
-        "revision_agrees_with_panel_share": 0.8235294117647058,
-        "revision_mirror_forgone_epc_gbp": 548919.331340925,
-        "revision_mirror_forgone_inferred_gbp": 449536.3842492332,
-        "revision_mirror_improvement": -0.05407130033289531,
-        "revision_mirror_money_aggregate_favours": "inferred",
-        "revision_mirror_money_ci_hi": 870.4424934628775,
-        "revision_mirror_money_ci_lo": 193.28079705977393,
+        "premises": 105,
+        "revision_agrees_with_panel_share": 0.8571428571428571,
+        "revision_mirror_forgone_epc_gbp": 92923.11834299678,
+        "revision_mirror_forgone_inferred_gbp": 88789.36897288823,
+        "revision_mirror_improvement": -0.046914383043215796,
+        "revision_mirror_money_aggregate_favours": "neither",
+        "revision_mirror_money_ci_hi": 83.06015817636597,
+        "revision_mirror_money_ci_lo": 4.995435590501797,
         "revision_mirror_money_favours": "inferred",
-        "truth_above_epc_share": 0.63,
+        "truth_above_epc_share": 0.8095238095238095,
         "verdicts_agree": true,
-        "weight_null_forgone_epc_gbp": 622902.1520474581,
-        "weight_null_forgone_inferred_gbp": 560165.1532274815,
-        "weight_null_margin_cancellation": 0.2525306357779651,
-        "weight_null_margin_move_gbp": 229.77817717633127
+        "weight_null_forgone_epc_gbp": 94590.0781662788,
+        "weight_null_forgone_inferred_gbp": 90904.1809471601,
+        "weight_null_margin_cancellation": 0.680948106385107,
+        "weight_null_margin_move_gbp": 80.7164534583664
       },
       "headline_caveats": [
-        "DILUTED: the inference ran on 34 of 200 premises (83% carry no information about it). Improvement over the register is +0.0227 as published and +0.1233 where the inference ran; the published figure moves with EPC lodgement coverage even when the estimator does not.",
-        "ONE-SIGNED (epc): the belief is under-stated in 126 of 200 decided premises (sign-test p=0.0003, signed mean +19.6%). The company is wrong about the STOCK in a fixed direction, not merely imprecise about houses; the |gap| headline cannot see this.",
-        "SKEWED (epc): that count and that average point OPPOSITE ways \u2014 under-stated on 126 of 200 premises, yet a signed mean of +19.6%. A minority of large errors outweighs the majority of small ones, so a supplier reading the mean would target different houses from one reading the median. Read the line above as a majority, not an average.",
-        "MIRROR INCONCLUSIVE: the panel mirror did NOT move the money verdict off inferred, and that null carries no weight here \u2014 73% of the mirror's movement in the deciding margin is reproduced by a null panel carrying the same re-weighting with NO sign flip in it (GBP 230 of 314 per PANEL premise \u2014 both means are over all 200, not over the movers, 95% interval [36%, 90%], across the 18 of 200 premises the mirror moved; the totals-based rule would have said 90%, with 40% of the mirror's and 25% of the null's movement cancelling inside its two sums), and this panel cannot resolve which side of the 50% band that share sits on, so 'the instrument is clean' is not something it measured, so 'no composition effect' is not a finding on this population.",
-        "CONFIDENCE-BOUGHT: swapping the two arms' ERROR BARS and bases \u2014 every point estimate untouched, so both accuracy gaps are unchanged by construction \u2014 moves the money verdict from inferred to epc. The arm that forgoes less is the arm ALLOWED TO ACT more often (declined-where-value-existed 89 on the register vs 73 on the posterior), which is a claim about the company's confidence, not about its accuracy. This is the sense in which the two headlines disagree: they are not two views of one quantity."
+        "MEASURED ON A SUBSET: 105 of 200 premises (48% of the population) carry no company fabric belief at all \u2014 no certificate on the register, and no property attribute reaches the company off the simulation's truth object. Both gap figures, both money figures and every verdict below are measured on the 105 that do. The company is WORSE on the excluded premises, not absent from them: it declines every one. This figure is therefore NOT comparable to a row measured at full belief coverage, and a fall in the gap across such a change is the population moving, not the belief improving.",
+        "DILUTED: the inference ran on 21 of 105 premises (80% carry no information about it). Improvement over the register is +0.0190 as published and +0.0875 where the inference ran; the published figure moves with EPC lodgement coverage even when the estimator does not.",
+        "ONE-SIGNED (epc): the belief is under-stated in 85 of 105 decided premises (sign-test p=0.0000, signed mean -8.9%). The company is wrong about the STOCK in a fixed direction, not merely imprecise about houses; the |gap| headline cannot see this.",
+        "ONE-SIGNED (inferred): the belief is under-stated in 77 of 105 decided premises (sign-test p=0.0000, signed mean -6.7%). The company is wrong about the STOCK in a fixed direction, not merely imprecise about houses; the |gap| headline cannot see this.",
+        "MONEY VERDICT UNRESOLVED: comparing the two arms' total forgone value names inferred (6.9% of the larger), but per premise the advantage is GBP +61 with a 95% interval of [-9, +142] \u2014 it straddles zero, so these homes cannot tell the two arms apart (97 of 105 premises forgo the same amount under both). A difference of two sums is not evidence about homes.",
+        "MIRROR YARDSTICK MOVED: the two gap figures either side of the panel mirror (0.1969 -> 0.2182) are normalised to the truth population's own spread, and reflecting the truth moved that no-skill baseline by 9.8%. That is the mirror working, not the mirror failing \u2014 the register arm's raw error is preserved to 0.00% \u2014 but the two gaps are not on one scale and the difference between them is not an accuracy change: 100% of the +0.0213 between them is the yardstick moving, leaving +0.0000 that is a real change in the register arm's error. The money verdict above is unaffected: it never divides by this baseline."
       ],
-      "inference_improvement": 0.02269926440394976,
-      "mae_model": 0.042393,
-      "mae_noskill": 0.104879,
+      "inference_improvement": 0.018979880679518696,
+      "mae_model": 0.018771,
+      "mae_noskill": 0.105483,
       "money_consequence_epc": {
         "basis": "PROVISIONAL \u2014 lifetime net value at 7.4 p/kWh on domain-knowledge retrofit capex; savings from reduced or time-shifted kWh only, never from discounting. Belief = epc. Decided by company.pricing.fabric_intervention.decide in BOTH arms.",
-        "declined_where_value_existed": 89,
-        "forgone_annual_kg_co2e": 135396.0613648739,
-        "forgone_annual_kwh": 739869.1877861961,
-        "forgone_lifetime_gbp": 548919.331340925,
-        "gbp_per_tonne_co2e": 4054.1750314409983,
-        "misrank_rate": 0.05,
-        "misranked_premises": 10,
-        "premises": 200,
+        "declined_where_value_existed": 21,
+        "forgone_annual_kg_co2e": 13500.344109228095,
+        "forgone_annual_kwh": 73772.37218157429,
+        "forgone_lifetime_gbp": 92934.69814729187,
+        "gbp_per_tonne_co2e": 6883.876247551853,
+        "misrank_rate": 0.10476190476190476,
+        "misranked_premises": 11,
+        "premises": 105,
         "value_destroying_recommendations": 0
       },
       "money_consequence_inferred": {
         "basis": "PROVISIONAL \u2014 lifetime net value at 7.4 p/kWh on domain-knowledge retrofit capex; savings from reduced or time-shifted kWh only, never from discounting. Belief = inferred. Decided by company.pricing.fabric_intervention.decide in BOTH arms.",
-        "declined_where_value_existed": 73,
-        "forgone_annual_kg_co2e": 113049.54519066731,
-        "forgone_annual_kwh": 617757.0775446302,
-        "forgone_lifetime_gbp": 451831.9029197303,
-        "gbp_per_tonne_co2e": 3996.760023737192,
-        "misrank_rate": 0.055,
-        "misranked_premises": 11,
-        "premises": 200,
+        "declined_where_value_existed": 17,
+        "forgone_annual_kg_co2e": 14466.851566146113,
+        "forgone_annual_kwh": 79053.8336947875,
+        "forgone_lifetime_gbp": 86544.7635093873,
+        "gbp_per_tonne_co2e": 5982.2804646666,
+        "misrank_rate": 0.09523809523809523,
+        "misranked_premises": 10,
+        "premises": 105,
         "value_destroying_recommendations": 0
       },
-      "n": 200,
-      "premises": 200,
-      "prior": 0.191811,
+      "n": 105,
+      "premises": 105,
+      "premises_drawn": 200,
+      "premises_without_belief": 95,
+      "prior": 0.186703,
       "refresh_args": [
         "--seed",
         "17",
@@ -1807,12 +3013,47 @@
           "L1.1_half_hourly_texture": {
             "homes_judged": 200,
             "homes_unjudged": 0,
-            "homes_violating": 0,
-            "resolution": 0.015,
-            "value": 0.0,
+            "homes_violating": null,
+            "quantiles": [
+              {
+                "below": 16,
+                "expected": 20.0,
+                "p": 0.4149552026748634,
+                "q": 0.1,
+                "real": 0.072,
+                "world": 0.07835599546082733
+              },
+              {
+                "below": 48,
+                "expected": 50.0,
+                "p": 0.8165550360925374,
+                "q": 0.25,
+                "real": 0.117,
+                "world": 0.11887451434889923
+              },
+              {
+                "below": 94,
+                "expected": 100.0,
+                "p": 0.43675348955129856,
+                "q": 0.5,
+                "real": 0.158,
+                "world": 0.16530682895325952
+              },
+              {
+                "below": 140,
+                "expected": 150.0,
+                "p": 0.1249444621129228,
+                "q": 0.75,
+                "real": 0.208,
+                "world": 0.2222222661720156
+              }
+            ],
+            "real_source": "docs/market_research/the_half_hourly_texture_of_real_homes_electricity_read_from_low_carbon_london.md",
+            "resolution": null,
+            "value": 0.4997778484516912,
             "verdict": "pass",
-            "worst_home": "P0009",
-            "worst_value": 0.15475522969332095
+            "worst_home": "P0019",
+            "worst_value": 0.033215074922286515
           },
           "L1.1n_half_hourly_texture_null_ratio": {
             "homes_judged": 200,
@@ -1821,8 +3062,8 @@
             "resolution": 0.015,
             "value": 0.0,
             "verdict": "pass",
-            "worst_home": "P0175",
-            "worst_value": 1.9626068218612254
+            "worst_home": "P0181",
+            "worst_value": 1.0466296610787587
           },
           "L1.2_day_to_day_shape_correlation": {
             "homes_judged": 200,
@@ -1831,18 +3072,18 @@
             "resolution": 0.015,
             "value": 0.0,
             "verdict": "pass",
-            "worst_home": "P0170",
-            "worst_value": 0.4194475928479521
+            "worst_home": "P0024",
+            "worst_value": 0.587158494776027
           },
           "L1.2h_heating_shape_repeatability": {
             "homes_judged": 0,
             "homes_unjudged": 10,
             "homes_violating": 0,
             "resolution": null,
-            "value": 0.9199578498728419,
+            "value": 0.9953946720450305,
             "verdict": "unvalidated",
             "worst_home": "P0197",
-            "worst_value": 0.9199578498728419
+            "worst_value": 0.9953946720450305
           },
           "L1.3_away_days_per_year": {
             "homes_judged": 200,
@@ -1855,55 +3096,57 @@
             "worst_value": 6.0875
           },
           "L1.4_weekday_weekend_separation": {
-            "value": 0.1657451035333465,
+            "value": 0.13698269812720437,
             "verdict": "unvalidated"
           },
           "L1.4n_weekday_weekend_null_ratio": {
             "homes_judged": 200,
             "homes_unjudged": 0,
-            "homes_violating": 24,
+            "homes_violating": 30,
             "resolution": 0.015,
-            "value": 0.12,
+            "value": 0.15,
             "verdict": "pass",
-            "worst_home": "P0051",
-            "worst_value": 0.8255169829964268
+            "worst_home": "P0197",
+            "worst_value": 0.6004531350510215
           },
           "L1.5_max_multiplicity_share": {
             "homes_judged": 200,
             "homes_unjudged": 0,
-            "homes_violating": 0,
+            "homes_violating": 2,
             "resolution": 0.015,
-            "value": 0.0,
-            "verdict": "pass",
-            "worst_home": "P0197",
-            "worst_value": 0.075
+            "value": 0.01,
+            "verdict": "fail",
+            "worst_home": "P0061",
+            "worst_value": 0.13333333333333333
           },
           "L2.1_smoothing_ratio": {
-            "value": 0.20939548815884726,
+            "value": 0.19587499114524815,
             "verdict": "pass"
           },
           "L2.2_between_home_correlation": {
-            "value": 0.018492113801328078,
+            "value": 0.04398990120671087,
             "verdict": "pass"
           },
           "L2.3_timing_diversity_periods": {
-            "value": 1.1051917812144139,
+            "value": 0.8133823830411291,
             "verdict": "unvalidated"
           },
           "L2.3n_timing_diversity_null_ratio": {
-            "value": 2.673816426988256,
+            "value": 1.8614780283910828,
             "verdict": "pass"
           },
           "L2.4_scale_spread_p90_p10": {
-            "value": 1.7981110234118327,
+            "value": 4.353857391059197,
             "verdict": "fail"
           }
         },
         "days": 120,
         "failed": [
+          "L1.5_max_multiplicity_share",
           "L2.4_scale_spread_p90_p10"
         ],
         "failed_levels": [
+          "L1",
           "L2"
         ],
         "generator": "premise_trace.generate_premise_trace (W1_12)",
@@ -1913,13 +3156,16 @@
         "is_red": true
       }
     },
-    "g0": 0.10487934813100001,
-    "gap": 0.4042093771722256,
-    "measured_at": "2026-08-12T09:44:12.754238+00:00",
+    "g0": 0.10548273974204082,
+    "gap": 0.17795360394140317,
+    "measured_at": "2026-12-01T12:17:44.770117+00:00",
     "metric": "prediction",
+    "normalisation": "divisor",
+    "normalisation_reason": "",
     "note": "inferred-vs-actual fabric gap: C14 posterior against SIM truth",
-    "raw_gap": 0.042393215986260536,
-    "run_git_commit": "c959f3ac7c25c29aeeba574c1b23875973c31a1b",
+    "raw_gap": 0.01877103369070924,
+    "raw_gap_is": "the numerator of gap = raw_gap / g0",
+    "run_git_commit": "30f4aed5d27d9b21b72f7aa8830221e5573e0892",
     "twin_atom_id": "C14_thermal_parameter_inference"
   },
   "W1_14_weather_cells_for_household_heat_load": {
@@ -3766,37 +5012,40 @@
     "baseline": "0.5 -- the balanced error EVERY prevalence-blind rule scores: flag nobody (miss 1, false-flag 0), flag EVERYTHING (miss 0, false-flag 1), and any coin-flip at any rate. Unlike the recall-only `detection_gap` this supersedes, 0.0 cannot be bought by over-flagging -- it has to be earned in both directions -- and 1.0 means perfectly wrong, not merely blind.",
     "components": {
       "candidate_false_flag_rates": {
-        "A_naive_universe_minus_truth": 0.166129,
-        "B_exclude_carried_high": 0.149077,
-        "C_settled_low_at_both_ends": 0.057598
+        "A_naive_universe_minus_truth": 0.11996,
+        "B_exclude_carried_high": 0.108666,
+        "C_settled_low_at_both_ends": 0.057619
       },
-      "caught": 1085,
+      "caught": 1028,
       "exclusion_basis": "C_settled_low_at_both_ends",
       "exclusion_basis_label": "settled negative: LOW income stress at BOTH year ends",
       "exclusion_basis_provenance": "PROVISIONAL, agent-recommended 2026-08-09 (atom D15), open to the director's R13 overturn: the negative population must be the cases a flag is WRONG on, and the harness cannot call a flag wrong on a household it knows to be carrying income stress. The recommendation produces the LOWEST of the three rates and is therefore stated with its hazard: the reason is the SET (the miss direction's truth is EVENT-shaped while the detector's claim is STATE-shaped, and the two disagree exactly on the carried-distress band), never the number. All three rates are published side by side on every run so the choice cannot hide inside a headline.",
       "exclusion_reason": "customer-years with no distress event dated in them where the household nonetheless carries income stress (HIGH or MODERATE) at a year end, because `income_stress` PERSISTS until an income_recovery event fires and `simulation.payment_timing` keeps mapping it onto LATE/DD_FAILED records. The household really is in distress, so a C7 flag is CORRECT and scoring it as a false flag would penalise the company for being right (atom D15; the same rule D11 applied to the payment triad's late-past-grace successes).",
-      "false_flag_rate": 0.057598,
-      "flagged_size": 4225,
+      "false_flag_rate": 0.057619,
+      "flagged_size": 3301,
       "holds_the_company_to": "flagging a household that was demonstrably not in distress at any point the harness can name -- and nothing else",
-      "miss_rate": 0.012739,
-      "missed": 14,
-      "missed_failure_rate": 0.008142,
-      "missed_harm": 23.0,
-      "n_excluded": 2772,
-      "n_false_flags": 929,
-      "n_negatives": 16129,
+      "miss_rate": 0.022814,
+      "missed": 24,
+      "missed_failure_rate": 0.015404,
+      "missed_harm": 36.0,
+      "n_excluded": 2009,
+      "n_false_flags": 976,
+      "n_negatives": 16939,
       "supersedes": "detection_gap (recall-only, retired 2026-08-09 by atom D11). NOT restated here: it was scored over a different flagged population, so no arithmetic on these sets reproduces it.",
-      "total_harm": 2825.0,
-      "truth_size": 1099,
+      "total_harm": 2337.0,
+      "truth_size": 1052,
       "universe_size": 20000
     },
     "g0": 0.5,
-    "gap": 0.03286985405829219,
-    "measured_at": "2026-08-10T09:27:05.848126+00:00",
+    "gap": 0.03651143902977087,
+    "measured_at": "2026-12-01T12:17:14.108301+00:00",
     "metric": "detection",
+    "normalisation": "reference",
+    "normalisation_reason": "BALANCED headline (D11): gap = mean(missed_failure_rate, false_flag_rate), each on its own denominator, so it is already a score in [0,1]. g0=0.5 is the score EVERY blind rule attains on that same scale -- a reference point, not a divisor. Dividing by it DOUBLES the headline, which is what a reader who applied this module's stated `gap = raw_gap / g0` to the W2_8<->C10 pair got (0.723 against a published 0.199) before the kind was declared.",
     "note": "W2_5 hidden life events -> observable payment disruption -> C7 detection, BOTH directions (atom D15). NEGATIVE BASIS = C_settled_low_at_both_ends: settled negative: LOW income stress at BOTH year ends. No false-flag rate on this pair is readable without its basis -- the three candidates swing it several-fold with company behaviour literally fixed. flagging a household that was demonstrably not in distress at any point the harness can name -- and nothing else. RESHAPED 2026-08-09 (atom D15): NOT COMPARABLE WITH ANY LEDGER ENTRY FOR THIS PAIR WRITTEN BEFORE THAT DATE, and the discontinuity is a fix, not a drift -- the retired figure counted ONE direction, so a company flagging every customer-year scored a perfect 0.0 on it. No arithmetic on these sets reproduces it and it is deliberately not restated. R12: a diagnostic, never a target.",
-    "raw_gap": 0.008141592920353982,
-    "run_git_commit": "15125f388f4ba8e36669cb26b88949e5e97da13e",
+    "raw_gap": 0.01540436456996149,
+    "raw_gap_is": "missed_failure_rate: ONE of the two averaged directions (true failures the company never flagged), NOT the un-normalised headline. On the W2_11<->D5 payment triad it is 0.000 while the headline is nonzero, because the whole score is the OTHER direction, false_flag_rate -- the wrongful-dunning exposure.",
+    "run_git_commit": "30f4aed5d27d9b21b72f7aa8830221e5573e0892",
     "twin_atom_id": "C7_life_event_detection"
   },
   "W2_6_sme_distress_twin": {
