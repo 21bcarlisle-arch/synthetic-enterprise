@@ -996,10 +996,11 @@ class PortfolioMarginBook:
     def term_ended(self, *, billing_account: str, commodity: str, last_settled_day: str,
                    net_margin: float, revenue: float, standing_charge_revenue: float,
                    standing_charge_cost: float, volume_mwh: float, held_on_a_save: bool,
-                   tariff_type: str) -> None:
+                   tariff_type: str) -> bool:
         """Take one term's outcome off the company's own P&L, and admit it unless a save held it
         or its unit rate earned nothing. `held_on_a_save` is this term's own flag; the
-        account-level exclusion is the book's.
+        account-level exclusion is the book's. Returns whether the term was admitted, so the run's
+        per-term record can say which terms the lookback learned from.
 
         THE UNIT-RATE MARGIN, NOT THE BILL'S (2026-10-14). The standing charge is in `revenue` and
         in `net_margin` in full, with no cost against it: the term's P&L carries neither the
@@ -1026,11 +1027,13 @@ class PortfolioMarginBook:
         ~1.7% target). Which book a desk compares with: the renewal-decision knowledge page.
         """
         unit_revenue = revenue - standing_charge_revenue
-        if (tariff_type in FIXED_PREMIUM_BOOK_TARIFF_TYPES and unit_revenue > 0
-                and not held_on_a_save and billing_account not in self._held_on_a_save):
+        admitted = (tariff_type in FIXED_PREMIUM_BOOK_TARIFF_TYPES and unit_revenue > 0
+                    and not held_on_a_save and billing_account not in self._held_on_a_save)
+        if admitted:
             self.settled(last_settled_day, commodity,
                          (net_margin - standing_charge_revenue + standing_charge_cost) / unit_revenue,
                          TARGET_MARGIN_GBP_PER_MWH * volume_mwh / unit_revenue)
+        return admitted
 
     def settled(self, last_settled_day: str, commodity: str, margin_rate: float,
                 priced_for: float | None = None) -> None:

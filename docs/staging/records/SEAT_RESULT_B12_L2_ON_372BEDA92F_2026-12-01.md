@@ -101,3 +101,13 @@ confound it.
 
 Reader: `/var/tmp/b12_l2_read.py` and `/var/tmp/b12_l2_table.py`, run from the repo root against
 the two run outputs named above.
+
+## Addendum, same day: the missing field is built
+
+The run now returns `term_margin_log`, one row per ended term with `term_ended`'s inputs
+(`net_margin`, `revenue`, `standing_charge_revenue`, `standing_charge_cost`, `volume_mwh`), the key
+(`billing_account`, `commodity`, `term_start`), `tariff_type` and whether writer 1 `admitted` it.
+`extract_report_data` carries it into the saved payload, absent (never empty) on an older run.
+Control: `tests/simulation/test_the_run_logs_writer_ones_inputs_per_ended_term.py`. No settled
+figure moves. The map row's unpark condition is now met in code. The grade still needs a book
+produced on a commit that carries the log; no book on disk does yet, so leg 1 stays **ungraded**.
