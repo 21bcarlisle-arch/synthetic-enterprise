@@ -83,6 +83,7 @@ from company.governance.decision_rights import (
     get_decision_log,
     log_decision_event,
 )
+from company.pricing.settlement_losses import energy_cost_per_metered_mwh
 from company.pricing.tariff_engine import CompanyTariffEngine, DailyPriceFeed
 from company.risk.hedge_policy import COMPANY_MIN_HEDGE_FLOOR
 from saas.tariff_pricing import TARGET_MARGIN_GBP_PER_MWH, price_fixed_tariff
@@ -214,6 +215,7 @@ def strike_fixed_unit_rate(
     term_start: str,
     published_policy_cost_per_mwh: float,
     published_network_cost_per_mwh: float,
+    commodity: str | None = None,
 ) -> FixedRateStrike:
     """Strike this term's unit rate from the company's own forward view.
 
@@ -249,9 +251,12 @@ def strike_fixed_unit_rate(
     if tariff_type == "flex":
         return FixedRateStrike(None, locked_policy, locked_network)
 
+    # Per METERED MWh: settlement grosses electricity up for losses (`settlement_losses`, off).
     return FixedRateStrike(
         price_fixed_tariff(
-            company_forward_price_gbp_per_mwh, eac_kwh, term_start,
+            energy_cost_per_metered_mwh(company_forward_price_gbp_per_mwh, commodity=commodity,
+                                        as_of=term_start),
+            eac_kwh, term_start,
             naked_fraction=NAKED_FRACTION,
             policy_cost_per_mwh=locked_policy,
             network_cost_per_mwh=locked_network,
@@ -271,6 +276,7 @@ def pre_margin_unit_rate(
     term_start: str,
     locked_policy_cost_gbp_per_mwh: float | None,
     locked_network_cost_gbp_per_mwh: float | None,
+    commodity: str | None = None,
 ) -> float | None:
     """The term's own rate BEFORE margin: forward + capital + the two locked costs, GBP/MWh.
 
@@ -283,7 +289,9 @@ def pre_margin_unit_rate(
             or locked_network_cost_gbp_per_mwh is None):
         return None
     return price_fixed_tariff(
-        company_forward_price_gbp_per_mwh, _ANY_EAC_KWH, term_start[:10],
+        energy_cost_per_metered_mwh(company_forward_price_gbp_per_mwh, commodity=commodity,
+                                    as_of=term_start),
+        _ANY_EAC_KWH, term_start[:10],
         naked_fraction=NAKED_FRACTION,
         policy_cost_per_mwh=locked_policy_cost_gbp_per_mwh,
         network_cost_per_mwh=locked_network_cost_gbp_per_mwh,
@@ -467,7 +475,7 @@ def quote_first_term(
             tariff_type=tariff_type,
             company_forward_price_gbp_per_mwh=fwd if ladder is None else ladder, eac_kwh=eac_kwh,
             term_start=term_start, published_policy_cost_per_mwh=published_policy_cost_per_mwh,
-            published_network_cost_per_mwh=published_network_cost_per_mwh,
+            published_network_cost_per_mwh=published_network_cost_per_mwh, commodity=commodity,
         ).unit_rate_gbp_per_mwh
         opex = first_term_operating_cost_per_mwh(segment, commodity, term_start)
         if rate is not None and opex is not None:
@@ -535,6 +543,7 @@ def quote_renewal(
         term_start=term_start_str,
         published_policy_cost_per_mwh=published_policy_cost_per_mwh,
         published_network_cost_per_mwh=published_network_cost_per_mwh,
+        commodity="electricity",
     )
     unit_rate = _strike.unit_rate_gbp_per_mwh
     locked_policy = _strike.locked_policy_cost_gbp_per_mwh
@@ -544,7 +553,8 @@ def quote_renewal(
         unit_rate = _apply_competitive_ceiling(
             unit_rate,
             segment=segment,
-            company_fwd=company_fwd,
+            company_fwd=energy_cost_per_metered_mwh(company_fwd, commodity="electricity",
+                                                    as_of=term_start_str),
             locked_policy=locked_policy,
             locked_network=locked_network,
             published_svt_gbp_per_mwh=published_svt_gbp_per_mwh,

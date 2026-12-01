@@ -77,6 +77,7 @@ def request_fixed_unit_rate(
     term_start: str,
     published_policy_cost_per_mwh: float,
     published_network_cost_per_mwh: float,
+    commodity: str | None = None,
 ) -> FixedRateStrike:
     """Ask the company what rate it strikes for this term, and what it locks.
 
@@ -98,6 +99,7 @@ def request_fixed_unit_rate(
         term_start=term_start,
         published_policy_cost_per_mwh=published_policy_cost_per_mwh,
         published_network_cost_per_mwh=published_network_cost_per_mwh,
+        commodity=commodity,
     )
 
 
@@ -106,6 +108,7 @@ def term_cost_floor(
     term_start: str,
     locked_policy_cost_per_mwh: float | None,
     locked_network_cost_per_mwh: float | None,
+    commodity: str | None = None,
 ) -> float | None:
     """The company's own cost floor for a term: forward + capital + the two locked costs.
 
@@ -116,7 +119,8 @@ def term_cost_floor(
     from company.pricing.renewal_desk import pre_margin_unit_rate
 
     return pre_margin_unit_rate(company_forward_per_mwh, term_start,
-                                locked_policy_cost_per_mwh, locked_network_cost_per_mwh)
+                                locked_policy_cost_per_mwh, locked_network_cost_per_mwh,
+                                commodity=commodity)
 
 
 def request_company_forward_estimate(

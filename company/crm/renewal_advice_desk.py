@@ -130,7 +130,8 @@ def term_contribution_per_year(
     month, the retention guard and the missed-retention log per year.
     """
     cost = pre_margin_unit_rate(company_forward_per_mwh, term_start,
-                                locked_policy_cost_per_mwh, locked_network_cost_per_mwh)
+                                locked_policy_cost_per_mwh, locked_network_cost_per_mwh,
+                                commodity=fuel)
     if cost is None:
         return None
     recovered = standing_charge_opex_per_year(fuel, term_start) if segment == "resi" else 0.0

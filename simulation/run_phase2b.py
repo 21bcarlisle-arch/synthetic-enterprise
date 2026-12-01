@@ -1068,6 +1068,7 @@ def strike_gas_fixed_term(
         term_start=term_start,
         published_policy_cost_per_mwh=gas_policy,
         published_network_cost_per_mwh=gas_network,
+        commodity="gas",
     )
     return {
         "acquisition_date": term_start,
@@ -1513,7 +1514,7 @@ def _price_match_inputs(term: dict, commodity: str, term_start_str: str,
         "published_best_deal_gap_share": published_best_deal_gap_share(term_start_str),
         "cost_floor": term_cost_floor(
             company_fwd, term_start_str, term.get("locked_policy_cost_gbp_per_mwh"),
-            term.get("locked_network_cost_gbp_per_mwh")),
+            term.get("locked_network_cost_gbp_per_mwh"), commodity=commodity),
     }
 
 

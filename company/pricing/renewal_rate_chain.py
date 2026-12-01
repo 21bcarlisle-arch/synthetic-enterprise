@@ -416,7 +416,7 @@ def decide_renewal_rate(
     # the value arm measures its margin from, so a discount and the arm stop at one cost.
     cost_floor = pre_margin_unit_rate(
         company_forward_per_mwh, term_start, locked_policy_cost_per_mwh,
-        locked_network_cost_per_mwh)
+        locked_network_cost_per_mwh, commodity=commodity)
     if cost_floor is not None:
         cost_floor += bad_debt_allowance
 

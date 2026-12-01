@@ -190,6 +190,40 @@ GCF uplift.
   the November 2025 update it applies the **GB-average** two-year GCF uplift to every region's loss
   multiplier.
 
+### 3c. What a supplier observes about losses, and what crosses our seam (amended 2026-12-01)
+
+A supplier meets losses twice: **before** it prices, as published factors, and **after** it supplies,
+as settled volume on its settlement invoices.
+
+| What | When the supplier knows it | Source | Through `company/interfaces/sim_interface.py`? |
+|---|---|---|---|
+| Line Loss Factors, per LLF class and settlement period | Ahead of the BSC year. Each DNO submits them, and they are published for settlement under BSC Section K and BSCP128 | Elexon (LLF publication), DNO statements | **No.** No LLF crosses. `company/market/llf_register.py` holds none and is reached by no caller |
+| Transmission Loss Factors, zonal since P350 | Ahead of the BSC year, per TLF zone and season | Elexon (P350) | **No** |
+| Transmission Loss Multiplier, per settlement period | Its TLF part is known ex ante. Its balancing adjustment is known only after the settlement period | Elexon settlement | **No** |
+| GSP Group Correction Factor | Ex post, per GSP group and half hour | Elexon settlement | **No** |
+| Settled volume against metered volume, i.e. the invoice grossed up for all of the above | Ex post, on each settlement run and its reconciliation runs | The supplier's settlement reports and invoices from Elexon's agents | **No.** `get_settlement_data` is a stub, and no settled-against-metered figure reaches the company. The world books `loss_cost_gbp` on its own records (`simulation/hedged_settlement.py`), and those never cross |
+| Ofgem's demand-weighted T&D multiplier per cap period (§3b) | When the cap period is announced, ahead of the period. From Nov 2025 it includes the GB-average two-year GCF | Ofgem, Annex 3 `3b Losses` | **Not at the seam.** It is in the regulation commons (`docs/domain_artefact_library/regulatory/ofgem_cap_loss_multipliers.json`), which every lane may read because it is published |
+
+**What the company can use, and why that is enough for pricing.** A fixed rate is struck before any
+of its settlement exists, so a supplier pricing a term uses the ex-ante factors, whatever its
+invoices later say. The company therefore reads Ofgem's published multiplier in force on the term
+start (`company/pricing/settlement_losses.py`). This is the published summary of the LLFs and TLFs a
+supplier would load itself. It is not the world's reading: the world settles every half hour on that
+half hour's own cap period, while the company holds the term-start column flat.
+
+**GAP, named:**
+1. **No settlement-invoice observable at the seam.** A real supplier learns its realised uplift, GCF
+   included, from its settlement reports and corrects its pricing from them. The company has no
+   such feedback, so a wrong ex-ante reading could never be discovered. The faithful build is a
+   settled-against-metered volume per month at the seam. It is not built.
+2. **Which settlement report flows carry the grossed-up volumes**, by name and flow number, is not
+   established on this page.
+3. **Non-domestic losses.** The table is the cap's domestic benchmark. The company applies it to
+   every electricity term because nothing better is published here. The world charges none to a
+   non-domestic supply (`_loss_multiplier`). The disagreement is counted in the pre-registration
+   (`docs/staging/records/SEAT_PREREG_THE_COMPANY_PRICES_ELECTRICITY_LOSSES_2026-12-01.md`).
+4. **Address to GSP group.** As §5: the company prices on the GB median, not the household's region.
+
 ## 4. What our code does, read 2026-10-25
 
 | Where | What it does | Against this page |
@@ -204,6 +238,12 @@ GCF uplift.
 (this section's §3b table, from the workbook, 14 regions × 32 cap periods). It is built **off**, pre-registered in
 `docs/staging/records/SEAT_PREREG_THE_WORLD_SETTLES_ELECTRICITY_LOSSES_2026-11-24.md`. The row above stays true of
 every book until the switch is taken. The company still prices no losses.
+
+*Update 2026-12-01.* The company now has a reading of losses, built **off**:
+`COMPANY_PRICES_SETTLEMENT_LOSSES` in `company/pricing/settlement_losses.py`. It is applied to the
+forward inside `strike_fixed_unit_rate` and `pre_margin_unit_rate`, so the fixed strike, writer 1's
+floor, the save's floor and the advice desk's margin move together. Its source and its limits are in
+§3c. Until the switch is taken, the company still prices no losses.
 
 **The finding this produces, and its direction.** Losses are not a regional subtlety. They are a
 **national ~9–12% uplift on the energy line**, and the world omits all of it. It is published in the
