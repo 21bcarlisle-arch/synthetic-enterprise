@@ -11764,6 +11764,11 @@ def _process(marker_path_str):
         marker.rename(DONE_DIR / marker.name)
         _record_archived_marker(DONE_DIR / marker.name)
         log("Moved {} to done/".format(marker.name))
+        # A RE-DRIVEN MARKER STILL SAYS IT DID NOT LAND until this counter-tag says otherwise, in
+        # the same commit -- else the frontier skips a run that is on origin (19 Oct, 2a195224b).
+        from background import staging_archive_policy as _sap
+        if _sap.mark_reattempt(DONE_DIR / marker.name):
+            log("{} carried a did-not-land tag; counter-tagged as re-attempted".format(marker.name))
     except FileNotFoundError:
         if (DONE_DIR / marker.name).exists():
             # Recorded even on the concurrent-processing branch: the marker IS in done/ and

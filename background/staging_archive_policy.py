@@ -419,9 +419,48 @@ def publish_did_not_land(path: Path) -> bool:
     (2026-08-03), which supersession exists to prevent, and it is a worse failure than
     the one being repaired here. An unreadable file reads the same way, for the same
     reason: only an explicit statement moves the frontier.
+
+    THE LAST OUTCOME STATED IS THE ONE THAT HOLDS (2026-12-01). A marker refused once and
+    later re-driven kept its did-not-land tag through a landed publish (2a195224b, 19 Oct), so
+    the frontier skipped a run that was on origin. `publish_reattempt_note` is the counter-tag
+    the publisher writes BEFORE the re-attempt's commit; if that publish fails too, a fresh
+    did-not-land tag lands after it and wins again. Absence of any tag still reads published.
     """
     try:
-        return PUBLISH_DID_NOT_LAND_TAG in Path(path).read_text(errors="replace")
+        text = Path(path).read_text(errors="replace")
+    except OSError:
+        return False
+    return text.rfind(PUBLISH_DID_NOT_LAND_TAG) > text.rfind(PUBLISH_REATTEMPTED_TAG)
+
+
+#: Written into an archived marker that ALREADY says its publish did not land, at the moment a
+#: new publish of it is about to commit -- so the tag is in the very commit that lands it.
+PUBLISH_REATTEMPTED_TAG = "<!-- publish-outcome: re-attempted"
+
+
+def publish_reattempt_note(when: str | None = None) -> str:
+    """The bytes for the counter-tag. Avoids every `RECORD_MARKERS` string, as the note above does."""
+    stamp = when or datetime.now(timezone.utc).isoformat()
+    return (
+        "\n\n## Publish outcome: re-attempted\n\n"
+        f"{PUBLISH_REATTEMPTED_TAG} at={stamp} -->\n\n"
+        "A publish of this run was re-attempted after the refusal above, with this file in its "
+        "commit. If that publish fails too, a newer did-not-land note follows this one.\n"
+    )
+
+
+def mark_reattempt(path: Path) -> bool:
+    """Append the counter-tag when, and only when, `path` currently reads did-not-land.
+
+    A crash between this write and the commit leaves the tag last, which reads as published --
+    the same side every pre-tag marker already sits on (see `publish_did_not_land`). Never raises.
+    """
+    try:
+        if not publish_did_not_land(path):
+            return False
+        with open(path, "a") as fh:
+            fh.write(publish_reattempt_note())
+        return True
     except OSError:
         return False
 

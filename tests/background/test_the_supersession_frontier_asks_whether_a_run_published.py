@@ -237,3 +237,44 @@ def test_the_note_cannot_pin_the_marker_into_the_record_partition():
     assert staging_archive_policy.classify(FRONTIER, BODY + note) == staging_archive_policy.EXHAUST
     offenders = [m for m in staging_archive_policy.RECORD_MARKERS if m in note]
     assert offenders == [], f"the note carries record markers {offenders}"
+
+
+def test_a_re_driven_publish_reads_as_landed_until_it_is_refused_again():
+    """THE DEFECT (19 Oct, 2a195224b): a marker refused once and re-driven to a landed publish
+    kept its did-not-land tag, so the frontier skipped a run that was on origin.
+
+    THE PARTITION, one marker, three states, asserted together so neither a reader that never
+    honours the counter-tag nor one that always does can pass: refused -> steps back;
+    re-attempted -> IS the frontier; refused again after the re-attempt -> steps back again.
+    And the counter-tag must be refusable: a marker that never said did-not-land gets none.
+
+    MUTATION 1: revert `publish_did_not_land` to `TAG in text` and the second state fails.
+    MUTATION 2: make it read only the counter-tag's presence and the third state fails.
+    MUTATION 3: make `mark_reattempt` write unconditionally and the clean-marker leg fails.
+    MUTATION 4: drop the publisher's call and the last leg fails -- it reads the archive step's
+    source, because driving `_process` to that line needs a full scoped gate; the state legs
+    above are what prove the call does the right thing once made.
+    """
+    done = prc.DONE_DIR
+    _archive(background_worker.STAGING_DIR, OLDER_PUBLISHED)
+    clean = _archive(background_worker.STAGING_DIR, FRONTIER)
+    assert not staging_archive_policy.mark_reattempt(clean), \
+        "a marker that never said its publish failed takes no counter-tag"
+
+    _stamp_as_failed(FRONTIER)
+    assert background_worker._newest_published_stamp(done) == "20260923T221011Z"
+
+    assert staging_archive_policy.mark_reattempt(clean), "the counter-tag must be writable"
+    assert background_worker._newest_published_stamp(done) == "20260924T064310Z", \
+        "a re-attempt committed with its marker is the frontier, whatever an older refusal said"
+
+    _stamp_as_failed(FRONTIER, prc.COMMIT_REFUSED)
+    assert background_worker._newest_published_stamp(done) == "20260923T221011Z", \
+        "a re-attempt that was itself refused is not a publication"
+
+    note = staging_archive_policy.publish_reattempt_note(when="2026-12-01T00:00Z")
+    assert staging_archive_policy.classify(FRONTIER, BODY + note) == staging_archive_policy.EXHAUST
+
+    import inspect
+    assert "mark_reattempt(DONE_DIR / marker.name)" in inspect.getsource(prc._process), \
+        "the publisher's archive step must counter-tag a re-driven marker before its commit"
