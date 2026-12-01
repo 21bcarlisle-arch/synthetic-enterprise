@@ -3171,38 +3171,38 @@
   "W1_14_weather_cells_for_household_heat_load": {
     "baseline": "none: the company holds no belief to grade",
     "components": {
-      "book_producing_commit": "8a300fa561",
+      "book_producing_commit": "3e91a1c323",
       "year_specific_share_of_true_shape": {
         "electricity": {
           "ci95": [
-            0.0019,
-            0.0025
+            0.0033,
+            0.0039
           ],
-          "mean_abs_share_deviation": 0.00215,
-          "n_account_months": 20388,
-          "n_accounts": 370
+          "mean_abs_share_deviation": 0.0036,
+          "n_account_months": 13788,
+          "n_accounts": 258
         },
         "gas": {
           "ci95": [
-            0.0069,
-            0.0074
+            0.0074,
+            0.0079
           ],
-          "mean_abs_share_deviation": 0.00715,
-          "n_account_months": 16224,
-          "n_accounts": 299
+          "mean_abs_share_deviation": 0.00764,
+          "n_account_months": 10620,
+          "n_accounts": 205
         }
       }
     },
     "g0": null,
     "gap": null,
-    "measured_at": "2026-11-18T23:24:22.605913+00:00",
+    "measured_at": "2026-12-01T15:30:28.101971+00:00",
     "metric": "prediction",
     "normalisation": "",
     "normalisation_reason": "",
     "note": "UNDEFINED, not unmeasured: the company's unread-month estimate is seasonal normal and 'holds no weather feed for billing' (company/billing/unread_month_estimate.py), so there is no weather belief to set against the cell's weather and any ratio would be 1.0 by construction. Measured instead: the year-specific part of the true shape, the error a weather-blind estimate cannot avoid. Closes when the company carries a weather-corrected estimate (a capability), then graded here.",
     "raw_gap": null,
     "raw_gap_is": "",
-    "run_git_commit": "a3926c1863abdf478ef4b2bf2275b16c9d46a031",
+    "run_git_commit": "38a06c0efda253dc7c43991123c7cec34fa6353f",
     "twin_atom_id": "D48_billing_accuracy_the_company_measures_what_it_billed_against_what_was_used"
   },
   "W1_5_premise_demand_shape": {
@@ -4238,108 +4238,108 @@
     "twin_atom_id": "C_cohort_discovery"
   },
   "W2_30_per_household_half_hourly_electricity_and_seasonal_gas_shape": {
-    "baseline": "no-skill = each month's share of the account-year by days (flat pro-rata, the estimator's own named control); MAE_noskill=0.02576 of annual use per month",
+    "baseline": "no-skill = each month's share of the account-year by days (flat pro-rata, the estimator's own named control); MAE_noskill=0.02461 of annual use per month",
     "components": {
       "annual_billed_vs_metered": {
         "2016|electricity": {
-          "billed_kwh": 747902.2,
-          "billed_over_metered_pct": 2.66,
-          "metered_kwh": 728547.8
+          "billed_kwh": 524700.5,
+          "billed_over_metered_pct": 2.4,
+          "metered_kwh": 512403.6
         },
         "2016|gas": {
-          "billed_kwh": 1559207.6,
-          "billed_over_metered_pct": -5.11,
-          "metered_kwh": 1643229.6
+          "billed_kwh": 1051383.2,
+          "billed_over_metered_pct": 2.3,
+          "metered_kwh": 1027719.6
         },
         "2017|electricity": {
-          "billed_kwh": 1344918.1,
-          "billed_over_metered_pct": 0.76,
-          "metered_kwh": 1334743.3
+          "billed_kwh": 923772.9,
+          "billed_over_metered_pct": 3.08,
+          "metered_kwh": 896143.2
         },
         "2017|gas": {
-          "billed_kwh": 3086411.1,
-          "billed_over_metered_pct": -0.02,
-          "metered_kwh": 3087017.3
+          "billed_kwh": 1982034.1,
+          "billed_over_metered_pct": 3.76,
+          "metered_kwh": 1910127.9
         },
         "2018|electricity": {
-          "billed_kwh": 1129932.0,
-          "billed_over_metered_pct": -1.39,
-          "metered_kwh": 1145808.1
+          "billed_kwh": 783426.7,
+          "billed_over_metered_pct": -1.38,
+          "metered_kwh": 794416.4
         },
         "2018|gas": {
-          "billed_kwh": 2624538.0,
-          "billed_over_metered_pct": -1.27,
-          "metered_kwh": 2658196.1
+          "billed_kwh": 1636807.0,
+          "billed_over_metered_pct": -0.71,
+          "metered_kwh": 1648502.2
         },
         "2019|electricity": {
-          "billed_kwh": 987471.0,
-          "billed_over_metered_pct": 0.22,
-          "metered_kwh": 985341.3
+          "billed_kwh": 687345.6,
+          "billed_over_metered_pct": -0.13,
+          "metered_kwh": 688225.3
         },
         "2019|gas": {
-          "billed_kwh": 2275073.1,
-          "billed_over_metered_pct": 0.17,
-          "metered_kwh": 2271189.7
+          "billed_kwh": 1427494.7,
+          "billed_over_metered_pct": 1.22,
+          "metered_kwh": 1410270.9
         },
         "2020|electricity": {
-          "billed_kwh": 893642.4,
-          "billed_over_metered_pct": 0.19,
-          "metered_kwh": 891986.3
+          "billed_kwh": 638659.4,
+          "billed_over_metered_pct": 0.87,
+          "metered_kwh": 633169.4
         },
         "2020|gas": {
-          "billed_kwh": 1952770.4,
-          "billed_over_metered_pct": 1.61,
-          "metered_kwh": 1921739.5
+          "billed_kwh": 1329674.3,
+          "billed_over_metered_pct": 2.29,
+          "metered_kwh": 1299859.5
         },
         "2021|electricity": {
-          "billed_kwh": 835619.4,
-          "billed_over_metered_pct": -0.47,
-          "metered_kwh": 839551.3
+          "billed_kwh": 637547.4,
+          "billed_over_metered_pct": -1.59,
+          "metered_kwh": 647835.4
         },
         "2021|gas": {
-          "billed_kwh": 1828239.4,
-          "billed_over_metered_pct": -0.53,
-          "metered_kwh": 1837944.7
+          "billed_kwh": 1344872.0,
+          "billed_over_metered_pct": 0.19,
+          "metered_kwh": 1342381.7
         },
         "2022|electricity": {
-          "billed_kwh": 823809.3,
-          "billed_over_metered_pct": 2.09,
-          "metered_kwh": 806970.0
+          "billed_kwh": 627824.8,
+          "billed_over_metered_pct": 3.16,
+          "metered_kwh": 608603.3
         },
         "2022|gas": {
-          "billed_kwh": 1752984.8,
-          "billed_over_metered_pct": 3.16,
-          "metered_kwh": 1699232.9
+          "billed_kwh": 1291040.8,
+          "billed_over_metered_pct": 4.28,
+          "metered_kwh": 1238053.8
         },
         "2023|electricity": {
-          "billed_kwh": 827022.3,
-          "billed_over_metered_pct": 0.78,
-          "metered_kwh": 820608.8
+          "billed_kwh": 646901.1,
+          "billed_over_metered_pct": 1.17,
+          "metered_kwh": 639441.0
         },
         "2023|gas": {
-          "billed_kwh": 1795300.2,
-          "billed_over_metered_pct": 1.12,
-          "metered_kwh": 1775357.4
+          "billed_kwh": 1343422.2,
+          "billed_over_metered_pct": 1.92,
+          "metered_kwh": 1318096.4
         },
         "2024|electricity": {
-          "billed_kwh": 845689.6,
-          "billed_over_metered_pct": -0.04,
-          "metered_kwh": 846064.8
+          "billed_kwh": 752377.7,
+          "billed_over_metered_pct": 0.51,
+          "metered_kwh": 748557.0
         },
         "2024|gas": {
-          "billed_kwh": 1820224.9,
-          "billed_over_metered_pct": 0.6,
-          "metered_kwh": 1809422.1
+          "billed_kwh": 1517088.6,
+          "billed_over_metered_pct": 0.83,
+          "metered_kwh": 1504547.5
         },
         "2025|electricity": {
-          "billed_kwh": 401972.5,
-          "billed_over_metered_pct": -3.32,
-          "metered_kwh": 415775.6
+          "billed_kwh": 377403.6,
+          "billed_over_metered_pct": 0.85,
+          "metered_kwh": 374226.0
         },
         "2025|gas": {
-          "billed_kwh": 1015623.7,
-          "billed_over_metered_pct": -1.18,
-          "metered_kwh": 1027757.1
+          "billed_kwh": 961373.8,
+          "billed_over_metered_pct": -0.93,
+          "metered_kwh": 970378.8
         }
       },
       "billed_minus_metered_by_read_type": {
@@ -4354,8 +4354,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 8205,
-          "n_accounts": 859
+          "n_account_months": 5348,
+          "n_accounts": 624
         },
         "actual|electricity": {
           "mean_abs_ci95": [
@@ -4368,8 +4368,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 4495,
-          "n_accounts": 474
+          "n_account_months": 2968,
+          "n_accounts": 349
         },
         "actual|electricity|summer": {
           "mean_abs_ci95": [
@@ -4382,8 +4382,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 2620,
-          "n_accounts": 448
+          "n_account_months": 1717,
+          "n_accounts": 318
         },
         "actual|electricity|winter": {
           "mean_abs_ci95": [
@@ -4396,8 +4396,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 1875,
-          "n_accounts": 421
+          "n_account_months": 1251,
+          "n_accounts": 301
         },
         "actual|gas": {
           "mean_abs_ci95": [
@@ -4410,8 +4410,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 3710,
-          "n_accounts": 385
+          "n_account_months": 2380,
+          "n_accounts": 275
         },
         "actual|gas|summer": {
           "mean_abs_ci95": [
@@ -4424,8 +4424,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 2154,
-          "n_accounts": 370
+          "n_account_months": 1372,
+          "n_accounts": 260
         },
         "actual|gas|winter": {
           "mean_abs_ci95": [
@@ -4438,106 +4438,106 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 1556,
-          "n_accounts": 348
+          "n_account_months": 1008,
+          "n_accounts": 236
         },
         "estimated": {
           "mean_abs_ci95": [
-            85.3385,
-            101.325
+            90.7492,
+            112.1353
           ],
-          "mean_abs_kwh": 93.41,
+          "mean_abs_kwh": 100.56,
           "mean_signed_ci95": [
-            -2.201,
-            2.5279
+            10.0193,
+            15.6339
           ],
-          "mean_signed_kwh": 0.06,
-          "n_account_months": 32538,
-          "n_accounts": 1026
+          "mean_signed_kwh": 12.56,
+          "n_account_months": 21674,
+          "n_accounts": 769
         },
         "estimated|electricity": {
           "mean_abs_ci95": [
-            39.4489,
-            62.4662
+            45.6353,
+            80.85
           ],
-          "mean_abs_kwh": 50.51,
+          "mean_abs_kwh": 60.71,
           "mean_signed_ci95": [
-            -1.0333,
-            4.1817
+            1.8011,
+            8.7754
           ],
-          "mean_signed_kwh": 1.25,
-          "n_account_months": 18014,
-          "n_accounts": 565
+          "mean_signed_kwh": 4.75,
+          "n_account_months": 11982,
+          "n_accounts": 430
         },
         "estimated|electricity|summer": {
           "mean_abs_ci95": [
-            34.5641,
-            55.5862
+            39.6281,
+            69.5017
           ],
-          "mean_abs_kwh": 44.49,
+          "mean_abs_kwh": 52.68,
           "mean_signed_ci95": [
-            12.6018,
-            32.4595
+            -5.1485,
+            24.4264
           ],
-          "mean_signed_kwh": 22.19,
-          "n_account_months": 10490,
-          "n_accounts": 542
+          "mean_signed_kwh": 8.39,
+          "n_account_months": 6997,
+          "n_accounts": 414
         },
         "estimated|electricity|winter": {
           "mean_abs_ci95": [
-            45.7251,
-            72.8583
+            53.5604,
+            93.8005
           ],
-          "mean_abs_kwh": 58.92,
+          "mean_abs_kwh": 71.97,
           "mean_signed_ci95": [
-            -42.9051,
-            -13.3562
+            -23.785,
+            17.7279
           ],
-          "mean_signed_kwh": -27.94,
-          "n_account_months": 7524,
-          "n_accounts": 519
+          "mean_signed_kwh": -0.35,
+          "n_account_months": 4985,
+          "n_accounts": 390
         },
         "estimated|gas": {
           "mean_abs_ci95": [
-            140.1392,
-            152.8036
+            142.1576,
+            157.8625
           ],
-          "mean_abs_kwh": 146.62,
+          "mean_abs_kwh": 149.83,
           "mean_signed_ci95": [
-            -5.5951,
-            2.4302
+            18.035,
+            26.909
           ],
-          "mean_signed_kwh": -1.43,
-          "n_account_months": 14524,
-          "n_accounts": 461
+          "mean_signed_kwh": 22.21,
+          "n_account_months": 9692,
+          "n_accounts": 339
         },
         "estimated|gas|summer": {
           "mean_abs_ci95": [
-            108.599,
-            118.8218
+            107.2806,
+            120.8109
           ],
-          "mean_abs_kwh": 113.48,
+          "mean_abs_kwh": 113.83,
           "mean_signed_ci95": [
-            -88.8644,
-            -77.3186
+            -46.0324,
+            -30.2008
           ],
-          "mean_signed_kwh": -83.11,
-          "n_account_months": 8456,
-          "n_accounts": 445
+          "mean_signed_kwh": -38.03,
+          "n_account_months": 5657,
+          "n_accounts": 329
         },
         "estimated|gas|winter": {
           "mean_abs_ci95": [
-            184.369,
-            202.0028
+            190.0024,
+            211.9421
           ],
-          "mean_abs_kwh": 192.8,
+          "mean_abs_kwh": 200.29,
           "mean_signed_ci95": [
-            102.006,
-            123.0891
+            93.2374,
+            119.4389
           ],
-          "mean_signed_kwh": 112.41,
-          "n_account_months": 6068,
-          "n_accounts": 431
+          "mean_signed_kwh": 106.66,
+          "n_account_months": 4035,
+          "n_accounts": 319
         },
         "prepayment_actual": {
           "mean_abs_ci95": [
@@ -4550,8 +4550,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 2166,
-          "n_accounts": 163
+          "n_account_months": 2302,
+          "n_accounts": 137
         },
         "prepayment_actual|electricity": {
           "mean_abs_ci95": [
@@ -4564,8 +4564,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 1205,
-          "n_accounts": 91
+          "n_account_months": 1292,
+          "n_accounts": 77
         },
         "prepayment_actual|electricity|summer": {
           "mean_abs_ci95": [
@@ -4578,8 +4578,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 689,
-          "n_accounts": 82
+          "n_account_months": 761,
+          "n_accounts": 74
         },
         "prepayment_actual|electricity|winter": {
           "mean_abs_ci95": [
@@ -4592,8 +4592,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 516,
-          "n_accounts": 86
+          "n_account_months": 531,
+          "n_accounts": 70
         },
         "prepayment_actual|gas": {
           "mean_abs_ci95": [
@@ -4606,8 +4606,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 961,
-          "n_accounts": 72
+          "n_account_months": 1010,
+          "n_accounts": 60
         },
         "prepayment_actual|gas|summer": {
           "mean_abs_ci95": [
@@ -4620,8 +4620,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 537,
-          "n_accounts": 67
+          "n_account_months": 588,
+          "n_accounts": 58
         },
         "prepayment_actual|gas|winter": {
           "mean_abs_ci95": [
@@ -4634,8 +4634,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 424,
-          "n_accounts": 66
+          "n_account_months": 422,
+          "n_accounts": 52
         },
         "prepayment_estimated": {
           "mean_abs_ci95": [
@@ -4648,8 +4648,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 4361,
-          "n_accounts": 149
+          "n_account_months": 2820,
+          "n_accounts": 104
         },
         "prepayment_estimated|electricity": {
           "mean_abs_ci95": [
@@ -4662,8 +4662,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 2438,
-          "n_accounts": 84
+          "n_account_months": 1642,
+          "n_accounts": 57
         },
         "prepayment_estimated|electricity|summer": {
           "mean_abs_ci95": [
@@ -4676,8 +4676,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 1418,
-          "n_accounts": 80
+          "n_account_months": 956,
+          "n_accounts": 50
         },
         "prepayment_estimated|electricity|winter": {
           "mean_abs_ci95": [
@@ -4690,8 +4690,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 1020,
-          "n_accounts": 76
+          "n_account_months": 686,
+          "n_accounts": 52
         },
         "prepayment_estimated|gas": {
           "mean_abs_ci95": [
@@ -4704,8 +4704,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 1923,
-          "n_accounts": 65
+          "n_account_months": 1178,
+          "n_accounts": 47
         },
         "prepayment_estimated|gas|summer": {
           "mean_abs_ci95": [
@@ -4718,8 +4718,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 1135,
-          "n_accounts": 59
+          "n_account_months": 690,
+          "n_accounts": 42
         },
         "prepayment_estimated|gas|winter": {
           "mean_abs_ci95": [
@@ -4732,8 +4732,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 788,
-          "n_accounts": 56
+          "n_account_months": 488,
+          "n_accounts": 40
         },
         "smart": {
           "mean_abs_ci95": [
@@ -4746,8 +4746,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 6325,
-          "n_accounts": 221
+          "n_account_months": 5861,
+          "n_accounts": 231
         },
         "smart|electricity": {
           "mean_abs_ci95": [
@@ -4760,8 +4760,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 3628,
-          "n_accounts": 120
+          "n_account_months": 3536,
+          "n_accounts": 134
         },
         "smart|electricity|summer": {
           "mean_abs_ci95": [
@@ -4774,8 +4774,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 2100,
-          "n_accounts": 118
+          "n_account_months": 2049,
+          "n_accounts": 132
         },
         "smart|electricity|winter": {
           "mean_abs_ci95": [
@@ -4788,8 +4788,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 1528,
-          "n_accounts": 109
+          "n_account_months": 1487,
+          "n_accounts": 122
         },
         "smart|gas": {
           "mean_abs_ci95": [
@@ -4802,8 +4802,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 2697,
-          "n_accounts": 101
+          "n_account_months": 2325,
+          "n_accounts": 97
         },
         "smart|gas|summer": {
           "mean_abs_ci95": [
@@ -4816,8 +4816,8 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 1559,
-          "n_accounts": 99
+          "n_account_months": 1344,
+          "n_accounts": 96
         },
         "smart|gas|winter": {
           "mean_abs_ci95": [
@@ -4830,149 +4830,149 @@
             0.0
           ],
           "mean_signed_kwh": 0.0,
-          "n_account_months": 1138,
-          "n_accounts": 92
+          "n_account_months": 981,
+          "n_accounts": 88
         }
       },
-      "book_producing_commit": "8a300fa561",
+      "book_producing_commit": "3e91a1c323",
       "by_fuel": {
         "electricity": {
-          "belief_minus_truth_share_summer": 0.00053,
+          "belief_minus_truth_share_summer": -0.00346,
           "belief_minus_truth_share_summer_ci95": [
-            -0.0004,
-            0.0015
+            -0.0047,
+            -0.0021
           ],
-          "belief_minus_truth_share_winter": -0.00074,
+          "belief_minus_truth_share_winter": 0.00485,
           "belief_minus_truth_share_winter_ci95": [
-            -0.002,
-            0.0005
+            0.0029,
+            0.0065
           ],
-          "gap": 0.5139,
+          "gap": 1.0775,
           "gap_ci95": [
-            0.4794,
-            0.5491
+            0.9741,
+            1.2028
           ],
-          "mae_belief_share": 0.00732,
-          "mae_flat_share": 0.01425,
-          "n_account_months": 21900,
-          "n_account_years": 1825,
-          "n_accounts": 496
+          "mae_belief_share": 0.01111,
+          "mae_flat_share": 0.01031,
+          "n_account_months": 14988,
+          "n_account_years": 1249,
+          "n_accounts": 358
         },
         "gas": {
-          "belief_minus_truth_share_summer": -0.00863,
+          "belief_minus_truth_share_summer": -0.00618,
           "belief_minus_truth_share_summer_ci95": [
-            -0.0091,
-            -0.0082
+            -0.0072,
+            -0.0053
           ],
-          "belief_minus_truth_share_winter": 0.01208,
+          "belief_minus_truth_share_winter": 0.00865,
           "belief_minus_truth_share_winter_ci95": [
-            0.0115,
-            0.0127
+            0.0073,
+            0.01
           ],
-          "gap": 0.3288,
+          "gap": 0.3101,
           "gap_ci95": [
-            0.3197,
-            0.3391
+            0.2892,
+            0.3345
           ],
-          "mae_belief_share": 0.01322,
-          "mae_flat_share": 0.04021,
-          "n_account_months": 17436,
-          "n_account_years": 1453,
-          "n_accounts": 400
+          "mae_belief_share": 0.01341,
+          "mae_flat_share": 0.04325,
+          "n_account_months": 11496,
+          "n_account_years": 958,
+          "n_accounts": 278
         }
       },
       "definition": "per account-year with twelve monthly bills: truth = each month's share of the year's metered use (grader side); belief = the published monthly share the company estimates unread months on (PC1/EUC01B proxy; PC2 registers summed for Economy 7); gap = sum|belief-truth| / sum|flat-truth|. Shares, so the estimator's level error is excluded.",
       "pooled": {
-        "belief_minus_truth_share_summer": -0.00353,
+        "belief_minus_truth_share_summer": -0.00464,
         "belief_minus_truth_share_summer_ci95": [
-          -0.0042,
-          -0.0028
+          -0.0055,
+          -0.0037
         ],
-        "belief_minus_truth_share_winter": 0.00494,
+        "belief_minus_truth_share_winter": 0.0065,
         "belief_minus_truth_share_winter_ci95": [
-          0.004,
-          0.0059
+          0.0053,
+          0.0076
         ],
-        "gap": 0.3858,
+        "gap": 0.4921,
         "gap_ci95": [
-          0.3712,
-          0.4007
+          0.4597,
+          0.53
         ],
-        "mae_belief_share": 0.00994,
-        "mae_flat_share": 0.02576,
-        "n_account_months": 39336,
-        "n_account_years": 3278,
-        "n_accounts": 896
+        "mae_belief_share": 0.01211,
+        "mae_flat_share": 0.02461,
+        "n_account_months": 26484,
+        "n_account_years": 2207,
+        "n_accounts": 636
       },
       "reads_with_it": "the truth share includes each year's weather, so this grades the company's seasonal-normal shape against the shape the world produced in that year, not against a weather-normal truth"
     },
-    "g0": 0.02576,
-    "gap": 0.38586956521739124,
-    "measured_at": "2026-11-18T23:24:22.605913+00:00",
+    "g0": 0.02461,
+    "gap": 0.4920763917106867,
+    "measured_at": "2026-12-01T15:30:28.101971+00:00",
     "metric": "prediction",
     "normalisation": "divisor",
     "normalisation_reason": "",
     "note": "how far the company's seasonal shape for an unread month sits from the household's metered year, against a supplier that spreads by days. Billing gaps sit only on estimated bills: actual, smart and prepayment reads bill what was metered.",
-    "raw_gap": 0.00994,
+    "raw_gap": 0.01211,
     "raw_gap_is": "the numerator of gap = raw_gap / g0",
-    "run_git_commit": "a3926c1863abdf478ef4b2bf2275b16c9d46a031",
+    "run_git_commit": "38a06c0efda253dc7c43991123c7cec34fa6353f",
     "twin_atom_id": "D48_billing_accuracy_the_company_measures_what_it_billed_against_what_was_used"
   },
   "W2_36_unbilled_energy_arises_the_way_it_does_in_reality": {
-    "baseline": "no-skill = every account assigned the book's mean billed-minus-used share per estimated kWh on read-closed runs (s=0.000379, from the company's own true-ups and estimated bills, never the graded truth) times its estimated kWh; MAE_noskill=455.26 kWh",
+    "baseline": "no-skill = every account assigned the book's mean billed-minus-used share per estimated kWh on read-closed runs (s=0.021550, from the company's own true-ups and estimated bills, never the graded truth) times its estimated kWh; MAE_noskill=372.74 kWh",
     "components": {
-      "book_producing_commit": "6af7fd0bfd",
+      "book_producing_commit": "3e91a1c323",
       "by_fuel": {
         "electricity": {
-          "gap": 0.4074,
+          "gap": 0.5055,
           "gap_ci95": [
-            0.2683,
-            0.5384
+            0.3596,
+            0.6439
           ],
-          "mae_company_kwh": 76.95,
-          "mae_noskill_kwh": 188.9,
-          "n_accounts": 722
+          "mae_company_kwh": 115.68,
+          "mae_noskill_kwh": 228.84,
+          "n_accounts": 578
         },
         "gas": {
-          "gap": 0.2546,
+          "gap": 0.3864,
           "gap_ci95": [
-            0.2158,
-            0.2961
+            0.3145,
+            0.471
           ],
-          "mae_company_kwh": 199.74,
-          "mae_noskill_kwh": 784.56,
-          "n_accounts": 584
+          "mae_company_kwh": 215.14,
+          "mae_noskill_kwh": 556.75,
+          "n_accounts": 452
         }
       },
-      "closed_on_estimated_final_kwh": 1225526.2,
+      "closed_on_estimated_final_kwh": 1089536.5,
       "definition": "per account, billed-minus-used kWh over its whole book: truth = billed kWh less the world's true use over the same periods; belief = the company's -true_up_kwh (billing_accuracy.account_billing_accuracy). Gap = MAE(belief) / MAE(no-skill), in kWh, accounts unweighted.",
       "gap_ci95": [
-        0.2425,
-        0.3423
+        0.3508,
+        0.5081
       ],
       "kinds_not_seen": "K4 meter faults and K7 theft: actual-read bills equal true use on this book, so their energy never reaches the truth this reads",
       "kinds_seen": "K2 residual: open estimate runs and runs closed on an estimated final",
-      "mae_company_kwh": 131.86,
-      "mae_company_share_of_use": 0.00603,
-      "mae_noskill_kwh": 455.26,
-      "mae_noskill_share_of_use": 0.02083,
-      "n_accounts": 1306,
-      "n_accounts_with_estimated_bills": 1026,
-      "n_accounts_with_residual": 729,
-      "noskill_share_per_estimated_kwh": 0.000379,
-      "open_estimated_kwh": 492603.6,
+      "mae_company_kwh": 159.33,
+      "mae_company_share_of_use": 0.00812,
+      "mae_noskill_kwh": 372.74,
+      "mae_noskill_share_of_use": 0.01899,
+      "n_accounts": 1030,
+      "n_accounts_with_estimated_bills": 769,
+      "n_accounts_with_residual": 566,
+      "noskill_share_per_estimated_kwh": 0.02155,
+      "open_estimated_kwh": 435609.0,
       "unit": "kWh per account (the ratio is dimensionless)"
     },
-    "g0": 455.2578480885086,
-    "gap": 0.28963278962755495,
-    "measured_at": "2026-11-19T14:07:25.482807+00:00",
+    "g0": 372.73665871400505,
+    "gap": 0.4274485326741351,
+    "measured_at": "2026-12-01T15:30:25.142346+00:00",
     "metric": "prediction",
     "normalisation": "divisor",
     "normalisation_reason": "",
     "note": "how wrong the supplier is about its own billing: its read-measured billed-minus-used per account against the world's, normalised to a book-mean-share supplier. The whole residual is energy billed on estimates no actual read has yet corrected.",
-    "raw_gap": 131.85760054171237,
+    "raw_gap": 159.32573784116133,
     "raw_gap_is": "the numerator of gap = raw_gap / g0",
-    "run_git_commit": "0ddafc418b0136d6263b6fd6b41223435f9182dd",
+    "run_git_commit": "38a06c0efda253dc7c43991123c7cec34fa6353f",
     "twin_atom_id": "D48_billing_accuracy_the_company_measures_what_it_billed_against_what_was_used"
   },
   "W2_4_household_budget": {
@@ -5152,6 +5152,30 @@
     "raw_gap": 0.023,
     "run_git_commit": "15125f388f4ba8e36669cb26b88949e5e97da13e",
     "twin_atom_id": "C11_segment_debt_policy"
+  },
+  "WORLD_contact_propensity_response": {
+    "baseline": "no-skill = predict the climatological mean truth (0.170); MAE_noskill=0.1188",
+    "components": {
+      "bias_model": 0.003968,
+      "mae_model": 0.039088,
+      "mae_noskill": 0.118805,
+      "n": 38005,
+      "n_archetypes": 3,
+      "prior": 0.170302,
+      "worst_archetype": "disengaged",
+      "worst_archetype_mean_signed_error": 0.09511485868827034
+    },
+    "g0": 0.11880511902478684,
+    "gap": 0.3290104750140555,
+    "measured_at": "2026-12-01T15:30:42.518877+00:00",
+    "metric": "prediction",
+    "normalisation": "divisor",
+    "normalisation_reason": "",
+    "note": "Supplier's contact-probability belief (saas.contact_model) vs the world's own response function (simulation.contact_propensity), which is keyed on the household engagement archetype the company structurally cannot read. Truth is therefore structurally different from belief, not merely numerically different: this gap cannot return to zero by construction even if every constant were copied across, which is the property the pair was built to have. Diagnostic, never a target (R12).",
+    "raw_gap": 0.039088128644446524,
+    "raw_gap_is": "the numerator of gap = raw_gap / g0",
+    "run_git_commit": "38a06c0efda253dc7c43991123c7cec34fa6353f",
+    "twin_atom_id": "C_contact_model"
   },
   "WORLD_recontracting_relationship_start": {
     "baseline": "no-skill = predict the climatological mean truth (8.010); MAE_noskill=1.9037",
