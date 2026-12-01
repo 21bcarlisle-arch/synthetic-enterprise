@@ -83,7 +83,10 @@ THE EP1 GRADE (2026-12-01). Every member also stamps `ep1_ranking`: at the same 
 "legs, then rate" ranking LEX(L, I1) minus the flat twin's, as Harrell's C against each account's
 realised held-back margin over same-segment pairs, on the B11 backtest's own graded accounts, with
 I1 read from records truncated at the cut. Its per-account rows ride with it. `readout` pools it
-with B11's rule (prereg SEAT_PREREG_EP1_HELD_BACK_RANKING_ON_THE_SIX_M7_BOOKS_2026-12-01).
+with B11's rule (prereg SEAT_PREREG_EP1_HELD_BACK_RANKING_ON_THE_SIX_M7_BOOKS_2026-12-01). Each
+row also carries R1, I1 on the months outside the 2021-22 shock window, and each cut lists the graded
+accounts EP1 left unvalued with their realised margin (prereg
+SEAT_PREREG_EP1_A_CRISIS_ROBUST_RATE_2026-12-01).
 
 THE SEED IS A BOOK SEED, so any seed but the default is EP17_varied_population_draw, the
 director's. The launcher and the member both refuse a foreign seed his record does not list, and
@@ -612,6 +615,27 @@ def ep1_scores(records: list[dict], customers: list[dict], cut: int,
             and rate.get(a) is not None and a in legs}
 
 
+#: The wholesale shock's settlement months, inclusive (prereg
+#: SEAT_PREREG_EP1_A_CRISIS_ROBUST_RATE_2026-12-01). Start: the supplier-failure wave, public at the
+#: time (docs/market_research/gb_supplier_failures_and_solr_transfers_2021_22.md, Oxera for Ofgem
+#: Table 3.1). End: the window `tools/couple_w2_11_d5.py::_GAS_CRISIS_END` already uses for the same
+#: regime; it is history by Dec 2023 and not reached by a cut inside the window, so no cut reads it
+#: with hindsight.
+EP1_SHOCK_MONTHS = ("2021-09", "2023-03")
+
+
+def ep1_rate_outside_shock(records: list[dict], customers: list[dict], cut: int,
+                           window=EP1_SHOCK_MONTHS) -> dict[str, float]:
+    """R1: EP1's own rate (`settled_year_margins`) on the records settled by the cut whose month
+    is OUTSIDE the shock window. An account with no such month is absent, and the caller says it
+    fell back. Bounded at the cut exactly as `ep1_scores` is."""
+    from company.analytics.customer_value_view import build_cost_to_serve, settled_year_margins
+    cutoff, (lo, hi) = f"{cut}-12-31", window
+    seen = [r for r in records if str(r["settlement_date"])[:10] <= cutoff
+            and not lo <= str(r["settlement_date"])[:7] <= hi]
+    return settled_year_margins(build_cost_to_serve(seen, customers), seen) if seen else {}
+
+
 def _concordance_within_segment(rows) -> dict:
     """Paired Harrell's C of two scores against one realised outcome, over same-segment pairs.
 
@@ -696,15 +720,24 @@ def ep1_ranking(run: dict, customers: list[dict], cuts=EP1_CUTS) -> dict:
             out[str(cut)] = {"refused": str(exc)}
             continue
         scores = ep1_scores(records, customers, cut, pdp)
+        outside = ep1_rate_outside_shock(records, customers, cut)
         kept = [(f, scores[f.account_id]) for f in bt.forecasts if f.account_id in scores]
         cell = _concordance_within_segment(
             [(f.segment, s, f.flat_margin_gbp, f.realised_margin_gbp) for f, s in kept])
         out[str(cut)] = {
             "graded": len(kept), "ep1_unvalued": bt.accounts_graded - len(kept), **cell,
-            # account, segment, L, I1, flat margin, realised held-back margin
+            # account, segment, L, I1, flat margin, realised held-back margin, then R1: I1 on
+            # the months outside the shock window (None: no such month, so R1 falls back to I1)
             "accounts": [[f.account_id, f.segment, s[0], round(s[1], 4),
-                          round(f.flat_margin_gbp, 4), round(f.realised_margin_gbp, 4)]
+                          round(f.flat_margin_gbp, 4), round(f.realised_margin_gbp, 4),
+                          None if outside.get(f.account_id) is None
+                          else round(outside[f.account_id], 4)]
                          for f, s in kept],
+            # graded but left unvalued by EP1: account, segment, flat, realised held-back margin,
+            # so the F11 caveat on the scored-only term can be graded (P5)
+            "unvalued": [[f.account_id, f.segment, round(f.flat_margin_gbp, 4),
+                          round(f.realised_margin_gbp, 4)]
+                         for f in bt.forecasts if f.account_id not in scores],
         }
     return out
 

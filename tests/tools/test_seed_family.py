@@ -665,6 +665,44 @@ def test_the_stamp_is_ep1_minus_the_flat_twin_on_the_b11_backtests_own_accounts(
     assert cell["within"][1] > 0 and cell["within_pairs"] == 66
 
 
+def test_r1_sets_aside_the_shock_months_and_nothing_else_and_is_blind_after_the_cut():
+    """DEFECT: R1 drops the wrong months (or none, so it is I1 under another name), or reads a
+    record settled after the cut. Asked first: at a cut inside the window R1 differs from I1 at
+    all, or a no-op filter passes the blindness and the 2020-identity legs."""
+    run, cust = _ep1_run(future_bump=7.0)
+    recs = run["phase2b"]["all_records"]
+    i1 = {a: s[1] for a, s in sf.ep1_scores(recs, cust, 2022, 0.0).items()}
+    r1 = sf.ep1_rate_outside_shock(recs, cust, 2022)
+    assert set(r1) >= set(i1) and any(r1[a] != pytest.approx(i1[a]) for a in i1)
+    # The property, by another route: R1 is EP1's own rate on a history with the window deleted.
+    gone = [r for r in recs if not "2021-09" <= r["settlement_date"][:7] <= "2023-03"]
+    by_deletion = {a: s[1] for a, s in sf.ep1_scores(gone, cust, 2022, 0.0).items()}
+    assert by_deletion and {a: r1[a] for a in by_deletion} == pytest.approx(by_deletion)
+    # No 2020-or-earlier month is in the window, so at 2020 R1 is I1 exactly.
+    i1_20 = {a: s[1] for a, s in sf.ep1_scores(recs, cust, 2020, 0.0).items()}
+    assert {a: sf.ep1_rate_outside_shock(recs, cust, 2020)[a] for a in i1_20} == i1_20
+    moved, cust2 = _ep1_run(future_bump=7.0, extra_future=True)
+    later = [r for r in moved["phase2b"]["all_records"] if r["settlement_date"] > "2022-12-31"]
+    bumped = [{**r, "net_margin_gbp": r["net_margin_gbp"] + 50} for r in later]
+    keep = [r for r in moved["phase2b"]["all_records"] if r["settlement_date"] <= "2022-12-31"]
+    assert sf.ep1_rate_outside_shock(keep + bumped, cust2, 2022) == \
+        sf.ep1_rate_outside_shock(keep + later, cust2, 2022)
+
+
+def test_the_stamp_carries_r1_on_every_scored_row_and_the_unvalued_rows_apart(monkeypatch):
+    """DEFECT: the unvalued accounts dropped again (F11 ungradable), or listed among the scored.
+    The fixture's EP1 values every graded account, so one is withheld here to make the leg live."""
+    run, cust = _ep1_run(future_bump=7.0)
+    real = sf.ep1_scores
+    monkeypatch.setattr(sf, "ep1_scores", lambda *a: {k: v for k, v in real(*a).items()
+                                                       if k != "C1"})
+    # 2021 is inside the window and the fixture's book ends 2022-12, so the cut has a future.
+    cell = sf.ep1_ranking(run, cust, cuts=(2021,))["2021"]
+    assert cell["accounts"] and all(len(a) == 7 for a in cell["accounts"])
+    assert {a[0] for a in cell["unvalued"]}.isdisjoint(a[0] for a in cell["accounts"])
+    assert [a[0] for a in cell["unvalued"]] == ["C1"] and cell["ep1_unvalued"] == 1
+
+
 def test_every_within_segment_verdict_is_reachable_and_a_thin_segment_is_counted_out():
     """The partition first: a term that could only say "cannot tell" passes every other leg."""
     up = [("s", i, 0.0, i) for i in range(8)]
