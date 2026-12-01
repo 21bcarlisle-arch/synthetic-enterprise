@@ -168,6 +168,9 @@ this build did not make.
 
 **W-B. Active off the default: convert or shop. Named, with no proposal yet.**
 
+*Closed 2026-12-01 against W-A (`a30305710b`). W-B and the fresh-run grade of W-A are carried by
+`SEAT_FINDING_AN_ACTIVE_HOUSEHOLD_AT_AN_SVT_ANNIVERSARY_CONVERTS_WITH_CERTAINTY_AND_W_A_IS_UNGRADED_2026-12-01.md`.*
+
 - An active household at an SVT anniversary converts to our fix with certainty.
 - The published φ (the external/internal switcher split, `gb_domestic_switcher_split_cim_2022_2025.md`)
   is the evidence that would set what share of those households shop and leave instead.
