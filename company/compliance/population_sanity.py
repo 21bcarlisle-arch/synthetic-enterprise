@@ -202,7 +202,7 @@ def check_read_log_matches_billing_basis(bills: list, meter_read_log: list) -> l
     twice, the control named for their agreement measures cardinality
     instead"). The instance was three rows of the 2026-08-14 run where the
     read log said `estimated` for a churned account's final period whose own
-    bill said `actual` -- the SLC 21B final-read override is applied by the
+    bill said `actual` -- the SLC 27.17 final-read override (cited as 21B) is applied by the
     billing call site, and the log was independently re-derived from the seed,
     which cannot see it. The class is WIDER than that instance: any future
     decision made on one side of the read seam and not the other lands here,
