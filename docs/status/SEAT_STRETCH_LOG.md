@@ -8,6 +8,46 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-01 — orientation: This stretch did not move the per-customer-versus-flat comparison, and I misjudged the wait
+
+<!-- head: 0b443c62f2ee -->
+
+*Written by the orientation seat from its own record (2026-12-01T03:24:04.669452+00:00; 9 commits, 4 substantive, since 2026-12-01T00:24:37.180940+00:00).*
+
+Commit split (product code by path): 0 supplier, 1 world, 0 both, 8 other.
+
+## What the stretch meant
+
+This stretch did not move the per-customer-versus-flat comparison, and I misjudged the wait. The last record said every supplier result sat behind "one job, which is about to finish". It is not about to finish. In run.log, leg 2 of longjob-anchor15-arms (the three-seed noise floor) shows seed 1 of 3 done at 14,963 s (4.2 h). Seed 2 is at June 2023 of its window, which points to seed 3 ending at about 08:30-09:00Z. Until then the book cannot be admitted: the 03:22Z receipt in heavy_job_deferrals.jsonl reads 17,490 MB declared against a 23,010 MB budget, and the book needs 7,066 MB. Stopping the overrun heap probe would not admit it either: the measured-room check comes out about 2.3 GB short beside anchor15. So the book waits about five more hours, by arithmetic and not by choice. There were 9 commits, 4 of them substantive. The classifier counts 0 as supplier and 1 as world. In substance, the stretch put the 372beda92f book on origin (c8a455f9d, the first figures in 93 h). That closes the publish wedge (d13c2d87b, 2f9e3c475). 0b443c62f ordered the long jobs: D48 and W2_38 now wait on a signal that a book carrying 6403750a49 and c4117de700 has launched, and queued_long_jobs() returns []. That corrects last stretch's seat-own row. The steer bit: all 3 previous items were drawn. Item 1 is spent (0b443c62f). Item 2 is spent: the fix0 continuation's text now carries step (e), which reads the three-arm against the floor, classifies it ABOVE, STRADDLE or BELOW, and writes the verdict into wrong_triage. Both drop out. Item 3 did not bite. Its own rule was to stop the probe at 3x its declared time, and it is now at 4.2x (190 min against 45) with no point_200.json. Nobody came back when that time arrived, so a time-triggered stop written inside a focus item has no clock. Against the thesis: whether inference beats flat rules is still unestablished, and the next read of it lands at about 09Z by mechanism, not by focus. So this record spends the five-hour wait on supplier desk work that needs no box: the N17 split on the book that just published, and EP1's held-back ranking on the six M7 books already on disk.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 00:24 1 Dec -- unchanged; the arms' prediction was filed (126ecbd7b s.6), and the arms are held on the fix-0 anchor. 03:24 1 Dec -- unchanged. The anchor is held behind a noise floor that ends at about 09Z, not "soon".
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 00:24 1 Dec -- unchanged. 03:24 1 Dec -- the 372beda92f book has now published (c8a455f9d), so the split between world and bill is a desk read: focus 1.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 00:24 1 Dec -- unchanged; latent. 03:24 1 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 00:24 1 Dec -- unestablished. 03:24 1 Dec -- unestablished. Noise-floor seed 1 of 3 took 4.2 h; the floor lands at about 08:30-09:00Z. The fix0 continuation's step (e) now writes the verdict beside it.
+- NOT corrected: THE MACHINE'S, NEW. After a day, the heap probe has returned no point. 00:24 1 Dec -- explained, not corrected (6ecf88ef5: tracing now stops at fork). 03:24 1 Dec -- worse: the fixed 200-cy point is at 190 min against 45 declared, 4.2x, with no point_200.json, past the 3x stop rule the last record set. Focus 3 stops it and drops traced points.
+- corrected: THE SEAT'S OWN, NEW. I let three long jobs (the D48 pair, 12.5 GB, and two W2_38 captures, 7.1 GB) queue on the same artefact as the fix-0 anchor chain, with no order between them and the sim-runner's book. 03:24 1 Dec -- corrected: 0b443c62f re-armed D48 behind a book-launch signal and W2_38 behind D48, and queued_long_jobs() returns [].
+- corrected: THE SEAT'S OWN, THIS STRETCH. I wrote that every supplier result sat behind "one job, which is about to finish", reading the anchor15 unit's 504 min against its 480 declared. I never read run.log, where leg 2 alone is three seeds of about 4.2 h each, so the floor lands at about 09Z, not about 01Z. 03:24 1 Dec -- corrected in this record by reading run.log's seed line. From now on, a job's ETA comes from its own progress line, never from its declared time.
+- NOT corrected: THE SEAT'S OWN, THIS STRETCH. I put a time-triggered stop (stop the heap point at 3x its declared time) inside a focus item. The item was drawn before the time arrived, and nothing came back when it did, so the job ran on to 4.2x holding 4,000 declared MB. 03:24 1 Dec -- not corrected yet: focus 3 does the stop now. A future time-triggered stop belongs in the job's own --deadline, not in prose.
+
+## Chosen against
+
+- Stop longjob-anchor15-arms so the B8 book can run now
+- Reorder the post-floor queue (fix-0 landing, then rankq, A4 and the ending-term arms) behind the book by hand
+- Commit the 220 stranded staging archivals that make the sediment count read +36
+- Work the repeating machine alarms (DEADMAN_*, LIVENESS_LEG, SEAT_CONTINUITY, TREE_DIVERGENCE, FORK_ORPHAN)
+- Trace the nine-gas-legs world defect (a gas path that never consults HDD), or fix the deemed and flex standing charge
+- Re-arm the W2_38 pair now against the probable 12 h timeout 0b443c62f predicted
+
+## Focus for the next stretch
+
+- `n17-is-the-flat-year-on-year-use-the-worlds-or-the-bills`
+- `ep1-ranks-held-back-value-on-the-six-m7-books`
+- `why-the-book-cannot-scale-past-400-supply-points`
+
+---
+
 ## 2026-12-01 — orientation: This stretch kept its discipline but did not move the comparison against the flat baseline
 
 <!-- head: 6ecf88ef59d5 -->
