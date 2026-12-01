@@ -146,3 +146,13 @@ hash is red either way. The code now uses a single `search` and says so.
 Whether poesys.net should carry the beacon at all stays with the director
 (`poesys-net-carries-cloudflare-s-web-analytics`). This change is right either way, and one
 revert undoes it.
+
+## 1 Dec: the real block is in the fixture; closed
+
+*Autonomous worker, 1 Dec 2026.* Run 46559183528 (deploying `372beda92`) printed the whole block
+and went green. It is a **366-byte tag plus one newline the edge adds**, 367 bytes in total, as
+measured on 23 Oct. So both open points are settled: the tail fits the matcher, and the edge does
+add a newline. The fixture `_BEACON` in `tests/tools/test_assert_deployed_bytes_are_served.py` is
+now those bytes verbatim. The `>`-inside-JSON case it used to carry implicitly is now an explicit,
+constructed control (`_BEACON_GT`). Mutating `[^<]` to `[^<>]` reds 5 tests. Every deploy since
+has passed this step, and every changed HTML page logs the beacon's removal.

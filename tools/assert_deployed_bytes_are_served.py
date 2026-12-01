@@ -410,10 +410,10 @@ def where_bytes_differ(served: bytes, expected: bytes | None) -> str:
 #: Run 39915248303 (23 Oct, deploying 75e55464c) failed 38 of 39 changed assets, every one
 #: INSERTED with 367 bytes opening `<script type="module" src="https://static.cloudflareinsights.
 #: com/beacon.min.js/vc` and the page otherwise intact; the direct files (png, json, css) never
-#: get it, which is the whole HTML/non-HTML partition the reds have shown since September. The
-#: block's tail is in no log (only 80 bytes were printed), so this matches the tag's structure,
-#: not its bytes, and `served_is_deployed` prints the block it removes. `[^<]` after the src
-#: allows a `>` inside the JSON `data-cf-beacon` attribute but never a second tag.
+#: get it, which is the whole HTML/non-HTML partition the reds have shown since September. Run
+#: 46559183528 (1 Dec) printed the whole block: a 366-byte tag plus a newline. The token and
+#: integrity hash can change, so this matches the tag's structure, not its bytes. `[^<]` after
+#: the src allows a `>` inside the JSON `data-cf-beacon` attribute but never a second tag.
 EDGE_BEACON = re.compile(
     rb"""<script\b[^<>]*?\bsrc=["']https://static\.cloudflareinsights\.com/beacon\.min\.js"""
     rb"""[^<]*</script>"""
@@ -424,8 +424,8 @@ def served_is_deployed(served: bytes, want: str) -> tuple[bool, bytes | None]:
     """Is `served` the deployed file, counting only the bytes we own? Returns (match, removed).
 
     Exactly ONE beacon block, sitting immediately before `</body>` (whitespace apart), is taken
-    out before hashing; the block plus the whitespace run after it is tried too, since whether
-    the edge adds a newline with it is not in any log. Everything else must match byte for
+    out before hashing; the block plus the whitespace run after it is tried too (the edge adds
+    one newline, run 46559183528). Everything else must match byte for
     byte: a beacon mid-body, a second beacon, or any other script before `</body>` stays red.
     """
     if hashlib.sha256(served).hexdigest() == want:

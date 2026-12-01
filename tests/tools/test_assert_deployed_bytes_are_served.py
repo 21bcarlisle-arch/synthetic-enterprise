@@ -433,13 +433,17 @@ def test_the_github_pages_manifest_publishes_no_script_either():
 # --------------------------------------------------------------------------
 # Cloudflare's analytics beacon: the one insertion that is not ours (run 39915248303, 23 Oct).
 # --------------------------------------------------------------------------
-#: The first 80 bytes are the log's, verbatim. The tail is NOT: no log printed past byte 80, so
-#: it is built to the documented attribute shape and padded to the 367 bytes the log measured,
-#: with a `>` inside the JSON. `served_is_deployed` prints the real block on the next deploy;
-#: replace this tail with it then.
-_BEACON_HEAD = b'<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vc'
-_BEACON_TAIL = b"\" data-cf-beacon='{\"r\":1,\"note\":\"a>b\",\"token\":\"%s\"}' crossorigin=\"anonymous\"></script>"
-_BEACON = _BEACON_HEAD + b"d15" + _BEACON_TAIL % (b"t" * (367 - len(_BEACON_HEAD + b"d15" + _BEACON_TAIL % b"")))
+#: The real block, verbatim from run 46559183528 (1 Dec, deploying 372beda92): a 366-byte tag plus
+#: the newline the edge adds after it, 367 bytes, the size run 39915248303 measured on 23 Oct.
+_BEACON_TAG = (
+    b'<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/'
+    b'vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16'
+    b'EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon=\''
+    b'{"version":"2024.11.0","token":"36c3fb9eb7bb40d287463c437bb9ecd2","r":1,"spa":2}\' '
+    b'crossorigin="anonymous"></script>')
+_BEACON = _BEACON_TAG + b"\n"
+#: Constructed, not seen: the JSON attribute may carry a `>`; the matcher must still take the block.
+_BEACON_GT = _BEACON_TAG.replace(b'"spa":2', b'"spa":2,"note":"a>b"') + b"\n"
 _CLOCKED = (b"<!doctype html><html><head><title>Poesys</title></head><body><p>a page</p>\n"
             b"<p>figures from the run of 19 Oct</p>\n<!-- RUN-CLOCK:END -->\n</body>\n</html>\n")
 
@@ -454,7 +458,13 @@ def _want(page: bytes = _CLOCKED) -> str:
 
 
 def test_the_beacon_fixture_is_the_size_the_log_measured():
-    assert len(_BEACON) == 367 and A.EDGE_BEACON.fullmatch(_BEACON)
+    assert len(_BEACON) == 367 and len(_BEACON_TAG) == 366
+    assert A.EDGE_BEACON.fullmatch(_BEACON_TAG)
+
+
+def test_a_beacon_with_a_gt_inside_its_json_is_still_one_block():
+    assert A.served_is_deployed(_with_beacon(b"</body>", _BEACON_GT), _want()) == (
+        True, _BEACON_GT)
 
 
 def test_the_real_beacon_before_body_is_not_counted_against_the_deploy(monkeypatch, tmp_path,
