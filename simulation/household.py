@@ -76,7 +76,7 @@ class InsulationLevel(str, Enum):
 
 class IncomeStress(str, Enum):
     LOW = "low"             # employed / stable income
-    MODERATE = "moderate"   # reduced income — new baby, retirement starts
+    MODERATE = "moderate"   # reduced income for a dated spell — new baby, separation, job-loss scar
     HIGH = "high"           # job loss / acute financial distress
 
 
@@ -123,7 +123,8 @@ class Household:
     has_driveway: bool       # off-street parking; required for home EV charging
     roof_aspect: str         # "south" / "east_west" / "north" / "na" (flat/commercial)
 
-    # Economic stress — updated by life events (job_loss, income_recovery, new_baby, retirement)
+    # Economic stress — updated by life events (job_loss, illness, income_recovery, new_baby, divorce,
+    # reemployed, income_scar_ended)
     income_stress: IncomeStress = IncomeStress.LOW
 
     # --- The attributes the DEMAND VECTOR is defined over (2026-09-10) ------------------------

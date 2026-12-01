@@ -111,11 +111,12 @@ def test_new_baby_does_not_lower_high_stress():
     assert hh2.income_stress == IncomeStress.HIGH
 
 
-def test_retirement_raises_low_to_moderate():
+def test_retirement_leaves_low_stress_alone():
+    """Retirement is a level change, not a strain (moderate_income_stress_duration_..._2026-11-30.md)."""
     hh = _make_hh()
     evt = LifeEvent("C1", "2018-09-01", "retirement_starts", {})
     hh2 = apply_events(hh, [evt])
-    assert hh2.income_stress == IncomeStress.MODERATE
+    assert hh2.income_stress == IncomeStress.LOW
 
 
 def test_retirement_does_not_lower_high_stress():

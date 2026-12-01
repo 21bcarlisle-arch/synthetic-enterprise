@@ -100,7 +100,9 @@ def test_reemployment_leaves_a_scar_that_fades_after_five_years(timelines):
     assert graded > 50
 
 
-def test_a_retirement_during_the_scar_keeps_the_home_on_reduced_income():
+def test_a_retirement_during_the_scar_does_not_hold_it_open():
+    # Until 2026-11-30 a retirement kept the scar open for good. Retirement is a level change, not a
+    # strain (moderate_income_stress_duration_after_birth_separation_retirement_2026-11-30.md).
     retiring = [h for h in _households("1945_1964")]
     graded = 0
     for h in retiring:
@@ -118,8 +120,9 @@ def test_a_retirement_during_the_scar_keeps_the_home_on_reduced_income():
             and (date.fromisoformat(e.event_date) - back).days < le._INCOME_SCAR_YEARS * 365.25
             for e in rest
         )
-        if retired_in_scar:
-            assert "income_scar_ended" not in types[r:]
+        ends = back.toordinal() + round(le._INCOME_SCAR_YEARS * 365.25)
+        if retired_in_scar and ends <= date(2025, 12, 31).toordinal():
+            assert "income_scar_ended" in types[r:]
             graded += 1
     assert graded > 0
 
