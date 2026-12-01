@@ -15708,7 +15708,10 @@ ARMS_SUBSTRATE_PATHS = (
     "tools/reduction_dimension.py", "tools/run_price_ladder.py", "tools/stock_joint_generator.py",
 )
 #: Imported by the run and deliberately NOT substrate: the runner itself.
-ARMS_SUBSTRATE_EXCLUDED = ("tools/run_value_cycle_ab.py",)
+#: `savings_claim_interaction_ratio` is imported by the runner only for `redraw_effect_error`,
+#: a spread over the finished seeds' per-account columns: it reads the outcome like the runner.
+ARMS_SUBSTRATE_EXCLUDED = ("tools/run_value_cycle_ab.py",
+                           "tools/savings_claim_interaction_ratio.py")
 #: Where a substrate change is argued not to move the arms. Each entry is keyed to the run's commit,
 #: the path, and the path's blob at the publishing HEAD, so an argument about one change cannot
 #: admit the next change to the same file.
