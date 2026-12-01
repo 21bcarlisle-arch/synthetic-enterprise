@@ -8,7 +8,7 @@ class: standard
 severity: LATENT
 source: finding
 evidence:
-- docs/staging/SEAT_FINDING_THE_SHARED_CHECKOUT_WAS_HELD_BY_THE_ORIENTING_SEATS_OWN_UNLANDABLE_RECORD_2026-10-24.md
+- docs/staging/done/SEAT_FINDING_THE_SHARED_CHECKOUT_WAS_HELD_BY_THE_ORIENTING_SEATS_OWN_UNLANDABLE_RECORD_2026-10-24.md
 knowledge_gap: null
 insight: null
 decider: machine
@@ -16,12 +16,14 @@ director_rank: null
 atom: null
 blocked_by: []
 occurrences: 1
-state: open
+state: obsolete
 opened_at: '2026-10-24T00:00:00+00:00'
 chosen_at: null
-closed_at: null
+closed_at: '2026-12-01T09:08:53+00:00'
 chosen_by: null
 done_evidence: null
 parked: null
-obsolete: null
+obsolete: 'predicted recurrence refuted: 0 ''not kept whole'' refusals in 38 days
+  after 24 Oct (62 refusals of other kinds); shared APPEND_ONLY copies are origin''s
+  twins on 1 Dec; reconciler half paid 24 Oct, seat keep-both half unneeded'
 finding_lane: H_harness

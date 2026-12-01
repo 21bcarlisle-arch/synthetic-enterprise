@@ -101,3 +101,15 @@ incident's shape is reproduced in real git in
 07:51Z refusal word for word, and after it the tree advances. A second test covers the other side of the partition: a novel
 staged blob still holds the tree. Three mutations each fire: drop `--force`, drop the HEAD-tree leg,
 or let the refusal always pass.
+
+## Correction, 2026-12-01: the predicted recurrence did not happen
+
+"The loop will close again at the next orientation that finds a stretch-log commit from another
+lane on origin" was wrong. `delivery-seat-log.md` holds 20 "not kept whole" refusals, and the last is
+24 Oct 05:32Z. In the 690 lines after it there are 62 landing refusals: 47 red gates, 3 gate
+timeouts, 9 origin-moved-under-the-gate and 3 push or lock failures. None of them is this kind.
+On 1 Dec both `APPEND_ONLY` copies on the shared disk had origin's blob hash, and the tree was 0
+behind. The keep-both landing for several blocks was never built, and the evidence does not ask
+for it now. If the refusal comes back, `rebase_append_only` is the place to build it, by carrying
+each dated `## <date> — orientation:` block in turn. Closed obsolete, not done: the reconciler
+half was paid on 24 Oct, and the seat half went unbuilt because it was not needed.
