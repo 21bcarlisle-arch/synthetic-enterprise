@@ -183,6 +183,12 @@ def _start_heap_sampler(nframes: int = HEAP_NFRAMES):
     import tracemalloc
 
     tracemalloc.start(nframes)
+    # A fork inherits tracing, and `simulation.fork_map` forks a worker per core to build the
+    # fabric traces. Their allocations never reach this process's snapshot (only the unpickled
+    # results do), so tracing them buys nothing and cost the whole run: on 30 Nov eight traced
+    # workers sat at 100% CPU for an hour at 200 cy to 2017, and the 1,000 and 2,000 cy points
+    # never returned. Stop tracing in every child; the parent still sees what it is handed.
+    os.register_at_fork(after_in_child=tracemalloc.stop)
     state = {"snap_mb": 0.0, "holders": None, "at_s": None, "snapshots": 0}
     stop = threading.Event()
     t0 = time.monotonic()

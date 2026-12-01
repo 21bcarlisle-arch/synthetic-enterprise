@@ -74,10 +74,10 @@ re-run is the next long job once the traced pair frees the memory.
   or it must declare a realistic duration (at least 15 h) so the runner can plan round it. The 7,700
   re-grade above is still owed.
 
-## Re-design, 30 Nov 23:20Z, filed before any truncated point runs
+## Re-design, 30 Nov 23:05Z, filed before any truncated point runs
 
 The full-window traced method did not return at 1,000 or 2,000 cy, and a full-window 200 cy point
-does not fit beside the anchor15 arms. At 23:10Z the arms held 8.5 GB, about 10.4 GB was available,
+does not fit beside the anchor15 arms. At 23:07Z the arms held 8.5 GB, about 10.4 GB was available,
 and the runner expected 2.6 GB more growth from the arms. The 1,000 traced point peaked at 8.7 GB.
 So holder *identity* and holder *size* are split:
 
@@ -101,7 +101,7 @@ Predictions for the 2017 point, made before it runs:
    **necessary**, and it is flat in book size. If it is the largest holder, the book's cost is not
    in the book, and R6 (index once) is the lever, not R8 (stream).
 
-## Prediction 8, 30 Nov 23:35Z, from arithmetic and before the 2017 point runs
+## Prediction 8, 30 Nov 23:09Z, from arithmetic, written before the 2017 point launched at 23:10:03Z
 
 `FabricDemandSeries` (`simulation/fabric_demand_path.py:265`) holds three `dict[date ->
 list[48 floats]]` series per fabric-eligible premise, for the whole window. Sized with
@@ -117,3 +117,25 @@ founders slope in the 7 Oct finding is 1.35 MB per settled customer-year. The sa
    window-year. If this holds, the holder is **accidental in its representation, not in its
    content**: settlement needs the half-hours, but not as boxed Python floats. That is R6's cost
    class: build once into compact arrays. It is not R8's.
+
+**Correction to P8, 23:16Z, before the point returns.** P8's premise was wrong. Since `046c6a9b14`
+(`array('d')`) and `f12ba4b900` (`array('f')`), each day of the trace is a 48-float `array('f')` of 272
+bytes, not a list of boxed floats. The date key is one string shared by the four dicts. As built
+today, a fabric premise-year holds **0.36 MB** (sized the same way), not 1.37 MB. P8 is withdrawn
+as stated. The fabric trace can explain at most about a third of the 1.00 MB/cy marginal measured on
+25 Oct, so most of the per-cy cost is held somewhere the point has to name. The match between 1.37
+and 1.35 was a coincidence of the old representation. Revised, it is 8'. The fabric-trace holder
+is 0.3 to 0.45 MB per eligible premise-year. It is in the top three, and it is not the largest.
+
+## Deviation, 1 Dec 00:13Z: the tracer was running in every fork worker, and that is the slowness
+
+`longjob-heap-holders-200-e2017` (launched 23:10:03Z) was stopped at 1 h 02 min, unreturned: 3.5 GB
+peak, 7 h 44 min CPU. Eight `simulation.fork_map` workers had each been at 100% CPU for 57 min. A
+fork inherits `tracemalloc`, so every worker traced every allocation at 8 frames. Its allocations
+never reach the parent's snapshot; only the unpickled results do. The tracing cost the run and
+bought nothing. This is the likely reason the 1,000 and 2,000 cy points never returned, since they
+had 16 frames in every worker. P5 is **refuted in its cause, not its window**: the cost was
+inherited tracing, not the frame count. The probe now calls
+`os.register_at_fork(after_in_child=tracemalloc.stop)`. Checked both ways in a fork pool: workers
+trace without the hook (`[True, True]`), do not with it (`[False, False]`), and the parent keeps
+tracing. Relaunched unchanged otherwise. P6 to P8' stand.
