@@ -3631,6 +3631,9 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
     retention_log: list[dict] = []
     # The company's SLC 22C statements, one per domestic fixed term owed one.
     renewal_notice_log: list[dict] = []
+    # B12: writer 1's inputs, one row per ended term, off the company's own P&L, so its lookback
+    # can be graded per account, fuel and term start (SEAT_RESULT_B12_L2_ON_372BEDA92F_2026-12-01).
+    term_margin_log: list[dict] = []
     # World-side: what each offer changed (harness only), and the save rate's own holdout.
     retention_offer_channel_log: list[dict] = []
     retention_save_holdout_log: list[dict] = []
@@ -6411,14 +6414,21 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
             hangover_remaining[cid] = crisis_hangover_periods()
         # The term's outcome off the company's own P&L. Whether it teaches the premium (not if a
         # save held it: director, 2026-10-08) is the book's rule, behind its door.
-        _portfolio_margins.term_ended(
+        _standing = _portfolio_margins.standing_charge_of(settled_this_term)
+        _volume_mwh = sum(r["consumption_kwh"] for r in settled_this_term) / 1000.0
+        _admitted = _portfolio_margins.term_ended(
             billing_account=billing_account, commodity=commodity,
             last_settled_day=max(r["settlement_date"] for r in settled_this_term),
-            net_margin=actual_net, revenue=term_revenue,
-            **_portfolio_margins.standing_charge_of(settled_this_term),
-            volume_mwh=sum(r["consumption_kwh"] for r in settled_this_term) / 1000.0,
+            net_margin=actual_net, revenue=term_revenue, **_standing,
+            volume_mwh=_volume_mwh,
             held_on_a_save=_held_on_a_save, tariff_type=term_tariff_type,
         )
+        term_margin_log.append({
+            "billing_account": billing_account, "customer_id": cid, "commodity": commodity,
+            "term_start": term_start_str, "tariff_type": term_tariff_type,
+            "net_margin": actual_net, "revenue": term_revenue, **_standing,
+            "volume_mwh": _volume_mwh, "admitted": _admitted,
+        })
 
         # KNIFE3 step 23 (§3r): the backward-looking arm of the SAME desk — was the
         # hedge worth paying for, and where does that put next term's opening.
@@ -7064,6 +7074,7 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
             customer_events_log, fresh_acquisitions),
         "retention_log": retention_log,
         "renewal_notice_log": renewal_notice_log,
+        "term_margin_log": term_margin_log,
         "retention_offer_channel_log": retention_offer_channel_log,
         "retention_save_holdout_log": retention_save_holdout_log,
         # B8 (2026-11-21): per desk and year, who was held out and what each arm retained, or why

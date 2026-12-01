@@ -1347,6 +1347,9 @@ def extract_report_data(run_output: dict) -> dict:
         # until 2026-11-02, so every production book breached INV_RENEWAL_NOTICE 1,171 times.
         **({"renewal_notice_log": phase2b["renewal_notice_log"]}
            if "renewal_notice_log" in phase2b else {}),
+        # B12: writer 1's per-term inputs. Absent, never empty, on a run that predates the log.
+        **({"term_margin_log": phase2b["term_margin_log"]}
+           if "term_margin_log" in phase2b else {}),
         # The Trading page's VaR per year (`generate_dashboard_data`); dropped here until 2026-11-02.
         "hedge_var_log": phase2b.get("hedge_var_log", []),
         "no_offer_churn_log": phase2b.get("no_offer_churn_log", []),
