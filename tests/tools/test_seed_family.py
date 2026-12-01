@@ -602,3 +602,96 @@ def test_the_members_book_is_folded_from_its_own_run_into_the_shape_the_backtest
     seen = accounts["C1"].observed[accounts["C1"].first_month]
     assert (seen.tariff, seen.payment) == ("fixed", "direct_debit")
     assert move_outs_from_run_output(report) == {"C3": move_outs_from_run_output(run["phase2b"])["C3"]}
+
+
+def _ep1_run(future_bump=0.0, extra_future=False):
+    """Sixteen one-fuel accounts, 2018 on, each earning a flat monthly rate rising with its index.
+    Four leave in 2019 (EP1's book exits), the rest are graded at 2020 and one in three leaves at
+    the end of 2021. `future_bump` moves every rate after the cut, alternately up and down."""
+    recs, cust = [], []
+    for i in range(16):
+        cid = f"C{i}"
+        cust.append({"customer_id": cid, "segment": "resi", "acquisition_date": "2018-01-01",
+                     "contract_type": "fixed_12m"})
+        last = 2019 if i >= 12 else 2022 if i % 3 else 2021
+        for y in range(2018, last + 1):
+            for m in range(1, 13):
+                rate = 10.0 + i + (future_bump * (-1) ** i if y > 2020 else 0.0)
+                recs.append({"customer_id": cid, "settlement_date": f"{y}-{m:02d}-15",
+                             "consumption_kwh": 300.0, "revenue_gbp": 4 * rate,
+                             "wholesale_cost_gbp": 2 * rate, "margin_gbp": 2 * rate,
+                             "net_margin_gbp": rate, "bad_debt_gbp": 0.0, "segment": "resi",
+                             "commodity": "electricity"})
+    if extra_future:
+        cust.append({"customer_id": "C99", "segment": "resi", "acquisition_date": "2021-03-01",
+                     "contract_type": "fixed_12m"})
+        recs.append({**recs[0], "customer_id": "C99", "settlement_date": "2021-03-15"})
+    log = [{"billing_account": c["customer_id"], "tariff_type": "fixed",
+            "term_start": "2018-01-01", "term_end": "2023-01-01"} for c in cust]
+    return ({"phase2b": {"all_records": recs, "home_move_outs": [], "account_state_log": log},
+             "price_differential_pct": 0.0}, cust)
+
+
+def test_ep1s_belief_at_a_cut_is_blind_to_every_record_after_it():
+    """DEFECT: I1 or L formed from records settled after the cut -- EP1 'ranks' by what the
+    account went on to earn, and the held-back grade measures foresight. Asked first: the cut
+    scores accounts at all, or a scorer that scores nothing passes the blindness leg."""
+    run, cust = _ep1_run()
+    base = sf.ep1_scores(run["phase2b"]["all_records"], cust, 2020, 0.0)
+    assert len(base) == 12 and {s[0] for s in base.values()} == {1}
+    moved, cust2 = _ep1_run(future_bump=7.0, extra_future=True)
+    assert sf.ep1_scores(moved["phase2b"]["all_records"], cust2, 2020, 0.0) == base
+
+
+def test_the_stamp_is_ep1_minus_the_flat_twin_on_the_b11_backtests_own_accounts():
+    """DEFECT: the flat twin scored as EP1 (or as itself), so the term is zero by construction; or
+    a population other than the backtest's graded accounts, so the two stamps grade two books."""
+    from company.analytics.forward_clv import (
+        book_from_run_output,
+        move_outs_from_run_output,
+        run_backtest,
+    )
+    run, cust = _ep1_run()
+    cell = sf.ep1_ranking(run, cust, cuts=(2020,))["2020"]
+    report = sf.b11_book(run, cust)
+    bt = run_backtest(*book_from_run_output(report), 2020,
+                      move_out_month_by_account=move_outs_from_run_output(report), **sf.B11_KEY)
+    flat = {f.account_id: round(f.flat_margin_gbp, 4) for f in bt.forecasts}
+    assert cell["graded"] == bt.accounts_graded == 12 and cell["ep1_unvalued"] == 0
+    assert {a[0]: a[4] for a in cell["accounts"]} == flat
+    # Flat is one margin per segment, so it ties every within-segment pair.
+    assert cell["flat_c"] == 0.5 and cell["ep1_c"] > 0.5
+    assert cell["within"][0] == pytest.approx(cell["ep1_c"] - cell["flat_c"], abs=1e-6)
+    assert cell["within"][1] > 0 and cell["within_pairs"] == 66
+
+
+def test_every_within_segment_verdict_is_reachable_and_a_thin_segment_is_counted_out():
+    """The partition first: a term that could only say "cannot tell" passes every other leg."""
+    up = [("s", i, 0.0, i) for i in range(8)]
+    down = [("s", -i, 0.0, i) for i in range(8)]
+    noise = [("s", s, 0.0, i) for i, s in enumerate((3, 1, 4, 1, 5, 9, 2, 6))]
+    stamp = {str(c): {} for c in sf.EP1_CUTS}
+    verdicts = set()
+    for rows in (up, down, noise):
+        cell = sf._concordance_within_segment(rows)
+        verdicts.add(sf.pool_b11([{"seed": 1, "ep1_ranking": {**stamp, "2020": cell}}],
+                                 stamp_key="ep1_ranking", names=("EP1", "flat"))["2020"]
+                     ["verdict"].split(":")[0])
+    assert verdicts == {"EP1 ranks better", "flat ranks better", "cannot tell"}
+    thin = sf._concordance_within_segment(up + [("t", 1, 0.0, 1), ("t", 2, 0.0, 2)])
+    assert thin["pairs_excluded"] == 1 and "t" in thin["segments_excluded"]
+    assert thin["within_pairs"] == 28
+
+
+def test_the_readout_pools_the_ep1_stamp_beside_b11s(tmp_path, capsys):
+    rows, _ = sf.home_rows(_DEFAULT_BASE_SEED, _valued_run(), [], founders=set(),
+                           svt_rate_for=_rate)
+    run, cust = _ep1_run()
+    (tmp_path / "a").mkdir()
+    (tmp_path / "a" / f"member_{_DEFAULT_BASE_SEED}.json").write_text(json.dumps(
+        {**GOOD, **_stamped(_DEFAULT_BASE_SEED, 0.07, 0.05),
+         "ep1_ranking": sf.ep1_ranking(run, cust)}))
+    sf.write_table(rows, tmp_path / "a" / f"homes_{_DEFAULT_BASE_SEED}.csv")
+    assert sf.main(["readout", str(tmp_path / "a")]) == 0
+    term = json.loads(capsys.readouterr().out)["ep1_within_segment"]["2020"]
+    assert term["books"] == 1 and term["verdict"] == "EP1 ranks better"

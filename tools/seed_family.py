@@ -79,6 +79,12 @@ own run (`b11_book`) with the key the dual books were graded with (27ca9dc7a). T
 output, so the stamp is the only way the term survives the run. `readout` pools the within term
 over the books it is given, books being independent strata. One book cannot narrow it.
 
+THE EP1 GRADE (2026-12-01). Every member also stamps `ep1_ranking`: at the same cuts, EP1's
+"legs, then rate" ranking LEX(L, I1) minus the flat twin's, as Harrell's C against each account's
+realised held-back margin over same-segment pairs, on the B11 backtest's own graded accounts, with
+I1 read from records truncated at the cut. Its per-account rows ride with it. `readout` pools it
+with B11's rule (prereg SEAT_PREREG_EP1_HELD_BACK_RANKING_ON_THE_SIX_M7_BOOKS_2026-12-01).
+
 THE SEED IS A BOOK SEED, so any seed but the default is EP17_varied_population_draw, the
 director's. The launcher and the member both refuse a foreign seed his record does not list, and
 the member refuses a run whose `_RUN_BASE_SEED` is not the seed it was asked for. A foreign book
@@ -531,7 +537,8 @@ def b11_ranking(report: dict, cuts=B11_CUTS) -> dict:
     return out
 
 
-def pool_b11(metas: list[dict], cuts=B11_CUTS) -> dict:
+def pool_b11(metas: list[dict], cuts=B11_CUTS, stamp_key: str = "b11_ranking",
+             names: tuple[str, str] = ("the key", "flat")) -> dict:
     """Each cut's within-segment term pooled over books. Books are disjoint homes in separate
     worlds, so each is a stratum: the pooled term is the pair-weighted mean and its variance
     `sum w_b^2 var_b`, the rule the term already uses across segments inside one book. A book
@@ -542,12 +549,13 @@ def pool_b11(metas: list[dict], cuts=B11_CUTS) -> dict:
     for cut in cuts:
         parts, unpooled = [], {}
         for m in metas:
-            stamp = m.get("b11_ranking") or {}
+            stamp = m.get(stamp_key) or {}
             cell = stamp.get(str(cut))
             within = (cell or {}).get("within")
             if not within or within[1] is None or not cell.get("within_pairs"):
                 unpooled[m["seed"]] = (cell or stamp).get("refused") or (
-                    "no within-segment interval" if cell else "member carries no B11 stamp")
+                    "no within-segment interval" if cell
+                    else f"member carries no {stamp_key.split('_')[0].upper()} stamp")
                 continue
             parts.append((cell["within_pairs"], within[0], (within[2] - within[1]) / (2 * z)))
         total = sum(w for w, _, _ in parts)
@@ -561,8 +569,142 @@ def pool_b11(metas: list[dict], cuts=B11_CUTS) -> dict:
         out[str(cut)] = {
             "books": len(parts), "pairs": total, "unpooled": unpooled,
             "within": [round(point, 6), round(lo, 6), round(hi, 6)],
-            "verdict": ("the key ranks better" if lo > 0 else "flat ranks better" if hi < 0
-                        else "cannot tell: the 95% interval straddles zero"),
+            "verdict": (f"{names[0]} ranks better" if lo > 0 else f"{names[1]} ranks better"
+                        if hi < 0 else "cannot tell: the 95% interval straddles zero"),
+        }
+    return out
+
+
+#: EP1's held-back ranking (prereg SEAT_PREREG_EP1_HELD_BACK_RANKING_ON_THE_SIX_M7_BOOKS_2026-12-01).
+#: The same cuts as B11, so one member's backtests serve both stamps.
+EP1_CUTS = B11_CUTS
+
+
+def ep1_scores(records: list[dict], customers: list[dict], cut: int,
+               price_differential_pct: float) -> dict[str, tuple[int, float]]:
+    """Each billing account's LEX(L, I1) score at `cut`, from the records settled by its 31 Dec.
+
+    L is the fuel legs the account had settled by then. I1 is EP1's own rate: `settled_year_margins`,
+    the `annual_margin_gbp` its tenure-expected value multiplies, which ranks identically to the
+    m_b = B / L_b the legs-then-rate finding graded (within-cutoff Spearman 1.000). Only accounts
+    EP1 VALUED in its own snapshot at the cut score; an account it left blank is not given a
+    number here either. The bound is applied to the input, once, here: nothing settled after the
+    cut reaches either term (the control perturbs the future and requires identical scores)."""
+    from company.analytics.customer_value_view import (
+        build_cost_to_serve,
+        build_three_horizon_clv_snapshots,
+        settled_year_margins,
+    )
+    from saas.customer_reaction import _billing_account_id
+    cutoff = f"{cut}-12-31"
+    seen = [r for r in records if str(r["settlement_date"])[:10] <= cutoff]
+    if not seen:
+        return {}
+    snap = build_three_horizon_clv_snapshots(seen, customers, price_differential_pct,
+                                             years=[str(cut)])["years"][str(cut)]["accounts"]
+    rate = settled_year_margins(build_cost_to_serve(seen, customers), seen)
+    legs: dict[str, set] = {}
+    for r in seen:
+        legs.setdefault(_billing_account_id(r["customer_id"]), set()).add(
+            r.get("commodity", "electricity"))
+    return {a: (len(legs[a]), rate[a]) for a, v in snap.items()
+            if (v.get("tenure_expected") or {}).get("value_gbp") is not None
+            and rate.get(a) is not None and a in legs}
+
+
+def _concordance_within_segment(rows) -> dict:
+    """Paired Harrell's C of two scores against one realised outcome, over same-segment pairs.
+
+    `rows` are (segment, score_a, score_b, outcome). A pair counts where the outcomes differ; a
+    score tie is a half. Per segment, the difference a minus b is the mean over its pairs and its
+    variance the leave-one-account-out jackknife (accounts, not pairs, are the independent unit);
+    segments are disjoint, so they combine pair-weighted as `WithinSegmentRanking` does. A segment
+    of fewer than three accounts with a pair has no jackknife; its pairs are counted out."""
+    by_seg: dict[str, list] = {}
+    for seg, a, b, y in rows:
+        by_seg.setdefault(seg, []).append((a, b, y))
+
+    def k(si, sj, yi, yj):
+        return 0.5 if si == sj else 1.0 if (si > sj) == (yi > yj) else 0.0
+
+    parts, excluded, dropped = [], {}, 0
+    for seg, xs in sorted(by_seg.items()):
+        n = len(xs)
+        per = [[0.0, 0.0, 0] for _ in xs]  # each account's sum of a-kernels, b-kernels, pairs
+        for i in range(n):
+            for j in range(i + 1, n):
+                (ai, bi, yi), (aj, bj, yj) = xs[i], xs[j]
+                if yi == yj:
+                    continue
+                ka, kb = k(ai, aj, yi, yj), k(bi, bj, yi, yj)
+                for t in (i, j):
+                    per[t][0] += ka
+                    per[t][1] += kb
+                    per[t][2] += 1
+        pairs = sum(p[2] for p in per) // 2
+        sa, sb = sum(p[0] for p in per) / 2, sum(p[1] for p in per) / 2
+        live = [p for p in per if p[2]]
+        if len(live) < 3 or pairs - max(p[2] for p in live) < 1:
+            dropped += pairs
+            excluded[seg] = f"{len(live)} account(s) in {pairs} pair(s), a jackknife needs three"
+            continue
+        d = (sa - sb) / pairs
+        loo = [((sa - p[0]) - (sb - p[1])) / (pairs - p[2]) for p in live]
+        m = len(loo)
+        mean = sum(loo) / m
+        var = (m - 1) / m * sum((x - mean) ** 2 for x in loo)
+        parts.append((pairs, sa / pairs, sb / pairs, d, var))
+    total = sum(w for w, *_ in parts)
+    if not total:
+        return {"within": None, "within_pairs": 0, "pairs_excluded": dropped,
+                "segments_excluded": excluded}
+    from company.analytics.forward_clv import _TWO_SIDED_95 as z
+    point = sum(w * d for w, _, _, d, _ in parts) / total
+    half = z * math.sqrt(sum(w * w * v for w, *_, v in parts)) / total
+    return {"ep1_c": round(sum(w * a for w, a, *_ in parts) / total, 6),
+            "flat_c": round(sum(w * b for w, _, b, *_ in parts) / total, 6),
+            "within": _difference((point, (point - half, point + half))),
+            "within_pairs": total, "pairs_excluded": dropped, "segments_excluded": excluded}
+
+
+def ep1_ranking(run: dict, customers: list[dict], cuts=EP1_CUTS) -> dict:
+    """Per cut, EP1's LEX(L, I1) ranking minus the flat twin's, against each account's REALISED
+    held-back margin (every month after the cut to the book's end), over same-segment pairs.
+    The flat twin, the graded accounts, their segments and the realised margin are the B11
+    backtest's own (`run_backtest` at the B11 key; the flat margin does not read the key), so the
+    two stamps grade one population. The flat margin is one figure per segment, so within a
+    segment it ties every pair and scores 0.5: the term is how far EP1 orders a segment's
+    accounts by what they went on to earn. The per-account rows are kept beside the term, so a
+    later question can be asked of the book without re-running it. A cut the book cannot grade
+    keeps its reason."""
+    from company.analytics.forward_clv import (
+        book_from_run_output,
+        move_outs_from_run_output,
+        run_backtest,
+    )
+    pdp = run.get("price_differential_pct")
+    if pdp is None:
+        return {"refused": "the run carries no price_differential_pct for EP1's view"}
+    records = run["phase2b"]["all_records"]
+    report = b11_book(run, customers)
+    book, moves = book_from_run_output(report), move_outs_from_run_output(report)
+    out = {}
+    for cut in cuts:
+        try:
+            bt = run_backtest(*book, cut, move_out_month_by_account=moves, **B11_KEY)
+        except ValueError as exc:
+            out[str(cut)] = {"refused": str(exc)}
+            continue
+        scores = ep1_scores(records, customers, cut, pdp)
+        kept = [(f, scores[f.account_id]) for f in bt.forecasts if f.account_id in scores]
+        cell = _concordance_within_segment(
+            [(f.segment, s, f.flat_margin_gbp, f.realised_margin_gbp) for f, s in kept])
+        out[str(cut)] = {
+            "graded": len(kept), "ep1_unvalued": bt.accounts_graded - len(kept), **cell,
+            # account, segment, L, I1, flat margin, realised held-back margin
+            "accounts": [[f.account_id, f.segment, s[0], round(s[1], 4),
+                          round(f.flat_margin_gbp, 4), round(f.realised_margin_gbp, 4)]
+                         for f, s in kept],
         }
     return out
 
@@ -652,6 +794,11 @@ def member(seed: int, founders: int, out: Path, shape: str = "all_wins",
         b11 = b11_ranking(b11_book(run_output, supply_points))
     except Exception as exc:  # the grade is read off the book; it never costs the book
         b11 = {"refused": f"{type(exc).__name__}: {exc}"}
+    try:
+        import simulation.run_phase4c_on_phase2b as p4
+        ep1 = ep1_ranking(run_output, p4._get_all_customers())
+    except Exception as exc:  # as B11's: read off the book, never costs it
+        ep1 = {"refused": f"{type(exc).__name__}: {exc}"}
     camp = getattr(lp, "LAST_CAMPAIGN", {}) or {}
     meta = {
         "seed": seed, "run_base_seed": lp._RUN_BASE_SEED, "foreign_seed": foreign,
@@ -674,6 +821,7 @@ def member(seed: int, founders: int, out: Path, shape: str = "all_wins",
         "ru_maxrss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024,
         "commit": _head(),
         "b11_ranking": b11,
+        "ep1_ranking": ep1,
     }
     refusal = member_refusal(seed, meta)
     meta["refused"] = refusal
@@ -1025,7 +1173,9 @@ def main(argv: list[str] | None = None) -> int:
     mixes = [json.loads(m.read_text(encoding="utf-8")) for m in args.mix]
     policy = pooled[0].get("policy", UNSTAMPED_POLICY) if pooled else None
     print(json.dumps({"refused_members": refused, "policy": policy, **readout(rows, mixes),
-                      "b11_within_segment": pool_b11(pooled)}, indent=1))
+                      "b11_within_segment": pool_b11(pooled),
+                      "ep1_within_segment": pool_b11(pooled, EP1_CUTS, "ep1_ranking",
+                                                     ("EP1", "flat"))}, indent=1))
     return 0
 
 
