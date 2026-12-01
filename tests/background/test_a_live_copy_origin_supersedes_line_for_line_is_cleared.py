@@ -39,7 +39,8 @@ _DRIFT_ORIGIN = _DRIFT_DRAFT.replace("})\n", '    "MISSION_advice_has_a_recipien
 
 _LIVE_HEAD = "| topic | status |\n| debt | gap |\n"
 _LIVE_ORIGIN = _LIVE_HEAD + "| voids | gap |\n"
-_LIVE_DRAFT = _LIVE_HEAD + "| retention | a lane's new row |\n"
+# The lane REWRITES a row beside origin's new one: two pure appends are carried since 2026-12-01.
+_LIVE_DRAFT = "| topic | status |\n| debt | a lane's revision |\n"
 
 _DELETED_HEAD = "atoms:\n  - B8: level 2\n  - W2_38: level 1\n"
 _DELETED_ORIGIN = _DELETED_HEAD + "  - H9: level 0\n"

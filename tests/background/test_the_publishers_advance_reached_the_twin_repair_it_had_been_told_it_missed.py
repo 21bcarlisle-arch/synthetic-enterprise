@@ -293,7 +293,7 @@ def test_a_tracked_dirty_path_blocks_the_advance_and_clears_no_untracked_twin(
     local, origin = behind_with_an_incoming_note
     # A tracked file the incoming commit also touches, edited here: `FF_MODIFIED`.
     _git(local, "fetch", "origin", "main")
-    (local / "seed.txt").write_text("seed\nanother lane was here\n")
+    (local / "seed.txt").write_text("seed -- another lane was here\n")
     _write_untracked_note(local, NOTE_BYTES)
     # ...and make origin's next commit touch `seed.txt`, so the modification really does collide.
     other = tmp_path / "other2"
@@ -327,7 +327,7 @@ def test_the_refusal_still_carries_the_verdict_the_clause_and_gits_own_words(
     """
     local, _origin = behind_with_an_incoming_note
     _git(local, "fetch", "origin", "main")
-    (local / "seed.txt").write_text("seed\nanother lane was here\n")
+    (local / "seed.txt").write_text("seed -- another lane was here\n")
     other = tmp_path / "other2"
     _git(tmp_path, "clone", str(tmp_path / "origin.git"), str(other))
     _identify(other)

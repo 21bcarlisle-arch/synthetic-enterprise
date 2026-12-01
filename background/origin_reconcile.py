@@ -1576,7 +1576,28 @@ def _merge_onto_origin(project: Path, path: str,
         return None
     if res.returncode < 0 or res.returncode > 127:
         return None
+    if res.returncode:
+        both_appended = _both_sides_only_append(base.stdout, local, theirs)
+        if both_appended is not None:
+            return 0, both_appended
     return res.returncode, res.stdout
+
+
+def _both_sides_only_append(base: bytes, local: bytes, theirs: bytes) -> bytes | None:
+    """Origin's copy then this copy's tail, when each side only added lines at HEAD's end.
+
+    `git merge-file` calls two appends at one EOF a conflict, and a conflict holds the whole
+    advance: one staging note both sides added a section to kept the shared tree five hours
+    behind origin (2026-10-19). Neither side removed or rewrote a line, so nothing is lost and
+    origin-first is the order a later landing would produce anyway. `None` for anything else --
+    including a base or origin tail that ends mid-line, where the tails would splice one line."""
+    if not (local.startswith(base) and theirs.startswith(base)):
+        return None
+    if len(local) == len(base) or len(theirs) == len(base):
+        return None
+    if (base and not base.endswith(b"\n")) or not theirs.endswith(b"\n"):
+        return None
+    return theirs + local[len(base):]
 
 
 def _doubled_definitions(src: bytes | None) -> set[str] | None:
@@ -1622,7 +1643,8 @@ def _carry_plan(project: Path, path: str) -> tuple[dict | None, str]:
     A plan is `{"deleted", "staged", "local", "merged", "target", "times_ns"}`. A deletion is
     carried as a deletion; an edit as origin's copy with the lane's HEAD->disk change merged in,
     written at `target` -- the path itself, or where origin MOVED it. A conflict is never carried:
-    git cannot say what the lane meant there, and neither can this.
+    git cannot say what the lane meant there, and neither can this -- except two pure appends at
+    HEAD's end, which `_merge_onto_origin` resolves as origin's copy then the lane's tail.
 
     THE MOVE LEG (2026-11-16). `alarm_repetition` writes dated lines into a staging alarm document
     in the shared tree and never commits them, so an archiver that moves that document to `done/`

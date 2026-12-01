@@ -8051,7 +8051,11 @@ def git_commit_push(git_hash, net_margin, outcome=None, json_path=None):
             # ran. Recorded as the git condition it is, which the worker's re-arm re-asks of git;
             # filed as an unnamed non-test refusal it was never re-attempted (30 Nov, 372beda92f).
             log("Publish landing REFUSED behind origin, nothing gated: {}".format(_text[:600]))
-            return _outcome(BEHIND_ORIGIN, False, evidence=_text[:600])
+            _why_not = ("origin moved AFTER this cycle's mechanical advance, while the landing "
+                        "gated, so there was no fork to close when the advance ran; the re-arm "
+                        "re-asks git")
+            return _outcome(BEHIND_ORIGIN, False, evidence="{} -- {}".format(
+                _text[:600], _why_not))
         if "are already at HEAD" in _text:
             log("Publish landing: the named paths are already at HEAD, so the resulting tree is "
                 "identical to the committed one and there is nothing to land. A no-op cycle, "

@@ -128,7 +128,7 @@ def test_the_advance_takes_all_three_of_its_verdicts_and_not_one_of_them_always(
     _git(tmp_path, "clone", str(tmp_path / "origin.git"), str(dirty))
     _identify(dirty)
     _git(dirty, "reset", "--hard", "HEAD~1")
-    (dirty / "shared.txt").write_text("A\nlocal edit\n")
+    (dirty / "shared.txt").write_text("A -- local edit\n")
     collision = prc._advance_to_origin_or_say_why(dirty)
 
     assert mechanical["advanced"] and not real_fork["advanced"] and not collision["advanced"], (
@@ -196,14 +196,14 @@ def test_another_lanes_uncommitted_work_makes_git_refuse_and_that_refusal_stands
     _git(tmp_path, "clone", str(tmp_path / "origin.git"), str(dirty))
     _identify(dirty)
     _git(dirty, "reset", "--hard", "HEAD~1")
-    (dirty / "shared.txt").write_text("A\nanother lane was here\n")
+    (dirty / "shared.txt").write_text("A -- another lane was here\n")
     before = _head(dirty)
 
     result = prc._advance_to_origin_or_say_why(dirty)
 
     assert result["advanced"] is False
     assert _head(dirty) == before
-    assert (dirty / "shared.txt").read_text() == "A\nanother lane was here\n"
+    assert (dirty / "shared.txt").read_text() == "A -- another lane was here\n"
     assert "REFUSED" in result["reason"]
 
 

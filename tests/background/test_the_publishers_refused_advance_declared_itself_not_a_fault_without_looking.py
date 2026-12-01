@@ -254,13 +254,15 @@ def wedged(tmp_path):
     _git(tmp_path, "clone", str(origin), str(other))
     _git(other, "config", "user.email", "seat@example.invalid")
     _git(other, "config", "user.name", "seat")
-    (other / "shared.py").write_text("A\nB\n")
+    # origin and this lane each REWRITE the one line: two pure appends at EOF are carried across
+    # the advance since 2026-12-01, so the wedge must be a genuine collision.
+    (other / "shared.py").write_text("A -- origin's\n")
     _git(other, "add", "shared.py")
     _git(other, "commit", "-m", "B")
     _git(other, "push", "origin", "HEAD:main")
 
     # This lane's uncommitted edit to the very path origin changes -- the FF_MODIFIED wedge.
-    (local / "shared.py").write_text("A\nthis lane was here\n")
+    (local / "shared.py").write_text("A -- this lane was here\n")
     return local
 
 

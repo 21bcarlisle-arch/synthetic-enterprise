@@ -43,7 +43,8 @@ from background import origin_reconcile as orc
 
 _WORK = "notes/a_lane_edit.md"
 _BASE, _TIP = b"# notes\nbase\n", b"# notes\nbase\norigin's revision\n"
-_NOVEL = b"# notes\nbase\na lane's edit that nobody landed\n"
+# A rewrite of HEAD's last line, not an append: two pure appends are carried since 2026-12-01.
+_NOVEL = b"# notes\nbase -- a lane's edit that nobody landed\n"
 
 
 def _git(cwd: Path, *args: str) -> str:

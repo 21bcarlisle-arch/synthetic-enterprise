@@ -8,7 +8,7 @@ class: standard
 severity: LATENT
 source: finding
 evidence:
-- docs/staging/WORKER_FINDING_THE_SHARED_TREE_SAT_FIVE_HOURS_BEHIND_ORIGIN_ON_ONE_STAGING_NOTE_BOTH_SIDES_APPENDED_TO_NOT_THE_SEATS_RECORDS_2026-10-19.md
+- docs/staging/done/WORKER_FINDING_THE_SHARED_TREE_SAT_FIVE_HOURS_BEHIND_ORIGIN_ON_ONE_STAGING_NOTE_BOTH_SIDES_APPENDED_TO_NOT_THE_SEATS_RECORDS_2026-10-19.md
 knowledge_gap: null
 insight: null
 decider: machine
@@ -16,12 +16,12 @@ director_rank: null
 atom: null
 blocked_by: []
 occurrences: 1
-state: open
+state: done
 opened_at: '2026-10-19T00:00:00+00:00'
 chosen_at: null
-closed_at: null
+closed_at: '2026-12-01T04:24:23+00:00'
 chosen_by: null
-done_evidence: null
+done_evidence: tests/background/test_two_appends_at_one_end_cross_the_advance.py
 parked: null
 obsolete: null
 finding_lane: H_harness
