@@ -36,3 +36,19 @@ twin declared on the map first, which is a map decision for the seat and not thi
 reading on 0690162cf6: price-belief gap 1.020 (company 0.2772 against no-skill 0.2718), which is
 worse than the flat rule. The run was not fit to price: 195 of 1,022 accounts were at the highest
 margin.
+
+## Answered, same day (later tick at 44379e1061): it is not a moved population, it is a different producer
+
+The doorbell gave the same command again and it wrote the same 0.0061. The "why" above is settled by
+the published row itself, so the bisect is not needed. The 204b68cca row was written by
+`background/live_payment_triad.py` inside `simulation/run_phase2b.py`. Its note opens "LIVE per-run
+coupled-triad gap", and its `recon_saturation_band_measured_on.n_accounts` is 468: the run's book. The
+offline tool draws its own frozen 4,000-customer by 3-period population (12,000 cases). These are two
+producers of one row over two populations. No upstream change is involved. The guess above was wrong.
+
+**Fix:** `gap_ledger_reconciler.in_run_producers` finds a row's producers that a `simulation/*.py`
+module imports. It works from the imports and lists nothing by hand. `refresh_work` no longer offers
+an offline command for such a row. The row stays in drift, and the next simulation run re-takes it.
+I put the ledger back to HEAD's bytes again. The value-pricing row is unchanged: it needs a declared
+twin, and `coupled_triad.build_coupling` can only derive C-prefixed twins, so `B4_competitor_field`
+cannot be declared without a design change there.

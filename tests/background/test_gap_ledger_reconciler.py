@@ -808,3 +808,30 @@ def test_a_marker_matched_on_PROSE_ALONE_IS_NOT_A_WRITER():
     index = glr.write_site_attribution(writers)
     assert any(index.values()), "no writer resolved any atom id -- discovery has lost its subject"
     assert "background/gap_metric.py" not in glr.unresolved_write_sites(writers)
+
+
+# ── A ROW THE RUN WRITES IS NOT RE-TAKEN BY AN OFFLINE TOOL (2026-12-01) ────────────────────────
+# The RUNG 4b doorbell handed `tools.couple_w2_11_d5 --write-ledger` for stale W2_11; running it
+# replaced the 468-account live book (gap 0.0584) by the offline 4000-customer scenario (0.0061).
+
+def test_the_in_run_branch_CAN_be_taken_on_the_live_tree():
+    """READS LIVE STATE, structurally: the run loop imports the W2_11 writer and not the fabric one.
+    If nothing is ever in-run, the withholding below is a branch no row can reach."""
+    got = glr.in_run_producers(["background/live_payment_triad.py", "tools/couple_w2_11_d5.py",
+                                "background/fabric_gap_ledger.py"])
+    assert got == ["background/live_payment_triad.py"]
+
+
+def test_a_stale_row_with_an_in_run_producer_is_offered_no_offline_command(tmp_path):
+    sim = tmp_path / "simulation"
+    sim.mkdir()
+    (sim / "run_loop.py").write_text("from background.live_x import Live\n")
+    assert glr.in_run_producers(["background/live_x.py", _WRITER], tmp_path) == ["background/live_x.py"]
+    assert glr.in_run_producers([_WRITER], tmp_path) == []
+
+
+def test_refresh_work_withholds_an_in_run_row_and_keeps_an_ordinary_one(monkeypatch):
+    results = _reconcile({_ATOM: _row()}, since=3, writers=_runner_writers())
+    assert [w["item"] for w in glr.refresh_work(results, writers=_runner_writers())] == [_ATOM]
+    monkeypatch.setattr(glr, "in_run_producers", lambda producers, project_dir=None: [_WRITER])
+    assert glr.refresh_work(results, writers=_runner_writers()) == []

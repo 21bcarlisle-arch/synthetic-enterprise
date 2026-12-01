@@ -782,6 +782,33 @@ def runners_for(producers: list, writers: dict) -> list:
     )
 
 
+def in_run_producers(producers: list, project_dir: Path | None = None) -> list:
+    """The producers of this row that the simulation run loop IMPORTS -- they write it in-run.
+
+    Such a row is the run's measurement of the run's own population, so no `--write-ledger`
+    tool re-takes it: the offline tool measures its own frozen population and overwrites the
+    live figure. 2026-12-01: the RUNG 4b doorbell handed `tools.couple_w2_11_d5 --write-ledger`
+    for the stale W2_11 row, and running it replaced a 468-account live book (gap 0.0584, with
+    its remittance attribution) by the 4000-customer offline scenario (gap 0.0061) -- a 9.6x
+    move that was a change of population, not of measurement. Derived from imports, never listed.
+    """
+    root = Path(project_dir or PROJECT_DIR)
+    imported = set()
+    for p in sorted((root / "simulation").glob("*.py")):
+        try:
+            tree = ast.parse(p.read_text(errors="ignore"))
+        except (OSError, SyntaxError, ValueError):
+            continue
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                imported.update(a.name for a in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                imported.add(node.module)
+                imported.update(f"{node.module}.{a.name}" for a in node.names)
+    return sorted(p for p in producers
+                  if p.endswith(".py") and p[:-3].replace("/", ".") in imported)
+
+
 _SAFE_REFRESH_ARG = re.compile(r"^(--[a-z][a-z0-9-]*|-?\d+(\.\d+)?)$")
 
 
@@ -884,6 +911,10 @@ def refresh_work(results: list, writers=None, ledger=None) -> list:
             })
             continue
         if status not in REFRESHABLE_STATUSES:
+            continue
+        if in_run_producers(r.get("producers") or []):
+            # Re-taken by the next simulation run, never by a command: see `in_run_producers`.
+            # It stays in `drift()`, reported and visible; only the wrong command is withheld.
             continue
         runners = runners_for(r.get("producers") or [], writers)
         if not runners and status in _TOOL_ITEM_STATUSES:
