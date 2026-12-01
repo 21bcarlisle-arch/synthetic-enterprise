@@ -173,7 +173,19 @@ def test_JOIN_the_VAT_charged_is_the_rate_the_LAW_publishes(journey):
                     + bill["standing_charge_gbp"])
         if subtotal <= 0:
             continue
-        implied = bill["vat_gbp"] / subtotal
+        # A catch-up is charged VAT at the rate of the period it corrects, one line per rate, and
+        # its VAT sits inside `vat_gbp`. SYN-2016-009's Feb 2016 bill: 5% of £45.94 of this month's
+        # lines is £2.30, less the -£6.33 catch-up's -£0.32, is the £1.98 billed, which read as
+        # 0.043 against the month alone (372beda92f book, 1 Dec). So the month's rate is read net
+        # of the catch-up's VAT, and each catch-up line is checked against the commons on its own.
+        catch_up_vat = bill.get("catchup_vat_gbp") or 0.0
+        for line in bill.get("catchup_lines_by_rate") or []:
+            assert line["rate"] in allowed, (
+                f"{bill['period_end']}: a catch-up line at {line['rate']}, not a published rate")
+            assert abs(line["net_gbp"] * line["rate"] - line["vat_gbp"]) <= 0.01, (
+                f"{bill['period_end']}: catch-up VAT {line['vat_gbp']} is not {line['rate']} of "
+                f"{line['net_gbp']}")
+        implied = (bill["vat_gbp"] - catch_up_vat) / subtotal
         assert any(abs(implied - rate) < 1e-6 for rate in allowed), (
             f"{bill['period_end']}: the bill implies a VAT rate of {implied:.6f}, which is not any "
             f"rate the published record carries {sorted(allowed)}"
