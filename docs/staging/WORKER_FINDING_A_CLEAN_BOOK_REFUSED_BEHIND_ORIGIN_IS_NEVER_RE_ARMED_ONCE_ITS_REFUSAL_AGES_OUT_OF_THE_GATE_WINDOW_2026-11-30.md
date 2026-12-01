@@ -53,3 +53,16 @@ the anchor15 job has exited, unless a newer run has published first.
   'not_established' … not 'dead'". Re-drive `docs/staging/done/run_complete_20261130T131841Z.md`
   with `background/process_run_complete.py` once longjob-anchor15-arms and
   longjob-heap-holders-200-e2017 have exited. At 23:35Z both were active with 8.9 GB free.
+
+## Closed, 1 Dec 02:40Z
+
+- **The re-drive ran.** The two long jobs were still up, but `resource_headroom.admit("publish_gate")` admitted
+  the gate at 1.5 GB, 15.2 GB committed of a 23 GB budget, 11.9 GB free. The "7 GB" above was not the gate's
+  declared weight.
+- **First attempt refused (01:31Z)** by one site test that named `OCC-a097d0031a9f.json`, an account not in
+  this book (ENOENT; 1 failed, 1911 passed). Fixed in d13c2d87b: the test now takes its bill from the book.
+- **Second attempt landed** as c8a455f9d (02:11Z). Deploy job: "serving the deployed bytes" on poesys.net.
+  A hand run of `process_run_complete.py` does not feed the wedge detector, so its rc=0 was routed through
+  `record_publish_gate_outcome`. The episode closed by `publish_landed` and `failures_since_landed_publish` is 0.
+- **Post-publish reader red** `test_JOIN_the_VAT_charged_is_the_rate_the_LAW_publishes`: the join left the
+  catch-up's VAT out of its base. Fixed in 8e01a08eb.
