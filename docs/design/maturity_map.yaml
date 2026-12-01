@@ -1751,19 +1751,11 @@
   level_current: 1
   level_target: 2
   loop_stage: build
-  # L1 2026-10-20: all three clauses built, reached from run_phase2b and mutation-proven (ledger).
-  # Clause 2 nets the standing charge as the cap constructs it (revenue == cost); L2 needs W3_3.
-  # 2026-11-21: W3_3 put the fixed network share in net_margin, so clause 2 took it off twice
-  # (~GBP 42/MWh on a 2024 term). Leg built: put back per row (save-offer page 8e). 6a588a832f ran
-  # without it; L2 is graded on the first book that carries it.
-  # MINTED 2026-10-14 from SEAT_FINDING_RENEWALS_SIT_AT_THEIR_COST_FLOOR_BECAUSE_* (d30dafffe), fix 1:
-  # 21/21 held electricity renewals sat at a floor that counts network cost the standing charge
-  # already recovers, and writer 1 reads the standing charge as margin. K8 first: what the 8% target
-  # counts against the cap's EBIT allowance. Then one floor (pre_margin_unit_rate) for the save,
-  # then the save is re-graded. Save-offer page section 8. The world half is W3_3.
+  # L1 2026-10-20: three clauses built, mutation-proven. a6de6f977c put back the fixed network share
+  # W3_3 made the standing charge recover. MINTED 2026-10-14 (d30dafffe): 21/21 held elec renewals at floor.
   dial_inherited: 90
   provenance: director_ruling
-  block_reason: "PARKED, re-read 2026-11-24: no build left; the wait is live. L2 is graded on the first book descending from the leg a6de6f977c (prediction in that commit). None exists: the newest book is 6a588a832f (20 Nov), which predates it. The post-s.12g book was admitted by 31bf40e039 (24 Nov) and has not run. Publishing has been paused since 23 Nov, so grade on that run's output. Unpark when it exists."
+  block_reason: "PARKED 2026-12-01 on a missing field: 372beda92f carries a6de6f977c, but no run output keys writer 1's per-term margin inputs by account, fuel and term start, so its prediction cannot be graded. The floor symptom is gone (0/13 held elec renewals at floor). Unpark when term_ended's inputs are logged per term (SEAT_RESULT_B12_L2_ON_372BEDA92F_2026-12-01)."
   depends_on: [W3_3_the_network_charge_splits_per_unit_and_per_day]  # 2026-11-08: the L2 note above, made drawable
   couples_with: [B8_discovered_price_sensitivity_holdout, W3_3_the_network_charge_splits_per_unit_and_per_day]
   file_scope: ['company/pricing/renewal_rate_chain.py',

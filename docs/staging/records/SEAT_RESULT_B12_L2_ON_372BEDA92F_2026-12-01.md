@@ -1,0 +1,103 @@
+**Severity:** RECORDED · **Lane:** B_commercial · **Epoch:** 4 · **Atom:** `B12_writer_one_reads_its_margin_on_the_unit_rate_so_a_renewal_floor_is_its_true_unit_cost`
+**Knowledge:** `acquisition-and-retention-economics` -- save-offer page section 8e is the leg's page; nothing in it changes here
+
+# B12 L2 on 372beda92f: leg 1 cannot be graded from the book, and the floor symptom is gone (2026-12-01)
+
+*Delivery seat, LANE 0 draw `b12-l2-desk-grade-on-372beda92f`. Desk grade, no run launched.*
+
+**Premise, re-measured.** `git merge-base --is-ancestor a6de6f977c 372beda92f` holds, so the
+30 Nov book carries the put-back leg. The pre-leg book `run_output_6a588a832f_20261120T134224Z.json`
+is on disk. Both are untracked files in the shared tree's `docs/reports/`. The premise was not
+spent: no grade of a6de6f977c's prediction was on origin.
+
+## Leg 1: a6de6f977c's prediction cannot be graded from either run output
+
+The prediction, as filed: post-April-2023 fixed electricity terms' writer-1 unit-rate margin reads
+GBP 34-42/MWh higher than the same terms on 6a588a832f (at 3.1 MWh; it scales as 1/volume).
+Pre-2023 terms read GBP 5-6/MWh higher.
+
+**The missing field.** The grade needs one record per ended term that carries
+`(billing_account, commodity, term_start)` with either writer 1's margin rate or the inputs
+`term_ended` takes (`net_margin`, `revenue`, `standing_charge_revenue`, `standing_charge_cost`,
+`volume_mwh`). Neither book has one. I looked in:
+- `dynamic_pricing_log`. It is keyed by the *renewing* customer and holds `recent_margin_rates`,
+  the portfolio lookback window. Those rates carry no account or term key, so I cannot match a
+  rate to its term.
+- `per_cid_comm_pnl` and `per_cid_pnl`. These hold lifetime totals per customer, not per term,
+  and have no standing-charge split.
+- `bills`. These have `standing_charge_gbp` per bill but no `network_fixed_gbp`, no margin and
+  no term key.
+- `account_state_log`, `rate_decomposition_log`, `margin_feedback_log`, `basis_risk_terms` and
+  `hedge_var_log`. All are keyed by term, but none carries the margin or the network fixed cost.
+
+The book-to-book difference also could not be attributed if the field were there:
+`git rev-list --count 6a588a832f..372beda92f` = 639 commits. A term-matched difference reads the
+leg only where nothing else moved that term's margin, and gas, which the leg does not touch, moved
+a lot (table below).
+
+**What can be read, which is not a grade.** This is the median of writer 1's lookback mean at each
+renewal, as a fraction of unit revenue, by the renewing term's start. It is printed so the next
+reader does not have to re-derive it:
+
+| book | fuel | period | writer-1 entries n | median lookback margin rate | median target |
+|---|---|---|---|---|---|
+| 6a588a832f | electricity | pre-2023-04 | 431 | -0.0620 | 0.0165 |
+| 372beda92f | electricity | pre-2023-04 | 278 | -0.0206 | 0.0159 |
+| 6a588a832f | electricity | post-2023-04 | 108 | -0.1400 | 0.0090 |
+| 372beda92f | electricity | post-2023-04 | 71 | -0.0878 | 0.0095 |
+| 6a588a832f | gas | pre-2023-04 | 282 | 0.0673 | 0.0685 |
+| 372beda92f | gas | pre-2023-04 | 169 | 0.0720 | 0.0696 |
+| 6a588a832f | gas | post-2023-04 | 71 | 0.0772 | 0.0308 |
+| 372beda92f | gas | post-2023-04 | 53 | -0.0957 | 0.0326 |
+
+The predicted put-back is about 17-21 points on a 2024 term (GBP 34-42 over a unit rate near
+GBP 199). Post-2023 electricity moved +5.2 points. Pre-2023 electricity moved +4.1 points, and the
+prediction for those terms is about 4 points. Post-2023 gas, which the leg cannot move, fell
+17.3 points. So other changes are this size or larger, and I do not read the electricity rows as
+support for the prediction or against it. **I cannot yet say.**
+
+One thing the table does show on both books: writer 1's lookback reads **below** its target on
+electricity in both periods. The L1 defect, where the standing charge was counted as margin, read
+18-20% against 8%. That sign has flipped. Most electricity writer-1 entries are now surcharges, not
+discounts (102 discounts of 349 on 372beda92f). Whether the post-2023 negative is the fixed
+terms' real hedged loss or a remaining definitional gap is not established here. It needs the
+per-term record.
+
+## Leg 2: the L1 symptom, re-counted on 372beda92f
+
+The L1 symptom was "21/21 held electricity renewals sat at a floor" (four seeds at d55598dd6,
+`docs/staging/done/SEAT_FINDING_RENEWALS_SIT_AT_THEIR_COST_FLOOR_..._2026-10-14.md`). For "held",
+this book has `retention_log` rows with `outcome == "retained"` (15 of 23 offers). Each was joined to
+its `dynamic_pricing_log` renewal for the same customer, starting 0-120 days after the event.
+
+- **Held electricity renewals at the floor: 0 of 13** (Wilson 95% interval 0.000-0.228). 12 were
+  writer-1 surcharges, which have no floor to meet by construction (`renewal_rate_chain.py:474`).
+  One was a discount that stopped above its floor (SYN-2016-579, 2020-12-11: contracted 152.93
+  against a floor of 151.88). The 2 held gas renewals are not on the floor either.
+- Over every writer-1 **discount** on this book, not only held ones:
+
+| fuel | period | discounts n | floored n | Wilson 95% |
+|---|---|---|---|---|
+| electricity | pre-2023-04 | 77 | 40 | 0.410-0.627 |
+| electricity | post-2023-04 | 25 | 17 | 0.484-0.828 |
+| gas | pre-2023-04 | 86 | 0 | 0.000-0.043 |
+| gas | post-2023-04 | 22 | 16 | 0.518-0.868 |
+
+The symptom as defined does not recur: the held population no longer sits at its floor. That does
+not mean writer 1's discounts never reach the floor, since about half of them still do. But
+discounts are now under a third of electricity entries, not nearly all of them.
+
+**Population caveat.** 372beda92f is one seed and its retention population is 13 held electricity
+renewals, against 21 on four seeds at L1. The leg-2 result holds on this denominator and no more.
+
+## Verdict
+
+Leg 2 holds. Leg 1 cannot be graded because the field it needs is missing, so **L2 is not recorded**.
+The map row is re-parked on the named missing field. The next piece is a build, not a book: emit
+one record per ended term from `term_ended` with the five inputs and the account/fuel/start key.
+After that, a single book grades the prediction's magnitude as `standing_charge_cost / volume_mwh`
+by period, scaled to 3.1 MWh, and needs no cross-book difference, so 639 commits of drift do not
+confound it.
+
+Reader: `/var/tmp/b12_l2_read.py` and `/var/tmp/b12_l2_table.py`, run from the repo root against
+the two run outputs named above.
