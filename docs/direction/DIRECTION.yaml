@@ -180,4 +180,24 @@ wrong:
     gate, before any test ran. The second failed test_a_control_reads_python_as_code on items_from_knowledge_gaps. Both
     are failures a pre-run of the cheap gates names in seconds. Focus 1 owns the re-land.
   corrected: false
-for_the_director: []
+for_the_director:
+- id: your-cut-over-done-test-one-day
+  raised: '2026-12-01'
+  kind: strategy
+  decision_kind: measurement
+  what: 'Your cut-over done test, ''one day''s draws show all five rows picked in proportion to their
+    shares'', cannot pass as written. next_item() is deterministic between landings: in its first 1h45
+    after the cut-over (11:59-13:42Z, 1 Dec), 43 draws were all in the supplier row, and 36 of them were
+    the same B12 atom. A draw repeats its pick until something lands, so raw draw counts measure how often
+    the doorbell rang, not how the work divided.'
+  proposal: Grade the day on DISTINCT items picked and items landed per row, each against its share, with
+    n. Keep raw draws as a footnote. Print it by Wed 2 Dec 18:00Z from .work_items_shadow.jsonl and the
+    store's done dates.
+  recommendation: 'I recommend measuring the day on distinct picks and landings per row: it is the same
+    question, whether the work divided by the shares, asked of the quantity that can answer it. Silence
+    means we proceed this way.'
+  based_on: 6d7edfff63
+  status: open
+  resolution: ''
+  evidence: docs/observability/.work_items_shadow.jsonl (43 rows since 11:59Z, pick_lane all supplier);
+    background/work_items.next_item deficit rule

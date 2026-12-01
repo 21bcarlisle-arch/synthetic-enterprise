@@ -13,7 +13,7 @@ not maintained -- so it tells you what the project IS, not what it is currently 
 
 | Anchor | What it is for | Last really changed | Age (days) | Verdict |
 |---|---|---|---|---|
-| `docs/PROJECT_OVERVIEW.md` | This document | 2026-10-28 | 34 | OLD |
+| `docs/PROJECT_OVERVIEW.md` | This document | 2026-10-28 | 34 | LIES |
 | `docs/design/DIRECTOR_CANON.md` | The director's canon in one home, every ruling quoted with its id and date | 2026-11-25 | 6 | UNDATED |
 | `docs/design/THE_MODEL_ON_A_PAGE.md` | The model on a page — the mission, the three currencies and the two timeframes, in the director's frame | 2026-11-15 | 16 | UNDATED |
 | `docs/operations/OPERATING_MODEL.md` | How the seat operates — what it gets on with, what it escalates to the director with a proposal, what is reserved, and the end-to-end check it owns | 2026-10-19 | 43 | UNDATED |
@@ -28,6 +28,7 @@ not maintained -- so it tells you what the project IS, not what it is currently 
 | `docs/direction/decisions.jsonl` | The append-only record of decisions taken, oldest to newest | 2026-12-01 | 0 | UNDATED |
 | `docs/status/PROJECT_STATE.txt` | Build state — current phase and test count, generated each publish | 2026-12-01 | 0 | FRESH |
 | `docs/institutional/knowledge_map.md` | What we know and what we have NOT established, with the gaps named | 2026-11-24 | 7 | UNDATED |
+| `docs/institutional/reading_log_against_the_gaps.md` | The knowledge gaps as work, since each gap this reading log lists is a `knowledge` item the draw picks (`background/work_items.items_from_knowledge_gaps`), so editing the log edits the knowledge row's queue | 2026-11-19 | 12 | UNDATED |
 | `docs/operations/MAINTENANCE.md` | The monthly maintenance runbook this machine operates under | 2026-11-14 | 17 | UNDATED |
 
 `FRESH` recent · `OLD` genuinely old and honest about it (not a defect) · `UNDATED` states
@@ -42,10 +43,10 @@ one typed from memory does not.
 
 | Figure | Stated | Its source could have said | Verdict |
 |---|---|---|---|
-| commits | 14,382 | 14,059 – 14,569 (`git rev-list --count`) | AGREES |
-| lines | 1,184,059 | 1,170,103 – 1,191,004 (newlines across every `*.py` in the git index) | AGREES |
-| modules | 3,561 | 3,511 – 3,598 (the count of `*.py` in the git index) | AGREES |
-| tests | 39,465 | 39,465 – 39,465 (CLAUDE.md's Build line, floored by the test functions in the git index) | AGREES on the floor only on this run -- too large was ruled out at the commit that wrote this sentence |
+| commits | 16,667 | 16,541 – 16,669 (`git rev-list --count`) | AGREES |
+| lines | 1,257,889 | 1,253,814 – 1,257,971 (newlines across every `*.py` in the git index) | AGREES |
+| modules | 3,939 | 3,924 – 3,939 (the count of `*.py` in the git index) | AGREES |
+| tests | 35,885 | 35,885 – 39,465 (CLAUDE.md's Build line, floored by the test functions in the git index) | AGREES on the floor only on this run -- too large was ruled out at the commit that wrote this sentence |
 
 `AGREES` inside the band · `OVERSTATES` / `UNDERSTATES` a number its own source never carried in that window · `UNGRADED` the source did not exist that far back, so this figure is unchecked and the reader is told so rather than reassured · `SOURCE_GONE` the source existed and stopped being readable inside this window, which is a refusal rather than an unchecked figure -- nobody chooses for a source not to have existed yet, and somebody chose this · `BELOW_THE_INDEX_FLOOR` the figure is smaller than the number of test functions the repository actually contains, which no collection can be.
 

@@ -2,8 +2,8 @@
 
 > **Canon:** `docs/design/DIRECTOR_CANON.md` (v4, 2026-10-12) is the one home of the director's canon. Where this overview restates canon and disagrees with it, the canon governs.
 
-*Last updated: 2026-10-28. 14,382 commits. 39,465 tests collected (full suite, re-collected
-2026-10-04). Codebase: 1,184,059 lines across 3,561 tracked Python modules (all `*.py` in the index,
+*Last updated: 2026-12-01. 16,667 commits. 35,885 tests collected (full suite, re-collected
+2026-12-01 in a clean `origin/main` worktree). Codebase: 1,257,889 lines across 3,939 tracked Python modules (all `*.py` in the index,
 tests included).*
 
 > **Do not judge any of these documents' freshness by this sentence, or by the HTTP
@@ -46,6 +46,7 @@ quiet is a signal rather than a gap in the list.
 - The director's priority order as the map expresses it, and whether the draw follows it (`tools/draw_follows_the_order.py`): https://21bcarlisle-arch.github.io/synthetic-enterprise/direction/priority_order.yaml
 - Build state — current phase and test count, generated each publish: https://21bcarlisle-arch.github.io/synthetic-enterprise/status/PROJECT_STATE.txt
 - What we know and what we have NOT established, with the gaps named: https://21bcarlisle-arch.github.io/synthetic-enterprise/institutional/knowledge_map.md
+- The knowledge gaps as work, since each gap this reading log lists is a `knowledge` item the draw picks (`background/work_items.items_from_knowledge_gaps`), so editing the log edits the knowledge row's queue: https://21bcarlisle-arch.github.io/synthetic-enterprise/institutional/reading_log_against_the_gaps.md
 - The monthly maintenance runbook this machine operates under: https://21bcarlisle-arch.github.io/synthetic-enterprise/operations/MAINTENANCE.md
 
 > **The operating spine (ratified 2026-07-18): [`docs/design/ONE_FRAMEWORK.md`](design/ONE_FRAMEWORK.md).** The atom is the quantum; every map (horizons, epochs, value-cycle, lanes) is a projection of it; the DRAW is the sole arbiter of what/when/at-what-level. Self-governance (fronts/gates) enforces it.

@@ -362,10 +362,10 @@ read it, never quote it: `background.resource_headroom.sample()["total_mb"]`. Da
 Open-Meteo. NTFY topic loads from `~/.config/synthetic-enterprise/.env.ntfy`; there is no committed
 default.
 
-**Build:** 39,465 tests collected, epistemic verifier PASS. *This figure is parsed by
+**Build:** 35,885 tests collected, epistemic verifier PASS. *This figure is parsed by
 `generate_dashboard_data._derive_build_from_claude_md` for the live site — correct it at each phase
 close, never delete it; `startup_anchor_freshness` floors it with the git index's test functions.
-Re-collected 2026-10-04 in an `origin/main` worktree: 39,465.*
+Re-collected 2026-12-01 in an `origin/main` worktree: 35,885 (39,465 on 4 Oct; `archive/` is not collected).*
 
 → Architecture and module inventory: `docs/PROJECT_OVERVIEW.md` · Phase history:
 `docs/claude/phase-history.md`

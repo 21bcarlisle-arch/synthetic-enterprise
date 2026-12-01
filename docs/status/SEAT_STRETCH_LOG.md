@@ -8,6 +8,28 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-01 — the cut-over's day-of-draws test cannot pass as raw draws; the measure is proposed
+
+<!-- head: 6d7edfff63c4 -->
+
+**The cut-over's done test, item (b): what blocks it, written a day ahead of the Wednesday deadline.**
+
+- **The reading, with n.** Since the cut-over at 11:58Z, 43 draws, 11:59 to 13:42Z. All 43 are in
+  the supplier row; 36 are the B12 atom and 7 the retention-guard finding. That is 1 row of 5.
+- **Why it cannot pass as written.** `next_item()` picks the row furthest below its share, judged
+  on items done this week. Between landings it repeats its pick, so raw draws count how often the
+  doorbell rang, not how the work divided. This was pre-registered before any post-cut-over draw.
+  It is a property of the picker, not a fault in it.
+- **What I propose** (raised in `for_the_director` as `your-cut-over-done-test-one-day`; silence
+  means proceed): grade the day on DISTINCT items picked and items LANDED per row against the
+  shares, with n, and keep raw draws as a footnote. Printed here by Wed 2 Dec 18:00Z.
+- **Also, the deletion (c) waits on that day, on purpose.** 30f4aed5d made deleting the retired lane
+  code conditional on one day's draws. Until then the flag is the only reverse route.
+- **Item 2 has its reading:** the records share, cap under 50% and machine target 34%, is in
+  `docs/operations/WEEKLY_BALANCE_REVIEW_2026-12-07_INPUTS.md`. 23 to 30 Nov was 54.7% (214/391).
+
+---
+
 ## 2026-12-01 — orientation: Against the thesis, this stretch moved backwards on one claim and forwards on understanding
 
 <!-- head: 30f4aed5d27d -->
