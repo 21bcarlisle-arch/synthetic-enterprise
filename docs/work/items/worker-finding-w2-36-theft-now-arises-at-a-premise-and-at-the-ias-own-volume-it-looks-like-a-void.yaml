@@ -8,7 +8,7 @@ class: standard
 severity: LATENT
 source: finding
 evidence:
-- docs/staging/WORKER_FINDING_W2_36_THEFT_NOW_ARISES_AT_A_PREMISE_AND_AT_THE_IAS_OWN_VOLUME_IT_LOOKS_LIKE_A_VOID_2026-10-16.md
+- docs/staging/done/WORKER_FINDING_W2_36_THEFT_NOW_ARISES_AT_A_PREMISE_AND_AT_THE_IAS_OWN_VOLUME_IT_LOOKS_LIKE_A_VOID_2026-10-16.md
 knowledge_gap: null
 insight: null
 decider: machine
@@ -16,12 +16,12 @@ director_rank: null
 atom: W2_36_unbilled_energy_arises_the_way_it_does_in_reality
 blocked_by: []
 occurrences: 1
-state: open
+state: done
 opened_at: '2026-10-16T00:00:00+00:00'
 chosen_at: null
-closed_at: null
+closed_at: '2026-12-01T04:01:24+00:00'
 chosen_by: null
-done_evidence: null
+done_evidence: 9919e0346d
 parked: null
 obsolete: null
 finding_lane: W2_customer_generator
