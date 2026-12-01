@@ -232,7 +232,7 @@ def test_an_account_on_the_svt_product_can_leave_it():
         "tariff_type": SVT_TARIFF_TYPE, "notice_date": "2020-01-01",
     }
     assert inertia_hazard_for_term(
-        segment, stint_start="2020-01-01", engagement_level="active") > 0.0, (
+        segment, stint_start="2020-01-01", engagement_level="active", payment_channel="direct_debit") > 0.0, (
         "an SVT segment carries no departure hazard, so an account assigned here is immortal: "
         "the renewal decision is the only other place run_phase2b rolls a departure, and this "
         "product correctly has none")
@@ -310,13 +310,47 @@ def test_a_segment_cut_short_carries_the_hazard_of_the_days_supplied_not_the_cap
         "customer_id": "C1", "acquisition_date": "2016-10-01", "term_end": "2017-01-01",
         "tariff_type": SVT_TARIFF_TYPE,
     }
-    full = inertia_hazard_for_term(segment, stint_start="2016-10-01", engagement_level="active")
-    cut = inertia_hazard_for_term(segment, stint_start="2016-10-01", engagement_level="active",
+    full = inertia_hazard_for_term(segment, stint_start="2016-10-01", engagement_level="active", payment_channel="direct_debit")
+    cut = inertia_hazard_for_term(segment, stint_start="2016-10-01", engagement_level="active", payment_channel="direct_debit",
                                   supplied_until="2016-12-11")
     as_if_71_days = inertia_hazard_for_term(
-        {**segment, "term_end": "2016-12-11"}, stint_start="2016-10-01", engagement_level="active")
+        {**segment, "term_end": "2016-12-11"}, stint_start="2016-10-01", engagement_level="active", payment_channel="direct_debit")
     assert 0.0 < cut < full, f"the cut segment carried {cut:.6f} against the full period's {full:.6f}"
     assert cut == pytest.approx(as_if_71_days, abs=1e-12)
-    assert inertia_hazard_for_term(segment, stint_start="2016-10-01", engagement_level="active",
+    assert inertia_hazard_for_term(segment, stint_start="2016-10-01", engagement_level="active", payment_channel="direct_debit",
                                    supplied_until="2017-03-01") == pytest.approx(full, abs=1e-12), (
         "a supply end AFTER the cap period's end is not more exposure: the next segment rolls it")
+
+
+def test_the_drift_off_the_default_carries_the_payment_gradient_the_renewal_gate_carries():
+    """DEFECT: a channel-blind drift. The gate at the fixed-term end read the CIM w6 payment factor
+    and the drift route, ~3/4 of switching, did not, so the book's drawn prepayment:DD switching
+    ratio was 0.88 against a published 0.55 (W-A, the 2026-10-17 gradient finding).
+
+    Read at the hazard over an annual segment, where the constant-hazard conversion returns the
+    annual rate, so the ratio is the published ratio. A factor that reached the run loop but not
+    the hazard leaves it at 1.0.
+    """
+    import inspect
+
+    from simulation.household_segments import CIM_SWITCH_RATE_BY_CHANNEL, PaymentChannel
+
+    segment = {"tariff_type": SVT_TARIFF_TYPE, "acquisition_date": "2017-01-01",
+               "term_end": "2018-01-01"}
+    rate = {
+        channel: inertia_hazard_for_term(segment, stint_start="2017-01-01",
+                                         engagement_level="active", payment_channel=channel.value)
+        for channel in PaymentChannel
+    }
+    dd = CIM_SWITCH_RATE_BY_CHANNEL[PaymentChannel.DIRECT_DEBIT]
+    for channel in (PaymentChannel.PREPAYMENT, PaymentChannel.STANDARD_CREDIT):
+        published = CIM_SWITCH_RATE_BY_CHANNEL[channel] / dd
+        assert rate[channel] / rate[PaymentChannel.DIRECT_DEBIT] == pytest.approx(published, rel=5e-3), (
+            f"{channel.value}:DD drift is {rate[channel] / rate[PaymentChannel.DIRECT_DEBIT]:.3f} "
+            f"against the gate's published {published:.3f}"
+        )
+    param = inspect.signature(inertia_hazard_for_term).parameters["payment_channel"]
+    assert param.default is inspect.Parameter.empty, "a default channel hands every caller DD's drift"
+    with pytest.raises(ValueError):
+        inertia_hazard_for_term(segment, stint_start=None, engagement_level="active",
+                                payment_channel="cheque")

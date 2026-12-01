@@ -398,7 +398,11 @@ def default_year_departs(customer, start: dt.date, stint_start: dt.date) -> tupl
         build_departure_risks,
         total_departure_probability,
     )
-    from simulation.household_segments import engagement_level_for_customer, tenure_for_customer
+    from simulation.household_segments import (
+        engagement_level_for_customer,
+        payment_channel_for_customer,
+        tenure_for_customer,
+    )
     from simulation.svt_product import SVT_TARIFF_TYPE, inertia_hazard_for_term
     from simulation.switching_propensity import (
         stress_switching_multiplier,
@@ -410,7 +414,8 @@ def default_year_departs(customer, start: dt.date, stint_start: dt.date) -> tupl
         {"tariff_type": SVT_TARIFF_TYPE, "acquisition_date": start.isoformat(),
          "term_end": (start + dt.timedelta(days=365)).isoformat()},
         stint_start=stint_start.isoformat(),
-        engagement_level=engagement_level_for_customer(account).value)
+        engagement_level=engagement_level_for_customer(account).value,
+        payment_channel=payment_channel_for_customer(account).value)
     stress = getattr(getattr(customer.premise, "household", None), "income_stress", None)
     propensity = (stress_switching_multiplier(stress)
                   * tenure_switching_multiplier(tenure_for_customer(account).value)
