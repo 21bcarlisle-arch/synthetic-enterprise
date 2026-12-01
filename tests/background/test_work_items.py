@@ -458,6 +458,26 @@ def test_a_held_atom_step_is_never_picked_and_an_unheld_one_is(tmp_path):
     assert wi.next_item(held, {"world_feature": 1.0}).item is None
 
 
+def test_a_map_row_parked_in_its_block_reason_is_held_and_an_unparked_one_is_drawn(monkeypatch):
+    """Defect named: the store read only the coupled triad and the pass ceilings, so a row whose
+    `block_reason` opens "PARKED" (C34, 1 Dec) was drawn as work every turn. Partition control:
+    the same row without the park is drawn, so a hold that refuses every atom fails here too."""
+    import tools.discovery_pass_ceiling as ceiling
+    from background import supervisor
+    monkeypatch.setattr(supervisor, "_coupled_load_gap_ledger", lambda: {})
+    monkeypatch.setattr(supervisor, "_coupled_world_l3_blocked", lambda a, atoms, ledger: (False, ""))
+    monkeypatch.setattr(ceiling, "core_draw_exclusions", lambda: set())
+    monkeypatch.setattr(ceiling, "saturated_ids", lambda: set())
+    parked = [_atom("C_a", "C_customer_ops", block_reason="PARKED 2026-12-01: no book can decide")]
+    live = [_atom("C_a", "C_customer_ops", block_reason="next build is the debt arm")]
+    holds = wi.atom_holds(parked)
+    assert holds["C_a"].startswith("map row parked: PARKED") and wi.atom_holds(live) == {}
+    held = wi.items_from_maturity_map(parked, holds)[0]
+    free = wi.items_from_maturity_map(live, wi.atom_holds(live))[0]
+    assert wi.next_item(free, {"supplier_feature": 1.0}).item["id"] == "atom-c-a"
+    assert wi.next_item(held, {"supplier_feature": 1.0}).item is None
+
+
 def test_a_written_step_reads_done_once_the_map_shows_no_gap_and_keeps_its_state_while_it_does(
         tmp_path):
     """Defect named: a step written at its first transition outliving its atom's level move, so a

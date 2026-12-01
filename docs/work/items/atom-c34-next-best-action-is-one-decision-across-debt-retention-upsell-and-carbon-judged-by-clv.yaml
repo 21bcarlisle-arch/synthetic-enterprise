@@ -1,0 +1,33 @@
+id: atom-c34-next-best-action-is-one-decision-across-debt-retention-upsell-and-carbon-judged-by-clv
+title: 'C34_next_best_action_is_one_decision_across_debt_retention_upsell_and_carbon_judged_by_clv:
+  level 1 -> 3 (build)'
+lane: supplier
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#C34_next_best_action_is_one_decision_across_debt_retention_upsell_and_carbon_judged_by_clv
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: C34_next_best_action_is_one_decision_across_debt_retention_upsell_and_carbon_judged_by_clv
+blocked_by: []
+occurrences: 1
+state: parked
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked:
+  reason: 'Map row PARKED (re-read 24 Nov): unpark on a book or pooled family of about
+    6,000 default-tariff accounts, or a sourced plan-offer take-up band in simulation.plan_offer_response.PUBLISHED_BASIS'
+  revisit: '2026-12-15'
+obsolete: null
+finding_lane: C_customer_ops
+held: 'map row parked: PARKED, re-read 2026-11-24: both waits are live. (1) No book
+  can decide: the newest has 1,306 accounts (6af7fd0bfd) and holds about 681 default-tariff
+  accounts in a decade, against about 6,000 needed '

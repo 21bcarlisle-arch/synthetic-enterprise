@@ -262,6 +262,11 @@ def atom_holds(atoms: list[dict]) -> dict[str, str]:
         blocked, reason = supervisor._coupled_world_l3_blocked(a, atoms, ledger)
         if blocked:
             holds[a["id"]] = f"coupled triad binding rule 1: {reason}"
+    # The old draw skipped a row whose `block_reason` opens "PARKED"; the store did not, so a
+    # parked C34 was drawn as work each turn (1 Dec). Read before the ceilings, which fail open.
+    for a in atoms:
+        if a["id"] not in holds and supervisor._is_parked(a):
+            holds[a["id"]] = f"map row parked: {str(a['block_reason']).strip()[:200]}"
     try:
         from tools.discovery_pass_ceiling import core_draw_exclusions, saturated_ids
         over = core_draw_exclusions()
