@@ -1,0 +1,37 @@
+id: atom-c4-adoption-physics
+title: 'C4_adoption_physics: level 0 -> 2 (idle)'
+lane: supplier
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#C4_adoption_physics
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: C4_adoption_physics
+blocked_by: []
+occurrences: 1
+state: parked
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked:
+  reason: 'Held by the director''s order, not by its dependencies. His ruling of 24
+    Oct put the long-horizon levers (step 7) behind forward years (step 6), and forward
+    years have not started: 3 of 8 gate atoms are at target (Monday ranking, 30 Nov).
+    The correctness stretch also lists step 7 in ahead_of_steps. BUILD would need
+    sourced distributions for the four hidden traits, and the atom''s own DISCOVER
+    page (adoption_physics_c4.md) says none were found, so a build now would mean
+    inventing them. Unpark when the forward-years gate opens. The knowledge step (published
+    ToU take-up by segment, the friction and threshold evidence) can go first under
+    K8.'
+  revisit: '2026-12-15'
+obsolete: null
+finding_lane: C_customer_ops
+held: null
