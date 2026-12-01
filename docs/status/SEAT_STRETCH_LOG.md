@@ -8,6 +8,48 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-01 — orientation: Against the thesis, this stretch moved backwards on one claim and forwards on understanding
+
+<!-- head: 30f4aed5d27d -->
+
+*Written by the orientation seat from its own record (2026-12-01T12:21:13.406853+00:00; 14 commits, 5 substantive, since 2026-12-01T09:24:28.412355+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 0 both, 14 other.
+
+## What the stretch meant
+
+Against the thesis, this stretch moved backwards on one claim and forwards on understanding. Backwards: the last record called the 20261130a three-arm "the first reading in weeks where the per-customer arm comes out ahead of its baseline". 296d6c802 showed that +GBP 4.86 and rankq's -GBP 2.45 come from two different instruments. On rankq's own files the 20261130a measure reads +0.06, and 20261130a ran with the better belief OFF. So the per-customer book still does not demonstrably beat the flat-rules twin. The rest of the move, from +0.06 to +4.86, is the level arm doing worse, and nobody can yet say why. That framing was my error and is listed below. Forwards: the £272k profit fall is attributed (228db81cc). About three-quarters of it is the book going back to 400 supply points, about a quarter is the T&D losses the world now charges (S3), and about £15k cannot be split yet. Parts of that are corrections that make the figure truer. But the losses leg exposes a live supplier gap: the company prices electricity without the losses it is settled for, which is roughly 10.6% of its energy cost (S3 pair, -£78k). No real supplier misses that, and it sits under B12's question of whether a renewal floor is the true unit cost. B12's desk grade was drawn this time, so the Lane 0 reissue worked. It found the floor symptom gone (0/13), and it found that a6de6f977c's prediction cannot be graded, because no run output keys writer 1's margin per term. That writer is landing now (surgical_land pid 1707409). The director's ruling makes the work-system cut-over the first job, due Friday 4 Dec. Its core landed at 30f4aed5d: the map's atom steps are now the queue, and the store's pick is already the B12 supplier atom. Its knowledge-row leg has been refused twice in an hour. The first time, the commit message gate failed; the second time, the gate went red on test_a_control_reads_python_as_code, because items_from_knowledge_gaps reads Python as text. A third attempt is queued. The balance is poor: 14 commits, 5 substantive, and the classifier puts all 14 under "other". No supplier code landed. Records, staging, advisor and seat commits are 9 of 14, which is exactly what the ruling's bookkeeping cap is aimed at. Every previous focus item was drawn. Two are finished and leave focus: the value-arm record and the publish re-arm (3223d61f6, whose 3e91a1c323 book is held by the weekly window, not refused). B12 returns under a new key for the grade that is now possible.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 09:24 1 Dec -- unchanged. 12:21 1 Dec -- unchanged. The switch-on still waits on the ending-term arms' re-run. That is held on the fix-0 landing, which now waits on anchor10's capture (anchor9 missed 2021 by +0.82pp, 061ab7ffd).
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 09:24 1 Dec -- it is the world's (1.6%, n 959), and it is W2_30's missing year-to-year term. 12:21 1 Dec -- unchanged.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 09:24 1 Dec -- unchanged; latent. 12:21 1 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 09:24 1 Dec -- moved but not settled (+4.86 over its twin on 20261130a). 12:21 1 Dec -- 296d6c802: that +4.86 is a different instrument from rankq's. On rankq's own files it reads +0.06, with the better belief off, so the advantage is not shown. The rest of the move is the level arm and cannot yet be attributed.
+- corrected: THE SEAT'S OWN, NEW. I put B12's L2 desk grade in focus 1 under its atom id. The draw refuses that atom on director_gate (blocked_on=None), so the steer could not reach any worker, and the item the record said mattered most was never drawn. 12:21 1 Dec -- corrected: the Lane 0 key was drawn and landed b3a20d247, retired 10:02Z.
+- corrected: THE MACHINE'S, NEW. The gas-repeat focus item was tombstoned as finished, but the DONE it was written against was not met: the finding still reads BLOCKING in the staging root, although bab2a1e6f traced its cause. 12:21 1 Dec -- corrected: 3223d61f6 moved it to done, ccbf09270 made the brief stop counting findings the store has closed, and the brief's blocking list is now empty.
+- corrected: THE SEAT'S OWN, THIS STRETCH. At 09:24 I wrote that the 20261130a three-arm was "the first reading in weeks where the per-customer arm comes out ahead of its baseline". It was a different instrument from rankq's, read with the better belief off, and on rankq's files it reads +0.06 (296d6c802). The caveat sat beside the claim, but the claim still led.
+- NOT corrected: THE COMPANY'S, NEW. The company prices electricity without the transmission and distribution losses it is settled for. That is about 10.6% of energy cost (the S3 pair, -GBP 78,079), and it is about a quarter of the £272k fall that 228db81cc attributed. Focus 3 owns it.
+- corrected: THE MACHINE'S, NEW. The published net fell 39% (601887d76a to 372beda92f), and nothing on origin explained it until the director asked. 12:21 1 Dec -- corrected by 228db81cc. The class remains: a headline move has no automatic attribution.
+- NOT corrected: THE MACHINE'S, NEW. The cut-over's knowledge-row landing died twice in an hour. The first attempt failed the commit-msg gate, before any test ran. The second failed test_a_control_reads_python_as_code on items_from_knowledge_gaps. Both are failures a pre-run of the cheap gates names in seconds. Focus 1 owns the re-land.
+
+## Chosen against
+
+- Launch the one-variable value-arm pair (book 61118 on the 20261130a tree) that 296d6c802 pre-registered
+- Re-run the ending-term arms or the rankq regrade, or switch on the corrected churn belief, ahead of fix-0
+- Fix the world's deemed and flex standing-charge writers, or build N17's year-to-year term
+- Ship the sign-in page ahead of the cut-over
+- Dispose of the eleven worktrees whose commits no remote keeps, or work the repeating machine alarms
+
+## Focus for the next stretch
+
+- `the-work-system-cut-over-by-friday-4-dec`
+- `b12-grade-a6de6f977c-on-the-first-book-with-term-margin-log`
+- `the-company-prices-electricity-with-the-losses-it-is-settled-for`
+- `the-public-sign-in-page-is-the-poesys-summary`
+
+---
+
 ## 2026-12-01 — orientation: The first reading in weeks where the per-customer arm comes out ahead of its baseline arrived this stretch, and it is not yet an answer
 
 <!-- head: d6eac8bd8dc0 -->
