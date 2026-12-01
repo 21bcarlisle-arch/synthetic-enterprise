@@ -8,7 +8,7 @@ class: standard
 severity: LATENT
 source: finding
 evidence:
-- docs/staging/SEAT_FINDING_A_COLD_READ_OF_THE_SWITCHING_AND_PAYMENTS_PAGES_FINDS_A_FIVE_DAY_CLOCK_READ_FROM_SIGN_UP_AND_AN_ABSOLUTE_DD_RULE_THE_PAGE_HEDGES_2026-10-25.md
+- docs/staging/done/SEAT_FINDING_A_COLD_READ_OF_THE_SWITCHING_AND_PAYMENTS_PAGES_FINDS_A_FIVE_DAY_CLOCK_READ_FROM_SIGN_UP_AND_AN_ABSOLUTE_DD_RULE_THE_PAGE_HEDGES_2026-10-25.md
 knowledge_gap: null
 insight: null
 decider: machine
@@ -16,12 +16,12 @@ director_rank: null
 atom: null
 blocked_by: []
 occurrences: 1
-state: open
+state: done
 opened_at: '2026-10-25T00:00:00+00:00'
 chosen_at: null
-closed_at: null
+closed_at: '2026-12-01T09:35:58+00:00'
 chosen_by: null
-done_evidence: null
+done_evidence: 69201e5fd
 parked: null
 obsolete: null
 finding_lane: H_harness
