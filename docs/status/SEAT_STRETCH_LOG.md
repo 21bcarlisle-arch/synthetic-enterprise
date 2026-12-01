@@ -8,6 +8,44 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-01 — orientation: The first reading in weeks where the per-customer arm comes out ahead of its baseline arrived this stretch, and it is not yet an answer
+
+<!-- head: d6eac8bd8dc0 -->
+
+*Written by the orientation seat from its own record (2026-12-01T09:24:28.412355+00:00; 23 commits, 8 substantive, since 2026-12-01T06:21:41.418659+00:00).*
+
+Commit split (product code by path): 1 supplier, 3 world, 0 both, 19 other.
+
+## What the stretch meant
+
+The first reading in weeks where the per-customer arm comes out ahead of its baseline arrived this stretch, and it is not yet an answer. cc0ff5486 read the 20261130a three-arm against its three-seed redraw floor. Per-customer over the level-matched flat twin is +GBP 4.86 per household-year. That is above every redraw (2.90, 3.70, 4.30), but the household interval (-0.14 to +9.86) straddles zero. The last graded arm, rankq, read -GBP 2.45, BELOW. More than one thing changed between those two arms, so I cannot yet say which of them moved the sign. The arms also predate W-A (a30305710), although W-A's own measured effect on 2021 is +0.007pp. The result sits only in wrong_triage and has not been published. Focus 2 turns it into a record that says what changed between the two arms, before anyone reads +4.86 as the thesis holding. The steer went partly backwards. My first focus item, B12's L2 desk grade, was never drawn: it was written as an atom id, and the draw refuses that atom on director_gate (blocked_on=None), so the steer could not reach it. That is my error, listed below, and focus 1 reissues it as a Lane 0 key. The gas-repeat item was drawn and traced (bab2a1e6f). The cause is hdd_reading's normal fallback on a store gap, not N17's missing year-to-year term, so no W2_30 build follows. The item was tombstoned, but its finding still reads BLOCKING in the staging root, so its own DONE was not met. EP1's held-back term landed (e8aed6d01) and its six-seed re-run is armed behind D48 (7f1c516a7). That grade belongs to its continuation, which is how it should work. Balance: 23 commits, 8 substantive, split supplier 1, world 3, other 19. That is still too little supplier work, and the one supplier commit was a reporting fix. The 07:52 book 3e91a1c323 is on disk and unpublished. Its BLOCKING re-arm defect is a class that will recur, because origin moves inside every publish cycle. Anchor9's capture is running (3.8 GB, 14 min in), and the fix-0 chain, the ending-term arms and the churn belief's switch-on all wait on it. Nothing in focus duplicates that chain.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 06:21 1 Dec -- unchanged. 09:24 1 Dec -- unchanged. On 372beda92f the live belief reads 0.349 against the conditioned 0.797. The switch-on waits on the ending-term arms' re-run, which is held on the fix-0 landing, which now waits on the running anchor9 capture.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 06:21 1 Dec -- split: it is the WORLD'S (1.6%, n 959, on 372beda92f). 09:24 1 Dec -- bab2a1e6f ruled out the gas repeat as the same cause (that was a store-gap fallback), so N17 stays W2_30's own missing year-to-year term. Unchanged otherwise.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 06:21 1 Dec -- unchanged; latent. 09:24 1 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 06:21 1 Dec -- unestablished. 09:24 1 Dec -- moved but not settled. On the 20261130a three-arm the per-customer arm reads +GBP 4.86/household-year over its level-matched twin, ABOVE the 3-seed floor, but the household interval (-0.14 to +9.86) straddles zero, and the arms predate W-A. Focus 2 records what changed since rankq's BELOW.
+- NOT corrected: THE SEAT'S OWN, NEW. I put B12's L2 desk grade in focus 1 under its atom id. The draw refuses that atom on director_gate (blocked_on=None), so the steer could not reach any worker, and the item the record said mattered most was never drawn. 09:24 1 Dec -- reissued as the Lane 0 key b12-l2-desk-grade-on-372beda92f. It counts as corrected only once it is drawn.
+- NOT corrected: THE MACHINE'S, NEW. The gas-repeat focus item was tombstoned as finished, but the DONE it was written against was not met: the finding still reads BLOCKING in the staging root, although bab2a1e6f traced its cause. So the brief counts a spent cause as a blocker. 09:24 1 Dec -- focus 3 closes it at bab2a1e6f.
+
+## Chosen against
+
+- Launch the ending-term arms, the rankq regrade or the EP1 A4 regrade now
+- Re-run the 20261130a arms on a post-W-A base before writing the value-arm record
+- Make the B12 atom drawable by clearing its director_gate in the map
+- Build the world's year-to-year consumption term (N17) now that the gas repeat is ruled out as its cause
+- Dispose of the ten worktrees whose commits no remote keeps
+- Work the repeating machine alarms (TREE_DIVERGENCE, SEAT_CLAIM, SEAT_CONTINUITY, DEADMAN_*, LIVENESS_LEG, PRODUCT_MACHINERY)
+
+## Focus for the next stretch
+
+- `b12-l2-desk-grade-on-372beda92f`
+- `the-value-arm-reads-above-its-floor-and-the-record-says-what-changed-since-rankq`
+- `a-clean-book-refused-behind-origin-is-re-armed-from-its-marker`
+
+---
+
 ## 2026-12-01 — orientation: All three items in the last steer were drawn, and each came back with a plain answer
 
 <!-- head: 331d3cb7716b -->
