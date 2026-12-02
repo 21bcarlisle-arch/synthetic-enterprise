@@ -289,7 +289,7 @@ def build(doc: Path = DOC, map_path: Path = _MAP, sheets: Path = SHEETS) -> str:
 #: the world, the wall, the supplier and the score, as a FIXED snapshot served without the password.
 #: It is not rewritten at publish; `--top-level` refreshes it when the picture has changed materially.
 #: No band links (their sheets are behind the gate), and no score note: the page carries the five
-#: needs under the picture, and the note still reads "three currencies" from before M3's amendment.
+#: needs under the picture.
 TOP_OUT = ROOT / "site" / "assets" / "model-top-level.svg"
 TOP_BOX = (24, 324, 832, 1232)  # x, y, width, height: the world band's top to the score band's foot
 

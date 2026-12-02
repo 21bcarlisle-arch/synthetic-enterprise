@@ -58,6 +58,8 @@ rather than merely unreachable.
 
 **2. There are three currencies — money, time and carbon — and only money has been optimised.**
 
+*Corrected 2 Dec: written under the 28 Aug mission. M3 as amended on 31 Oct and 14 Nov reads "Money, time and carbon, and the ways money is shaped", with money measured as cost and cash flow and peace of mind as certainty and control; see `DIRECTOR_CANON.md`.*
+
 | | household side (value CREATED) | our side (value SHARED) |
 |---|---|---|
 | **money** | **instrumented 2026-08-28** — `company/analytics/household_value_share.py` computes what a household kept against the published SVT at its own metered volumes, per customer-year; read by the price ladder, carried per ARM by the value-cycle A/B, and **published beside the company's own net margin on `/capabilities/` since 2026-08-28** — the first surface on which a reader meets both sides of one decision; read by no decision surface (`A47` at L2) | **EARN** — instrumented; the only leg of the *scored* objective |
@@ -349,7 +351,7 @@ score:
     - {name: SURVIVE, sub: "hard constraint · judged worst-case"}
     - {name: EARN, sub: "expected value · probability-weighted"}
     - {name: CARBON, sub: "CO₂ saved & could save (CO1)"}
-  note: "The household is saved in three currencies: **money, time and carbon** (M3). £/tCO₂e is an internal diagnostic (CO3)."
+  note: "The household is saved in **money, time and carbon, and the ways money is shaped** (M3). £/tCO₂e is an internal diagnostic (CO3)."
 now:
   heading: NOW — PHASE 1, BUILD (V1)
   items:
