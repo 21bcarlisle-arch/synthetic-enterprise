@@ -188,7 +188,7 @@ One variable: `GAS_LEVEL_FROM_THE_FABRIC_TRACE` False against True, same seed, s
 If Q1 or Q2's ordering fails, the switch did not reach settlement and the arm is a defect, not a result.
 P&L is not graded (R13).
 
-## The book pair: launched, not yet graded (2026-12-02, item `gas-level-from-the-fabric-trace-book-pair`)
+## The book pair: graded (2026-12-02, item `gas-level-from-the-fabric-trace-book-pair`)
 
 Launched as long job `gaslevel-book-pair` (`background.launch_long_job`, log `/var/tmp/se-gaslevel/pair.log`)
 on c68e5d6f01 in worktree `/var/tmp/se-gaslevel/wt`: `run_arm.py off`, then `run_arm.py on`, each the
@@ -207,3 +207,35 @@ Q4 and Q5 trivially pass. **One thing the pre-registration did not foresee:** 42
 gas-heated fabric homes have no NEED floor-area band (`floor_area_band` None). Q3 is graded on the 40
 that have one, and band 4 has n = 1, band 5 n = 3. Q3 can only be read weakly at the top, whichever way
 it falls. Q1 and Q2 use all of them.
+
+### Graded (`/var/tmp/se-gaslevel/PAIR_GRADED`, 04:45 2026-12-02; rows `pair_rows.json`)
+
+Gas-heated fabric homes with a whole 2022: off 90, on 91, 90 in both. Electric-heated: 25 in both.
+
+| | prediction | book | verdict |
+|---|---|---|---|
+| Q1 | corr(HLC, 2022 gas) ~0.23 → above 0.7 | 0.23 → **0.95** | PASS |
+| Q2 | flat < terraced < semi < detached; ±30% of Fig 45, flats 25–45% under | flat 8.7 (−36%), terraced 20.2 (−17%), semi 30.2 (+11%), detached 33.4 (−7%); ordering holds | PASS |
+| Q3 | bands 2–5 within ±20% of Fig 44; band 1 20–40% under | band 1 9.0 (−24%), 2 20.1 (−7%), **3 44.4 (+34%)**, **4 53.6 (+24%, n 2)**, **5 98.0 (+71%, n 3)**; 41 homes have no band | **FAIL** |
+| Q4 | total moves by less than ±15%, expected to FALL about 10% | 2336 → 2627 kWh/day over the 90 in both, **+12.5%** | PASS on the bound; **direction wrong** |
+| Q5 | electric-heated homes' electricity identical to the kWh | 142,077 = 142,077 kWh, largest per-home diff 0.00 | PASS |
+
+The switch reached settlement: Q1 and Q2's ordering pass, so the arm is a result, not a defect, and Q5 shows
+the change stayed in gas.
+
+**Corrections, beside the predictions.** Q4: I predicted a ~10% fall from the medians (25.4 → 21.5).
+That was a median argument applied to a total; the total rose 12.5% because the large homes, which the
+draw had held near the band (detached 21.7 off), now carry their fabric (33.4 on), and the top bands carry
+more still. Q3: I expected bands 3–5 within 20% because the offline probe put them at +2%, +8%, +19%. The
+book puts them at +34%, +24%, +71%. The probe's arithmetic did not carry into the book at the top.
+
+**Where the book departs from the probe** (book `on` 2022 gas over the probe's `settled`, per home, 89
+matched): median 1.07, but the spread is **0.52 to 2.03**. By band the medians are 1.26, 1.02, 1.07, 1.14,
+1.44. So the median home settles about where the arithmetic said; individual homes settle at half or
+double. The probe fits the split on 2021 C1 and settles by the two-term form on 2022 HDD; the book adds
+the EPC multiplier on the term's day, moved legs refitting on a new dwelling, and whatever else the run
+path does between `_WORLD_BASE_AQ_KWH` and `true_consumption_kwh`. **I cannot yet say which of those
+carries the scatter.** Prediction, written now: the homes with ratio far from 1 are those whose household
+moved or whose EPC multiplier changed between the trace's first day and 2022; if the ratios near 2 and 0.5
+are not concentrated there, the level is being taken from a different trace day or split than the one
+the build reads. That is the next one-variable probe; it is a fidelity question, not a defect in the switch.
