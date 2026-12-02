@@ -615,25 +615,27 @@ def ep1_scores(records: list[dict], customers: list[dict], cut: int,
             and rate.get(a) is not None and a in legs}
 
 
-#: The wholesale shock's settlement months, inclusive (prereg
-#: SEAT_PREREG_EP1_A_CRISIS_ROBUST_RATE_2026-12-01). Start: the supplier-failure wave, public at the
-#: time (docs/market_research/gb_supplier_failures_and_solr_transfers_2021_22.md, Oxera for Ofgem
-#: Table 3.1). End: the window `tools/couple_w2_11_d5.py::_GAS_CRISIS_END` already uses for the same
-#: regime; it is history by Dec 2023 and not reached by a cut inside the window, so no cut reads it
-#: with hindsight.
-EP1_SHOCK_MONTHS = ("2021-09", "2023-03")
-
-
 def ep1_rate_outside_shock(records: list[dict], customers: list[dict], cut: int,
-                           window=EP1_SHOCK_MONTHS) -> dict[str, float]:
-    """R1: EP1's own rate (`settled_year_margins`) on the records settled by the cut whose month
-    is OUTSIDE the shock window. An account with no such month is absent, and the caller says it
-    fell back. Bounded at the cut exactly as `ep1_scores` is."""
-    from company.analytics.customer_value_view import build_cost_to_serve, settled_year_margins
-    cutoff, (lo, hi) = f"{cut}-12-31", window
-    seen = [r for r in records if str(r["settlement_date"])[:10] <= cutoff
-            and not lo <= str(r["settlement_date"])[:7] <= hi]
-    return settled_year_margins(build_cost_to_serve(seen, customers), seen) if seen else {}
+                           window=None) -> dict[str, float]:
+    """R1 at a cut: the company's own `settled_year_margins_outside_shock` on the records settled
+    by the cut, over its one window (`customer_value_view.EP1_SHOCK_MONTHS`, which carries the
+    prereg's sources) unless one is given. An account with no month outside the window is absent,
+    and the caller says it fell back. Bounded at the cut exactly as `ep1_scores` is. Imported
+    late, as every company read here is, so a member seeds before anything loads."""
+    from company.analytics.customer_value_view import (
+        EP1_SHOCK_MONTHS,
+        settled_year_margins_outside_shock,
+    )
+    cutoff = f"{cut}-12-31"
+    seen = [r for r in records if str(r["settlement_date"])[:10] <= cutoff]
+    return settled_year_margins_outside_shock(seen, customers, window or EP1_SHOCK_MONTHS)
+
+
+#: P5, published beside every EP1 ranking term (design note EP1_A_CRISIS_ROBUST_RATE_2026-12-02 §2):
+#: at 2020 the accounts EP1 left unvalued realised less, within segment, than the ones it scored
+#: (AUC - 0.5 = -0.068 [-0.118, -0.016]; about -0.2 at 2022 and 2023).
+EP1_RANKING_SCOPE = ("graded on the accounts EP1 scored, which realise more than the ones it "
+                     "left unvalued: the term orders the valued accounts, not the book (P5)")
 
 
 def _concordance_within_segment(rows) -> dict:
@@ -726,6 +728,7 @@ def ep1_ranking(run: dict, customers: list[dict], cuts=EP1_CUTS) -> dict:
             [(f.segment, s, f.flat_margin_gbp, f.realised_margin_gbp) for f, s in kept])
         out[str(cut)] = {
             "graded": len(kept), "ep1_unvalued": bt.accounts_graded - len(kept), **cell,
+            "scope": EP1_RANKING_SCOPE,
             # account, segment, L, I1, flat margin, realised held-back margin, then R1: I1 on
             # the months outside the shock window (None: no such month, so R1 falls back to I1)
             "accounts": [[f.account_id, f.segment, s[0], round(s[1], 4),
@@ -1208,7 +1211,8 @@ def main(argv: list[str] | None = None) -> int:
     print(json.dumps({"refused_members": refused, "policy": policy, **readout(rows, mixes),
                       "b11_within_segment": pool_b11(pooled),
                       "ep1_within_segment": pool_b11(pooled, EP1_CUTS, "ep1_ranking",
-                                                     ("EP1", "flat"))}, indent=1))
+                                                     ("EP1", "flat")),
+                      "ep1_scope": EP1_RANKING_SCOPE}, indent=1))
     return 0
 
 

@@ -701,6 +701,8 @@ def test_the_stamp_carries_r1_on_every_scored_row_and_the_unvalued_rows_apart(mo
     assert cell["accounts"] and all(len(a) == 7 for a in cell["accounts"])
     assert {a[0] for a in cell["unvalued"]}.isdisjoint(a[0] for a in cell["accounts"])
     assert [a[0] for a in cell["unvalued"]] == ["C1"] and cell["ep1_unvalued"] == 1
+    # P5 travels with the term it scopes (design note EP1_A_CRISIS_ROBUST_RATE_2026-12-02 §4.2).
+    assert cell["scope"] == sf.EP1_RANKING_SCOPE and "P5" in cell["scope"]
 
 
 def test_every_within_segment_verdict_is_reachable_and_a_thin_segment_is_counted_out():

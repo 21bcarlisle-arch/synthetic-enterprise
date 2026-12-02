@@ -98,6 +98,7 @@ __all__ = [
     "observed_book_renewals",
     "observed_tenure_positions",
     "settled_year_margins",
+    "settled_year_margins_outside_shock",
 ]
 
 #: Contract term in years, by the roster's own `contract_type`. Anything unmapped
@@ -108,6 +109,23 @@ __all__ = [
 #: churn model does not believe it has.
 _CONTRACT_TERM_YEARS = {"fixed_1yr": 1.0, "fixed_2yr": 2.0, "fixed_3yr": 3.0}
 _DEFAULT_TERM_YEARS = CONTRACT_LENGTH_DAYS / 365.0
+
+#: THE WHOLESALE SHOCK'S SETTLEMENT MONTHS, inclusive: a stated belief, not a measurement, used by
+#: R1 (`settled_year_margins_outside_shock`). Design note
+#: docs/design/EP1_A_CRISIS_ROBUST_RATE_DESIGN_NOTE_2026-12-02.md §3. Start: the supplier-failure
+#: wave, public as it happened (docs/market_research/gb_supplier_failures_and_solr_transfers_2021_22.md,
+#: Oxera for Ofgem Table 3.1). End: a supplier's judgement that the shock was over, the month before
+#: the cap fell; a valuation dated inside the window has no record past its own date, so it never
+#: reads the end. GAP: no source read says real suppliers set crisis margins aside when valuing a
+#: customer. `tools/seed_family.py` graded it with this one definition.
+EP1_SHOCK_MONTHS = ("2021-09", "2023-03")
+
+#: (2026-12-02, EP1) Whether EP1 values an account by its margin per settled year OUTSIDE the shock
+#: window (R1, falling back to every month where it has none outside) rather than over every month
+#: (R0). Ready and off: R1 beat R0 at the 2022 cut by +0.152 [+0.126, +0.177] on six books of one
+#: world, and switch-on waits on a replication on a differently shaped shock (design note §4.3, F11).
+#: Both rates are published on every snapshot either way.
+EP1_SHOCK_MONTHS_SET_ASIDE_IN_THE_VALUATION: bool = False
 
 
 @dataclass(frozen=True)
@@ -135,6 +153,10 @@ class CustomerValueView:
     #: population's blanks and ceased accounts, not only against a fixture —
     #: which is the difference between built and dark.
     three_horizon_clv: BookCLV
+    #: Both of EP1's margins per settled year, by billing account: `all_months` (R0) and
+    #: `outside_shock` (R1, absent where the account settled no month outside the window), with
+    #: `in_use` naming the one `three_horizon_clv` was valued on.
+    settled_year_margin_rates: dict
 
 
 def build_customer_value_view(
@@ -177,11 +199,17 @@ def build_customer_value_view(
     valued_on = (
         max(r["settlement_date"] for r in settlement_records) if settlement_records else None
     )
+    all_months = settled_year_margins(cost_to_serve, settlement_records)
+    outside_shock = settled_year_margins_outside_shock(settlement_records, customers)
+    margins = (
+        {a: outside_shock.get(a, m) for a, m in all_months.items()}
+        if EP1_SHOCK_MONTHS_SET_ASIDE_IN_THE_VALUATION else all_months
+    )
     three_horizon_clv = estimate_book(
         _clv_observables(
             churn_risk, enterprise_value, customers, ceased,
             observed_tenure_positions(settlement_records, customers),
-            settled_year_margins(cost_to_serve, settlement_records),
+            margins,
         ),
         book_exits=observed_book_exits(settlement_records, ceased, customers),
         book_renewals=observed_book_renewals(settlement_records, customers, ceased),
@@ -194,6 +222,14 @@ def build_customer_value_view(
         enterprise_value=enterprise_value,
         cost_to_serve_ledger_events=cost_to_serve_ledger_events,
         three_horizon_clv=three_horizon_clv,
+        settled_year_margin_rates={
+            "all_months": all_months,
+            "outside_shock": outside_shock,
+            "in_use": (
+                "outside_shock" if EP1_SHOCK_MONTHS_SET_ASIDE_IN_THE_VALUATION else "all_months"
+            ),
+            "window": list(EP1_SHOCK_MONTHS),
+        },
     )
 
 
@@ -412,6 +448,25 @@ def settled_year_margins(
     }
 
 
+def settled_year_margins_outside_shock(
+    settlement_records: list[dict],
+    customers: list[dict],
+    window: tuple[str, str] = EP1_SHOCK_MONTHS,
+) -> dict[str, float]:
+    """R1: `settled_year_margins` over only the records whose settlement month is outside `window`.
+
+    Cost to serve is rebuilt on the same records, so the margin and its months come from one
+    population. An account with no month outside the window is absent; the caller falls back to
+    R0 for it and says so. No `as_of` here for the module's own reason: the caller bounds the
+    records, and a bounded window never contains a month after the end it would need to read.
+    """
+    lo, hi = window
+    outside = [r for r in settlement_records if not lo <= r["settlement_date"][:7] <= hi]
+    if not outside:
+        return {}
+    return settled_year_margins(build_cost_to_serve(outside, customers), outside)
+
+
 def _clv_observables(
     churn_risk: dict,
     enterprise_value: dict,
@@ -598,9 +653,9 @@ def build_three_horizon_clv_snapshots(
             if records_to_year
             else None
         )
-        book = build_customer_value_view(
-            records_to_year, customers, price_differential_pct
-        ).three_horizon_clv
+        view = build_customer_value_view(records_to_year, customers, price_differential_pct)
+        book = view.three_horizon_clv
+        rates = view.settled_year_margin_rates
         positions = observed_tenure_positions(records_to_year, customers)
         basis = book
         out[year] = {
@@ -609,6 +664,8 @@ def build_three_horizon_clv_snapshots(
             "covers_full_year": edge is not None and edge >= cutoff,
             # The rate this year's belief was discounted at: the one in force at its edge.
             "discount_rate": book.discount_rate,
+            "margin_rate_in_use": rates["in_use"],
+            "shock_window": rates["window"],
             "at_reported_rates": book.as_published_dict()["at_reported_rates"],
             # The n behind H2's hazard at this cutoff, so a reader can see a year
             # valued on three account-years apart from one valued on ninety.
@@ -634,6 +691,11 @@ def build_three_horizon_clv_snapshots(
                     },
                     # Where in the book's life table H2 started reading this account.
                     "next_tenure_year": positions.get(account.account_id),
+                    # R0 and R1 beside each other; `in_use` at the year says which was valued.
+                    "margin_per_settled_year": {
+                        "all_months": rates["all_months"].get(account.account_id),
+                        "outside_shock": rates["outside_shock"].get(account.account_id),
+                    },
                 }
                 for account in sorted(book.accounts, key=lambda a: a.account_id)
             },
