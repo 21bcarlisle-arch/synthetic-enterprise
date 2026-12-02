@@ -113,3 +113,14 @@ not to today's numbers. On both renewal legs, equal annual pounds give an equal 
 fixed percentage the response rises with size. A percent-keyed leg fails the first assertion. A
 leg that dropped the scale altogether fails the second. It also asserts that size adds no level
 term at parity, so a pound-keying cannot be faked by adding a size intercept.
+
+## 5. §3.2 is built, behind a switch (2026-12-02)
+
+`DecisionPolicy.learn_price_response_in_pounds` (default off) books and applies B8's correction per
+`own_move × churn_model.rate_response_size_scale`, the rate term's own exposure. One function,
+`discovered_price_sensitivity.correction_exposure`, serves both the learning site and the
+application site, so they cannot drift into different units. The control in §4 now covers the
+learned leg at both sites: equal pounds book equal exposure, equal pounds get equal belief, and
+the percent-keyed arm is shown to fail both. The pair that would turn the switch on is
+pre-registered in `docs/staging/records/SEAT_PREREG_B8_CORRECTION_IN_POUNDS_2026-12-02.md`. It has not
+been run.

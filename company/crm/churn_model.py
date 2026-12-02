@@ -114,6 +114,25 @@ SIZE_REFERENCE_KWH_GAS = 9500.0
 #: scale rather than their own (`bill_scale_for` returns None off-domestic).
 MAX_SIZE_SCALE = 4.0
 
+
+def rate_response_size_scale(annual_consumption_kwh: float, fuel: str, segment: str) -> float:
+    """How many reference households' worth of pounds one point of price move is to this account:
+    own metered kWh over the published typical, capped at MAX_SIZE_SCALE. The one definition the
+    rate term and B8's learned correction share (PB5), so a percent move becomes pounds the same
+    way on both. Full reasoning at the size term in `estimate_churn_probability`.
+
+    OFF-DOMESTIC AND UNKNOWN BOTH GET 1.0, for different reasons that land in the same place. The
+    survey is a DOMESTIC survey, so extrapolating it onto an I&C account is the x599.6 mistake the
+    world already documents and refuses. And an account with no consumption on record gets the
+    unscaled response rather than a guessed one -- a zero would silence the rate term entirely,
+    which is a louder error than not scaling it.
+    """
+    reference_kwh = SIZE_REFERENCE_KWH_GAS if fuel == "gas" else SIZE_REFERENCE_KWH_ELEC
+    if segment == "resi" and annual_consumption_kwh and annual_consumption_kwh > 0:
+        return min(float(annual_consumption_kwh) / reference_kwh, MAX_SIZE_SCALE)
+    return 1.0
+
+
 BILL_STRESS_SENSITIVITY = 0.25
 #: A NAMED GAP, NOT A THRESHOLD ANYONE PUBLISHED — and it was searched for before this was written
 #: (2026-09-22, Lane 0). Full working, with the seven places looked and what each holds:
@@ -731,16 +750,7 @@ def estimate_churn_probability(
     # why the world's own `churn_position_multiplier` calls it "something the company can
     # legitimately act on". Nothing here reads a world internal; the company derives its own scale
     # from its own meter reads and a published band.
-    size_reference_kwh = SIZE_REFERENCE_KWH_GAS if fuel == "gas" else SIZE_REFERENCE_KWH_ELEC
-    if segment == "resi" and annual_consumption_kwh > 0 and size_reference_kwh > 0:
-        size_scale = min(annual_consumption_kwh / size_reference_kwh, MAX_SIZE_SCALE)
-    else:
-        # OFF-DOMESTIC AND UNKNOWN BOTH GET 1.0, for different reasons that land in the same place.
-        # The survey is a DOMESTIC survey, so extrapolating it onto an I&C account is the ×599.6
-        # mistake the world already documents and refuses. And an account with no consumption on
-        # record gets the unscaled response rather than a guessed one -- a zero would silence the
-        # rate term entirely, which is a louder error than not scaling it.
-        size_scale = 1.0
+    size_scale = rate_response_size_scale(annual_consumption_kwh, fuel, segment)
 
     hangover_uplift = CRISIS_HANGOVER_BASE_UPLIFT if hangover_periods_remaining > 0 else 0.0
     p = (base_rate + effective_rate_sensitivity * size_scale * own_move_pct

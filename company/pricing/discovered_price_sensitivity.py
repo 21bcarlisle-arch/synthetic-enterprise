@@ -87,6 +87,28 @@ def own_move(new_rate_gbp_per_mwh: float, old_rate_gbp_per_mwh: float | None, fu
             / float(old_rate_gbp_per_mwh) - float(market_rate_move_pct(renewal_year, fuel=fuel)))
 
 
+def correction_exposure(move: float | None, annual_consumption_kwh: float, fuel: str | None,
+                        segment: str = "resi") -> float | None:
+    """What the learned correction multiplies: the own move, or, where the active policy keys it
+    in pounds (PB5), the own move x `churn_model.rate_response_size_scale` -- the quantity the rate
+    term already uses. Learning and applying must both read this, or the slope is learned in one
+    unit and priced in another. The prior (`PRIOR_DELTA_SD` = RATE_SENSITIVITY) is already in
+    the pound-keyed unit, because RATE_SENSITIVITY multiplies the same product in the rate term.
+
+    Off, a large home and a small one at the same percentage get the same correction, which
+    over-corrects the small home and under-corrects the large one by their distance from the
+    book's mean size (docs/market_research/pounds_or_percent_the_scale_a_gb_switching_decision_
+    keys_on_2026-12-02.md section 3).
+    """
+    if move is None:
+        return None
+    from company.policy.decision_policy import active_policy
+    if not active_policy().learn_price_response_in_pounds:
+        return move
+    from company.crm.churn_model import rate_response_size_scale
+    return move * rate_response_size_scale(annual_consumption_kwh, str(fuel), segment)
+
+
 def own_move_against_default(new_rate_gbp_per_mwh: float, fuel: str, on_date: str | dt.date
                              ) -> float | None:
     """The offer's gap to the published default tariff for this fuel on this day, ex VAT --

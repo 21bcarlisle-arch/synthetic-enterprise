@@ -146,6 +146,11 @@ class DecisionPolicy:
     #: own closed renewals (`company.pricing.discovered_price_sensitivity`). Off on every existing
     #: policy, so no run that does not ask for it moves.
     learn_price_response: bool = False
+    #: PB5 (2026-12-02): learn and apply that correction per POUND of move -- own move x the rate
+    #: term's own size scale -- rather than per percent. Off on every existing policy, so the
+    #: graded B8 books reproduce; the pair that would turn it on is pre-registered in
+    #: docs/staging/records/SEAT_PREREG_B8_CORRECTION_IN_POUNDS_2026-12-02.md.
+    learn_price_response_in_pounds: bool = False
     #: (2026-10-03) The value scorer knows a household that STAYS pays at most its default: a
     #: domestic fix cannot auto-renew, so a stayer refuses one above the default and is billed the
     #: default. Off on every existing policy; `VALUE_ARM_CAPPED_POLICY` turns it on.
@@ -501,6 +506,12 @@ VALUE_ARM_POLICY = replace(
 #: The value arm pricing with the price response it learned from its own book (B8).
 VALUE_ARM_LEARNED_POLICY = replace(
     VALUE_ARM_POLICY, name="value_arm_learned", learn_price_response=True)
+
+#: PB5: the learned value arm with its correction keyed in pounds. The right-hand arm of the pair
+#: pre-registered in docs/staging/records/SEAT_PREREG_B8_CORRECTION_IN_POUNDS_2026-12-02.md; not run yet.
+VALUE_ARM_LEARNED_IN_POUNDS_POLICY = replace(
+    VALUE_ARM_LEARNED_POLICY, name="value_arm_learned_in_pounds",
+    learn_price_response_in_pounds=True)
 
 #: The value arm scoring a stayer at what it is billed, which is never above the default.
 VALUE_ARM_CAPPED_POLICY = replace(

@@ -54,6 +54,7 @@ from company.policy.decision_policy import (
     CURRENT_POLICY,
     NAIVE_POLICY,
     VALUE_ARM_CAPPED_POLICY,
+    VALUE_ARM_LEARNED_IN_POUNDS_POLICY,
     VALUE_ARM_LEARNED_POLICY,
     VALUE_ARM_POLICY,
     DecisionPolicy,
@@ -250,6 +251,13 @@ FIELD_CONSUMPTION = {
         "via": "active_scope",
         "probe": lambda: _churn_belief_against_learned_evidence(),
         "arms": (VALUE_ARM_POLICY, VALUE_ARM_LEARNED_POLICY),
+    },
+    # PB5 (2026-12-02): the same learned correction keyed per pound of move. Probed on the same
+    # belief at 2,700 kWh, where the size scale is 1.08, so the two keyings must disagree.
+    "learn_price_response_in_pounds": {
+        "via": "active_scope",
+        "probe": lambda: _churn_belief_against_learned_evidence(),
+        "arms": (VALUE_ARM_LEARNED_POLICY, VALUE_ARM_LEARNED_IN_POUNDS_POLICY),
     },
     # (2026-10-03) A stayer pays at most its default. Resolved from `active_policy()` in the rate
     # chain beside the arm. DOMESTIC, because only a domestic renewal has a published default; a
