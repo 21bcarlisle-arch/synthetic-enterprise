@@ -1577,11 +1577,12 @@ def regenerate_report(json_path):
     return result.returncode == 0
 
 
-def update_latest_md(data, elapsed_s, git_hash="unknown"):
+def update_latest_md(data, elapsed_s, git_hash="unknown", run_name=None):
     """The results block lives in `background/publish_content.py`, a declared publish-path
     source; this file is the scope's barrier (OPS6). `LATEST_MD` is read here so the name
     tests patch stays the one the block is written to."""
-    if publish_content.write_latest_results(LATEST_MD, data, elapsed_s, git_hash):
+    if publish_content.write_latest_results(LATEST_MD, data, elapsed_s, git_hash,
+                                            run_name=run_name):
         log("Created 'Latest simulation results' block in LATEST.md")
 
 
@@ -11586,7 +11587,7 @@ def _process(marker_path_str):
         return 1
 
     log("Updating LATEST.md")
-    update_latest_md(data, elapsed_s, git_hash)
+    update_latest_md(data, elapsed_s, git_hash, run_name=json_path.name)
 
     # Run insights (so-what layer) MUST be regenerated before the dashboard/
     # site build below: generate_dashboard_data.py reads run_insights.json

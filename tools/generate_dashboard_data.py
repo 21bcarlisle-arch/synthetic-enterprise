@@ -2328,6 +2328,16 @@ def generate(run_json_path=None):
 
     build_phase, build_test_count, build_modules = _load_build_info()
     portfolio = extract_portfolio(data)
+    # Beside the headline net, never a per-home figure (director, 2 Dec 2026). Read before this
+    # run overwrites OUTPUT_PATH, so the feed on disk is still the previous publish.
+    from background.publish_content import (
+        book_size_change,
+        book_size_from_run,
+        previous_published_book,
+    )
+    portfolio["book_size_change"] = book_size_change(
+        run_json_path.name, book_size_from_run(data),
+        previous_published_book(run_json_path.name, OUTPUT_PATH))
     insights = extract_insights()
 
     dashboard = {

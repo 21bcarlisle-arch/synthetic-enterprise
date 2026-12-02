@@ -2478,7 +2478,7 @@ belief-vs-truth). Adapter+consumer run bounded-parallel, gap last. Deliberately 
 ---
 
 **Latest simulation results (2016–2025)** — auto-processed (8748s / 146 min) // run 372beda92f, 2026-12-01:
-- Net margin: £430,253.51 | Gross: £674,287.80 | Capital: £23,408
+- Net margin: £430,253.51 (book size changed from 743 to 441 supply points; totals are not comparable) | Gross: £674,287.80 | Capital: £23,408
 - Treasury: £250,000 → £680,254 | 0 committee interventions | 37934 bills issued
 - Enterprise value: £169,258.61 | Net after CTS: £109,794
 - Retention: 23 offers, 15/23 retained | 75 no-offer churns | 250 total churned accounts
