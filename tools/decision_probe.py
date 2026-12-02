@@ -58,6 +58,33 @@ LEVEL_GRID = tuple(range(5, 155, 5))
 LAST_REFERENCE_EVENTS: list = []
 
 
+def learned_arm_policies(price_response_in_pounds: bool = False):
+    """(reference, learned, capped learned) for one keying of B8's learned correction.
+
+    THE KEYING IS SET ON THE REFERENCE RUN TOO, because the churn desk books the slope under the
+    policy active WHILE THE RUN IS RUNNING, and the reference run is the only run. Probing the
+    pounds arm over a percent-booked ledger would apply a slope learned per percent to a move in
+    pounds: the very mismatch the switch exists to remove. CURRENT_POLICY never applies the
+    correction (`learn_price_response` off), so its keying changes only what is booked, never a
+    decision, and the reference book is the same in both arms of the pair
+    (SEAT_PREREG_B8_CORRECTION_IN_POUNDS_2026-12-02.md).
+    """
+    from dataclasses import replace
+
+    from company.policy.decision_policy import (
+        CURRENT_POLICY,
+        VALUE_ARM_CAPPED_LEARNED_POLICY,
+        VALUE_ARM_LEARNED_IN_POUNDS_POLICY,
+        VALUE_ARM_LEARNED_POLICY,
+    )
+    if not price_response_in_pounds:
+        return CURRENT_POLICY, VALUE_ARM_LEARNED_POLICY, VALUE_ARM_CAPPED_LEARNED_POLICY
+    return (replace(CURRENT_POLICY, learn_price_response_in_pounds=True),
+            VALUE_ARM_LEARNED_IN_POUNDS_POLICY,
+            replace(VALUE_ARM_CAPPED_LEARNED_POLICY, name="value_arm_capped_learned_in_pounds",
+                    learn_price_response_in_pounds=True))
+
+
 def _annual_mwh(records, customer_id: str, commodity: str, term_start: str) -> float | None:
     start = (dt.date.fromisoformat(term_start[:10]) - dt.timedelta(days=365)).isoformat()
     kwh = [r.get("consumption_kwh") for r in records
@@ -98,12 +125,16 @@ def _believed(chain) -> float | None:
                  if e.get("believed_p_retain") is not None), None)
 
 
-def probe(report_end: str | None = None, roll_seed: int | None = None) -> list[dict]:
+def probe(report_end: str | None = None, roll_seed: int | None = None,
+          price_response_in_pounds: bool = False) -> list[dict]:
     """Run the control path once and return one row per probed renewal.
 
     `roll_seed` re-draws every account's renewal dice (`churn_roll_for_renewal`) at that seed, as
     the A/B's churn-roll noise floor does: the same book and world, a different reference PATH. It
     never touches a rule's offer or the world's P(stay); it changes which renewals happen.
+
+    `price_response_in_pounds` keys B8's learned correction in pounds on the reference run's
+    booking and on both learned arms (`learned_arm_policies`); off, both are keyed per percent.
     """
     import random
     from dataclasses import replace
@@ -111,10 +142,7 @@ def probe(report_end: str | None = None, roll_seed: int | None = None) -> list[d
     import simulation.customer_events as events
     import simulation.run_phase2b as runner
     from company.policy.decision_policy import (
-        CURRENT_POLICY,
-        VALUE_ARM_CAPPED_LEARNED_POLICY,
         VALUE_ARM_CAPPED_POLICY,
-        VALUE_ARM_LEARNED_POLICY,
         VALUE_ARM_POLICY,
         policy_scope,
     )
@@ -122,6 +150,8 @@ def probe(report_end: str | None = None, roll_seed: int | None = None) -> list[d
     from company.pricing.value_based_renewal import FLAT_AT_LEVEL
     from saas.tariff_pricing import TARGET_MARGIN_GBP_PER_MWH
 
+    reference_policy, learned_policy, capped_learned_policy = learned_arm_policies(
+        price_response_in_pounds)
     offers: dict[tuple, dict] = {}
     rows: list[dict] = []
     # (billing account, term start) -> the electricity row just written and the household's own
@@ -139,18 +169,18 @@ def probe(report_end: str | None = None, roll_seed: int | None = None) -> list[d
                 value = real_price(inputs)
                 blind = real_price(replace(inputs, **dict.fromkeys(PAYMENT_HISTORY_ARGS)))
             # B8: the value arm pricing with the price response it learned from its own renewals.
-            with policy_scope(VALUE_ARM_LEARNED_POLICY):
+            with policy_scope(learned_policy):
                 learned = real_price(inputs)
                 learned_delta = learned_correction(
                     inputs.payment_method, inputs.commodity, int(inputs.term_start[:4]))
             # The value arm that knows a stayer is billed at most the default.
             with policy_scope(VALUE_ARM_CAPPED_POLICY):
                 capped = real_price(inputs)
-            with policy_scope(VALUE_ARM_CAPPED_LEARNED_POLICY):
+            with policy_scope(capped_learned_policy):
                 capped_learned = real_price(inputs)
             levels, believed_at_level = {}, {}
             for level in LEVEL_GRID:
-                with policy_scope(replace(CURRENT_POLICY, name="level_arm",
+                with policy_scope(replace(reference_policy, name="level_arm",
                                           renewal_margin_arm=FLAT_AT_LEVEL,
                                           renewal_margin_flat_level_gbp_per_mwh=float(level))):
                     at_level = real_price(inputs)
@@ -169,6 +199,7 @@ def probe(report_end: str | None = None, roll_seed: int | None = None) -> list[d
                 "learned_delta": learned_delta,
                 "levels": levels,
                 "believed_at_level": believed_at_level,
+                "believed_p_retain_learned": _believed(learned),
                 "believed_p_retain_capped": _believed(capped),
                 "believed_p_retain_capped_learned": _believed(capped_learned),
                 # Whether the world's decline-and-stay rule can reach this decision: the run loop's
@@ -232,6 +263,7 @@ def probe(report_end: str | None = None, roll_seed: int | None = None) -> list[d
             "old_rate_gbp_per_mwh": kw.get("old_rate_gbp_per_mwh"),
             "learned_delta": held["learned_delta"],
             "believed_p_retain_value": held["believed_p_retain"],
+            "believed_p_retain_learned": held["believed_p_retain_learned"],
             "believed_p_retain_capped": held["believed_p_retain_capped"],
             "believed_p_retain_capped_learned": held["believed_p_retain_capped_learned"],
             # The company's own P(stay) at each grid offer beside the world's: the belief curve
@@ -252,12 +284,12 @@ def probe(report_end: str | None = None, roll_seed: int | None = None) -> list[d
         events.churn_roll_for_renewal = lambda account, term_start: random.Random(
             f"probe_roll:{roll_seed}:{account}:{term_start}").random()
     try:
-        with policy_scope(CURRENT_POLICY):
+        with policy_scope(reference_policy):
             # THROUGH PHASE 4C, because that is where the world's EMERGENT bad debt is booked. The
             # settlement pass's own `bad_debt_gbp` is a flat placeholder (1-6% by segment) and
             # read alone it showed every household as an ordinary payer.
             from simulation.run_phase4c_on_phase2b import main as run_phase4c
-            out = run_phase4c(report_end=report_end, policy=CURRENT_POLICY)
+            out = run_phase4c(report_end=report_end, policy=reference_policy)
             phase2b = out["phase2b"]
     finally:
         runner.decide_renewal, runner.roll_lifecycle_event = real_price, real_roll
@@ -327,6 +359,7 @@ def riding_leg_row(elec_row: dict, held: dict, cid: str, term_start: str, commod
         "old_rate_gbp_per_mwh": None,
         "learned_delta": held["learned_delta"],
         "believed_p_retain_value": held["believed_p_retain"],
+        "believed_p_retain_learned": held.get("believed_p_retain_learned"),
         "believed_p_retain_capped": held["believed_p_retain_capped"],
         "believed_p_retain_capped_learned": held["believed_p_retain_capped_learned"],
         "level_grid": {str(lv): {"offer": round(o, 4),
@@ -533,6 +566,49 @@ def capped_scores(rows: list[dict]) -> dict:
             "capped_vs_level": score(levelled, a="value_capped", b="level")}
 
 
+#: The size bands the pound-keying pair is graded in, kWh a year of the company's own metered
+#: electricity, exactly as its pre-registration fixed them before the run (low <=1,800, high
+#: >=3,600, above the 4x cap >=10,000): SEAT_PREREG_B8_CORRECTION_IN_POUNDS_2026-12-02.md.
+#: A grading frame, not a domain figure; moving it after the run would void the grade.
+SIZE_BANDS_KWH = (("low", 0.0, 1800.0), ("medium", 1800.0, 3600.0),
+                  ("high", 3600.0, 10000.0), ("above_cap", 10000.0, float("inf")))
+
+
+def learned_residual_by_size_band(rows: list[dict]) -> dict:
+    """The learned belief's error per size band: the world's P(leave) at the learned offer minus
+    the company's believed P(leave) there. The world's P is the expectation of the realised
+    departure at that offer (a counterfactual offer has no realised coin), so the residual carries
+    no roll noise of its own; the roll seeds supply that. Electricity legs the world rolls only.
+    `brier` is the expected Brier score of the belief, p(1-p) + (p-b)^2, over the same rows."""
+    bands: dict = {name: {"n": 0, "true": 0.0, "believed": 0.0} for name, _lo, _hi in SIZE_BANDS_KWH}
+    brier, n_all = 0.0, 0
+    for r in rows:
+        b, p = r.get("believed_p_retain_learned"), (r.get("true_p_retain") or {}).get(
+            "value_learned")
+        if (r.get("commodity") != "electricity" or r.get("rides_on") or b is None or p is None
+                or not r.get("annual_mwh")):
+            continue
+        kwh = float(r["annual_mwh"]) * 1000.0
+        name = next(n for n, lo, hi in SIZE_BANDS_KWH if lo <= kwh < hi)
+        band = bands[name]
+        band["n"] += 1
+        band["true"] += 1.0 - p
+        band["believed"] += 1.0 - b
+        brier += p * (1.0 - p) + (p - b) ** 2
+        n_all += 1
+    out = {}
+    for name, band in bands.items():
+        n = band["n"]
+        out[name] = {"n": n,
+                     "true_p_leave": round(band["true"] / n, 5) if n else None,
+                     "believed_p_leave": round(band["believed"] / n, 5) if n else None,
+                     "residual": round((band["true"] - band["believed"]) / n, 5) if n else None}
+    hi, lo = out["high"]["residual"], out["low"]["residual"]
+    out["high_minus_low"] = round(hi - lo, 5) if hi is not None and lo is not None else None
+    out["expected_brier"] = round(brier / n_all, 6) if n_all else None
+    return out
+
+
 def book_seed_refusal(seed: int | None) -> str | None:
     """Why `--book-seed` may not run, or None after rebinding the book to it.
 
@@ -580,12 +656,15 @@ def main(argv=None) -> int:
                     help="re-draw every renewal's dice at this seed (same book, different path)")
     ap.add_argument("--book-seed", type=int, default=None,
                     help="draw the book at this base seed (EP17; refused without his record)")
+    ap.add_argument("--price-response-in-pounds", action="store_true",
+                    help="key B8's learned correction in pounds (the pair's right arm)")
     args = ap.parse_args(argv)
     report_end = f"{args.end_year}-12-31" if args.end_year else None
     refusal = book_seed_refusal(args.book_seed)
     if refusal:
         print(f"REFUSED: {refusal}")
         return 2
+    keying = {"price_response_in_pounds": True} if args.price_response_in_pounds else {}
     if args.world:
         # PAST THE RECORD, inside one named world, as the A/B does with --world: every rule and
         # every re-asked roll reads the same forward prices and analogue-year weather.
@@ -594,9 +673,9 @@ def main(argv=None) -> int:
             print("REFUSED: --world names a forward world; give --end-year past 2025.")
             return 2
         with forward_world(args.world, report_end):
-            rows = probe(report_end, roll_seed=args.roll_seed)
+            rows = probe(report_end, roll_seed=args.roll_seed, **keying)
     else:
-        rows = probe(report_end, roll_seed=args.roll_seed)
+        rows = probe(report_end, roll_seed=args.roll_seed, **keying)
     refusal = book_seed_drawn_refusal(args.book_seed)
     if refusal:
         print(f"REFUSED: {refusal}")
@@ -608,6 +687,8 @@ def main(argv=None) -> int:
     levelled = with_level(rows, level) if level is not None else []
     result = {"rows": all_rows, "riding_legs": len(all_rows) - len(rows),
               "book_seed": args.book_seed,
+              "price_response_keying": "pounds" if args.price_response_in_pounds else "percent",
+              "learned_residual_by_size_band": learned_residual_by_size_band(rows),
               "value_median_margin_gbp_per_mwh": level,
               "score_value_vs_flat": {
                   "margin_only": score(rows, bad_debt=False),
