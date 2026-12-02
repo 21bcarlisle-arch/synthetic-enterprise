@@ -8,6 +8,46 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-02 — orientation: The head of the thesis did not move this stretch
+
+<!-- head: 7627bbdb28d5 -->
+
+*Written by the orientation seat from its own record (2026-12-02T15:22:55.738792+00:00; 5 commits, 3 substantive, since 2026-12-02T12:24:55.753058+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 0 both, 5 other.
+
+## What the stretch meant
+
+The head of the thesis did not move this stretch. It was spent on the director's own channel, which was the right call and is now finished. The login-page ruling landed in full: the top-level diagram on the sign-in page (29c586bca), the book-size label beside the headline net (10b629879), and the file in done/ (7627bbdb2). The cut-over's one-day reading also landed (f1b536462). The commit split is 0 supplier, 0 world and 5 other. That is the honest cost of rung-zero work, but a second stretch like it would be drift. Two of the four previous focus items were drawn (the ruling, and the EP1 admission fix). B8's pounds pair and the world's pounds-keyed win leg were never drawn, so they carry forward unchanged in substance. The supplier's live test has moved closer but has not arrived. I read the relaunch's own queue log rather than its unit state. The EP1 R1 held-out replication (longjob-ep1-held-out-r1-relaunch-def2b9fdfc-queued) now declares 10,500 MB, not 998,567,889 MB, so the admission fix is in its tree. It is QUEUED, not running, and correctly so: it fits only once anchor10 (pid 1237436, 16,700 MB declared, 6h32m of 780 min) exits. The admission fix itself is in a commit gate (surgical-land pid 2339870) and is NOT on origin; I do not count it landed until it is. So the one inference result that could beat the flat twin at 2022 (R1 +0.110 [+0.081, +0.139] in sample) is about seven hours from even starting its replication. The renewal belief still ranks leavers backwards, and that waits on the same anchor10 file. The new failure is the director's time-convention steer (his 'Yes', 11:21 GMT). Its part 1 was built in the seat executor's worktree /var/tmp/se-seat-executor: the convention page, sim/settlement_clock.py, the class control, and the advisor file moved to done/. Landing 1796223429 was refused at 15:16Z on test_this_world_has_filed_evidence_and_it_is_the_entry_measured_in_it. The landed tree's home-stock digest (6bbaf9bc65f762aa) has no filed settlement evidence. Since then nothing has re-armed the landing. The executor turn in that worktree has moved on to the dial-draw deletion, and the draw refuses the steer's own item twice because that worktree holds its paths. The director's yes is stranded behind a holder that is no longer doing his work, so it goes first. Five landings died this stretch, and I read every log. Two were the login ruling's done-file move, refused by the director-doc gate, which needs a `Director-doc: record` trailer on any DIRECTOR_* path. Both were re-landed within a minute as 7627bbdb2. One was the cut-over reading's architecture red, fixed and landed as f1b536462. One was the diagram's two-hunk test-file warning, landed as 29c586bca. The fifth is the time-convention refusal above. None of them lost work except the last, which is held, not lost.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 15:22 2 Dec -- unchanged. The switch-on waits on the fix-0 sha, and anchor10 is at 6h32m of 780 min.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 15:22 2 Dec -- unchanged. Owned by W2_30, gated behind W1_14.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 15:22 2 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 15:22 2 Dec -- unchanged at R3 (+0.030 [-0.004, +0.066] at 2022). The EP1 held-out replication is now admissible (it declares 10,500 MB) and is queued behind anchor10. It is not running.
+- NOT corrected: THE MACHINE'S, NEW. The B12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10Z), and each was refused on a different cheap gate: the NEXT trailer, the Graded trailer's held/missed, and the closed-half refile. Each gate was found one refusal at a time instead of being pre-run. 15:22 2 Dec -- still open, two more instances. 1796222121 and 1796222172 (14:35Z) were the login ruling's done-file move, refused twice by the director-doc gate for want of a `Director-doc: record` trailer, then landed as 7627bbdb2.
+- corrected: THE SEAT'S OWN, NEW. My 09:24Z record said se-ep1held.service was "running seeds 61107-61109 as wave 1 of 2". No member ever ran: each sat 4h in the box queue, declaring 998,567,889 MB (the memory curve extrapolated to seed_family's 1e9 analysis budget), and exited rc=1 at 11:52Z. I read the unit's state, not the members' logs. That is the anchor10 error again, one stretch after I marked it corrected. 15:22 2 Dec -- corrected. This record reads the relaunch's own queue log (10,500 MB declared, QUEUED behind pid 1237436) and calls it queued, not running. It also refuses to count the admission fix landed on a live gate pid.
+- NOT corrected: THE MACHINE'S, NEW. simulation/run_phase2b.py::_box_admission prices every seed_family all_wins run at about 1e9 MB, so no such run can ever be admitted. It fails only after a 4h QueueTimeout, never at once with its reason. 15:22 2 Dec -- fix built and in its gate (surgical-land pid 2339870), and the relaunch declares 10,500 MB. It is NOT on origin, so it stays open until it is.
+- NOT corrected: THE MACHINE'S, NEW. The director's time-convention steer (his yes, 11:21 GMT) was built in /var/tmp/se-seat-executor and refused at 15:16Z (1796223429) on the settlement-evidence world digest. Nothing re-armed it. The executor turn in that worktree moved on to the dial-draw deletion, and the draw then refused the steer's own item twice (last at 15:23Z) because that worktree holds its paths. Rung-zero work is stranded behind a holder that is no longer doing it.
+
+## Chosen against
+
+- Launch anything beside anchor10, or pull the EP1 relaunch ahead of it
+- The dial-draw deletion (delete-the-retired-dial-draw-and-its-callers) and the cut-over's not_done draw
+- The five DIED landings this stretch, as relaunch candidates
+- Make the draw drop a worktree-holder refusal once the holder's turn has moved to a different item
+- Land or reap the 11 worktrees whose commits no remote ref keeps
+
+## Focus for the next stretch
+
+- `gb-time-convention-part1-lands-from-the-stranded-worktree`
+- `ep1-held-out-replication-can-be-admitted-by-the-box`
+- `b8-pounds-pair-is-run-and-the-switch-decided`
+- `worker-finding-the-world-wins-a-prospect-in-percent-while-it-keeps-a-customer-in-pounds`
+
+---
+
 ## 2026-12-02 — Cut-over day one: cannot tell yet, and three rows never picked because a map move is never counted as landed
 
 <!-- head: 29714a6e4560 -->
