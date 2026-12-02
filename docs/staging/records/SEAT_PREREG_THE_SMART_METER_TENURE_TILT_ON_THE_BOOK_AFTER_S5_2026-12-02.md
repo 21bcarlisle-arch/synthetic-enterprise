@@ -156,3 +156,29 @@ above holds at the flip's parent. But a flip book graded against the `9942fd3f73
 all four. **The grade's baseline is therefore a book at the flip commit's parent, with the same seed and
 the switch at its default there (off).** It is not the `9942fd3f73` book. Only P1's draw identity
 above can be read from the `9942fd3f73` book. P2–P4 wait for the pair.
+
+## 6. The "S5 baseline" ran with S5 off, a correction found after the flip (2 Dec, 23:10)
+
+The baseline book `/var/tmp/se-weights-book/run_output.json` stamps
+`execution_mode.smart_meter_exchange: "off"` and `sim_smart_meter_exchange: "0"`, and its log opens
+`[WORLD] smart_meter_exchange=off`. So its launcher set `SE_SMART_METER_EXCHANGE=0`. Its launch record
+does not keep the command, so this cannot say why. **It is not an S5 book.** §0 and the switch order
+call it "the default book at `9942fd3f73`, which carries S5". Both are wrong on the exchange. No S5-on
+standing book has been read yet. This was missed at the flip: the moved list (§5) is computed from the
+draw alone, which does not read the exchange switch, so nothing in it could show the gap.
+
+**What this changes.** The order's reason for waiting was that the tilt and S5 must not land in one
+book. That holds as a matter of grading. It is met by the pair in §5, which is one variable: S5
+pinned on in both arms, the tilt off at the parent and on at the flip. The flip `81cc88dd5a` stands.
+Flipping before the S5 book existed was a timing breach of the order, not an attribution breach,
+because no reading straddles the two. **Readers of the `9942fd3f73` book should know that S5 was off
+in it.** That covers the losses P1 finding and the B8 pair's awaits, and it matters only where a
+reading depends on meter exchange.
+
+**The pair, launched 2 Dec ~23:10.** It runs as longjob `s6-tilt-pair` (`/var/tmp/s6pair/run_pair.sh`),
+strictly serial. The off arm runs at `cadb561743` and the on arm at `81cc88dd5a`. Both run
+`tools.run_annual_report --smart-meter-exchange 1` with the environment variable unset. The artefact
+is `/var/tmp/s6pair/pair_done.json`, and the books are `run_output_{off,on}.json`. The grade reads
+P1–P4 from that pair, plus the §5 script run over the off arm: the off arm's moved list must equal §5's
+if its account set is the same. Before grading, check that both books stamp
+`smart_meter_exchange: "on"`.
