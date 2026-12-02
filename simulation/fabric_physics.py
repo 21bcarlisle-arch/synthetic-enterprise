@@ -1146,6 +1146,121 @@ def heating_schedule_for(
 
 
 # ---------------------------------------------------------------------------
+# Part of the home left unheated (electric-heated homes)
+# ---------------------------------------------------------------------------
+#
+# Source for every number below: docs/market_research/how_electric_heated_homes_heat_by_main_fuel_efus_ehs_2026-12-01.md
+# (choice 1), pre-registered in docs/staging/SEAT_FINDING_ELECTRIC_HEATED_HOMES_HEAT_PART_OF_THE_HOME_ARM_2026-12-02.md.
+# Published electric-heated homes differ from gas ones in HOW MUCH of the home they heat, not in the
+# living-room temperature or the hours (E1, E7, E10). So this lowers neither the setpoint nor the hours.
+
+#: E4, EFUS 2011 by main fuel: 87% of electricity-heated homes have at least one room the main heating
+#: does not heat (mains gas 63%: that is the separate gas arm). The low end of the range is E5's 0.44
+#: (EFUS 2017, non-central homes with a habitable room unheated by ANY system). E4 also counts rooms a
+#: plug-in heater warms (E6), so 0.87 errs toward a bigger fall in consumption. Source: docs/market_research/how_electric_heated_homes_heat_by_main_fuel_efus_ehs_2026-12-01.md.
+ELECTRIC_HOME_ANY_ROOM_OFF_SHARE = 0.87
+ELECTRIC_HOME_ANY_ROOM_OFF_SHARE_RANGE = (0.44, 0.90)  # EVIDENCE RANGE: E5 to E4 (EFUS 2017, 2011)
+
+#: E5 footnote 20 (EFUS 2017, all households, not split by fuel): of homes turning the main heating off
+#: in a room, 53% do so in one room, 28% in two, 19% in three or more (taken as three). Source: docs/market_research/how_electric_heated_homes_heat_by_main_fuel_efus_ehs_2026-12-01.md.
+_ROOMS_OFF_WEIGHTS = ((1, 0.53), (2, 0.28), (3, 0.19))
+
+#: GAP G1, a stated belief: no published heated-floor-area fraction by fuel. One room's share of the
+#: heat-loss area is 1 / (bedrooms + 3): the bedrooms plus living room, kitchen and bathroom. Halls and
+#: landings are not counted. The cap stops a small flat with three rooms off from losing almost all its heat.
+#: The gap is G1 in docs/market_research/how_electric_heated_homes_heat_by_main_fuel_efus_ehs_2026-12-01.md.
+_NON_BEDROOM_ROOMS = 3
+_UNHEATED_SHARE_CAP = 0.6  # LABELLED RANGE: a belief bound under GAP G1, docs/ K8 page above
+
+#: BELIEF with a range, not sourced: the ratio of an unheated room's conductance TO THE HEATED ZONE to
+#: its conductance OUTSIDE. For a 12 m2 bedroom: partitions about 15 m2 at about 2 W/m2K (plastered brick
+#: or stud), a floor or ceiling to heated rooms about 12 m2 at about 1.5, and door-gap air exchange of
+#: about 20 W/K, together about 70 W/K. Its exterior is about 25 W/K: wall about 8 m2 at about 1.0, window
+#: about 2 m2 at 2.8, a roof share, and about 0.7 ach of ventilation. 70/25 is about 2.8. No published
+#: inter-zone conductance has been read. A higher r keeps the room warmer and saves less. EVIDENCE RANGE:
+#: 1.5-5, swept in docs/staging/SEAT_FINDING_ELECTRIC_HEATED_HOMES_HEAT_PART_OF_THE_HOME_ARM_2026-12-02.md.
+UNHEATED_ZONE_COUPLING_RATIO = 2.5
+UNHEATED_ZONE_COUPLING_RATIO_RANGE = (1.5, 5.0)  # EVIDENCE RANGE: the belief's band, above
+
+_PARTIAL_HOME_SYSTEMS = frozenset({HeatingSystem.ELECTRIC_STORAGE, HeatingSystem.ELECTRIC_DIRECT})
+
+
+@dataclass(frozen=True)
+class PartialHomeHeating:
+    """The share `unheated_share` of a home's heat-loss area that its heating leaves off, and that
+    zone's coupling to the heated zone (`coupling_ratio` = internal over external conductance).
+
+    SIMPLIFICATION, quasi-steady: the floating zone has no capacity of its own, and the heated zone
+    keeps the whole home's capacities, gains and solar aperture. Real unheated rooms lag. Keeping the
+    whole mass on the heated node slows its response, and putting all the gains there warms it, so
+    each errs toward less heat demand. Doing it properly is a third (unheated-zone) node in the
+    2R2C model."""
+
+    unheated_share: float
+    coupling_ratio: float = UNHEATED_ZONE_COUPLING_RATIO
+
+    def __post_init__(self) -> None:
+        if not 0.0 <= self.unheated_share < 1.0:
+            raise ValueError(f"unheated share {self.unheated_share} must be in [0, 1)")
+        if self.coupling_ratio <= 0.0:
+            raise ValueError(f"coupling ratio {self.coupling_ratio} must be positive")
+
+    @property
+    def heat_loss_factor(self) -> float:
+        """H_eff / H: the heated zone loses through its own fabric, and through the floating zone
+        in series (internal coupling, then that zone's exterior)."""
+        u, r = self.unheated_share, self.coupling_ratio
+        return (1.0 - u) + u * r / (1.0 + r)
+
+    def unheated_zone_c(self, heated_c: float, ambient_c: float) -> float:
+        """The floating zone's steady temperature between the heated zone and outside."""
+        r = self.coupling_ratio
+        return ambient_c + (heated_c - ambient_c) * r / (1.0 + r)
+
+    def apply(self, params: FabricParameters) -> FabricParameters:
+        """The heated zone's parameter vector. The ventilation and fabric halves fall by the same
+        factor, so `with_wind` still re-derives a consistent vector."""
+        f = self.heat_loss_factor
+        return replace(
+            params,
+            r_ia_k_per_kw=params.r_ia_k_per_kw / f,
+            fabric_w_per_k=params.fabric_w_per_k * f,
+            volume_m3=params.volume_m3 * f,
+        )
+
+
+WHOLE_HOME_HEATED = PartialHomeHeating(unheated_share=0.0)
+
+
+def partial_home_heating_for(
+    premise_id: str,
+    household: Household,
+    *,
+    seed: int | None = None,
+    any_room_off_share: float = ELECTRIC_HOME_ANY_ROOM_OFF_SHARE,
+) -> PartialHomeHeating:
+    """Draw, once per premise, how much of the home its heating leaves off. Whole-home for every
+    system but electric storage and direct electric: the gas arm (E4's 63%) is separate."""
+    if household.heating_system not in _PARTIAL_HOME_SYSTEMS:
+        return WHOLE_HOME_HEATED
+    rng = _substream(_base_seed_for(premise_id, seed), "partial-home-heating")
+    # Both draws are taken whatever the first answer, so changing the share moves no other home's rooms.
+    any_off = rng.random() < any_room_off_share
+    pick = rng.random()
+    if not any_off:
+        return WHOLE_HOME_HEATED
+    rooms_off, cumulative = _ROOMS_OFF_WEIGHTS[-1][0], 0.0
+    for rooms, weight in _ROOMS_OFF_WEIGHTS:
+        cumulative += weight
+        if pick < cumulative:
+            rooms_off = rooms
+            break
+    bedrooms = household.bedrooms if household.bedrooms is not None else 2
+    share = min(_UNHEATED_SHARE_CAP, rooms_off / (bedrooms + _NON_BEDROOM_ROOMS))
+    return PartialHomeHeating(unheated_share=share)
+
+
+# ---------------------------------------------------------------------------
 # The simulation
 # ---------------------------------------------------------------------------
 

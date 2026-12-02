@@ -125,16 +125,19 @@ from simulation.fabric_physics import (
     DEFAULT_DEADBAND_C,
     DEFAULT_LATITUDE_DEG,
     PERIODS_PER_DAY,
+    WHOLE_HOME_HEATED,
     DailyWeather,
     FabricParameters,
     HeatingSchedule,
     HeatSource,
+    PartialHomeHeating,
     ThermalState,
     daylight_hours,
     fabric_parameters,
     heat_pump_cop,
     heat_source_for,
     heating_schedule_for,
+    partial_home_heating_for,
     reconstruct_ambient_profile,
     reconstruct_irradiance_profile,
     simulate_day,
@@ -2083,6 +2086,9 @@ class PremiseTrace:
     window in segments (a life event changes the household mid-window) can CHAIN
     them. Without it every segment boundary would reset the walls to setback and
     inject a fake heating spike the premise never had."""
+    partial_home: PartialHomeHeating = WHOLE_HOME_HEATED
+    """The share of the home its heating leaves off (`fabric_physics.partial_home_heating_for`).
+    `fabric` is the WHOLE home; the heated zone the solve ran on is `partial_home.apply(fabric)`."""
 
     def daily(self, commodity: str) -> list[float]:
         if commodity == "gas":
@@ -2172,6 +2178,11 @@ def generate_premise_trace(
     # The heat source is sized on the UNCONSTRAINED comfort setpoint: a household
     # that starts rationing does not get a smaller boiler.
     source = heat_source_for(household, params, base_schedule.comfort_setpoint_c)
+    # ROOMS LEFT OFF (electric-heated homes, EFUS E4): the solve runs on the heated zone only, while
+    # the source above stays sized on the whole home -- the storage heater in the room that is off is
+    # still on the wall. The living-room setpoint and the hours are not touched (E1, E7).
+    partial_home = partial_home_heating_for(premise_id, household, seed=seed)
+    heated_zone = partial_home.apply(params)
     state = initial_state or ThermalState(
         indoor_air_c=base_schedule.setback_setpoint_c, mass_c=base_schedule.setback_setpoint_c
     )
@@ -2344,7 +2355,7 @@ def generate_premise_trace(
 
         result = simulate_day(
             household=household,
-            params=params,
+            params=heated_zone,
             schedule=layer_two.schedule,
             source=source,
             ambient_profile=ambient,
@@ -2453,6 +2464,7 @@ def generate_premise_trace(
         source=source,
         base_schedule=base_schedule,
         final_state=state,
+        partial_home=partial_home,
     )
 
 
