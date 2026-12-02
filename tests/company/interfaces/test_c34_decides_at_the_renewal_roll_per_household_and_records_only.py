@@ -126,7 +126,8 @@ def test_the_contribution_is_the_rate_over_the_terms_own_cost_plus_the_standing_
     term = _real_term()
     rate = pre_margin_unit_rate(term["company_forward_per_mwh"], term["term_start"],
                                 term["locked_policy_cost_per_mwh"],
-                                term["locked_network_cost_per_mwh"]) + TARGET_MARGIN_GBP_PER_MWH
+                                term["locked_network_cost_per_mwh"],
+                                commodity=term["fuel"]) + TARGET_MARGIN_GBP_PER_MWH
     got = term_contribution_per_month(unit_rate_gbp_per_mwh=rate, company_eac_kwh=3100, **term)
     # Ofgem's nil-consumption electricity opex for April-September 2019 (v1.31, direct debit).
     assert got == pytest.approx(
@@ -175,8 +176,14 @@ def test_the_standing_charge_opex_credited_is_the_legs_own_fuel_at_the_cap_perio
     # A gas leg on the same rate and costs is credited the gas allowance, not the electricity one,
     # and charged the gas cost to serve for the period (N21: the two fuels differ).
     cts = {f: fixed_overhead_gbp_per_year("resi", f, term["term_start"]) for f in ("electricity", "gas")}
+    # The electricity leg's unit cost also carries settlement losses and the gas leg's does not.
+    cost = {f: pre_margin_unit_rate(term["company_forward_per_mwh"], term["term_start"],
+                                    term["locked_policy_cost_per_mwh"],
+                                    term["locked_network_cost_per_mwh"], commodity=f)
+            for f in ("electricity", "gas")}
+    losses = (cost["electricity"] - cost["gas"]) * 3100 / 1000.0
     assert term_contribution_per_year(**dict(term, fuel="gas")) - resi == pytest.approx(
-        (68.06 - cts["gas"]) - (41.57 - cts["electricity"]))
+        (68.06 - cts["gas"]) - (41.57 - cts["electricity"]) + losses)
     # The domestic cap does not cover SME: no credit, so it differs from resi by the overheads only.
     sme = term_contribution_per_year(**dict(term, segment="SME"))
     assert resi - sme == pytest.approx(41.57 + FIXED_OVERHEAD_GBP_PER_YEAR["SME"]

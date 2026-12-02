@@ -26,9 +26,12 @@ THE COMPANY'S READING, stated so it can be disagreed with:
     and non-domestic losses are not published here (GAP). The world charges none to a non-domestic
     supply. That disagreement is counted in the pre-registration and not hidden.
 
-DEFAULT OFF. `COMPANY_PRICES_SETTLEMENT_LOSSES` is False until its one-variable pair is graded
-(`docs/staging/records/SEAT_PREREG_THE_COMPANY_PRICES_ELECTRICITY_LOSSES_2026-12-01.md`). Off, every
-function here returns its input unchanged, so no book moves by this module landing.
+DEFAULT ON since 2026-12-02. The pair graded none of its pre-registered off-rule's conditions,
+once each was read on the book the company would have had rather than on the sample this machine's
+settlement ceiling fixes. The record is in `docs/staging/records/`:
+`SEAT_RESULT_THE_LOSSES_SWITCH_FLIPS_ON_THE_REPRESENTED_BOOK_2026-12-02.md`.
+Off, every function here returns its input unchanged. The switch is kept only as the pair's
+instrument, and goes once a book on this default has been graded.
 """
 from __future__ import annotations
 
@@ -36,8 +39,8 @@ import json
 from bisect import bisect_right
 from pathlib import Path
 
-#: Pre-registered off/on pair before it is taken; its off-rule sets this back to False.
-COMPANY_PRICES_SETTLEMENT_LOSSES: bool = False
+#: Taken 2026-12-02 on the represented book. Off is the pair's other arm, nothing more.
+COMPANY_PRICES_SETTLEMENT_LOSSES: bool = True
 
 _CAP_LOSS_COMMONS = (
     Path(__file__).resolve().parents[2]

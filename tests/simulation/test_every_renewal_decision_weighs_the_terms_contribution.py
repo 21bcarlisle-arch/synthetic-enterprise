@@ -81,7 +81,7 @@ def _guard_offers(rate: float, *, kwh: float = 3100.0, tier: float = 0.03,
     term = _real_term()
     floor = pre_margin_unit_rate(term["company_forward_per_mwh"], term["term_start"],
                                  term["locked_policy_cost_per_mwh"],
-                                 term["locked_network_cost_per_mwh"])
+                                 term["locked_network_cost_per_mwh"], commodity=term["fuel"])
     cut = retention_cut_share_at_risk_tiers(rate, tier, cost_floor=floor)
     assert cut is not None
     cost = rate * cut * kwh / 1000.0
@@ -96,7 +96,7 @@ def test_the_guard_still_offers_where_the_strike_sits_well_above_cost_and_refuse
     term = _real_term()
     floor = pre_margin_unit_rate(term["company_forward_per_mwh"], term["term_start"],
                                  term["locked_policy_cost_per_mwh"],
-                                 term["locked_network_cost_per_mwh"])
+                                 term["locked_network_cost_per_mwh"], commodity=term["fuel"])
     # The offering branch first: a strike an upstream writer raised GBP 30/MWh over cost buys a 3% cut.
     assert _guard_offers(floor + 30.0)
     # An unmoved strike is refused to a debtor. Under the flat GBP 55 it contributed about -GBP 4 a

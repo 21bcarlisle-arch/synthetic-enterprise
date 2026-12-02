@@ -96,5 +96,5 @@ def test_the_save_and_the_renewal_cut_floor_where_writer_one_does(fuel, day, fwd
 
     inputs = _price_match_inputs({"locked_policy_cost_gbp_per_mwh": policy,
                                   "locked_network_cost_gbp_per_mwh": network}, fuel, day, fwd)
-    assert inputs["cost_floor"] == pre_margin_unit_rate(fwd, day, policy, network)
+    assert inputs["cost_floor"] == pre_margin_unit_rate(fwd, day, policy, network, commodity=fuel)
     assert inputs["cost_floor"] > fwd + policy + network

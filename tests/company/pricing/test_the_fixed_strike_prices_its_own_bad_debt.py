@@ -17,7 +17,7 @@ from company.interfaces.renewal_rate_chain import decide_renewal
 from company.pricing.renewal_desk import pre_margin_unit_rate
 
 FWD, POLICY, NETWORK, STRUCK = 45.0, 26.0, 43.0, 139.15
-FLOOR = pre_margin_unit_rate(FWD, "2017-01-09", POLICY, NETWORK)
+FLOOR = pre_margin_unit_rate(FWD, "2017-01-09", POLICY, NETWORK, commodity="electricity")
 SHARE = 0.02
 
 

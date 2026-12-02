@@ -36,8 +36,8 @@ def _strike(commodity: str) -> float:
 def test_the_switch_can_be_taken_and_moves_the_floor_and_the_strike_together(monkeypatch):
     """One control over the partition: off moves nothing, on lifts electricity's floor and strike
     by the same amount, and leaves gas alone."""
+    monkeypatch.setattr(losses, "COMPANY_PRICES_SETTLEMENT_LOSSES", False)
     off = {c: (_floor(c), _strike(c)) for c in ("electricity", "gas")}
-    assert not losses.COMPANY_PRICES_SETTLEMENT_LOSSES
     assert off["electricity"] == off["gas"]
 
     monkeypatch.setattr(losses, "COMPANY_PRICES_SETTLEMENT_LOSSES", True)

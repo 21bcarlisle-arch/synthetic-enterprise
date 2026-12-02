@@ -245,6 +245,11 @@ forward inside `strike_fixed_unit_rate` and `pre_margin_unit_rate`, so the fixed
 floor, the save's floor and the advice desk's margin move together. Its source and its limits are in
 §3c. Until the switch is taken, the company still prices no losses.
 
+*Update 2026-12-02.* The switch is taken: the company prices losses by default. Its pair, read on the
+book the company would have had, gave net +£7.5k and electricity accounts at end −7.0% (wins −13%).
+On the settled sample, which this machine's ceiling holds at a fixed size, it read +£14.6k and +2%.
+`docs/staging/records/SEAT_RESULT_THE_LOSSES_SWITCH_FLIPS_ON_THE_REPRESENTED_BOOK_2026-12-02.md`.
+
 **The finding this produces, and its direction.** Losses are not a regional subtlety. They are a
 **national ~9–12% uplift on the energy line**, and the world omits all of it. It is published in the
 cap: the cap's DF allowance is scaled by the loss multiplier, as shown in §1. So any revenue or price

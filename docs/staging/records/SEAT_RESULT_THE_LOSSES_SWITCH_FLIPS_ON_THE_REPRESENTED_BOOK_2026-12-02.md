@@ -157,7 +157,8 @@ by design. Each is re-keyed to its property, not to the new number.
 
 **What it changes.** Every book started from a commit after this landing prices losses on
 electricity fixed terms and floors. Books pinned to an earlier commit, in their own worktrees, do not
-move.
+move. The one pair in flight at the flip, `gaslevel-book-pair`, runs both arms in
+`/var/tmp/se-gaslevel/wt` at c68e5d6f01, so the flip cannot confound it.
 
 ## 5. The rows this moves
 

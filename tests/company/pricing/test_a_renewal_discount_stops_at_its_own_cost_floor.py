@@ -27,6 +27,7 @@ from company.compliance.domain_invariants import (
 from company.interfaces.renewal_decision_inputs import RenewalDecisionInputs
 from company.interfaces.renewal_rate_chain import decide_renewal, decide_renewal_rate
 from company.pricing.renewal_desk import pre_margin_unit_rate
+from company.pricing.settlement_losses import published_loss_multiplier
 from company.pricing.tariff_engine import (
     PORTFOLIO_PREMIUM_HALF_LIFE,
     PORTFOLIO_PREMIUM_MIN,
@@ -34,12 +35,14 @@ from company.pricing.tariff_engine import (
     compute_portfolio_premium,
 )
 
-# The item's own example: 2017-01-09 electricity, struck 139.15 over forward + locked costs of
-# 136.27, plus a capital charge of 1.11 (1.645 x 0.50 x 0.15 x 10% WACC x 90): a term cost of 137.38.
+# The item's own example: 2017-01-09 electricity at a 90 forward, struck 1.77 over its term cost.
+# The term cost is the forward per METERED MWh (x the published loss multiplier, `settlement_losses`)
+# plus locked costs, plus a capital charge of 1.645 x 0.50 x 0.15 x 10% WACC on that energy.
 FWD, POLICY, NETWORK = 90.0, 14.27, 32.0
-COST_WITHOUT_CAPITAL = FWD + POLICY + NETWORK
-FLOOR = pre_margin_unit_rate(FWD, "2017-01-09", POLICY, NETWORK)
-STRUCK = 139.15
+ENERGY = FWD * published_loss_multiplier("2017-01-09")
+COST_WITHOUT_CAPITAL = ENERGY + POLICY + NETWORK
+FLOOR = pre_margin_unit_rate(FWD, "2017-01-09", POLICY, NETWORK, commodity="electricity")
+STRUCK = round(FLOOR + 1.77, 2)
 #: A book running far above target: the premium clamps at its floor, -5%.
 BOOK_FAR_ABOVE_TARGET = [0.30] * 5
 #: A book just above target: a -1% premium, inside the desk's headroom.
@@ -69,8 +72,8 @@ def test_the_two_books_put_the_premium_either_side_of_the_desks_headroom():
 def test_the_floor_is_the_term_cost_with_its_capital_charge():
     """DEFECT: the floor omits capital, so a discount stops above forward + locked costs and still
     under what the term costs to carry. Pinned at the fixture's own numbers."""
-    assert FLOOR == pytest.approx(137.380375)
-    assert FLOOR - COST_WITHOUT_CAPITAL == pytest.approx(1.645 * 0.50 * 0.15 * 0.10 * FWD)
+    assert FLOOR == pytest.approx(COST_WITHOUT_CAPITAL + 1.645 * 0.50 * 0.15 * 0.10 * ENERGY)
+    assert FLOOR - COST_WITHOUT_CAPITAL > 1.0
     deep = _rate(BOOK_FAR_ABOVE_TARGET)
     assert deep.unit_rate_gbp_per_mwh > COST_WITHOUT_CAPITAL + 1.0
 
@@ -96,7 +99,7 @@ def test_with_no_floor_to_check_against_a_discount_is_withheld_and_a_surcharge_i
 
 
 def test_a_rate_that_entered_below_the_floor_is_not_lifted_by_a_writer_that_only_cuts():
-    """DEFECT: the re-floor turned into a price rise. Entered at 130 against a floor of 136.27, the
+    """DEFECT: the re-floor turned into a price rise. Entered at 130 against a floor above it, the
     discount may take it no lower than it came in -- and no higher either."""
     out = _rate(BOOK_FAR_ABOVE_TARGET, struck=130.0)
     assert out.unit_rate_gbp_per_mwh == pytest.approx(130.0)
@@ -128,12 +131,12 @@ def test_the_invariant_allows_only_what_entered_low_or_what_the_cap_put_there():
     """DEFECT: the predicate refuses a lawful cap clamp, or passes a discount under cost."""
     assert DISCRETIONARY_RATE_NOT_BELOW_OWN_COST_FLOOR in ALL_INVARIANTS
     check = check_discretionary_rate_not_below_own_cost_floor
-    assert not check(132.19, entered=139.15, cost_floor=FLOOR)
-    assert check(FLOOR, entered=139.15, cost_floor=FLOOR)
+    assert not check(STRUCK * 0.95, entered=STRUCK, cost_floor=FLOOR)
+    assert check(FLOOR, entered=STRUCK, cost_floor=FLOOR)
     assert check(130.0, entered=130.0, cost_floor=FLOOR)
-    assert check(120.0, entered=139.15, cost_floor=FLOOR, cap=120.0)
-    assert not check(119.0, entered=139.15, cost_floor=FLOOR, cap=120.0)
-    assert check(1.0, entered=139.15, cost_floor=None)
+    assert check(120.0, entered=STRUCK, cost_floor=FLOOR, cap=120.0)
+    assert not check(119.0, entered=STRUCK, cost_floor=FLOOR, cap=120.0)
+    assert check(1.0, entered=STRUCK, cost_floor=None)
 
 
 def _level_arm(level, *, floor_known=True):
@@ -167,7 +170,7 @@ def test_the_arm_measures_its_margin_from_the_terms_own_cost_not_the_rate_writer
     costs) plus the level, whatever writer 1 did."""
     from company.pricing.renewal_desk import pre_margin_unit_rate
 
-    base = pre_margin_unit_rate(FWD, "2017-01-09", POLICY, NETWORK)
+    base = pre_margin_unit_rate(FWD, "2017-01-09", POLICY, NETWORK, commodity="electricity")
     assert base > COST_WITHOUT_CAPITAL, "no capital charge in the base, so the arm reads it as margin"
     for level in (0.5, 5.0):
         out = _level_arm(level)
@@ -195,7 +198,7 @@ def test_the_arm_may_cut_a_rate_no_further_than_cost_and_says_when_it_was_stoppe
     cut = _level_arm(0.5)
     assert cut.unit_rate_gbp_per_mwh == pytest.approx(FLOOR)
     assert kept.unit_rate_gbp_per_mwh == pytest.approx(
-        pre_margin_unit_rate(FWD, "2017-01-09", POLICY, NETWORK) + 0.5)
+        pre_margin_unit_rate(FWD, "2017-01-09", POLICY, NETWORK, commodity="electricity") + 0.5)
     assert [cut.value_arm_entries[0].get("floored_at_cost"),
             kept.value_arm_entries[0].get("floored_at_cost")] == [True, None]
 

@@ -461,7 +461,7 @@ def test_the_door_reproduces_the_pre_cut_gas_strike_exactly(case):
         eac_kwh=aq,
         term_start=ts,
         published_policy_cost_per_mwh=policy,
-        published_network_cost_per_mwh=network,
+        published_network_cost_per_mwh=network, commodity="gas",
     )
     assert (
         strike.unit_rate_gbp_per_mwh,
@@ -476,12 +476,12 @@ def test_the_fixed_and_pass_through_cases_are_not_the_same_number():
     fixed = seam.request_fixed_unit_rate(
         tariff_type="fixed", company_forward_price_gbp_per_mwh=62.4, eac_kwh=14000,
         term_start="2019-04-01", published_policy_cost_per_mwh=5.6,
-        published_network_cost_per_mwh=12.3,
+        published_network_cost_per_mwh=12.3, commodity="gas",
     )
     passthru = seam.request_fixed_unit_rate(
         tariff_type="pass_through", company_forward_price_gbp_per_mwh=62.4,
         eac_kwh=14000, term_start="2019-04-01", published_policy_cost_per_mwh=5.6,
-        published_network_cost_per_mwh=12.3,
+        published_network_cost_per_mwh=12.3, commodity="gas",
     )
     assert fixed.unit_rate_gbp_per_mwh > passthru.unit_rate_gbp_per_mwh
 
@@ -528,7 +528,7 @@ def test_the_order_is_a_signature_lock_first_then_strike():
         got = m.strike_fixed_unit_rate(
             tariff_type="pass_through", company_forward_price_gbp_per_mwh=62.4,
             eac_kwh=14000, term_start="2019-04-01",
-            published_policy_cost_per_mwh=5.6, published_network_cost_per_mwh=12.3,
+            published_policy_cost_per_mwh=5.6, published_network_cost_per_mwh=12.3, commodity="gas",
         )
         want = _drive_pre_cut_gas_strike(
             tariff_type="pass_through", company_fwd=62.4, aq_kwh=14000,
@@ -540,7 +540,7 @@ def test_the_order_is_a_signature_lock_first_then_strike():
     assert seam.request_fixed_unit_rate(
         tariff_type="pass_through", company_forward_price_gbp_per_mwh=62.4,
         eac_kwh=14000, term_start="2019-04-01", published_policy_cost_per_mwh=5.6,
-        published_network_cost_per_mwh=12.3,
+        published_network_cost_per_mwh=12.3, commodity="gas",
     ).unit_rate_gbp_per_mwh == _drive_pre_cut_gas_strike(
         tariff_type="pass_through", company_fwd=62.4, aq_kwh=14000,
         term_start="2019-04-01", gas_policy=5.6, gas_network=12.3,

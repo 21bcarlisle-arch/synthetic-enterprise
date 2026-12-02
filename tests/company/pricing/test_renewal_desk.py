@@ -21,6 +21,7 @@ from company.pricing.renewal_desk import (
     _competitive_ceiling_gbp_per_mwh,
     quote_renewal,
 )
+from company.pricing.settlement_losses import energy_cost_per_metered_mwh
 
 
 @pytest.fixture(autouse=True)
@@ -153,9 +154,10 @@ def test_quote_renewal_caps_a_resi_offer_at_the_competitive_ceiling():
     )
     # A high-forward, resi, domestic-SVT-published offer is capped well below
     # what an uncapped cost-plus rate would have struck.
-    assert offer.unit_rate_gbp_per_mwh <= max(
-        140.0 * 1.02, offer.company_forward_price_gbp_per_mwh + 25.0 + 40.0
-    )
+    # The ceiling never prices under cost, and cost is the energy per METERED MWh.
+    energy = energy_cost_per_metered_mwh(offer.company_forward_price_gbp_per_mwh,
+                                         commodity="electricity", as_of=ts.isoformat())
+    assert offer.unit_rate_gbp_per_mwh <= max(140.0 * 1.02, energy + 25.0 + 40.0)
 
 
 def test_quote_renewal_leaves_ic_offers_unaffected_by_the_same_svt():
