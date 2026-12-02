@@ -69,6 +69,11 @@ the matching gap for the discount rate: no 2019–2022 cost of capital is publis
 3. **Switch-on waits on a replication** on a world whose shock is shaped differently, from EP17's
    varied population draw, with its own pre-registration. Six books from one world do not support
    moving a pricing input (F11: erring against our own thesis is the safe direction).
+   *Corrected 2026-12-02, same day: no world with a differently shaped shock exists. EP17 varies the
+   cast, not the price path, and the 2016–2025 record is a wall. The graded six were already EP17
+   draws. The replication that can run is R1 on six casts never read for EP1 (61107–61112),
+   pre-registered in `SEAT_PREREG_EP1_R1_ON_SIX_HELD_OUT_CASTS_2026-12-02.md`. Whether the window
+   generalises to another shock stays untested and is stated beside the switch.*
 4. **Not recommended:** a regime detector learned from the company's own margins. It would need a
    threshold that nothing published establishes (K2/knowledge-first), and the pre-registration
    tried no other boundary.
