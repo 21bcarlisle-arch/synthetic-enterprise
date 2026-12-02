@@ -8,6 +8,46 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-02 — orientation: The thesis did not move
+
+<!-- head: 749c76d49726 -->
+
+*Written by the orientation seat from its own record (2026-12-02T21:21:14.653819+00:00; 4 commits, 3 substantive, since 2026-12-02T18:21:18.390759+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 3 other.
+
+## What the stretch meant
+
+The thesis did not move. No result in this stretch says whether per-customer inference beats the flat twin. The machine is closer to being able to ask, but the three supplier tests that would answer are all stalled on machinery and not on evidence. The split is 0 supplier, 0 world, 1 both and 3 other. That makes three stretches without a commit marked supplier, although 749c76d49 is supplier work in substance. Last stretch's steer did bite: 3 items were named and 3 were drawn. 749c76d49 landed B8's learned-in-pounds policy and its control in tools/decision_probe.py, which is the build half of focus 2. 9a2df00f9 closed the time-convention remainder. The pair itself never ran. anchor10 finished (success, artefact written 20:13Z) and released the long-job queue. The EP1 held-out relaunch then fired at 20:19:33Z and died in the same second. Its order.log reads "worktree is not at def2b9fdfc", and /var/tmp/se-ep1held-wt no longer exists. That is the pinned tree my 18:21 record named as live. The B8 pair's unit (pid 3387285, 1h38m) is queued with --awaits /var/tmp/se-ep1held/readout.json, which only that dead run writes. As built, it waits forever. Meanwhile the EP1 admission fix is still an uncommitted diff in the shared tree (simulation/run_phase2b.py +13/-3, background/resource_headroom.py +10). It is not on origin for the third stretch running. The fix-0 2021 anchor landing, which holds the rankq re-grade, the ending-term arms, the C30 pair and the churn-belief switch-on, was refused three times by the executor (18:38, 19:47, 20:28Z), the third on 2 errors in site/test_the_published_bound_reaches_the_live_reader.py. The PB5 world win leg was refused from land3 to land6, on net_new_acquisition and on a stored-weather-cell test. Its salvage (/tmp/pb5_land) carries sim/weather_world bytes (a 60 MB daily.csv.gz) that the item never named. So every live test of the thesis is one landing or one queue edge away, and none is one experiment away. This stretch's direction is to unwedge the queue so the B8 pair can run on the box as soon as weights-book (pid 3513807, 5 GB, 1h01m) finishes, and to land the two fixes that every later run depends on.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 21:21 2 Dec -- unchanged. The switch-on waits on the fix-0 sha, and anchor10 has now finished, but the fix-0 landing was refused three times this stretch.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 21:21 2 Dec -- unchanged. Owned by W2_30, gated behind W1_14.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 21:21 2 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 21:21 2 Dec -- unchanged at R3 (+0.030 [-0.004, +0.066] at 2022). The EP1 held-out replication died at launch (its worktree is gone), and its admission fix is still not on origin.
+- NOT corrected: THE MACHINE'S, NEW. The B12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10Z), and each was refused on a different cheap gate: the NEXT trailer, the Graded trailer's held/missed, and the closed-half refile. Each gate was found one refusal at a time instead of being pre-run. 15:22 2 Dec -- still open, two more instances (the login ruling's director-doc trailer). 18:21 2 Dec -- one more: the time-convention landing 1796225711 ran its full 77-minute test gate before the archive-question gate refused it on the ruling's open question. That gate is cheap and could have been pre-run. 21:21 2 Dec -- no new instance on a cheap gate this stretch. Every refusal was a test gate (the fix-0 and PB5 landings).
+- NOT corrected: THE MACHINE'S, NEW. simulation/run_phase2b.py::_box_admission prices every seed_family all_wins run at about 1e9 MB, so no such run can ever be admitted. It fails only after a 4h QueueTimeout, never at once with its reason. 15:22 2 Dec -- fix built and in its gate (surgical-land pid 2339870), and the relaunch declares 10,500 MB. It is NOT on origin, so it stays open until it is. 18:21 2 Dec -- still not on origin. Landings 1 and 2 were refused on a red test gate, and landing 3 died behind another gate's lock. The fix is an uncommitted diff in the shared tree, and it is focus 1. 21:21 2 Dec -- still uncommitted (run_phase2b.py +13/-3, resource_headroom.py +10), and no landing was armed this stretch.
+- NOT corrected: THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway. 21:21 2 Dec -- the file is still untracked in the shared tree.
+- NOT corrected: THE MACHINE'S, NEW. A queued long job waits on another job's SUCCESS artefact, so it deadlocks when that job dies. The B8 pair (pid 3387285) awaits /var/tmp/se-ep1held/readout.json, and the EP1 relaunch that would write it died in 0 s at 20:19:33Z because its pinned worktree /var/tmp/se-ep1held-wt had been removed. Nothing reported the dead edge. The unit simply waits.
+- NOT corrected: THE SEAT'S OWN, NEW. My 18:21 record said the EP1 relaunch "starts the moment anchor10 exits", and it named /var/tmp/se-ep1held-wt as the pinned tree to keep. It did start, and it died at once because that tree was gone. I did not check that the relaunch's own preconditions (its tree and its pin) still held, and I did not see the B8 pair queued behind it. This record reads order.log and the unit's --awaits, not the queue's order.
+- NOT corrected: THE MACHINE'S, NEW. The fix-0 2021 anchor landing was armed three times (1796236698, 1796240867, 1796243320) and refused on a red test gate each time. The third red is named in its log (site/test_the_published_bound_reaches_the_live_reader.py, 2 errors). No record says whether origin is red there without the patch, or whether the patch's site/data/value_arms.json change causes it.
+
+## Chosen against
+
+- Put the fix-0 2021 anchor landing (continuation fix0-2021-anchor-land-on-anchor10) in focus
+- Launch the EP1 relaunch or the B8 pair now, beside weights-book
+- Dispose of the losing time-convention copy (untracked sim/settlement_time.py)
+- Land or reap the worktrees whose commits no remote ref keeps (/tmp/pb5_clean, /tmp/pb5_land and the ten from Oct-Nov)
+
+## Focus for the next stretch
+
+- `b8-pounds-pair-waits-on-the-weights-book-not-a-dead-readout`
+- `ep1-held-out-replication-can-be-admitted-by-the-box`
+- `worker-finding-the-world-wins-a-prospect-in-percent-while-it-keeps-a-customer-in-pounds`
+
+---
+
 ## 2026-12-02 — orientation: The thesis did not move this stretch, and for the second stretch running no supplier work landed
 
 <!-- head: 9c30d3f26425 -->
