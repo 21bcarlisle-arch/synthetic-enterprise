@@ -317,3 +317,56 @@ The honest risk is in the third row. If the run asks the meter row on 0 accounts
 dissolves, but class 1's meter leg goes back to *unexercised in operation*. The 2 permitted and
 14 refused asks in the 2021 read were all on closed premises. **That read no longer counts as
 operation of the gate on a live customer, and is withdrawn as class 1 evidence for the meter row.**
+
+## Class 8, the queued 2021 run beside its pre-registration (worker, 2026-12-02)
+
+`longjob-c32-class8-window-2021-after-supply-ended-fix` finished on 1 Dec at 19:17 (1,886 s), on
+`412e6fd7bf`. The artefact is `/var/tmp/c32c8/r2021.json`. The pre-registration above was unchanged.
+
+| row | predicted | printed | verdict |
+|---|---|---|---|
+| consent_ppm_offer permitted | 4 (0 to 10) | **1** (ACC-PROS-2020-0043, 2021-10-12) | held |
+| consent refused on the supply-ended ground | about 47 (30 to 70); refuted below 20 | **14** | **refuted** |
+| accounts asked recovery_through_the_meter | 1 (0 to 4) | **0** | held, at the end I named as the risk |
+| any meter-row ask before 2021-12-31 | yes, given a supplied moved account | no ask at all, so its condition never held | not tested |
+
+**Row 2 was wrong, and why matters more than the count.** I predicted that the same asks would be
+made and now refused by name. They were not made at all. The old run asked `consent_ppm_offer`
+94 times, on 75 accounts. This run asked 29 times, on 23 accounts. Only 3 of the old run's
+51 permitted accounts were asked at all. The fall happened before the gate, not at it.
+
+Explanations, ranked by the evidence:
+1. **Most likely: 7527a2e36c, which landed between the two runs.** That change has the world net
+   a switching leaver's final bill on any closure. A leaver in debit is now asked the face value
+   plus its ledger debit, so that debt is collected, and no collections journey opens to offer
+   Consent. Evidence: 1d10593509's own message says "7527 hid that one instance". Not yet tested.
+   Testing it means a one-variable run with 7527's `closing` forced off, and the class does not
+   need that run (below).
+2. The worlds diverged under the 13 commits that touched billing, collections or the triad between
+   `b9ca3a24c9` and `412e6fd7bf`. This cannot be separated from 1 without that run.
+
+The new `account_still_supplied` column was exercised in operation: 14 refusals, each on a
+distinct closed account, and each named. That is evidence for 1d10593509 that the old run could
+not give.
+
+**What this does to the classes:**
+- **Class 8 dissolves.** Its premise was asks on closed premises. There are no meter-row asks
+  now, closed or supplied.
+- **Class 1's meter leg goes back to *unexercised in operation*. This is the risk the
+  pre-registration named.** There was one permitted Consent offer on a supplied account in six
+  years, and it moved no meter before the run's end. So the world does not reach the meter-recovery
+  gate on a live customer. Like the debt objection's refuse leg, this is recorded as a finding
+  about how far the world reaches, and it is not chased by lengthening the window.
+- **For the next reader:** a book of this size makes one permitted Consent offer in six years,
+  with take-up switched on at the register's `high` row. I have not checked that rate against
+  published PPM-under-consent install volumes, so I cannot say whether it is low. If it is low,
+  that is a world/D-lane question, not C32's.
+
+| class | state |
+|---|---|
+| 1 | meter recovery **not reached by the world in operation** (2021, after 1d10593509: 0 asks); debt objection refuse leg not reached; both recorded, not chased |
+| 3 | open (W2 meter book, with C32's check (e)) |
+| 4 | open (D lane) |
+| 6 | closed, 8aa5aa350a |
+| 7 | closed, 2026-11-18 |
+| 8 | **dissolved 2026-12-02**: no meter-row ask in the post-fix run; its premise was closed premises |
