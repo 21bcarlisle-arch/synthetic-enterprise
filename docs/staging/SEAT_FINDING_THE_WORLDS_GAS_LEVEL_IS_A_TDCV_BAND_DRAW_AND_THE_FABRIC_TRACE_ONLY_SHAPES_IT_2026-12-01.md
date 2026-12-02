@@ -187,3 +187,23 @@ One variable: `GAS_LEVEL_FROM_THE_FABRIC_TRACE` False against True, same seed, s
 
 If Q1 or Q2's ordering fails, the switch did not reach settlement and the arm is a defect, not a result.
 P&L is not graded (R13).
+
+## The book pair: launched, not yet graded (2026-12-02, item `gas-level-from-the-fabric-trace-book-pair`)
+
+Launched as long job `gaslevel-book-pair` (`background.launch_long_job`, log `/var/tmp/se-gaslevel/pair.log`)
+on c68e5d6f01 in worktree `/var/tmp/se-gaslevel/wt`: `run_arm.py off`, then `run_arm.py on`, each the
+ordinary `tools/run_annual_report.py --fast --end-year 2022` with only the module flag forced. Both
+arms share the truncation, the seed and the base, so the window is not a second variable. The grader
+`/var/tmp/se-gaslevel/grade.py` writes `/var/tmp/se-gaslevel/PAIR_GRADED` when both books exist.
+
+The grader turns the questions into tests, written before either book: Q2 passes only if the ordering
+holds, terraced, semi and detached are each within ±30% of Fig 45, and flats are 25–45% under. Q3 grades
+bands 2–5 at ±20% and band 1 at 20–40% under. Q4 compares the homes present in both arms. Q5 requires
+the same set of electric-heated fabric homes and every one within 1 kWh a year.
+
+**A dry run of the grader on a pre-switch book** (`/var/tmp/se-losspricing/on`, 543ed48bc6, used as
+both arms) shows the draw's picture again: corr 0.21; flats 21.1 against 13.5, detached 22.9 against 35.9;
+Q4 and Q5 trivially pass. **One thing the pre-registration did not foresee:** 42 of that book's 82
+gas-heated fabric homes have no NEED floor-area band (`floor_area_band` None). Q3 is graded on the 40
+that have one, and band 4 has n = 1, band 5 n = 3. Q3 can only be read weakly at the top, whichever way
+it falls. Q1 and Q2 use all of them.
