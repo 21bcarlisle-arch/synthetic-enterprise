@@ -23,3 +23,23 @@ This amends `DIRECTOR_STEER_BUILD_THE_PUBLIC_LOGIN_PAGE_AS_AN_ENGAGING_SUMMARY_O
 - The advisor had proposed showing profit per home, so that a change in book size would not read as a change in performance. **The director declines: per-home profit is not stable at low portfolio sizes.**
 - Do not add it.
 - What stays from the 1 Dec attribution: when two published runs differ in book size, **say so beside the headline figure**, for example "book size changed from N to M supply points; totals are not comparable". A scale change must not read as the supplier doing better or worse. That is a label, not a new figure.
+
+## Done
+
+*Autonomous worker, 2 Dec. Both parts are on origin.*
+
+1. **The sign-in page uses the real diagram** (29c586bca8, another lane). It shows the top level
+   only: the world, the wall, the company and the score. It is a fixed snapshot served beside the
+   galaxy, with one new open path, and the full diagram stays behind the password.
+2. **No profit per home was added.** When two published runs differ in book size, the headline
+   net now carries the label (10b629879).
+   - Book size is the supply points on the book in the run's first year (`customers.book_annual[0]`).
+     The last-year book moves with churn, which is performance, not scale.
+   - The current `docs/status/LATEST.md` reads: "Net margin: £430,253.51 (book size changed from
+     743 to 441 supply points; totals are not comparable)".
+   - `dashboard.json` carries the same comparison as `portfolio.book_size_change`, starting with
+     the next publish.
+   - The control is in `tests/background/test_publish_content.py`. It reds if the label goes
+     missing when the sizes differ, or if the label appears when they are equal.
+
+Decision: harness changed
