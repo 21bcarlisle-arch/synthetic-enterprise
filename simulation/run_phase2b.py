@@ -80,6 +80,7 @@ from company.interfaces.growth_desk import (
     replacement_cost_avoided_gbp,
     retention_bad_debt_charge,
     retention_blind_holdout_draws,
+    retention_blind_holdout_exemption,
     retention_considers_the_renewal,
     retention_cut_share_at_price_match,
     retention_cut_share_at_risk_tiers,
@@ -3680,6 +3681,9 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
     # B8 (2026-11-21): the blind coin's assignment of every considered renewal; empty, and absent
     # from the book, unless `retention_holdout_drawn_blind_before_treatment` is on.
     retention_blind_holdout_log: list[dict] = []
+    # (2026-12-01) The considered renewals the coin was never flipped on, because the company
+    # observed payment difficulty or a PSR flag: in neither arm, published beside the estimate.
+    retention_blind_holdout_exempt_log: list[dict] = []
     retention_save_rate_lower_bound_log: list[dict] = []
     # B8 L3: the company's own retention holdout, on a policy that runs one.
     _retention_holdout = new_retention_holdout() if policy.retention_runs_holdout else None
@@ -4778,15 +4782,42 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
                     # B8 BLIND HOLDOUT (2026-11-21): assigned here, before the cut, the guard or
                     # either other coin is asked, so nothing the desk decides chooses who is in it.
                     # A held renewal loses the proactive approach only, never the re-fix tariff.
+                    # (2026-12-01) BUT NEVER ON A HOUSEHOLD THE COMPANY SEES IN DIFFICULTY: a held
+                    # renewal's gain is information, and M3 puts the floor above any gain. Read
+                    # only from the company's own books: its receivable's arrears state (asked
+                    # above), its Breathing Space register, and its PSR register. A disclosing
+                    # household told us on its first supplied day, before any renewal, so dating
+                    # the notice at this supplied day admits it without looking ahead.
+                    _blind_exempt = None
                     if policy.retention_holdout_drawn_blind_before_treatment:
-                        _blind_drawn = True
-                        _blind_held = retention_blind_holdout_draws(billing_account, term_start_str)
-                        retention_blind_holdout_log.append({
-                            "customer_id": billing_account, "event_date": term_start_str,
-                            "commodity": commodity,
-                            "arm": "holdout" if _blind_held else "treated",
-                            "company_churn_estimate": company_est_pre,
-                        })
+                        _psr_at_coin = False
+                        if _vulnerability_hidden_state_on:
+                            _psr_coin_register = open_priority_services_register()
+                            for _wire in wire_registrations(registration_notices(
+                                    [(cid, date.fromisoformat(term_start_str))], run_base_seed())):
+                                _psr_coin_register.receive_registration_wire(_wire)
+                            _psr_at_coin = _psr_coin_register.get_record(cid) is not None
+                        _receivable_at_coin = _payment_triad.receivable(
+                            cid, date.fromisoformat(term_start_str), segment=segment_for_churn)
+                        _blind_exempt = retention_blind_holdout_exemption(
+                            arrears_state=_company_arrears_state,
+                            moratorium_active=bool(_receivable_at_coin
+                                                   and _receivable_at_coin["moratorium_active"]),
+                            psr_registered=_psr_at_coin)
+                        if _blind_exempt is not None:
+                            retention_blind_holdout_exempt_log.append({
+                                "customer_id": billing_account, "event_date": term_start_str,
+                                "commodity": commodity, "exempt": _blind_exempt})
+                        else:
+                            _blind_drawn = True
+                            _blind_held = retention_blind_holdout_draws(
+                                billing_account, term_start_str)
+                            retention_blind_holdout_log.append({
+                                "customer_id": billing_account, "event_date": term_start_str,
+                                "commodity": commodity,
+                                "arm": "holdout" if _blind_held else "treated",
+                                "company_churn_estimate": company_est_pre,
+                            })
                     # B8 Q5: sized against the best published deal on the day, as the save is, or
                     # by the churn-belief tiers; either way no deeper than the re-fix's own cost
                     # floor. None = no cut left to give (the match: our re-fix already meets it).
@@ -7158,8 +7189,10 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
             save_offer_sums=_save_offer_sums_for_the_book(),
             blind_approach_rows=(retention_blind_holdout_log
                                  if policy.retention_holdout_drawn_blind_before_treatment
-                                 else None)),
+                                 else None),
+            blind_approach_exempt_rows=retention_blind_holdout_exempt_log),
         **({"retention_blind_holdout_log": retention_blind_holdout_log,
+            "retention_blind_holdout_exempt_log": retention_blind_holdout_exempt_log,
             # B8 P5.2's floor record: per household and year, the core basket the world's budget
             # went without to meet the energy bill. World truth, published to grade held against
             # treated; the company never reads it. Households never short are absent.

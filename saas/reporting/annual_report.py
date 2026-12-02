@@ -1093,6 +1093,10 @@ def extract_report_data(run_output: dict) -> dict:
         # (SEAT_PREREG_B8_THE_HOLDOUT_SWITCHED_ON_IN_THE_STANDING_POLICY_2026-11-23.md). `None` with
         # the switch off, which is every standing policy until that record's rule flips it.
         "retention_blind_holdout_log": phase2b.get("retention_blind_holdout_log"),
+        # The renewals the coin was never flipped on because the company's own books showed
+        # difficulty (PSR, Breathing Space, arrears), one row each with its reason: the population
+        # the blind estimate is NOT read on. Empty with the switch off.
+        "retention_blind_holdout_exempt_log": phase2b.get("retention_blind_holdout_exempt_log"),
         # Its P5.2 floor record: the core basket each household went without to meet its energy
         # bill, per year (world truth, for grading only). `None` with the blind switch off.
         "essentials_gone_without_by_household_year": phase2b.get(

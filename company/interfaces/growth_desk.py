@@ -700,6 +700,50 @@ def retention_blind_holdout_draws(account_id: str, event_date: str) -> bool:
     return save_holdout_draws(account_id, event_date, coin=BLIND_RETENTION_HOLDOUT_COIN)
 
 
+#: Why a renewal is kept out of the blind coin, in the order they are asked. Each is a thing this
+#: supplier holds in its own books: its PSR register (the household told it), its Breathing Space
+#: register, and the arrears state of its own receivable. A held renewal's gain is information,
+#: and M3 puts comfort and health as a floor no gain justifies breaching. SLC 0.3 asks a supplier
+#: to take a Vulnerable Situation into account in all it does; the 2023 Consumer Standards ask it
+#: to act once it has reason to think a customer is in payment difficulty. Knowledge page:
+#: `docs/market_research/a_randomised_retention_holdout_and_customers_in_payment_difficulty_*.md`
+#: (2026-12-01). A payment plan has no state of its own at the renewal read: its balance stays
+#: on the receivable, so it reads as arrears (GAP on the page: not verified per plan).
+BLIND_HOLDOUT_EXEMPTIONS = ("psr_registered", "breathing_space", "arrears_worsening",
+                            "arrears_steady")
+
+
+def retention_blind_holdout_exemption(*, arrears_state: str | None, moratorium_active: bool,
+                                      psr_registered: bool) -> str | None:
+    """(2026-12-01, B8) Why the blind coin must not be flipped on this renewal, or None if it may.
+    An exempt renewal is treated as if no experiment ran: it gets the approach the desk decides,
+    and it is in neither arm, so the estimate is read on the narrower population and the book says
+    so. `unknown` arrears (an account never billed) does not exempt: nothing was observed."""
+    from company.crm.churn_model import ARREARS_STATE_IN_ARREARS_STEADY, ARREARS_STATE_WORSENING
+
+    if psr_registered:
+        return "psr_registered"
+    if moratorium_active:
+        return "breathing_space"
+    if arrears_state == ARREARS_STATE_WORSENING:
+        return "arrears_worsening"
+    if arrears_state == ARREARS_STATE_IN_ARREARS_STEADY:
+        return "arrears_steady"
+    return None
+
+
+def blind_holdout_exempt_by_year(exempt_rows) -> dict[str, dict[str, int]]:
+    """The exempt renewals per year and reason, for the book beside the blind estimate."""
+    out: dict[str, dict[str, int]] = {}
+    for row in exempt_rows or ():
+        reason = row["exempt"]
+        if reason not in BLIND_HOLDOUT_EXEMPTIONS:
+            raise ValueError(f"a blind-holdout exemption names no reason the desk has: {reason!r}")
+        year = out.setdefault(str(row["event_date"])[:4], {})
+        year[reason] = year.get(reason, 0) + 1
+    return dict(sorted(out.items()))
+
+
 def book_retention_holdout(*, renewal_year: int | None, ending_term_type: str | None,
                            account_id: str, belief: float) -> None:
     """Book a renewal the coin held out, so its loss reaches `retention_save_rate` beside the
@@ -719,7 +763,7 @@ RETENTION_DESKS = ("renewal_offer", "save_offer")
 
 def retention_holdout_by_desk(*, renewal_offer_holdout: bool, renewal_offer_outcomes=(),
                               save_rate_holdout_on: bool, save_offer_sums=None,
-                              blind_approach_rows=None) -> dict:
+                              blind_approach_rows=None, blind_approach_exempt_rows=()) -> dict:
     """(2026-11-21, B8) Per retention desk: whether it held anyone out, and if it did, per renewal
     year, both arms, how many of each were retained and the interval on the difference.
 
@@ -754,8 +798,19 @@ def retention_holdout_by_desk(*, renewal_offer_holdout: bool, renewal_offer_outc
         out["save_offer"] = {"assigned": False, "reason": off.format(
             "retention_save_rate_learned_against_holdout")}
     if blind_approach_rows is not None:
-        out["blind_approach"] = {"assigned": True, "by_year": RetentionHoldout.holdout_rows_by_year(
-            blind_approach_rows)}
+        exempt = list(blind_approach_exempt_rows or ())
+        out["blind_approach"] = {
+            "assigned": True,
+            "by_year": RetentionHoldout.holdout_rows_by_year(blind_approach_rows),
+            # (2026-12-01) The population the estimate is read on is narrower than the book: a
+            # renewal with observed payment difficulty or a PSR flag is never held, so it is in
+            # neither arm. Published beside the estimate, never instead of it.
+            "drawn": len(blind_approach_rows),
+            "exempt": len(exempt),
+            "exempt_by_year": blind_holdout_exempt_by_year(exempt),
+            "population": ("renewals the desk considered with no PSR flag, no Breathing Space "
+                           "and no arrears on its own receivable; the effect is not read on the "
+                           "households in payment difficulty")}
     return out
 
 
