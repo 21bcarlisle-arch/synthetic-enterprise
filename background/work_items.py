@@ -820,6 +820,9 @@ def shadow_record(ladder: str | None, *, log_path: Path | None = None,
         "pick": (pick.item or {}).get("id"),
         "pick_lane": (pick.item or {}).get("lane"),
         "pick_severity": (pick.item or {}).get("severity"),
+        # The share row as the pick read it, so a later window never has to re-derive it from a
+        # store the item may have left.
+        "pick_row": share_row(pick.item) if pick.item else None,
         "reason": pick.reason,
         "deficit_inert": (pick.landed_total == 0) if pick.landed_total is not None else None,
         "ladder_head": (ladder or "")[:300],
@@ -877,6 +880,133 @@ def compare(log_path: Path | None = None) -> str:
     return "\n".join(lines)
 
 
+# ---------------------------------------------------------------------------------------------
+# The cut-over's done test, as the director changed it on 2 Dec: distinct picks and landings per
+# share row over a rolling week, each with a Wilson 95% interval
+# (docs/staging/advisor/done/DIRECTOR_RULING_THE_CUT_OVER_DONE_TEST_IS_DISTINCT_PICKS_AND_LANDINGS_PER_ROW_OVER_A_ROLLING_WEEK_2026-12-02.md)
+# ---------------------------------------------------------------------------------------------
+
+#: A pass needs a full rolling week; a shorter window can only read "cannot tell yet".
+WINDOW_DAYS = 7
+#: 95% two-sided normal quantile, for the Wilson interval.
+_Z95 = 1.959963984540054
+
+
+def wilson(k: int, n: int, z: float = _Z95) -> tuple[float, float] | None:
+    """Wilson score interval for k of n. None when n is 0: no landings bound nothing."""
+    if n <= 0:
+        return None
+    p = k / n
+    den = 1 + z * z / n
+    mid = (p + z * z / (2 * n)) / den
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / den
+    return max(0.0, mid - half), min(1.0, mid + half)
+
+
+def _row_of_pick(record: dict, by_id: dict[str, dict]) -> str:
+    """The share row of a logged pick. The record's own `pick_row` when it has one; else the
+    item as the store reads it now; else an atom step's row from its lane (atom steps are derived,
+    so a closed one leaves the store); else `(unresolved)`, shown rather than guessed."""
+    if record.get("pick_row"):
+        return record["pick_row"]
+    item = by_id.get(record.get("pick") or "")
+    if item is not None:
+        return share_row(item)
+    if str(record.get("pick") or "").startswith("atom-") and record.get("pick_lane"):
+        lane = record["pick_lane"]
+        return "harness" if lane == "building" else f"{lane}_feature"
+    return "(unresolved)"
+
+
+def window_reading(start: datetime, end: datetime, records: list[dict], items: list[dict],
+                   shares: dict[str, float], floor: float) -> dict:
+    """Distinct items picked and items landed (closed done) per share row in [start, end).
+
+    The verdict is graded on LANDINGS, as the ruling says. `fail` when the window is full and any
+    row's interval excludes its target. `pass` only when the window is full, every target lies
+    inside its row's interval, and every row's LOWER bound is above the floor: a row whose
+    observed share merely sits above 5% on a handful of landings has not shown it is above the
+    floor. Anything else is `cannot tell yet`, never a pass.
+    """
+    by_id = {i["id"]: i for i in items}
+    in_window = [r for r in records
+                 if (t := _parse_ts(r.get("at"))) is not None and start <= t < end]
+    picked: dict[str, set[str]] = {}
+    for r in in_window:
+        if r.get("pick"):
+            picked.setdefault(_row_of_pick(r, by_id), set()).add(r["pick"])
+    landed: dict[str, list[str]] = {}
+    for i in items:
+        closed = _parse_ts(i.get("closed_at"))
+        if i["state"] == "done" and closed and start <= closed < end:
+            landed.setdefault(share_row(i), []).append(i["id"])
+    # An atom step or gap that closed by LEAVING its source reads done with no closed_at, so no
+    # window can place it; counted apart and shown, never silently dropped or guessed into one.
+    undated: dict[str, int] = {}
+    for i in items:
+        if i["state"] == "done" and not i.get("closed_at"):
+            undated[share_row(i)] = undated.get(share_row(i), 0) + 1
+    n_pick = sum(len(v) for v in picked.values())
+    n_land = sum(len(v) for v in landed.values())
+    full = (end - start) >= timedelta(days=WINDOW_DAYS)
+    rows = []
+    for row in sorted(set(shares) | set(picked) | set(landed),
+                      key=lambda r: (-shares.get(r, 0), r)):
+        k_p, k_l = len(picked.get(row, ())), len(landed.get(row, ()))
+        ci_l = wilson(k_l, n_land)
+        target = shares.get(row)
+        rows.append({"row": row, "share": target, "picked": k_p, "picked_ci": wilson(k_p, n_pick),
+                     "landed": k_l, "landed_ci": ci_l,
+                     "excludes_target": bool(ci_l and target is not None
+                                             and not ci_l[0] <= target <= ci_l[1]),
+                     "lower_above_floor": bool(ci_l and ci_l[0] > floor)})
+    shared_rows = [r for r in rows if r["share"] is not None]
+    if full and any(r["excludes_target"] for r in shared_rows):
+        verdict = "fail"
+    elif (full and n_land and all(not r["excludes_target"] and r["lower_above_floor"]
+                                  for r in shared_rows)):
+        verdict = "pass"
+    else:
+        verdict = "cannot tell yet"
+    return {"start": start, "end": end, "full": full, "draws": len(in_window),
+            "n_picked": n_pick, "n_landed": n_land, "rows": rows, "verdict": verdict,
+            "zero_pick_rows": [r["row"] for r in shared_rows if r["picked"] == 0],
+            "undated_done": undated}
+
+
+def _fmt_ci(ci: tuple[float, float] | None) -> str:
+    return "  --  " if ci is None else f"{ci[0]:.0%}-{ci[1]:.0%}"
+
+
+def format_window(w: dict, floor: float) -> str:
+    lines = [f"window {w['start'].isoformat(timespec='minutes')} to "
+             f"{w['end'].isoformat(timespec='minutes')}"
+             f" ({'full week' if w['full'] else 'SHORTER than a week'}); floor {floor:.0%}",
+             "",
+             "| row | share | distinct picked | picked 95% | landed | landed 95% | target in? |",
+             "|---|---:|---:|---:|---:|---:|---|"]
+    for r in w["rows"]:
+        share = "none" if r["share"] is None else f"{r['share']:.0%}"
+        inside = ("--" if r["landed_ci"] is None or r["share"] is None
+                  else ("NO" if r["excludes_target"] else "yes"))
+        lines.append(f"| {r['row']} | {share} | {r['picked']} | {_fmt_ci(r['picked_ci'])} | "
+                     f"{r['landed']} | {_fmt_ci(r['landed_ci'])} | {inside} |")
+    lines += ["", f"n: {w['n_picked']} distinct items picked, {w['n_landed']} landed; "
+                  f"verdict: **{w['verdict']}**"]
+    if w["zero_pick_rows"]:
+        lines.append(f"rows with ZERO distinct picks: {', '.join(w['zero_pick_rows'])}")
+    if w.get("undated_done"):
+        lines.append("done with NO close time, so in no window (left their source): "
+                     + ", ".join(f"{k} {v}" for k, v in sorted(w["undated_done"].items())))
+    lines.append(f"[raw draws in the window: {w['draws']}; never the measure]")
+    return "\n".join(lines)
+
+
+def _load_floor(path: Path = PRIORITY_ORDER) -> float:
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return float((data.get("weekly_split") or {})["floor"]) / 100.0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--pick", action="store_true", help="print what next_item() picks now")
@@ -892,9 +1022,29 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--park", nargs=3, metavar=("ID", "REVISIT", "REASON"),
                         help="park an item until a date (YYYY-MM-DD), with the reason")
     parser.add_argument("--reopen", metavar="ID", help="put an item back to open")
+    parser.add_argument("--window", metavar="END",
+                        help="the done test: distinct picks and landings per share row over the "
+                             "rolling week ending END (ISO time, or 'now'), Wilson 95%% per row")
+    parser.add_argument("--from", dest="window_from", metavar="START",
+                        help="with --window: start here instead of seven days before END")
     args = parser.parse_args(argv)
     if args.compare:
         print(compare())
+        return 0
+    if args.window:
+        end = (datetime.now(timezone.utc) if args.window == "now" else _parse_ts(args.window))
+        start = _parse_ts(args.window_from) if args.window_from else None
+        if end is None or (args.window_from and start is None):
+            print("refused: --window/--from take an ISO time", file=sys.stderr)
+            return 2
+        start = start or end - timedelta(days=WINDOW_DAYS)
+        path = shadow_log_path()
+        records = ([json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines() if ln]
+                   if path.exists() else [])
+        floor = _load_floor()
+        items = all_items(atoms=map_atoms(), gaps=knowledge_gap_items())
+        print(format_window(window_reading(start, end, records, items, load_shares(), floor),
+                            floor))
         return 0
     verb = ((args.done and ("done", args.done[0], {"evidence": args.done[1]}))
             or (args.obsolete and ("obsolete", args.obsolete[0], {"reason": args.obsolete[1]}))

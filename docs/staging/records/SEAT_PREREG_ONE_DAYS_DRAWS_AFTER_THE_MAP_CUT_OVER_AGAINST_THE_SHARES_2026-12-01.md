@@ -58,4 +58,54 @@ The done test is now this, and predictions 1-3 above stay as written, to be grad
 
 ## Result
 
-(not yet measured)
+### The one-day reading, 1 Dec 11:59Z to 2 Dec 11:59Z (graded 2 Dec, 13:30Z)
+
+The cut-over commit `30f4aed5d2` reached origin at 11:58:08Z on 1 Dec. The window opens a minute
+later. It is read from the shared tree's shadow log and item store, with one command that 8 Dec and
+every week after will re-run:
+`python3 -m background.work_items --window 2026-12-02T11:59:00Z --from 2026-12-01T11:59:00Z`
+(omit `--from` for the rolling seven days).
+
+| row | share | distinct picked | picked 95% | landed | landed 95% | target in? |
+|---|---:|---:|---:|---:|---:|---|
+| correctness | 42% | 1 | 2%-43% | 2 | 21%-94% | yes |
+| supplier_feature | 18% | 8 | 57%-98% | 0 | 0%-56% | yes |
+| harness | 15% | 0 | 0%-30% | 1 | 6%-79% | yes |
+| world_feature | 15% | 0 | 0%-30% | 0 | 0%-56% | yes |
+| knowledge | 10% | 0 | 0%-30% | 0 | 0%-56% | yes |
+
+n: 9 distinct items picked, 3 landed. Floor 5%. **Verdict: cannot tell yet.** The window is one day,
+not seven, and with 3 landings every interval holds its target, so none can exclude one. Rows with
+zero distinct picks: harness, world_feature, knowledge (what blocks them is below and in the
+stretch log). One more supplier atom step (b12) closed by leaving the map. It carries no close time,
+so it is in no window; it is counted apart, not guessed in.
+
+**The predictions, graded on the raw draws (the footnote measure they were written against):**
+
+1. *At least 60% of draws name a single item:* **REFUTED.** The top item took 155 of 601 draws (26%),
+   and 9 items shared the day. The mechanism that spreads picks is the one this prediction said had
+   to be named: turns **park** the item they are handed (`work_items --park` with a revisit date).
+   That removes it from eligibility, and the next draw takes the row's next item. 6 of the 8
+   supplier atoms picked now read `parked`. So the spread is real but comes from parking, not from
+   landing: it moves the pick within a row and never between rows.
+2. *At most 3 of 5 rows picked:* **HELD.** 2 rows: supplier_feature 594 draws, correctness 7.
+3. *The row mix does not fit the shares:* **HELD.** Chi-square 2,661 on 4 df against the share table
+   of draws, p far below 0.05.
+
+**What blocks the three zero-pick rows.** Step 3 always takes the single row furthest below its
+share on items landed this week. Over the week to 2 Dec, 25 had landed: correctness 16 and harness
+9, both above share. Supplier (18% short) leads world (15%) and knowledge (10%), so every draw goes
+to supplier until a supplier item lands. Supplier items are atom steps, and an atom step that
+closes by leaving the map is never counted as landed: `_refresh_derived` writes no `closed_at`. So
+supplier cannot catch up and the other two rows are never reached. This is filed as
+`docs/staging/SEAT_FINDING_AN_ATOM_STEP_THAT_CLOSES_BY_LEAVING_THE_MAP_NEVER_COUNTS_AS_LANDED_2026-12-02.md`.
+
+**What this says about (c).** It does not argue for reverting the cut-over. The old dial draw had
+no share measure at all. The defect is in how the new one counts a landing, and it can be fixed
+there. The self-refill deletion (item (c)) goes ahead under its own continuation. The 8 Dec
+window is the done test proper, and it cannot pass while map moves go uncounted. Fixing the finding
+comes before that reading.
+
+*Footnote, raw draws, never the measure:* 601 draws in the day, about one every 2.4 minutes, not the
+48 the "say what is counted" section expected. Top picks: c32 155, b12 131, d27 124, ep1-clv 114, c4 37,
+c34 19, c30 8, the retention-guard finding 7, c-supply-start 6.

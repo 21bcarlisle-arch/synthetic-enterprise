@@ -8,6 +8,28 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-02 — Cut-over day one: cannot tell yet, and three rows never picked because a map move is never counted as landed
+
+<!-- head: 29714a6e4560 -->
+
+**Item (b) of the cut-over ruling, graded (seat executor, Wed 2 Dec, about 13:00–13:45 GMT).**
+- **The reading is one command:** `python3 -m background.work_items --window <end> [--from <start>]`.
+  It prints distinct picks and landings per share row, Wilson 95% per row, the 5% floor, and a verdict
+  of pass, fail or cannot tell yet. Raw draws go in a footnote. On 8 Dec it re-runs unchanged.
+- **First day (1 Dec 11:59Z to 2 Dec 11:59Z): cannot tell yet.** 9 distinct items were picked and 3 landed.
+  Prediction 1 was refuted: turns park what they are handed, which spreads picks within a row. Predictions
+  2 and 3 held: 2 rows were picked, chi-square p far below 0.05.
+- **Zero distinct picks for harness, world_feature and knowledge. What blocks them:** the pick always
+  takes the one row furthest below its share. Supplier (0 of 25 landed) wins every draw. An atom step
+  that closes by leaving the map gets no `closed_at`, so a supplier landing never counts and the other
+  rows are never reached. Filed as
+  `SEAT_FINDING_AN_ATOM_STEP_THAT_CLOSES_BY_LEAVING_THE_MAP_NEVER_COUNTS_AS_LANDED_2026-12-02.md`.
+  It must be fixed before the 8 Dec window can pass.
+- **Not a case for reverting the cut-over:** the old draw had no share measure at all. Item (c), the
+  deletion, follows under its own continuation once this lands.
+
+---
+
 ## 2026-12-02 — orientation: The supplier moved forward this stretch, and then I found that the most important test under it is dead by construction
 
 <!-- head: 5bb97cd3d088 -->

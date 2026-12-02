@@ -605,3 +605,61 @@ def test_the_live_reading_log_gives_the_knowledge_row_open_items():
     items, refused = wi.items_from_knowledge_gaps()
     assert refused == [] and all(wi.validate(i) == [] for i in items)
     assert any(i["held"] is None for i in items)
+
+
+# --- the cut-over's done test: --window (2 Dec ruling) -------------------------------------------
+
+def test_wilson_matches_the_published_interval_and_bounds_nothing_on_no_landings():
+    # Wilson 95% for 1 of 10 is 1.8%-40.4% (Newcombe 1998, table I); a defect in the half-width
+    # (dropping the z^2/4n^2 term) moves it off by more than the tolerance.
+    lo, hi = wi.wilson(1, 10)
+    assert abs(lo - 0.0179) < 5e-4 and abs(hi - 0.4042) < 5e-4
+    assert wi.wilson(0, 0) is None
+
+
+def _landings(counts, at="2026-11-25T12:00:00+00:00"):
+    kinds = {"correctness": ("supplier", "correctness"), "knowledge": ("supplier", "knowledge"),
+             "harness": ("building", "harness"), "supplier_feature": ("supplier", "feature"),
+             "world_feature": ("world", "feature")}
+    out = []
+    for row, n in counts.items():
+        lane, kind = kinds[row]
+        out += [item(f"{row}-{k}", lane=lane, kind=kind, state="done", closed_at=at)
+                for k in range(n)]
+    return out
+
+
+def test_every_verdict_of_the_window_can_be_reached_and_a_short_window_never_passes():
+    start = datetime(2026, 11, 22, tzinfo=timezone.utc)
+    end = datetime(2026, 11, 29, tzinfo=timezone.utc)
+    on_share = _landings({"correctness": 420, "supplier_feature": 180, "world_feature": 150,
+                          "harness": 150, "knowledge": 100})
+    verdicts = {
+        "pass": wi.window_reading(start, end, [], on_share, SHARES, 0.05)["verdict"],
+        "few": wi.window_reading(start, end, [], _landings({"correctness": 2, "harness": 1}),
+                                 SHARES, 0.05)["verdict"],
+        "fail": wi.window_reading(start, end, [], _landings({"correctness": 100}),
+                                  SHARES, 0.05)["verdict"],
+        "short": wi.window_reading(end - (end - start) / 7, end, [], on_share, SHARES,
+                                   0.05)["verdict"],
+    }
+    assert verdicts == {"pass": "pass", "few": "cannot tell yet", "fail": "fail",
+                        "short": "cannot tell yet"}
+
+
+def test_the_window_counts_distinct_picks_not_draws_and_shows_undated_closes():
+    start = datetime(2026, 11, 22, tzinfo=timezone.utc)
+    end = datetime(2026, 11, 23, tzinfo=timezone.utc)
+    items = [item("a"), item("b", lane="world", kind="feature"),
+             item("atom-x", lane="supplier", kind="feature", source="atom_step", state="done",
+                  closed_at=None)]
+    recs = ([{"at": "2026-11-22T01:00:00+00:00", "pick": "a"}] * 40
+            + [{"at": "2026-11-22T02:00:00+00:00", "pick": "b"},
+               {"at": "2026-11-21T23:00:00+00:00", "pick": "outside"},
+               {"at": "2026-11-22T03:00:00+00:00", "pick": "atom-gone", "pick_lane": "world"}])
+    w = wi.window_reading(start, end, recs, items, SHARES, 0.05)
+    picked = {r["row"]: r["picked"] for r in w["rows"]}
+    assert w["draws"] == 42 and w["n_picked"] == 3
+    assert picked["correctness"] == 1 and picked["world_feature"] == 2
+    assert w["undated_done"] == {"supplier_feature": 1}
+    assert "NO close time" in wi.format_window(w, 0.05)
