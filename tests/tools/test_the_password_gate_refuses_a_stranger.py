@@ -10,9 +10,12 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import xml.dom.minidom
 from pathlib import Path
 
 import pytest
+
+from tools.model_on_a_page_picture import TOP_OUT, build_top_level
 
 ROOT = Path(__file__).resolve().parents[2]
 GATE = ROOT / "functions" / "_middleware.js"
@@ -121,3 +124,37 @@ def test_the_stranger_meets_the_summary_and_only_the_galaxy_is_open(tmp_path):
     # The thesis is an open question on a public page, never a proven one.
     assert "still open" in body and "proven" not in body.lower()
     assert 'role="alert"' in wrong["body"] and "not right" in wrong["body"]
+
+
+def test_the_top_level_diagram_is_open_and_the_full_one_is_not(tmp_path):
+    # Director's ruling, 2 Dec 12:13: "Use the diagram." The sign-in page shows the top level of
+    # the model-on-a-page picture, served without the password; the full diagram stays gated.
+    top, full, near = _drive(tmp_path, [
+        {"path": "/assets/model-top-level.svg", "env": ENV},
+        {"path": "/assets/model-on-a-page.svg", "env": ENV},
+        {"path": "/assets/", "env": ENV},
+    ])
+    # Defect: the exemption missing, so a stranger sees a broken picture.
+    assert top["served"]
+    # Defect: the inner workings opened with it, or the exemption written as a prefix.
+    for gated in (full, near):
+        assert gated["status"] == 401 and not gated["served"]
+    body = _drive(tmp_path, [{"path": "/", "env": ENV}])[0]["body"]
+    # Defect: the advisor's three-box drawing still standing in for the picture, or alt text lost.
+    assert 'src="/assets/model-top-level.svg"' in body and 'alt="The model at its top level.' in body
+    assert 'class="half"' not in body
+    # The five needs stay under the picture: the snapshot's own score band does not name them.
+    for need in ("Money", "Cash flow", "Time", "Carbon", "Peace of mind"):
+        assert "<li>{}</li>".format(need) in body
+
+
+def test_the_snapshot_is_the_top_level_only():
+    # Defect: the served snapshot carrying the layers the ruling kept behind the password
+    # (governance, the Now/Evolves columns), links into gated sheets, or the stale
+    # "three currencies" note that contradicts the five needs printed under it.
+    for svg in (TOP_OUT.read_text(encoding="utf-8"), build_top_level()):
+        xml.dom.minidom.parseString(svg)
+        for band in ("THE WORLD", "THE WALL", "THE COMPANY", "THE SCORE"):
+            assert band in svg, band
+        for inner in ("THE GOVERNANCE", "NOW —", "EVOLVES INTO", "Mission", "<a ", "three currencies"):
+            assert inner not in svg, inner

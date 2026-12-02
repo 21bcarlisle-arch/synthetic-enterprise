@@ -10,9 +10,10 @@
 
 const COOKIE = "poesys_gate";
 const LOGIN_PATH = "/__gate";
-// robots.txt stays open so a crawler can read its own refusal. The galaxy picture is the one asset
-// the sign-in page shows, so it is open too (director's steer, 1 Dec), and nothing else is.
-const OPEN_PATHS = new Set(["/robots.txt", "/code/galaxy.png"]);
+// robots.txt stays open so a crawler can read its own refusal. The sign-in page shows two pictures,
+// so they are open too, and nothing else is: the galaxy (director's steer, 1 Dec) and the top level
+// of the model diagram (his ruling, 2 Dec: "Use the diagram"). The full diagram stays gated.
+const OPEN_PATHS = new Set(["/robots.txt", "/code/galaxy.png", "/assets/model-top-level.svg"]);
 // Machine readers (the deploy check) send the password in this header instead of a cookie.
 const READER_HEADER = "X-Poesys-Gate";
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
@@ -150,15 +151,9 @@ form .note{font-size:12px;color:var(--grey-15)}
 .figures b{font-size:44px;font-weight:700;letter-spacing:-1px}
 .figures span{font-size:14px;line-height:1.4;color:var(--grey-40)}
 .head{padding-top:88px;padding-bottom:40px;display:flex;flex-direction:column;gap:16px}
-.halves{padding-bottom:88px;align-items:stretch}
-.half{flex:1 1 320px;border:2px solid var(--black);padding:28px;display:flex;flex-direction:column;gap:14px}
-.half .k,.wall .k{font-size:13px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--grey-40)}
-.half .t{font-size:24px;font-weight:700;line-height:1.2}
-.half p{font-size:15px;line-height:1.55}
-.wall{flex:0 1 200px;background:var(--black);color:var(--white);padding:28px 20px;display:flex;flex-direction:column;justify-content:center;gap:10px;text-align:center}
-.wall .k{color:var(--grey-15)}
-.wall p{font-size:16px;line-height:1.45}
-.scored{flex:1 1 100%;border:2px solid var(--black);border-top:0;padding:24px 28px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.model{padding-bottom:88px}
+.model img{width:100%;max-width:832px;height:auto;display:block;margin:0 auto}
+.scored{max-width:832px;margin:0 auto;border:2px solid var(--black);border-top:0;padding:24px 28px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 .scored .t{font-size:18px;font-weight:700}
 .needs{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
 .needs li{padding:8px 14px;border:1px solid var(--black);font-size:14px}
@@ -184,10 +179,10 @@ footer.wrap{padding-top:40px;padding-bottom:56px;display:flex;flex-wrap:wrap;gap
 h1{font-size:36px;letter-spacing:-.8px}
 h2{font-size:28px}
 .figures b{font-size:36px}
-.hero,.halves,.galaxy,.stands{flex-basis:auto}
-.half,.wall,.hero .lead,form,.galaxy .words,.galaxy .pic,.stands .h,.stands p{flex-basis:100%}
+.hero,.galaxy,.stands{flex-basis:auto}
+.hero .lead,form,.galaxy .words,.galaxy .pic,.stands .h,.stands p{flex-basis:100%}
 .head,.honest,.galaxy{padding-top:56px}
-.halves,.honest,.galaxy{padding-bottom:56px}
+.model,.honest,.galaxy{padding-bottom:56px}
 }
 </style></head>
 <body>
@@ -230,21 +225,8 @@ ${message ? `<div class="alert" role="alert">${escapeHtml(message)}</div>` : ""}
 <h2>Two halves, and a wall between them</h2>
 </section>
 
-<section class="wrap row halves">
-<div class="half">
-<div class="k">The world</div>
-<div class="t">A synthetic Great Britain that behaves like the real one</div>
-<p>Weather drives demand and wind. Gas, carbon and interconnectors set the price. Millions of half-hours settle as the industry settles them. Households have hidden lives: incomes, homes, habits, life events and their own sense of what matters to them.</p>
-</div>
-<div class="wall">
-<div class="k">The wall</div>
-<p>Only what a real supplier could observe crosses. The truth never does.</p>
-</div>
-<div class="half">
-<div class="k">The supplier</div>
-<div class="t">An energy retailer that has to learn its customers</div>
-<p>It bills, collects, hedges, prices and handles the fallout, from meter reads and direct debits to debt and supplier failures. It never sees a household's truth, so it has to infer what each one needs from what they do.</p>
-</div>
+<section class="wrap model">
+<a href="/assets/model-top-level.svg"><img src="/assets/model-top-level.svg" width="832" height="1232" alt="The model at its top level. The world: the real 2016 to 2025 GB half-hourly record replayed, with a drawn population of households whose finances, life events and homes are hidden. Below it, the wall: ground truth never crosses, only market feeds, forecasts with their error, meter reads, payments, complaints and late settlement go in, and only bills, offers and messages come out. Below the wall, the company sees only through it: it acquires customers, forecasts its book, prices tariffs, hedges, bills, collects, settles late and learns from the true-up, and it can be wrong. At the bottom, the score: survive a worst case, earn on a probability-weighted basis, and the carbon saved."></a>
 <div class="scored">
 <div class="t">Every decision is scored on what it does for the household and for the supplier</div>
 <ul class="needs"><li>Money</li><li>Cash flow</li><li>Time</li><li>Carbon</li><li>Peace of mind</li></ul>
