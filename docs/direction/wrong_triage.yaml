@@ -866,7 +866,9 @@ items:
     match: ["My 15:20 direction record never reached origin"]
     first_seen: "2026-12-01"
     fate: fix
-    status: open
+    status: already_fixed
+    fixed_by: "3cd494926"
+    # 2026-12-02 09:24Z orientation: closed. The 00:22Z record landed at 3cd494926 (00:45Z) and the 03:21Z record at e5668e81a (04:03Z), each on its first attempt with origin green. Two records in a row meet the stated correction.
     # 2026-12-02 00:22Z orientation: the 21:23 record was not committed either (decisions.jsonl committed: false), inside the same red. The red was cleared at d71786a47 (22:54Z), so the owner is now this record's own landing.
     owner: "the 2 Dec 00:22Z seat record's landing (the red's fix d71786a47 is on origin; the DuplicateWork cause ended when the cut-over claim retired at 17:20Z)"
     reason: "Triaged 2026-12-01 by the delivery seat. Not a-seat-record-is-refused-on-something-other-than-its-content (accepted 17 Nov): that row named different gates, and it asked to be reopened on another refusal. Corrected when a seat record lands on origin on its first attempt with origin green on the harness page test."

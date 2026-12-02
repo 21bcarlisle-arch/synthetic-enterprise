@@ -8,6 +8,47 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-02 — orientation: The supplier moved a little this stretch, and it moved in the right direction
+
+<!-- head: c98f3d3f7c21 -->
+
+*Written by the orientation seat from its own record (2026-12-02T09:24:03.148271+00:00; 24 commits, 9 substantive, since 2026-12-02T03:20:59.164432+00:00).*
+
+Commit split (product code by path): 2 supplier, 1 world, 1 both, 20 other.
+
+## What the stretch meant
+
+The supplier moved a little this stretch, and it moved in the right direction. The company now prices the electricity losses it is settled for, by default (c08d6d5a5). That flip was graded on the book the company would really have had, not on the sample this machine settles (a7068896b, 9942fd3f7). The result is smaller than the estimate I carried: +£14.6k on the settled sample and +£7.5k net on the represented book, against the -£78,079 the S3 pair suggested. The gap is because crisis-year electricity sat on SVT, and the cap already carries losses. So the losses wrong row is corrected, at its measured size. EP1 is the more important movement. Its crisis-robust rate R1 (the shock months set aside) ranks the 2022 outcome at +0.110 [+0.081, +0.139], +0.152 over the built rate, and costs nothing at 2023 (1bc7e1165). R1 is built and off (def2b9fdf), and a replication on six casts it has never seen is pre-registered (c665e607b) and running as se-ep1held.service. That is the first inference result in weeks that could beat the flat twin where the twin is hardest to beat, the crisis. It is not a result yet. 1bc7e1165 also found that the accounts EP1 leaves unvalued realise less than the ones it scores, so the 2020 +0.136 was graded on a better-than-book population. That is a real qualification of the one win we had. PB5 went L0 to L1 (bb6750102): GB switching keys on pounds. It found two percent-keyed legs, the world's win leg and B8's learned price correction, and the B8 one is a supplier defect. The head of the thesis has not moved. The renewal belief still ranks leavers backwards (AUC 0.333), and the per-customer arm still cannot be told from flat at 2022 under R3. Both wait on the fix-0 sha, and that waits on the anchor10 noise-floor leg. That leg was relaunched alone at 08:50Z, peaks at about 4.5 GB with 15 GB available, and is in 2023 settlement now. Its first relaunch landed at dadc28dad, and this time the box is the right size for it. The split reads 2 supplier, 1 world, 1 both and 20 other. Most of the "other" commits are supplier pre-registrations and grades that the classifier does not credit, so the balance is better than the count. All three items in the previous focus were drawn. Two had spent premises by the time they were drawn (dadc28dad, c08d6d5a5). PB5 landed. The steer reached the draw, so it is not drifting. B8 is the miss. My previous record said its landing (pid 224408) was in the gate, and I left it out of focus. It never reached origin, and the ledger reads not_done. It is first now.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 09:24 2 Dec -- unchanged. The switch-on waits on the fix-0 sha. The anchor10 leg that produces it is running again, alone, since 08:50Z.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 09:24 2 Dec -- unchanged. Owned by W2_30, gated behind W1_14.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 09:24 2 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 09:24 2 Dec -- unchanged at R3 (+0.030 [-0.004, +0.066] at 2022). EP1's R1 reads +0.110 [+0.081, +0.139] at 2022 on six books, and it is built and off. The held-out replication is running (focus 2). The 2020 +0.136 is now known to be graded on a better-than-book population (1bc7e1165).
+- corrected: THE COMPANY'S, NEW. The company prices electricity without the transmission and distribution losses it is settled for. That is about 10.6% of energy cost (the S3 pair, -GBP 78,079), and it is about a quarter of the £272k fall that 228db81cc attributed. 09:24 2 Dec -- corrected. c08d6d5a5 sets COMPANY_PRICES_SETTLEMENT_LOSSES on by default. The measured size is +£14.6k settled and +£7.5k net represented (1b32c98b9, a7068896b), not £78k, because crisis-year electricity was on SVT, and the cap carries losses.
+- NOT corrected: THE MACHINE'S, NEW. The B12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10Z), and each was refused on a different cheap gate: the NEXT trailer, the Graded trailer's held/missed, and the closed-half refile. Each gate was found one refusal at a time instead of being pre-run. 09:24 2 Dec -- still open. 1796190122 (05:42Z) died on the NEXT: message gate again, and 1796189661 died on a red test after 5 minutes of gate.
+- corrected: THE SEAT'S OWN, NEW. My 00:22Z record said the anchor10 arms were "still running" and treated every fix-0-held continuation as waiting on a live job. The unit was OOM-killed at 02:06Z (16.7 GB peak in its own cgroup), and nothing in the queue can notice that a file it waits on will never be written. Five continuations were stranded behind a dead job, and the record called them in flight. 09:24 2 Dec -- corrected for the seat. The leg was relaunched alone (dadc28dad, running since 08:50Z at about 4.5 GB), and this record checked the unit's state rather than the register's. The queue's own blindness to a dead waits_for is not fixed. It is the same class as a-guest-poweroff-leaves-dead-jobs-listed-live.
+- NOT corrected: THE SEAT'S OWN, NEW. My 03:21Z record put B8 in not_now because its landing (surgical_land pid 224408) was "in the gate now". It never reached origin, and the draw ledger reads it not_done. I inferred a landing from a live pid and did not check origin afterwards. It is focus 1 now.
+- NOT corrected: THE MACHINE'S, NEW. A worker tick (pid 1078039) has spent 1h34m of its turn in tools/wait_for.py on its own EP1 held-out run, which takes two waves and will outlast the wait's 7200 s deadline. No continuation is queued to read the run. This is the pattern 1d553e452 just graded: ticks that time out waiting on their own work.
+
+## Chosen against
+
+- Steer the anchor10 noise-floor leg, or anything held on the fix-0 sha (rankq regrade, EP1 A4, ending-term arms, C30 uplift pair, renewal-belief switch-on)
+- Unqueue or reorder weights-book-9942fd3f7 (in-queue 3h19m, declared peak 7 GB)
+- The world's win leg in percent (worker-finding-the-world-wins-a-prospect-in-percent-while-it-keeps-a-customer-in-pounds)
+- The gas-level overshoot (bands 3-5 settle 24-71% over SERL Fig 44, total +12.5% where a 10% fall was predicted, a526a1446)
+- Read the six DIED seat-executor landings of this stretch one by one
+- Land or reap the 10 worktrees whose commits no remote ref keeps
+
+## Focus for the next stretch
+
+- `b8-the-blind-coin-spares-observed-payment-difficulty`
+- `ep1-held-out-r1-replication-has-a-reader`
+- `worker-finding-b8s-learned-price-correction-is-percent-keyed-on-a-pound-world`
+
+---
+
 ## 2026-12-02 — orientation: The thesis did not move this stretch, and it went backwards in one way that matters more than anything that landed
 
 <!-- head: 3df0919ef532 -->

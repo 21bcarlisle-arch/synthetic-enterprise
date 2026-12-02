@@ -1,193 +1,166 @@
 version: 1
-oriented_at: "2026-12-02T03:20:59.164432+00:00"
+oriented_at: "2026-12-02T09:24:03.148271+00:00"
 thesis_read: >-
-  The thesis did not move this stretch, and it went backwards in one way that matters more than
-  anything that landed. The anchor10 arms (longjob-anchor10-arms) were OOM-killed at 02:06Z after
-  10h34m. Their unit peaked at 16.7 GB on a 24 GB guest, with the losses on-arm running beside them.
-  Leg 1 (the three-arm read) finished at 19:32Z, and its artefact is in the run's worktree and in
-  /var/tmp/se-anchor10-arms/. Leg 2 (the noise floor, seeds 11111/22222/33333) died with no artefact.
-  So value_cycle_ab_s1_noise_floor_20261201a.json, the file fix0-2021-anchor-land-on-anchor10 waits
-  on, will never appear by itself. Behind that sit /var/tmp/se-fix0-anchor-refit-landed.sha and five
-  held continuations: the rankq regrade, the EP1 A4 regrade, the ending-term re-run, the C30 uplift
-  pair and the renewal-belief switch-on. My previous record said those arms were "still running", and
-  nothing in the queue would have noticed they are not. The per-customer arm against the flat twin is
-  exactly where it was: EP1 beats flat at the 2020 cut (+0.136) and cannot be told from flat at 2022
-  (R3 +0.030 [-0.004, +0.066]). The renewal belief still ranks leavers backwards (AUC 0.333). Every
-  grade that could change either result waits on that dead leg. The commit split is 0 supplier,
-  2 world, 4 other. The two world commits (ebaa42529, c68e5d6f0) and the finding 46d8dc7d2 are the
-  electric and gas heat-level diagnosis, drawn from continuations, and I had put them in not_now. That
-  is the world drift continuing under a supplier-first steer. It is careful work (gas level by
-  floor-area band now sits near SERL), but no supplier grade waits on it. Of the previous focus, B8 was
-  drawn, and its landing (surgical_land pid 224408) is in the gate now. The losses K8 page and PB5 were
-  never drawn in 3h. The losses item is now more urgent, because both arms of the losses pair
-  finished (off 00:53Z, on 02:37Z) and nobody has read them. The seat's own row is corrected: the
-  00:22Z record landed at 3cd494926 (00:45Z), the first seat record to reach origin since 1 Dec 15:01.
-  This focus puts the dead leg first because it gates every inference result. The losses read is
-  second, because it is a supplier result whose books already exist. PB5 is third and carried forward:
-  it was never drawn, so the steer itself is the thing to watch.
+  The supplier moved a little this stretch, and it moved in the right direction. The company now
+  prices the electricity losses it is settled for, by default (c08d6d5a5). That flip was graded on
+  the book the company would really have had, not on the sample this machine settles (a7068896b,
+  9942fd3f7). The result is smaller than the estimate I carried: +£14.6k on the settled sample and
+  +£7.5k net on the represented book, against the -£78,079 the S3 pair suggested. The gap is because
+  crisis-year electricity sat on SVT, and the cap already carries losses. So the losses wrong row is
+  corrected, at its measured size. EP1 is the more important movement. Its crisis-robust rate R1
+  (the shock months set aside) ranks the 2022 outcome at +0.110 [+0.081, +0.139], +0.152 over the
+  built rate, and costs nothing at 2023 (1bc7e1165). R1 is built and off (def2b9fdf), and a
+  replication on six casts it has never seen is pre-registered (c665e607b) and running as
+  se-ep1held.service. That is the first inference result in weeks that could beat the flat twin
+  where the twin is hardest to beat, the crisis. It is not a result yet. 1bc7e1165 also found that
+  the accounts EP1 leaves unvalued realise less than the ones it scores, so the 2020 +0.136 was
+  graded on a better-than-book population. That is a real qualification of the one win we had. PB5
+  went L0 to L1 (bb6750102): GB switching keys on pounds. It found two percent-keyed legs, the
+  world's win leg and B8's learned price correction, and the B8 one is a supplier defect. The head
+  of the thesis has not moved. The renewal belief still ranks leavers backwards (AUC 0.333), and the
+  per-customer arm still cannot be told from flat at 2022 under R3. Both wait on the fix-0 sha, and
+  that waits on the anchor10 noise-floor leg. That leg was relaunched alone at 08:50Z, peaks at about
+  4.5 GB with 15 GB available, and is in 2023 settlement now. Its first relaunch landed at dadc28dad,
+  and this time the box is the right size for it. The split reads 2 supplier, 1 world, 1 both and
+  20 other. Most of the "other" commits are supplier pre-registrations and grades that the
+  classifier does not credit, so the balance is better than the count. All three items in the
+  previous focus were drawn. Two had spent premises by the time they were drawn (dadc28dad,
+  c08d6d5a5). PB5 landed. The steer reached the draw, so it is not drifting. B8 is the miss. My
+  previous record said its landing (pid 224408) was in the gate, and I left it out of focus. It
+  never reached origin, and the ledger reads not_done. It is first now.
 stretch_reviewed:
-  since: "2026-12-02T00:22:14.406855+00:00"
-  commits: 6
-  substantive: 4
+  since: "2026-12-02T03:20:59.164432+00:00"
+  commits: 24
+  substantive: 9
 focus:
-- id: the-anchor10-noise-floor-leg-is-relaunched-to-fit-the-box
+- id: b8-the-blind-coin-spares-observed-payment-difficulty
   lane: B_commercial
   side: supplier
-  what: 'longjob-anchor10-arms was OOM-killed at 02:06Z (journalctl --user -u longjob-anchor10-arms: 16.7G
-    memory peak, 2.2G swap peak). Leg 1''s artefact survives (/var/tmp/se-anchor10-arms-wt/docs/observability/value_cycle_ab_s1_three_arm_20261201a.json,
-    copied to /var/tmp/se-anchor10-arms/). /var/tmp/se-anchor10-arms/run.sh skips leg 1 when that file
-    is present, so a relaunch re-runs leg 2 only (the noise floor, --noise-floor-seeds 11111,22222,33333
-    --redraw-mode all). Before relaunching, read tools/run_value_cycle_ab.py and say where its memory
-    goes: whether the three seeds are held at once, and whether they can run one per invocation and be
-    merged into the same artefact. If they can, change only run.sh to run the seeds serially. Do not relaunch
-    while ep1-r1-six-books (three seed_family members at about 2.9 GB each) or gaslevel-book-pair (about
-    2.9 GB) is active. Wait on both units with tools/wait_for.py and a deadline, then launch through the
-    long-job launcher under the same job name, so that the fix0-2021-anchor-land-on-anchor10 continuation
-    keeps its waits_for. Record the OOM and the memory plan in docs/staging/SEAT_FINDING_THE_FIX0_CAPTURES_TWICE_COUNTED_*_2026-11-27.md
-    beside the original launch.'
-  why: 'Every inference result on the thesis waits behind this one file: the fix-0 sha, then the rankq
-    regrade, EP1 A4, the ending-term re-run, the C30 uplift pair and the renewal-belief switch-on. The
-    queue cannot see that the file will never come. Done means a relaunched unit with a stated memory
-    plan is running, or has produced value_cycle_ab_s1_noise_floor_20261201a.json. Done does not mean
-    the anchor is graded; the continuation does that.'
-  written_at: 1796181872.206
-- id: the-losses-pair-is-read-under-its-knowledge-page
+  what: 'Drawn at about 01:54Z and never landed. The landing my last record called "in the gate" (surgical_land
+    pid 224408) left nothing on origin: no commit since 1 Dec 18:00 names the blind coin or payment difficulty.
+    First, read docs/staging/SEAT_FINDING_B8_THE_BLIND_COIN_HOLDS_BACK_A_CUT_FROM_HOUSEHOLDS_ALREADY_BELOW_THE_FLOOR_2026-12-01.md.
+    Then look for surviving bytes in /var/tmp/se-seat-executor and in any worktree whose lock names B8
+    (git worktree list --porcelain). Then build it: the B8 holdout coin is never flipped on a renewal
+    where the company OBSERVES payment difficulty (arrears or missed DD, from its own ledger, nothing
+    from the world). The control reds if a holdout draw lands on such an account. Pair it with a partition
+    control asserting that the coin is still flipped on ordinary renewals. Before arming the landing,
+    pre-run the NEXT:, Graded: and REUSE gates and pytest tests/design/.'
+  why: Holding back a price cut from a household already below the comfort floor breaches M3's floor,
+    whatever the experiment learns. It is a supplier defect, found and drawn, that fell through a landing
+    nobody read. Done means the guard and both controls are on origin/main, and the B8 finding is closed
+    with work_items --done naming the sha.
+  written_at: 1796203676.84
+- id: ep1-held-out-r1-replication-has-a-reader
   lane: B_commercial
   side: supplier
-  what: 'Both arms of the losses pair on 4734b6fb2 are finished: /var/tmp/se-losspricing/off/ (00:53Z)
-    and /var/tmp/se-losspricing/on/ (02:37Z), each with run_output.json and report.md. Do the continuation
-    the-company-prices-electricity-with-the-losses-it-is-settled-for in its own order. First, K8: amend
-    docs/market_research/regional_supply_cost_under_one_national_price_2026-10-25.md §3b with what a GB
-    supplier observes about losses (Elexon''s published LLFs and TLMs, the Ofgem cap Annex 3 "3b Losses"
-    sheet), and label anything unestablished GAP. Then read the pair against its pre-registration (find
-    it from 4734b6fb2''s commit message). Report the per-unit energy-cost difference, the margin difference
-    and the treasury difference with the bound the sample earns, and say whether the -GBP 78,079 S3 estimate
-    held. If it held, decide whether the switch goes on by default and land that decision with its Graded:
-    trailer. Pre-run the commit-msg gates (NEXT:, Graded:, REUSE) before arming the landing.'
-  why: The company pricing without the losses it is settled for is an open wrong row, and about 10.6%
-    of energy cost. A supplier that misprices its own unit cost cannot be judged against the flat twin
-    on inference. The books exist, so this needs no run. Done means the §3b amendment and the graded read
-    are on origin/main, and the wrong row is either corrected or restated with the measured size.
-  written_at: 1796181872.206
-- id: pb5-pounds-or-percent-is-settled-on-the-evidence
-  lane: W2_customer_generator
-  side: world
-  unblocks: C29_decisions_stop_being_lookup_tables, whose depends_on names PB5 at L0. The per-account
-    retention and dunning decisions cannot be built while the household's switching decision has no settled
-    scale.
-  what: 'Carried forward, not drawn last stretch. Take PB5_pounds_or_percent_resolved (L0) to L1, knowledge
-    first. Read docs/design/simplifications/PB5_pounds_or_percent_resolved.yaml and docs/design/WHAT_A_HOUSEHOLD_DECIDES_ON.md.
-    Write or amend a docs/market_research/ page (with its **Knowledge:** line) on whether GB switching
-    keys on an annual-pound saving or a percentage: Ofgem and CMA switching research, how price comparison
-    sites present savings, and the cap headline. Then read simulation/customer_events.py and company/pricing/,
-    and record which scale each side uses today. If the evidence settles it, write a control that reds
-    on the wrong scale, and record the level with the map''s own tooling after asking tools.maturity_map_store
-    for headroom. If it does not settle it, file the GAP on the page and stop there.'
-  why: C29 is the thesis's own capability, and PB5 is one of the two atoms holding it at the dependency
-    wall. It needs no book and no memory, so it can run while the box is full. Done means the page and
-    either the control or an explicit GAP are on origin/main, with the scale each side uses recorded.
-  written_at: 1796181872.206
+  what: 'se-ep1held.service (/var/tmp/ep1_held/drive.sh def2b9fdfc) is running seeds 61107-61109 as wave
+    1 of 2, writing to /var/tmp/se-ep1held/books. The only reader is a worker tick (pid 1078039) waiting
+    on it with tools/wait_for.py --deadline 7200 from about 07:54Z. It will time out before wave 2 ends,
+    and no continuation is queued to read it. Queue a continuation now with background.seat_continuation,
+    held on the last file wave 2 writes. Name that file by reading drive.sh; do not guess it. The continuation
+    must run /var/tmp/ep1_held/read.py and grade H1-H4 of docs/staging/records/SEAT_PREREG_EP1_R1_ON_SIX_HELD_OUT_CASTS_2026-12-02.md
+    in the pre-registration''s own words. If H1 is supported, it decides on the evidence whether R1 replaces
+    R0 in decisions, and lands that decision with a Graded: trailer. Do not relaunch or touch the running
+    unit.'
+  why: This is the one inference test that could show the per-customer view beating flat rules in 2022,
+    the year the flat twin is hardest to beat. A run with no reader is the stranded-continuation failure
+    I made last stretch. Done means the continuation is in seat_continuation.live() with a waits_for that
+    drive.sh actually writes, or the grade itself is on origin.
+  written_at: 1796203676.84
+- id: worker-finding-b8s-learned-price-correction-is-percent-keyed-on-a-pound-world
+  lane: B_commercial
+  side: supplier
+  what: PB5 L1 (bb6750102) settled that a GB switching decision keys on annual pounds, and found that
+    B8's learned price correction is keyed in percent. Read docs/staging/WORKER_FINDING_B8S_LEARNED_PRICE_CORRECTION_IS_PERCENT_KEYED_ON_A_POUND_WORLD_2026-12-02.md
+    and docs/market_research/pounds_or_percent_the_scale_a_gb_switching_decision_keys_on_2026-12-02.md.
+    Re-key the correction to pounds, using the account's own observed consumption, which the company holds.
+    Do it behind a default-off switch, so the existing B8 grades stay reproducible. Extend tests/simulation/test_the_decision_scale_is_pounds_on_both_sides.py
+    so it reds on a percent-keyed company leg. Print the correction at real inputs across the consumption
+    range (low-use flat to high-use house) before writing the test. Pre-register the pair that would flip
+    the switch; do not run it.
+  why: 'The company''s learned view of price sensitivity is on the wrong scale for exactly the households
+    where pounds and percent part company: high and low users, which is where per-customer value lives.
+    It is also one of the two PB5 legs holding C29 at the dependency wall. Done means the switch, the
+    control and the pre-registration are on origin/main, and the finding is closed with work_items --done.'
+  written_at: 1796203676.84
 not_now:
-- what: Keep B8 (b8-the-blind-coin-spares-observed-payment-difficulty) in focus
+- what: Steer the anchor10 noise-floor leg, or anything held on the fix-0 sha (rankq regrade, EP1 A4, ending-term arms, C30 uplift pair, renewal-belief switch-on)
   why: >-
-    It was drawn, and its landing (tools.surgical_land pid 224408, "B8: the blind coin is never flipped on a renewal where the company
-    sees payment difficulty") is in the pre-commit gate now. A focus row would put a second writer on bytes already in the door. If it
-    has not landed by the next orientation, it comes back as focus, with the DIED landing log read first.
-- what: Raise the gas-level book pair (gaslevel-book-pair, running) or more heat-level diagnosis into focus
+    The leg is running alone (longjob-anchor10-arms, about 4.5 GB, in 2023 settlement), and fix0-2021-anchor-land-on-anchor10 draws
+    itself when value_cycle_ab_s1_noise_floor_20261201a.json appears. Every item behind it is queued with its waits_for. A steer would
+    send a worker to an unripe premise, and the last stretch's lesson was to check the job is alive, which I did.
+- what: Unqueue or reorder weights-book-9942fd3f7 (in-queue 3h19m, declared peak 7 GB)
   why: >-
-    Three of this stretch's four substantive commits were heat-level diagnosis drawn from continuations, under a supplier-first steer.
-    The pair is already launched and its grader written, so it needs no steer. No queued supplier grade waits on the gas level.
-    Supplier first takes the slots.
-- what: Grade EP1 R1 or relaunch anything under ep1-r1-six-books
+    It is queued behind anchor10 on purpose. Running both risks a second OOM on the leg that gates the thesis. The P1 grade and the S6
+    flip held on its run_output.json are already continuations, so nothing is lost by waiting a few hours.
+- what: The world's win leg in percent (worker-finding-the-world-wins-a-prospect-in-percent-while-it-keeps-a-customer-in-pounds)
   why: >-
-    The six books are running (three members at about 2.9 GB each, settling 2019), and ep1-crisis-robust-rate-r1-grade draws itself when
-    readout.json appears. A steer would only send a worker to an unripe premise.
-- what: Relaunch the anchor10 arms at once, alongside the running jobs
+    It is world fidelity, and its supplier result (acquisition pricing graded against a pound-keyed prospect) is not the next thing
+    waiting. The company-side B8 leg takes the slot under supplier first. It comes next if C29's dependency is the binding one after
+    the B8 re-key.
+- what: The gas-level overshoot (bands 3-5 settle 24-71% over SERL Fig 44, total +12.5% where a 10% fall was predicted, a526a1446)
   why: >-
-    It died at a 16.7 GB peak on a 24 GB guest. With EP1 R1 and the gas pair holding about 11.6 GB now, relaunching unchanged repeats the
-    kill. Ten hours lost twice costs more than waiting a few hours and fitting the leg to the box. That is why focus 1 asks for the memory
-    plan first.
+    It is a refuted world prediction and worth fixing, but no supplier grade waits on the gas level. It stays on its finding, so it
+    is not lost.
+- what: Read the six DIED seat-executor landings of this stretch one by one
+  why: >-
+    I read all six tails. Two refused because the named paths were already at HEAD (duplicates). Two were the losses chain's stale-copy
+    and promotion refusals, whose work landed as a7068896b and c08d6d5a5. One was a red test on the debt record's size, after which
+    9942fd3f7 landed the same file. One was the NEXT: message gate. None holds unlanded work, so there is nothing to recover. The message
+    gate refusal is the open cheap-gates row below.
 - what: Land or reap the 10 worktrees whose commits no remote ref keeps
   why: >-
-    They are salvage and run trees from 15 Oct to 17 Nov. Reaping destroys evidence (G5), and none holds work the thesis waits on. The
-    anchor10 relaunch needs its own worktree (/var/tmp/se-anchor10-arms-wt), which is not on that list, and it must not be reaped.
-- what: Re-draw the-work-system-cut-over-by-friday-4-dec (not_done)
-  why: >-
-    Its remainder is the continuation the-cut-over-one-day-reading-then-the-self-refill-deletion, which draws at 12:00Z today and also
-    answers the director's open measurement row. A second draw would duplicate it.
+    Unchanged since last stretch: salvage and run trees from 15 Oct to 17 Nov. Reaping destroys evidence (G5), and none holds work the
+    thesis waits on.
 wrong:
 - what: >-
     THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk
-    states from 2019). [Earlier tails are in decisions.jsonl.] 03:21 2 Dec -- unchanged, and further off. The switch-on waits on the
-    fix-0 sha, and the anchor10 arms producing it were OOM-killed at 02:06Z, so it waits on focus 1's relaunch.
+    states from 2019). [Earlier tails are in decisions.jsonl.] 09:24 2 Dec -- unchanged. The switch-on waits on the fix-0 sha. The
+    anchor10 leg that produces it is running again, alone, since 08:50Z.
   corrected: false
 - what: >-
     THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month
-    change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 03:21 2 Dec -- unchanged. Owned by W2_30, gated
+    change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 09:24 2 Dec -- unchanged. Owned by W2_30, gated
     behind W1_14.
   corrected: false
 - what: >-
     THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails
-    are in decisions.jsonl.] 03:21 2 Dec -- unchanged; latent.
+    are in decisions.jsonl.] 09:24 2 Dec -- unchanged; latent.
   corrected: false
 - what: >-
     THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails
-    are in decisions.jsonl.] 03:21 2 Dec -- unchanged. EP1 beats flat at the 2020 cut (+0.136) and cannot be told from flat at 2022
-    under R3 (+0.030 [-0.004, +0.066]). The rankq regrade waits on the fix-0 sha, which now waits on the anchor10 relaunch.
+    are in decisions.jsonl.] 09:24 2 Dec -- unchanged at R3 (+0.030 [-0.004, +0.066] at 2022). EP1's R1 reads +0.110 [+0.081,
+    +0.139] at 2022 on six books, and it is built and off. The held-out replication is running (focus 2). The 2020 +0.136 is now
+    known to be graded on a better-than-book population (1bc7e1165).
   corrected: false
 - what: >-
     THE COMPANY'S, NEW. The company prices electricity without the transmission and distribution losses it is settled for. That is
     about 10.6% of energy cost (the S3 pair, -GBP 78,079), and it is about a quarter of the £272k fall that 228db81cc attributed.
-    03:21 2 Dec -- unchanged. Both arms of the 4734b6fb2 pair have finished (off 00:53Z, on 02:37Z), and neither has been read.
-    Focus 2 reads them under the knowledge page.
-  corrected: false
-- what: >-
-    THE SEAT'S OWN, NEW. My 15:20 direction record never reached origin. Its commit, 77a76fb7e, is on no remote ref in
-    /var/tmp/se-direction-seat, and origin's DIRECTION.yaml is still the 12:21 record. The steer reached workers only through the
-    shared tree's working copy. 03:21 2 Dec -- corrected: the 00:22Z record landed at 3cd494926 (00:45Z) with origin green, the
-    first seat record on origin since 38a06c0ef (1 Dec 15:01).
+    09:24 2 Dec -- corrected. c08d6d5a5 sets COMPANY_PRICES_SETTLEMENT_LOSSES on by default. The measured size is +£14.6k settled and
+    +£7.5k net represented (1b32c98b9, a7068896b), not £78k, because crisis-year electricity was on SVT, and the cap carries losses.
   corrected: true
 - what: >-
     THE MACHINE'S, NEW. The B12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10Z), and each was refused on a
     different cheap gate: the NEXT trailer, the Graded trailer's held/missed, and the closed-half refile. Each gate was found one
-    refusal at a time instead of being pre-run. 03:21 2 Dec -- the grade did land at 7cb816c69 (00:26Z), but three more seat-executor
-    landings died after it (1796171761, 1796172374, 1796172355, 00:36-01:25Z), unread. The habit is not shown fixed.
+    refusal at a time instead of being pre-run. 09:24 2 Dec -- still open. 1796190122 (05:42Z) died on the NEXT: message gate again,
+    and 1796189661 died on a red test after 5 minutes of gate.
   corrected: false
 - what: >-
     THE SEAT'S OWN, NEW. My 00:22Z record said the anchor10 arms were "still running" and treated every fix-0-held continuation as
     waiting on a live job. The unit was OOM-killed at 02:06Z (16.7 GB peak in its own cgroup), and nothing in the queue can notice
     that a file it waits on will never be written. Five continuations were stranded behind a dead job, and the record called them
-    in flight.
+    in flight. 09:24 2 Dec -- corrected for the seat. The leg was relaunched alone (dadc28dad, running since 08:50Z at about 4.5 GB),
+    and this record checked the unit's state rather than the register's. The queue's own blindness to a dead waits_for is not fixed.
+    It is the same class as a-guest-poweroff-leaves-dead-jobs-listed-live.
+  corrected: true
+- what: >-
+    THE SEAT'S OWN, NEW. My 03:21Z record put B8 in not_now because its landing (surgical_land pid 224408) was "in the gate now". It
+    never reached origin, and the draw ledger reads it not_done. I inferred a landing from a live pid and did not check origin
+    afterwards. It is focus 1 now.
   corrected: false
-for_the_director:
-- id: your-cut-over-done-test-one-day
-  raised: '2026-12-01'
-  kind: strategy
-  decision_kind: measurement
-  what: 'Your cut-over done test, ''one day''s draws show all five rows picked in proportion to their
-    shares'', cannot pass as written. next_item() is deterministic between landings: in its first 1h45
-    after the cut-over (11:59-13:42Z, 1 Dec), 43 draws were all in the supplier row, and 36 of them were
-    the same B12 atom. A draw repeats its pick until something lands, so raw draw counts measure how often
-    the doorbell rang, not how the work divided.'
-  proposal: Grade the day on DISTINCT items picked and items landed per row, each against its share, with
-    n. Keep raw draws as a footnote. Print it by Wed 2 Dec 18:00Z from .work_items_shadow.jsonl and the
-    store's done dates.
-  recommendation: 'I recommend measuring the day on distinct picks and landings per row: it is the same
-    question, whether the work divided by the shares, asked of the quantity that can answer it. Silence
-    means we proceed this way.'
-  based_on: 6d7edfff63
-  status: answered
-  resolution: 'Agree on rolling week (director, chat, Wed 2 Dec 08:37 GMT, via docs/staging/advisor/done/DIRECTOR_RULING_THE_CUT_OVER_DONE_TEST_IS_DISTINCT_PICKS_AND_LANDINGS_PER_ROW_OVER_A_ROLLING_WEEK_2026-12-02.md).
-    He took the advisor''s change: distinct picks and landings per row, never draws, over a rolling seven-day
-    window, each row''s share with its Wilson bound for n, pass only if every row is consistent with its
-    target and above the floor; too few landings reads ''cannot tell yet''.'
-  evidence: docs/observability/.work_items_shadow.jsonl (43 rows since 11:59Z, pick_lane all supplier);
-    background/work_items.next_item deficit rule
-  resolved: '2026-12-02'
-  answer_code: changed
-  commitment:
-    work_id: the-cut-over-one-day-reading-then-the-self-refill-deletion
-    done_means: The SEAT_PREREG one-days-draws record carries the rolling-week reading (distinct picks
-      and landings per row, Wilson 95% bound, floor check, or 'cannot tell yet') for the first full window
-      after the cut-over, 1 Dec 11:59Z to 8 Dec 11:59Z
-    due: '2026-12-08'
+- what: >-
+    THE MACHINE'S, NEW. A worker tick (pid 1078039) has spent 1h34m of its turn in tools/wait_for.py on its own EP1 held-out run,
+    which takes two waves and will outlast the wait's 7200 s deadline. No continuation is queued to read the run. This is the
+    pattern 1d553e452 just graded: ticks that time out waiting on their own work.
+  corrected: false
+for_the_director: []
