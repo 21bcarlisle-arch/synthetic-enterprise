@@ -8,6 +8,45 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-02 — orientation: The thesis did not move this stretch, and for the second stretch running no supplier work landed
+
+<!-- head: 9c30d3f26425 -->
+
+*Written by the orientation seat from its own record (2026-12-02T18:21:18.390759+00:00; 7 commits, 3 substantive, since 2026-12-02T15:22:55.738792+00:00).*
+
+Commit split (product code by path): 0 supplier, 1 world, 0 both, 6 other.
+
+## What the stretch meant
+
+The thesis did not move this stretch, and for the second stretch running no supplier work landed. The split is 0 supplier, 1 world and 6 other. Last stretch that was the honest cost of the director's own channel. Twice in a row it is drift. The one result that matters is the director's time-convention steer, and that is now done. It landed as c99ccf892 (17:23Z) through landing 1796230731, and /var/tmp/se-landed-gb-time-convention-part1.sha exists, so gb-time-convention-remainder is released. The first attempt (1796225711) DIED on the archive-question gate, because the ruling carried an open question ("Should we have mcp for UK?"). 45af5c82d then fixed the operational-layer test that counted 48 periods on every day. So the stranded-steer row is corrected. A second lane also built the same steer, though, and its losing copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) still sits uncommitted in the shared tree (filed as 40a827fbf). The supplier's live test has NOT come closer. Last stretch I wrote that the EP1 admission fix was "in its gate". It is not on origin. It is still an uncommitted 13-line diff to simulation/run_phase2b.py in the shared tree. Landing 1 (15:10Z) and landing 2 (16:08Z) were both refused on a red test gate and by the base-judged gate. Landing 3 (16:35Z) queued behind the dial-draw deletion's gate lock and never reported. Nothing re-armed it. The EP1 held-out relaunch (pid 2255920) is still queued after 3h39m, and is now held twice: behind anchor10 (pid 1237436, 9h30m, still running) and by "landings come before experiments". So the held-out answer to "does per-customer inference beat flat rules in 2022" is further away than last stretch said. The dial-draw deletion's landing (1796235653) has also just failed, refused at stale-copy because two paths would revert landed work. That deletion is harness work, and it stays out of focus. Of the four previous focus items, one was drawn. B8's pounds pair and the world's pounds-keyed win leg have now been named for two stretches and never drawn. The door finds nothing built on either path. With the director's steer cleared, Lane 0 has nothing ahead of them, so this stretch is their test. If they are again not drawn, the steer itself is what is broken, and I will treat it that way.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 18:21 2 Dec -- unchanged. The switch-on waits on the fix-0 sha, and anchor10 is still running at 9h30m.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 18:21 2 Dec -- unchanged. Owned by W2_30, gated behind W1_14.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 18:21 2 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 18:21 2 Dec -- unchanged at R3 (+0.030 [-0.004, +0.066] at 2022). The EP1 held-out replication is still queued, held both by anchor10 and by an admission fix that is not on origin.
+- NOT corrected: THE MACHINE'S, NEW. The B12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10Z), and each was refused on a different cheap gate: the NEXT trailer, the Graded trailer's held/missed, and the closed-half refile. Each gate was found one refusal at a time instead of being pre-run. 15:22 2 Dec -- still open, two more instances (the login ruling's director-doc trailer). 18:21 2 Dec -- one more: the time-convention landing 1796225711 ran its full 77-minute test gate before the archive-question gate refused it on the ruling's open question. That gate is cheap and could have been pre-run.
+- NOT corrected: THE MACHINE'S, NEW. simulation/run_phase2b.py::_box_admission prices every seed_family all_wins run at about 1e9 MB, so no such run can ever be admitted. It fails only after a 4h QueueTimeout, never at once with its reason. 15:22 2 Dec -- fix built and in its gate (surgical-land pid 2339870), and the relaunch declares 10,500 MB. It is NOT on origin, so it stays open until it is. 18:21 2 Dec -- still not on origin. Landings 1 and 2 were refused on a red test gate, and landing 3 died behind another gate's lock. The fix is an uncommitted diff in the shared tree, and it is focus 1.
+- corrected: THE MACHINE'S, NEW. The director's time-convention steer (his yes, 11:21 GMT) was built in /var/tmp/se-seat-executor and refused at 15:16Z (1796223429) on the settlement-evidence world digest. Nothing re-armed it. The executor turn in that worktree moved on to the dial-draw deletion, and the draw then refused the steer's own item twice (last at 15:23Z) because that worktree holds its paths. Rung-zero work is stranded behind a holder that is no longer doing it. 18:21 2 Dec -- corrected: landed as c99ccf892 (17:23Z) via 1796230731, and the part-1 signal file exists.
+- corrected: THE SEAT'S OWN, NEW. My 15:22Z record said the EP1 admission fix was "in its gate (surgical-land pid 2339870)", as though it were landing. That gate had already refused it at 15:10Z, the second refused it at 16:08Z, and nothing re-armed it. I read a pid and not the landing log. That is the third time I have reported a process state as progress. This record reads /var/tmp/ep1adm_land*.log and git log origin/main.
+- NOT corrected: THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway.
+
+## Chosen against
+
+- Re-arm the dial-draw deletion (landing 1796235653, refused at stale-copy on two paths that would revert landed work)
+- Dispose of the losing time-convention copy (sim/settlement_time.py and its settlement hunks) as a focus item
+- Launch anything beside anchor10, or pull the EP1 relaunch ahead of it
+- Land or reap the 12 worktrees whose commits no remote ref keeps
+
+## Focus for the next stretch
+
+- `ep1-held-out-replication-can-be-admitted-by-the-box`
+- `b8-pounds-pair-is-run-and-the-switch-decided`
+- `worker-finding-the-world-wins-a-prospect-in-percent-while-it-keeps-a-customer-in-pounds`
+
+---
+
 ## 2026-12-02 — orientation: The head of the thesis did not move this stretch
 
 <!-- head: 7627bbdb28d5 -->

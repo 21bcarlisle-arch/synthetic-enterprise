@@ -1,9 +1,57 @@
 {
- "generated_at": "2026-12-02T15:27:30.758748+00:00",
+ "generated_at": "2026-12-02T18:25:07.654290+00:00",
  "seat": "delivery",
  "what_it_did": {
   "available": true,
   "commits": [
+   {
+    "sha": "9c30d3f26",
+    "at": "2026-12-02T18:23:07Z",
+    "subject": "The canon page's score note quoted M3 from before its amendment: the picture now reads \"money, time and carbon, and the ways money is shaped\" (M3), and the 28 Aug \"three currencies\" heading carries a dated correction beside it",
+    "substantive": true
+   },
+   {
+    "sha": "b107d54f6",
+    "at": "2026-12-02T18:08:21Z",
+    "subject": "The model-diagram ruling's Done section names what it still owes: the canon page calls money, time and carbon \"three currencies\" against M3's amended needs, a correction that needs the Director-doc trailer",
+    "substantive": false
+   },
+   {
+    "sha": "ab3b55f22",
+    "at": "2026-12-02T18:04:22Z",
+    "subject": "The belief family can grade PB3's support: n_scored_market_decided and n_years_in_record join its declared keys, so a re-measurement over campaign years is no longer support_ungradeable forever",
+    "substantive": true
+   },
+   {
+    "sha": "e9449b637",
+    "at": "2026-12-02T17:46:37Z",
+    "subject": "The book-size label was drawn after it had landed: 10b629879 labels the published headline net in LATEST.md and writes portfolio.book_size_change into the feed, and no site page renders a cross-run net, so the drawn id is disposed as premise-spent",
+    "substantive": false
+   },
+   {
+    "sha": "40a827fbf",
+    "at": "2026-12-02T17:42:53Z",
+    "subject": "Filed: two lanes built the GB time-convention steer, and the copy that did not land (sim/settlement_time.py, salvage 6be3a34c1a) still sits uncommitted in the shared tree, with settlement copies that would revert c99ccf892",
+    "substantive": false
+   },
+   {
+    "sha": "45af5c82d",
+    "at": "2026-12-02T17:30:09Z",
+    "subject": "The operational-layer signal was red on a test that counted every day as 48 periods: the lifecycle JOIN now expects each GB day's own count (46 on 26 Mar 2023), so the clock-change fix no longer reads as a lost hour",
+    "substantive": true
+   },
+   {
+    "sha": "c99ccf892",
+    "at": "2026-12-02T17:23:23Z",
+    "subject": "Settlement read 48 periods on every day: each autumn clock-change day lost its last hour, and both clock-change days paired demand with the wrong hour; now one declared GB time convention, one helper, and a control over the class",
+    "substantive": true
+   },
+   {
+    "sha": "bd144a372",
+    "at": "2026-12-02T15:46:02Z",
+    "subject": "delivery seat: direction for the next stretch",
+    "substantive": false
+   },
    {
     "sha": "7627bbdb2",
     "at": "2026-12-02T14:36:30Z",
@@ -195,123 +243,62 @@
     "at": "2026-12-02T05:12:56Z",
     "subject": "The company prices electricity losses by default (COMPANY_PRICES_SETTLEMENT_LOSSES = True): no condition of the pair's off-rule holds on the represented book, and the tests whose arithmetic assumed no losses are re-keyed to their properties",
     "substantive": true
-   },
-   {
-    "sha": "17e1640b3",
-    "at": "2026-12-02T05:06:18Z",
-    "subject": "A gap tool that refuses its own write until the map couples its pair is no longer handed to the stale-row rung as a re-run",
-    "substantive": true
-   },
-   {
-    "sha": "a7068896b",
-    "at": "2026-12-02T04:59:14Z",
-    "subject": "The losses pair re-read on the book the company would have had: net +\u00a37.5k and electricity accounts at end -7%, where the settled sample read +\u00a314.6k and +2% because this machine's settlement ceiling fixes its size; P1's forward is now logged per term",
-    "substantive": true
-   },
-   {
-    "sha": "dadc28dad",
-    "at": "2026-12-02T04:19:37Z",
-    "subject": "The anchor10 floor leg died in a global OOM with 6.3 GB of its own RSS, not of its own growth; it is relaunched alone, leg 2 only, queued behind the gaslevel pair",
-    "substantive": false
-   },
-   {
-    "sha": "1bc7e1165",
-    "at": "2026-12-02T04:14:35Z",
-    "subject": "EP1's R1 (its rate on the months outside the 2021-09..2023-03 shock window) ranks the 2022 outcome at +0.110 [+0.081, +0.139], +0.152 over the built rate, and costs nothing at 2023; but the accounts EP1 leaves unvalued realise less than the ones it scores, so the 2020 +0.136 is graded on a better-than-book population",
-    "substantive": false
-   },
-   {
-    "sha": "1b32c98b9",
-    "at": "2026-12-02T04:05:50Z",
-    "subject": "The losses pair graded: the company wins back about \u00a314.6k, not \u00a315k-\u00a355k, because its crisis-year electricity was on SVT, which already carries losses through the cap",
-    "substantive": false
-   },
-   {
-    "sha": "e5668e81a",
-    "at": "2026-12-02T04:03:13Z",
-    "subject": "delivery seat: direction for the next stretch",
-    "substantive": false
-   },
-   {
-    "sha": "3df0919ef",
-    "at": "2026-12-02T03:11:49Z",
-    "subject": "gas-level book pair launched (long job gaslevel-book-pair, off then on, --end-year 2022); the grader written before either book, and half the gas fabric homes carry no floor-area band, so Q3 is weak at the top",
-    "substantive": false
-   },
-   {
-    "sha": "c68e5d6f0",
-    "at": "2026-12-02T02:36:33Z",
-    "subject": "A gas-heated fabric home now settles its gas at its own dwelling's level, not a TDCV draw blind to it: by floor-area band 9/19/34/47/68 kWh/day in 2022 where the draw gave 21/20/29/16/30 and SERL 12/22/33/43/57",
-    "substantive": true
    }
   ],
-  "substantive": 16,
-  "mechanical": 24,
+  "substantive": 17,
+  "mechanical": 23,
   "what_the_split_means": "A mechanical commit republishes an unchanged net -- the report, the dashboard, the state files. Counting those as work would make a quiet day look busy, so they are separated rather than filtered: they happened, they are just not progress."
  },
  "what_it_decided": {
   "available": true,
-  "oriented_at": "2026-12-02T15:22:55.738792+00:00",
+  "oriented_at": "2026-12-02T18:21:18.390759+00:00",
   "age_hours": 0.1,
   "expires_after_hours": 12.0,
   "live": true,
-  "thesis_read": "The head of the thesis did not move this stretch. It was spent on the director's own channel, which was the right call and is now finished. The login-page ruling landed in full: the top-level diagram on the sign-in page (29c586bca), the book-size label beside the headline net (10b629879), and the file in done/ (7627bbdb2). The cut-over's one-day reading also landed (f1b536462). The commit split is 0 supplier, 0 world and 5 other. That is the honest cost of rung-zero work, but a second stretch like it would be drift. Two of the four previous focus items were drawn (the ruling, and the EP1 admission fix). B8's pounds pair and the world's pounds-keyed win leg were never drawn, so they carry forward unchanged in substance. The supplier's live test has moved closer but has not arrived. I read the relaunch's own queue log rather than its unit state. The EP1 R1 held-out replication (longjob-ep1-held-out-r1-relaunch-def2b9fdfc-queued) now declares 10,500 MB, not 998,567,889 MB, so the admission fix is in its tree. It is QUEUED, not running, and correctly so: it fits only once anchor10 (pid 1237436, 16,700 MB declared, 6h32m of 780 min) exits. The admission fix itself is in a commit gate (surgical-land pid 2339870) and is NOT on origin; I do not count it landed until it is. So the one inference result that could beat the flat twin at 2022 (R1 +0.110 [+0.081, +0.139] in sample) is about seven hours from even starting its replication. The renewal belief still ranks leavers backwards, and that waits on the same anchor10 file. The new failure is the director's time-convention steer (his 'Yes', 11:21 GMT). Its part 1 was built in the seat executor's worktree /var/tmp/se-seat-executor: the convention page, sim/settlement_clock.py, the class control, and the advisor file moved to done/. Landing 1796223429 was refused at 15:16Z on test_this_world_has_filed_evidence_and_it_is_the_entry_measured_in_it. The landed tree's home-stock digest (6bbaf9bc65f762aa) has no filed settlement evidence. Since then nothing has re-armed the landing. The executor turn in that worktree has moved on to the dial-draw deletion, and the draw refuses the steer's own item twice because that worktree holds its paths. The director's yes is stranded behind a holder that is no longer doing his work, so it goes first. Five landings died this stretch, and I read every log. Two were the login ruling's done-file move, refused by the director-doc gate, which needs a `Director-doc: record` trailer on any DIRECTOR_* path. Both were re-landed within a minute as 7627bbdb2. One was the cut-over reading's architecture red, fixed and landed as f1b536462. One was the diagram's two-hunk test-file warning, landed as 29c586bca. The fifth is the time-convention refusal above. None of them lost work except the last, which is held, not lost.",
+  "thesis_read": "The thesis did not move this stretch, and for the second stretch running no supplier work landed. The split is 0 supplier, 1 world and 6 other. Last stretch that was the honest cost of the director's own channel. Twice in a row it is drift. The one result that matters is the director's time-convention steer, and that is now done. It landed as c99ccf892 (17:23Z) through landing 1796230731, and /var/tmp/se-landed-gb-time-convention-part1.sha exists, so gb-time-convention-remainder is released. The first attempt (1796225711) DIED on the archive-question gate, because the ruling carried an open question (\"Should we have mcp for UK?\"). 45af5c82d then fixed the operational-layer test that counted 48 periods on every day. So the stranded-steer row is corrected. A second lane also built the same steer, though, and its losing copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) still sits uncommitted in the shared tree (filed as 40a827fbf). The supplier's live test has NOT come closer. Last stretch I wrote that the EP1 admission fix was \"in its gate\". It is not on origin. It is still an uncommitted 13-line diff to simulation/run_phase2b.py in the shared tree. Landing 1 (15:10Z) and landing 2 (16:08Z) were both refused on a red test gate and by the base-judged gate. Landing 3 (16:35Z) queued behind the dial-draw deletion's gate lock and never reported. Nothing re-armed it. The EP1 held-out relaunch (pid 2255920) is still queued after 3h39m, and is now held twice: behind anchor10 (pid 1237436, 9h30m, still running) and by \"landings come before experiments\". So the held-out answer to \"does per-customer inference beat flat rules in 2022\" is further away than last stretch said. The dial-draw deletion's landing (1796235653) has also just failed, refused at stale-copy because two paths would revert landed work. That deletion is harness work, and it stays out of focus. Of the four previous focus items, one was drawn. B8's pounds pair and the world's pounds-keyed win leg have now been named for two stretches and never drawn. The door finds nothing built on either path. With the director's steer cleared, Lane 0 has nothing ahead of them, so this stretch is their test. If they are again not drawn, the steer itself is what is broken, and I will treat it that way.",
   "focus": [
-   {
-    "id": "gb-time-convention-part1-lands-from-the-stranded-worktree",
-    "lane": "W3_industry_systems",
-    "side": "world",
-    "unblocks": "D48 billing accuracy on the clock-change days. The company cannot be graded on what it billed for a 46- or 50-period day while the world settles 48 periods on every day, so the second blind Expert Hour on D48 (drawable 06:00 3 Dec) grades against a settlement that is wrong twice a year.",
-    "what": "Land part 1 of the director's 2 Dec time-convention steer, which is already built and uncommitted in /var/tmp/se-seat-executor: docs/market_research/gb_time_convention_and_clock_change_days_2026-12-02.md, sim/settlement_clock.py, tests/simulation/test_clock_change_days_are_settled_as_a_class.py, docs/staging/SEAT_FINDING_SETTLEMENT_READ_48_PERIODS_ON_EVERY_DAY_INCLUDING_THE_CLOCK_CHANGE_DAYS_2026-12-02.md, that worktree's hunks to simulation/settlement.py, simulation/hedged_settlement.py and sim/customer_state_layer.py, and the advisor file's move to done/. Do not rebuild any of it. Take that worktree's diff as a patch and apply it to a fresh origin/main worktree. Run `tools.isolate_hunks --survey` on site/data/knowledge_topics.json, sim/customer_state_layer.py and simulation/hedged_settlement.py, and keep only this steer's hunks. Then settle the red that refused landing 1796223429. First run tests/tools/test_settlement_evidence_is_graded_only_against_the_world_it_was_measured_in.py on bare origin/main. If origin is already red there, the home-stock digest moved under another landing: re-file the evidence with tools/settlement_per_axis_gain.py into a dated SEAT_RESULT, as the test's own message instructs, in its own commit. If origin is green, establish which hunk of this patch moves home_stock_identity. If it is sim/customer_state_layer.py and the move is intended, re-file. If it is not intended, drop that hunk to the remainder continuation. Never widen or re-point an existing entry. Pre-run the message gates: the advisor move needs a `Director-doc: record -- <reason>` trailer, plus NEXT: and Decision:. Land with SE_LANDED_SIGNAL=/var/tmp/se-landed-gb-time-convention-part1.sha so that gb-time-convention-remainder releases.",
-    "why": "It is the director's own yes, worked ahead of everything by the channel, and it has been stranded since 15:16Z behind a holder doing other work. Done means the page, the clock module, the class control and the done/ move are on origin, the settlement-evidence test is green on origin, and /var/tmp/se-landed-gb-time-convention-part1.sha exists.",
-    "written_at": 1796225231.705
-   },
    {
     "id": "ep1-held-out-replication-can-be-admitted-by-the-box",
     "lane": "B_commercial",
     "side": "supplier",
-    "what": "The holder (worker tick pid 2246231 or its successor) has the admission fix for simulation/run_phase2b.py::_box_admission / budgeted_run_peak_mb in a commit gate (surgical-land pid 2339870) and has relaunched drive.sh, which now declares 10,500 MB and is queued behind anchor10. Finish what is left. Confirm on origin/main (git log origin/main, not the pid) that the fix and both controls landed: a peak above the budget refuses at once and names itself, and a 40-founder all_wins member is admitted on an empty box. If the landing died, read its log and re-land it with the message gates pre-run. Confirm that the prereg deviation note is in docs/staging/records/SEAT_PREREG_EP1_R1_ON_SIX_HELD_OUT_CASTS_2026-12-02.md, and that continuation ep1-held-out-r1-grade-when-the-relaunch-reads-out waits on /var/tmp/se-ep1held/readout.json. Do not co-launch beside anchor10 and do not --wait-for-pid around the queue: one long job at a time is the box's rule, and this one is next.",
-    "why": "This is the only held-out test of whether per-customer inference beats flat rules in the crisis year, and every seed_family run behind the fix-0 sha prices through the same admission. Done means the fix is on origin, the relaunch is queued with an honest peak, and the grade reader is keyed to a success-only file. The run reading out is NOT part of done: that is the continuation's.",
-    "written_at": 1796225231.705
+    "what": "The admission fix is NOT on origin. It is an uncommitted diff in the shared tree to simulation/run_phase2b.py: budgeted_run_peak_mb returns None above the curve's top_customer_years, and _box_admission's comment is updated. The landing message is at /var/tmp/ep1adm_msg.txt. Landings 1 and 2 (/var/tmp/ep1adm_land.log, /var/tmp/ep1adm_land2.log) were refused by a red test gate and by base-judged. Landing 3 (/var/tmp/ep1adm_land3.log) died while waiting on the dial-draw deletion's gate lock. Do not rebuild the fix. First run the gate's test selection for that diff on a fresh origin/main worktree with only these hunks applied (tools/isolate_hunks). Name the red test, and say whether origin is red there without the patch. Fix the red, or drop whatever in the patch causes it. The two controls must be in the landed change: a priced peak above the budget refuses at once and names itself, and an all_wins member with a 1e9 budget is admitted on an empty box. Pre-run the message gates, then land the fix with surgical_land --content. Then confirm on git log origin/main, not on a pid, and confirm the queued relaunch (pid 2255920) is now held only by anchor10. Do not co-launch beside anchor10.",
+    "why": "This is the only held-out test of whether per-customer inference beats the flat twin in the crisis year, and every seed_family run behind the fix-0 sha is admitted the same way. Last stretch it was reported as \"in its gate\", and it never landed. Done means the fix and its controls are on origin and the relaunch log no longer reads \"landings come before experiments\". The run reading out belongs to continuation ep1-held-out-r1-grade-when-the-relaunch-reads-out.",
+    "written_at": 1796235890.768
    },
    {
     "id": "b8-pounds-pair-is-run-and-the-switch-decided",
     "lane": "B_commercial",
     "side": "supplier",
-    "what": "Do the one piece of build that docs/staging/records/SEAT_PREREG_B8_CORRECTION_IN_POUNDS_2026-12-02.md names: add VALUE_ARM_LEARNED_IN_POUNDS_POLICY beside VALUE_ARM_LEARNED_POLICY in tools/decision_probe.py, with a control that reds if the new policy does not set learn_price_response_in_pounds. Land that, then launch the pre-registered pair through background.launch_long_job (same world, book seed and four roll seeds) so that it queues behind anchor10 and the EP1 relaunch, rather than beside them. Hand the grade on with --hand-off and DO NOT DRAW BEFORE <its artefact path>. The grade, when it reads, is predictions 1-3 in the prereg's own words: the high-minus-low residual per band with n and a 95% Wilson interval, and whole-book Brier against the churn-roll noise floor. Flip learn_price_response_in_pounds in VALUE_ARM_LEARNED_POLICY and its capped sibling only if the prereg's flip rule holds.",
-    "why": "PB5's company leg at L2. With the world leg below, it clears C29, where per-customer decisions stop being lookup tables. It was named last stretch and never drawn, so this time it is cut to what one turn can land. Done for this item means the policy and its control are on origin and the pair is queued with a held grading continuation.",
-    "written_at": 1796225231.705
+    "what": "Build the one piece that docs/staging/records/SEAT_PREREG_B8_CORRECTION_IN_POUNDS_2026-12-02.md names: add VALUE_ARM_LEARNED_IN_POUNDS_POLICY beside VALUE_ARM_LEARNED_POLICY in tools/decision_probe.py, with a control that reds if the new policy does not set learn_price_response_in_pounds. Land that. Then launch the pre-registered pair through background.launch_long_job (same world, book seed and four roll seeds) so that it queues behind anchor10 and the EP1 relaunch. Hand the grade on with --hand-off and DO NOT DRAW BEFORE <its artefact path>. The grade is predictions 1-3 in the prereg's own words. Flip learn_price_response_in_pounds only if the prereg's flip rule holds.",
+    "why": "This is PB5's company leg at L2, which with the world leg below clears C29, where per-customer decisions stop being lookup tables. It has been named for two stretches and drawn in neither, and the landing door finds tools/decision_probe.py identical to origin. Done means the policy and its control are on origin and the pair is queued with a held grading continuation.",
+    "written_at": 1796235890.768
    },
    {
     "id": "worker-finding-the-world-wins-a-prospect-in-percent-while-it-keeps-a-customer-in-pounds",
     "lane": "W2_customer_generator",
     "side": "world",
-    "unblocks": "PB5 at L2, which with PB4 releases C29 (per-customer decisions stop being lookup tables). It also lets acquisition pricing be graded against a prospect who weighs a quote on the same pound scale as a stayer.",
-    "what": "Read docs/staging/WORKER_FINDING_THE_WORLD_WINS_A_PROSPECT_IN_PERCENT_WHILE_IT_KEEPS_A_CUSTOMER_IN_POUNDS_2026-12-02.md and the K8 page docs/market_research/pounds_or_percent_the_scale_a_gb_switching_decision_keys_on_2026-12-02.md. Re-key the world's win leg to annual pounds, as the renewal legs already are, behind a default-off switch so that standing books reproduce. Before writing the test, print win probability across the consumption range at real quote gaps. Extend tests/simulation/test_the_decision_scale_is_pounds_on_both_sides.py so that it reds on a percent-keyed world win leg. Pre-register the flip pair, and do not run it.",
-    "why": "It is the last named leg of PB5's L2, and it is world work only because a supplier atom (C29) is held on it. It was not drawn last stretch. Done means the switch, the control and the pre-registration are on origin, and the finding is closed with work_items --done naming the sha.",
-    "written_at": 1796225231.705
+    "unblocks": "PB5 at L2, which with PB4 releases C29 (per-customer decisions stop being lookup tables). It also lets acquisition pricing be graded against a prospect who weighs a quote on the same pound scale as a customer weighing whether to stay.",
+    "what": "Read docs/staging/WORKER_FINDING_THE_WORLD_WINS_A_PROSPECT_IN_PERCENT_WHILE_IT_KEEPS_A_CUSTOMER_IN_POUNDS_2026-12-02.md and the K8 page docs/market_research/pounds_or_percent_the_scale_a_gb_switching_decision_keys_on_2026-12-02.md. Re-key the world's win leg to annual pounds, as the renewal legs already are, behind a default-off switch so that standing books reproduce. Before writing the test, print win probability across the consumption range at real quote gaps. Extend tests/simulation/test_the_decision_scale_is_pounds_on_both_sides.py so that it reds on a percent-keyed win leg. Pre-register the flip pair, and do not run it.",
+    "why": "It is the last named leg of PB5's L2, and it is world work only because a supplier atom (C29) is held on it. It has been undrawn for two stretches. Done means the switch, the control and the prereg are on origin, and the finding is closed with work_items --done naming the sha.",
+    "written_at": 1796235890.768
    }
   ],
   "not_now": [
    {
+    "what": "Re-arm the dial-draw deletion (landing 1796235653, refused at stale-copy on two paths that would revert landed work)",
+    "why": "It is harness work, the holder (/var/tmp/se-seat-executor) owns it, and its own log names the refusal. Re-arming it from the seat would put a second writer on that worktree. Its gate lock also took landing 3 of the EP1 fix with it, so the supplier fix goes first."
+   },
+   {
+    "what": "Dispose of the losing time-convention copy (sim/settlement_time.py and its settlement hunks) as a focus item",
+    "why": "It is filed (40a827fbf), and the stale-copy gate refuses any landing that would revert c99ccf892, as it refused 1796235653 tonight. It is a hazard the gate already holds, not lost work. Disposing of it is cleanup, and it loses a focus slot to two supplier items that have gone undrawn twice."
+   },
+   {
     "what": "Launch anything beside anchor10, or pull the EP1 relaunch ahead of it",
-    "why": "Anchor10 is alive inside its declared time and gates five held rows (the renewal-belief switch-on, rankq, EP1 A4, ending-term, C30). The box takes one long job at a time, and the queue already orders EP1 next. Co-launching to buy seven hours risks OOM-killing both, which is how anchor9 was lost."
+    "why": "Anchor10 is at 9h30m and holding 9 GB, and it gates five held rows. The box takes one long job at a time, which is how anchor9 was lost to an OOM kill. Getting the EP1 fix onto origin removes the second hold, so the relaunch starts the moment anchor10 exits."
    },
    {
-    "what": "The dial-draw deletion (delete-the-retired-dial-draw-and-its-callers) and the cut-over's not_done draw",
-    "why": "The seat executor (pid 2273272) is working the deletion now, and the cut-over's reading (b) landed as f1b536462. The not_done row the-work-system-cut-over-by-friday-4-dec is that same work under its old id, so there is nothing in the tree for it. It is harness work, and the supplier items outrank it for a focus slot."
-   },
-   {
-    "what": "The five DIED landings this stretch, as relaunch candidates",
-    "why": "Every log is read. Four were re-landed or superseded (7627bbdb2, f1b536462, 29c586bca), and the fifth is focus 1. None needs a relaunch of its own."
-   },
-   {
-    "what": "Make the draw drop a worktree-holder refusal once the holder's turn has moved to a different item",
-    "why": "It is the class behind focus 1's strand, and it is filed below as a wrong row. Landing the steer itself clears this instance in one turn. The class fix competes with supplier work for a slot it has not yet earned with a second instance."
-   },
-   {
-    "what": "Land or reap the 11 worktrees whose commits no remote ref keeps",
-    "why": "/var/tmp/se-ep1held-wt is the pinned EP1 tree the relaunch runs from, and reaping it would kill the run. The other ten are salvage evidence from 15 Oct to 17 Nov, and destroying them is G5. Nothing in them is live work."
+    "what": "Land or reap the 12 worktrees whose commits no remote ref keeps",
+    "why": "/var/tmp/se-ep1held-wt is the pinned EP1 tree, and /var/tmp/wt-model-diagram-note is an hour old, salvaged from the b107d54f6 note lane whose canon correction is landing now (pid 3080362). The other ten are salvage evidence from October and November, and destroying them is G5."
    }
   ],
   "for_the_director": [],
@@ -323,10 +310,10 @@
   "problems": [
    {
     "key": "triage:the-live-renewal-belief-ranks-leavers-backwards",
-    "what": "THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 15:22 2 Dec -- unchanged. The switch-on waits on the fix-0 sha, and anchor10 is at 6h32m of 780 min.",
-    "last_at": "2026-12-02T15:22:55.738792+00:00",
+    "what": "THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 18:21 2 Dec -- unchanged. The switch-on waits on the fix-0 sha, and anchor10 is still running at 9h30m.",
+    "last_at": "2026-12-02T18:21:18.390759+00:00",
     "first_at": "2026-11-30T03:20:58.479282+00:00",
-    "times_listed": 25,
+    "times_listed": 26,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -336,10 +323,10 @@
    },
    {
     "key": "triage:metered-electricity-barely-moves-year-to-year",
-    "what": "THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 15:22 2 Dec -- unchanged. Owned by W2_30, gated behind W1_14.",
-    "last_at": "2026-12-02T15:22:55.738792+00:00",
+    "what": "THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 18:21 2 Dec -- unchanged. Owned by W2_30, gated behind W1_14.",
+    "last_at": "2026-12-02T18:21:18.390759+00:00",
     "first_at": "2026-11-30T03:20:58.479282+00:00",
-    "times_listed": 25,
+    "times_listed": 26,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -349,10 +336,10 @@
    },
    {
     "key": "triage:settlement-books-no-standing-charge-the-bill-charges",
-    "what": "THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 15:22 2 Dec -- unchanged; latent.",
-    "last_at": "2026-12-02T15:22:55.738792+00:00",
+    "what": "THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 18:21 2 Dec -- unchanged; latent.",
+    "last_at": "2026-12-02T18:21:18.390759+00:00",
     "first_at": "2026-11-30T03:20:58.479282+00:00",
-    "times_listed": 25,
+    "times_listed": 26,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -362,10 +349,10 @@
    },
    {
     "key": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief",
-    "what": "THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 15:22 2 Dec -- unchanged at R3 (+0.030 [-0.004, +0.066] at 2022). The EP1 held-out replication is now admissible (it declares 10,500 MB) and is queued behind anchor10. It is not running.",
-    "last_at": "2026-12-02T15:22:55.738792+00:00",
+    "what": "THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 18:21 2 Dec -- unchanged at R3 (+0.030 [-0.004, +0.066] at 2022). The EP1 held-out replication is still queued, held both by anchor10 and by an admission fix that is not on origin.",
+    "last_at": "2026-12-02T18:21:18.390759+00:00",
     "first_at": "2026-11-30T03:20:58.479282+00:00",
-    "times_listed": 25,
+    "times_listed": 26,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -375,10 +362,62 @@
    },
    {
     "key": "text:the b12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10z), and each was refused on a different cheap gate: the next trailer, the graded trailer's held/missed, and the closed-half refile",
-    "what": "THE MACHINE'S, NEW. The B12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10Z), and each was refused on a different cheap gate: the NEXT trailer, the Graded trailer's held/missed, and the closed-half refile. Each gate was found one refusal at a time instead of being pre-run. 15:22 2 Dec -- still open, two more instances. 1796222121 and 1796222172 (14:35Z) were the login ruling's done-file move, refused twice by the director-doc gate for want of a `Director-doc: record` trailer, then landed as 7627bbdb2.",
-    "last_at": "2026-12-02T15:22:55.738792+00:00",
+    "what": "THE MACHINE'S, NEW. The B12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10Z), and each was refused on a different cheap gate: the NEXT trailer, the Graded trailer's held/missed, and the closed-half refile. Each gate was found one refusal at a time instead of being pre-run. 15:22 2 Dec -- still open, two more instances (the login ruling's director-doc trailer). 18:21 2 Dec -- one more: the time-convention landing 1796225711 ran its full 77-minute test gate before the archive-question gate refused it on the ruling's open question. That gate is cheap and could have been pre-run.",
+    "last_at": "2026-12-02T18:21:18.390759+00:00",
     "first_at": "2026-12-02T00:22:14.406855+00:00",
-    "times_listed": 5,
+    "times_listed": 6,
+    "corrected": false,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "text:simulation/run_phase2b.py::_box_admission prices every seed_family all_wins run at about 1e9 mb, so no such run can ever be admitted",
+    "what": "THE MACHINE'S, NEW. simulation/run_phase2b.py::_box_admission prices every seed_family all_wins run at about 1e9 MB, so no such run can ever be admitted. It fails only after a 4h QueueTimeout, never at once with its reason. 15:22 2 Dec -- fix built and in its gate (surgical-land pid 2339870), and the relaunch declares 10,500 MB. It is NOT on origin, so it stays open until it is. 18:21 2 Dec -- still not on origin. Landings 1 and 2 were refused on a red test gate, and landing 3 died behind another gate's lock. The fix is an uncommitted diff in the shared tree, and it is focus 1.",
+    "last_at": "2026-12-02T18:21:18.390759+00:00",
+    "first_at": "2026-12-02T12:24:55.753058+00:00",
+    "times_listed": 3,
+    "corrected": false,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "text:the director's time-convention steer (his yes, 11:21 gmt) was built in /var/tmp/se-seat-executor and refused at 15:16z (1796223429) on the settlement-evidence world digest",
+    "what": "THE MACHINE'S, NEW. The director's time-convention steer (his yes, 11:21 GMT) was built in /var/tmp/se-seat-executor and refused at 15:16Z (1796223429) on the settlement-evidence world digest. Nothing re-armed it. The executor turn in that worktree moved on to the dial-draw deletion, and the draw then refused the steer's own item twice (last at 15:23Z) because that worktree holds its paths. Rung-zero work is stranded behind a holder that is no longer doing it. 18:21 2 Dec -- corrected: landed as c99ccf892 (17:23Z) via 1796230731, and the part-1 signal file exists.",
+    "last_at": "2026-12-02T18:21:18.390759+00:00",
+    "first_at": "2026-12-02T15:22:55.738792+00:00",
+    "times_listed": 2,
+    "corrected": true,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "text:my 15:22z record said the ep1 admission fix was \"in its gate (surgical-land pid 2339870)\", as though it were landing",
+    "what": "THE SEAT'S OWN, NEW. My 15:22Z record said the EP1 admission fix was \"in its gate (surgical-land pid 2339870)\", as though it were landing. That gate had already refused it at 15:10Z, the second refused it at 16:08Z, and nothing re-armed it. I read a pid and not the landing log. That is the third time I have reported a process state as progress. This record reads /var/tmp/ep1adm_land*.log and git log origin/main.",
+    "last_at": "2026-12-02T18:21:18.390759+00:00",
+    "first_at": "2026-12-02T18:21:18.390759+00:00",
+    "times_listed": 1,
+    "corrected": true,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "text:two lanes built the director's time-convention steer in parallel",
+    "what": "THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway.",
+    "last_at": "2026-12-02T18:21:18.390759+00:00",
+    "first_at": "2026-12-02T18:21:18.390759+00:00",
+    "times_listed": 1,
     "corrected": false,
     "fate": null,
     "status": null,
@@ -393,32 +432,6 @@
     "first_at": "2026-12-02T12:24:55.753058+00:00",
     "times_listed": 2,
     "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:simulation/run_phase2b.py::_box_admission prices every seed_family all_wins run at about 1e9 mb, so no such run can ever be admitted",
-    "what": "THE MACHINE'S, NEW. simulation/run_phase2b.py::_box_admission prices every seed_family all_wins run at about 1e9 MB, so no such run can ever be admitted. It fails only after a 4h QueueTimeout, never at once with its reason. 15:22 2 Dec -- fix built and in its gate (surgical-land pid 2339870), and the relaunch declares 10,500 MB. It is NOT on origin, so it stays open until it is.",
-    "last_at": "2026-12-02T15:22:55.738792+00:00",
-    "first_at": "2026-12-02T12:24:55.753058+00:00",
-    "times_listed": 2,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the director's time-convention steer (his yes, 11:21 gmt) was built in /var/tmp/se-seat-executor and refused at 15:16z (1796223429) on the settlement-evidence world digest",
-    "what": "THE MACHINE'S, NEW. The director's time-convention steer (his yes, 11:21 GMT) was built in /var/tmp/se-seat-executor and refused at 15:16Z (1796223429) on the settlement-evidence world digest. Nothing re-armed it. The executor turn in that worktree moved on to the dial-draw deletion, and the draw then refused the steer's own item twice (last at 15:23Z) because that worktree holds its paths. Rung-zero work is stranded behind a holder that is no longer doing it.",
-    "last_at": "2026-12-02T15:22:55.738792+00:00",
-    "first_at": "2026-12-02T15:22:55.738792+00:00",
-    "times_listed": 1,
-    "corrected": false,
     "fate": null,
     "status": null,
     "retired": false,
@@ -1102,18 +1115,63 @@
     "reason": null
    }
   ],
-  "distinct": 60,
+  "distinct": 62,
   "triaged": 5,
   "triaged_by_fate": {
    "fix": 5,
    "fold": 0,
    "accept": 0
   },
-  "untriaged": 55,
+  "untriaged": 57,
   "distinct_open": 16,
-  "rows": 232,
+  "rows": 241,
   "triage_register": "read",
   "entries": [
+   {
+    "at": "2026-12-02T18:21:18.390759+00:00",
+    "corrected": false,
+    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
+   },
+   {
+    "at": "2026-12-02T18:21:18.390759+00:00",
+    "corrected": false,
+    "problem": "triage:metered-electricity-barely-moves-year-to-year"
+   },
+   {
+    "at": "2026-12-02T18:21:18.390759+00:00",
+    "corrected": false,
+    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
+   },
+   {
+    "at": "2026-12-02T18:21:18.390759+00:00",
+    "corrected": false,
+    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
+   },
+   {
+    "at": "2026-12-02T18:21:18.390759+00:00",
+    "corrected": false,
+    "problem": "text:the b12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10z), and each was refused on a different cheap gate: the next trailer, the graded trailer's held/missed, and the closed-half refile"
+   },
+   {
+    "at": "2026-12-02T18:21:18.390759+00:00",
+    "corrected": false,
+    "problem": "text:simulation/run_phase2b.py::_box_admission prices every seed_family all_wins run at about 1e9 mb, so no such run can ever be admitted"
+   },
+   {
+    "at": "2026-12-02T18:21:18.390759+00:00",
+    "corrected": true,
+    "problem": "text:the director's time-convention steer (his yes, 11:21 gmt) was built in /var/tmp/se-seat-executor and refused at 15:16z (1796223429) on the settlement-evidence world digest"
+   },
+   {
+    "at": "2026-12-02T18:21:18.390759+00:00",
+    "corrected": true,
+    "problem": "text:my 15:22z record said the ep1 admission fix was \"in its gate (surgical-land pid 2339870)\", as though it were landing"
+   },
+   {
+    "at": "2026-12-02T18:21:18.390759+00:00",
+    "corrected": false,
+    "problem": "text:two lanes built the director's time-convention steer in parallel"
+   },
    {
     "at": "2026-12-02T15:22:55.738792+00:00",
     "corrected": false,
@@ -2303,19 +2361,46 @@
     "problems": []
    }
   ],
-  "outstanding": 175,
-  "corrected": 57,
+  "outstanding": 182,
+  "corrected": 59,
   "correction_not_recorded": 0,
   "empty_means": ""
  },
  "what_next": {
   "focus": [
-   "gb-time-convention-part1-lands-from-the-stranded-worktree",
    "ep1-held-out-replication-can-be-admitted-by-the-box",
    "b8-pounds-pair-is-run-and-the-switch-decided",
    "worker-finding-the-world-wins-a-prospect-in-percent-while-it-keeps-a-customer-in-pounds"
   ],
   "steer_checks": [
+   {
+    "by_class": {
+     "lane_0": {
+      "drawn": [
+       "gb-time-convention-part1-lands-from-the-stranded-worktree"
+      ],
+      "focus": [
+       "gb-time-convention-part1-lands-from-the-stranded-worktree",
+       "ep1-held-out-replication-can-be-admitted-by-the-box",
+       "b8-pounds-pair-is-run-and-the-switch-decided",
+       "worker-finding-the-world-wins-a-prospect-in-percent-while-it-keeps-a-customer-in-pounds"
+      ],
+      "steered": true
+     }
+    },
+    "drawn": [
+     "gb-time-convention-part1-lands-from-the-stranded-worktree"
+    ],
+    "focus": [
+     "gb-time-convention-part1-lands-from-the-stranded-worktree",
+     "ep1-held-out-replication-can-be-admitted-by-the-box",
+     "b8-pounds-pair-is-run-and-the-switch-decided",
+     "worker-finding-the-world-wins-a-prospect-in-percent-while-it-keeps-a-customer-in-pounds"
+    ],
+    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 3.0h since 2026-12-02T15:22:55.738792+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
+    "steered": true,
+    "window": "this stretch only -- the 3.0h since 2026-12-02T15:22:55.738792+00:00"
+   },
    {
     "by_class": {
      "lane_0": {
@@ -2435,32 +2520,6 @@
     "note": "the previous direction named work the draw then took (measured over this stretch only -- the 3.0h since 2026-12-02T03:20:59.164432+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
     "steered": true,
     "window": "this stretch only -- the 3.0h since 2026-12-02T03:20:59.164432+00:00"
-   },
-   {
-    "by_class": {
-     "lane_0": {
-      "drawn": [
-       "b8-the-blind-coin-spares-observed-payment-difficulty"
-      ],
-      "focus": [
-       "b8-the-blind-coin-spares-observed-payment-difficulty",
-       "the-losses-knowledge-page-is-written-before-the-pair-reads",
-       "pb5-pounds-or-percent-is-settled-on-the-evidence"
-      ],
-      "steered": true
-     }
-    },
-    "drawn": [
-     "b8-the-blind-coin-spares-observed-payment-difficulty"
-    ],
-    "focus": [
-     "b8-the-blind-coin-spares-observed-payment-difficulty",
-     "the-losses-knowledge-page-is-written-before-the-pair-reads",
-     "pb5-pounds-or-percent-is-settled-on-the-evidence"
-    ],
-    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 3.0h since 2026-12-02T00:22:14.406855+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
-    "steered": true,
-    "window": "this stretch only -- the 3.0h since 2026-12-02T00:22:14.406855+00:00"
    }
   ],
   "steered_recently": true,
@@ -2468,14 +2527,14 @@
  },
  "the_queues_link_to_the_map": {
   "available": true,
-  "population": 213,
-  "chained": 211,
+  "population": 214,
+  "chained": 212,
   "minted": 81,
-  "unminted": 130,
+  "unminted": 131,
   "unminted_by_kind": {
    "alarm": 1,
    "directive": 2,
-   "finding": 112,
+   "finding": 113,
    "reference": 1,
    "unknown": 14
   },
@@ -2742,11 +2801,11 @@
     },
     {
      "date": "2026-12-02",
-     "commit": "7627bbdb2",
-     "population": 213,
-     "chained": 211,
+     "commit": "9c30d3f26",
+     "population": 214,
+     "chained": 212,
      "minted": 81,
-     "unminted": 130,
+     "unminted": 131,
      "unread": 80
     }
    ]
