@@ -233,7 +233,7 @@ def run_hedged_term(
                     tou_band = "night" if _NIGHT_FIRST <= local_slot(date_str, period) < _NIGHT_END else "day"
                     period_rate = offpeak_rate if tou_band == "night" else peak_rate
                 else:
-                    tou_band = "peak" if is_peak_period(date_str, local_slot(date_str, period) + 1) else "offpeak"
+                    tou_band = "peak" if is_peak_period(date_str, period) else "offpeak"
                     period_rate = peak_rate if tou_band == "peak" else offpeak_rate
             else:
                 period_rate = fixed_tariff_rate_gbp_per_mwh

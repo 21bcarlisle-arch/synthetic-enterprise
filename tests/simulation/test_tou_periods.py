@@ -1,9 +1,14 @@
 """Tests for ToU period classification and tariff pricing."""
 
 import pytest
-from simulation.tou_periods import is_peak_period, period_start_time
-from saas.tariff_pricing import price_tou_tariff, price_fixed_tariff, TOU_PEAK_MULTIPLIER, TOU_OFFPEAK_MULTIPLIER
 
+from saas.tariff_pricing import (
+    TOU_OFFPEAK_MULTIPLIER,
+    TOU_PEAK_MULTIPLIER,
+    price_fixed_tariff,
+    price_tou_tariff,
+)
+from simulation.tou_periods import is_peak_period
 
 # ── is_peak_period ────────────────────────────────────────────────────────────
 
@@ -55,16 +60,6 @@ def test_first_period_after_evening_peak():
     # Period 41 = 20:00-20:30
     assert is_peak_period("2022-09-05", 41) is False
 
-
-def test_period_start_time():
-    import datetime
-    assert period_start_time(1) == datetime.time(0, 0)
-    assert period_start_time(15) == datetime.time(7, 0)
-    assert period_start_time(33) == datetime.time(16, 0)
-    assert period_start_time(48) == datetime.time(23, 30)
-
-
-# ── price_tou_tariff ──────────────────────────────────────────────────────────
 
 def test_tou_tariff_returns_two_rates():
     rates = price_tou_tariff(50.0, 3000, "2020-01-01")

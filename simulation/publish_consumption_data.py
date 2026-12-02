@@ -6,11 +6,19 @@ Called by process_run_complete.py after each sim run.
 
 Architecture: SIM layer reads raw HH data and writes the feed.
 Company layer reads the feed — no direct SIM imports.
+
+A CSV row is 48 LOCAL-clock half hours (column p1 = 00:00 local). The feed publishes SETTLEMENT
+periods, so a day has 46, 48 or 50 records and each reads the local half hour it falls in
+(`sim.settlement_clock.local_slot`): on the spring clock change 01:00-02:00 is not published, on
+the autumn one it is published twice. The declared convention is
+docs/market_research/gb_time_convention_and_clock_change_days_2026-12-02.md.
 """
 import csv
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+
+from sim.settlement_clock import local_slot, periods_on
 
 HH_DATA_DIR = Path("sim/hh_data")
 FEED_PATH = Path("docs/market_data/consumption_feed.json")
@@ -20,7 +28,8 @@ HH_CUSTOMERS = ("C7", "C8", "C9")
 def read_hh_data(customer_id: str, n_days: int = 2) -> list[dict]:
     """Return last n_days of half-hourly consumption for one HH customer.
 
-    Returns list of {customer_id, date, period (1-48), kwh} dicts.
+    Returns list of {customer_id, date, period (1..46/48/50), kwh, hour} dicts, where `hour` is
+    the local clock time the period starts at, as a decimal hour.
     """
     path = HH_DATA_DIR / f"{customer_id}.csv"
     if not path.exists():
@@ -38,9 +47,10 @@ def read_hh_data(customer_id: str, n_days: int = 2) -> list[dict]:
         if len(row) < 49:
             continue
         date_str = row[0]
-        for period in range(1, 49):
+        for period in range(1, periods_on(date_str) + 1):
+            slot = local_slot(date_str, period)
             try:
-                kwh = float(row[period])
+                kwh = float(row[slot + 1])
             except (ValueError, IndexError):
                 kwh = 0.0
             records.append({
@@ -48,7 +58,7 @@ def read_hh_data(customer_id: str, n_days: int = 2) -> list[dict]:
                 "date": date_str,
                 "period": period,
                 "kwh": round(kwh, 4),
-                "hour": (period - 1) * 0.5,  # decimal hour (0.0 = 00:00, 23.5 = 23:30)
+                "hour": slot * 0.5,  # local decimal hour (0.0 = 00:00, 23.5 = 23:30)
             })
     return records
 

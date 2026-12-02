@@ -47,10 +47,22 @@ def test_the_spine_really_is_half_hourly_so_the_distinction_is_not_notional():
     Asserted against the engine itself rather than taken on trust."""
     from pathlib import Path
 
+    from simulation.hedged_settlement import run_deemed_term, run_flex_term, run_hedged_term
+
+    # Run the engine, not a grep of it: the walk's text changed on 2026-12-02 (46/48/50 periods a
+    # day) and a pinned line went red while the property held.
+    day, nxt = "2022-06-15", "2022-06-16"
+    prices = [{"settlementDate": day, "settlementPeriod": p, "systemSellPrice": 60.0}
+              for p in range(1, 49)]
+    shape = lambda _d: [1.0] * 48  # noqa: E731
+    for name, records in (
+            ("hedged", run_hedged_term("c1", day, nxt, 200.0, 70.0, 0.8, 0.0, shape, prices)),
+            ("deemed", run_deemed_term("c1", day, nxt, 0.1, shape, prices)),
+            ("flex", run_flex_term("c1", day, nxt, 5.0, shape, prices))):
+        assert sorted(r["settlement_period"] for r in records) == list(range(1, 49)), (
+            "the {} term no longer settles every half-hour of the day — the spine has been "
+            "coarsened and this control is guarding a line that has already moved".format(name))
     src = (Path(hh.PROJECT) / "simulation" / "hedged_settlement.py").read_text(encoding="utf-8")
-    assert src.count("for period in range(1, 49):") >= 3, (
-        "the settlement engine no longer walks 48 periods per day for every term type — the "
-        "spine has been coarsened and this control is guarding a line that has already moved")
     assert "is_peak_period(date_str, period)" in src, (
         "settlement no longer picks a rate per half-hour, so a time-of-use tariff is not "
         "being priced at the grain the market settles on")

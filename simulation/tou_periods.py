@@ -1,11 +1,14 @@
 """Time-of-Use period classification for UK half-hourly settlement.
 
-Settlement periods 1-48 map to 00:00-00:30 through 23:30-00:00.
-Period N covers the half-hour starting at (N-1)*30 minutes from midnight.
+A settlement period is an elapsed half hour from GB local midnight: 46 periods on the spring
+clock change, 50 on the autumn one, 48 otherwise (sim/settlement_clock.py; the declared convention
+is docs/market_research/gb_time_convention_and_clock_change_days_2026-12-02.md). A peak window is
+on the WALL CLOCK, so a period is banded by the local half hour it falls in
+(`sim.settlement_clock.local_slot`), never by its number.
 
 UK ToU structure (simplified Agile/smart-tariff convention):
   Peak    — morning (07:00-11:00) + evening (16:00-20:00) on weekdays
-             periods 15-22 and 33-40 on Mon-Fri
+             local half hours 14-21 and 32-39 (00:00 = 0) on Mon-Fri
   Off-peak — everything else (nights, weekends, shoulder hours)
 
 Revenue-neutral design: with approx. 30% of residential consumption in
@@ -17,9 +20,11 @@ deliberately modest to avoid large redistributions in the first phase.)
 
 import datetime
 
-# Weekday settlement periods classified as peak (1-indexed, both inclusive)
-_MORNING_PEAK = range(15, 23)   # 07:00-11:00
-_EVENING_PEAK = range(33, 41)   # 16:00-20:00
+from sim.settlement_clock import local_slot
+
+# Weekday LOCAL half hours classified as peak (00:00 = 0)
+_MORNING_PEAK_SLOTS = range(14, 22)   # 07:00-11:00
+_EVENING_PEAK_SLOTS = range(32, 40)   # 16:00-20:00
 
 
 def is_peak_period(date_str: str, period: int) -> bool:
@@ -32,10 +37,6 @@ def is_peak_period(date_str: str, period: int) -> bool:
     dt = datetime.date.fromisoformat(date_str)
     if dt.weekday() >= 5:  # Saturday=5, Sunday=6
         return False
-    return period in _MORNING_PEAK or period in _EVENING_PEAK
+    slot = local_slot(date_str, period)
+    return slot in _MORNING_PEAK_SLOTS or slot in _EVENING_PEAK_SLOTS
 
-
-def period_start_time(period: int) -> datetime.time:
-    """Return the start time for settlement period N (1-indexed)."""
-    total_minutes = (period - 1) * 30
-    return datetime.time(total_minutes // 60, total_minutes % 60)

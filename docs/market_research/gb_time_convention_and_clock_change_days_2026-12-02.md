@@ -25,18 +25,30 @@ instead. The control over the class is
 
 ### GAPs
 
-- **T1, the BSC wording.** The definitions of Settlement Day and Settlement Period in BSC Section X
-  Annex X-1 are not held in the regulation commons. On 2026-12-02 the glossary URL tried
-  (`bscdocs.elexon.co.uk/bsc/bsc-section-x-annex-x-1-general-glossary`) returned 404. The
-  convention above rests on NESO's published field definitions and the measured Elexon record. It
-  does not rest on the BSC text. Fetch and quote it into `docs/domain_artefact_library/`.
+- **T1, the BSC wording. Closed 2026-12-02.** The Code's text is now in the commons:
+  `docs/domain_artefact_library/regulatory/bsc_settlement_day_and_settlement_period.md` (BSC X-1
+  v133.0 and X-2 v62.0, both effective 2026-10-29). A Settlement Day runs "from 00:00 hours to 24:00
+  hours on each day"; a Settlement Period "starts at the spot time occurring at the beginning of the
+  half hour and ends at the spot time occurring exactly thirty minutes later", the first at 00:00.
+  The Code keeps a separate UTC Day, so the plain Settlement Day is local. The Code states no
+  46/48/50 count; that follows from the definitions. The convention above agrees with the text.
+  (The glossary URL first tried returned 404; the text is on `www.elexon.co.uk/bsc/document/...`.)
 - **T2, revisions.** Which vintage the cached SSP and FUELHH copies hold (first publication or later
   revisions) is not recorded, and nothing measures how far a revised half hour moves. GAP.
-- **T3, anomalous day lengths in the record.** The cached SSP record holds 3,468 days of 48 periods,
-  14 of 46, 9 of 50, **9 of 47 and 1 of 45**. So 10 ordinary days are short of 48 (nine by one
-  period, one by three). The 2025-10-26 autumn day falls after the cache ends on 2025-06-07. Settlement skips a period
-  with no price. It does not guess one, so those half hours go unsettled. Whether the gaps are in
-  Elexon's record or in our fetch is not established.
+- **T3, anomalous day lengths in the record. Answered 2026-12-02: the gaps are Elexon's.** The
+  cached SSP record holds 3,468 days of 48 periods, 14 of 46, 9 of 50, 9 of 47 and 1 of 45.
+  *Correction, 2026-12-02: this line first said "10 ordinary days are short of 48 (nine by one
+  period, one by three)". That counted the 14 days of 46 as all spring clock-change days. Four of
+  them are ordinary days short by two.* Measured by day: **14 ordinary days are short, 20 periods
+  in all.** Nine are short by one (2016-01-03, 2018-10-18, 2019-01-01, 2019-08-23, 2019-09-17,
+  2019-10-02, 2019-11-23, 2021-01-07, 2023-01-17). Four are short by two (2018-12-12, 2022-05-31,
+  2022-10-22, 2023-03-18). One is short by three (2023-01-22, periods 9-11). On 2026-12-02 Elexon's
+  Insights API (`data.elexon.co.uk/bmrs/api/v1/balancing/settlement/system-prices/<date>`) returned
+  the same counts and the same missing periods on all 14 days. So the gaps are in Elexon's
+  published record, not in our fetch. Settlement skips a period with no price and does not guess
+  one, so those half hours go unsettled. That is 20 of about 167,000 periods. Why Elexon publishes
+  no price for them is not established. The 2025-10-26 autumn day falls after the cache ends on
+  2025-06-07.
 
 ## 2. What was wrong, and what moved
 
@@ -80,12 +92,17 @@ code" means it carries its own arithmetic.
 | `sim/neso_embedded_generation.to_settlement_periods` | trusts NESO's (date, period) label, accepts 1..50 | yes, by NESO's label | no (no local copy of a clock-change day exercised) |
 | `sim/system_prices_history.py` | passes Elexon's labels through unmodified | yes, by the source's label | measured, section 1 |
 | `sim/profile_class_1.py`, `profile_class_3.py` | picks GMT/BST season by the last Sundays | yes, own code; no period arithmetic | no |
-| `simulation/tou_periods.period_start_time`, `company/market/tou_periods.period_start_time` | period -> clock time as `(p-1)*30` min | **no**, wrong after 01:00 on a clock-change day; called only by its own test | no: dead outside its test |
-| `company/market/tou_periods.is_peak_period` via `saas/reporting/annual_report.py` | labels settled rows peak/off-peak by period number | **no**, an hour out after 01:00 on clock-change days (reporting only) | no |
+| `simulation/tou_periods.period_start_time`, `company/market/tou_periods.period_start_time` | period -> clock time as `(p-1)*30` min | deleted 2026-12-02: wrong after 01:00 on a clock-change day and called only by its own test | n/a |
+| `company/market/tou_periods.is_peak_period` via `saas/reporting/annual_report.py` | labels settled rows peak/off-peak | **now** by the local half hour, read by the company from the published GB clock (`company.market.tou_periods.local_slot`; the company may not import `sim/`). Was by period number. | yes (the mapping, checked equal to the world's) |
+| `simulation/tou_periods.is_peak_period` (writer's band, and `simulation/settlement_daily.PeriodRegisters`' split) | bands a period peak/off-peak | **now** takes a period and maps it with `local_slot`. The writer already passed it a local slot, but the register passed the period number, so the two disagreed on clock-change days. Both now pass the period. | yes |
 | `sim/weather_engine.py`, `simulation/demand_model.py`, `fabric_physics.py`, `premise_trace.py`, `hh_consumption.py`, `run_phase2b.py` | build 48-slot local-clock demand and weather | yes: the shape is local-clock by declaration, and settlement maps it | indirectly |
-| `simulation/publish_consumption_data.py` | publishes periods 1..48 per day | **no** on clock-change days; a legacy publisher | no |
+| `simulation/publish_consumption_data.py` | publishes the day's settlement periods from a 48-slot local-clock CSV | **now** by reference: 46/48/50 records, each read from its `local_slot` (was 1..48 labelled by column) | yes |
 | `simulation/gas_settlement.py` | daily gas, gas day 05:00-05:00 | separate convention, out of this class | no |
 | `company/` billing, collections, working days | calendar days, not periods | out of this class | no |
 
-Not yet fixed, and filed as the remainder of the steer: the company's period-number peak labelling
-in reporting, the two dead `period_start_time` copies, and `publish_consumption_data`.
+The remainder of the steer (items 4-5) landed on 2026-12-02: the peak band in both copies, the two
+dead `period_start_time` copies, and `publish_consumption_data`. **What the band fix moves: nothing,
+on the record.** Both GB clock changes fall on a Sunday, and the peak band is weekday-only, so a
+period-number band and a local-clock band give the same answer on every real clock-change day.
+The fix makes the band right by construction rather than right by the calendar. The publisher fix does change
+its output on those two days (46 or 50 records, not 48). T1 and T3 are closed above; T2 stays open.

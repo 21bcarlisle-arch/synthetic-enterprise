@@ -135,3 +135,45 @@ def test_this_control_can_fail(monkeypatch):
     monkeypatch.setattr(hs, "periods_on", short_by_one)
     _, records = next(_writers("2022-03-27", 46))
     assert sorted(r["settlement_period"] for r in records) != list(range(1, 47))
+
+
+@pytest.mark.parametrize("day,n", DAYS.items())
+def test_the_company_reads_the_same_local_half_hour_from_the_published_clock(day, n):
+    """The company bands its own report rows (`saas/reporting/annual_report.py`) and may not import
+    sim/, so `company.market.tou_periods.local_slot` reads the GB clock itself. It must agree with
+    the world's mapping on every period, and refuse a period the day does not have.
+
+    Both peak-band copies now band by this slot. On the clock-change days themselves the peak band
+    is inert, because those days are Sundays and the band is weekday-only; so the mapping, not the
+    band, is what can fail here."""
+    from company.market.tou_periods import is_peak_period as company_peak
+    from company.market.tou_periods import local_slot as company_slot
+    from simulation.tou_periods import is_peak_period as world_peak
+
+    assert [company_slot(day, p) for p in range(1, n + 1)] == [
+        clock.local_slot(day, p) for p in range(1, n + 1)]
+    assert [company_peak(day, p) for p in range(1, n + 1)] == [
+        world_peak(day, p) for p in range(1, n + 1)]
+    with pytest.raises(ValueError):
+        company_slot(day, n + 1)
+
+
+@pytest.mark.parametrize("day,n", DAYS.items())
+def test_the_consumption_feed_publishes_each_settlement_period_from_its_own_hour(
+        day, n, tmp_path, monkeypatch):
+    """`simulation/publish_consumption_data.py` walked 1..48 and labelled CSV column p as period p."""
+    import csv
+
+    import simulation.publish_consumption_data as pcd
+
+    monkeypatch.setattr(pcd, "HH_DATA_DIR", tmp_path)
+    with open(tmp_path / "C7.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["date"] + [f"p{s}" for s in range(1, 49)])
+        w.writerow([day] + _shape(None))
+    recs = pcd.read_hh_data("C7", n_days=1)
+    assert [r["period"] for r in recs] == list(range(1, n + 1))
+    assert sum(r["kwh"] for r in recs) == pytest.approx(_lived_kwh(n))
+    for r in recs:
+        slot = clock.local_slot(day, r["period"])
+        assert r["kwh"] == _shape(None)[slot] and r["hour"] == slot * 0.5
