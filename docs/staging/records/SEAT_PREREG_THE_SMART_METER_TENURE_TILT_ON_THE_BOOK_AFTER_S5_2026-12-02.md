@@ -89,3 +89,70 @@ The flip commit sets `SMART_METER_TILTED_BY_TENURE = True` and re-keys the off-b
 `tests/simulation/test_drawn_smart_meter.py` to the property: an explicit off leaves no tenure gap.
 It lands only after the baseline book file exists. The grade is written into this file against the
 first book whose producing commit carries the flip, and against no other world change.
+
+## 5. The baseline book's moved list, written before the flip (2 Dec)
+
+The baseline is `/var/tmp/se-weights-book/run_output.json`, producing commit `9942fd3f73`, seed
+20260724. The draw function runs over its `billing_accuracy.accounts` (830 drawn PROS/SYN accounts),
+with the switch off and on. The script calls `_draw_smart_meter` itself. After the flip the function
+keys tenure on `household_of(id)`, so the same script is the grade's re-run:
+
+```python
+import json, sys, collections
+import simulation.population_draw as pd
+from simulation.household import household_of
+from simulation.household_segments import tenure_for_customer
+d = json.load(open(sys.argv[1])); seed = d.get("population_seed") or 20260724
+life, rows = d["per_customer_lifetime"], collections.defaultdict(list)
+for a in d["billing_accuracy"]["accounts"]:
+    aid = a["account_id"]
+    if not aid.startswith(("PROS", "SYN")):
+        continue
+    yr, seg = int(life[aid]["acquisition_date"][:4]), life[aid]["segment"]
+    arms = []
+    for on in (False, True):
+        pd.SMART_METER_TILTED_BY_TENURE = on
+        arms.append(pd._draw_smart_meter(aid, seed, yr, seg))
+    rows[(a["fuel"], tenure_for_customer(household_of(aid)).value)].append((aid, *arms))
+```
+
+| fuel | tenure | accounts | smart at acquisition off → on | moved |
+|---|---|---|---|---|
+| elec | owner | 283 | 0.279 → 0.297 | 5 trad→smart |
+| elec | private renter | 99 | 0.293 → 0.253 | 4 smart→trad |
+| elec | social renter | 79 | 0.291 → 0.291 | 0 |
+| gas | owner | 221 | 0.299 → 0.312 | 3 trad→smart |
+| gas | private renter | 81 | 0.235 → 0.198 | 3 smart→trad |
+| gas | social renter | 67 | 0.343 → 0.343 | 0 |
+
+There are 15 moved accounts: PROS-2016-0370g, PROS-2017-0153, PROS-2020-0240, PROS-2021-0031g,
+PROS-2021-0254, PROS-2022-0332, PROS-2023-0166, PROS-2023-0185, PROS-2023-0185g, PROS-2024-0022g,
+PROS-2024-0297, PROS-2024-0315g, PROS-2025-0013, PROS-2025-0075g and SYN-2016-175_3.
+
+**P1 on this book, from the draw.** Electricity private renters go from 0.707 to 0.747 traditional at
+acquisition, +4.0 pp. That is the top edge of P1's +1 to +4 pp range, and P1 is not re-fitted. The
+book's acquisitions are later than the old book's (2021–2025 accounts move here), so each renter
+moves further off the national curve. If the flip book holds the same account set (P4), the realised
+P1 is this number by construction. A different number means the account set moved.
+
+**Correction to §1, beside it.** §1 states tenure "by `tenure_for_customer(household_of(id))`", but
+the code at the time keyed the tilt on the raw supply-point id. That gives a gas leg (`…g`) a tenure
+drawn independently of its own home's. The flip commit keys the tilt on `household_of`, which §1
+already assumed, and a mutation-proven test holds it. Keyed the old way, this book's table reads
+99/79/283 on electricity, unchanged, and 244/55/70 on gas, with 14 moved. **Still open (GAP):** other
+`tenure_for_customer(<supply point>)` callers (`final_bill_outcome`, `coin_drawn_decision_set`,
+`run_phase2b`'s switching multiplier) read a gas leg's own tenure. They are outside this switch and
+are not changed here.
+
+**STEP 0: the baseline is no longer adjacent. This corrects §0.** After `9942fd3f73` and before
+the flip, four commits touching the world landed on origin:
+- `c99ccf8927`: settlement on clock-change days.
+- `9a2df00f95`: the local half-hour in the TOU periods and the consumption feed.
+- `030f1838c1`: the Fix-0 2021 departure anchor.
+- `df3d329c46`: B8's coin is never flipped where the company sees payment difficulty.
+
+None is a default-off switch from the order, and none touches `population_draw.py`, so the moved list
+above holds at the flip's parent. But a flip book graded against the `9942fd3f73` book would straddle
+all four. **The grade's baseline is therefore a book at the flip commit's parent, with the same seed and
+the switch at its default there (off).** It is not the `9942fd3f73` book. Only P1's draw identity
+above can be read from the `9942fd3f73` book. P2–P4 wait for the pair.

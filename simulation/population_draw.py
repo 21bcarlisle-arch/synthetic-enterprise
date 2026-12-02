@@ -1027,10 +1027,11 @@ EHS_2022_23_ELECTRICITY_SMART_BY_TENURE: Dict[TenureType, Tuple[int, int]] = {
 }
 EHS_2022_23_ELECTRICITY_SMART_ALL_HOUSEHOLDS = (12_955, 24_406)
 
-#: OFF BY DEFAULT: a world change, so it goes on the standing book one change at a time (the order
-#: is in docs/staging/records/SEAT_RECORD_THE_DEFAULT_OFF_SWITCHES_AND_THE_ORDER_THEY_FLIP_IN_2026-11-24.md).
-#: On, a private renter is drawn smart at about 0.81x the national curve, and the national mean holds.
-SMART_METER_TILTED_BY_TENURE = False
+#: ON since S6 of the switch order (docs/staging/records/SEAT_RECORD_THE_DEFAULT_OFF_SWITCHES_AND_THE_ORDER_THEY_FLIP_IN_2026-11-24.md),
+#: flipped on EHS fidelity after the S5 book, never on that book's answer. A private renter is drawn
+#: smart at about 0.81x the national curve, and the national mean holds. Off is kept as the one-variable
+#: arm the grade is read against (SEAT_PREREG_THE_SMART_METER_TENURE_TILT_ON_THE_BOOK_AFTER_S5_2026-12-02.md).
+SMART_METER_TILTED_BY_TENURE = True
 
 
 def smart_meter_tenure_ratio(tenure: TenureType) -> float:
@@ -1062,7 +1063,12 @@ def _draw_smart_meter(customer_id: str, base_seed: int, year: int, segment: str)
     roll = _cohort_substream(customer_id, base_seed, "smart_meter").random()
     share = smart_meter_penetration(int(year))
     if SMART_METER_TILTED_BY_TENURE:
-        share = min(1.0, share * smart_meter_tenure_ratio(tenure_for_customer(customer_id)))
+        # Tenure is the HOME's: a gas leg (`C1g`) reads its household's tenure, so one home is never
+        # an owner on electricity and a renter on gas.
+        from simulation.household import household_of
+
+        tenure = tenure_for_customer(household_of(customer_id))
+        share = min(1.0, share * smart_meter_tenure_ratio(tenure))
     return roll < share
 
 

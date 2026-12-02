@@ -202,14 +202,37 @@ def test_on_a_private_renter_is_drawn_smart_less_often_and_the_national_mean_hol
     assert overall == pytest.approx(smart_meter_penetration(2024), abs=0.015)
 
 
-def test_off_by_default_every_tenure_is_drawn_on_the_one_national_curve():
-    """The switch is a world change that waits its turn on the standing book. Keyed to the property
-    (off means no tenure separates the shares), not to a pinned count."""
+def test_switched_off_every_tenure_is_drawn_on_the_one_national_curve(monkeypatch):
+    """Keyed to the property, not to the default: an explicit off closes the renter gap, so the off
+    arm the S6 grade is read against is a real one-variable arm whichever way the default stands."""
     from simulation.household_segments import TenureType
 
-    assert pd.SMART_METER_TILTED_BY_TENURE is False
+    monkeypatch.setattr(pd, "SMART_METER_TILTED_BY_TENURE", False)
     by, _ = _share_by_tenure(2024)
     assert by[TenureType.PRIVATE_RENTER] == pytest.approx(by[TenureType.OWNER_OCCUPIER], abs=0.04)
+
+
+def test_a_gas_leg_is_drawn_on_its_households_tenure_not_its_own(monkeypatch):
+    """MUTATION (must fire): key the tilt on the raw supply-point id and a gas leg gets a tenure of
+    its own. Same roll, so the gas leg's draw equals the draw its home's tenure gives."""
+    from simulation.household_segments import tenure_for_customer
+
+    monkeypatch.setattr(pd, "SMART_METER_TILTED_BY_TENURE", True)
+    # Only legs whose own-id tenure differs from the home's can tell the two keyings apart; the
+    # partition control asserts some do AND that some of those draw differently.
+    split = differs = 0
+    for i in range(4_000):
+        home, leg = f"PROS-2024-{i:05d}", f"PROS-2024-{i:05d}g"
+        if tenure_for_customer(home) == tenure_for_customer(leg):
+            continue
+        split += 1
+        roll = pd._cohort_substream(leg, SEED, "smart_meter").random()
+        base = smart_meter_penetration(2024)
+        want = roll < min(1.0, base * pd.smart_meter_tenure_ratio(tenure_for_customer(home)))
+        wrong = roll < min(1.0, base * pd.smart_meter_tenure_ratio(tenure_for_customer(leg)))
+        differs += want != wrong
+        assert pd._draw_smart_meter(leg, SEED, 2024, "resi") is want, leg
+    assert split and differs
 
 
 def test_the_tenure_ratios_keep_the_world_mix_at_the_national_mean():

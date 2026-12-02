@@ -1187,6 +1187,13 @@ This moves *who* is read by hand, not *how many*. The table is electricity. The 
 flag per supply point, so electricity is the ratio used. Gas tilts the same way and more steeply
 (private renters are 0.76 times as likely, against 0.81).
 
+**On by default since 2 Dec 2026 (S6 of the switch order).** It was flipped on this section's EHS evidence,
+after the S5 book, and never on that book's answer. Tenure is the home's: a gas leg reads its
+household's tenure (`household.household_of`), so one home is never drawn as an owner on electricity
+and a renter on gas. On the S5 baseline book (`9942fd3f73`, seed 20260724), the draw moves 15 of 830
+drawn accounts' meter at acquisition. Electricity private renters go from 29.3% to 25.3% smart. The
+grade is in `docs/staging/records/SEAT_PREREG_THE_SMART_METER_TENURE_TILT_ON_THE_BOOK_AFTER_S5_2026-12-02.md`.
+
 **GAP: the ratio across the rollout.** Only 2022-23 is read. Holding the ratio constant from 2016 to
 2025 is a stated belief, not a measurement. The tilt could be steeper early in the rollout or could
 converge late, and the EHS for other years would settle it (not read here). A ratio, not an additive
