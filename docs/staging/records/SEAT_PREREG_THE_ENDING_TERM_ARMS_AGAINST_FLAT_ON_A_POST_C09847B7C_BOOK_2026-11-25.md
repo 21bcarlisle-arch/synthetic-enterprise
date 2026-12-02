@@ -234,3 +234,39 @@ supply-point-years of terms on 372beda92f).
 - Under every outcome, a **pass of §3 says nothing about the belief alone**. The 35 states it
   removes carry no leaver, so its own departure effect is predicted at zero. Only the owed
   `all_on` vs `all_on_ending_term` follow-on measures it.
+
+## 7. The re-take's base, recorded before launch (2026-12-02)
+
+**Written 2026-12-02 about 22:30Z by the delivery seat (executor), claim
+`the-ending-term-arms-re-run-on-a-base-that-notifies-occupant-svt-exits`.** No arm of the re-take had
+started. Sections 2, 3 and 6 are unchanged and are what this run grades.
+
+- **Base.** `9f19fe5a8850af4b66e7a14a7021ecefcef85c5f` (origin/main when the gate
+  `/var/tmp/se-fix0-anchor-refit-landed.sha` = `030f1838c1` appeared at 22:24Z), pinned in a locked
+  detached worktree `/var/tmp/se-etarms2-wt`. `git merge-base --is-ancestor` holds for `c4117de700`
+  (occupant SVT exits notified), `a189c2824` (offers answered on the redrawn die) and `126ecbd7b1`
+  (section 6). `tests/simulation/test_an_offer_is_answered_on_the_roll_the_floor_redrew.py` passes
+  at that base (2 passed). Every output's `producing_commit` must equal it.
+- **What is new against the void run.** The company is now notified of **36** occupant SVT exits it
+  never saw before `c4117de700`. That figure was counted on the anchor8 capture
+  (`SEAT_RESULT_THE_RENEWAL_BELIEF_RE_SCORED_ON_THE_SVT_DEPARTURES_2026-11-30.md`, R1; 2019: 6). It
+  is context for reading the departure channel, not a prediction.
+- **Order.** Section 6 was committed at `126ecbd7b1`, 2026-11-30T22:59:43Z. That precedes this
+  section and every launch, and the driver refuses to run before this section is on origin.
+- **Where it runs.** The driver is `/var/tmp/se-etarms2-out/drive.sh`, with the same arms, seeds
+  (2-7), grader and placebo slot as section 0. Outputs go to `/var/tmp/se-etarms2-out/s{N}/`, and
+  the grade to `/var/tmp/se-etarms2-out/grade.{txt,rc}`. None of the void `/var/tmp/se-etarms-out`
+  outputs is pooled or graded.
+- **Queued behind the refit re-grades.** `after_regrades.py` (beside the driver) holds the first
+  arm while a rankq or A4 re-grade unit launched after the gate is live. It goes when both have run
+  and exited, or 18 h after the gate if one never launched. Their continuations had expired unheld,
+  so they are re-handed in the same turn.
+- **How P6.1 is read.** `retention_log` rows carry the conditioned belief
+  (`company_churn_estimate`) but no type and no unconditioned belief. The reader joins each offer to
+  `desk_belief_log` on (account, term start) to get `ending_term_type`. Every multiplier is <= 1,
+  so conditioned <= unconditioned. That makes a fix-ending offer above 0.30 conditioned also above
+  0.30 unconditioned. Only an offer at <= 0.30 conditioned needs the year's multiplier inverted
+  (`p = 1 - (1 - c)^(1/m)`), and the offer itself already refutes section 6.1's "one gate" reading.
+- **Disclosed.** To confirm the arm output carries `retention_log` and `desk_belief_log`, I opened
+  the void `s2/all_on_ending_term.json`'s key set and saw its offer count (37). No departure,
+  money or flat-arm figure was read.
