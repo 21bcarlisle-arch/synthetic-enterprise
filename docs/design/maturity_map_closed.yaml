@@ -5191,3 +5191,24 @@
   simplifications_count: 11
   expert_hour: {status: not_attempted, last: null, findings: []}
   real_world_twin: "a finance team whose customer-value model is only ever checked against the same years it was fitted on."
+
+- id: B12_writer_one_reads_its_margin_on_the_unit_rate_so_a_renewal_floor_is_its_true_unit_cost
+  title: "writer 1's realised margin is measured on the unit rate, with standing-charge revenue net of the cost it recovers, and the save takes writer 1's floor, so a renewal at its floor is at its true unit cost"
+  lane: B_commercial
+  value_stream: price_to_bill
+  epoch: 4
+  level_current: 2
+  level_target: 2
+  loop_stage: build
+  # L2 2026-12-02: leg 1 graded in band on b28fff8358 (SEAT_RESULT_B12_L2_ON_372BEDA92F). L1 2026-10-20: three clauses built, mutation-proven. a6de6f977c put back the fixed network share
+  # W3_3 made the standing charge recover. MINTED 2026-10-14 (d30dafffe): 21/21 held elec renewals at floor.
+  dial_inherited: 90
+  provenance: director_ruling
+  depends_on: [W3_3_the_network_charge_splits_per_unit_and_per_day]  # 2026-11-08: the L2 note above, made drawable
+  couples_with: [B8_discovered_price_sensitivity_holdout, W3_3_the_network_charge_splits_per_unit_and_per_day]
+  file_scope: ['company/pricing/renewal_rate_chain.py',
+    'tests/company/pricing/test_writer_one_reads_its_margin_on_the_unit_rate.py',
+    'tests/company/pricing/test_writer_one_reads_the_unit_rate_margin_against_its_own_strike.py']
+  simplifications_count: 0
+  expert_hour: {status: not_attempted, last: null, findings: []}
+  real_world_twin: "a pricing analyst noticing the margin report counts standing-charge income as profit while the cost floor counts the network cost twice."

@@ -1743,27 +1743,6 @@
   simplifications_count: 0
   expert_hour: {status: not_attempted, last: null, findings: []}
   real_world_twin: "a supplier finance team booking an IFRS 9 expected-credit-loss charge in the quarter arrears rise, not when the debt is written off."
-- id: B12_writer_one_reads_its_margin_on_the_unit_rate_so_a_renewal_floor_is_its_true_unit_cost
-  title: "writer 1's realised margin is measured on the unit rate, with standing-charge revenue net of the cost it recovers, and the save takes writer 1's floor, so a renewal at its floor is at its true unit cost"
-  lane: B_commercial
-  value_stream: price_to_bill
-  epoch: 4
-  level_current: 1
-  level_target: 2
-  loop_stage: build
-  # L1 2026-10-20: three clauses built, mutation-proven. a6de6f977c put back the fixed network share
-  # W3_3 made the standing charge recover. MINTED 2026-10-14 (d30dafffe): 21/21 held elec renewals at floor.
-  dial_inherited: 90
-  provenance: director_ruling
-  block_reason: "PARKED 2026-12-01 on a missing field: 372beda92f carries a6de6f977c, but no run output keys writer 1's per-term margin inputs by account, fuel and term start, so its prediction cannot be graded. The floor symptom is gone (0/13 held elec renewals at floor). Unpark when term_ended's inputs are logged per term (SEAT_RESULT_B12_L2_ON_372BEDA92F_2026-12-01)."
-  depends_on: [W3_3_the_network_charge_splits_per_unit_and_per_day]  # 2026-11-08: the L2 note above, made drawable
-  couples_with: [B8_discovered_price_sensitivity_holdout, W3_3_the_network_charge_splits_per_unit_and_per_day]
-  file_scope: ['company/pricing/renewal_rate_chain.py',
-    'tests/company/pricing/test_writer_one_reads_its_margin_on_the_unit_rate.py',
-    'tests/company/pricing/test_writer_one_reads_the_unit_rate_margin_against_its_own_strike.py']
-  simplifications_count: 0
-  expert_hour: {status: not_attempted, last: null, findings: []}
-  real_world_twin: "a pricing analyst noticing the margin report counts standing-charge income as profit while the cost floor counts the network cost twice."
 - id: W2_37_complaints_arise_from_billing_failures_and_the_silent_unhappy_are_modelled
   title: "the world raises complaints from the billing failures that cause most of them, and models the unhappy who never complain -- complaint figures are a floor on dissatisfaction, not a measure of it"
   lane: W2_customer_generator

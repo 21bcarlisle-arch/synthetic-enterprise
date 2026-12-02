@@ -132,3 +132,42 @@ to 3.1 MWh, and split the terms at 1 Apr 2023 by `term_start`. Print n, the medi
 period before any prose. The prediction (a6de6f977c) passes only if the post-April-2023 median falls
 in GBP 34-42/MWh and the pre-2023 median falls in GBP 5-6/MWh. Any other outcome is graded refuted,
 with the measured figure.
+
+## Addendum, 2 Dec: leg 1 graded on b28fff8358 — passes
+
+Book: `/var/tmp/se-b12book/run_output_b28fff8358_b12.json`, `producing_commit` b28fff8358 (a
+descendant of a98c92b46f). `term_margin_log` holds 11,174 rows, and 553 of them are fixed
+electricity terms with `admitted` true. The rule is the one fixed above. "Scaled to 3.1 MWh" means
+what the prediction means: a year of the term's fixed network cost spread over 3.1 MWh, which is
+`standing_charge_cost / days * 365 / 3.1`. A term's days run to the next term start on the same
+account and fuel. Terms with no next term (churned, or open at the run's end) have no observed
+length. They are left out of the main reading and come back in the sensitivity row.
+
+| period (term_start) | n | median GBP/MWh at 3.1 MWh | IQR | band | verdict |
+|---|---|---|---|---|---|
+| before 1 Apr 2023 | 331 | 5.57 | 5.33-6.07 | 5-6 | in band |
+| from 1 Apr 2023 | 40 | 38.99 | 37.25-40.85 | 34-42 | in band |
+
+Supporting rows (same book):
+- **Per day.** The median is GBP 0.0473 pre and GBP 0.3312 post. The prediction said 0.045-0.048 and
+  about 0.354. Every term with an observed length is 365 days (the IQR is 365-365).
+- **Sensitivity: all 553 terms taken as 365 days**, so truncated terms are included. Pre: n 425,
+  median 5.55, IQR 5.28-6.00. Post: n 128, median 35.53, IQR 18.47-38.24. Both medians are still in
+  band. The low post quartile comes from terms cut short, which carry fewer days of cost.
+- **Raw `standing_charge_cost / volume_mwh`, unscaled.** Pre median 6.52 (IQR 4.24-9.67), post
+  median 41.60 (IQR 26.40-58.46). This number spreads with each household's volume. The prediction
+  said it would ("scales as 1/volume"), so the rule grades the scaled figure.
+
+**What this grades and what it does not.** The prediction came from the same cap nil-network
+allowance that the build puts back. So a pass shows that the cost reaches writer 1 term by term, at
+the size the cap table implies, and is not dropped, doubled or misdated across the TCR cut. It does
+not show on its own that pricing got better. Leg 2 is the behavioural leg: held renewals no longer
+sit at the floor (0/13 on 372beda92f). Leg 2's denominator caveat above still stands.
+
+Leg 1 passes and leg 2 holds, so **L2 is recorded** (the ledger row for B12 at level 2, 2 Dec).
+Open GAP, unchanged from the K8 page section 8e: gas has no fixed network share in the world, so
+writer 1's gas standing charge still comes out whole.
+
+Reader: `/var/tmp/b12grade/grade.py <run_output>`, run from the repo root.
+
+Graded: b12 held=2 missed=0
