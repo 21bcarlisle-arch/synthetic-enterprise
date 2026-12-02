@@ -87,3 +87,20 @@ gain at a rival is unrecorded (GAP, §7.5a), so H is not a total.
 and that is written here.
 
 **Reverse:** nothing to reverse. This is a record. The switch it reads is default off.
+
+## Launch (2 Dec 2026; written after the predictions above, which are unedited)
+
+- **Base:** `030f1838c1f36d205bd856b876165a60e5c26e6d`, the sha in `/var/tmp/se-fix0-anchor-refit-landed.sha`
+  (Fix-0's 2021 anchor refit). Worktree `/var/tmp/c30-uplift-wt-030f1838c1`; it carries
+  `UpliftEvidence` and `DecisionPolicy.svt_contact_uplift_evidence` (grep, 2 Dec). Also in `/var/tmp/c30-uplift-out/BASE_SHA`.
+- **The first launch (22:47 to 23:05 GMT) ran nothing.** TWIN and ALL exited in about 0.1 s with
+  `ModuleNotFoundError: No module named 'simulation'`. The cause: `arm.py` lives in `/var/tmp/c30-uplift/`, so
+  Python put that directory on `sys.path`, not the unit's working directory. No book was drawn and no output
+  was written. The launch note for that attempt was refused at the message gate and never landed.
+- **Relaunch (23:18 GMT)** of the same three units with `PYTHONPATH=<worktree>` added. Before relaunching, the
+  imports and all four policy fields were checked in that worktree. TWIN (`SE_POPULATION_SEED=61101`,
+  `--holdout 0.5`) and ALL (no seed) are queued for memory headroom behind `longjob-s6-tilt-pair`. UPLIFT
+  (no seed, `--evidence TWIN.json`) waits on `TWIN.json`. Logs: `/var/tmp/longjob-c30-uplift-{twin,all,uplift}.log`.
+- **Order check:** this record's predictions are on origin at `0599ce9d9a`, before any arm started, so the pair
+  is not void under "If a launch came first". `arm.py`'s output does not carry `producing_commit`. Step 1 of the
+  reader therefore checks the base sha in `BASE_SHA` and the unit's `WorkingDirectory`.
