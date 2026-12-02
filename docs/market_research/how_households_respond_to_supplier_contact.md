@@ -571,6 +571,44 @@ an uncontacted one cannot. Reading the wired route before building it (`run_phas
   that the re-fix's tail meets is being re-fitted by regime
   (`what_happens_at_the_end_of_a_fix_and_whether_the_world_does_it_2026-11-25.md` §7), so this is graded on the
   refit world, not today's. *(Note added 1 Dec, delivery seat.)*
+**7.5c Choosing which default-tariff households get the letter, by its effect (C30, 2026-12-01, delivery seat).**
+Written before the build (K8).
+- *The rules.* An added contact is the supplier's choice (§7.1). Nothing in the licence requires it
+  to go to every default-tariff household, and nothing forbids choosing. SLC 0 still applies to
+  whatever is sent. Not sending is the baseline every household already has: the statutory
+  notice and the cheapest-tariff message (§7.1).
+- *Published practice.* Ascarza (2018) found that targeting retention contact on predicted
+  **effect** (uplift, measured against a held-out group) beats targeting on churn risk, and that
+  the two pick different customers (`next_best_action_and_cross_sell.md` §2). B8's coin-drawn
+  holdout is how the company already holds a group out. **GAP:** no source gives a GB energy
+  supplier's uplift for a letter to its own default-tariff stock, or how far it varies with what a
+  supplier knows of the household.
+- *What the company may read.* Its own experiment on a twin book: per account, its own send or
+  holdout coin, whether it was told of a loss within 12 months (research §6.2's window), and what
+  it knew at the send. That means its payment score (its own at-risk partition), the bill it
+  raised over the trailing year, and how long it has billed the account. Its SVT drift belief adds
+  nothing at a stint's first segment. There it is the payment score plus the calendar (zero years
+  on the default and the cap period's length), and the calendar is the same for every account
+  that day (`estimate_svt_drift`). The twin's world fields are never read.
+- *Choice 1, point in time.* A send on date D reads only twin accounts whose 12-month window
+  closed by D. The 2016–17 sends, about half of all sends, therefore see no evidence and go as the
+  flat rule does. That errs toward the flat rule, and so against the thesis (F11).
+- *Choice 2, the rule.* Send unless the stay share among treated twin accounts is below the
+  held-out share in the most specific level that has both arms: the cell (payment band, and bill
+  and tenure each split at the visible evidence's median), then the payment band, then the whole
+  twin. Ties send.
+- *Choice 3, point estimates, said plainly.* At ~400 accounts per arm and a letter that moves
+  about 1% of sends to leave, B8's interval decides almost nothing. A rule that waited for it
+  would never withhold, and the pair could not tell it from the flat rule. So the rule acts on
+  the point estimate, and the pre-registration predicts what that buys.
+- *Known bias.* The twin's evidence counts default-tariff departures only. A re-fixed household
+  lost at its fix's end inside the window counts as staying. That makes the letter look better
+  where it re-fixes, so the rule sends more and sits closer to the flat rule (F11).
+- *Built (default off):* `DecisionPolicy.svt_contact_uplift_evidence`, `contact_programme.
+  UpliftEvidence` and `contact_features`. The reach test is
+  `tests/simulation/test_the_svt_letter_goes_by_uplift_where_the_twin_says.py`. The pre-registration is
+  `docs/staging/records/SEAT_PREREG_C30_SEND_TO_ALL_AGAINST_SEND_BY_UPLIFT_ON_THE_REFIT_WORLD_2026-12-01.md`.
+
 **7.5b A dual household's re-fix covers its gas too (B13 L2, 2026-10-26, delivery seat).** Written
 before the build (K8). The director's basics ruling of 24 Oct, as B13 carries it: "a dual-fuel customer
 who rings to fix and is moved onto the same fix for gas and electricity on one call, with one direct

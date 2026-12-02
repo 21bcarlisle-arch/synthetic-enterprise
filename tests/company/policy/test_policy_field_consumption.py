@@ -145,6 +145,7 @@ FIELD_CONSUMPTION = {
     "svt_contact_instrument": {"via": "run_argument"},
     "svt_contact_holdout_share": {"via": "run_argument"},
     "svt_contact_once_per_stint": {"via": "run_argument"},
+    "svt_contact_uplift_evidence": {"via": "run_argument"},
     "provision_crisis_overlay": {"via": "run_argument"},
     "provision_arrears_overlay": {"via": "run_argument"},
     "save_offer_cut_share": {"via": "run_argument"},

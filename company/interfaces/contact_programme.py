@@ -14,12 +14,17 @@ None, and records the arm so the company can read its own holdout back (C34).
 
 `sends_at_segment` is when (C30): at every default segment, the flat rule, or once per stint at its
 first, read off the company's own record of when the account rolled onto its default.
+
+`UpliftEvidence` (from `next_best_action`) is whom (C30, 2026-12-01): a twin run's coin-drawn
+holdout, read back as the letter's effect on staying, by cell of what the company knew at the
+send. Knowledge first:
+`docs/market_research/how_households_respond_to_supplier_contact.md` §7.5c.
 """
 from __future__ import annotations
 
-from company.crm.next_best_action import in_contact_holdout
+from company.crm.next_best_action import UpliftEvidence, contact_features, in_contact_holdout
 
-__all__ = ["contact_arm", "sends_at_segment"]
+__all__ = ["UpliftEvidence", "contact_arm", "contact_features", "sends_at_segment"]
 
 
 def contact_arm(account_id: str, holdout_share: float | None, run_salt: str) -> str | None:

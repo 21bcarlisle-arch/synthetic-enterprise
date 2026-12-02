@@ -3184,10 +3184,23 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
     # C34: the company's own coin keeps a share of that stock out of the contact, so what the
     # contact did can be read against who was left alone. `None` holds nobody out.
     _svt_contact_holdout_share = policy.svt_contact_holdout_share
+    # C30: whom to send to, read once from the twin run the policy names. `None` sends to all.
+    _svt_contact_uplift = None
     if _svt_contact_instrument is not None:
-        from company.interfaces.contact_programme import contact_arm, sends_at_segment
+        from company.interfaces.contact_programme import (
+            UpliftEvidence,
+            contact_arm,
+            contact_features,
+            sends_at_segment,
+        )
         from company.interfaces.sim_interface import LiveSimInterface
         _contact_seam = LiveSimInterface(contacts_received=_contacts_received)
+        if policy.svt_contact_uplift_evidence is not None:
+            # The harness hands the company its own twin experiment's rows; the company keeps only
+            # its own fields of them (`UpliftEvidence`), so no run-output key is read company-side.
+            import json as _json
+            with open(policy.svt_contact_uplift_evidence) as _twin_file:
+                _svt_contact_uplift = UpliftEvidence(_json.load(_twin_file)["svt_decisions"])
     churned_billing_accounts: set[str] = set()
     #: The date each household's departure took effect: no leg supplies on or after it.
     _departed_on: dict[str, str] = {}
@@ -4201,11 +4214,26 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
             # and the draw below is the one it always was.
             _svt_p_uncontacted = _svt_p_depart
             _svt_contact_arm = None
+            # C30: what the company knew of the account at the send, and the uplift sender's choice.
+            # Computed only where a holdout or the sender reads them, so every other run's rows
+            # are byte-identical.
+            _svt_contact_features = None
+            _svt_contact_choice = None
             if _svt_contact_instrument is not None and sends_at_segment(
                     term_start_str, _stint_start, policy.svt_contact_once_per_stint):
                 _svt_contact_arm = contact_arm(
                     billing_account, _svt_contact_holdout_share, f"svt_contact_{run_base_seed()}")
-                if _svt_contact_arm != "holdout":
+                if _svt_contact_holdout_share is not None or _svt_contact_uplift is not None:
+                    _send_behaviour = _cx_desk.account_payment_behaviour_score(
+                        _supply_points_of_account.get(billing_account, (cid,)))
+                    _svt_contact_features = contact_features(
+                        households_own_records(billing_account, all_records), term_start_str,
+                        _send_behaviour.value if _send_behaviour is not None else None)
+                if _svt_contact_uplift is not None and _svt_contact_arm != "holdout":
+                    _svt_contact_choice = _svt_contact_uplift.decide(
+                        _svt_contact_features, term_start_str)
+                if _svt_contact_arm != "holdout" and (
+                        _svt_contact_choice is None or _svt_contact_choice["send"]):
                     _contact_seam.send_contact(
                         billing_account, date.fromisoformat(term_start_str),
                         _svt_contact_instrument)
@@ -4346,6 +4374,10 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
                 ),
                 "data_regime": "historical",
             })
+            if _svt_contact_features is not None:
+                _svt_decisions[-1].update(_svt_contact_features)
+            if _svt_contact_choice is not None:
+                _svt_decisions[-1]["company_uplift_choice"] = _svt_contact_choice
             if _svt_roll < _svt_p_depart:
                 churned_billing_accounts.add(billing_account)
                 _notify_registration_loss(billing_account, term_start_str)

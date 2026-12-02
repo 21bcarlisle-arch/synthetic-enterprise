@@ -198,6 +198,14 @@ class DecisionPolicy:
     #: Read only with an instrument set. False keeps the flat rule, so no standing policy moves.
     svt_contact_once_per_stint: bool = False
 
+    #: C30 (2026-12-01): send that contact only where a twin run's coin-drawn holdout says it does
+    #: not lower the stay share, by cell of what the company knew at the send
+    #: (`contact_programme.UpliftEvidence`, research §7.5c). The value is the path of the twin run's
+    #: artefact; only the company's own fields of its default-tariff rows are read. Read only with
+    #: an instrument set. `None` sends to every account the timing rule reaches, so no standing
+    #: policy moves.
+    svt_contact_uplift_evidence: str | None = None
+
     #: E6 (2026-10-24): gross the forward-looking overlay onto the provision the run publishes, sized
     #: at each date from the cap in force against the cap a year earlier
     #: (`bad_debt_provision.with_crisis_overlay`; bad_debt_provisioning.md, "Sizing the

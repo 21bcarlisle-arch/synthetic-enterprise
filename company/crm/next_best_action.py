@@ -91,9 +91,11 @@ from calendar import monthrange
 from dataclasses import dataclass
 from datetime import date
 from enum import Enum
+from statistics import median
 from typing import TYPE_CHECKING, Mapping, Sequence
 
 from company.analytics.forward_clv import PairedComparison, _paired
+from company.crm.payment_behaviour_analytics import BehaviourScore
 
 if TYPE_CHECKING:
     from company.policy.decision_policy import DecisionPolicy
@@ -470,27 +472,39 @@ def holdout_observations(svt_decisions, window_months: int, observed_until: str)
     segment alone gave each account its own window (a median 43 days on the published run) and
     understated the hazard about eightfold at 12 months (research §6.2).
     """
+    until = date.fromisoformat(observed_until)
+    return [{"arm": a["arm"], "stayed": a["stayed"]}
+            for a in holdout_accounts(svt_decisions, window_months) if a["window_end"] <= until]
+
+
+def holdout_accounts(svt_decisions, window_months: int) -> list[dict]:
+    """Every account a contact programme assigned an arm, with its window, in first-seen order.
+
+    Each is ``{"customer_id", "first_row", "arm", "window_end", "stayed"}``: the row of its FIRST
+    assigned segment (what the company knew when it assigned it), and whether a departure is dated
+    before `window_end`, `window_months` after that segment. `holdout_observations` is this, cut at
+    the date the company is reading on; a reader that cuts at many dates (the C30 uplift sender)
+    builds it once.
+    """
     if window_months < 1:
         raise ValueError(f"a holdout window must be at least one month, got {window_months}")
-    until = date.fromisoformat(observed_until)
-    starts, arms, lost = {}, {}, {}
+    starts, firsts, lost = {}, {}, {}
     for r in sorted(svt_decisions, key=lambda r: r["event_date"]):
         if r.get("contact_arm") is None:
             continue
         cid = r["customer_id"]
         if cid not in starts:
-            starts[cid], arms[cid] = date.fromisoformat(r["event_date"]), r["contact_arm"]
+            starts[cid], firsts[cid] = date.fromisoformat(r["event_date"]), r
         if r["event_type"] == "churned":
             lost.setdefault(cid, date.fromisoformat(r["event_date"]))
-    rows = []
+    out = []
     for cid, t0 in starts.items():
         months = t0.year * 12 + t0.month - 1 + window_months
         y, m = divmod(months, 12)
         end = date(y, m + 1, min(t0.day, monthrange(y, m + 1)[1]))
-        if end > until:
-            continue
-        rows.append({"arm": arms[cid], "stayed": not (cid in lost and lost[cid] < end)})
-    return rows
+        out.append({"customer_id": cid, "first_row": firsts[cid], "arm": firsts[cid]["contact_arm"],
+                    "window_end": end, "stayed": not (cid in lost and lost[cid] < end)})
+    return out
 
 
 def _scored(state: AccountState, horizon_months: int):
@@ -669,3 +683,108 @@ def grade(
         sum(fl_cb) / n if n else float("nan"),
         chosen,
     )
+
+
+#: The window an account's staying is read over, from its first assigned segment. ORIGIN: research
+#: §6.2 (`how_households_respond_to_supplier_contact.md`): grading the first segment alone (a median
+#: 43 days) understated the hazard about eightfold against 12 months; `holdout_observations` and
+#: its test read 12.
+UPLIFT_WINDOW_MONTHS = 12
+
+#: The only fields of a twin run's default-tariff rows `UpliftEvidence` reads. Each is the company's: its
+#: own send and coin, the loss it was notified of, and its own records at the send. A twin row also
+#: carries `sim_*` fields; they never reach the evidence.
+_EVIDENCE_FIELDS = ("customer_id", "event_date", "event_type", "contact_arm",
+                    "company_payment_behaviour", "company_trailing_bill_gbp",
+                    "company_tenure_years")
+
+#: The company's own at-risk partition (`PaymentBehaviourAnalytics.is_at_risk`), not a new cut.
+_AT_RISK = (BehaviourScore.POOR.value, BehaviourScore.CRITICAL.value)
+
+
+def contact_features(own_records, as_of: str, payment_behaviour: str | None) -> dict:
+    """What the company knows of one account at a send, off its own bills and collections record.
+
+    `own_records` are the account's settlement rows (every supply point). Only rows settled before
+    `as_of` are read. The bill is what was billed over the trailing twelve months, None with nothing
+    billed. Tenure runs from the first bill.
+    """
+    start = date.fromisoformat(as_of)
+    window_open = (start.replace(year=start.year - 1) if (start.month, start.day) != (2, 29)
+                   else date(start.year - 1, 2, 28))
+    first, bill, billed = None, 0.0, False
+    for r in own_records:
+        settled = r.get("settlement_date")
+        if not settled:
+            continue
+        d = date.fromisoformat(settled)
+        if d >= start:
+            continue
+        first = d if first is None or d < first else first
+        if d >= window_open:
+            bill += float(r.get("revenue_gbp") or 0.0)
+            billed = True
+    return {
+        "company_payment_behaviour": payment_behaviour,
+        "company_trailing_bill_gbp": round(bill, 2) if billed and bill > 0 else None,
+        "company_tenure_years": round((start - first).days / 365.25, 3) if first else None,
+    }
+
+
+def _payment_band(behaviour: str | None) -> str:
+    if behaviour is None:
+        return "no payment record"
+    return "at risk" if behaviour in _AT_RISK else "pays"
+
+
+def _side(value, cut) -> str:
+    if value is None:
+        return "none"
+    return "upper" if cut is not None and value >= cut else "lower"
+
+
+class UpliftEvidence:
+    """The letter's effect on staying, read off a twin run's holdout, at a date and a cell.
+
+    `decide` sends unless the evidence the company could see by `as_of` says the letter LOWERS the
+    stay share where this account sits. It reads the most specific level with both arms present:
+    the cell (payment band, bill and tenure each split at the visible evidence's median), then the
+    payment band, then the whole twin. With neither arm visible it sends, so it is the flat rule
+    wherever it knows nothing. It acts on the point estimate; B8's interval (`estimate_offer_effect`) is
+    not asked, and a reader should expect almost every choice at a 400-account twin to be one the B8 interval
+    calls undecided (§7.5c).
+    """
+
+    def __init__(self, svt_decisions, window_months: int = UPLIFT_WINDOW_MONTHS):
+        rows = [{k: r.get(k) for k in _EVIDENCE_FIELDS} for r in svt_decisions]
+        self.accounts = [
+            {"end": a["window_end"], "arm": a["arm"], "stayed": a["stayed"],
+             "features": {k: a["first_row"].get(k) for k in _EVIDENCE_FIELDS[4:]}}
+            for a in holdout_accounts(rows, window_months)
+        ]
+
+    def decide(self, features: dict, as_of: str) -> dict:
+        until = date.fromisoformat(as_of)
+        visible = [a for a in self.accounts if a["end"] <= until]
+        cuts = {}
+        for k in ("company_trailing_bill_gbp", "company_tenure_years"):
+            seen = [a["features"][k] for a in visible if a["features"][k] is not None]
+            cuts[k] = median(seen) if seen else None
+
+        def cell(f):
+            return (_payment_band(f["company_payment_behaviour"]),
+                    _side(f["company_trailing_bill_gbp"], cuts["company_trailing_bill_gbp"]),
+                    _side(f["company_tenure_years"], cuts["company_tenure_years"]))
+
+        mine = cell(features)
+        for level, key in (("cell", lambda c: c), ("payment band", lambda c: c[0]),
+                           ("whole twin", lambda c: None)):
+            sel = [a for a in visible if key(cell(a["features"])) == key(mine)]
+            t = [a["stayed"] for a in sel if a["arm"] == "treated"]
+            h = [a["stayed"] for a in sel if a["arm"] == "holdout"]
+            if t and h:
+                uplift = sum(t) / len(t) - sum(h) / len(h)
+                return {"send": uplift >= 0.0, "level": level, "uplift": round(uplift, 6),
+                        "treated": len(t), "held_out": len(h)}
+        return {"send": True, "level": "no evidence by this date", "uplift": None,
+                "treated": 0, "held_out": 0}
