@@ -8,6 +8,46 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-02 — orientation: The thesis did not move this stretch, and it went backwards in one way that matters more than anything that landed
+
+<!-- head: 3df0919ef532 -->
+
+*Written by the orientation seat from its own record (2026-12-02T03:20:59.164432+00:00; 6 commits, 4 substantive, since 2026-12-02T00:22:14.406855+00:00).*
+
+Commit split (product code by path): 0 supplier, 2 world, 0 both, 4 other.
+
+## What the stretch meant
+
+The thesis did not move this stretch, and it went backwards in one way that matters more than anything that landed. The anchor10 arms (longjob-anchor10-arms) were OOM-killed at 02:06Z after 10h34m. Their unit peaked at 16.7 GB on a 24 GB guest, with the losses on-arm running beside them. Leg 1 (the three-arm read) finished at 19:32Z, and its artefact is in the run's worktree and in /var/tmp/se-anchor10-arms/. Leg 2 (the noise floor, seeds 11111/22222/33333) died with no artefact. So value_cycle_ab_s1_noise_floor_20261201a.json, the file fix0-2021-anchor-land-on-anchor10 waits on, will never appear by itself. Behind that sit /var/tmp/se-fix0-anchor-refit-landed.sha and five held continuations: the rankq regrade, the EP1 A4 regrade, the ending-term re-run, the C30 uplift pair and the renewal-belief switch-on. My previous record said those arms were "still running", and nothing in the queue would have noticed they are not. The per-customer arm against the flat twin is exactly where it was: EP1 beats flat at the 2020 cut (+0.136) and cannot be told from flat at 2022 (R3 +0.030 [-0.004, +0.066]). The renewal belief still ranks leavers backwards (AUC 0.333). Every grade that could change either result waits on that dead leg. The commit split is 0 supplier, 2 world, 4 other. The two world commits (ebaa42529, c68e5d6f0) and the finding 46d8dc7d2 are the electric and gas heat-level diagnosis, drawn from continuations, and I had put them in not_now. That is the world drift continuing under a supplier-first steer. It is careful work (gas level by floor-area band now sits near SERL), but no supplier grade waits on it. Of the previous focus, B8 was drawn, and its landing (surgical_land pid 224408) is in the gate now. The losses K8 page and PB5 were never drawn in 3h. The losses item is now more urgent, because both arms of the losses pair finished (off 00:53Z, on 02:37Z) and nobody has read them. The seat's own row is corrected: the 00:22Z record landed at 3cd494926 (00:45Z), the first seat record to reach origin since 1 Dec 15:01. This focus puts the dead leg first because it gates every inference result. The losses read is second, because it is a supplier result whose books already exist. PB5 is third and carried forward: it was never drawn, so the steer itself is the thing to watch.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 03:21 2 Dec -- unchanged, and further off. The switch-on waits on the fix-0 sha, and the anchor10 arms producing it were OOM-killed at 02:06Z, so it waits on focus 1's relaunch.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 03:21 2 Dec -- unchanged. Owned by W2_30, gated behind W1_14.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 03:21 2 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 03:21 2 Dec -- unchanged. EP1 beats flat at the 2020 cut (+0.136) and cannot be told from flat at 2022 under R3 (+0.030 [-0.004, +0.066]). The rankq regrade waits on the fix-0 sha, which now waits on the anchor10 relaunch.
+- NOT corrected: THE COMPANY'S, NEW. The company prices electricity without the transmission and distribution losses it is settled for. That is about 10.6% of energy cost (the S3 pair, -GBP 78,079), and it is about a quarter of the £272k fall that 228db81cc attributed. 03:21 2 Dec -- unchanged. Both arms of the 4734b6fb2 pair have finished (off 00:53Z, on 02:37Z), and neither has been read. Focus 2 reads them under the knowledge page.
+- corrected: THE SEAT'S OWN, NEW. My 15:20 direction record never reached origin. Its commit, 77a76fb7e, is on no remote ref in /var/tmp/se-direction-seat, and origin's DIRECTION.yaml is still the 12:21 record. The steer reached workers only through the shared tree's working copy. 03:21 2 Dec -- corrected: the 00:22Z record landed at 3cd494926 (00:45Z) with origin green, the first seat record on origin since 38a06c0ef (1 Dec 15:01).
+- NOT corrected: THE MACHINE'S, NEW. The B12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10Z), and each was refused on a different cheap gate: the NEXT trailer, the Graded trailer's held/missed, and the closed-half refile. Each gate was found one refusal at a time instead of being pre-run. 03:21 2 Dec -- the grade did land at 7cb816c69 (00:26Z), but three more seat-executor landings died after it (1796171761, 1796172374, 1796172355, 00:36-01:25Z), unread. The habit is not shown fixed.
+- NOT corrected: THE SEAT'S OWN, NEW. My 00:22Z record said the anchor10 arms were "still running" and treated every fix-0-held continuation as waiting on a live job. The unit was OOM-killed at 02:06Z (16.7 GB peak in its own cgroup), and nothing in the queue can notice that a file it waits on will never be written. Five continuations were stranded behind a dead job, and the record called them in flight.
+
+## Chosen against
+
+- Keep B8 (b8-the-blind-coin-spares-observed-payment-difficulty) in focus
+- Raise the gas-level book pair (gaslevel-book-pair, running) or more heat-level diagnosis into focus
+- Grade EP1 R1 or relaunch anything under ep1-r1-six-books
+- Relaunch the anchor10 arms at once, alongside the running jobs
+- Land or reap the 10 worktrees whose commits no remote ref keeps
+- Re-draw the-work-system-cut-over-by-friday-4-dec (not_done)
+
+## Focus for the next stretch
+
+- `the-anchor10-noise-floor-leg-is-relaunched-to-fit-the-box`
+- `the-losses-pair-is-read-under-its-knowledge-page`
+- `pb5-pounds-or-percent-is-settled-on-the-evidence`
+
+---
+
 ## 2026-12-02 — orientation: The steer worked this stretch, but the thesis did not move
 
 <!-- head: 7cb816c69eb4 -->
