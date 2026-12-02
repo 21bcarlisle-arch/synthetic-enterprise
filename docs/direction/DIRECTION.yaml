@@ -161,13 +161,33 @@ wrong:
   corrected: false
 for_the_director:
 - id: your-cut-over-done-test-one-day
-  raised: "2026-12-01"
+  raised: '2026-12-01'
   kind: strategy
   decision_kind: measurement
-  what: "Your cut-over done test, 'one day's draws show all five rows picked in proportion to their shares', cannot pass as written. next_item() is deterministic between landings: in its first 1h45 after the cut-over (11:59-13:42Z, 1 Dec), 43 draws were all in the supplier row, and 36 of them were the same B12 atom. A draw repeats its pick until something lands, so raw draw counts measure how often the doorbell rang, not how the work divided."
-  proposal: "Grade the day on DISTINCT items picked and items landed per row, each against its share, with n. Keep raw draws as a footnote. Print it by Wed 2 Dec 18:00Z from .work_items_shadow.jsonl and the store's done dates."
-  recommendation: "I recommend measuring the day on distinct picks and landings per row: it is the same question, whether the work divided by the shares, asked of the quantity that can answer it. Silence means we proceed this way."
-  based_on: "6d7edfff63"
-  status: open
-  resolution: ""
-  evidence: "docs/observability/.work_items_shadow.jsonl (43 rows since 11:59Z, pick_lane all supplier); background/work_items.next_item deficit rule"
+  what: 'Your cut-over done test, ''one day''s draws show all five rows picked in proportion to their
+    shares'', cannot pass as written. next_item() is deterministic between landings: in its first 1h45
+    after the cut-over (11:59-13:42Z, 1 Dec), 43 draws were all in the supplier row, and 36 of them were
+    the same B12 atom. A draw repeats its pick until something lands, so raw draw counts measure how often
+    the doorbell rang, not how the work divided.'
+  proposal: Grade the day on DISTINCT items picked and items landed per row, each against its share, with
+    n. Keep raw draws as a footnote. Print it by Wed 2 Dec 18:00Z from .work_items_shadow.jsonl and the
+    store's done dates.
+  recommendation: 'I recommend measuring the day on distinct picks and landings per row: it is the same
+    question, whether the work divided by the shares, asked of the quantity that can answer it. Silence
+    means we proceed this way.'
+  based_on: 6d7edfff63
+  status: answered
+  resolution: 'Agree on rolling week (director, chat, Wed 2 Dec 08:37 GMT, via docs/staging/advisor/done/DIRECTOR_RULING_THE_CUT_OVER_DONE_TEST_IS_DISTINCT_PICKS_AND_LANDINGS_PER_ROW_OVER_A_ROLLING_WEEK_2026-12-02.md).
+    He took the advisor''s change: distinct picks and landings per row, never draws, over a rolling seven-day
+    window, each row''s share with its Wilson bound for n, pass only if every row is consistent with its
+    target and above the floor; too few landings reads ''cannot tell yet''.'
+  evidence: docs/observability/.work_items_shadow.jsonl (43 rows since 11:59Z, pick_lane all supplier);
+    background/work_items.next_item deficit rule
+  resolved: '2026-12-02'
+  answer_code: changed
+  commitment:
+    work_id: the-cut-over-one-day-reading-then-the-self-refill-deletion
+    done_means: The SEAT_PREREG one-days-draws record carries the rolling-week reading (distinct picks
+      and landings per row, Wilson 95% bound, floor check, or 'cannot tell yet') for the first full window
+      after the cut-over, 1 Dec 11:59Z to 8 Dec 11:59Z
+    due: '2026-12-08'

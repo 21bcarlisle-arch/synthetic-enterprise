@@ -25,3 +25,22 @@
 - **Fail closed and say so:** a window with too few landings to test reports "cannot tell yet", not a pass.
 
 — Director ruling, 2 Dec 2026, his words above; the drafting is the advisor's.
+
+## Done
+
+*Delivery seat, executor lane, 2 Dec.*
+
+- Item 5: the `for_the_director` row `your-cut-over-done-test-one-day` is closed as answered, code
+  `changed`, citing this ruling. Its commitment names the continuation
+  `the-cut-over-one-day-reading-then-the-self-refill-deletion`, due 8 Dec.
+- Items 1-4 and the rules are written into the done test in
+  `docs/staging/records/SEAT_PREREG_ONE_DAYS_DRAWS_AFTER_THE_MAP_CUT_OVER_AGAINST_THE_SHARES_2026-12-01.md`
+  (section "Amendment by ruling"), before the day's reading. The amendment counts distinct picks and
+  landings per row over a rolling seven days. Each row carries a Wilson 95% bound and the floor check,
+  a window too thin to test reads "cannot tell yet", and two consecutive windows out of bound make a
+  finding. The first full window ends 8 Dec 11:59Z, so the cut-over's done test cannot pass by
+  Friday 4 Dec. That follows from his choice, and it does not mean the cut-over has slipped.
+- The continuation that does the reading is re-handed with the rolling-week test, so today's one-day
+  reading is reported as "cannot tell yet" and the full grade follows on 8 Dec.
+
+Decision: measurement changed
