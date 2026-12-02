@@ -41,6 +41,7 @@ from datetime import date, timedelta
 
 from sim.hedging import settle_hedged_period
 from sim.risk_engine import compute_net_margin
+from sim.settlement_clock import local_slot, periods_on
 from simulation.fabric_physics import OFF_PEAK_WINDOW_PERIODS
 from simulation.policy_costs import (
     get_ccl_per_mwh,
@@ -107,11 +108,12 @@ def _settled_volumes(start, end, consumption_shape, settled_shape, price_lookup)
     while d < end:
         ds = d.isoformat()
         own, prof = consumption_shape(ds), settled_shape(ds)
-        for period in range(1, 49):
+        for period in range(1, periods_on(ds) + 1):
             if (ds, period) in price_lookup:
-                own_total += own[period - 1]
-                prof_total += prof[period - 1]
-                profile[(ds, period)] = prof[period - 1]
+                slot = local_slot(ds, period)
+                own_total += own[slot]
+                prof_total += prof[slot]
+                profile[(ds, period)] = prof[slot]
         d += timedelta(days=1)
     if prof_total <= 0:
         return None
@@ -137,7 +139,8 @@ def run_hedged_term(
 ) -> list[dict]:
     """Settle one customer's one contract term, hedge-aware, for every
     calendar date in [term_start_date, term_end_date) and every settlement
-    period (1-48) with a matching real price record.
+    period of that day (46, 48 or 50: `sim.settlement_clock`) with a matching real price
+    record, each paired with the local-clock half hour of demand it falls in.
 
     term_start_date/term_end_date bound exactly the active-contract window
     for THIS term (the caller — simulation/run_phase1d.py — is responsible
@@ -186,7 +189,7 @@ def run_hedged_term(
       fit_levy_gbp = Feed-in Tariff levelisation levy (Phase 31a) — applies to all
         segments (no domestic exemption); rising trend £4.1–8.5/MWh 2016–2024
       network_cost_gbp = resi: the cap's per-kWh network allowance on volume plus its
-        nil-consumption share per supply point per day / 48 (W3_3); SME: DUoS + TNUoS on
+        nil-consumption share per supply point per day / the day's periods (W3_3); SME: DUoS + TNUoS on
         volume; I&C: DUoS only (Triad TNUoS tracked separately in triad.py)
       network_fixed_gbp = the per-day part of network_cost_gbp (0.0 outside resi), itemised so the
         company can net the standing charge against the cost it recovers (B12)
@@ -218,19 +221,19 @@ def run_hedged_term(
         date_str = current_date.isoformat()
         shape = consumption_shape(date_str)
 
-        for period in range(1, 49):
+        for period in range(1, periods_on(date_str) + 1):
             spot_price = price_lookup.get((date_str, period))
             if spot_price is None:
                 continue
 
-            consumption_kwh = shape[period - 1]
+            consumption_kwh = shape[local_slot(date_str, period)]
             if tou_rates is not None:
                 peak_rate, offpeak_rate = tou_rates
                 if economy_7:
-                    tou_band = "night" if _NIGHT_FIRST <= period - 1 < _NIGHT_END else "day"
+                    tou_band = "night" if _NIGHT_FIRST <= local_slot(date_str, period) < _NIGHT_END else "day"
                     period_rate = offpeak_rate if tou_band == "night" else peak_rate
                 else:
-                    tou_band = "peak" if is_peak_period(date_str, period) else "offpeak"
+                    tou_band = "peak" if is_peak_period(date_str, local_slot(date_str, period) + 1) else "offpeak"
                     period_rate = peak_rate if tou_band == "peak" else offpeak_rate
             else:
                 period_rate = fixed_tariff_rate_gbp_per_mwh
@@ -275,10 +278,10 @@ def run_hedged_term(
             # nil-consumption share per day, prorated like the standing charge that recovers it
             # (W3_3). I&C: DUoS only (Triad TNUoS is an annual lump, tracked in triad.py).
             network_unit = get_electricity_network_cost_per_mwh(date_str, segment) * consumption_mwh
-            network_cost = network_unit + get_electricity_network_fixed_per_day(date_str, segment) / 48.0
-            # Phase 62: standing charge -- fixed daily charge prorated across 48 periods.
+            network_cost = network_unit + get_electricity_network_fixed_per_day(date_str, segment) / periods_on(date_str)
+            # Phase 62: standing charge -- fixed daily charge prorated across the day's 46, 48 or 50 periods.
             # Only resi/SME; I&C uses capacity-based tariffs via BSC settlement (SC=0).
-            sc_per_period = get_electricity_standing_charge_per_day(date_str, segment) / 48.0
+            sc_per_period = get_electricity_standing_charge_per_day(date_str, segment) / periods_on(date_str)
 
             # Phase 40a: for pass-through tariffs, revenue includes actual policy + network
             # costs (passed through to customer). These cancel out in net_margin so the
@@ -433,12 +436,12 @@ def run_deemed_term(
         date_str = current_date.isoformat()
         shape = consumption_shape(date_str)
 
-        for period in range(1, 49):
+        for period in range(1, periods_on(date_str) + 1):
             spot_price = price_lookup.get((date_str, period))
             if spot_price is None:
                 continue
 
-            consumption_kwh = shape[period - 1]
+            consumption_kwh = shape[local_slot(date_str, period)]
             consumption_mwh = consumption_kwh / 1000.0
 
             uncapped_rate_gbp_per_mwh = spot_price * (1.0 + deemed_premium)
@@ -487,7 +490,7 @@ def run_deemed_term(
             # W3_3: the fixed network share is a cost per supply point per day whatever the
             # tariff. NOTE this writer books no standing-charge revenue (finding filed 2026-11-09).
             network_unit = get_electricity_network_cost_per_mwh(date_str, segment) * consumption_mwh
-            network_cost = network_unit + get_electricity_network_fixed_per_day(date_str, segment) / 48.0
+            network_cost = network_unit + get_electricity_network_fixed_per_day(date_str, segment) / periods_on(date_str)
             policy_total = ro_levy + cfd_levy + ccl + cm_levy + fit_levy + mutualization_levy
 
             records.append({
@@ -614,12 +617,12 @@ def run_flex_term(
         shape = consumption_shape(date_str)
         ref_price = _ref_price(date_str)
 
-        for period in range(1, 49):
+        for period in range(1, periods_on(date_str) + 1):
             spot_price = price_lookup.get((date_str, period))
             if spot_price is None:
                 continue
 
-            consumption_kwh = shape[period - 1]
+            consumption_kwh = shape[local_slot(date_str, period)]
             consumption_mwh = consumption_kwh / 1000.0
 
             ro_levy = get_ro_cost_per_mwh(date_str) * consumption_mwh
@@ -632,7 +635,7 @@ def run_flex_term(
             # W3_3: the fixed network share is a cost per supply point per day whatever the
             # tariff. NOTE this writer books no standing-charge revenue (finding filed 2026-11-09).
             network_unit = get_electricity_network_cost_per_mwh(date_str, segment) * consumption_mwh
-            network_cost = network_unit + get_electricity_network_fixed_per_day(date_str, segment) / 48.0
+            network_cost = network_unit + get_electricity_network_fixed_per_day(date_str, segment) / periods_on(date_str)
             policy_total = ro_levy + cfd_levy + ccl + cm_levy + fit_levy + mutualization_levy
 
             # Phase 61: policy and network are passed through to customer (same as pass-through

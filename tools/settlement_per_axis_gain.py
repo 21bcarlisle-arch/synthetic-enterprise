@@ -175,6 +175,27 @@ FILED_RECORDS = (
             "ratio": 0.9373,
         },
     },
+    {
+        "filed": "2026-12-02",
+        "base": "origin/main 7627bbdb28 (world cdba75ebb9197b33, homes 6bbaf9bc65f762aa); the home stock moved by 26 Nov and nothing re-filed",
+        "source": "SEAT_RESULT_THE_SETTLEMENT_SELECTION_RE_FILED_ON_THE_26_NOV_HOME_STOCK_2026-12-02.md",
+        "world": {
+            "level_digest": "cdba75ebb9197b33",
+            "home_digest": "6bbaf9bc65f762aa",
+        },
+        #: Measured, not predicted, seed 42. 375 candidates against about 62 on the October worlds.
+        #: The worst-axis ratio is back above parity (1.72): the chooser's worst axis is
+        #: customer-years, and the cull's is infiltration.
+        "scalars": {
+            "cull_settled": 269,
+            "cull_cy": 4995.2,
+            "chosen_settled": 248,
+            "chosen_cy": 4996.1,
+            "worst_ks_cull": 0.03649,
+            "worst_ks_chosen": 0.02117,
+            "ratio": 1.7237,
+        },
+    },
 )
 
 

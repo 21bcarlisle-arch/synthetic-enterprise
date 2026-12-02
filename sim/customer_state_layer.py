@@ -136,6 +136,7 @@ from pathlib import Path
 from typing import Optional
 
 from sim.risk_engine import compute_net_margin
+from sim.settlement_clock import periods_on
 from simulation.arrival_route import (
     ARRIVAL_DEFAULT_TARIFF_TYPE,
     home_move_rate_per_household_year,
@@ -560,7 +561,7 @@ def as_void_row(rec: dict, commodity: str, segment: str = "resi") -> None:
         rec["gas_standing_charge_gbp"] = round(charge, 8)
     else:
         # One half-hour's share, as `hedged_settlement.run_hedged_term` prorates it.
-        charge = get_electricity_standing_charge_per_day(day, segment) / 48.0
+        charge = get_electricity_standing_charge_per_day(day, segment) / periods_on(day)
         rec["standing_charge_gbp"] = charge
     rec["revenue_gbp"] = charge
     rec["margin_gbp"] = charge

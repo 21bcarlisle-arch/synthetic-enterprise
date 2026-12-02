@@ -57,3 +57,31 @@ Probable failure mode: **a test that only exercises the paths already known to b
 Proportionality: correctness, class-level. Knowledge first, then implement.
 
 — Director steer, 2 Dec 2026, his words above; the reading and drafting are the advisor's.
+
+## Done
+
+Actioned 2 Dec 2026 by the delivery seat, in an isolated worktree. No MCP was built.
+
+1. **The convention is declared once** in `docs/market_research/gb_time_convention_and_clock_change_days_2026-12-02.md`.
+   It covers the local settlement day, the 46/48/50 periods, the period-to-UTC map, the local-clock
+   demand slots, MW against MWh, daily charges and revisions. The theory rung of the knowledge page
+   (smart meters and half-hourly settlement) now publishes a paragraph on it. NESO's field definitions are quoted
+   there. The BSC glossary could not be fetched (404); that is GAP T1, along with stream vintages
+   (T2) and 10 ordinary days short of 48 in the cached SSP record (T3).
+2. **The inventory** is section 3 of that page. It lists 17 paths, says whether each follows the
+   convention by reference or by its own code, and marks which ones the control reaches.
+3. **The class control** is `tests/simulation/test_clock_change_days_are_settled_as_a_class.py`.
+   It runs 2019 and 2022 spring and autumn days, plus an ordinary day, through every reader and
+   settlement writer. It is mutation-proven: it fails on the pre-fix writers, and it fails when
+   one period is dropped on a short day.
+4. **The disagreement it found has been fixed.** Settlement read 48 periods every day, so the
+   autumn day lost its last hour and both days paired demand with the wrong hour. See
+   `docs/staging/SEAT_FINDING_SETTLEMENT_READ_48_PERIODS_ON_EVERY_DAY_INCLUDING_THE_CLOCK_CHANGE_DAYS_2026-12-02.md`.
+   The predicted size is under 0.1% of any annual figure. No book has been re-run yet.
+5. **One shared helper:** `sim/settlement_clock.py`. The three remaining off-convention paths are
+   handed on, not swept: reporting's peak labels, the dead `period_start_time` copies, and the
+   legacy publisher.
+
+The reading-log row is appended and its feed regenerated.
+
+Decision: fidelity yes

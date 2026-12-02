@@ -18,6 +18,8 @@ correction round.
 
 from datetime import date, timedelta
 
+from sim.settlement_clock import local_slot, periods_on
+
 CONTRACT_LENGTH_DAYS = 365
 
 
@@ -29,21 +31,23 @@ def run_settlement(
     system_price_records: list[dict],
 ) -> list[dict]:
     """Run settlement for every customer, for every calendar date in
-    [start_date, end_date] inclusive, for every settlement period (1-48) —
+    [start_date, end_date] inclusive, for every settlement period (46, 48 or 50) —
     but only for (customer, date) combinations where the customer is on an
     active 1-year fixed contract on that date: acquisition_date <= date <
     acquisition_date + 365 days.
 
     Each customer is a dict {"customer_id", "acquisition_date"
     ('YYYY-MM-DD'), "unit_rate_gbp_per_mwh"}. consumption_shape(date_str)
-    returns 48 kWh floats indexed 0..47 for settlement periods 1..48.
+    returns 48 kWh floats indexed 0..47 by LOCAL-clock half hour; each settlement period
+    reads the slot it falls in (`sim.settlement_clock.local_slot`), so on a clock-change
+    day the skipped hour is not read and the repeated hour is read twice.
     system_price_records supplies the real System Sell Price (£/MWh) used
     as the wholesale cost reference, looked up by exact (settlementDate,
     settlementPeriod) match — periods with no matching price record are
     skipped, not guessed.
 
     Returns a flat list of records (customer, then chronological date, then
-    settlement period 1..48), each:
+    settlement period), each:
       {customer_id, settlement_date, settlement_period, consumption_kwh,
        unit_rate_gbp_per_mwh, revenue_gbp, wholesale_cost_gbp, margin_gbp}
     where (converting kWh to MWh by /1000):
@@ -71,12 +75,12 @@ def run_settlement(
                 date_str = current_date.isoformat()
                 shape = consumption_shape(date_str)
 
-                for period in range(1, 49):
+                for period in range(1, periods_on(date_str) + 1):
                     price = price_lookup.get((date_str, period))
                     if price is None:
                         continue
 
-                    consumption_kwh = shape[period - 1]
+                    consumption_kwh = shape[local_slot(date_str, period)]
                     revenue_gbp = (consumption_kwh / 1000) * unit_rate
                     wholesale_cost_gbp = (consumption_kwh / 1000) * price
 

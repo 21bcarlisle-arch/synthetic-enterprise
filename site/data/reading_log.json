@@ -939,11 +939,25 @@
     "label": "Learning",
     "anchor": "c-build.learning"
    }
+  },
+  {
+   "read": "2 Dec",
+   "source": "Gabriel Ziembicki, Polish power-market data model served over MCP (PSE, ENTSO-E; independent, \"No guarantee of accuracy\"); shared by the director",
+   "claim": "A market data model is only usable when it documents its columns, units and time conventions",
+   "evidence": "One person's server, unaffiliated",
+   "verdict": "ADAPT (time convention)",
+   "done": "No MCP for us: the wall, the data is already local, and an unvetted intermediary adds risk and no knowledge. Took the time conventions: GB's is declared once (`docs/market_research/gb_time_convention_and_clock_change_days_2026-12-02.md`), and the clock-change days are now checked as a class. That found settlement reading 48 periods every day",
+   "concept": "Testing and controls",
+   "placed": {
+    "kind": "step",
+    "label": "Testing and controls",
+    "anchor": "s-build-Testing-and-controls"
+   }
   }
  ],
  "placed": {
   "concept": 19,
-  "step": 33,
+  "step": 34,
   "unplaced": 6,
   "none": 9
  },
