@@ -45,3 +45,15 @@ rule is.
 Recommendation: route 2 for now. The tool's own docstring says the honest comparison is REALISED
 (two full runs, one per arm), and until that exists the ledger has nothing to say about inference
 here. Route 1 belongs to whoever builds that two-run comparison.
+
+## Disposition, 2026-12-02: route 2, keyed to the property rather than a list
+
+Drawn a fourth time (re-run at dadc28dad6: gap 1.020, company 0.2772 against no-skill 0.2718, the
+same reading as 9ccb615e6c, so nothing moved). `gap_ledger_reconciler` now reports a family tool
+whose write is gated on `coupling_is_declared(` while the map couples none of its write-site atoms
+as `gated_on_undeclared_pair`. That status is drift, so it stays visible, but it is not
+refreshable, so RUNG 4b stops offering a command the tool will refuse. It is not an exemption
+list, because an "undeclared pair" rule alone would have muted five legitimate tools (couple_clv,
+cohort, contact, pb3, supply_start all land rows for pairs the map does not couple). It reverts to
+`never_landed` the moment the map declares B10's twin. Route 1 still belongs to whoever builds the
+REALISED two-run comparison.

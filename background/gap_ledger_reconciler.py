@@ -68,6 +68,15 @@ _WRITE_MARKER = re.compile(r"write_gap_entry\s*\(|write_fabric_gap_entries\s*\(|
 
 CURRENT = "current"
 
+# A family tool whose write is GATED on the map declaring its pair (`coupling_is_declared(`), at a
+# time the map does not. `never_landed` would hand the rung `--write-ledger`, and the run measures
+# and then refuses -- drawn four times on 2026-12-01/02 for tools/couple_value_based_pricing.py,
+# whose twin B4 is not a C-atom, so `coupled_triad.build_coupling` can never declare it. Drift,
+# not refreshable. Keyed to the tool's own guard and the map's state, so it reverts to
+# `never_landed` the moment the map couples the pair.
+GATED_UNDECLARED = "gated_on_undeclared_pair"
+_GATED_ON_DECLARED_PAIR = re.compile(r"coupling_is_declared\s*\(")
+
 # A writer whose write site names its atom in a form the resolver cannot read. NOT refreshable
 # and given no command: the repair is to bind the id, not to re-run anything. See the attribution
 # block below.
@@ -682,6 +691,14 @@ def reconcile(ledger=None, writers=None, declared=None, family=None, since_fn=No
                             "detail": "coupled pair declared in the map with no ledger row"})
     for path in family:
         if not any(path in r["producers"] for r in results):
+            if (_GATED_ON_DECLARED_PAIR.search(writers.get(path, "") or "")
+                    and not ((attribution.get(path) or set()) & declared)):
+                results.append({"item": path, "kind": "tool", "producers": [path],
+                                "status": GATED_UNDECLARED,
+                                "detail": "family gap tool that refuses its own write until the "
+                                          "map couples its pair, and the map does not -- a re-run "
+                                          "measures and prints 'ledger NOT written'"})
+                continue
             results.append({"item": path, "kind": "tool", "producers": [path],
                             "status": "never_landed",
                             "detail": "family gap tool whose output appears in no ledger row"})

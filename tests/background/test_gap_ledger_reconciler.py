@@ -144,6 +144,27 @@ def test_a_family_tool_whose_output_appears_in_no_row_is_NEVER_LANDED():
     assert _status(results, "tools/couple_orphan.py") == "never_landed"
 
 
+def test_a_tool_GATED_on_an_undeclared_pair_is_not_handed_a_rerun_that_it_will_refuse():
+    """Defect: the rung handed `couple_value_based_pricing --write-ledger` four times, and each run
+    printed 'ledger NOT written' because the map does not couple B10. Both branches are asserted
+    over one partition: the same gated tool is refreshable once its pair is declared."""
+    gated = "tools/couple_gated.py"
+    src = _writer_source() + "if coupling_is_declared():\n    pass\n"
+    undeclared = glr.reconcile(ledger={}, writers={gated: src}, declared=set(),
+                               family=[gated], since_fn=lambda sha, paths: 0)
+    declared = glr.reconcile(ledger={}, writers={gated: src}, declared={_ATOM},
+                             family=[gated], since_fn=lambda sha, paths: 0)
+    ungated = glr.reconcile(ledger={}, writers={gated: _writer_source()}, declared=set(),
+                            family=[gated], since_fn=lambda sha, paths: 0)
+    assert _status(undeclared, gated) == glr.GATED_UNDECLARED
+    assert _status(declared, gated) == "never_landed"
+    assert _status(ungated, gated) == "never_landed"
+    assert [r["item"] for r in glr.drift(undeclared)] == [gated]      # still visible
+    writers = {gated: src + "if __name__ == '__main__':\n    pass\n"}
+    assert glr.refresh_work(undeclared, writers=writers, ledger={}) == []
+    assert [w["item"] for w in glr.refresh_work(declared, writers=writers, ledger={})] == [gated]
+
+
 def test_a_family_tool_that_DID_land_a_row_is_not_reported_as_never_landed():
     results = glr.reconcile(ledger={_ATOM: _row()}, writers=_writers(), declared=set(),
                             family=[_WRITER], since_fn=lambda sha, paths: 0)
@@ -179,7 +200,8 @@ def test_every_live_ledger_row_gets_a_verdict_from_the_known_set():
     """The reconcile must be total over the ledger it actually has: a row it cannot classify is a
     row it would silently drop."""
     known = {glr.CURRENT, "stale", "unattributable", "no_producer", "never_measured",
-             "never_landed", glr.SUPPORT_CHANGED, glr.SUPPORT_UNGRADEABLE}
+             "never_landed", glr.SUPPORT_CHANGED, glr.SUPPORT_UNGRADEABLE,
+             glr.GATED_UNDECLARED}
     # The REAL ledger, explicitly. This directory's conftest pins `glr.LEDGER_PATH` at an absent
     # file to keep the rest-ladder tests off live disk, so a bare `reconcile()` here graded an
     # empty dict and this test asserted nothing about any real row (it read as green throughout).
