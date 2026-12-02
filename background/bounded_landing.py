@@ -15,14 +15,17 @@ THE ROUTE. `tools/surgical_land.main` calls `hand_off` before it gates anything.
 turn (`SE_SEAT_EXECUTOR` unset) it returns None and nothing changes. Inside one, it re-runs the same
 argv in a transient `longjob-land-*` unit through `background/launch_long_job` (the one launcher:
 `systemd_run_argv`, `verify_detached`, and a liveness record that `holds` the worktree, so the next
-turn's salvage-and-reset leaves it alone -- see `seat_executor.worktree_is_live`), then FOLLOWS the
-unit and returns its exit status. The turn sees the landing's output exactly as before; if the turn
-is killed while following, the landing carries on. When the landing succeeds and the executor named
+turn's salvage-and-reset leaves it alone -- see `seat_executor.worktree_is_live`). Once the unit is
+verified running it RETURNS AT ONCE with `DETACHED_RC` and a line telling the turn to end; it used
+to follow the unit to its exit, and that wait was most of every timed-out turn (see `hand_off`).
+The executor reads the in-flight record as LANDING IN FLIGHT and settles the claim when the unit
+exits (`seat_executor.settle_landing_in_flight`). When the landing succeeds and the executor named
 the claim (`SE_WORK_ID`), the unit also promotes it, because a landed commit that never reaches
 origin is lost at the next turn's reset just as surely as a killed one. A promotion that loses the
 race to a moved origin is re-landed and promoted again inside the same unit (`promote_until_landed`),
-so one landing is one register row whose exit says whether its content reached origin. When the
-turn set `SE_LANDED_SIGNAL`, the unit then writes the landed sha to that file, so a continuation held
+so one landing is one register row whose exit says whether its content reached origin. The unit then
+writes the landed sha to the turn's `SE_LANDED_SIGNAL`, or to `default_signal(work_id)` when it set
+none, so a continuation held
 on this landing is released even when the turn that armed it has already ended.
 
 IF THE HAND-OFF CANNOT BE MADE (no systemd, a refusal), the landing runs in place only when the turn
@@ -116,7 +119,60 @@ def unit_environment(env, cwd: str, unit: str) -> dict:
         unit_env[WORK_ID_ENV] = env[WORK_ID_ENV]
     if env.get(LANDED_SIGNAL_ENV):
         unit_env[LANDED_SIGNAL_ENV] = str(Path(cwd, env[LANDED_SIGNAL_ENV]))
+    elif env.get(WORK_ID_ENV):
+        # A DETACHED LANDING ALWAYS HAS A SIGNAL: the turn ends before it lands, so the file is
+        # the only thing a continuation can be held on (`default_signal`).
+        unit_env[LANDED_SIGNAL_ENV] = default_signal(env[WORK_ID_ENV])
     return unit_env
+
+
+def default_signal(work_id: str) -> str:
+    """The landed-signal file of a detached landing whose turn set none."""
+    safe = "".join(c if c.isalnum() or c in "-_." else "-" for c in work_id)[:120]
+    return f"/var/tmp/se-landed-{safe}.sha"
+
+
+#: Where `hand_off` leaves the record of a landing it detached, one file per unit, so the executor
+#: can tell a turn whose landing is IN FLIGHT from a turn that landed nothing
+#: (`seat_executor.landing_in_flight`). An env override, read at call time, so tests never touch
+#: the live records.
+IN_FLIGHT_DIR_ENV = "SE_LANDING_IN_FLIGHT_DIR"
+
+
+def in_flight_dir() -> Path:
+    return Path(os.environ.get(IN_FLIGHT_DIR_ENV) or "/var/tmp")
+
+
+def in_flight_record(unit: str) -> Path:
+    return in_flight_dir() / f"{unit}.inflight.json"
+
+
+def in_flight_records() -> list:
+    """Every readable in-flight record; an unreadable one is skipped, never raised."""
+    out = []
+    for f in sorted(in_flight_dir().glob("longjob-land-*.inflight.json")):
+        try:
+            out.append(json.loads(f.read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            continue
+    return out
+
+
+def _write_in_flight(unit: str, log: str, cwd: str, env, now: float | None) -> dict:
+    rec = {"unit": unit, "log": log, "worktree": cwd, "work_id": env.get(WORK_ID_ENV) or "",
+           "signal": unit_environment(env, cwd, unit).get(LANDED_SIGNAL_ENV) or "",
+           "detached_at": time.time() if now is None else now}
+    try:
+        in_flight_record(unit).write_text(json.dumps(rec), encoding="utf-8")
+    except OSError as exc:
+        rec["unwritten"] = str(exc)
+    return rec
+
+
+def _unit_is_running(unit: str) -> bool:
+    from background import launch_long_job as llj
+
+    return llj.name_is_held(unit)
 
 
 def write_landed_signal(path: str, worktree: Path, *, runner=subprocess.run) -> str | None:
@@ -200,9 +256,23 @@ def _follow(unit: str, log: str, left: float | None, *, out) -> int:
         return 1
 
 
+#: `hand_off`'s exit status for a landing DETACHED to its unit: EX_TEMPFAIL, not a result yet.
+DETACHED_RC = 75
+
+
 def hand_off(argv: list, *, cwd: str | None = None, env=None, launch=None, follow=None,
-             salvage=None, now: float | None = None, out=None) -> int | None:
-    """None: land in place. An int: the landing was handled here, and this is its exit status."""
+             salvage=None, now: float | None = None, out=None, running=None) -> int | None:
+    """None: land in place. An int: the landing was handled here, and this is its exit status --
+    `DETACHED_RC` when it is still running in its own unit and the turn should end.
+
+    IT NO LONGER FOLLOWS A RUNNING UNIT (2026-12-02). Following it to its exit was 503 of the 900
+    minutes the week's ten timed-out turns spent, and four of those turns had set
+    `SE_LANDED_SIGNAL`, so knowing the door did not stop the wait
+    (docs/staging/SEAT_FINDING_THE_NO_WAITING_CHARTER_STOPPED_BOOK_WAITS_BUT_TICKS_STILL_TIME_OUT_
+    WAITING_ON_THEIR_OWN_LANDING_2026-11-25.md). The unit lands, promotes under `SE_WORK_ID` and
+    writes the signal; the executor reads the in-flight record and settles the claim when the unit
+    exits. Only a unit that is NOT running once launched (it finished, or never started) is
+    followed, which then returns at once with its real status."""
     env = os.environ if env is None else env
     out = out or sys.stdout
     if not in_bounded_turn(env):
@@ -210,6 +280,7 @@ def hand_off(argv: list, *, cwd: str | None = None, env=None, launch=None, follo
     cwd = str(Path(cwd or os.getcwd()).resolve())
     launch = launch or _launch
     follow = follow or _follow
+    running = running or _unit_is_running
     salvage = salvage or save_salvage_ref
     left = seconds_left(env, now)
     try:
@@ -229,8 +300,20 @@ def hand_off(argv: list, *, cwd: str | None = None, env=None, launch=None, follo
                  "The diff could NOT be saved to a salvage ref; the next turn's fork_salvage "
                  "commit is the only copy."), file=out)
         return 3
-    print(f"HANDED OFF: this landing runs in {unit}, outside this turn's cgroup, so the turn's "
-          f"teardown cannot kill it. Log: {log}. Following it now.", file=out)
+    if running(unit):
+        rec = _write_in_flight(unit, log, cwd, env, now)
+        print(f"LANDING DETACHED to {unit}: the unit gates, lands, promotes under "
+              f"{rec['work_id'] or '(no claim named)'} and writes {rec['signal'] or '(no signal)'} "
+              f"once the content is on origin. Log: {log}. Do NOT run promote_worktree_landing or "
+              "wait for it: hand on anything that needs this landing with "
+              f"`DO NOT DRAW BEFORE {rec['signal']} EXISTS`, release nothing, and END THE TURN. "
+              "The executor reads this landing as IN FLIGHT and settles the claim when the unit "
+              "exits." + (f" (The in-flight record could NOT be written: {rec['unwritten']}; the "
+                          "executor will read this turn as LANDED NOTHING.)"
+                          if rec.get("unwritten") else ""), file=out)
+        return DETACHED_RC
+    print(f"HANDED OFF to {unit}, which is not running any more; reading its result. Log: {log}.",
+          file=out)
     return follow(unit, log, left, out=out)
 
 

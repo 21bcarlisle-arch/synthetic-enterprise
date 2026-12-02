@@ -18,7 +18,7 @@ from tools import surgical_land
 TURN = {bl.TURN_ENV: "1", bl.DEADLINE_ENV: "10000", bl.WORK_ID_ENV: "some-claim"}
 
 
-def _route(env, *, launch_ok=True, now=0.0):
+def _route(env, *, launch_ok=True, now=0.0, running=False):
     calls = {"launch": [], "follow": [], "salvage": []}
 
     def launch(argv, cwd, env_):
@@ -37,19 +37,22 @@ def _route(env, *, launch_ok=True, now=0.0):
 
     out = io.StringIO()
     rc = bl.hand_off(["-m", "msg", "a.py"], cwd="/tmp", env=env, launch=launch, follow=follow,
-                     salvage=salvage, now=now, out=out)
+                     salvage=salvage, now=now, out=out, running=lambda unit: running)
     return rc, calls, out.getvalue()
 
 
 def test_every_branch_of_the_hand_off_can_be_taken():
     """One control over the partition: outside a turn nothing changes; inside one the landing is
-    handed off and followed; a failed hand-off lands in place with time to spare and is REFUSED,
+    handed off, and DETACHED (no follow, the turn told to end) while its unit runs, followed only
+    once it has exited; a failed hand-off lands in place with time to spare and is REFUSED,
     with its diff salvaged, inside the landing window; and inside the unit it never hands off twice.
 
-    MUTATION (must fire): make `in_bounded_turn` return False (row 2 lands in place), or drop the
-    window comparison (row 3 or row 4 takes the other leg)."""
+    MUTATION (must fire): make `in_bounded_turn` return False (row 2 lands in place), drop the
+    window comparison (row 3 or row 4 takes the other leg), or restore the unconditional follow
+    (the detached row follows)."""
     outside = _route({})
-    handed = _route(TURN)
+    handed = _route(TURN)                                                # unit already exited
+    detached = _route(TURN, running=True)
     early = _route(TURN, launch_ok=False, now=0.0)                       # 10000 s left
     late = _route(TURN, launch_ok=False, now=10000 - bl.LANDING_WINDOW_SECONDS + 1)
     in_unit = _route(dict(TURN, **{bl.IN_UNIT_ENV: "longjob-land-x"}))
@@ -57,6 +60,10 @@ def test_every_branch_of_the_hand_off_can_be_taken():
     assert outside[0] is None and not outside[1]["launch"]
     assert handed[0] == 0 and handed[1]["follow"] == [("longjob-land-x", 10000.0)]
     assert "HANDED OFF" in handed[2]
+    assert detached[0] == bl.DETACHED_RC and detached[1]["follow"] == []
+    assert "LANDING DETACHED to longjob-land-x" in detached[2] and "END THE TURN" in detached[2]
+    assert bl.default_signal("some-claim") in detached[2]
+    assert (bl.in_flight_dir() / "longjob-land-x.inflight.json").exists()
     assert early[0] is None and not early[1]["salvage"] and "landing in place" in early[2]
     assert late[0] == 3 and late[1]["salvage"] == ["/tmp"]
     assert "REFUSED" in late[2] and "systemd-run refused" in late[2]
@@ -221,7 +228,10 @@ def test_a_landing_unit_writes_its_own_landed_signal(tmp_path, monkeypatch, prom
     unit_env = bl.unit_environment(dict(TURN, **{bl.LANDED_SIGNAL_ENV: str(signal)}), str(repo),
                                    "longjob-land-x")
     assert unit_env[bl.LANDED_SIGNAL_ENV] == str(signal)
-    assert bl.LANDED_SIGNAL_ENV not in bl.unit_environment(TURN, str(repo), "longjob-land-x")
+    # A turn that set none still gets one, because a detached landing outlives its turn.
+    assert (bl.unit_environment(TURN, str(repo), "longjob-land-x")[bl.LANDED_SIGNAL_ENV]
+            == bl.default_signal("some-claim") == "/var/tmp/se-landed-some-claim.sha")
+    assert bl.LANDED_SIGNAL_ENV not in bl.unit_environment({bl.TURN_ENV: "1"}, str(repo), "u")
 
     monkeypatch.chdir(repo)
     monkeypatch.setenv(bl.WORK_ID_ENV, "some-claim")

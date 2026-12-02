@@ -149,6 +149,13 @@ def _no_real_session_spawn(request, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _no_real_landing_in_flight_records(monkeypatch, tmp_path_factory):
+    """`seat_executor.run_once` settles a landing recorded in flight before it draws; a test must
+    never read, settle or delete the live record in /var/tmp (`background/bounded_landing`)."""
+    monkeypatch.setenv("SE_LANDING_IN_FLIGHT_DIR", str(tmp_path_factory.mktemp("in_flight")))
+
+
+@pytest.fixture(autouse=True)
 def _no_real_landing_gate_lock(monkeypatch):
     """A test that calls the real `surgical_land.run_gate` must not take the box-wide landing-gate
     lock: inside a landing's own gate that lock is HELD by the landing, so the test would wait on

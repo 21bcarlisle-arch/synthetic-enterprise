@@ -1109,11 +1109,134 @@ def wait_for_landings_in_cgroup(unit_started: float, *, log=None, doomed=None, s
         sleep(min(15.0, left))
 
 
+#: The turn whose landing was still running in its own unit when the turn ended. Outside the shared
+#: tree on purpose (`SHARED_TREE_WRITES` lists everything this module writes there).
+def in_flight_file() -> Path:
+    from background import bounded_landing as bl
+    return bl.in_flight_dir() / "se-seat-executor-landing-in-flight.json"
+
+
+def landing_in_flight(work_id: str, since: float, *, records=None, running=None) -> dict | None:
+    """The newest landing `bounded_landing.hand_off` detached for `work_id` during this turn whose
+    unit is STILL RUNNING, or None. Never raises.
+
+    THE IN-FLIGHT BRANCH (2026-12-02). `hand_off` now returns as soon as the unit is running, so a
+    turn that landed through it usually ends before its landing does. Without this, that turn reads
+    as LANDED NOTHING and the item is re-offered while its own landing is still gating. Keyed to the
+    UNIT being alive, not to the record existing: a record outlives its unit, and a dead unit's
+    result is read by `subject_moved` like any other landing."""
+    from background import bounded_landing as bl
+    try:
+        if running is None:
+            from background.launch_long_job import name_is_held as running
+        if records is None:
+            records = bl.in_flight_records()
+        mine = [r for r in records if isinstance(r, dict) and r.get("work_id") == work_id
+                and float(r.get("detached_at") or 0) >= since and running(r.get("unit") or "")]
+        return max(mine, key=lambda r: float(r["detached_at"])) if mine else None
+    except Exception:  # noqa: BLE001 - an unreadable record is no landing in flight
+        return None
+
+
+def _conclude(work_id: str, base: str, started: float, how: str, tick_released: bool,
+              moved: bool, why: str) -> tuple[bool, str]:
+    """The verdict and the discharge, once the turn's landing has a result."""
+    if not moved:
+        detail = (f"LANDED NOTHING: {work_id}, bound paths unchanged since {base[:9]} "
+                  f"({how}) -- {why}")
+        # NO DISCHARGE. The claim stays whatever the tick left it, and the handoff is NOT
+        # dropped, so `seat_continuation` re-offers the item to the next tick instead of it
+        # being consumed by a turn that did nothing. This is the half that makes the verdict
+        # worth reading: a refusal that still let the work be discharged would be a louder
+        # version of the same eleven hours.
+        log(detail)
+        # THREE EMPTY TURNS STOP THE ID (director, 20 Nov). The stop itself is the skip in
+        # `delivery_lane.next_item`; this files it, once, on the turn that reaches the count.
+        run = empty_streaks().get(work_id) or []
+        if len(run) == EMPTY_TURNS_BEFORE_STOP:
+            filed = file_empty_turns(work_id, run)
+            log(f"STOPPED {work_id}: {len(run)} empty turns in a row, so it is no longer "
+                "offered until its row is rewritten or a landing is bound to it -- "
+                + (f"filed {filed.name}" if filed else "added to the live three-empty-turns "
+                   "finding (or the filing failed; see above)"))
+        return True, detail
+    detail = f"{work_id}: {how} -- {why}"
+
+    # A RELEASED CLAIM DISCHARGES THE HANDOFF (2026-08-31), and the two stores had never
+    # spoken. `seat_continuation` re-offers a live continuation on every tick until its six-hour
+    # window closes; `delivery_lane` claims are released by the tick calling `--release` when it
+    # judges the work finished. Nothing connected them, so the FIRST handoff this executor ever
+    # took was drawn twice -- 18:12 and again at 19:06 on the same id.
+    #
+    # RE-OFFERING IS DELIBERATE while work is unfinished: the charter tells a tick to land the
+    # part it finished, and a piece bigger than one turn must come back. So the signal is not
+    # "a turn ended", it is "the tick said it was done" -- which is exactly what releasing the
+    # claim means. If it did not release, the continuation stands and the next tick continues.
+    # THE ABSENCE OF A DISCHARGE NOW NAMES ITS CAUSE, and that is not decoration.
+    #
+    # Until 2026-09-03 the only line written here was the DISCHARGED one, so a turn that did
+    # not discharge was a SILENCE -- and three different things produce that same silence:
+    # the verdict said LANDED NOTHING and returned above; `tick_released` was False; or
+    # `seat_continuation_drop` found nothing, which is the case for EVERY DRAWN ITEM because a
+    # draw writes no continuation record. Grading the finding's own §9.7 prediction --
+    # "DISCHARGED on some turns and not others" -- ran straight into that: the one absence on
+    # the live log was a drawn item, so it could not be attributed to the discharge condition
+    # at all, and the flattering reading was the unearned one. An instrument whose negative
+    # result carries no cause cannot be read back, which is the same complaint this whole
+    # finding makes about the positive one.
+    #
+    # NEITHER NEW WORD CONTAINS "DISCHARGED", deliberately: the controls above assert on that
+    # token, and a reason line that made them pass by string coincidence would be worse than
+    # no reason line.
+    if not tick_released:
+        log(f"HANDOFF STANDS {work_id}: the tick did not release its claim, so the "
+            "continuation is re-offered to the next tick rather than consumed")
+    elif hold := seat_continuation_hold(work_id):
+        log(f"HANDOFF HELD {work_id}: the tick released its claim, but {hold}, so the "
+            "continuation is re-offered rather than consumed")
+    elif not seat_continuation_drop(work_id):
+        log(f"NO HANDOFF TO DROP {work_id}: the tick released its claim, but no continuation "
+            "record held this id -- a DRAWN item never has one, so this turn says nothing "
+            "either way about the discharge condition")
+    else:
+        log(f"DISCHARGED {work_id}: the tick released its claim, so the handoff is done "
+            "and will not be re-offered")
+    log(f"FINISHED {detail}")
+    return True, detail
+
+
+def settle_landing_in_flight(*, running=None) -> str | None:
+    """Settle the turn recorded in `in_flight_file()` once its landing unit has exited: hand its claim
+    back and give it the verdict it would have had at its own end. Returns the logged line, or None
+    when there is nothing to settle yet. Never raises."""
+    try:
+        rec = json.loads(in_flight_file().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    try:
+        if running is None:
+            from background.launch_long_job import name_is_held as running
+        if running(rec.get("unit") or ""):
+            return None
+        work_id = rec["work_id"]
+        _hand_back(work_id, float(rec.get("claimed_at") or 0))
+        moved, why = subject_moved(work_id, rec.get("base") or "", float(rec.get("started") or 0))
+        how = f"{rec.get('how')}, landing settled after {rec.get('unit')} exited"
+        _ran, detail = _conclude(work_id, rec.get("base") or "", float(rec.get("started") or 0),
+                                 how, bool(rec.get("tick_released")), moved, why)
+        in_flight_file().unlink(missing_ok=True)
+        return detail
+    except Exception as exc:  # noqa: BLE001 - named in the log
+        log(f"the landing in flight could not be settled ({exc!r}); {in_flight_file()} is left")
+        return None
+
+
 def run_once(*, dry_run: bool = False, now: float | None = None) -> tuple[bool, str]:
     """One bounded turn. Returns `(ran, detail)`; a stand-down is `(False, reason)`, never a raise."""
     try:
         if _another_executor_is_running():
             raise StoodDown("another executor is already running")
+        settle_landing_in_flight()
         # A LANDING HANDED OFF BY THE LAST TURN MAY STILL BE GATING IN THIS WORKTREE
         # (`background/bounded_landing`): its unit outlives the turn by design, and
         # `ensure_worktree` below would salvage and reset the tree under it.
@@ -1308,70 +1431,25 @@ def run_once(*, dry_run: bool = False, now: float | None = None) -> tuple[bool, 
         # filters on, so holding it past the turn suppresses the re-offer rather than protecting
         # anything. The refusal has to leave the work in the pool AND drawable.
         tick_released = not _still_claimed(work_id)
-        _hand_back(work_id, claimed_at)
 
-        if not moved:
-            detail = (f"LANDED NOTHING: {work_id}, bound paths unchanged since {base[:9]} "
-                      f"({how}) -- {why}")
-            # NO DISCHARGE. The claim stays whatever the tick left it, and the handoff is NOT
-            # dropped, so `seat_continuation` re-offers the item to the next tick instead of it
-            # being consumed by a turn that did nothing. This is the half that makes the verdict
-            # worth reading: a refusal that still let the work be discharged would be a louder
-            # version of the same eleven hours.
+        if not moved and (flight := landing_in_flight(work_id, started)) is not None:
+            # NO HAND-BACK: the claim is held while the unit runs, so the item is not drawn again
+            # under its own landing. `settle_landing_in_flight` hands it back when the unit exits.
+            try:
+                in_flight_file().write_text(json.dumps({
+                    "work_id": work_id, "base": base, "started": started, "claimed_at": claimed_at,
+                    "how": how, "tick_released": tick_released, "unit": flight.get("unit"),
+                    "signal": flight.get("signal")}), encoding="utf-8")
+            except OSError as exc:
+                log(f"the in-flight record could not be written ({exc}); handing the claim back")
+                _hand_back(work_id, claimed_at)
+            detail = (f"LANDING IN FLIGHT: {work_id} in {flight.get('unit')} ({how}); the unit "
+                      f"promotes under the claim and writes {flight.get('signal') or '(no signal)'}"
+                      "; the claim is settled when the unit exits")
             log(detail)
-            # THREE EMPTY TURNS STOP THE ID (director, 20 Nov). The stop itself is the skip in
-            # `delivery_lane.next_item`; this files it, once, on the turn that reaches the count.
-            run = empty_streaks().get(work_id) or []
-            if len(run) == EMPTY_TURNS_BEFORE_STOP:
-                filed = file_empty_turns(work_id, run)
-                log(f"STOPPED {work_id}: {len(run)} empty turns in a row, so it is no longer "
-                    "offered until its row is rewritten or a landing is bound to it -- "
-                    + (f"filed {filed.name}" if filed else "added to the live three-empty-turns "
-                       "finding (or the filing failed; see above)"))
             return True, detail
-        detail = f"{work_id}: {how} -- {why}"
-
-        # A RELEASED CLAIM DISCHARGES THE HANDOFF (2026-08-31), and the two stores had never
-        # spoken. `seat_continuation` re-offers a live continuation on every tick until its six-hour
-        # window closes; `delivery_lane` claims are released by the tick calling `--release` when it
-        # judges the work finished. Nothing connected them, so the FIRST handoff this executor ever
-        # took was drawn twice -- 18:12 and again at 19:06 on the same id.
-        #
-        # RE-OFFERING IS DELIBERATE while work is unfinished: the charter tells a tick to land the
-        # part it finished, and a piece bigger than one turn must come back. So the signal is not
-        # "a turn ended", it is "the tick said it was done" -- which is exactly what releasing the
-        # claim means. If it did not release, the continuation stands and the next tick continues.
-        # THE ABSENCE OF A DISCHARGE NOW NAMES ITS CAUSE, and that is not decoration.
-        #
-        # Until 2026-09-03 the only line written here was the DISCHARGED one, so a turn that did
-        # not discharge was a SILENCE -- and three different things produce that same silence:
-        # the verdict said LANDED NOTHING and returned above; `tick_released` was False; or
-        # `seat_continuation_drop` found nothing, which is the case for EVERY DRAWN ITEM because a
-        # draw writes no continuation record. Grading the finding's own §9.7 prediction --
-        # "DISCHARGED on some turns and not others" -- ran straight into that: the one absence on
-        # the live log was a drawn item, so it could not be attributed to the discharge condition
-        # at all, and the flattering reading was the unearned one. An instrument whose negative
-        # result carries no cause cannot be read back, which is the same complaint this whole
-        # finding makes about the positive one.
-        #
-        # NEITHER NEW WORD CONTAINS "DISCHARGED", deliberately: the controls above assert on that
-        # token, and a reason line that made them pass by string coincidence would be worse than
-        # no reason line.
-        if not tick_released:
-            log(f"HANDOFF STANDS {work_id}: the tick did not release its claim, so the "
-                "continuation is re-offered to the next tick rather than consumed")
-        elif hold := seat_continuation_hold(work_id):
-            log(f"HANDOFF HELD {work_id}: the tick released its claim, but {hold}, so the "
-                "continuation is re-offered rather than consumed")
-        elif not seat_continuation_drop(work_id):
-            log(f"NO HANDOFF TO DROP {work_id}: the tick released its claim, but no continuation "
-                "record held this id -- a DRAWN item never has one, so this turn says nothing "
-                "either way about the discharge condition")
-        else:
-            log(f"DISCHARGED {work_id}: the tick released its claim, so the handoff is done "
-                "and will not be re-offered")
-        log(f"FINISHED {detail}")
-        return True, detail
+        _hand_back(work_id, claimed_at)
+        return _conclude(work_id, base, started, how, tick_released, moved, why)
 
     except StoodDown as reason:
         log(f"STOOD DOWN: {reason}")

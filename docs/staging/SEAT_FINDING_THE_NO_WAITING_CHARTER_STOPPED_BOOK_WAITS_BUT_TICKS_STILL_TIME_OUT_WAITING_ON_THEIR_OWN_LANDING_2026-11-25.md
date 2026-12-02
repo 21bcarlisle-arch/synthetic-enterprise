@@ -165,3 +165,22 @@ turn's bound `longjob-land-*` unit is running, the executor ends that turn and h
 continuation on the signal file, so the turn's own choice no longer decides it. The evidence above is
 why. Ticks that knew the door (four set the signal) still waited, so more charter text will not move
 this. The rule is handed on as `the-executor-ends-a-turn-whose-landing-unit-is-running`.
+
+## The rule, built (2 Dec, claim `the-executor-ends-a-turn-whose-landing-unit-is-running`)
+
+- `bounded_landing.hand_off` no longer follows a running unit. Once the unit is verified running, it
+  writes `<unit>.inflight.json` and returns `DETACHED_RC` (75) with the line `LANDING DETACHED to
+  <unit> ... END THE TURN`. It still follows a unit that has already exited. A turn that set no
+  `SE_LANDED_SIGNAL` gets `default_signal(work_id)` (`/var/tmp/se-landed-<id>.sha`).
+- `seat_executor.run_once`: a turn that bound nothing but has a live unit it detached for its own
+  claim logs `LANDING IN FLIGHT`, keeps its claim and records itself. `settle_landing_in_flight`
+  runs at the top of every later run. Once the unit has exited, it hands the claim back and gives
+  the turn the ordinary verdict (`FINISHED` or `LANDED NOTHING`).
+- Not built: an executor-side kill of a turn that keeps working after a detach. The tool no longer
+  waits, so a turn can only wait now by polling the unit itself. The grade below measures whether
+  that happens.
+
+**Pre-registered, graded on the executor log for the week to 9 Dec:** (a) at least one turn logs
+`LANDING IN FLIGHT` and is later settled with `landing settled after`, so the branch is taken live;
+(b) no timed-out turn spends more than 50% of its span waiting on its own landing (the same
+classifier as above). If (b) fails while (a) holds, the next build is the executor-side kill.
