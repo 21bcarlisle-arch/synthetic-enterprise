@@ -92,3 +92,47 @@ for a newcomer that has some.
 
 R3's controls are R0 by its rule (see above), so this result says nothing about 2020 or 2023.
 P2 to P5 wait for the re-run.
+
+## Result for P2 to P5, read 2026-12-02 on the six re-run books (longjob `ep1-r1-six-books`, pinned `c1cee268d`): R1 reverses the 2022 reversal and beats flat, but the 2020 term is graded on a population that differs from the book
+
+Script: `/var/tmp/ep1_2022/r1.py`. It imports `term` and `boot` from `r3.py` unchanged: within-segment
+C − 0.5, pooled across books, 2,000-draw account bootstrap within book, seed 0. Books:
+`/var/tmp/se-ep1r1/books/member_6111[3-8].json`.
+
+| test | result | prediction | grade |
+|---|---|---|---|
+| **P4**, R1 at 2020 (sanity) | R1 = R0 on all 352 accounts to six places; term +0.135902 both; 0 fallbacks | identical | **holds**, the instrument is sound |
+| **P2**, R1 − R0 at 2022 (651 accounts) | **+0.152 [+0.126, +0.177]** | > 0, excludes 0 (≈75%) | **supported** |
+| P2, R1's own term at 2022 | **+0.110 [+0.081, +0.139]** | > 0, excludes 0 (≈50%) | **supported** |
+| P2, fallback share at 2022 | 84 of 651 (12.9%) | above 30% (≈60%) | **missed** |
+| **P3**, R1 − R0 at 2023 (688 accounts) | +0.015 [−0.010, +0.038]; R1 +0.203 against R0 +0.188 | does not degrade (≈65%) | **holds** (cannot tell whether it helps) |
+| **P5**, unvalued against scored, within segment, 2020 | AUC − 0.5 = **−0.068 [−0.118, −0.016]**, 269 unvalued against 352 scored | \|AUC − 0.5\| < 0.10 (≈55%) | point holds, **but the interval excludes 0** (below) |
+
+Per book at 2022, R1 is above R0 in 6 of 6 and above 0 in 6 of 6 (lowest 61117 +0.033, 61114
++0.043). R3 (P1) left two books below 0.
+
+**What it says.** Setting the shock window aside reaches the newcomers that carrying the 2020 rate
+forward could not. Only 12.9% of the 2022 accounts have no month outside the window, not the third
+predicted, so most newcomers acquired around the shock still have pre-September-2021 months to rate
+on. At the 2022 cut R1 ranks the outcome as well as the built rate does in a calm year (+0.110
+against 2020's +0.136), and it costs nothing at 2023. On six books of one world, "inference beats
+flat" survives the stress year with this rate. As registered, this makes R1 a candidate for a
+G9-visible design note, not a change to EP1's production rate.
+
+**P5 is the caveat.** The registered threshold is met (|−0.068| < 0.10), but the interval excludes 0:
+within segment, the accounts EP1 left unvalued at 2020 realise lower held-back margin than the ones
+it scored. The 2020 +0.136 is therefore stated as graded on the scored accounts, a population that
+is better than the book. It is worse at the later cuts (unregistered: 2022 −0.200 [−0.252, −0.148]
+on 124 unvalued; 2023 −0.214 [−0.249, −0.180] on 381). The unvalued are not a random omission:
+the book's weakest accounts are the ones the term never sees. The terms say how well EP1 orders the
+accounts it values. They do not say how well it orders the book.
+
+**R0 drifted between the two runs (a finding, not attributed).** Each cut has the same accounts in
+both runs, but I1 moved by more than 1e-4 on 89/192/217 accounts at 2020/2022/2023, and realised
+margin moved on 127/203/200. The pooled terms barely move (2020 +0.1359 both; 2022 −0.0407 →
+−0.0414; 2023 +0.188 both to three places), and per-book stamps differ by up to 0.0034 (61114 at
+2022). Sixty-three commits separate `e8aed6d01` and `c1cee268d`. Five of them touch `simulation/` or
+`company/`: `89b48166d`, `115e591a5`, `a98c92b46`, `4734b6fb2`, `41edb5fcd`, and D48's smart-meter
+exchange defaulting on is the likeliest. More than one thing changed, so I cannot yet say which. The
+R1 contrasts above are all inside the one re-run, so the drift does not touch them. P1's R3 numbers
+come from the older books and are not re-read here.
