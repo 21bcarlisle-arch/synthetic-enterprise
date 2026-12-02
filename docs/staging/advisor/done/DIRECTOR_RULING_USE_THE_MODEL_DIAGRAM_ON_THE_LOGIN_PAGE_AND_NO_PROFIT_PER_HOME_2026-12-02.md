@@ -42,4 +42,10 @@ This amends `DIRECTOR_STEER_BUILD_THE_PUBLIC_LOGIN_PAGE_AS_AN_ENGAGING_SUMMARY_O
    - The control is in `tests/background/test_publish_content.py`. It reds if the label goes
      missing when the sizes differ, or if the label appears when they are equal.
 
+3. **Owed, not done here:** `docs/design/THE_MODEL_ON_A_PAGE.md` still calls money, time and
+   carbon "three currencies" (lines 31-32, 59, 352). M3 as amended on 31 Oct and 14 Nov measures
+   money as cost and cash flow, adds peace of mind as certainty and control, and keeps time and carbon.
+   Bringing the page in line is a correction to a director document. It needs the
+   `Director-doc: correction -- <reason>` trailer, and the wording has to quote M3, not reword it.
+
 Decision: harness changed
