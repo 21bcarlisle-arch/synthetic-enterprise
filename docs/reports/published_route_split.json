@@ -981,23 +981,23 @@
  "where_the_worlds_point_falls": {
   "source": "docs/reports/svt_route_shortfall_decomposition.json",
   "measured_at_anchor": 1.0,
-  "world_level_digest": "cdba75ebb9197b33",
+  "world_level_digest": "3f5d1f61f355e9a3",
   "per_year": {
    "2017": {
-    "world_hazard": 0.189071,
-    "required_hazard_at_band_low": 0.394352,
+    "world_hazard": 0.193923,
+    "required_hazard_at_band_low": 0.358816,
     "as_published": {
      "admissible_svt_churn": [
       0.055123,
       0.319246
      ],
      "phi_admitting_world": [
-      0.49037,
-      0.49302
+      0.470421,
+      0.474644
      ],
      "phi_admitting_required": [
-      -0.353642,
-      -0.284456
+      -0.207536,
+      -0.149868
      ]
     },
     "all_domestic": {
@@ -1006,30 +1006,30 @@
       0.293737
      ],
      "phi_admitting_world": [
-      0.483995,
-      0.486882
+      0.459721,
+      0.464312
      ],
      "phi_admitting_required": [
-      -0.543015,
-      -0.468039
+      -0.36523,
+      -0.302733
      ]
     }
    },
    "2018": {
-    "world_hazard": 0.201202,
-    "required_hazard_at_band_low": 0.279759,
+    "world_hazard": 0.19846,
+    "required_hazard_at_band_low": 0.293421,
     "as_published": {
      "admissible_svt_churn": [
       0.049283,
       0.359736
      ],
      "phi_admitting_world": [
-      0.510535,
-      0.510778
+      0.519369,
+      0.519612
      ],
      "phi_admitting_required": [
-      0.257433,
-      0.257676
+      0.213416,
+      0.213659
      ]
     },
     "all_domestic": {
@@ -1038,30 +1038,30 @@
       0.325636
      ],
      "phi_admitting_world": [
-      0.501921,
-      0.502197
+      0.512988,
+      0.513263
      ],
      "phi_admitting_required": [
-      0.184878,
-      0.185153
+      0.12974,
+      0.130016
      ]
     }
    },
    "2019": {
-    "world_hazard": 0.213029,
-    "required_hazard_at_band_low": 0.30746,
+    "world_hazard": 0.210901,
+    "required_hazard_at_band_low": 0.314648,
     "as_published": {
      "admissible_svt_churn": [
       0.071961,
       0.408314
      ],
      "phi_admitting_world": [
-      0.579299,
-      0.58073
+      0.586155,
+      0.587058
      ],
      "phi_admitting_required": [
-      0.275053,
-      0.299915
+      0.251894,
+      0.278539
      ]
     },
     "all_domestic": {
@@ -1070,18 +1070,18 @@
       0.366297
      ],
      "phi_admitting_world": [
-      0.575368,
-      0.576944
+      0.583956,
+      0.584955
      ],
      "phi_admitting_required": [
-      0.194259,
-      0.22148
+      0.16525,
+      0.194422
      ]
     }
    },
    "2020": {
-    "world_hazard": 0.173838,
-    "required_hazard_at_band_low": 0.305997,
+    "world_hazard": 0.19229,
+    "required_hazard_at_band_low": 0.304992,
     "as_published": {
      "admissible_svt_churn": null,
      "phi_admitting_world": null,
@@ -1094,8 +1094,8 @@
     }
    },
    "2021": {
-    "world_hazard": 0.112824,
-    "required_hazard_at_band_low": 0.217568,
+    "world_hazard": 0.142646,
+    "required_hazard_at_band_low": 0.21348,
     "as_published": {
      "admissible_svt_churn": null,
      "phi_admitting_world": null,
@@ -1108,20 +1108,20 @@
     }
    },
    "2024": {
-    "world_hazard": 0.063114,
-    "required_hazard_at_band_low": 0.134275,
+    "world_hazard": 0.07011,
+    "required_hazard_at_band_low": 0.12012,
     "as_published": {
      "admissible_svt_churn": [
       0.025325,
       0.112888
      ],
      "phi_admitting_world": [
-      0.568126,
-      0.735346
+      0.488171,
+      0.612559
      ],
      "phi_admitting_required": [
-      -0.514622,
-      -0.244429
+      -0.266188,
+      -0.082657
      ]
     },
     "all_domestic": {
@@ -1130,12 +1130,12 @@
       0.112888
      ],
      "phi_admitting_world": [
-      0.568126,
-      0.735346
+      0.488171,
+      0.612559
      ],
      "phi_admitting_required": [
-      -0.514622,
-      -0.244429
+      -0.266188,
+      -0.082657
      ]
     }
    }
@@ -1149,7 +1149,7 @@
    "share_and_still_required_multiple": "docs/reports/svt_composition_vs_published.json"
   },
   "measured_at_anchor": 1.0,
-  "world_level_digest": "cdba75ebb9197b33",
+  "world_level_digest": "3f5d1f61f355e9a3",
   "headline_accounting": "renewal_rescaled",
   "years_measurable": [
    "2017",
@@ -1172,50 +1172,50 @@
      "renewal_rescaled": {
       "years": {
        "2017": [
-        0.091271,
-        0.091657
+        0.080129,
+        0.080486
        ],
        "2018": [
-        0.124762,
-        0.125005
+        0.073441,
+        0.073684
        ],
        "2019": [
-        0.081871,
-        0.082141
+        0.042691,
+        0.042934
        ],
        "2024": [
-        0.023474,
-        0.02453
+        0.018683,
+        0.019703
        ]
       },
       "intersection": [
-       0.124762,
-       0.02453
+       0.080129,
+       0.019703
       ],
       "is_non_empty": false
      },
      "renewal_held": {
       "years": {
        "2017": [
-        0.124479,
-        0.130876
+        0.099589,
+        0.104801
        ],
        "2018": [
-        0.100257,
-        0.1005
+        0.060012,
+        0.060255
        ],
        "2019": [
-        0.059509,
-        0.062236
+        0.030964,
+        0.03254
        ],
        "2024": [
-        0.040994,
-        0.059632
+        0.02456,
+        0.036184
        ]
       },
       "intersection": [
-       0.124479,
-       0.059632
+       0.099589,
+       0.03254
       ],
       "is_non_empty": false
      }
@@ -1224,50 +1224,50 @@
      "renewal_rescaled": {
       "years": {
        "2017": [
-        0.09125,
-        0.091647
+        0.080087,
+        0.08048
        ],
        "2018": [
-        0.124739,
-        0.125015
+        0.073424,
+        0.073699
        ],
        "2019": [
-        0.081869,
-        0.082171
+        0.042701,
+        0.042977
        ],
        "2024": [
-        0.023474,
-        0.02453
+        0.018683,
+        0.019703
        ]
       },
       "intersection": [
-       0.124739,
-       0.02453
+       0.080087,
+       0.019703
       ],
       "is_non_empty": false
      },
      "renewal_held": {
       "years": {
        "2017": [
-        0.14068,
-        0.147645
+        0.112574,
+        0.118223
        ],
        "2018": [
-        0.113693,
-        0.113969
+        0.068056,
+        0.068332
        ],
        "2019": [
-        0.067553,
-        0.070627
+        0.035158,
+        0.036851
        ],
        "2024": [
-        0.040994,
-        0.059632
+        0.02456,
+        0.036184
        ]
       },
       "intersection": [
-       0.14068,
-       0.059632
+       0.112574,
+       0.036184
       ],
       "is_non_empty": false
      }
@@ -1277,50 +1277,50 @@
     "as_published": {
      "years": {
       "2017": [
-       0.49037,
-       0.49302
+       0.470421,
+       0.474644
       ],
       "2018": [
-       0.510535,
-       0.510778
+       0.519369,
+       0.519612
       ],
       "2019": [
-       0.579299,
-       0.58073
+       0.586155,
+       0.587058
       ],
       "2024": [
-       0.568126,
-       0.735346
+       0.488171,
+       0.612559
       ]
      },
      "intersection": [
-      0.579299,
-      0.49302
+      0.586155,
+      0.474644
      ],
      "is_non_empty": false
     },
     "all_domestic": {
      "years": {
       "2017": [
-       0.483995,
-       0.486882
+       0.459721,
+       0.464312
       ],
       "2018": [
-       0.501921,
-       0.502197
+       0.512988,
+       0.513263
       ],
       "2019": [
-       0.575368,
-       0.576944
+       0.583956,
+       0.584955
       ],
       "2024": [
-       0.568126,
-       0.735346
+       0.488171,
+       0.612559
       ]
      },
      "intersection": [
-      0.575368,
-      0.486882
+      0.583956,
+      0.464312
      ],
      "is_non_empty": false
     }
@@ -1338,9 +1338,9 @@
   },
   "per_year": {
    "2017": {
-    "world_hazard": 0.189071,
-    "required_hazard_holding_the_worlds_share_fixed": 0.394352,
-    "world_svt_account_day_share": 0.4138,
+    "world_hazard": 0.193923,
+    "required_hazard_holding_the_worlds_share_fixed": 0.358816,
+    "world_svt_account_day_share": 0.4652,
     "band_pct": [
      18.192,
      18.197
@@ -1348,34 +1348,34 @@
     "as_published": {
      "at_published_low": {
       "published_svt_account_day_share": 0.57,
-      "composition_multiple": 1.3774,
+      "composition_multiple": 1.2252,
       "admissible_svt_churn_at_this_share": [
        0.055123,
        0.319246
       ],
       "phi_admitting_the_worlds_current_hazard": [
-       0.492688,
-       0.49302
+       0.474312,
+       0.474644
       ],
       "accountings": {
        "renewal_rescaled": {
-        "hazard_multiple_still_required": 1.5605,
-        "joint_required_hazard": 0.295045,
+        "hazard_multiple_still_required": 1.5367,
+        "joint_required_hazard": 0.298001,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.091325,
-         0.091657
+         0.080129,
+         0.080461
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
        },
        "renewal_held": {
-        "hazard_multiple_still_required": 1.5142,
-        "joint_required_hazard": 0.286291,
+        "hazard_multiple_still_required": 1.5102,
+        "joint_required_hazard": 0.292863,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.124479,
-         0.124811
+         0.099589,
+         0.099921
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
@@ -1384,34 +1384,34 @@
      },
      "at_published_high": {
       "published_svt_account_day_share": 0.59,
-      "composition_multiple": 1.4257,
+      "composition_multiple": 1.2682,
       "admissible_svt_churn_at_this_share": [
        0.065119,
        0.308424
       ],
       "phi_admitting_the_worlds_current_hazard": [
-       0.49037,
-       0.490719
+       0.470421,
+       0.47077
       ],
       "accountings": {
        "renewal_rescaled": {
-        "hazard_multiple_still_required": 1.5134,
-        "joint_required_hazard": 0.28614,
+        "hazard_multiple_still_required": 1.4895,
+        "joint_required_hazard": 0.288848,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.091271,
-         0.09162
+         0.080137,
+         0.080486
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
        },
        "renewal_held": {
-        "hazard_multiple_still_required": 1.4629,
-        "joint_required_hazard": 0.276592,
+        "hazard_multiple_still_required": 1.459,
+        "joint_required_hazard": 0.282934,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.130528,
-         0.130876
+         0.104453,
+         0.104801
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
@@ -1422,34 +1422,34 @@
     "all_domestic": {
      "at_published_low": {
       "published_svt_account_day_share": 0.6195,
-      "composition_multiple": 1.497,
+      "composition_multiple": 1.3316,
       "admissible_svt_churn_at_this_share": [
        0.078684,
        0.293737
       ],
       "phi_admitting_the_worlds_current_hazard": [
-       0.486507,
-       0.486882
+       0.463936,
+       0.464312
       ],
       "accountings": {
        "renewal_rescaled": {
-        "hazard_multiple_still_required": 1.4494,
-        "joint_required_hazard": 0.27404,
+        "hazard_multiple_still_required": 1.4255,
+        "joint_required_hazard": 0.276437,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.09125,
-         0.091625
+         0.0801,
+         0.080475
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
        },
        "renewal_held": {
-        "hazard_multiple_still_required": 1.3932,
-        "joint_required_hazard": 0.263414,
+        "hazard_multiple_still_required": 1.3895,
+        "joint_required_hazard": 0.269456,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.14068,
-         0.141055
+         0.112574,
+         0.112949
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
@@ -1458,34 +1458,34 @@
      },
      "at_published_high": {
       "published_svt_account_day_share": 0.6365,
-      "composition_multiple": 1.5381,
+      "composition_multiple": 1.3682,
       "admissible_svt_churn_at_this_share": [
        0.085931,
        0.285892
       ],
       "phi_admitting_the_worlds_current_hazard": [
-       0.483995,
-       0.484388
+       0.459721,
+       0.460114
       ],
       "accountings": {
        "renewal_rescaled": {
-        "hazard_multiple_still_required": 1.4152,
-        "joint_required_hazard": 0.267573,
+        "hazard_multiple_still_required": 1.3913,
+        "joint_required_hazard": 0.269805,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.091254,
-         0.091647
+         0.080087,
+         0.08048
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
        },
        "renewal_held": {
-        "hazard_multiple_still_required": 1.356,
-        "joint_required_hazard": 0.25638,
+        "hazard_multiple_still_required": 1.3524,
+        "joint_required_hazard": 0.262261,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.147252,
-         0.147645
+         0.11783,
+         0.118223
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
@@ -1495,9 +1495,9 @@
     }
    },
    "2018": {
-    "world_hazard": 0.201202,
-    "required_hazard_holding_the_worlds_share_fixed": 0.279759,
-    "world_svt_account_day_share": 0.6224,
+    "world_hazard": 0.19846,
+    "required_hazard_holding_the_worlds_share_fixed": 0.293421,
+    "world_svt_account_day_share": 0.616,
     "band_pct": [
      19.062,
      19.066
@@ -1505,34 +1505,34 @@
     "as_published": {
      "at_published_low": {
       "published_svt_account_day_share": 0.53,
-      "composition_multiple": 0.8515,
+      "composition_multiple": 0.8604,
       "admissible_svt_churn_at_this_share": [
        0.049283,
        0.359736
       ],
       "phi_admitting_the_worlds_current_hazard": [
-       0.510535,
-       0.510778
+       0.519369,
+       0.519612
       ],
       "accountings": {
        "renewal_rescaled": {
-        "hazard_multiple_still_required": 1.5951,
-        "joint_required_hazard": 0.320937,
+        "hazard_multiple_still_required": 1.6974,
+        "joint_required_hazard": 0.336866,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.124762,
-         0.125005
+         0.073441,
+         0.073684
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
        },
        "renewal_held": {
-        "hazard_multiple_still_required": 1.6329,
-        "joint_required_hazard": 0.328543,
+        "hazard_multiple_still_required": 1.7184,
+        "joint_required_hazard": 0.341034,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.100257,
-         0.1005
+         0.060012,
+         0.060255
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
@@ -1541,34 +1541,34 @@
      },
      "at_published_high": {
       "published_svt_account_day_share": 0.53,
-      "composition_multiple": 0.8515,
+      "composition_multiple": 0.8604,
       "admissible_svt_churn_at_this_share": [
        0.049283,
        0.359736
       ],
       "phi_admitting_the_worlds_current_hazard": [
-       0.510535,
-       0.510778
+       0.519369,
+       0.519612
       ],
       "accountings": {
        "renewal_rescaled": {
-        "hazard_multiple_still_required": 1.5951,
-        "joint_required_hazard": 0.320937,
+        "hazard_multiple_still_required": 1.6974,
+        "joint_required_hazard": 0.336866,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.124762,
-         0.125005
+         0.073441,
+         0.073684
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
        },
        "renewal_held": {
-        "hazard_multiple_still_required": 1.6329,
-        "joint_required_hazard": 0.328543,
+        "hazard_multiple_still_required": 1.7184,
+        "joint_required_hazard": 0.341034,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.100257,
-         0.1005
+         0.060012,
+         0.060255
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
@@ -1579,34 +1579,34 @@
     "all_domestic": {
      "at_published_low": {
       "published_svt_account_day_share": 0.5855,
-      "composition_multiple": 0.9407,
+      "composition_multiple": 0.9505,
       "admissible_svt_churn_at_this_share": [
        0.077788,
        0.325636
       ],
       "phi_admitting_the_worlds_current_hazard": [
-       0.501921,
-       0.502197
+       0.512988,
+       0.513263
       ],
       "accountings": {
        "renewal_rescaled": {
-        "hazard_multiple_still_required": 1.4645,
-        "joint_required_hazard": 0.29466,
+        "hazard_multiple_still_required": 1.5488,
+        "joint_required_hazard": 0.307375,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.124739,
-         0.125015
+         0.073424,
+         0.073699
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
        },
        "renewal_held": {
-        "hazard_multiple_still_required": 1.4781,
-        "joint_required_hazard": 0.297397,
+        "hazard_multiple_still_required": 1.5555,
+        "joint_required_hazard": 0.308705,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.113693,
-         0.113969
+         0.068056,
+         0.068332
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
@@ -1615,34 +1615,34 @@
      },
      "at_published_high": {
       "published_svt_account_day_share": 0.5855,
-      "composition_multiple": 0.9407,
+      "composition_multiple": 0.9505,
       "admissible_svt_churn_at_this_share": [
        0.077788,
        0.325636
       ],
       "phi_admitting_the_worlds_current_hazard": [
-       0.501921,
-       0.502197
+       0.512988,
+       0.513263
       ],
       "accountings": {
        "renewal_rescaled": {
-        "hazard_multiple_still_required": 1.4645,
-        "joint_required_hazard": 0.29466,
+        "hazard_multiple_still_required": 1.5488,
+        "joint_required_hazard": 0.307375,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.124739,
-         0.125015
+         0.073424,
+         0.073699
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
        },
        "renewal_held": {
-        "hazard_multiple_still_required": 1.4781,
-        "joint_required_hazard": 0.297397,
+        "hazard_multiple_still_required": 1.5555,
+        "joint_required_hazard": 0.308705,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.113693,
-         0.113969
+         0.068056,
+         0.068332
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
@@ -1652,9 +1652,9 @@
     }
    },
    "2019": {
-    "world_hazard": 0.213029,
-    "required_hazard_holding_the_worlds_share_fixed": 0.30746,
-    "world_svt_account_day_share": 0.644,
+    "world_hazard": 0.210901,
+    "required_hazard_holding_the_worlds_share_fixed": 0.314648,
+    "world_svt_account_day_share": 0.6448,
     "band_pct": [
      20.82,
      20.824
@@ -1662,34 +1662,34 @@
     "as_published": {
      "at_published_low": {
       "published_svt_account_day_share": 0.51,
-      "composition_multiple": 0.792,
+      "composition_multiple": 0.7909,
       "admissible_svt_churn_at_this_share": [
        0.071961,
        0.408314
       ],
       "phi_admitting_the_worlds_current_hazard": [
-       0.580497,
-       0.58073
+       0.586825,
+       0.587058
       ],
       "accountings": {
        "renewal_rescaled": {
-        "hazard_multiple_still_required": 1.7871,
-        "joint_required_hazard": 0.380704,
+        "hazard_multiple_still_required": 1.8676,
+        "joint_required_hazard": 0.393879,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.081871,
-         0.082105
+         0.042692,
+         0.042925
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
        },
        "renewal_held": {
-        "hazard_multiple_still_required": 1.8224,
-        "joint_required_hazard": 0.388224,
+        "hazard_multiple_still_required": 1.8863,
+        "joint_required_hazard": 0.397823,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.059509,
-         0.059742
+         0.030964,
+         0.031197
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
@@ -1698,34 +1698,34 @@
      },
      "at_published_high": {
       "published_svt_account_day_share": 0.53,
-      "composition_multiple": 0.823,
+      "composition_multiple": 0.8219,
       "admissible_svt_churn_at_this_share": [
        0.082453,
        0.392906
       ],
       "phi_admitting_the_worlds_current_hazard": [
-       0.579299,
-       0.579542
+       0.586155,
+       0.586398
       ],
       "accountings": {
        "renewal_rescaled": {
-        "hazard_multiple_still_required": 1.7247,
-        "joint_required_hazard": 0.367411,
+        "hazard_multiple_still_required": 1.7998,
+        "joint_required_hazard": 0.37958,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.081898,
-         0.082141
+         0.042691,
+         0.042934
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
        },
        "renewal_held": {
-        "hazard_multiple_still_required": 1.7537,
-        "joint_required_hazard": 0.373589,
+        "hazard_multiple_still_required": 1.8151,
+        "joint_required_hazard": 0.382806,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.061993,
-         0.062236
+         0.032297,
+         0.03254
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
@@ -1736,34 +1736,34 @@
     "all_domestic": {
      "at_published_low": {
       "published_svt_account_day_share": 0.5685,
-      "composition_multiple": 0.8828,
+      "composition_multiple": 0.8816,
       "admissible_svt_churn_at_this_share": [
        0.100572,
        0.366297
       ],
       "phi_admitting_the_worlds_current_hazard": [
-       0.576679,
-       0.576944
+       0.58469,
+       0.584955
       ],
       "accountings": {
        "renewal_rescaled": {
-        "hazard_multiple_still_required": 1.617,
-        "joint_required_hazard": 0.344468,
+        "hazard_multiple_still_required": 1.6827,
+        "joint_required_hazard": 0.354883,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.081907,
-         0.082171
+         0.042702,
+         0.042966
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
        },
        "renewal_held": {
-        "hazard_multiple_still_required": 1.6349,
-        "joint_required_hazard": 0.348281,
+        "hazard_multiple_still_required": 1.6922,
+        "joint_required_hazard": 0.356887,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.067553,
-         0.067818
+         0.035158,
+         0.035423
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
@@ -1772,34 +1772,34 @@
      },
      "at_published_high": {
       "published_svt_account_day_share": 0.5855,
-      "composition_multiple": 0.9092,
+      "composition_multiple": 0.908,
       "admissible_svt_churn_at_this_share": [
        0.107814,
        0.355662
       ],
       "phi_admitting_the_worlds_current_hazard": [
-       0.575368,
-       0.575644
+       0.583956,
+       0.584232
       ],
       "accountings": {
        "renewal_rescaled": {
-        "hazard_multiple_still_required": 1.574,
-        "joint_required_hazard": 0.335308,
+        "hazard_multiple_still_required": 1.6359,
+        "joint_required_hazard": 0.345013,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.081869,
-         0.082145
+         0.042701,
+         0.042977
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
        },
        "renewal_held": {
-        "hazard_multiple_still_required": 1.5874,
-        "joint_required_hazard": 0.338162,
+        "hazard_multiple_still_required": 1.6431,
+        "joint_required_hazard": 0.346531,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.070351,
-         0.070627
+         0.036575,
+         0.036851
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
@@ -1809,9 +1809,9 @@
     }
    },
    "2024": {
-    "world_hazard": 0.063114,
-    "required_hazard_holding_the_worlds_share_fixed": 0.134275,
-    "world_svt_account_day_share": 0.6508,
+    "world_hazard": 0.07011,
+    "required_hazard_holding_the_worlds_share_fixed": 0.12012,
+    "world_svt_account_day_share": 0.7371,
     "band_pct": [
      9.026,
      9.031
@@ -1819,34 +1819,34 @@
     "as_published": {
      "at_published_low": {
       "published_svt_account_day_share": 0.8,
-      "composition_multiple": 1.2292,
+      "composition_multiple": 1.0854,
       "admissible_svt_churn_at_this_share": [
        0.025325,
        0.112888
       ],
       "phi_admitting_the_worlds_current_hazard": [
-       0.568126,
-       0.56884
+       0.488171,
+       0.488886
       ],
       "accountings": {
        "renewal_rescaled": {
-        "hazard_multiple_still_required": 1.7551,
-        "joint_required_hazard": 0.110771,
+        "hazard_multiple_still_required": 1.5859,
+        "joint_required_hazard": 0.111187,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.023474,
-         0.024189
+         0.01872,
+         0.019434
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
        },
        "renewal_held": {
-        "hazard_multiple_still_required": 1.7308,
-        "joint_required_hazard": 0.109238,
+        "hazard_multiple_still_required": 1.5786,
+        "joint_required_hazard": 0.110676,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.040994,
-         0.041709
+         0.02456,
+         0.025274
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
@@ -1855,34 +1855,34 @@
      },
      "at_published_high": {
       "published_svt_account_day_share": 0.86,
-      "composition_multiple": 1.3214,
+      "composition_multiple": 1.1668,
       "admissible_svt_churn_at_this_share": [
        0.047977,
        0.105012
       ],
       "phi_admitting_the_worlds_current_hazard": [
-       0.734326,
-       0.735346
+       0.611539,
+       0.612559
       ],
       "accountings": {
        "renewal_rescaled": {
-        "hazard_multiple_still_required": 1.6417,
-        "joint_required_hazard": 0.103614,
+        "hazard_multiple_still_required": 1.4818,
+        "joint_required_hazard": 0.103889,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.023509,
-         0.02453
+         0.018683,
+         0.019703
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
        },
        "renewal_held": {
-        "hazard_multiple_still_required": 1.61,
-        "joint_required_hazard": 0.101614,
+        "hazard_multiple_still_required": 1.4684,
+        "joint_required_hazard": 0.10295,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.058611,
-         0.059632
+         0.035163,
+         0.036184
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
@@ -1893,34 +1893,34 @@
     "all_domestic": {
      "at_published_low": {
       "published_svt_account_day_share": 0.8,
-      "composition_multiple": 1.2292,
+      "composition_multiple": 1.0854,
       "admissible_svt_churn_at_this_share": [
        0.025325,
        0.112888
       ],
       "phi_admitting_the_worlds_current_hazard": [
-       0.568126,
-       0.56884
+       0.488171,
+       0.488886
       ],
       "accountings": {
        "renewal_rescaled": {
-        "hazard_multiple_still_required": 1.7551,
-        "joint_required_hazard": 0.110771,
+        "hazard_multiple_still_required": 1.5859,
+        "joint_required_hazard": 0.111187,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.023474,
-         0.024189
+         0.01872,
+         0.019434
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
        },
        "renewal_held": {
-        "hazard_multiple_still_required": 1.7308,
-        "joint_required_hazard": 0.109238,
+        "hazard_multiple_still_required": 1.5786,
+        "joint_required_hazard": 0.110676,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.040994,
-         0.041709
+         0.02456,
+         0.025274
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
@@ -1929,34 +1929,34 @@
      },
      "at_published_high": {
       "published_svt_account_day_share": 0.86,
-      "composition_multiple": 1.3214,
+      "composition_multiple": 1.1668,
       "admissible_svt_churn_at_this_share": [
        0.047977,
        0.105012
       ],
       "phi_admitting_the_worlds_current_hazard": [
-       0.734326,
-       0.735346
+       0.611539,
+       0.612559
       ],
       "accountings": {
        "renewal_rescaled": {
-        "hazard_multiple_still_required": 1.6417,
-        "joint_required_hazard": 0.103614,
+        "hazard_multiple_still_required": 1.4818,
+        "joint_required_hazard": 0.103889,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.023509,
-         0.02453
+         0.018683,
+         0.019703
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false
        },
        "renewal_held": {
-        "hazard_multiple_still_required": 1.61,
-        "joint_required_hazard": 0.101614,
+        "hazard_multiple_still_required": 1.4684,
+        "joint_required_hazard": 0.10295,
         "joint_hazard_is_admissible": true,
         "phi_admitting_joint": [
-         0.058611,
-         0.059632
+         0.035163,
+         0.036184
         ],
         "record_refuses_the_joint_pair": false,
         "record_needs_more_than_the_fixed_route_can_supply": false

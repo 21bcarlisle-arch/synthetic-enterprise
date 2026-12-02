@@ -257,12 +257,23 @@ NO_LEVEL_CORRECTION = 1.0
 #: carries more of the level than ever, and that is the rung-1 debt, stated. Captures and grades:
 #: `docs/staging/records/SEAT_PREREGISTRATION_THE_LEVEL_ANCHOR_REFIT_ONTO_DESNZ_QEP_2_7_1_2026-10-03.md`
 #: and its sibling result.
+#: ─────────────────────────────────────────────────────────────────────────────────────────────
+#: SEVENTH TO TENTH PASSES, 2026-11-30 TO 12-01: 2021 ONLY. Fix-0 stopped the world re-asking one
+#: account at an offer and counting it twice, and production went back to 400 supply points. 15.249529
+#: was a fixed point on that world but was never landed. The default-tariff drift's payment gradient
+#: (W-A), `d04d7b2949` and the Census cohort traits (`115e591a59`) then moved the book, and it missed
+#: by +0.82pp (16.39%). Re-fitted to 12.570731 and captured at `ccbf092701`. 2021 lands at 15.571%
+#: against 15.571%, and its whole-book refit returns the same value, so it is a fixed point on 199
+#: accounts and 19 renewal decisions. The other years were not re-fitted. On this book they sit 0.8
+#: to 3.6pp low, and their refits swing up to 3x (2019: 22.9 on 18 decisions), which is a
+#: sample-size result, not a level. Grades P9-P21:
+#: `docs/staging/SEAT_FINDING_THE_FIX0_CAPTURES_TWICE_COUNTED_DEPARTURES_ARE_THE_WORLD_RE_ASKED_AT_AN_OFFER_NOT_TWO_FUELS_2026-11-27.md`.
 YEAR_LEVEL_ANCHOR: dict[int, float] = {
     2017: 6.202429,
     2018: 4.295421,
     2019: 8.081564,
     2020: 8.402043,
-    2021: 7.733780,
+    2021: 12.570731,
     2023: 2.033232,
     2024: 20.817509,
 }

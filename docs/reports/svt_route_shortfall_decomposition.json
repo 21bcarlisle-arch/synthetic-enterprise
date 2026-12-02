@@ -2,7 +2,7 @@
   "what_this_is": "which of the three factors under the SVT route's LEVEL is short of the published record, measured at `departure_level_anchor.NO_LEVEL_CORRECTION`. `departure_level_route_attribution.json` beside this file establishes that the SVT route carries the record's year-to-year shape at about half its level and that the renewal route cannot supply the rest; this says which leg of the SVT route the level is missing from. The reading is a BOUND on each factor's ceiling, not a fit, and nothing here chooses a value.",
   "measured_at_anchor": 1.0,
   "capture": "docs/reports/qep_g_second_qep_pass_anchor_departure_factors.json",
-  "world_level_digest": "cdba75ebb9197b33",
+  "world_level_digest": "3f5d1f61f355e9a3",
   "years": [
     "2017",
     "2018",
@@ -64,207 +64,207 @@
     "years": {
       "2019": {
         "re_referencing_factor": 1.0148,
-        "world_hazard": 0.213029,
-        "required_hazard_at_band_low": 0.30746,
-        "required_over_published_recent": 1.5373,
-        "required_over_re_referenced_recent": 1.5148,
-        "share_of_decisions_on_the_long_stayer_branch": 0.0505
+        "world_hazard": 0.210901,
+        "required_hazard_at_band_low": 0.314648,
+        "required_over_published_recent": 1.5732,
+        "required_over_re_referenced_recent": 1.5502,
+        "share_of_decisions_on_the_long_stayer_branch": 0.0367
       },
       "2020": {
         "re_referencing_factor": 0.9852,
-        "world_hazard": 0.173838,
-        "required_hazard_at_band_low": 0.305997,
-        "required_over_published_recent": 1.53,
-        "required_over_re_referenced_recent": 1.553,
-        "share_of_decisions_on_the_long_stayer_branch": 0.2683
+        "world_hazard": 0.19229,
+        "required_hazard_at_band_low": 0.304992,
+        "required_over_published_recent": 1.525,
+        "required_over_re_referenced_recent": 1.5479,
+        "share_of_decisions_on_the_long_stayer_branch": 0.1653
       }
     }
   },
   "per_year": {
     "2017": {
-      "accounts": 81,
-      "svt_pp_of_book": 7.8242,
-      "renewal_pp_of_book": 1.8729,
+      "accounts": 266,
+      "svt_pp_of_book": 9.0217,
+      "renewal_pp_of_book": 1.4992,
       "band_pct": [
         18.192,
         18.197
       ],
       "factors": {
-        "reach": 0.703704,
-        "exposure": 0.588062,
-        "hazard": 0.189071
+        "reach": 0.755639,
+        "exposure": 0.615662,
+        "hazard": 0.193923
       },
       "required_multiple": {
-        "at_band_low": 2.0857,
-        "at_band_midpoint": 2.086,
-        "at_band_high": 2.0864
+        "at_band_low": 1.8503,
+        "at_band_midpoint": 1.8506,
+        "at_band_high": 1.8509
       },
       "headroom_to_ceiling": {
-        "reach": 1.4211,
-        "exposure": 1.7005,
-        "hazard": 5.0246
+        "reach": 1.3234,
+        "exposure": 1.6243,
+        "hazard": 4.8988
       },
       "required_hazard": {
-        "at_band_low": 0.394352,
-        "at_band_midpoint": 0.394412,
-        "at_band_high": 0.394472
+        "at_band_low": 0.358816,
+        "at_band_midpoint": 0.358869,
+        "at_band_high": 0.358923
       },
-      "saturated_pp_of_book": 18.9071,
+      "saturated_pp_of_book": 19.3923,
       "saturation_reaches_band": true
     },
     "2018": {
-      "accounts": 70,
-      "svt_pp_of_book": 12.5234,
-      "renewal_pp_of_book": 1.6489,
+      "accounts": 242,
+      "svt_pp_of_book": 12.2255,
+      "renewal_pp_of_book": 0.9868,
       "band_pct": [
         19.062,
         19.066
       ],
       "factors": {
-        "reach": 0.8,
-        "exposure": 0.778039,
-        "hazard": 0.201202
+        "reach": 0.880165,
+        "exposure": 0.699887,
+        "hazard": 0.19846
       },
       "required_multiple": {
-        "at_band_low": 1.3904,
-        "at_band_midpoint": 1.3906,
-        "at_band_high": 1.3908
+        "at_band_low": 1.4785,
+        "at_band_midpoint": 1.4786,
+        "at_band_high": 1.4788
       },
       "headroom_to_ceiling": {
-        "reach": 1.25,
-        "exposure": 1.2853,
-        "hazard": 4.7216
+        "reach": 1.1362,
+        "exposure": 1.4288,
+        "hazard": 4.7868
       },
       "required_hazard": {
-        "at_band_low": 0.279759,
-        "at_band_midpoint": 0.279791,
-        "at_band_high": 0.279824
+        "at_band_low": 0.293421,
+        "at_band_midpoint": 0.293453,
+        "at_band_high": 0.293486
       },
-      "saturated_pp_of_book": 20.1202,
+      "saturated_pp_of_book": 19.846,
       "saturation_reaches_band": true
     },
     "2019": {
-      "accounts": 61,
-      "svt_pp_of_book": 13.7186,
-      "renewal_pp_of_book": 1.0203,
+      "accounts": 221,
+      "svt_pp_of_book": 13.5993,
+      "renewal_pp_of_book": 0.5309,
       "band_pct": [
         20.82,
         20.824
       ],
       "factors": {
-        "reach": 0.836066,
-        "exposure": 0.770249,
-        "hazard": 0.213029
+        "reach": 0.923077,
+        "exposure": 0.698555,
+        "hazard": 0.210901
       },
       "required_multiple": {
-        "at_band_low": 1.4433,
-        "at_band_midpoint": 1.4434,
-        "at_band_high": 1.4436
+        "at_band_low": 1.4919,
+        "at_band_midpoint": 1.4921,
+        "at_band_high": 1.4922
       },
       "headroom_to_ceiling": {
-        "reach": 1.1961,
-        "exposure": 1.2983,
-        "hazard": 4.4595
+        "reach": 1.0833,
+        "exposure": 1.4315,
+        "hazard": 4.5045
       },
       "required_hazard": {
-        "at_band_low": 0.30746,
-        "at_band_midpoint": 0.307491,
-        "at_band_high": 0.307522
+        "at_band_low": 0.314648,
+        "at_band_midpoint": 0.314679,
+        "at_band_high": 0.31471
       },
-      "saturated_pp_of_book": 21.3029,
+      "saturated_pp_of_book": 21.0901,
       "saturation_reaches_band": true
     },
     "2020": {
-      "accounts": 54,
-      "svt_pp_of_book": 10.7378,
-      "renewal_pp_of_book": 1.3099,
+      "accounts": 199,
+      "svt_pp_of_book": 12.2814,
+      "renewal_pp_of_book": 0.7315,
       "band_pct": [
         20.211,
         20.215
       ],
       "factors": {
-        "reach": 0.777778,
-        "exposure": 0.794172,
-        "hazard": 0.173838
+        "reach": 0.879397,
+        "exposure": 0.726281,
+        "hazard": 0.19229
       },
       "required_multiple": {
-        "at_band_low": 1.7602,
-        "at_band_midpoint": 1.7604,
-        "at_band_high": 1.7606
+        "at_band_low": 1.5861,
+        "at_band_midpoint": 1.5863,
+        "at_band_high": 1.5864
       },
       "headroom_to_ceiling": {
-        "reach": 1.2857,
-        "exposure": 1.2592,
-        "hazard": 5.4649
+        "reach": 1.1371,
+        "exposure": 1.3769,
+        "hazard": 4.9405
       },
       "required_hazard": {
-        "at_band_low": 0.305997,
-        "at_band_midpoint": 0.30603,
-        "at_band_high": 0.306062
+        "at_band_low": 0.304992,
+        "at_band_midpoint": 0.305024,
+        "at_band_high": 0.305055
       },
-      "saturated_pp_of_book": 17.3838,
+      "saturated_pp_of_book": 19.229,
       "saturation_reaches_band": false
     },
     "2021": {
-      "accounts": 48,
-      "svt_pp_of_book": 7.4289,
-      "renewal_pp_of_book": 1.2411,
+      "accounts": 199,
+      "svt_pp_of_book": 10.0317,
+      "renewal_pp_of_book": 0.5539,
       "band_pct": [
         15.567,
         15.571
       ],
       "factors": {
-        "reach": 0.895833,
-        "exposure": 0.735017,
-        "hazard": 0.112824
+        "reach": 0.904523,
+        "exposure": 0.777489,
+        "hazard": 0.142646
       },
       "required_multiple": {
-        "at_band_low": 1.9284,
-        "at_band_midpoint": 1.9287,
-        "at_band_high": 1.9289
+        "at_band_low": 1.4966,
+        "at_band_midpoint": 1.4968,
+        "at_band_high": 1.497
       },
       "headroom_to_ceiling": {
-        "reach": 1.1163,
-        "exposure": 1.3605,
-        "hazard": 8.4202
+        "reach": 1.1056,
+        "exposure": 1.2862,
+        "hazard": 6.6598
       },
       "required_hazard": {
-        "at_band_low": 0.217568,
-        "at_band_midpoint": 0.217599,
-        "at_band_high": 0.217629
+        "at_band_low": 0.21348,
+        "at_band_midpoint": 0.213508,
+        "at_band_high": 0.213537
       },
-      "saturated_pp_of_book": 11.2824,
+      "saturated_pp_of_book": 14.2646,
       "saturation_reaches_band": false
     },
     "2024": {
-      "accounts": 49,
-      "svt_pp_of_book": 4.1076,
-      "renewal_pp_of_book": 0.287,
+      "accounts": 226,
+      "svt_pp_of_book": 5.1677,
+      "renewal_pp_of_book": 0.1721,
       "band_pct": [
         9.026,
         9.031
       ],
       "factors": {
-        "reach": 0.918367,
-        "exposure": 0.708677,
-        "hazard": 0.063114
+        "reach": 0.946903,
+        "exposure": 0.77842,
+        "hazard": 0.07011
       },
       "required_multiple": {
-        "at_band_low": 2.1275,
-        "at_band_midpoint": 2.1281,
-        "at_band_high": 2.1287
+        "at_band_low": 1.7133,
+        "at_band_midpoint": 1.7138,
+        "at_band_high": 1.7143
       },
       "headroom_to_ceiling": {
-        "reach": 1.0889,
-        "exposure": 1.4111,
-        "hazard": 15.0521
+        "reach": 1.0561,
+        "exposure": 1.2847,
+        "hazard": 13.5501
       },
       "required_hazard": {
-        "at_band_low": 0.134275,
-        "at_band_midpoint": 0.134313,
-        "at_band_high": 0.134352
+        "at_band_low": 0.12012,
+        "at_band_midpoint": 0.120153,
+        "at_band_high": 0.120187
       },
-      "saturated_pp_of_book": 6.3114,
+      "saturated_pp_of_book": 7.011,
       "saturation_reaches_band": false
     }
   },

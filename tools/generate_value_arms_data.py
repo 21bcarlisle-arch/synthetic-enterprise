@@ -280,8 +280,13 @@ THREE_ARM_PATH = PROJECT / "docs" / "observability" / "value_cycle_ab_s1_three_a
 #: MOVED 2026-10-08 TOGETHER WITH `CURRENT_WORLD_NOISE_FLOOR_PATH`, same world digest: the
 #: `20261008r` pair re-took both at committed origin `45122d156`, after the register recovery
 #: (`212c6396a`). Every settled move from `h` is realised bad debt; R1-R5 graded in the W2_20 finding.
+#:
+#: MOVED 2026-12-02 TOGETHER WITH `CURRENT_WORLD_NOISE_FLOOR_PATH`, to world `3f5d1f61f355e9a3`: the
+#: `20261201a` pair re-took both at origin `38a06c0efd` plus the 2021 anchor 12.570731 (Fix-0 P20).
+#: The `20261130a` pair (2021 = 15.249529) never landed: that anchor missed on anchor9. World commits
+#: after this base are blind to the digest and named in the sentence below.
 CURRENT_WORLD_THREE_ARM_PATH = (
-    PROJECT / "docs" / "observability" / "value_cycle_ab_s1_three_arm_20261008r.json")
+    PROJECT / "docs" / "observability" / "value_cycle_ab_s1_three_arm_20261201a.json")
 #: WHAT MOVED BETWEEN THE LAST PUBLISHED PAIR AND THIS ONE, IN WORDS A READER CAN CHECK. The world
 #: digest is the same across them, so nothing generated says the worlds differ -- the digest
 #: identifies the departure level and the homes and is blind to a behaviour switch (graded Q0 of
@@ -290,12 +295,15 @@ CURRENT_WORLD_THREE_ARM_PATH = (
 #: Rewrite it whenever the pair moves; it names the commit it is relative to so a stale copy reads
 #: as stale.
 CURRENT_WORLD_CHANGED_SINCE_THE_LAST_READING = (
-    "What changed since the previous reading (run at b2ec5147a): the same departure level, on "
-    "newer code. When a written-off debt is later recovered, the world now recovers less of it, "
-    "so each arm keeps a little more bad debt and its settled net falls by about GBP 570 to 680. "
-    "Nothing else in the settled figures moved, and the book is the same size. The value arm's "
-    "advantage over control moved by GBP 110, a twelfth of one noise-floor spread, which says "
-    "nothing either way about selection.")
+    "What changed since the previous reading (run at 45122d156): eight weeks of world and supplier "
+    "code, and a new 2021 departure level. Fix-0 stopped the world asking one account at an offer "
+    "and counting it twice, and the 2021 level was re-fitted on that world (7.73 to 12.57), so 2021 "
+    "departures again match the published rate. The book and the level both moved, so no change in "
+    "the figures is credited to either one. This reading was taken at 38a06c0efd. These later world "
+    "commits are NOT in it: gas-heated homes settle gas at their own dwelling's level (c68e5d6f01), "
+    "electric-heated homes leave part of the home unheated (ebaa42529a), the smart-meter exchange "
+    "on by default (41edb5fcd5), and settlement reading every clock-change day's real periods "
+    "(c99ccf8927, 9a2df00f95).")
 #: THE SAME CODE AS THE CURRENT-WORLD RUN WITH W2_20 (`81732ffe2`) REVERTED, control arm only, full
 #: window: what the control book would have been without heating drawn given the gas meter. Run in
 #: the locked worktree `/var/tmp/se-w220-full-R` at `b2ec5147a` with `81732ffe2`'s five code paths
@@ -609,8 +617,10 @@ AUC_FAMILY_SOURCE = "the 12-seed AUC-carrying floor of 2026-09-17"
 #: MOVED 2026-10-05 with `CURRENT_WORLD_THREE_ARM_PATH`, to the same seeds re-drawn at `a9e6f2144`.
 #: MOVED 2026-10-08 with `CURRENT_WORLD_THREE_ARM_PATH`, to the same seeds re-drawn at `b2ec5147a`.
 #: MOVED 2026-10-08 with `CURRENT_WORLD_THREE_ARM_PATH`, to the same seeds re-drawn at `45122d156`.
+#: MOVED 2026-12-02 with `CURRENT_WORLD_THREE_ARM_PATH`, to the same seeds re-drawn at `38a06c0efd`
+#: plus the 2021 anchor, run alone after the 2 Dec global-OOM kill.
 CURRENT_WORLD_NOISE_FLOOR_PATH = (
-    PROJECT / "docs" / "observability" / "value_cycle_ab_s1_noise_floor_20261008r.json")
+    PROJECT / "docs" / "observability" / "value_cycle_ab_s1_noise_floor_20261201a.json")
 #: The ONE redraw mode whose seed spread bounds the published contrast, in the undecomposed
 #: artefact's own words (`redraw_scope.means`): "every household re-drawn -- the undecomposed
 #: floor, and the only mode whose spread bounds the published figure directly".

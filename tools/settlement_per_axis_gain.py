@@ -196,6 +196,26 @@ FILED_RECORDS = (
             "ratio": 1.7237,
         },
     },
+    {
+        "filed": "2026-12-02",
+        "base": "origin/main 749c76d497 + the Fix-0 2021 anchor 12.570731 (world 3f5d1f61f355e9a3, homes 6bbaf9bc65f762aa); the anchor moved the level digest",
+        "source": "SEAT_RESULT_THE_SETTLEMENT_SELECTION_RE_FILED_IN_THE_FIX0_ANCHOR_WORLD_2026-12-02.md",
+        "world": {
+            "level_digest": "3f5d1f61f355e9a3",
+            "home_digest": "6bbaf9bc65f762aa",
+        },
+        #: Measured, seed 42. Identical to the cdba75 entry above on every leg: the level anchor sits
+        #: downstream of the home selection, so only the world's name moved.
+        "scalars": {
+            "cull_settled": 269,
+            "cull_cy": 4995.2,
+            "chosen_settled": 248,
+            "chosen_cy": 4996.1,
+            "worst_ks_cull": 0.03649,
+            "worst_ks_chosen": 0.02117,
+            "ratio": 1.7237,
+        },
+    },
 )
 
 
