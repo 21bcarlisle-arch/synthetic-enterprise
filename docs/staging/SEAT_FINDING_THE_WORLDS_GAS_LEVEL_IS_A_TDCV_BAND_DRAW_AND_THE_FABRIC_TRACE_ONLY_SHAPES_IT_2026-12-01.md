@@ -133,3 +133,57 @@ handed off as `gas-level-from-the-fabric-trace-not-the-tdcv-draw`.
 **Keep it apart from the electric arm.** That remains the earlier page's rule. Electric homes already
 settle on their trace, so this switch does not touch them. It cannot move electric detached homes in
 either direction.
+
+## The build (2026-12-02, item `gas-level-from-the-fabric-trace-not-the-tdcv-draw`)
+
+K8 page first: `docs/market_research/a_gas_heated_homes_annual_level_is_its_dwellings_serl_figs_44_45_2026-12-02.md`.
+
+- `SeasonalGasSplit.annual_kwh_at_reference_hdd`: the trace's base in kWh a year plus its space heating
+  per degree-day times `GAS_HDD_REFERENCE_ANNUAL`. Set only where the trace read its own split.
+- `run_phase2b.GAS_LEVEL_FROM_THE_FABRIC_TRACE` (default True): `register_gas_premises_on_their_own_reads`
+  takes `world_base_for`, and `_WORLD_BASE_AQ_KWH` becomes that level over the household's EPC multiplier
+  on the trace's first day. Settlement multiplies the base by the multiplier on the term's day, so it gives
+  the level back, and a later retrofit or heat pump still moves it by its ratio. The registry AQ is made
+  from it. A moved gas leg takes its new dwelling's level when its split is refitted. Non-fabric and
+  refused homes keep the draw. `live_population._gas_aq_kwh` is untouched: those homes still take the draw,
+  and it is the roster's registered starting value until the reads replace it.
+- `NOT_VALIDATED_STATEMENT` said the level "is the company's own declared AQ and is unchanged". That is no
+  longer true for a fabric home. It is corrected in the constant and on the page
+  (`what-a-house-does-to-its-energy`, residuals rung), in the same commit.
+
+**The arithmetic at real inputs** (`/var/tmp/se-gaslevel/probe.py`). The 90 book homes, split fitted on
+the 2021 C1 trace, settled over 2022 by the two-term form on 2022 C1 HDD. 89 were fitted; PROS-2017-0297
+was refused and keeps the draw. 2022 kWh/day medians:
+
+| | book (draw) | settled by the build | trace 2022 | SERL |
+|---|---|---|---|---|
+| flat (15) | 20.8 | 9.3 | 8.5 | 13.53 |
+| terraced (23) | 29.9 | 21.5 | 20.7 | 24.19 |
+| semi (25) | 28.6 | 30.1 | 29.2 | 27.08 |
+| detached (26) | 21.7 | 33.1 | 32.3 | 35.90 |
+| band 1 (7) | 21.4 | 9.3 | 8.2 | 11.92 |
+| band 2 (21) | 19.8 | 19.2 | 18.1 | 21.62 |
+| band 3 (15) | 28.6 | 33.8 | 34.3 | 33.12 |
+| band 4 (2) | 16.3 | 46.7 | 45.4 | 43.37 |
+| band 5 (3) | 29.7 | 68.1 | 58.2 | 57.19 |
+
+Settled sits within about 1–13% of the trace's own 2022, except band 5 (+17%, n = 3). The two-term form
+is linear in HDD from 2021's fit, and 2022 had 14% fewer HDD than 2021 on C1. The trace's own balance point
+and its 2022 price response are not in that line. I cannot yet say which carries band 5, and n = 3 does
+not justify a separate test.
+
+## Pre-registration of the book pair (written 2026-12-02, before either book)
+
+One variable: `GAS_LEVEL_FROM_THE_FABRIC_TRACE` False against True, same seed, same base. Graded on
+2022 `true_consumption_kwh` of gas-heated fabric homes, by built form and floor-area band.
+
+- **Q1.** corr(HLC, settled 2022 gas) rises from ~0.23 to above 0.7.
+- **Q2.** By built form the medians order flat < terraced < semi < detached. Each is within ±30% of
+  SERL Fig 45 except flats, which I expect to be 25–45% under.
+- **Q3.** By floor-area band, bands 2–5 are within ±20% of SERL Fig 44; band 1 is under by 20–40%.
+- **Q4.** The book's total 2022 gas over gas-heated fabric homes moves by less than ±15%. The draw's
+  median is 25.4 and the build's 21.5, so I expect it to FALL, by about 10%.
+- **Q5.** Electric-heated homes' settled electricity is identical between the arms to the kWh.
+
+If Q1 or Q2's ordering fails, the switch did not reach settlement and the arm is a defect, not a result.
+P&L is not graded (R13).

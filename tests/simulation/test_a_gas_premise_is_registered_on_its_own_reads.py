@@ -102,3 +102,43 @@ def test_the_gb_station_departure_is_the_observed_year_over_the_normal():
     assert abs(gb_hdd_departure_over(days_2016) - 2021.0 / 2060.9) < 0.003
     with pytest.raises(KeyError):
         gb_hdd_departure_over(["2031-01-15"])
+
+
+def test_a_fabric_gas_home_settles_at_its_traces_level_and_the_registry_follows_it():
+    """THE DEFECT (2026-12-01): corr(heat-loss coefficient, settled 2022 gas) was 0.23 over 90 book
+    homes, because the world's level was a TDCV-band draw and the trace only shaped it.
+
+    ONE control over the partition: a home whose split carries a level settles on it (over its EPC
+    multiplier on the trace's day, so the multiplier on that day gives the level back) and its
+    registry AQ is made of it; a home with no level, a regressed split or the switch off keeps the
+    draw. A switch that never takes the trace reds the first assert; one that always does reds the
+    rest."""
+    from types import SimpleNamespace
+
+    from simulation.run_phase2b import _gas_world_base_from_trace
+
+    traced = SimpleNamespace(annual_kwh_at_reference_hdd=20000.0)
+    assert _gas_world_base_from_trace(traced, 1.25) == 16000.0
+    assert _gas_world_base_from_trace(SimpleNamespace(annual_kwh_at_reference_hdd=None), 1.25) is None
+    assert _gas_world_base_from_trace(None, 1.25) is None
+    try:
+        rp.GAS_LEVEL_FROM_THE_FABRIC_TRACE = False
+        assert _gas_world_base_from_trace(traced, 1.25) is None
+    finally:
+        rp.GAS_LEVEL_FROM_THE_FABRIC_TRACE = True
+
+    big = {"customer_id": "SYN-T-BIG", "segment": "resi", "aq_kwh": 9500.0,
+           "acquisition_date": "2016-01-01"}
+    drawn = {"customer_id": "SYN-T-DRAWN", "segment": "resi", "aq_kwh": 9500.0,
+             "acquisition_date": "2016-01-01"}
+    try:
+        list(register_gas_premises_on_their_own_reads(
+            [big, drawn], lambda _c, _d: 1.25, "2016-01-01",
+            hdd_for=_normal_cell, station_departure_over=_normal_station,
+            world_base_for=lambda c: _gas_world_base_from_trace(
+                traced if c == "SYN-T-BIG" else None, 1.25)))
+        assert _world_gas_aq(big) == 16000.0 and abs(big["aq_kwh"] - 20000.0) <= 0.1, big
+        assert _world_gas_aq(drawn) == 9500.0 and abs(drawn["aq_kwh"] - 9500.0 * 1.25) <= 0.1, drawn
+    finally:
+        rp._WORLD_BASE_AQ_KWH.clear()
+        rp._AQ_REWRITTEN.clear()

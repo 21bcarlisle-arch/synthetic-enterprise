@@ -731,6 +731,25 @@ _AQ_REWRITTEN: dict[str, tuple[float, float]] = {}
 _AQ_STATION_UNREAD: dict[str, str] = {}
 
 
+#: A gas-heated home with a fabric trace settles at its DWELLING's level, the trace's own year at
+#: reference HDD (`SeasonalGasSplit.annual_kwh_at_reference_hdd`), not a TDCV-band draw blind to it.
+#: Baseline fidelity (R13), graded on SERL Figs 44/45: docs/market_research/a_gas_heated_homes_
+#: annual_level_is_its_dwellings_serl_figs_44_45_2026-12-02.md. False is the TDCV draw, for the pair.
+GAS_LEVEL_FROM_THE_FABRIC_TRACE = True
+
+
+def _gas_world_base_from_trace(split, multiplier_on_trace_day: float) -> float | None:
+    """The `_WORLD_BASE_AQ_KWH` that settles this home at its trace's level, or None to keep the draw.
+
+    The base is the level over the household's EPC multiplier on the trace's first day, because
+    settlement multiplies the base by the multiplier on each term's day: a later change in it (a
+    retrofit, a heat pump) still moves the gas by its ratio, and on the trace's own day it is 1."""
+    if not GAS_LEVEL_FROM_THE_FABRIC_TRACE or split is None or multiplier_on_trace_day <= 0.0:
+        return None
+    level = getattr(split, "annual_kwh_at_reference_hdd", None)
+    return round(level / multiplier_on_trace_day, 1) if level else None
+
+
 def _world_gas_aq(customer: dict) -> float:
     """The level the WORLD settles this gas premise on, before the household's multiplier."""
     return _WORLD_BASE_AQ_KWH.get(customer["customer_id"], customer["aq_kwh"])
@@ -738,7 +757,7 @@ def _world_gas_aq(customer: dict) -> float:
 
 def register_gas_premises_on_their_own_reads(customers, gas_multiplier_for, run_start: str, *,
                                              heating_fraction_for=None, hdd_for=None,
-                                             station_departure_over=None):
+                                             station_departure_over=None, world_base_for=None):
     """Hand each domestic gas premise the AQ Xoserve would: its own meter's use, weather-normal.
 
     docs/market_research/a_gas_meter_points_aq_is_made_from_its_own_reads.md s.3 and s.6. The read
@@ -754,7 +773,9 @@ def register_gas_premises_on_their_own_reads(customers, gas_multiplier_for, run_
     `heating_fraction_for(cid, level)` is the household's own fitted share, None for the population
     0.85; `hdd_for` and `station_departure_over` are the world's cell HDD and the GB departure,
     injectable for controls. The drawn level moves to `_WORLD_BASE_AQ_KWH` first, so the demand
-    does not move. Clears the map, then yields `(cid, drawn, own)` per premise.
+    does not move -- unless `world_base_for(cid)` names the dwelling's own base (the fabric trace's
+    level, `_gas_world_base_from_trace`), which the world then settles and the reads are made of.
+    Clears the map, then yields `(cid, drawn, own)` per premise.
     """
     from sim.weather_hdd import gb_hdd_departure_over
     from simulation.gas_settlement import GAS_HDD_REFERENCE_ANNUAL
@@ -772,12 +793,13 @@ def register_gas_premises_on_their_own_reads(customers, gas_multiplier_for, run_
         drawn = float(customer["aq_kwh"])
         if cid in _AQ_REWRITTEN and _AQ_REWRITTEN[cid][1] == drawn:
             drawn = _AQ_REWRITTEN[cid][0]
-        _WORLD_BASE_AQ_KWH[cid] = drawn
+        base = (world_base_for(cid) if world_base_for else None) or drawn
+        _WORLD_BASE_AQ_KWH[cid] = base
         mults = [gas_multiplier_for(cid, d) for d in days]
-        level = drawn * sum(mults) / 365
+        level = base * sum(mults) / 365
         own_f = heating_fraction_for(cid, level) if heating_fraction_for else None
         f = _GAS_BOILER_HEATING_FRACTION if own_f is None else own_f
-        use = sum(drawn * m * (f * hdd_for(d, cid) / GAS_HDD_REFERENCE_ANNUAL + (1.0 - f) / 365)
+        use = sum(base * m * (f * hdd_for(d, cid) / GAS_HDD_REFERENCE_ANNUAL + (1.0 - f) / 365)
                   for d, m in zip(days, mults))
         try:
             g = station_departure_over(days)
@@ -2467,7 +2489,11 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
                 GAS_CUSTOMERS, household_demand_register.gas_eac_multiplier_for_date, REPORT_START,
                 heating_fraction_for=lambda _c, _lvl: (
                     gas_heating_fraction_by_customer[_c].heating_fraction_for(_lvl)
-                    if _c in gas_heating_fraction_by_customer else None)):
+                    if _c in gas_heating_fraction_by_customer else None),
+                world_base_for=lambda _c: _gas_world_base_from_trace(
+                    gas_heating_fraction_by_customer.get(_c),
+                    household_demand_register.gas_eac_multiplier_for_date(
+                        _c, _fabric_start.isoformat()))):
             if abs(_own_aq - _drawn_aq) > 0.1 * _drawn_aq:
                 print(f"  registry AQ {_gas_cid}: drawn {_drawn_aq} -> own reads {_own_aq:.0f} kWh")
         if _AQ_STATION_UNREAD:
@@ -3773,7 +3799,7 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
             _WORLD_BASE_EAC_KWH.pop(cid, None)  # the new home's own level, as before
         # ...and a GAS LEG that moved with it (s.8.7, choice 3): the new home's coordinate, and the
         # heating share refitted on the new dwelling's own gas trace under the household's
-        # occupancy. Its sky already turned on the move date (`_carry_gas_leg`); its AQ is kept.
+        # occupancy. Its sky already turned on the move date (`_carry_gas_leg`); its registered AQ is kept.
         if cid in _gas_relocation_pending:
             _new_home = _gas_relocation_pending.pop(cid)
             get_customer(cid)["location"] = _new_home["location"]
@@ -3789,6 +3815,12 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
                 gas_shape_refusals.append(_split)
             else:
                 gas_heating_fraction_by_customer[cid] = _split
+                # ...and the new dwelling's level, from this term (its registered AQ waits on reads).
+                _moved_base = _gas_world_base_from_trace(
+                    _split, household_demand_register.gas_eac_multiplier_for_date(cid, _fit_dates[0])
+                    if household_demand_register is not None else 0.0)
+                if _moved_base is not None:
+                    _WORLD_BASE_AQ_KWH[cid] = _moved_base
 
         # B7 slice 2: a home move ends this household's supply at the move date. Asked once, at
         # the household's first term (the heap is chronological), over its own supply window, so

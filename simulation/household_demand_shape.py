@@ -91,8 +91,10 @@ NOT_VALIDATED_STATEMENT = (
     "any measured household. No per-household gas shape observation is available to us: "
     "Elexon Profile Class 1 is one population-average curve on a 1997 reference year, and "
     "SERL's half-hourly panel is accredited-access and is not pursued. The shape follows "
-    "from this home's fabric, its occupancy and its weather; the annual volume it is "
-    "applied to is the company's own declared AQ and is unchanged by it."
+    "from this home's fabric, its occupancy and its weather. Where the home has a fabric trace, "
+    "the world also settles its annual gas at that trace's own level, graded only against SERL's "
+    "published medians by floor area and building type; the company's declared AQ is made from "
+    "the meter's reads and is unchanged by the shape."
 )
 
 #: The minimum spread of daily HDD a window must show before the two terms can be told
@@ -116,8 +118,9 @@ class SeasonalGasSplit:
     """One household's own seasonal gas split, in the parameterisation
     `gas_settlement.resi_daily_gas_kwh` already consumes.
 
-    `heating_fraction` replaces the population constant for THIS household and nothing
-    else: the annual volume stays the company's declared AQ.
+    `heating_fraction` replaces the population constant for THIS household. Its annual level is
+    `annual_kwh_at_reference_hdd` where the trace read its own split (`run_phase2b.
+    GAS_LEVEL_FROM_THE_FABRIC_TRACE`); the company's declared AQ is made from the reads of it.
     """
 
     customer_id: str
@@ -138,6 +141,12 @@ class SeasonalGasSplit:
     #: burns 1,380 kWh a year of it; as a share of a 14,815 kWh trace applied to a 6,472 kWh AQ it
     #: settled as 600.
     flat_kwh_per_year: float | None = None
+    #: The trace's own year at the reference HDD, in kWh: its hot water and cooking plus its space
+    #: heating per degree-day times `hdd_reference_annual`. The two-term form settled on this AQ
+    #: with `heating_fraction_for(it)` is the trace's line, so it is the dwelling's level
+    #: (docs/market_research/a_gas_heated_homes_annual_level_is_its_dwellings_serl_figs_44_45_2026-12-02.md).
+    #: None when the fraction was regressed: a fitted line's level is not read as the home's.
+    annual_kwh_at_reference_hdd: float | None = None
 
     def heating_fraction_for(self, aq_kwh: float) -> float:
         """The fraction to settle an `aq_kwh` year on. Where the trace gave its base in kWh,
@@ -354,6 +363,9 @@ def seasonal_gas_split(
             hdd_spread=spread,
             fit_r_squared=1.0 - ss_res / ss_tot if ss_tot > 0 else 0.0,
             flat_kwh_per_year=(total - sum(daily_space_heating_kwh)) * 365.0 / n,
+            annual_kwh_at_reference_hdd=(
+                (total - sum(daily_space_heating_kwh)) * 365.0 / n
+                + sum(daily_space_heating_kwh) / sum_h * hdd_reference_annual),
         )
 
     annual_heating = slope * hdd_reference_annual

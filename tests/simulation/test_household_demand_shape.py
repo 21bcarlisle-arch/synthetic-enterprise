@@ -397,3 +397,25 @@ def test_the_incoming_occupier_path_carries_the_gas_split_through_the_rule():
     calls = [n for n in ast.walk(admit) if isinstance(n, ast.Call)
              and isinstance(n.func, ast.Name) and n.func.id == "carry_premise_split_to_occupier"]
     assert calls, "an incoming occupier's gas leg no longer carries its premise's split"
+
+
+def test_the_traces_level_at_reference_hdd_settles_its_own_year():
+    """THE DEFECT (2026-12-01): a gas home settled at a TDCV-band draw blind to its dwelling, and its
+    trace only shaped it (docs/staging/SEAT_FINDING_THE_WORLDS_GAS_LEVEL_IS_A_TDCV_BAND_DRAW_AND_THE_
+    FABRIC_TRACE_ONLY_SHAPES_IT_2026-12-01.md). The level the split now carries is the trace's year
+    at REFERENCE weather: a trace read in a year 10% warmer than the reference, settled by the
+    two-term form over the reference year, gives its 4 kWh/day base whole and its heating per
+    degree-day times the reference HDD. A level that is the trace's raw year (the warm year's
+    total) reds the first assert; one that normalises the base by HDD too reds the second. A
+    regressed split carries no level."""
+    ref = _reference_year_hdd()
+    warm = [0.9 * h for h in ref]
+    heat = [8.0 * h for h in warm]
+    read = seasonal_gas_split("h", [4.0 + x for x in heat], warm, daily_space_heating_kwh=heat)
+    level = read.annual_kwh_at_reference_hdd
+    f = read.heating_fraction_for(level)
+    assert sum(resi_daily_gas_kwh(level, h, heating_fraction=f) for h in ref) == pytest.approx(
+        4.0 * len(ref) + 8.0 * GAS_HDD_REFERENCE_ANNUAL)
+    assert sum(resi_daily_gas_kwh(level, 0.0, heating_fraction=f) for _ in range(365)) == (
+        pytest.approx(4.0 * 365.0))
+    assert seasonal_gas_split("h", [4.0 + x for x in heat], warm).annual_kwh_at_reference_hdd is None
