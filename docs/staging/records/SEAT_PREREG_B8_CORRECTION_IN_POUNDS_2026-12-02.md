@@ -63,3 +63,15 @@ changes no world, curriculum or ruling, so it is not a G9 wait.
 
 World acquisition stays percent-keyed (§3.1 of the knowledge page), and that is a world fidelity
 defect owed separately. C29's size-blind acquisition budget is also out of scope.
+
+## One change after registration: the queue edge (22:38Z, 2 Dec)
+
+Only the condition for starting the run changed. The command, sha (749c76d49), seeds, script and
+predictions are as registered above. The first queue (pid 3387285) waited on
+`/var/tmp/se-ep1held/readout.json`, but the EP1 relaunch that would write it died at 20:19:33Z
+("worktree is not at def2b9fdfc"), and a second wave at 22:27Z left only warnings. The pair could
+never start. That queue unit was stopped with `systemctl --user stop`, and the same command was
+relaunched with `--awaits /var/tmp/se-weights-book/run_output.json`. The edge only exists to keep
+the run off the same machine as weights-book. That artefact had been written at 21:34Z and
+weights-book had ended, so the launcher admitted the pair at once (19.7 of 23.0 GB declared) as
+`longjob-b8-pounds-pair`.
