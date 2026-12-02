@@ -22,6 +22,7 @@ origin. "Acts on" comes from the code at origin, not from the record.
 | 8 | Expected-tenure value of a kept household | Named in s.12g's BELOW step 2. **Not built.** No switch on origin. | "only on 'volume'" | One arm against A on 61118 | Value test |
 | 9 | `SMART_METER_EXCHANGE` (`simulation/meter_reads.py:441`) | `SEAT_PREREG_THE_SMART_METER_EXCHANGE_SWITCH_FOR_D48_2026-11-15` | "Any result whose two arms, or whose result and baseline, straddle the flip cannot be attributed." Off until the per-customer, opex-credit, bad-debt and retention-netting arms are graded. | D48 and the value arms, re-taken | **The world.** It moves the digest. |
 | 10 | `A_WOKEN_SVT_STAYER_REFIXES` (`simulation/contact_response.py:220`) | C30 arms (`SEAT_PREREG_C30_*_2026-10-2{3,4}`) only | None found for the standing book | C30's arm C | World response. Out of this queue: no switch-on rule exists to order. |
+| 11 | `SMART_METER_TILTED_BY_TENURE` (`simulation/population_draw.py`, built 19c87f66a7; added 2 Dec) | `SEAT_PREREG_THE_SMART_METER_TENURE_TILT_ON_THE_BOOK_AFTER_S5_2026-12-02` | "Built default-off because world switches go on the standing book one at a time." | P1–P4 there: the hand-read share among private renters, and the estimated-bill and catch-up legs by tenure, on the first book carrying it | **The world.** It moves who is read by hand, not how many, so it re-bases D48 and the estimated-bill legs as #9 did. |
 
 The other `False` fields in `DecisionPolicy` (`retention_weighs_save_odds` and its dependants,
 `renewal_rate_bills_the_shared_rise`, `next_best_action_*`, `save_offer_decides_per_household`,
@@ -71,6 +72,8 @@ read.
   books it needs. B8's P5 step 1 still applies: Directions ¶7 is read before the flip.
 - **S5. #9, the smart-meter exchange.** It is last because it moves the digest and so re-bases the
   value arms. Its own rule makes it wait on those arms being graded.
+
+- **S6. #11, the smart-meter tenure tilt** (added 2 Dec). It is a world switch, so it goes on a standing book of its own after S5. On 2 Dec, S1 (a1eee4d921), S3 (802a18f42e), S4 (61c00eeb50) and S5 (41edb5fcd5) are taken, and the company's losses pricing (c08d6d5a57) is on by default. No book read since carries S5. S6 therefore waits on the default book at 9942fd3f73 (`/var/tmp/se-weights-book/run_output.json`), which carries both and is its baseline. On the old book it moves 13 drawn accounts' acquisition meter (its pre-registration §1), so it is near-null in £ and is flipped on fidelity (EHS 2022-23 AT3.7), not on the book's answer.
 
 **Arms (supplier levers, ordered by the gap; they can run in the box between standing books).** No arm
 touches the standing book, so none of them waits on S0–S5. They do compete with S0–S5 for one box.
