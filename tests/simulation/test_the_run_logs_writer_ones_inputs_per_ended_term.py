@@ -15,7 +15,8 @@ from company.pricing.renewal_rate_chain import PortfolioMarginBook
 
 WINDOW_END = "2017-12-31"
 FIELDS = {"billing_account", "customer_id", "commodity", "term_start", "tariff_type", "net_margin",
-          "revenue", "standing_charge_revenue", "standing_charge_cost", "volume_mwh", "admitted"}
+          "revenue", "standing_charge_revenue", "standing_charge_cost", "volume_mwh", "admitted",
+          "company_forward_price_gbp_per_mwh"}
 
 
 def _end(book, tariff_type, account="A", held=False):
@@ -54,3 +55,12 @@ def test_an_admitted_row_carries_the_rate_writer_one_learned(run):
         assert r["tariff_type"] == "fixed" and unit > 0
         assert math.isfinite((r["net_margin"] - r["standing_charge_revenue"]
                               + r["standing_charge_cost"]) / unit)
+
+
+def test_a_fixed_electricity_row_carries_the_forward_its_strike_was_built_from(run):
+    """The losses pair's P1 could not be graded: no book logged the forward behind each strike
+    (`docs/staging/records/SEAT_GRADE_THE_COMPANY_PRICES_ELECTRICITY_LOSSES_PAIR_2026-12-02.md`).
+    Red on that code: the key was absent from every row."""
+    fixed = [r for r in run["term_margin_log"]
+             if r["commodity"] == "electricity" and r["tariff_type"] == "fixed"]
+    assert fixed and all(r["company_forward_price_gbp_per_mwh"] > 0 for r in fixed)

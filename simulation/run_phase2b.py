@@ -3953,6 +3953,9 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
 
         forward_price = term["forward_price_gbp_per_mwh"]        # sim's sophisticated estimate
         company_fwd = term.get("company_forward_price_gbp_per_mwh", forward_price)
+        # Logged without the world-forward fallback: a term the company quoted no forward for
+        # reads None in the book, not the world's number under the company's name.
+        _term_company_fwd = term.get("company_forward_price_gbp_per_mwh")
         unit_rate = term["unit_rate_gbp_per_mwh"]
         term_tariff_type = term.get("tariff_type", "fixed")
         # A spliced segment carries the index of the term it replaced and advances nothing.
@@ -6493,6 +6496,8 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
             "term_start": term_start_str, "tariff_type": term_tariff_type,
             "net_margin": actual_net, "revenue": term_revenue, **_standing,
             "volume_mwh": _volume_mwh, "admitted": _admitted,
+            # The forward the strike was built from, so a pricing pair can test its move against it.
+            "company_forward_price_gbp_per_mwh": _term_company_fwd,
         })
 
         # KNIFE3 step 23 (§3r): the backward-looking arm of the SAME desk — was the
