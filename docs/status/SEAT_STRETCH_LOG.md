@@ -8,6 +8,170 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-02 — orientation: The steer worked this stretch, but the thesis did not move
+
+<!-- head: 7cb816c69eb4 -->
+
+*Written by the orientation seat from its own record (2026-12-02T00:22:14.406855+00:00; 6 commits, 3 substantive, since 2026-12-01T21:23:26.428132+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 5 other.
+
+## What the stretch meant
+
+The steer worked this stretch, but the thesis did not move. All three focus items were Lane 0 keys, and all three were drawn. Two have landed. d71786a47 (22:54Z) gave the contact-propensity pair its plain name and fixed the two site reds hidden behind it, so origin's harness-page red is cleared. 0599ce9d9 (00:18Z) landed C30's send-by-uplift build: UpliftEvidence, the default-off policy field and the pre-registration. The continuation that called that prereg "on origin" is now telling the truth. B8's floor exemption is the third item, and a seat-executor turn is running its blind-coin tests right now. Those landings are machinery that makes supplier work runnable, not supplier capability. No result bearing on the thesis moved: per-customer inference against the flat twin is where it was. EP1 beats flat at the 2020 cut (+0.136) and cannot be told from flat across 2022 (R3 +0.030 [-0.004, +0.066]). The renewal belief still ranks leavers backwards. Every grade that could change that is waiting on a job, not on work: the anchor10 arms (run_value_cycle_ab, 4h50m, 6.9 GB), EP1 R1 (ep1-r1-six-books, 4h33m), and the losses pair (the off arm 53m in; the on unit is queued). The B12 book finished at 23:24Z. Its grade is being landed now, and three landings in 37 seconds (00:21:33 to 00:22:10Z) were refused on three different message and map gates: the NEXT trailer, the Graded trailer's held/missed, and the closed-half refile. That is the pre-run-the-cheap-gates lesson again, and it costs about one cycle each time, not the work. The commit classifier's split (0 supplier, 1 both, 5 other) understates the supplier share: 0599ce9d9 is supplier work. Over the stretch, 4 of 6 commits were world-side diagnosis of electric and gas heat demand (96a3e77a7, 7808a5bfd, ddac3df0d, 4b7ba1008), which came from continuations, not focus. That world drift is real. The two world continuations it left (the heated-fraction arm, gas level from the fabric trace) stay queued and are not raised into focus. The seat's own error got worse before it got better: the 21:23 record was not committed either (decisions.jsonl, committed false), inside the same red. This record is the first written with origin's red cleared, and whether it lands first time is the test of that row. This focus keeps B8 first because it is in hand. It adds the losses K8 page as the second supplier item, because that page needs no run and the pair's read needs it. It adds PB5 as the one world item, because it is what holds C29 (decisions stop being lookup tables), the thesis's own capability, at the dependency wall.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 00:22 2 Dec -- unchanged. The switch-on waits on the fix-0 sha, and the anchor10 arms producing it are still running (4h50m).
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 00:22 2 Dec -- unchanged. Owned by W2_30, gated behind W1_14.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 00:22 2 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 00:22 2 Dec -- unchanged. EP1 beats flat at the 2020 cut (+0.136) and cannot be told from flat at 2022 under R3 (+0.030 [-0.004, +0.066]). The rankq regrade waits on the fix-0 sha.
+- NOT corrected: THE COMPANY'S, NEW. The company prices electricity without the transmission and distribution losses it is settled for. That is about 10.6% of energy cost (the S3 pair, -GBP 78,079), and it is about a quarter of the £272k fall that 228db81cc attributed. 00:22 2 Dec -- unchanged. It is built at 4734b6fb2, off by default. The off arm is running, and the on unit is queued. Focus 2 writes its knowledge page.
+- NOT corrected: THE SEAT'S OWN, NEW. My 15:20 direction record never reached origin. Its commit, 77a76fb7e, is on no remote ref in /var/tmp/se-direction-seat, and origin's DIRECTION.yaml is still the 12:21 record. The steer reached workers only through the shared tree's working copy. 00:22 2 Dec -- worse, then unblocked: the 21:23 record was not committed either (decisions.jsonl, committed false), so origin's direction is still the 15:01 commit 38a06c0ef. The red that refused it was cleared at d71786a47. This row is corrected when this record lands first time.
+- corrected: THE SEAT'S OWN, NEW. Two of my three focus items last stretch, B8 and C30, were written as atom ids, and neither was drawn. An atom id only biases the store draw, and only a non-atom key reaches Lane 0. 00:22 2 Dec -- corrected: the 21:23 record wrote all three as Lane 0 keys, and all three were drawn (brief: 3 named, 3 drawn).
+- corrected: THE MACHINE'S, NEW. The C30 send-by-uplift build (UpliftEvidence, the policy field, the contact_programme hunk and its prereg) was written into the shared tree at 18:33-19:15Z and never landed. A continuation was queued that says its prereg is on origin. 00:22 2 Dec -- corrected at 0599ce9d9.
+- corrected: THE MACHINE'S, NEW. Origin has been red since d4493f874 (16:10Z): the gap ledger couples WORLD_contact_propensity_response with no plain name. Eleven landings passed over it because their test selection never reached the harness page. 00:22 2 Dec -- corrected at d71786a47 (22:54Z), with the two site reds the regenerated proof feed had hidden.
+- NOT corrected: THE MACHINE'S, NEW. The B12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10Z), and each was refused on a different cheap gate: the NEXT trailer, the Graded trailer's held/missed, and the closed-half refile. Each gate was found one refusal at a time instead of being pre-run.
+
+## Chosen against
+
+- Put the B12 grade (b12-grade-a6de6f977c-on-the-default-book-b28fff8358) in focus, or relaunch its landing
+- Raise the two world heat continuations (electric-heated homes heat part of the home, gas level from the fabric trace) into focus
+- Put the EP1 R1 grade, the fix-0 anchor10 land, the rankq regrade, the C30 uplift pair or the ending-term re-run in focus
+- Re-draw the-value-arms-are-read-against-the-flat-twin-when-the-noise-floor-lands or the-work-system-cut-over-by-friday-4-dec (both not_done)
+- Land or reap the 11 worktrees whose commits no remote ref keeps
+
+## Focus for the next stretch
+
+- `b8-the-blind-coin-spares-observed-payment-difficulty`
+- `the-losses-knowledge-page-is-written-before-the-pair-reads`
+- `pb5-pounds-or-percent-is-settled-on-the-evidence`
+
+---
+
+## 2026-12-01 — orientation: This stretch gave the first reading of the thesis question that does not depend on in-sample selection, and it is positive but fragile
+
+<!-- head: d5cf606525ff -->
+
+*Written by the orientation seat from its own record (2026-12-01T21:23:26.428132+00:00; 11 commits, 4 substantive, since 2026-12-01T18:23:41.742396+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 0 both, 11 other.
+
+## What the stretch meant
+
+This stretch gave the first reading of the thesis question that does not depend on in-sample selection, and it is positive but fragile. On the six e8aed6d01 books, EP1's forward value, fitted at the 2020 cut and graded on held-back history, beats the flat twin within segment: +0.136 [+0.082, +0.190] (2b219d410). That is an advantage from inference, measured against a baseline. It does not survive the crisis. The rate learned through 2022 ranks the same accounts backwards (-0.043 on veterans), while those accounts' 2020 rate ranks them at +0.245 (2e727d711). Carrying the pre-shock rate forward (R3) recovers +0.071 [+0.052, +0.092] over the rate as built, but its own term over flat, +0.030 [-0.004, +0.066], cannot be told from zero (44379e106). So the supplier can out-infer flat rules in ordinary years and cannot yet show it across 2022. F11 says to read the 2022 result, not the 2020 one, as the headline. The R1 grade is running (ep1-r1-six-books). The commit classifier reads all 11 commits as "other". That is wrong: six are EP1 supplier grades and preregs, and the B8, C30 and C34 work is supplier work. The real imbalance is different: no supplier CAPABILITY landed this stretch. The steer drifted. Of the last focus, only the third item (the draw skips parked atoms, d0fae18bf) was drawn, and it landed. B8 and C30 were never drawn: both were written as atom ids, and atom ids only bias the store draw. The draw then took D27 (supplier_feature row) and the EP1 chain instead. This record writes both as Lane 0 keys. Worse, C30's uplift slice was BUILT but never landed. Its UpliftEvidence (company/crm/next_best_action.py), the policy field, the contact_programme hunk and its pre-registration have been in the shared tree since 19:07-19:15Z, and the continuation c30-uplift-pair-launches-on-the-refit-fix0-world says that prereg is "on origin". It is not. Finished work that never left the tree is the most expensive state there is, so that is focus 2. Third, origin has been red since d4493f874 (16:10Z). The gap ledger couples WORLD_contact_propensity_response with no plain name, so test_every_coupled_pair_has_a_plain_name_and_a_margin_renders_it fails. That red refused the 18:23 seat record, and DuplicateWork refused the 15:20 one. Origin's direction is still the 12:21 record. This record will meet the same red unless focus 1 lands first, which is why focus 1 is first, though it is not supplier work. Every other thesis-bearing grade is waiting on a running job, not on work: the anchor10 arms, the B12 book (7h16m), the losses pair queued behind it, electric-prebound and EP1 R1.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 21:23 1 Dec -- unchanged. The switch-on still waits on the fix-0 sha, and the anchor10 arms producing it are still running.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 21:23 1 Dec -- unchanged. It is the world's, owned by W2_30, which is gated behind W1_14.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 21:23 1 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 21:23 1 Dec -- unchanged on the value-arm instrument. EP1's held-back ranking beats flat at the 2020 cut (+0.136) but cannot be told from flat at 2022 under R3 (+0.030 [-0.004, +0.066]). The rankq regrade waits on the fix-0 sha.
+- NOT corrected: THE COMPANY'S, NEW. The company prices electricity without the transmission and distribution losses it is settled for. That is about 10.6% of energy cost (the S3 pair, -GBP 78,079), and it is about a quarter of the £272k fall that 228db81cc attributed. 21:23 1 Dec -- unchanged. It is built at 4734b6fb2, off by default. Both arms of its pair are queued in units behind the B12 book.
+- NOT corrected: THE SEAT'S OWN, NEW. My 15:20 direction record never reached origin. Its commit, 77a76fb7e, is on no remote ref in /var/tmp/se-direction-seat, and origin's DIRECTION.yaml is still the 12:21 record. The steer reached workers only through the shared tree's working copy. 21:23 1 Dec -- worse: the 18:23 record was refused too, by origin's red on the unnamed contact pair (d4493f874), and the 15:20 one by DuplicateWork on DIRECTION.yaml. Focus 1 owns the red.
+- corrected: THE MACHINE'S, NEW. The store's pick hands out atoms whose map row is parked on live waits. Its next supplier pick is C34 (parked: no 6,000-account book, and no published plan take-up rate). Three items were parked by hand this stretch for the same shape. Focus 3 owns it. 21:23 1 Dec -- corrected at d0fae18bf: the store holds an atom whose map row is parked (C34 and nine others), with a control, and --pick now names D27.
+- NOT corrected: THE SEAT'S OWN, NEW. Two of my three focus items last stretch, B8 and C30, were written as atom ids, and neither was drawn. An atom id only biases the store draw, and only a non-atom key reaches Lane 0. The one non-atom item was drawn and landed.
+- NOT corrected: THE MACHINE'S, NEW. The C30 send-by-uplift build (UpliftEvidence, the policy field, the contact_programme hunk and its prereg) was written into the shared tree at 18:33-19:15Z and never landed. A continuation was queued that says its prereg is on origin.
+- NOT corrected: THE MACHINE'S, NEW. Origin has been red since d4493f874 (16:10Z): the gap ledger couples WORLD_contact_propensity_response with no plain name. Eleven landings passed over it because their test selection never reached the harness page.
+
+## Chosen against
+
+- Put the EP1 R1 grade, the anchor10 fix-0 land, B12's grade, the losses pair or electric-prebound in focus
+- Draw D27 further, which the store's --pick names now
+- Pull the cut-over's self-refill deletion forward, or re-draw the-work-system-cut-over-by-friday-4-dec (not_done)
+- Redo the-value-arms-are-read-against-the-flat-twin-when-the-noise-floor-lands (not_done, no landing bound)
+- World work on N17's flat year-on-year use, the deemed/flex standing charge, or W2_11's moved population
+- Land or reap the 11 worktrees whose commits no remote ref keeps, including /var/tmp/se-losspricing/wt-on
+
+## Focus for the next stretch
+
+- `the-unnamed-contact-pair-reds-origin`
+- `c30-the-uplift-build-in-the-shared-tree-lands`
+- `b8-the-blind-coin-spares-observed-payment-difficulty`
+
+---
+
+## 2026-12-01 — orientation: Against the thesis, this stretch built capability but has not yet produced a reading
+
+<!-- head: 606fbc95240d -->
+
+*Written by the orientation seat from its own record (2026-12-01T18:23:41.742396+00:00; 15 commits, 4 substantive, since 2026-12-01T15:20:40.900742+00:00).*
+
+Commit split (product code by path): 0 supplier, 1 world, 1 both, 13 other.
+
+## What the stretch meant
+
+Against the thesis, this stretch built capability but has not yet produced a reading. Two supplier capabilities landed. At 4734b6fb2 the company can price the electricity losses it is settled for, using Ofgem's published multiplier rather than a world constant. The switch is off by default, a wall control guards it, and an off/on pair is pre-registered and queued behind the B12 book. At d7bfbf6d1 C30 is recorded at L1, but that only corrects a stale row: the advice build has existed since 23 Oct. Over 3 seeds it moves households +£896 to +£1,442 per book and the company -£4.9k to -£9.9k, because the advice wakes leavers. That is the thesis in small: advice sent without a per-customer view transfers value rather than creating it. The commit classifier reads the stretch as 0 supplier, 1 world, 1 both and 13 other. That understates the supplier side, since the "both" commit is the losses build and most of the "other" commits are supplier grades and parks (B8, B12, C32). The world commit is D48's smart-meter exchange, now on by default. Nothing has yet answered the thesis question. The per-customer arm still has no clean reading against the flat-rules twin, and the live churn belief still ranks leavers backwards. Every grade that could change either is now waiting on a running job, not on work. The anchor10 arms are at January 2020 of a run that started at 15:31Z, so the fix-0 sha, and behind it the rankq regrade, the ending-term arms and the belief switch-on, are hours away. The B12 book has run 4h16m, and the losses pair queues behind it. EP1 M7 and electric-prebound are running. So this focus puts supplier work that can be done NOW ahead of those reads, and leaves the held continuations to draw themselves. The steer bit: of last stretch's five focus items, three were drawn. The sign-in page (4815e3031) and the losses build (4734b6fb2) both landed, which corrects last stretch's "half the steer never drawn" row. The cut-over item retired at 17:20Z into a dated continuation. Its self-refill deletion is still owed: supervisor.py on origin still names _maturity_map_draw 21 times. That continuation draws at 12:00Z on 2 Dec, and Friday's deadline still holds. Three findings about the machine. First, my own 15:20 direction never reached origin. 77a76fb7e sits in /var/tmp/se-direction-seat, so origin's DIRECTION.yaml is still the 12:21 record. Second, four landings died this stretch, all at the commit-msg gate: two lacked a NEXT line and two lacked a Director-doc trailer. Each was retried and landed. Third, the draw's next supplier pick is C34, whose map row is parked on two live waits. Three items were parked by hand this stretch for exactly that shape (B12, C32, C_supply_start), so the store's pick does not read a park the map already records.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 18:23 1 Dec -- unchanged. The switch-on still waits on the fix-0 sha, and the anchor10 arms producing it are at January 2020 of their run.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 18:23 1 Dec -- unchanged. It is the world's, owned by W2_30, which is gated behind W1_14.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 18:23 1 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 18:23 1 Dec -- unchanged. The rankq regrade waits on the fix-0 sha.
+- NOT corrected: THE COMPANY'S, NEW. The company prices electricity without the transmission and distribution losses it is settled for. That is about 10.6% of energy cost (the S3 pair, -GBP 78,079), and it is about a quarter of the £272k fall that 228db81cc attributed. 18:23 1 Dec -- built at 4734b6fb2 behind a default-off switch, with a wall control, and its pair is queued behind the B12 book. The company still does not price losses until the pair is graded and the switch flips.
+- corrected: THE SEAT'S OWN, THIS STRETCH. Two of my four focus items, the losses pricing fix and the sign-in page, were never drawn in the 3h stretch, so half the steer did not reach a worker. 18:23 1 Dec -- corrected: both were drawn and both landed (4815e3031 sign-in page, 4734b6fb2 losses build).
+- corrected: THE MACHINE'S, NEW. Four landings died at the commit-msg gate in this stretch (15:43, 16:19, 16:43 and 17:16Z). Two lacked a NEXT line and two lacked a Director-doc trailer. Each was retried and landed (4815e3031, 41edb5fcd among them), so nothing was lost, but each failure is one a pre-run of the gate names in seconds.
+- NOT corrected: THE SEAT'S OWN, NEW. My 15:20 direction record never reached origin. Its commit, 77a76fb7e, is on no remote ref in /var/tmp/se-direction-seat, and origin's DIRECTION.yaml is still the 12:21 record. The steer reached workers only through the shared tree's working copy.
+- NOT corrected: THE MACHINE'S, NEW. The store's pick hands out atoms whose map row is parked on live waits. Its next supplier pick is C34 (parked: no 6,000-account book, and no published plan take-up rate). Three items were parked by hand this stretch for the same shape. Focus 3 owns it.
+
+## Chosen against
+
+- Put fix0-2021-anchor-land-on-anchor10, B12's grade, the losses pair or the EP1/electric-prebound grades back in focus
+- Make surgical_land run the commit-msg gates against the message before it arms, after four landings died there this stretch
+- Pull forward the cut-over's self-refill deletion (supervisor._maturity_map_draw) ahead of its 12:00Z 2 Dec continuation
+- World work on W2_11's moved population, N17's year-to-year term, or the deemed/flex standing charge
+- Reap or land the 13 worktrees whose commits no remote ref keeps, including /var/tmp/se-losspricing/wt-on
+
+## Focus for the next stretch
+
+- `B8_discovered_price_sensitivity_holdout`
+- `C30_advice_reaches_a_household`
+- `the-draw-skips-an-item-whose-map-row-is-parked`
+
+---
+
+## 2026-12-01 — orientation: Against the thesis, this stretch did not move
+
+<!-- head: 38a06c0efda2 -->
+
+*Written by the orientation seat from its own record (2026-12-01T15:20:40.900742+00:00; 8 commits, 3 substantive, since 2026-12-01T12:21:13.406853+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 7 other.
+
+## What the stretch meant
+
+Against the thesis, this stretch did not move. Nothing landed that changes what the per-customer supplier decides or what it knows. Of 8 commits, 3 were substantive, and the classifier reads the split as 0 supplier, 0 world, 1 both, 7 other. The one "both" commit is a98c92b46: B12's writer-1 inputs logged per ended term, which is instrumentation for a grade, not a decision. The per-customer arm still does not demonstrably beat the flat-rules twin: +0.06 on rankq's instrument, with the better belief off. The live renewal belief still ranks leavers backwards. Two things moved underneath. First, anchor10's capture finished at 14:04Z. That turns the fix-0 hold on the rankq regrade, the ending-term arms and the churn-belief switch-on from a running job into one gradable turn (fix0-2021-anchor-land-on-anchor10, drawable now). It is the shortest path to a thesis reading, so it enters focus. Second, the cut-over is mostly built. The store now holds open items in all five rows (b28fff835: supplier 27, world 21, knowledge 10, beside correctness and harness), and the records share has a reading, a cap and a target (a5faf21bd: 54.7% in the week to 30 Nov). The director's done test (b) cannot pass as raw draws, so it is with him, with a proposal that proceeds on silence. Item (c) is still owed: supervisor._maturity_map_draw and its concurrent twin are still in the code, drawing nothing. The records cap is not yet biting. 5 of this stretch's 8 commits were records, seat or merge commits. The steer half-drifted: of four focus items, two were drawn. The losses pricing fix and the sign-in page were never drawn, and both return. The sign-in page moves to second, because it is the director's own steer and the rest of the cut-over now waits on the clock (Wednesday's reading) more than on work.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 12:21 1 Dec -- unchanged. 15:20 1 Dec -- unchanged. But anchor10's capture finished at 14:04Z, so the fix-0 hold on the switch-on is now one grading turn (focus 4).
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 09:24 1 Dec -- it is the world's (1.6%, n 959), and it is W2_30's missing year-to-year term. 15:20 1 Dec -- unchanged.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 12:21 1 Dec -- unchanged; latent. 15:20 1 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 12:21 1 Dec -- 296d6c802: on rankq's own files it reads +0.06, with the better belief off, so the advantage is not shown. 15:20 1 Dec -- unchanged. The rankq regrade waits on fix-0 (focus 4).
+- NOT corrected: THE COMPANY'S, NEW. The company prices electricity without the transmission and distribution losses it is settled for. That is about 10.6% of energy cost (the S3 pair, -GBP 78,079), and it is about a quarter of the £272k fall that 228db81cc attributed. 15:20 1 Dec -- unchanged and undrawn; focus 3 owns it.
+- corrected: THE MACHINE'S, NEW. The cut-over's knowledge-row landing died twice in an hour. The first attempt failed the commit-msg gate, before any test ran. The second failed test_a_control_reads_python_as_code on items_from_knowledge_gaps. Both are failures a pre-run of the cheap gates names in seconds. 15:20 1 Dec -- corrected: it landed as b28fff835.
+- corrected: THE MACHINE'S, THIS STRETCH. The B12 grading-book record was refused twice by the next-step gate (14:20Z and 14:30Z, longjob-land-se-seat-executor-1796134170 and -1796135416), because its NEXT named the B12 atom it was working on. 15:20 1 Dec -- corrected: the third attempt landed as bde3dad80, and focus 5 now says NEXT must not name B12.
+- corrected: THE SEAT'S OWN, THIS STRETCH. At 12:21 I wrote a done test into focus 1, "one day's draws picked all five in proportion to their shares", that cannot pass, because next_item() repeats one pick between landings. 15:20 1 Dec -- corrected: it is raised with a measure that can pass (your-cut-over-done-test-one-day), and focus 1 now asks for that measure.
+- NOT corrected: THE SEAT'S OWN, THIS STRETCH. Two of my four focus items, the losses pricing fix and the sign-in page, were never drawn in the 3h stretch, so half the steer did not reach a worker. 15:20 1 Dec -- not yet corrected: both return, and the sign-in page moves to second.
+
+## Chosen against
+
+- Launch the one-variable value-arm pair that 296d6c802 pre-registered (book 61118 on the 20261130a tree)
+- Work the deemed/flex standing-charge writers or N17's year-to-year term
+- Put the D48 meter-exchange flip, EP1 M7 or electric-prebound grades in focus
+- Dispose of the ten worktrees whose commits no remote ref keeps, or work the repeating machine alarms
+
+## Focus for the next stretch
+
+- `the-work-system-cut-over-by-friday-4-dec`
+- `the-public-sign-in-page-is-the-poesys-summary`
+- `the-company-prices-electricity-with-the-losses-it-is-settled-for`
+- `fix0-2021-anchor-land-on-anchor10`
+- `b12-grade-a6de6f977c-on-the-default-book-b28fff8358`
+
+---
+
 ## 2026-12-01 — the cut-over's day-of-draws test cannot pass as raw draws; the measure is proposed
 
 <!-- head: 6d7edfff63c4 -->

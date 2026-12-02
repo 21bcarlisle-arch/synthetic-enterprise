@@ -860,3 +860,13 @@ items:
     first_seen: "2026-11-23"
     fate: accept
     reason: "Triaged 2026-11-30 by the delivery seat. In the six orientations since (24 Nov to 30 Nov), no landing was relaunched unchanged. Every DIED landing in that window was read, and each was either a correct refusal or a duplicate of work already at HEAD: 1795745193 (message gate), 1795757192 and 1795759922 (paths already at HEAD), 1795772382 (gate timeout, refused ungated), 1795777832 (anchor patch held back from promotion), and 1795784385 (a NEXT: trailer refusal, relanded 20 s later as 8aa9a5df4). The seven earlier DIED landings, from before 23 Nov, are left unread: their subjects are on origin, or were superseded by the landings listed above. Reopen as a fix if one landing is relaunched with the same tree after two refusals on the same reds."
+  # 2026-12-01 21:23Z orientation: the accepted seat-record row reopened as a fix, as its own reason asked ("Reopen as a fix if another seat record is refused").
+  - id: a-seat-record-is-refused-by-a-red-it-did-not-make
+    problem: "Two seat records on 1 Dec (15:20, 18:23) never reached origin: one refused as DuplicateWork because the cut-over claim held DIRECTION.yaml, one by origin's red on the unnamed contact pair (d4493f874)."
+    match: ["My 15:20 direction record never reached origin"]
+    first_seen: "2026-12-01"
+    fate: fix
+    status: open
+    # 2026-12-02 00:22Z orientation: the 21:23 record was not committed either (decisions.jsonl committed: false), inside the same red. The red was cleared at d71786a47 (22:54Z), so the owner is now this record's own landing.
+    owner: "the 2 Dec 00:22Z seat record's landing (the red's fix d71786a47 is on origin; the DuplicateWork cause ended when the cut-over claim retired at 17:20Z)"
+    reason: "Triaged 2026-12-01 by the delivery seat. Not a-seat-record-is-refused-on-something-other-than-its-content (accepted 17 Nov): that row named different gates, and it asked to be reopened on another refusal. Corrected when a seat record lands on origin on its first attempt with origin green on the harness page test."
