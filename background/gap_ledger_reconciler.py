@@ -130,7 +130,19 @@ SUPPORT_DECLARATIONS = {
     "detection": ("universe_size", "truth_size"),
     "prediction": ("premises", "n", "n_accounts"),
     "attribution": ("n_dd", "n_non_dd"),
-    "belief": ("n_customers", "n_cells_total"),
+    # `n_scored_market_decided` / `n_years_in_record` added 2026-08-30: the belief family had only
+    # the customer-shaped keys, and `PB3_book_growth_as_earned_outcome` — whose population is
+    # CAMPAIGN YEARS, not customers — therefore carried none of its own family's candidates and
+    # graded `support_ungradeable` on every re-measurement, permanently. That is the wrong side of
+    # this register to be blind on: PB3 is the one live belief row whose population is KNOWN to
+    # have moved (the settlement ceiling took the scored partition to {2016} and the uniform-sample
+    # repair of 2026-08-29 took it back to ten years), which is exactly the SUPPORT_CHANGED signal,
+    # and the register could not see it because the key was not declared. Both are support and
+    # neither is an outcome: `n_years_in_record` is the campaign's own length and
+    # `n_scored_market_decided` is the denominator the mean is taken over — the measurement does
+    # not move either, the run does.
+    "belief": ("n_customers", "n_cells_total",
+               "n_scored_market_decided", "n_years_in_record"),
     "classification": ("n_arrears",),
     "misapplication": ("n",),
 }

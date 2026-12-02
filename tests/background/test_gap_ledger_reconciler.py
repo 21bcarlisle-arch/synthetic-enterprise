@@ -857,3 +857,19 @@ def test_refresh_work_withholds_an_in_run_row_and_keeps_an_ordinary_one(monkeypa
     assert [w["item"] for w in glr.refresh_work(results, writers=_runner_writers())] == [_ATOM]
     monkeypatch.setattr(glr, "in_run_producers", lambda producers, project_dir=None: [_WRITER])
     assert glr.refresh_work(results, writers=_runner_writers()) == []
+
+
+def test_a_belief_row_counted_in_CAMPAIGN_YEARS_can_answer_the_support_question():
+    """PB3's population is campaign years, not customers, so a belief family declaring only the
+    customer-shaped keys grades it `support_ungradeable` on every re-measurement -- blind on the
+    one belief row whose scored partition is known to have moved ({2016} and back to ten years).
+    Keyed to the property, not to PB3's name: a belief row recording its year-shaped support is
+    gradeable, and a moved year count reads as moved support."""
+    years = _row(metric="belief", components={"n_years_in_record": 10,
+                                              "n_scored_market_decided": 10})
+    assert glr.row_support(years)[0] == {"n_years_in_record": 10, "n_scored_market_decided": 10}
+    results = _both(years, _row(metric="belief", components={"n_years_in_record": 10,
+                                                             "n_scored_market_decided": 1},
+                                run_git_commit="b" * 40),
+                    since=lambda sha, paths: 0 if sha == "b" * 40 else 3)
+    assert _status(results, _ATOM) == glr.SUPPORT_CHANGED
