@@ -63,16 +63,18 @@ statement about the OBSERVATION CHANNEL and not a pass mark for the
 subtraction -- the thing that actually tests the subtraction is an injected
 belief error no invoice reference can cure.
 
-RECENCY-WINDOW NOTE: the consumer is constructed with a run-spanning
-`dd_failure_window_days` (`_RUN_SPANNING_WINDOW_DAYS`). The DETECTION headline
-(the ledger entry) reads `snapshot().recent_dd_failures`, which is NOT
-window-limited, so the headline is window-independent regardless. The window
-only affects `arrears_risk_belief`, which feeds the companion BELIEF gap; over a
-multi-year live run it must span the whole run so the belief-severity count is
-on the SAME all-time basis as the truth-severity count -- otherwise the two
-would diverge on a recency artefact rather than on the channel blind spot this
-triad is built to measure (the offline scorer's own 400-day window covers its
-whole 3-period scenario for the identical reason).
+RECENCY-WINDOW NOTE (reshaped 2026-12-01, atom D27, FRAME s31): the consumers are
+constructed with the ORGAN's own `dd_failure_window_days`
+(`organ_default_failure_window_days()`), so the belief figures published are the shipped
+company's. Until then they were built at a run-spanning 6000 days, which made the published
+belief the figure of a company that never forgets a failed collection -- exactly the defect D27
+names. The DETECTION headline reads `snapshot().recent_dd_failures`, which is not
+window-limited, so it does not move. The never-forgets company is still measured, as the
+reference each belief figure's `recency_contribution` is subtracted from: the same consumer
+re-read at a window that covers the book's oldest observed failure
+(`tools.couple_w2_11_d5.consumer_read_at_window`). Nothing in a run acts on
+`arrears_risk_belief`, so that re-read IS the never-forgets company on this run, with no second
+build.
 """
 from __future__ import annotations
 
@@ -153,12 +155,17 @@ from simulation.plan_offer_response import HouseholdPlanBook
 from simulation.segment_vocabulary import RESIDENTIAL, normalise_segment
 from tools.couple_w2_11_d5 import (
     AS_OF_BUFFER_DAYS,
+    BELIEF_FLOOR_DIMENSIONS,
     PAYMENT_TERMS_DAYS,
     TWIN_ATOM_ID,
     WORLD_ATOM_ID,
     PeriodRecord,
+    _is_undefined_reading,
+    consumer_read_at_window,
     detection_cell_measurements,
     format_detection_latency_summary,
+    never_forgets_drift_days,
+    organ_default_failure_window_days,
     score_triad,
 )
 
@@ -169,9 +176,9 @@ from tools.couple_w2_11_d5 import (
 # `_left_level_owed` read the same ask. REVERSE: False, and every final bill asks its face only.
 FINAL_BILL_ASKS_THE_LEVEL_DEBIT = True
 
-# Run-spanning belief window (see module docstring RECENCY-WINDOW NOTE). A live
-# run covers ~2016-2025 (~3650 days); a comfortable ceiling keeps the belief
-# severity count on the same all-time basis as the truth count.
+# The window the census test reads as "a company that never forgets" on any 2016-2025 book
+# (~3650 days). No longer the live company's: the live triad is built at the organ's own window
+# and reaches its never-forgets reference from the book's oldest failure (module docstring).
 _RUN_SPANNING_WINDOW_DAYS = 6000
 
 # ---------------------------------------------------------------------------
@@ -721,7 +728,9 @@ class LivePaymentTriad:
         triad.measure_and_write(run_git_commit=head_sha)
     """
 
-    def __init__(self, dd_failure_window_days: int = _RUN_SPANNING_WINDOW_DAYS) -> None:
+    def __init__(self, dd_failure_window_days: Optional[int] = None) -> None:
+        if dd_failure_window_days is None:
+            dd_failure_window_days = organ_default_failure_window_days()
         self._ledger_book = LedgerBook()
         # The world's record of each bill it raised (invoice ref -> due date) and each account's
         # last bill, for the agency that works a written-off debt (`_agency_remits`).
@@ -2165,8 +2174,34 @@ class LivePaymentTriad:
             as_of = max(r.due_date for r in self._records) + timedelta(days=AS_OF_BUFFER_DAYS)
         self._deliver_settlements_through(as_of, force=True)
         result = score_triad(self._records, self._consumer, as_of)
+        self._stamp_recency_contribution(result, as_of)
         result["remittance_attribution"] = self._attribute_remittance(result, as_of)
         return result
+
+    def _stamp_recency_contribution(self, result: dict, as_of: date) -> None:
+        """Replace `score_triad`'s refusal with the subtraction it could not make (atom D27).
+
+        Each belief figure minus the never-forgets company's on the same book. That company is
+        this consumer re-read at a window reaching the book's oldest observed failure, derived from
+        the book and never from a literal (`never_forgets_drift_days`). A book with no observed
+        failure, or a reading that is undefined on either side, keeps the refusal."""
+        window = self._consumer.dd_failure_window_days
+        nf = never_forgets_drift_days(self._records, as_of, window_days=window)
+        if nf is None:
+            return
+        reference = score_triad(
+            self._records, consumer_read_at_window(self._consumer, window + nf), as_of)
+        for dim in BELIEF_FLOOR_DIMENSIONS:
+            here, there = result[dim].gap, reference[dim].gap
+            if _is_undefined_reading(here) or _is_undefined_reading(there):
+                continue
+            result[dim].components["recency_contribution"] = here - there
+            result[dim].components["recency_contribution_basis"] = (
+                f"this figure (company window {window}d) minus the NEVER-FORGETS company's on the "
+                f"same live book: the same consumer re-read at {window + nf}d, which reaches the "
+                "book's oldest observed failure. 0.0 means this company's memory changes no "
+                "belief on this book (atom D27).")
+            result[dim].components["never_forgets_drift_days"] = nf
 
     def _attribute_remittance(self, actual: dict, as_of: date) -> dict:
         """Score the SHADOW company through the SAME scorer and subtract (D8).
@@ -2295,6 +2330,12 @@ class LivePaymentTriad:
         # is `result["detection"]`. Lifted generically and CHECKED, so the next
         # caveat attached to an unwritten dimension fails here at the seam.
         headline.components[_PUBLISHED_CAVEAT_KEY] = caveats_by_dimension(result)
+        # The recency subtraction rides the written entry too (atom D27): the caveat lift
+        # selects by suffix, so without this the measured value stops at the result dict.
+        headline.components["belief_recency_contribution"] = {
+            dim: {k: result[dim].components.get(k) for k in (
+                "recency_contribution", "recency_contribution_basis", "never_forgets_drift_days")}
+            for dim in BELIEF_FLOOR_DIMENSIONS}
         unpublished = check_every_caveat_is_published(result, headline)
         if unpublished:
             raise RuntimeError(

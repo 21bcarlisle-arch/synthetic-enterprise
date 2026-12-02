@@ -8631,7 +8631,7 @@ def test_a_figure_rendered_at_no_site_anywhere_fires(reader_walk, component_walk
 
 
 def test_a_sibling_quantity_that_moves_with_the_figure_is_not_a_render_of_it(
-        reader_walk, component_walk):
+        reader_walk, component_walk, monkeypatch):
     """EXPERT HOUR #19's SECOND FINDING. The two-seed rule tells a figure from a
     CONSTANT -- it cannot tell it from a sibling quantity that moves with it.
 
@@ -8643,6 +8643,29 @@ def test_a_sibling_quantity_that_moves_with_the_figure_is_not_a_render_of_it(
     permutation. A value-only sweep would have moved this figure's epsilon on
     the strength of another figure's render precision."""
     site = "renderer:background/gap_metric.py::format_belief_summary"
+
+    def collides(books):
+        return [f"per-case disagreement "
+                f"{format(b['result']['belief_population_mix'].gap, '.4f')} "
+                in format_belief_summary(b["result"]["belief"]) for b in books]
+
+    # THE SHIPPED WALK: since 2026-12-01 (atom D27, FRAME s32) the live triad is the organ's 90d
+    # company, and on these six-month books it forgets, so whether the digits collide is read off
+    # the books the walk used, never pinned. Either way the sibling is never a site.
+    shipped = collides(pair.published_books())
+    assert all(shipped) or not any(shipped), shipped
+    assert ((site, 4) in reader_walk["belief_population_mix"]["cross_attributed"]) == all(shipped)
+    assert (site, 4) not in reader_walk["belief_population_mix"]["sites"]
+    # THE BRANCH CAN BE TAKEN: the same books at the never-forgets window collide, and the walk
+    # cross-attributes rather than crediting a site. These walks carry the load-bearing leg below.
+    import background.live_payment_triad as lpt
+
+    monkeypatch.setattr(lpt, "organ_default_failure_window_days",
+                        lambda: lpt._RUN_SPANNING_WINDOW_DAYS)
+    nf_books = [pair._publish_one_book(s) for s in pair._PUBLISHED_BOOK_SPECS]
+    assert all(collides(nf_books))
+    reader_walk = pair.measure_reader_render_sites(books=nf_books)
+    component_walk = pair.measure_component_render_sites(books=nf_books)
     assert (site, 4) in reader_walk["belief_population_mix"]["cross_attributed"]
     assert (site, 4) not in reader_walk["belief_population_mix"]["sites"]
     # Its own door site -- the printed note, where the composer's inline `.4f`

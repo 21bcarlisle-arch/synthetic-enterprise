@@ -2161,3 +2161,53 @@ caveat's non-saturated branch is what the door shows. Prediction, filed before a
 the live `belief` figure moves by more than the offline +0.006–0.019, because the live book's
 failures span 40–688d against a 90d window, so far more events change side than on the 3-period
 offline book. Direction: up (a forgetting company under-calls severity).
+
+## 32. Steps 1–3 of §31 built — 2026-12-01 (worker tick). Level unchanged at L1
+
+**What changed.**
+
+- `LivePaymentTriad` is built at `organ_default_failure_window_days()` (90d). Before, it was
+  built at `_RUN_SPANNING_WINDOW_DAYS` (6000). The shadow company (D8) is built at the same
+  window, so the remittance subtraction still compares two companies with one memory.
+- `consumer_read_at_window(consumer, days)` (in `tools/couple_w2_11_d5.py`) gives the same
+  observations read at another window. It is a shallow view: the window is read only in
+  `_arrears_risk_belief`, and the class's memos do not depend on it. Drafted first as a method on
+  the consumer and moved to the instrument on 2026-12-02: the company never reads itself at a
+  memory it does not have, so the view is the scorer's, not a company capability.
+- `LivePaymentTriad._stamp_recency_contribution` re-reads the consumer at
+  `window + never_forgets_drift_days(...)`. That window comes from the book's oldest observed
+  failure, not from the 6000 literal. It replaces `score_triad`'s refusal with the subtraction.
+- `measure_and_write` writes `belief_recency_contribution` onto the headline entry. The caveat
+  lift selects by suffix, so without this the value would have stopped at the result dict.
+
+**Measured before the tests were written.** On the offline book, the view and a second build give
+bit-identical numbers:
+
+| seed | belief, second build | belief, view | mix, second build | mix, view |
+|---|---|---|---|---|
+| 7 | 0.041667 | 0.041667 | 0.016667 | 0.016667 |
+| 11 | 0.137681 | 0.137681 | 0.063333 | 0.063333 |
+
+Detection is the same at both windows. Recency contributions at 90d on the offline book:
+
+| seed | belief | mix |
+|---|---|---|
+| 7 | +0.025 | +0.0033 |
+| 11 | +0.0145 | 0.0 |
+
+On the live triad's test book (150 accounts, 6 months, high stress), belief moves from 0.0597
+(6000d) to 0.3881 (90d). Its contribution is +0.328.
+
+**The prediction in §31 is NOT yet tested.** It was about the live W2_11 row, and that row has not
+been re-taken. The test book moves up, in the predicted direction, by far more than the offline
++0.006–0.019. But that book is not the live book, so it does not count as the test. Step (4) is
+still owed: a `run_phase2b` re-take of W2_11, then a read of its caveat. A bounded tick cannot run
+it.
+
+**Controls.**
+`test_D27_the_live_company_is_the_organ_and_publishes_what_its_memory_costs` checks the stamped
+contribution against a SECOND BUILD at the run-spanning window, not against the re-read itself. A
+mutation that reads the reference at the scored window makes it fail.
+`test_q3_EVERY_PUBLISHED_FIGURE_IS_UNCHANGED_BY_THE_NEW_LEGS` pins a history of world changes. It
+is now held at the never-forgets company, so those pins keep testing world changes and not this
+company change.

@@ -1759,7 +1759,13 @@ def test_q3_EVERY_PUBLISHED_FIGURE_IS_UNCHANGED_BY_THE_NEW_LEGS(monkeypatch):
     RE-PINNED 2026-10-28 FOR A NINTH WORLD CHANGE: a DD is collected on its date or returned, never
     late (arrears_engine.A_DD_IS_NEVER_LATE). Detection moves 0.0194444444 -> 0.0049435028, because
     fewer late DDs are flagged wrongly, and ageing moves 0.3395124717 -> 0.3374409086. With the switch
-    off it reproduces the eighth change's values exactly, so it is off for every block after the first."""
+    off it reproduces the eighth change's values exactly, so it is off for every block after the first.
+
+    HELD AT THE NEVER-FORGETS COMPANY since 2026-12-01 (atom D27): every pin here is a history of
+    WORLD changes, read by the run-spanning company the live triad was built as until then. The live
+    company is now the organ's own window; its figures are held by
+    `test_D27_the_live_company_is_the_organ_and_publishes_what_its_memory_costs`."""
+    monkeypatch.setattr(lpt, "organ_default_failure_window_days", lambda: lpt._RUN_SPANNING_WINDOW_DAYS)
     triad = _build_triad()
     result = triad.measure()
     assert result is not None
@@ -2188,3 +2194,39 @@ def test_q13_NO_PUBLISHED_FIGURE_MOVES_BECAUSE_THE_LEGS_ARE_FRAMED():
         "a framed leg must not invent a gap in the counterparty's stream"
     )
     assert triad.poorly_delivered_hand_overs() == []
+
+
+def test_D27_the_live_company_is_the_organ_and_publishes_what_its_memory_costs(tmp_path):
+    """The live triad scores the company the repo ships (the organ's own failure window), and each
+    belief figure publishes `recency_contribution`: itself minus the never-forgets company's on the
+    same book. The reference here is a SECOND BUILD at the run-spanning window, so the re-read the
+    triad uses is checked against the thing it claims to be, not against itself. Fires on: a triad
+    built at the run-spanning window again (the window assertion), a reference read at the scored
+    window (contribution 0.0, and this book makes it non-zero), and a lift that stops at the result
+    dict (the written entry)."""
+    import json
+
+    from tools.couple_w2_11_d5 import organ_default_failure_window_days
+
+    triad = _build_triad()
+    assert triad._consumer.dd_failure_window_days == organ_default_failure_window_days()
+    result = triad.measure()
+    never_forgets = _build_triad(dd_failure_window_days=lpt._RUN_SPANNING_WINDOW_DAYS).measure()
+    for dim in ("belief", "belief_population_mix"):
+        comps = result[dim].components
+        assert comps["recency_contribution"] is not None, comps.get("recency_contribution_basis")
+        assert comps["recency_contribution"] == pytest.approx(
+            result[dim].gap - never_forgets[dim].gap, abs=1e-12)
+    # The branch this exists for can be taken: on this six-month book the 90-day company forgets.
+    assert abs(result["belief"].components["recency_contribution"]) > 0.01
+
+    ledger = tmp_path / "coupled_gap_ledger.json"
+    _build_triad().measure_and_write(run_git_commit="0" * 40, ledger_path=ledger)
+    written = json.loads(ledger.read_text())
+    entries = written["entries"] if isinstance(written, dict) and "entries" in written else written
+    entry = next(c for c in (entries.values() if isinstance(entries, dict) else entries)
+                 if isinstance(c, dict) and "components" in c)
+    published = entry["components"]["belief_recency_contribution"]
+    for dim in ("belief", "belief_population_mix"):
+        assert published[dim]["recency_contribution"] == pytest.approx(
+            result[dim].components["recency_contribution"], abs=1e-12)

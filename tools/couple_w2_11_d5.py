@@ -7059,6 +7059,24 @@ def never_forgets_drift_days(
     return max(0, int(oldest) - int(res["window_days"]))
 
 
+def consumer_read_at_window(consumer, days: int):
+    """The company's own observations, read with a different failure memory (atom D27, FRAME s31).
+
+    The window is read only at read time (`_arrears_risk_belief`), so the same observations at
+    another window ARE the company built with that window -- no second build and no second run.
+    An instrument's view, not a company capability: the company never reads itself at a memory it
+    does not have. It shares every observation store with `consumer` and is for READING only.
+    Held to a second build by
+    `test_D27_the_live_company_is_the_organ_and_publishes_what_its_memory_costs`."""
+    if isinstance(days, bool) or not isinstance(days, int) or days < 0:
+        raise ValueError(f"a failure window is a whole number of days >= 0, got {days!r}")
+    import copy
+
+    view = copy.copy(consumer)
+    view._dd_failure_window_days = days
+    return view
+
+
 # ---------------------------------------------------------------------------
 # WHAT THE RECENCY WINDOW CONTRIBUTES TO THE PUBLISHED FIGURE (atom D27,
 # exit criterion 4; FRAME section 9.5 step 3)
@@ -7080,7 +7098,8 @@ def never_forgets_drift_days(
 # therefore publishes `None` and the reason (`RECENCY_NOT_MEASURED_ON_THIS_CALL`)
 # rather than a zero: an unavailable measurement rendered as 0.0 is R15's
 # fail-open, and on THIS figure it is indistinguishable from the true answer.
-# The live `run_phase2b` wiring is exactly such a caller.
+# The live triad was such a caller until 2026-12-01; it now re-reads its own consumer at the
+# never-forgets window (`consumer_read_at_window`, FRAME s31).
 #
 # THE PROBE IS THE FALSIFIER (R15). A component frozen at 0.0 would agree with
 # the measurement at the scored company on every seed today, so a control that
@@ -12079,7 +12098,7 @@ def measure(n_customers: int = 4000, seed: Optional[int] = None,
     # `score_triad` above stamped the refusal because it holds no builder; this
     # function has one, so it builds the never-forgets company on THIS book and
     # replaces the refusal with the subtraction. A caller of `score_triad` still
-    # gets the refusal, which is the point -- the live path is such a caller.
+    # gets the refusal, which is the point (the live triad stamps its own, FRAME s31).
     nf = never_forgets_drift_days(records, as_of,
                                   window_days=consumer.dd_failure_window_days)
     if nf is not None:

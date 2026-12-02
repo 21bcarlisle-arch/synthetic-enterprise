@@ -214,7 +214,7 @@
   epoch: 3
   level_current: 1   # 2026-12-01: unblock read (FRAME s31). Reshape built and green; NOT L2 -- the live row (204b68cca, descends from 913e69958) is still SATURATED at the live triad's own 6000d window.
   level_target: 2
-  loop_stage: build   # L1->L2 = FRAME s31's named step: LivePaymentTriad scores at the organ's 90d, re-reads the SAME consumer at 6000d as the never-forgets reference (nothing in a run acts on the belief), publishes recency_contribution, and a run re-takes W2_11.
+  loop_stage: build   # L1->L2: FRAME s31 steps 1-3 BUILT 2026-12-01 (s32): live triad at the organ's 90d, recency_contribution on the written entry. Left: (4) a run_phase2b re-take of W2_11, then read its caveat.
   frame_saturated: true   # 2026-10-03: no FRAME left -- the reshape landed (913e69958). Lane 3 redrew it because the park lived only in loop_stage's comment. Nothing to frame; the UNBLOCK on loop_stage is a run, not a draw.
   dial_inherited: 3
   size: L  # 2026-08-23 XL->L when the last unmeasured item was measured (basis below)
