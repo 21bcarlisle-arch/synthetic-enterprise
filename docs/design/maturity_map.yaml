@@ -1380,7 +1380,7 @@
   lane: W2_customer_generator
   value_stream: price_to_bill
   epoch: 3
-  level_current: 0
+  level_current: 1   # 2026-12-02: pounds, settled (K8 page pounds_or_percent_..._2026-12-02). Renewal legs agree; L2 = world win leg + B8 correction off percent.
   level_target: 2
   loop_stage: build
   dial_inherited: 80    # 2026-10-05 canon step 4 (DIRECTOR_CANON_THE_PRIORITY_ORDER_2026-10-05): C29 waits on this; below steps 2-3, above the levers

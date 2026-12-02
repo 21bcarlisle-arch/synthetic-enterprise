@@ -1,0 +1,26 @@
+id: worker-finding-the-world-wins-a-prospect-in-percent-while-it-keeps-a-customer-in-pounds
+title: The world wins a prospect in percent while it keeps a customer in pounds (2026-12-02)
+lane: world
+kind: correctness
+affects: null
+class: standard
+severity: LATENT
+source: finding
+evidence:
+- docs/staging/WORKER_FINDING_THE_WORLD_WINS_A_PROSPECT_IN_PERCENT_WHILE_IT_KEEPS_A_CUSTOMER_IN_POUNDS_2026-12-02.md
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: PB5_pounds_or_percent_resolved
+blocked_by: []
+occurrences: 1
+state: open
+opened_at: '2026-12-02T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked: null
+obsolete: null
+finding_lane: W2_customer_generator
