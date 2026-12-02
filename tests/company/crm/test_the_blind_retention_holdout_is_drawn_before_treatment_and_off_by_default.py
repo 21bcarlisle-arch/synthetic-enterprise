@@ -100,8 +100,13 @@ def _run_loop_tree():
 
 
 def _call_lines(tree, name):
+    """Lines calling `name`; `recv.attr` matches only that receiver's method. `decide` alone also
+    matches C30's SVT-contact desk (`_svt_contact_uplift.decide`), a different event with its own
+    coin, which is what turned the ordering leg red on 2026-12-02."""
+    recv, _, attr = name.rpartition(".")
     return sorted(n.lineno for n in ast.walk(tree) if isinstance(n, ast.Call)
-                  and (getattr(n.func, "id", None) == name or getattr(n.func, "attr", None) == name))
+                  and (getattr(n.func, "id", None) == attr or getattr(n.func, "attr", None) == attr)
+                  and (not recv or getattr(getattr(n.func, "value", None), "id", None) == recv))
 
 
 def test_the_run_draws_the_coin_before_the_cut_the_guard_and_the_other_coins():
@@ -109,7 +114,8 @@ def test_the_run_draws_the_coin_before_the_cut_the_guard_and_the_other_coins():
     tree = _run_loop_tree()
     (draw,) = _call_lines(tree, "retention_blind_holdout_draws")
     later = {name: _call_lines(tree, name) for name in (
-        "retention_cut_share_at_price_match", "retention_cut_share_at_risk_tiers", "decide",
+        "retention_cut_share_at_price_match", "retention_cut_share_at_risk_tiers",
+        "_retention_holdout.decide",
         "retention_value_protected", "retention_save_holdout_draws", "book_retention_cost")}
     for name, lines in later.items():
         assert lines and all(draw < line for line in lines), f"{name} is asked before the blind coin"

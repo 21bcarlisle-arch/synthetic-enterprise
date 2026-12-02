@@ -15,9 +15,15 @@ deliberately later rather than drifting into it."*
 |---|---|
 | Production importers reading a COMPUTATION | **0** (was 1, moved out) |
 | Production importers frozen with a stated reason | **2** (the renderer's own runner; a publisher importing two path constants) |
-| Test files importing the report | **96** |
+| Test files importing the report | **98** |
 | ...of which reach into private `_section_*` functions | **83** |
 | `saas/reporting/annual_report.py` | **11079 lines** |
+
+Importer count re-measured 2026-12-02 (`--write`'s count, the file restored by hand): **98**. One is
+new, `tests/tools/test_a_run_output_publishes_the_book_its_settled_sample_represents.py`. It reaches
+one private renderer, `_represented_book_line`, to show the settled and represented books are printed
+side by side. The 97th landed uncounted in another lane, and the gate's substring check did not
+notice.
 
 Importer count re-measured 2026-11-22 (`--write`'s count, the file restored by hand so this history
 survives): **96**. One is new, `tests/saas/test_every_supplied_customer_reaches_the_report.py`. It calls

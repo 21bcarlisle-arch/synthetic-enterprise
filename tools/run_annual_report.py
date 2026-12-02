@@ -67,6 +67,7 @@ from saas.reporting.annual_report import (
 )
 from sim.risk_committee_agent import FAST_MODE_ENV, fast_mode_enabled
 from simulation.departure_level_anchor import world_level_identity
+from simulation.live_population import settlement_weights_by_household
 from simulation.meter_reads import SMART_METER_EXCHANGE_ENV, smart_meter_exchange_in_force
 from simulation.run_phase2b import effective_report_end
 from simulation.run_phase4c_on_phase2b import main as run_phase4c_on_phase2b
@@ -283,6 +284,12 @@ def reconcile_and_stamp(
     # Beside gross and net, never inside them: what settlement at a leaver's estimated closing
     # read takes off each (K6 leg (b), `unbilled_energy_and_revenue_assurance.md`).
     data["cos_read_settlement"] = settlement_view(data)
+    # THE SAMPLE'S WEIGHTS, PER SETTLED HOUSEHOLD, and the book they represent. Published so a
+    # pair that moves the quote is read on the book the company won without re-resolving each
+    # arm's campaign (losses record 2026-12-02, section 5).
+    sample = settlement_weights_by_household()
+    data["settlement_weight_by_household"] = sample["weights"]
+    data["represented_book"] = represented_book(data, sample)
     data["_cache_meta"] = {
         "git_commit": commit,
         "generated_at_utc": stamped_at.strftime("%Y%m%dT%H%M%SZ"),
@@ -295,6 +302,76 @@ def reconcile_and_stamp(
         imports_off_commit=_imports_off_commit_record(imports_off_commit, commit),
         resolved_at=code_commit_at if code_commit else None,
     )
+
+
+def _household_of(account_id: str, weights: dict) -> str | None:
+    """The settled campaign household an account belongs to, or None for an account the
+    ceiling never sampled (founders, trickle, the replacement path). A gas leg carries a `g`
+    suffix and a later occupant of a won premise an `_n` one; both inherit the household's
+    weight, because the sample chose the premise and the premise is what they are supplied at."""
+    if account_id in weights:
+        return account_id
+    base = account_id.split("_")[0]
+    if base in weights:
+        return base
+    if base.endswith("g") and base[:-1] in weights:
+        return base[:-1]
+    return None
+
+
+def represented_book(data: dict, sample: dict) -> dict:
+    """Net and electricity accounts at end on the book the company WON, beside the settled sample.
+
+    The settled sample is what this machine's customer-year ceiling let it settle: a near-fixed
+    size whatever the campaign wins, so its account counts cannot show customers falling and its
+    net overstates a pair that wins fewer, dearer customers (losses record 2026-12-02, sections
+    2-3: settled +GBP 14.6k and +2% accounts, represented +GBP 7.5k and -7%). Each settled
+    campaign account counts `weight` times; every other account once.
+
+    `weights` None is "we cannot tell", published with its reason, never a settled figure under
+    the represented name.
+    """
+    weights = sample.get("weights")
+    pcl = data.get("per_customer_lifetime") or {}
+    years = data.get("years")
+    years = years if isinstance(years, dict) else {}
+    last = max(years) if years else None
+    active = ((years.get(last) or {}).get("active_customer_ids") or []) if last else []
+    elec_active = [c for c in active if (pcl.get(c) or {}).get("commodity") == "electricity"]
+    settled_net = data.get("total_net_gbp")
+    out = {
+        "basis": "settled campaign accounts weighted by the commercial wins each stands for; "
+                 "every other account once",
+        "selection": sample.get("selection"),
+        "sample_rate": sample.get("sample_rate"),
+        "settled_net_gbp": settled_net,
+        "settled_electricity_accounts_at_end": len(elec_active),
+        "as_of_year": last,
+        "represented_net_gbp": None,
+        "represented_electricity_accounts_at_end": None,
+        "reason": sample.get("reason"),
+    }
+    if weights is None or settled_net is None:
+        out["reason"] = out["reason"] or "total_net_gbp absent"
+        return out
+    unmatched = sorted(c for c in pcl if c.startswith("PROS-") and _household_of(c, weights) is None)
+    extra_net = 0.0
+    for cid, row in pcl.items():
+        hh = _household_of(cid, weights)
+        if hh is not None:
+            extra_net += (weights[hh] - 1.0) * row["net_gbp"]
+    elec = sum(weights[h] if (h := _household_of(c, weights)) is not None else 1.0
+               for c in elec_active)
+    out.update({
+        # `total_net_gbp` plus each weighted account's (w - 1) share, so accounts outside the
+        # sample are counted exactly as the settled figure counts them.
+        "represented_net_gbp": round(settled_net + extra_net, 2),
+        "represented_electricity_accounts_at_end": round(elec, 1),
+        "settled_households": len(weights),
+        "represented_campaign_wins": round(sum(weights.values()), 1),
+        "campaign_accounts_unmatched": unmatched,
+    })
+    return out
 
 
 def _imports_off_commit_at_start(commit: str | None) -> dict | None:

@@ -1644,6 +1644,39 @@ def campaign_quotes_paid_for(base_seed: Optional[int] = None) -> List[dict]:
     return list(_campaign(_pre_growth_book(seed), seed)["spend"])
 
 
+def settlement_weights_by_household(base_seed: Optional[int] = None) -> dict:
+    """The commercial wins each settled campaign household stands for, by household id.
+
+    A FACT ABOUT OUR SAMPLE, NOT ABOUT THE WORLD, and it never reaches `company/`: it is read
+    only by the harness's run stamp (`tools/run_annual_report.represented_book`). Without it a
+    run's account counts and net are the SETTLED sample's, which this machine's customer-year
+    ceiling holds at roughly one size whatever the campaign wins -- so a pair that moves the
+    quote could not show customers falling (losses record, 2026-12-02, sections 2-3).
+
+    MEMO ONLY: this never resolves a campaign. A process that has not resolved this seed's
+    campaign gets `weights: None` with the reason, never a guess and never a 12-second resolve
+    inside a report stamp. With the growth mandate off there are no campaign accounts and the
+    empty map is the true answer.
+    """
+    seed = run_base_seed() if base_seed is None else base_seed
+    if not growth_mandate_active():
+        return {"weights": {}, "selection": None, "sample_rate": None,
+                "reason": "growth mandate off: no campaign accounts to weight"}
+    outcome = _CAMPAIGN_MEMO.get(_campaign_key(seed))
+    if outcome is None:
+        return {"weights": None, "selection": None, "sample_rate": None,
+                "reason": f"no campaign resolved for seed {seed} in this process"}
+    ids = [prospect.customer_id for prospect, _ in outcome["winners"]]
+    weights = outcome.get("settlement_weights") or []
+    if len(weights) != len(ids):
+        return {"weights": None, "selection": outcome.get("settlement_selection"),
+                "sample_rate": outcome.get("settlement_sample_rate"),
+                "reason": f"{len(weights)} weights for {len(ids)} settled households"}
+    return {"weights": {i: float(w) for i, w in zip(ids, weights)},
+            "selection": outcome.get("settlement_selection"),
+            "sample_rate": outcome.get("settlement_sample_rate"), "reason": None}
+
+
 #: The campaign's own record of the run just assembled — per-year quotes, wins, spend and
 #: the BINDING reason. Published rather than discarded because the growth curve is
 #: meaningless without it: a flat year is a supplier that lost, a supplier that could not

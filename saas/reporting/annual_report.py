@@ -1992,6 +1992,7 @@ def _executive_summary(data: dict) -> str:
         capital_gbp = data["total_capital_gbp"]
 
     net_line += _settled_at_the_closing_read_line(data.get("cos_read_settlement"), net_gbp)
+    net_line += _represented_book_line(data.get("represented_book"))
 
     cap_ratio_line = (
         f"- Capital cost ratio: {capital_gbp / gross_gbp:.1%} of gross"
@@ -2027,6 +2028,24 @@ the last partial). The business {outcome}.
 
 {chr(10).join(crisis_lines) if crisis_lines else "No crisis years in this window."}
 """
+
+
+def _represented_book_line(view: dict | None) -> str:
+    """The settled figures beside the book the company WON. The harness stamps `represented_book`
+    (`tools/run_annual_report.represented_book`); this only prints it. The settled sample is held
+    near one size by this machine's settlement ceiling, so without this line a reader cannot tell
+    a pair that loses customers from one that keeps them."""
+    if not view:
+        return ""
+    settled = (f"settled sample: net {_fmt_gbp(view['settled_net_gbp'])}, "
+               f"{view['settled_electricity_accounts_at_end']} electricity accounts at end "
+               f"{view['as_of_year']}")
+    if view.get("represented_net_gbp") is None:
+        return f"\n  ({settled}; the book it represents cannot be read: {view.get('reason')})"
+    return (f"\n  ({settled}; on the book the campaign won, weighting each of "
+            f"{view['settled_households']} settled households by the wins it stands for: net "
+            f"{_fmt_gbp(view['represented_net_gbp'])}, "
+            f"{view['represented_electricity_accounts_at_end']:.1f} electricity accounts at end)")
 
 
 def _settled_at_the_closing_read_line(view: dict | None, net_gbp: float) -> str:
