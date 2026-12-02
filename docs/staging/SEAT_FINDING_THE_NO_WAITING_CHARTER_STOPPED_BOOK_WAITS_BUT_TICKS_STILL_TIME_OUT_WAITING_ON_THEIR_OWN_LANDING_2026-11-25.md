@@ -93,3 +93,75 @@ them until the grade below says whether they persist.
   rule: once a turn's bound `longjob-land-*` unit is running, the executor ends that turn and holds
   its continuation on the signal file. The turn's own choice would no longer decide it.
 - Also report (not graded): the share of timed-out minutes spent on tests/probes.
+
+## Grade of the pre-registration (2 Dec 2026, claim `grade-the-landed-signal-handoff-prediction`)
+
+**Window and sources.** `docs/observability/seat-executor-log.md` from 2026-11-25T09:05Z to
+2026-12-02T09:00Z holds 124 RUNNING ticks, 10 of them `did not finish inside 5400s`. The transcripts
+are the tick transcripts under `~/.claude/projects/-var-tmp-se-seat-executor/`, matched to their
+RUNNING entries by a first timestamp within 4 min. All 10 matched. The measure and classifier are the
+ones above, with one addition that is reported separately. A wait that polls a backgrounded task's
+`tasks/<id>.output` file is classified by that task's command ("resolved"), not by the poll's own
+text. Without that, a tick that backgrounds its `surgical_land` and then polls the output file reads
+as "other". The probes are throwaway, in `/tmp/grade_probe2/` (`sig.py`, `measure.py`).
+
+**Half 1, "a tick lands with `SE_LANDED_SIGNAL` and hands on with an embargo on that file": REFUTED.**
+Seven ticks in the window ran `surgical_land` with `SE_LANDED_SIGNAL` set. Every one of the seven
+files was written with a landed sha, so piece 2 (55db7de6fd) works:
+
+| signal file | written (UTC) | sha | a continuation embargoed on it |
+|---|---|---|---|
+| `/var/tmp/rev30/landed.sha` | 25 Nov 10:40 | a7778473f7 | none |
+| `/var/tmp/se-fix0-window-landed.sha` | 26 Nov 13:39 | daf6029e9c | none (one later row mentions it) |
+| `/var/tmp/se-landed-put-the-registry-gas-aq-on-the-meters-own-cell.sha` | 26 Nov 23:16 | 601887d76a | none |
+| `/var/tmp/se-capture-one-decision-landed.sha` | 27 Nov 03:56 | aa620cb773 | none |
+| `/var/tmp/se-svt-supplied-days-landed.sha` | 27 Nov 07:53 | a64e05ed3c | none |
+| `/var/tmp/se-anchor8-base-landed.sha` | 30 Nov 09:27 | c4117de700 | none (the anchor8 grade names it in prose, embargoed on the capture) |
+| `/var/tmp/se_landed_b8_would_approach_floor_record.sha` | 30 Nov 19:47 | 6403750a49 | none |
+
+None of the seven ticks handed on with `DO NOT DRAW BEFORE <its signal file>`. The window's 8
+`HANDOFF HELD` entries name no file from this list. Four of them name
+`/var/tmp/se-fix0-anchor-refit-landed.sha`, the signal of a landing that no tick had started, and
+that file still does not exist. That is a different use: chaining on someone else's future landing
+rather than ceasing to wait on your own.
+
+**Half 2, "no tick that times out spends more than 50% of its span waiting on its own landing": REFUTED.**
+
+| tick | item | own | tests | books | other | own % of 90 min | all waits % | signal set |
+|---|---|---|---|---|---|---|---|---|
+| 94550d0c | fix0-2021-anchor-refit-on-the-one-decision-capture | 66 | 0 | 0 | 18 | **74** | 94 | yes |
+| a3a71a6a | s3-the-world-settles-electricity-losses-against-s1 | 41 | 10 | 0 | 33 | 45 | 92 | |
+| 8ecb85ed | fix0-2021-anchor-lands-with-its-anchor7-capture | 69 | 0 | 0 | 1 | **77** | 78 | yes |
+| 3453c9f2 | fix0-anchor-grade-c9ec968c3-reaches-origin | 54 | 24 | 0 | 0 | **60** (49 unresolved) | 87 | yes |
+| bc196f9b | b8-flip-the-blind-holdout-on-after-the-five-grades | 40 | 0 | 0 | 10 | 44 | 55 | |
+| 2e8b5151 | b8-flip-the-blind-holdout-on-after-the-five-grades | 77 | 2 | 0 | 0 | **86** | 89 | |
+| cc1b8c11 | paired-comparisons-share-state-and-disturbance-as-a-class | 13 | 31 | 0 | 18 | 14 | 68 | |
+| e5003464 | b8-log-would-approach-on-the-blind-holdout-and-a-floor-rec… | 62 | 0 | 0 | 7 | **69** | 77 | yes |
+| 42edab34 | why-the-book-cannot-scale-past-400-supply-points | 13 | 0 | 0 | 68 | 15 | 90 | |
+| be6933cf | the-work-system-cut-over-by-friday-4-dec | 68 | 0 | 0 | 7 | **75** | 83 | |
+| **total** | | **503** | **67** | **0** | **162** | | | |
+
+Minutes, resolved classifier. Six of the 10 timeouts are over 50% on own-landing waits, and five
+are over 50% without resolving the polls, so the refutation does not depend on the addition. Four of
+the six had set `SE_LANDED_SIGNAL`, then waited on that very landing until the executor killed them:
+the signal was written and the waiting happened anyway. 8ecb85ed's landing reached origin and wrote
+its file at 09:27, more than four hours after the tick timed out at 05:05. Only the unit outlived the
+turn.
+
+**Also reported (not graded).**
+
+- Tests and probes took 67 of 900 timed-out minutes (7%), down from 345 in the previous window.
+- Books took 0 minutes by the classifier, but that zero is the classifier's, not the world's.
+  42edab34's 68 "other" minutes are eight ten-minute polls on `longjob-heap-holders-200-e2017*`, a
+  memory-scaling run. That is a run wait under a name the book regex does not know, and the
+  classifier misses that class.
+- The timeout rate fell from 30 in 208 (14%) to 10 in 124 (8%). Both piece 1 and the charter text
+  changed inside that span, so I cannot attribute the fall to either.
+
+## What follows
+
+The pre-registration named the consequence: **the next build is the executor-side rule**. Once a
+turn's bound `longjob-land-*` unit is running, the executor ends that turn and holds its
+continuation on the signal file, so the turn's own choice no longer decides it. The evidence above is
+why. Ticks that knew the door (four set the signal) still waited, so more charter text will not move
+this. The rule is handed on as `the-executor-ends-a-turn-whose-landing-unit-is-running`.
