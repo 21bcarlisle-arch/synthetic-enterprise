@@ -132,6 +132,29 @@ electric (EFUS17-HP §3.1). EFUS 2011 also splits by main fuel. Non-central samp
    kWh/day. EFUS 2011's all-storage median is 18.4 kWh/day (E11), with flats nearly two-thirds of the
    stock. SERL's own sample composition is still not published (GAP).
 
+## Why the electric house's heated zone runs high (amended 2026-12-02)
+
+With the partial-home arm built (choice 1), the world's electric houses still run at about twice SERL's
+storage p75. Two leads were proposed: (a) the 2R2C fabric over-reads for these homes, as SAP does (E12);
+(b) a storage heater's release differs from the world's thermostat-led delivery. Discovery and one
+pre-registered run (`docs/staging/SEAT_FINDING_ELECTRIC_HOUSE_AGAINST_ITS_GAS_TWIN_2026-12-02.md`) say:
+
+- **(a) is not supported.** The same fabric, heated by gas, lands on SERL Fig 45's gas level: +6%
+  across the 23 electric houses' gas twins, and within 14% for terraced, semi and detached across 90 gas
+  homes (4b7ba1008b). E12 compares SAP's *full-comfort* physics against households that buy less heat.
+  That is the behaviour gap seen from the model's side, not a fabric error.
+- **(b) is absent from the world, so it cannot be the lead there.** The world's storage heater releases
+  exactly what the thermostat calls for (`fabric_physics`, "THE ROOM IS UNTOUCHED"). Storage and direct
+  houses deliver the same heat per W/K (69.4 and 69.2 kWh/day per kW/K in 2022). Direct-electric houses
+  are as high as storage houses. What a real storage heater does is **G5**.
+- **The lead is (c): how much heat an electric household buys.** The world's electric house delivers
+  81% of its gas twin's space heat (median, 0.60–0.93). The cut comes from the fuel-blind bill response.
+  E13 says about 50% like-for-like, but it is a blog, not established (G2). The constants that make the
+  cut (G3) are unsourced and are not moved until a by-fuel behaviour source is read.
+- **Space heat is not the whole meter.** In the 7 whole-2022 houses, 12.0 of 32.8 kWh/day is not space
+  heat: 3.7 is electric hot water, and the rest is the house's other electricity. Halving space heat
+  would leave about 24.5 kWh/day [derived], still above E11's 18.4. **G6.**
+
 ## What is not established (GAP)
 
 - **G1. Heated fraction of floor area by main fuel.** EFUS publishes counts of unheated rooms by
@@ -144,6 +167,12 @@ electric (EFUS17-HP §3.1). EFUS 2011 also splits by main fuel. Non-central samp
   any fuel.** All three are unsourced. This page does not move them.
 - **G4. SERL's electric-heated sample by built form.** Still unpublished in figshare 25472560 v2. EHS
   (E14) is the population comparator.
+- **G5. What a real storage heater delivers against what the room calls for.** Two published hints
+  point opposite ways. Uncontrolled release and case losses mean more heat than needed (no figure
+  read). Running out by evening (E3's 22% who cannot heat the living room; E7's 4–10 h answers that
+  may be the charge time) means less. The net effect on delivered heat is not established.
+- **G6. Non-space-heat electricity in electric-heated homes.** No published figure is held for an
+  electric-heated house's hot-water and appliance electricity against a gas-heated house's.
 
 ## Choices for the build that should follow (proposed, not made)
 
