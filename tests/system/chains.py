@@ -304,6 +304,17 @@ def _price_records(dates: list[str], price_gbp_per_mwh: float) -> list[dict]:
     ]
 
 
+def _gb_periods_on(day: str) -> int:
+    """Half hours in the GB local day, from the tz database alone, so the
+    expectation does not share code with the settlement path it checks."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    london = ZoneInfo("Europe/London")
+    start = datetime.fromisoformat(day).replace(tzinfo=london)
+    end = (datetime.fromisoformat(day) + timedelta(days=1)).replace(tzinfo=london)
+    return int((end.timestamp() - start.timestamp()) // 1800)
+
+
 def _dates(start: str, days: int) -> list[str]:
     d0 = date.fromisoformat(start)
     return [(d0 + timedelta(days=i)).isoformat() for i in range(days)]
@@ -847,11 +858,16 @@ def assert_lifecycle_join(chain: dict) -> None:
 
     # link 2 — the leave date reached the served period
     assert max(d for d in chain["settled_dates"] if d < chain["leave_date"]) < chain["leave_date"]
-    served_days_to_departure = chain["served_to_departure_records"] / PERIODS
-    assert served_days_to_departure == chain["expected_days_to_departure"], (
+    # A GB settlement day has 46, 48 or 50 periods (clock changes); this window
+    # spans 26 Mar 2023, so the record count is the sum of each day's own count.
+    days_before_leave = [d for d in chain["window_dates"]
+                         if chain["join_date"] <= d < chain["leave_date"]]
+    assert len(days_before_leave) == chain["expected_days_to_departure"]
+    expected_records = sum(_gb_periods_on(d) for d in days_before_leave)
+    assert chain["served_to_departure_records"] == expected_records, (
         "JOIN CUT (leave → settlement): served "
-        f"{served_days_to_departure} days to departure, expected "
-        f"{chain['expected_days_to_departure']}"
+        f"{chain['served_to_departure_records']} periods to departure, expected "
+        f"{expected_records} over {chain['expected_days_to_departure']} days"
     )
 
     # link 3 — the served period reached the bill
