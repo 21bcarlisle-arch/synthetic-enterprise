@@ -1,0 +1,27 @@
+id: seat-finding-a-queued-long-jobs-held-worktree-is-unprotected-until-it-starts
+title: A queued long job's held worktree is unprotected until it starts, so salvage
+  can move a pinned run off its base
+lane: building
+kind: harness
+affects: null
+class: standard
+severity: LATENT
+source: finding
+evidence:
+- docs/staging/SEAT_FINDING_A_QUEUED_LONG_JOBS_HELD_WORKTREE_IS_UNPROTECTED_UNTIL_IT_STARTS_2026-12-03.md
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: null
+blocked_by: []
+occurrences: 1
+state: done
+opened_at: '2026-12-03T00:00:00+00:00'
+chosen_at: null
+closed_at: '2026-12-03T13:34:37+00:00'
+chosen_by: null
+done_evidence: 6296a34bb2b312642c89a1384312c833591efdbe
+parked: null
+obsolete: null
+finding_lane: A_strategy_governance
