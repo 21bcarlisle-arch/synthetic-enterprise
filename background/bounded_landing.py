@@ -175,6 +175,23 @@ def _unit_is_running(unit: str) -> bool:
     return llj.name_is_held(unit)
 
 
+def signal_holder(signal: str, *, running=None) -> dict | None:
+    """The in-flight record of a landing unit STILL RUNNING that will write `signal`, or None.
+
+    WHY (2026-12-03). Two landings from one turn inherit one `SE_WORK_ID`, so both get one
+    signal: 48adef227 (unit -1796284213) and the unrelated front-page re-land c2f230698 (unit
+    -1796284281) each wrote /var/tmp/se-landed-ep1-held-out-replication-can-be-admitted-by-the-box.sha.
+    The order held by luck of the lock; had the first been refused, the second would have released
+    what was held on the first, on a base lacking what it waits for."""
+    running = running or _unit_is_running
+    want = os.path.normpath(signal)
+    for rec in in_flight_records():
+        held = rec.get("signal") or ""
+        if held and os.path.normpath(held) == want and rec.get("unit") and running(rec["unit"]):
+            return rec
+    return None
+
+
 def write_landed_signal(path: str, worktree: Path, *, runner=subprocess.run) -> str | None:
     """Write the worktree's HEAD sha (the commit the promotion put on origin) to `path`, whole or
     not at all: a temporary file renamed into place, so a waiter never reads a half-written file.
@@ -263,7 +280,8 @@ DETACHED_RC = 75
 def hand_off(argv: list, *, cwd: str | None = None, env=None, launch=None, follow=None,
              salvage=None, now: float | None = None, out=None, running=None) -> int | None:
     """None: land in place. An int: the landing was handled here, and this is its exit status --
-    `DETACHED_RC` when it is still running in its own unit and the turn should end.
+    `DETACHED_RC` when it is still running in its own unit and the turn should end, 4 when its
+    landed signal is one a running unit already holds (`signal_holder`).
 
     IT NO LONGER FOLLOWS A RUNNING UNIT (2026-12-02). Following it to its exit was 503 of the 900
     minutes the week's ten timed-out turns spent, and four of those turns had set
@@ -283,6 +301,16 @@ def hand_off(argv: list, *, cwd: str | None = None, env=None, launch=None, follo
     running = running or _unit_is_running
     salvage = salvage or save_salvage_ref
     left = seconds_left(env, now)
+    signal = unit_environment(env, cwd, "").get(LANDED_SIGNAL_ENV)
+    holder = signal_holder(signal, running=running) if signal else None
+    if holder:
+        print(f"REFUSED: this landing would write the landed signal {signal}, which "
+              f"{holder['unit']} (log {holder.get('log', '?')}) is still running to write. One "
+              "signal file releases what is held on ONE landing; a second writer releases it on "
+              "whichever lands, refused or not. Name this landing's own signal and re-run: "
+              f"`{LANDED_SIGNAL_ENV}=/var/tmp/se-landed-<what-this-lands>.sha python3 -m "
+              "tools.surgical_land ...`. Nothing was gated or changed.", file=out)
+        return 4
     try:
         unit, log = launch(list(argv), cwd, env)
     except Exception as exc:  # noqa: BLE001 - every refusal is named below

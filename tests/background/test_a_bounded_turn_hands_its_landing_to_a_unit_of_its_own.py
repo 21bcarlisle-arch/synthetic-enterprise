@@ -244,3 +244,24 @@ def test_a_landing_unit_writes_its_own_landed_signal(tmp_path, monkeypatch, prom
         assert signal.read_text().strip() == sha
     else:
         assert not signal.exists()
+
+
+def test_a_second_landing_may_not_write_a_signal_a_running_unit_already_holds():
+    """On 3 Dec two landings from one turn both wrote
+    /var/tmp/se-landed-ep1-held-out-replication-can-be-admitted-by-the-box.sha (units -1796284213
+    and -1796284281): one signal, two writers, so whichever landed released what was held on the
+    other. Over the partition: a held signal is REFUSED before launch; the same claim with its own
+    signal, and a holder whose unit has exited, both still hand off.
+
+    MUTATION (must fire): drop the `running(...)` test in `signal_holder` (the exited row refuses),
+    or the `if holder:` refusal (the held row launches)."""
+    first = _route(TURN, running=True)                                   # writes the record
+    assert first[0] == bl.DETACHED_RC
+    held = _route(TURN, running=True)
+    exited = _route(TURN, running=False)       # BEFORE `own`: the fake unit name is reused, so
+    own = _route(dict(TURN, **{bl.LANDED_SIGNAL_ENV: "/var/tmp/se-landed-front-page.sha"}),
+                 running=True)                 # its record overwrites the first one's
+    assert held[0] == 4 and not held[1]["launch"] and "REFUSED" in held[2]
+    assert bl.default_signal("some-claim") in held[2] and "longjob-land-x" in held[2]
+    assert own[0] == bl.DETACHED_RC and own[1]["launch"]
+    assert exited[0] == 0 and exited[1]["launch"]
