@@ -167,8 +167,11 @@ wrong:
     and the closed-half refile. Each gate was found one refusal at a time instead of being pre-run.
     [Earlier tails are in decisions.jsonl.] 09:25 3 Dec -- it recurred three more times at the NEXT gate
     (1796278336 D48; 1796288195 and 1796288816, the EP1 controls), and the first of those lost a record.
-    Focus 2.
-  corrected: false
+    Focus 2. 3 Dec -- corrected by fb810785d on origin: hand_off now runs the commit-msg chain (NEXT,
+    REUSE, Director-doc, Graded) on the landing's tree before arming the unit, and refuses on a red
+    with the gate's words. All seven real deaths are refused in the dry run. The closed-half refile is
+    a pre-commit gate, so it is still found only in the unit.
+  corrected: true
 - what: >-
     THE MACHINE'S, NEW. simulation/run_phase2b.py::_box_admission prices every seed_family all_wins run
     at about 1e9 MB, so no such run can ever be admitted. It fails only after a 4h QueueTimeout, never at
