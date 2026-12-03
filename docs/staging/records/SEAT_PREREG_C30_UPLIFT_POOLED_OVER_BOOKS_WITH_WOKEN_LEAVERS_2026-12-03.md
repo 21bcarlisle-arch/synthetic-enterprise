@@ -100,3 +100,47 @@ gain at a rival stays unrecorded (GAP, §7.5a), so H is not a total in either ca
 filed late**, and that is written here.
 
 **Reverse:** nothing to reverse. This is a record; the switches it reads are default off.
+
+## Q0 graded from the census (3 Dec 2026, 12:10Z, before any UPLIFT arm started)
+
+Five of the six ALL arms are complete. Each unit `longjob-c30-woken-all-<seed>` exited with `Result=success`,
+status 0. Seed 61106 was still running, started 11:50Z, when this section was written. Reader:
+`python3 -I /var/tmp/c30-woken/census.py`, from `/tmp`.
+
+| Seed | Letters | Woken leavers | Years |
+|---|---|---|---|
+| 61102 | 625 | 5 | 2019, 2020, 2021, 2024 |
+| 61103 | 610 | 4 | 2016, 2017, 2021 |
+| 61104 | 575 | 9 | 2016, 2017, 2019, 2021, 2023, 2024, 2025 |
+| 61105 | 594 | 8 | 2016, 2017, 2021, 2025 |
+| 61107 | 627 | 8 | 2016, 2017, 2020, 2021, 2024 |
+| 61106 | — | *running* | — |
+| **Pooled, five books** | 3,031 | **34** | |
+
+**Q0: held on the pooled count, missed low on the per-book mean.** Pooled is already 34 against a prediction of 24
+(range 12 to 40), and it is not under 12. Whether it ends over 48, the stated refutation, depends on 61106. That
+would need 15 or more on one book; no refit book so far has given more than 9. The per-book mean is 6.8 against a
+predicted 4. Every book woke at least 4, so the default book's 0 of 594 is the outlier, as the census table above
+suspected, not the refit making the effect rare. The 61106 line is added when `ALL_61106.json` exists.
+
+**Stopping rule, applied as written: pooled ≥ 24, so go to stage 2. No books from 61108 onward.** This is decided
+whatever 61106 adds, because a count cannot fall. Pooled n is already above the target of 32.
+
+**Base check (reader step 1), with a caveat.** The worktree's HEAD is not `030f1838c1`. It is `3acba032d6`: four
+`SALVAGE(auto)` commits on top of it (09:29Z, 10:09Z, 11:01Z, 11:19Z), made while the ALL arms ran. Those commits
+and the worktree's dirty files touch only `docs/context-handshake-latest.md` and four `docs/observability/` files,
+which the run writes as records for later processes. No file under `sim/`, `simulation/`, `company/` or `saas/`,
+and nothing in `arm.py`, differs from `030f1838c1`. So the code every arm runs is the base's. This is the drift
+`6296a34bb2` now guards against (it git-locks a queued job's `--holds` worktree). The lock covers the UPLIFT chain
+only while `uplift-61102` is alive, so the reader re-runs this check at grading time.
+
+## Stage 2 launched (3 Dec 2026, 12:12Z)
+
+Six UPLIFT arms, one per census book. That includes every book, not only the ones with woken leavers.
+`arm.py uplift_<seed> /var/tmp/c30-woken-out/UPLIFT_<seed>.json --evidence /var/tmp/c30-uplift-out/TWIN.json`,
+workdir and PYTHONPATH `/var/tmp/c30-woken-wt-030f1838c1`, `SE_POPULATION_SEED=<seed>`, peak 7,600 MB, about
+75 minutes each. The guest holds one 7,600 MB arm at a time, so the arms run in a chain.
+`uplift-61102` waits on `ALL_61106.json`, so the census is complete before any UPLIFT arm starts. Each later arm
+waits on the one before it (`--awaits`, follow deadline 14 h). The last output, `UPLIFT_61107.json`, is expected
+around 20:00Z. Then grade with `python3 -I /var/tmp/c30-woken/grade_pooled.py /var/tmp/c30-woken-out` (reader
+steps 1 and 3).
