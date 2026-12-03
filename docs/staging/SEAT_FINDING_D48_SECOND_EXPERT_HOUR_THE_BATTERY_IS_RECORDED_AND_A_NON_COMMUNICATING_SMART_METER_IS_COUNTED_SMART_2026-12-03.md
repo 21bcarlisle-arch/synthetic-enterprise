@@ -5,6 +5,11 @@
 
 **Fate (2026-12-03):** ATOM. D48 stays at L2. Its harden step now has two parts.
 - **(a) Fix Q1** (below). This can be done now and does not wait on any run.
+  **Done, by narrowing (2026-12-03, `d48-split-smart-meters-by-mode-q1`).** The mode does not
+  cross the seam today, because the read log carries `meter_type` only. So the caption now says
+  what each column counts, the DD sentence names Ombudsman Scenario A, and the knowledge page's
+  §2 K2 corrects "a like count". The live claim is closed. The three-way split waits on the mode
+  crossing the seam, and it is handed on as `d48-k2-three-way-split-by-smart-mode`.
 - **(b) The figure reveal.** It waits on the first published `/capabilities/` feed that carries the 1 Dec flip, Monday 2026-12-07 at the earliest.
 
 L3 needs both: no confirmed MAJOR that is still live, and the reveal graded against the pre-registration below.

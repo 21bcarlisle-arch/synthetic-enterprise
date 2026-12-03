@@ -131,8 +131,30 @@ Citizens Advice hold smart customers to a shorter standard (6 months, against 12
   `billing_accuracy.estimated_share_by_year_and_meter` splits it per fuel and year by the meter type
   the supplier holds for the supply point (a national metering record fact, not use). Its share of
   ACCOUNTS on a traditional meter, counted at each account's last bill of the year, is set beside
-  DESNZ's end-2024 share of METERS, which is a like count. A bill with no meter type on record is
-  "unknown", never guessed. On the 8b6fea024 run: smart meters 7–16% of kWh on estimates, traditional
+  DESNZ's end-2024 share of METERS. A bill with no meter type on record is
+  "unknown", never guessed.
+- **Correction (2026-12-03, D48 blind pass Q1): the two shares above are NOT a like count.** The
+  sentence above originally called them one. DESNZ's 35.8% / 45.3% counts dumb meters **plus** smart
+  meters in traditional mode (1.4 of 20.5 million electricity smart meters, 6.8%, and 2.2 of 15.5
+  million gas, 14.2%, not in smart mode at Q4 2024). The split keys on meter TYPE, so a smart meter in
+  traditional mode sits in the smart cell, and the book's "traditional" share is dumb meters only.
+  By arithmetic from those rates on the flip pair's 2024 on arm, the book's could-not-be-read-remotely
+  share is about 0.45 (electricity) and 0.48 (gas) where its traditional column reads 0.406 / 0.390
+  (`SEAT_FINDING_D48_SECOND_EXPERT_HOUR_*_2026-12-03.md`).
+  - **What a real supplier observes.** Whether its smart meter is returning reads is the supplier's
+    own knowledge: a meter that is not enrolled with the DCC, or whose scheduled remote reads fail,
+    is one it must read by hand (K7, "from its own read-receipt data"). So the mode is observable in
+    principle and is not ground truth.
+  - **What crosses the seam today.** It does not. The world draws the mode
+    (`simulation/meter_reads.is_communicating`), but the read log the supplier reads carries only
+    `meter_type`, and nothing in `company/` or `saas/` sees the mode.
+  - **Design choice, now:** the `/capabilities/` caption says what each column counts. A smart meter
+    in traditional mode is counted as smart, and DESNZ's figure also counts smart meters in
+    traditional mode, so it is not the same count as the traditional column.
+  - **Design choice, next:** split K2 three ways (smart communicating, smart in traditional mode,
+    traditional) once the read log carries the mode as the supplier would see it. The publish then
+    compares dumb plus traditional-mode with DESNZ's figure, which is a like count. Until a run
+    carries the field, the three-way cell is "unknown mode", never guessed from the type. On the 8b6fea024 run: smart meters 7–16% of kWh on estimates, traditional
   75–82%, and 71% of the book's electricity accounts traditional in 2024 against 35.8% nationally
   (`WORKER_FINDING_D48_THE_ESTIMATED_SHARE_IS_FLAT_BECAUSE_NO_METER_IS_EVER_EXCHANGED_AFTER_ACQUISITION_2026-10-21.md`).
 - **GAP:** the size distribution of a true-up (£ or kWh per catch-up, share positive vs negative).

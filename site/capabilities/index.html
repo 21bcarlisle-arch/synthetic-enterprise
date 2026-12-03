@@ -5148,11 +5148,20 @@ details.evidence > summary { cursor: pointer; }
             || "The published feed predates this split, so it appears at the next publish.")
           + '</p>'
         : Object.keys(ks.by_fuel || {}).sort().map(function (f) {
+            /* DESNZ's figure counts dumb meters AND smart meters in traditional mode; the book's
+               column counts dumb meters only, because the meter's mode does not reach the
+               supplier's records here yet. Say so, or the two read as one count (D48, 3 Dec). */
             return table("Billed on estimates by year and meter: " + esc(f)
-              + ". Nationally " + pct(nat[f]) + " of domestic " + esc(f) + " meters could not be "
-              + "read remotely at the end of 2024 (DESNZ)",
-              ["Year", "Accounts", "Billed on estimates", "Accounts on a traditional meter",
-               "Smart meters: billed on estimates", "Traditional meters: billed on estimates"],
+              + ". The meter columns count the meter type on record, so a smart meter that is "
+              + "not sending reads (traditional mode) is counted as smart. Nationally "
+              + pct(nat[f]) + " of domestic " + esc(f) + " meters could not be read remotely at "
+              + "the end of 2024 (DESNZ). That figure counts traditional meters and smart meters "
+              + "in traditional mode, so it is larger than a count of traditional meters alone "
+              + "and is not the same count as the traditional column",
+              ["Year", "Accounts", "Billed on estimates",
+               "Accounts on a traditional meter (smart in traditional mode not included)",
+               "Smart meters, either mode: billed on estimates",
+               "Traditional meters: billed on estimates"],
               ks.by_fuel[f].map(function (r) {
                 return tr([esc(r.year), esc(r.accounts), pct(r.estimated_share),
                   pct(r.traditional_share_of_accounts), mshare(r, "smart"),
@@ -5169,7 +5178,9 @@ details.evidence > summary { cursor: pointer; }
         + (!dd.available ? "Not available, so absent rather than zero. " + esc(dd.reason)
           : "The table above is energy billed on a bill, which a direct-debit statement is not. "
           + "For direct debit the limit bars money: the part of the balance an account was asked "
-          + "for that paid for energy used more than 12 months earlier. "
+          + "for that paid for energy used more than 12 months earlier. This holds even when "
+          + "every bill was accurate: a shortfall from a direct debit set too low is barred once "
+          + "it is more than 12 months old (Energy Ombudsman, back-billing guidance, Scenario A). "
           + esc(dd.accounts_barred) + " of " + esc(dd.accounts_met_recovery_action)
           + " direct-debit accounts asked for their balance lost some of it, "
           + pct(dd.share_barred) + range(dd.share_barred_ci95, pct) + ", "

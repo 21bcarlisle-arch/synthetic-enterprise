@@ -13,7 +13,8 @@ R15 -- the mutations, each run and reverted:
   * drop the `billacc-yearend` render -> `test_the_year_end_grades_reach_the_reader` reds.
   * drop the largest-run or the net-without-it column -> `test_the_year_end_net_reaches_the_reader_with_the_run_that_sets_it` reds.
   * drop the `billacc-example` render -> `test_one_named_account_reaches_the_reader` reds.
-  * render the DD money line without its intervals -> `test_the_dd_money_line_reaches_the_reader_with_its_bound` reds.
+  * render the DD money line without its intervals, or without Scenario A as its source ->
+    `test_the_dd_money_line_reaches_the_reader_with_its_bound` reds.
   * render the DD barred money in the fuels table -> `test_the_dd_money_line_is_never_a_row_of_the_k3_table` reds.
   * drop the `billacc-readduty` render, or count prepayment rows as the duty's -> `test_the_read_duty_register_reaches_the_reader_beside_the_snapshot` reds.
   * drop the visit cost or its bound, charge instructions not visits, or type the prices into the
@@ -23,7 +24,8 @@ R15 -- the mutations, each run and reverted:
     columns -> `test_both_review_arms_reach_the_reader_with_the_exposure_beside_the_share` and
     `test_the_published_feeds_review_arms_reach_the_reader` red.
   * drop the `billacc-k2split` render, or either meter's column, or the DESNZ comparator ->
-    `test_the_estimated_share_by_year_and_meter_reaches_the_reader` reds; render a feed without
+    `test_the_estimated_share_by_year_and_meter_reaches_the_reader` reds, as it does when the
+    caption stops saying a smart meter in traditional mode is counted as smart; render a feed without
     the split as a figure -> `test_a_feed_without_the_meter_split_renders_its_absence_and_never_a_zero` reds.
   * drop the `billacc-unbilled` render, or its held-on-a-read column ->
     `test_the_unbilled_accrual_reaches_the_reader_and_never_inside_the_estimate_tables` and
@@ -255,6 +257,9 @@ def test_the_dd_money_line_reaches_the_reader_with_its_bound(shown):
     assert "£15,447 in all: £343 averaged over all 45 accounts asked (95% £165 to £521)" in text
     assert "or £572 for each account that lost some" in text
     assert "84 accounts are still open, with £27,539" in text and "exposure, not a loss" in text
+    # THE RULE NAMES ITS SOURCE (blind passes 14 Oct and 3 Dec both doubted it): a DD shortfall is
+    # barred even on accurate bills. Fires on: the source or the accurate-bills clause dropped.
+    assert "even when every bill was accurate" in text and "Scenario A" in text
 
 
 def test_the_dd_money_line_is_never_a_row_of_the_k3_table(shown):
@@ -400,6 +405,11 @@ def test_the_estimated_share_by_year_and_meter_reaches_the_reader(shown):
     # Year, accounts, blended, traditional share of accounts, smart, traditional.
     assert "2024 2 50.0% 50.0% 25.0% 75.0%" in text
     assert "Nationally 35.8% of domestic electricity meters" in text
+    # TWO COUNTS, EACH SAYING WHAT IT COUNTS (D48 blind pass, 2026-12-03, Q1): DESNZ's figure is
+    # traditional meters plus smart meters in traditional mode, while the book's column counts a
+    # smart meter in traditional mode as smart. Fires on: either half of that sentence dropped.
+    assert "a smart meter that is not sending reads (traditional mode) is counted as smart" in text
+    assert "counts traditional meters and smart meters in traditional mode" in text
 
 
 def test_a_feed_without_the_meter_split_renders_its_absence_and_never_a_zero():
