@@ -1,0 +1,102 @@
+**Severity:** RECORDED · **Lane:** B_commercial · **Epoch:** unassigned · **Atom:** `C30_advice_reaches_a_household`
+
+# Pre-registration: C30 send-to-all against send-by-uplift, pooled over refit-world books where the letter wakes leavers (3 Dec 2026)
+
+**Filed before any arm in it exists.** At filing time `/var/tmp/c30-woken-out/` holds no `ALL_*.json` or
+`UPLIFT_*.json`. The arms are queued to wait on this record reaching origin (`--awaits` on the landed-signal
+file below), so none can start before it. This continues
+`SEAT_PREREG_C30_SEND_TO_ALL_AGAINST_SEND_BY_UPLIFT_ON_THE_REFIT_WORLD_2026-12-01.md`, whose P2 (selection) could not
+be graded because the default book woke no leavers.
+
+## For the director, in plain English
+
+The first test of "choose who gets the default-tariff letter" could not say whether the choice was clever,
+because on that book the letter made nobody leave. The question is whether the company holds the letter back
+from the people it would push away. To answer it, you need people it pushes away, and enough of them to tell a
+clever choice from a random one. The arithmetic below says about 24 of them at the least. A refit-world book
+gives about 0 to 9. So this runs the same pair on six more books and adds them up. If six books are not enough,
+it adds books until they are, up to twelve. If twelve are still not enough, the answer is that the letter
+moves too few customers for targeting to matter on this world. That is a finding in its own right.
+
+## What exists already (census, read 3 Dec 2026 from the run outputs on disk)
+
+Woken leaver = a letter recipient whose row is `churned` with `departure_cause == "price_position"` (the grade's own
+definition, `grade.py`). Reader: `python3 -I /var/tmp/c30-woken/census.py <json…>`, from `/tmp`.
+
+| Run | World | Letters | Woken leavers |
+|---|---|---|---|
+| ALL, default book (`c30-uplift-out`) | refit, `030f1838c1` | 594 | **0** |
+| TWIN, seed 61101, half held out | refit, `030f1838c1` | 302 | **4** (2016, 2021, 2022) |
+| send-to-all, seeds 61101 / 61102 / 61103 (`at-9bb30c4de5`, B and C arms) | pre-refit | 747–807 | 7 / 7 / 8 |
+| send-to-all, default book (`c30-arms-out` B, C) | pre-refit | 786–803 | 9 / 9 |
+
+So the default book is the outlier on the refit world (0 of 594 letters woke a leaver, against 9 before the refit),
+and seed 61101 still wakes about as many as it did before (4 in half a book). No refit-world send-to-all exists on
+any seed but the default, which is why the census below is the first step.
+
+## The minimum count (before any launch)
+
+M4 = k/n − w, where n is the woken leavers in ALL, k is how many UPLIFT withheld, and w is the share of letters
+UPLIFT withheld (M3). Under a random cut, k ~ Binomial(n, w). One-sided exact test at 5%, and power against a true
+M4 of +0.20 (`python3 -I /var/tmp/c30-woken/power.py`):
+
+| n | w = 0.50: critical M4 · power | w = 0.68: critical M4 · power |
+|---|---|---|
+| 8 | +0.38 · 0.26 | +0.32 · 0.36 |
+| 16 | +0.25 · 0.45 | +0.26 · 0.41 |
+| **24** | **+0.21 · 0.56** | **+0.19 · 0.68** |
+| 32 | +0.19 · 0.64 | +0.16 · 0.82 |
+| 40 | +0.15 · 0.81 | +0.14 · 0.90 |
+
+**Minimum: n ≥ 24.** Below that, even a true M4 of +0.20 cannot clear the 5% line, so ±0.20 cannot be told
+from a random cut. **Target n ≥ 32** (about 0.8 power at the w the first pair showed). A single refit book (0 to 9)
+cannot reach the minimum, so the pair is **pooled over books**, not run on the best single book.
+
+## Design
+
+- **Base:** `030f1838c1f36d205bd856b876165a60e5c26e6d`, the base of the first pair, in a worktree at
+  `/var/tmp/c30-woken-wt-030f1838c1`. It is not origin/main because origin has since moved the world: S6 (`81cc88dd5a`)
+  redraws private renters' smart meters, and the weather store changed. Pinning the base keeps the TWIN evidence,
+  the default-book pair and these books in one world. Driver: `/var/tmp/c30-uplift/arm.py`, unchanged.
+- **Evidence:** the existing `/var/tmp/c30-uplift-out/TWIN.json` (seed 61101, `--holdout 0.5`). Seed 61101 is the
+  evidence book, so it is not graded.
+- **Stage 1, census = the ALL arms:** seeds **61102 to 61107**, no holdout, no evidence →
+  `/var/tmp/c30-woken-out/ALL_<seed>.json`.
+- **Stopping rule, fixed now:** if pooled woken leavers over the census books are ≥ 24, go to stage 2. If not, add
+  ALL arms on seeds 61108 onward, one book at a time, until n ≥ 24 or twelve books in total. If twelve books
+  give n < 24, P2 is **ungradeable at ±0.20 on this world**. That is written up as a finding, and stage 2 still
+  runs so that M1 to M3 are measured.
+- **Stage 2, UPLIFT arms:** on **every** census book, not only those with woken leavers. Choosing books by
+  their ALL outcome would bias M1 to M3. Each arm uses `--evidence /var/tmp/c30-uplift-out/TWIN.json` →
+  `UPLIFT_<seed>.json`. Each pair differs only in `svt_contact_uplift_evidence`.
+- **Grader:** `python3 -I /var/tmp/c30-woken/grade_pooled.py /var/tmp/c30-woken-out`. Checked on 3 Dec against
+  the first pair: it reproduces M1 −£542.1, M2 +£505.5 and M3 0.678 (403/594).
+
+## Predictions
+
+| | Measure | Predicted | Wrong if |
+|---|---|---|---|
+| **Q0** | Census: woken leavers per refit book, seeds 61102–61107 | mean **4** (0 to 9); pooled **24** (12 to 40) | Pooled under 12 (then the refit has made the letter's churn effect rare, and the default book is not the outlier) or over 48 |
+| **P1** | M3 pooled | **0.65 (0.50 to 0.80)** | Under 0.40 or over 0.85 |
+| **P2** | M4 pooled | **0.00 (−0.20 to +0.20)**. The prior leans negative: the rule withheld 14–50% of woken leavers against 49–59% of letters | **Above +0.20 with the exact tail ≤ 0.05: the rule selects, and the thesis has its first win.** Below −0.20 with the lower tail ≤ 0.05: it selects backwards |
+| **P3** | M2 pooled, company | positive; **+£3k (+£0.5k to +£15k)** over six books | Not positive |
+| **P4** | M1 pooled, household | negative; **−£3k (−£6k to −£1k)** over six books | Not negative |
+
+**The reading each outcome earns (M2: transfer is not creation).** If P2 holds, the company's gain is mostly the
+re-fixes it withheld, which households pay for. That is a transfer, so the thesis's targeting claim is **not
+shown**, and the next question is what the twin knows, not how many books there are. If P2 is refuted upward,
+the company keeps leavers ahead of re-fixers, and its gain beyond households' loss is created value. The leavers'
+gain at a rival stays unrecorded (GAP, §7.5a), so H is not a total in either case.
+
+## What the reader does
+
+1. Check that every arm ran in `/var/tmp/c30-woken-wt-030f1838c1` at `030f1838c1` (`git -C … rev-parse HEAD`), and
+   that every UPLIFT JSON names `TWIN.json` as its evidence.
+2. Grade Q0 from the census before any UPLIFT result exists, and write it here.
+3. Run `grade_pooled.py`. Publish the per-book lines and the pooled line. Grade P1 to P4 as `held` / `missed`,
+   quoting each miss, and do not edit the table above.
+
+**If a launch came first.** If any arm started before this record's commit reached origin, the pair is **void,
+filed late**, and that is written here.
+
+**Reverse:** nothing to reverse. This is a record; the switches it reads are default off.
