@@ -86,3 +86,64 @@ Probable failure modes:
 Proportionality: strategic direction from the director, implemented as a declaration plus one check. Knowledge page first.
 
 — Director steer, 3 Dec 2026, his words above; the reading and drafting are the advisor's.
+
+## Amendment, 3 Dec: the knowledge layer, three views, the standards, and one layered diagram
+
+The director's words, from chat on Thu 3 Dec, after reviewing the advisor's v1 diagram:
+
+> "This is good as a simplistic explanation. Maybe we want to connect this to the knowledge layer. Are there industry standards for this. What is really going on simulation side. What can the supplier see? What can it infer. So we have knowledge data bus. Code and data. Plus checks, tests and observability"
+
+> 18:01 GMT, on the advisor's v0.2 diagram and the proposal to amend this steer: "Stage it"
+
+### What this adds to the outcome above
+
+1. **The diagram is four layers, top to bottom.** This replaces "one simple diagram" in outcome 1 with a specific picture.
+   - **Knowledge:** what is true and why. That means the regulation commons, published evidence, the practitioner (K4) and GAPs. Every event, dimension and metric links to the knowledge page that defines it, says why it matters and gives its source.
+   - **The data bus:** events × conformed dimensions, with metrics defined once.
+   - **Code and data:** implementations conform to the bus, with one home per definition.
+   - **Checks, tests and observability:** the conformance check, mutation-proven tests, property tests, the harness's grades, and lineage (every published figure names its event and metric).
+
+   The advisor's draft is a private page the director has seen. It is a starting point, not a source; the machine builds its own on the site.
+
+2. **Each event is seen three ways.** The single "supplier sees it?" column becomes three columns:
+   - **World truth:** what actually happened, including the hidden causes (who was home, the EV, why a payment was missed, the household's weights). Only the harness sees it.
+   - **Supplier observes:** what a real supplier receives, from which source, and after what lag. The epistemic wall sits between truth and observation.
+   - **Supplier infers:** what it estimates, with uncertainty, naming the evidence each inference uses.
+
+   Two worked rows to start with:
+
+   | Event | World truth | Supplier observes | Supplier infers |
+   |---|---|---|---|
+   | Half-hour consumption | exact use per half-hour, including EV and occupancy | smart half-hourly data, or periodic reads plus a profiled estimate, after read and settlement lags | EV/PV likely, occupancy pattern, shiftable load |
+   | Payment missed | the household's cash position and the cause | a failed direct debit returned through the bank, and its own ledger's arrears | ability to pay, arrears risk, vulnerability |
+
+3. **The harness grades each inference against the truth, and the grade never goes back to the company.** This is a new rule beside "The wall holds". A score the company could read, or be tuned on, is ground truth leaking through grading. Build it with the interface steward, and have the epistemic verifier check it.
+
+4. **The visibility column cites the industry standard for each lag, not a chosen number (K2, knowledge first).** These are candidates for the knowledge page to verify, not adopted:
+   - **Observation and its timing:** BSC settlement runs (SF through RF) and the REC data flows for reads, change-of-supplier reads and half-hourly data. The advisor believes these are D0010, D0086, D0036 and D0275, but **each flow number is to be checked against the published catalogue**.
+   - **Unpaid direct debits:** Bacs ARUDD.
+   - **Market-wide half-hourly settlement (MHHS), migrating now:** it changes the timetable, so it is a dated change in the time dimension, not one constant.
+   - **Meters and devices:** IEC CIM and SAREF/SAREF4ENER. Borrow their names where they fit; do not adopt their schemas.
+   - **Vocabulary:** SKOS, already in use.
+   - **Metrics defined once:** semantic-layer practice, for example dbt MetricFlow.
+   - **Lineage and traces:** OpenLineage and OpenTelemetry as patterns.
+   - For each standard, the page records adopt, borrow names, or follow the idea only, with the reason. **Strong prior: follow the idea, not the tool.** No new dependency without its own case.
+
+5. **Scope is unchanged.** v1 is still billing and payments. Still no rewrite. Physics is still out of scope.
+
+### Risk added
+
+- **The inferred column leaks.** Mitigated by item 3: grades are harness-only, and the verifier checks it.
+- **Standards become a reading project.** Mitigated by citing only the flows that set a v1 lag; the rest are named and parked.
+
+### Reading-log rows to append
+
+| Date | Source | Shared by | What we took | Verdict |
+|---|---|---|---|---|
+| 3 Dec | A search-engine AI-mode summary on holons, ontology and semantic layers, unverified by the advisor | Director | Context and meaning, not code, are the durable asset. This prompted the bus-matrix steer above. | ADOPT (as framing; this steer) |
+| 3 Dec | Julia Diez, an article on ontology (link would not open for the advisor; unread) | Director | Nothing taken; unread. | UNREAD |
+| 29 Nov | "harness2", an agent-harness repository | Director | Re-checked; nothing beyond what our harness already does. | REJECT |
+| 29 Nov | arXiv 2606.19610 | Director | Not applicable to us. | REJECT |
+| 29 Nov | Discussion, not a source: whether LeCun's world-model findings imply simulation is needed | Director | Answered in chat, from the Counterfactual World Models row already logged; nothing new to log as a source. | NOTE |
+
+The advisor lost the exact titles of the two 29 Nov rows when its context was compacted. If the machine cannot identify them, it logs them as written.
