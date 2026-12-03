@@ -573,7 +573,7 @@ def test_no_exemption_absorbs_a_citation_that_is_in_no_tree():
     # ARM 1: the guard DISCRIMINATES, and both directions are asserted -- a guard that said
     # False to everything would pass the first half alone and forbid every honest exemption.
     fiction = "tests/architecture/test_nothing_defines_this.py::test_typo"
-    real = f"{Path(__file__).relative_to(PROJECT).as_posix()}::{_THIS_TEST}"
+    real = f"{Path(__file__).resolve().relative_to(PROJECT).as_posix()}::{_THIS_TEST}"
     assert not _on_disk_here(fiction), (
         "the guard must REFUSE a citation no tree contains -- that is the amnesty it exists "
         "to stop"

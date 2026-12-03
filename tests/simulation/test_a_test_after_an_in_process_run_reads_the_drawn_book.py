@@ -58,7 +58,7 @@ def test_a_run_leaves_its_rewrite_and_its_wins_in_the_book():
 
 @pytest.mark.parametrize("reader", _H40_REDS)
 def test_the_next_test_reads_the_drawn_book(reader):
-    me = Path(__file__).relative_to(ROOT).as_posix()
+    me = Path(__file__).resolve().relative_to(ROOT).as_posix()
     run = subprocess.run(
         [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-p", "no:randomly",
          f"{me}::test_a_run_leaves_its_rewrite_and_its_wins_in_the_book", reader],

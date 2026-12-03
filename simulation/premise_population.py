@@ -1850,6 +1850,9 @@ def load_whole_run_rss_curve(path: str | None = None) -> dict:
         "mb_per_customer_year": (float(hi["peak_rss_mb"]) - float(lo["peak_rss_mb"])) / span,
         "seconds_per_customer_year": (float(hi["wall_s"]) - float(lo["wall_s"])) / span,
         "anchor_customer_years": float(lo["customer_years_committed"]),
+        # The top of the measured range: a budget above it is off the curve (a seed_family
+        # analysis book patches the budget to 1e9 and was declared at 998,567,889 MB, 2 Dec).
+        "top_customer_years": float(hi["customer_years_committed"]),
         "anchor_peak_rss_mb": float(lo["peak_rss_mb"]) + PRODUCTION_PARENT_RSS_MB,
         "anchor_peak_child_rss_mb": float(lo["peak_rss_mb"]),
         "production_parent_rss_mb": PRODUCTION_PARENT_RSS_MB,

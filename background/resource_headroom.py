@@ -987,6 +987,11 @@ class QueueTimeout(RuntimeError):
     """The box never had room for the job inside its deadline. Carries the last refusal."""
 
 
+class NeverFits(QueueTimeout):
+    """The job's own declared weight exceeds the whole box budget: no wait can admit it, so it
+    refuses at once rather than queueing to its deadline (four hours lost per member, 2 Dec)."""
+
+
 #: How often a queued job asks again. Not a domain constant: it bounds how stale a queue is.
 QUEUE_POLL_SECONDS = 30
 
@@ -1024,6 +1029,11 @@ def queued(job_class: str, weight_mb=None, log=None, deadline_seconds: float = 4
             if decision["admitted"]:
                 holder = _reserve(job_class, weight_mb, reservations_path)
                 break
+        weight, budget = decision.get("weight_mb"), decision.get("budget_mb")
+        if weight is not None and budget is not None and weight > budget:
+            raise NeverFits(f"{job_class} declares {weight:,.0f} MB, above the whole "
+                            f"{budget:,.0f} MB box budget on its own: no wait can admit it, "
+                            "so the declared peak is wrong or the job is too big for this box")
         if first:
             if log is not None:
                 log(f"QUEUED {job_class} -- {decision['reason']}")

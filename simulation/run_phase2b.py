@@ -1897,9 +1897,9 @@ def _box_admission():
         return contextlib.nullcontext()
     from background import resource_headroom
     peak, _basis = budgeted_run_peak_mb()
-    # A budget below the curve's anchor extrapolates the line to a negative peak, which the queue
-    # reads as undeclared and refuses for ever (a budget-0 run, 24 Oct): off the curve, the class
-    # weight prices it, as the docstring says.
+    # Off the curve either way, the class weight prices it, as the docstring says: a budget below
+    # the anchor extrapolates to a negative peak the queue read as undeclared (budget 0, 24 Oct),
+    # and one above the measured range comes back None (budget 1e9, 2 Dec).
     return resource_headroom.queued("sim_run", weight_mb=peak if peak and peak > 0 else None,
                                     log=print)
 
@@ -7416,6 +7416,13 @@ def budgeted_run_peak_mb() -> tuple[float | None, str]:
     except (ScaleProbeUnavailable, OSError, ValueError) as exc:
         return None, f"no measured run curve to price the budget on ({exc})"
     budget = float(SETTLEMENT_CUSTOMER_YEAR_BUDGET)
+    top = curve.get("top_customer_years")
+    if top is not None and budget > top:
+        # A budget is a ceiling, not a size: past the measured range it says nothing about what
+        # the run holds (all_wins' 1e9 priced a 3.3 GB member at 998,567,889 MB and queued it for
+        # four hours, 2 Dec). Off the curve, like the negative-peak case below the anchor.
+        return None, (f"the {budget:,.0f} customer-year budget is above the curve's measured "
+                      f"range (top {top:,.1f}, from {curve['path']}), so the curve cannot price it")
     peak = curve["anchor_peak_rss_mb"] + (
         (budget - curve["anchor_customer_years"]) * curve["mb_per_customer_year"])
     return peak, (
