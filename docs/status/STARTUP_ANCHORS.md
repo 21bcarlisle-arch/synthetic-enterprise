@@ -43,8 +43,8 @@ one typed from memory does not.
 
 | Figure | Stated | Its source could have said | Verdict |
 |---|---|---|---|
-| commits | 16,667 | 16,541 – 16,800 (`git rev-list --count`) | AGREES |
-| lines | 1,257,889 | 1,253,814 – 1,262,061 (newlines across every `*.py` in the git index) | AGREES |
+| commits | 16,667 | 16,541 – 16,803 (`git rev-list --count`) | AGREES |
+| lines | 1,257,889 | 1,253,814 – 1,262,150 (newlines across every `*.py` in the git index) | AGREES |
 | modules | 3,939 | 3,924 – 3,952 (the count of `*.py` in the git index) | AGREES |
 | tests | 35,885 | 35,885 – 39,465 (CLAUDE.md's Build line, floored by the test functions in the git index) | AGREES on the floor only on this run -- too large was ruled out at the commit that wrote this sentence |
 

@@ -1,9 +1,27 @@
 {
- "generated_at": "2026-12-03T12:27:10.819565+00:00",
+ "generated_at": "2026-12-03T15:25:53.184189+00:00",
  "seat": "delivery",
  "what_it_did": {
   "available": true,
   "commits": [
+   {
+    "sha": "ceda27cb3",
+    "at": "2026-12-03T14:43:43Z",
+    "subject": "A commit gate in another repository no longer holds our experiments: the landing hold counts a `commit gate in X` row only when X reads this repository's object store",
+    "substantive": true
+   },
+   {
+    "sha": "5f7473310",
+    "at": "2026-12-03T13:36:08Z",
+    "subject": "The queued-holds lock finding is closed done at 6296a34bb, and the two old-code queued trees still need a hand unlock after their runs end",
+    "substantive": false
+   },
+   {
+    "sha": "8586bf4a5",
+    "at": "2026-12-03T13:17:51Z",
+    "subject": "delivery seat: direction for the next stretch",
+    "substantive": false
+   },
    {
     "sha": "b8878b21f",
     "at": "2026-12-03T12:20:14Z",
@@ -225,24 +243,6 @@
     "at": "2026-12-02T23:11:15Z",
     "subject": "The S6 baseline book ran with S5 off: the 9942fd3f73 book stamps smart_meter_exchange off, so the tilt is graded on a pair at 81cc88dd5a and its parent with S5 pinned on, now queued as longjob s6-tilt-pair",
     "substantive": false
-   },
-   {
-    "sha": "81cc88dd5",
-    "at": "2026-12-02T23:05:57Z",
-    "subject": "S6 flips: a private renter is drawn smart at 0.81x the national curve (EHS 2022-23 AT3.7), keyed on the home's tenure, after the S5 book and graded against a book at this commit's parent",
-    "substantive": true
-   },
-   {
-    "sha": "cadb56174",
-    "at": "2026-12-02T22:41:54Z",
-    "subject": "The B8 pounds pair waits on the weights-book artefact, not on an EP1 readout that can no longer appear, and is now running at 749c76d49 as pre-registered",
-    "substantive": false
-   },
-   {
-    "sha": "3368d8ebc",
-    "at": "2026-12-02T22:31:41Z",
-    "subject": "The ending-term arms re-take is pinned on 9f19fe5a88, which notifies the 36 occupant SVT exits and answers offers on the redrawn die; section 6's prediction (30 Nov) stands unedited and precedes the launch",
-    "substantive": false
    }
   ],
   "substantive": 13,
@@ -251,65 +251,57 @@
  },
  "what_it_decided": {
   "available": true,
-  "oriented_at": "2026-12-03T12:23:04.399358+00:00",
+  "oriented_at": "2026-12-03T15:22:09.646517+00:00",
   "age_hours": 0.1,
   "expires_after_hours": 12.0,
   "live": true,
-  "thesis_read": "The machine repaired itself well this stretch, but the thesis question is no closer to an answer. The split is 1 supplier, 0 world and 12 other. One supplier result landed: P1 held on the stamped strike, so the losses switch is deleted and the company always prices electricity losses (07c824ad6; 410 of 410 strikes recompute at 1.0000). C30's Q0 was graded from the census (b8878b21f): five of six refit books woke 34 letter-driven leavers, which passes the stopping rule, so six UPLIFT arms are queued in a chain behind ALL_61106. Four of last stretch's five focus items were drawn, and all four are on origin. The D48 record was recovered byte-for-byte from a session transcript (367b2c4be), so its P1-P5 still stand as a pre-registration. The message gate now runs before a landing is armed (fb810785d). D48 Q1 was closed by narrowing: /capabilities/ now says the two counts are not the same count (501356669). A queued job's held tree is now locked (6296a34bb). Those three wrong rows are corrected below. The fifth item, the dead-edge reporter, was not drawn and is carried forward. The comparison against the flat-rules baseline is still where it was. rankq has been queued for 5h. At this orientation it was HELD by \"landings come before experiments\", and one of the \"landings\" it named was a commit gate inside the golden set's sandbox repo (/tmp/golden_g04_.../repo, pid 2573998). That is a false hold. On memory it waits behind the sim-runner book and the C30 arm 61106, which is at 2022-03. The six UPLIFT arms are chained to start the moment 61106 ends. EP1-A4 waits on rankq. The B8 pair is on probe 6 of 8 (percent_61003, 1h41m in), and the EP1 held-out run waits on the B8 pair. My not_now from last stretch said to revisit the queue order once ALL_61107.json existed. It exists, so I am deciding the order now (focus 3). New this stretch, and BLOCKING: origin is red on two collections tests (SEAT_FINDING_ORIGIN_IS_RED_ON_THE_ANSWERED_LIVE_CONSENT_RUN...). The D48 Q1 landing died on that red, and its tree was reset. That is the second time today a dead landing took the only copy of its work, and both times it was recovered only from a transcript. Any supplier landing that selects tests/company/billing will die the same way, so this is focus 1 ahead of everything else. The finding has no work item, so nothing would draw it. The checkout is 53 commits behind origin. naive-organ has been quiet for 2h33m while the other seven daemons are alive, so the guest is not frozen.",
+  "thesis_read": "The stretch was short (3h, 3 commits, 1 substantive) and every commit was \"other\": 0 supplier, 0 world. It moved the machine, not the thesis. The one substantive commit, ceda27cb3, fixed half of last stretch's focus 3. The landing hold now counts a commit gate only when it runs against this repository, so the golden set's sandbox gate no longer holds our experiments. I am marking that wrong row corrected. Its other half has happened on the box, not in git. rankq is running (driver pid 3270840, 48m in, twin child at 3.7 GB), so it got room ahead of the C30 UPLIFT chain. UPLIFT_61102 is written, and 61103-61107 are queued. The rankq grade releases on its own continuation, so it leaves focus. Focus 1 (the consent red on origin) was drawn and has not landed, but it is moving. The /tmp/consent-bisect probe has named 311939bb7e (27 Nov) as the first bad commit. That commit returned production to 400 supply points and changed simulation/net_new_acquisition.py. The red has now killed a THIRD landing. The D48 three-way split (focus 2) was built and gated, then refused at 15:15Z on the same two collections tests (log /var/tmp/longjob-land-se-seat-executor-1796309780.log, 2 failed of 2,866). company/billing/billing_accuracy.py is clean in the shared tree, so that work may now exist only in its landing tree or its transcript. Last stretch I said \"do not arm a landing the known red will kill\". The executor armed it anyway, and that steer did not hold. Focus 4 (the dead-edge reporter) was not drawn again. That is the second stretch running, so the steer itself is drifting, and I am keeping it with a narrower instruction. A fourth landing died at 15:16Z on a cheap gate that a pre-run would have caught: a staging document whose severity was 'info'. Against the thesis nothing has changed. The per-customer arm still has no published reading against the flat-rules twin. rankq, EP1-A4 and the B8 pair (probe pounds_61003, 2h24m in) are the runs that will give one. The billing-accuracy result that needs no box room is blocked by a single red test pair. The checkout is 56 behind origin. naive-organ has been quiet for 5h32m while the other seven daemons are alive, so the guest is not frozen.",
   "focus": [
    {
     "id": "origin-is-green-on-the-answered-live-consent-run",
     "lane": "C_customer_ops",
     "side": "supplier",
-    "what": "Fix the BLOCKING red in docs/staging/SEAT_FINDING_ORIGIN_IS_RED_ON_THE_ANSWERED_LIVE_CONSENT_RUN_AND_IT_REFUSES_BILLING_LANDINGS_2026-12-03.md. Two tests fail on origin: tests/company/billing/test_collections_journey.py::test_the_world_counts_every_consent_offer_the_company_made (0 live Consent offers) and ::test_an_answered_live_run_decides_the_consent_offer_both_ways (LiveLedgerWriteUnderTest from gap_metric.write_gap_entry, reached via the answered_live_run fixture's run_phase2b.main). First bisect from 017382851e (the commit that made them non-vacuous) to origin/main, in a fresh worktree, to name the commit that turned each one red. Then fix the fixture so it writes no live docs/observability/coupled_gap_ledger.json, and restore a live Consent offer in the answered window. If the bisect shows that the offer was removed on purpose, write the reason beside the assertion. Do not delete or weaken the assertion. Close the older seat-finding-origin-is-red-on-the-live-consent-offer-since-7527a2e36 item too if it is the same cause.",
-    "why": "EP4 collections is supplier work, and this red refuses every landing that selects tests/company/billing, so it blocks billing accuracy, the director's first supplier priority. It has already cost one landing and its tree (D48 Q1, 10:49-11:06Z, recovered only from a transcript). The finding has no work item, so nothing would draw it. Done means both tests are green on origin, the commit that turned them red is named in the finding, and the finding is closed with work_items --done on the sha.",
-    "written_at": 1796300809.809
+    "what": "Finish the BLOCKING red in docs/staging/SEAT_FINDING_ORIGIN_IS_RED_ON_THE_ANSWERED_LIVE_CONSENT_RUN_AND_IT_REFUSES_BILLING_LANDINGS_2026-12-03.md. The bisect in /tmp/consent-bisect has named 311939bb7e (production back to 400 supply points; simulation/net_new_acquisition.py) as the first bad commit, and a window probe (pid 3489500) is still running. Read its result rather than re-bisecting. Then fix both tests in tests/company/billing/test_collections_journey.py. The answered_live_run fixture must write no live docs/observability/coupled_gap_ledger.json, so point gap_metric at a tmp path. The answered window must hold at least one live Consent offer at the 400-point book, so move the window or seed, and write beside the assertion why the old one emptied. Never delete or weaken an assertion. The shared tree holds an uncommitted edit to that test file and a deletion of test_a_leavers_closing_write_off_is_the_companys.py. Read both before you write, because they may be another lane's half-done fix.",
+    "why": "This red has refused three landings today. The third was the D48 three-way split at 15:15Z, the director's first supplier priority. Until it is green, no billing work can land. Done means both tests pass on origin, 311939bb7e is named in the finding as the cause, and the finding is closed with work_items --done on the fixing sha.",
+    "written_at": 1796311536.101
    },
    {
     "id": "d48-k2-three-way-split-by-smart-mode",
     "lane": "D_billing_metering",
     "side": "supplier",
-    "what": "Do the continuation d48-k2-three-way-split-by-smart-mode as written. Its hold, /var/tmp/se-landed-d48-split-smart-meters-by-mode-q1.sha, was written at 11:33Z. K8 first, in docs/market_research/unbilled_energy_and_revenue_assurance.md. Then make a smart meter's mode cross company/interfaces/sim_interface.py as a real supplier observes it (DCC enrolment, failed scheduled remote reads), never as the world's ground-truth flag. Then split K2 three ways in company/billing/billing_accuracy.py (smart and communicating, smart in traditional mode, traditional). If focus 1 has not landed, keep the change off any path that selects tests/company/billing, or wait for focus 1. Do not arm a landing that the known red will kill.",
-    "why": "501356669 closed Q1 by narrowing, so /capabilities/ now says honestly that its count and DESNZ's are different counts. This item makes them the same count. That is a billing-accuracy result the company reaches by inference from what it can observe, and it needs no box memory while every value-arm grade is queued. Done means K2 publishes the three-way split, or a finding on origin names the observable that is missing at the seam, and the continuation is retired against the landing.",
-    "written_at": 1796300809.809
-   },
-   {
-    "id": "rankq-is-admitted-ahead-of-the-c30-uplift-chain",
-    "lane": "H_harness",
-    "side": "supplier",
-    "what": "Two things, in this order. (a) In the admission hold \"landings come before experiments\" (find it with grep in background/launch_long_job.py and background/resource_headroom.py), count only commit gates that run in this repository or its worktrees. A pre_commit_test_gate inside a sandbox repo such as /tmp/golden_*/repo is not a pending landing. Add a control that uses today's real line, \"commit gate in /tmp/golden_g04_knowledge_first_build_full_65zb1qk4/repo pid 2573998\", and whose mutation (counting every pre_commit_test_gate on the box) holds the experiment again. (b) Make sure rankq-regrade-refit-fix0-repin (11,800 MB, queued since 07:26Z) is admitted before the six C30 UPLIFT arms chained behind ALL_61106. If the chain would take the room first, hold the chain's head by its own launch mechanism, not by killing it, and record how to reverse that. Do not touch the running arm 61106, the rankq tree se-rankq-refit-wt, or its pin 486c8b6f.",
-    "why": "rankq is the grade that tells us whether the renewal churn belief still ranks leavers backwards (AUC 0.333), and EP1-A4, the baseline comparison, waits on it. At this orientation a false landing hold and a newly chained six-arm C30 stage were both ahead of it. Its follow deadline runs out around 07:26Z on 4 Dec. Done means the control for the false hold is on origin and rankq's member_13131_14141.json exists, or the record names what still blocks it.",
-    "written_at": 1796300809.809
+    "what": "Recover and re-land the D48 three-way K2 split that surgical_land refused at 15:15Z (log /var/tmp/longjob-land-se-seat-executor-1796309780.log). Its bytes are not in the shared tree. Recover them from that landing's tree, or from the seat-executor session transcript of that turn, byte for byte. Rebuild only if neither holds them, and say which you did. The log warns that billing_accuracy.py and site/test_the_billing_accuracy_reaches_the_reader.py carried 3 hunks each, so run tools.isolate_hunks --survey and keep only this item's hunks. Arm the landing only after focus 1 is green on origin. Pre-run the commit-msg chain and the finding-severity check before arming.",
+    "why": "This is billing accuracy that the company reaches by inference from what it can observe (DCC enrolment, failed remote reads), never from the world's mode flag. It needs no box memory while every value-arm grade is queued. It was built once already, and losing it a third time to a known red would be the machine's failure, not the work's. Done means K2 publishes the three-way split on origin, or a finding on origin names the observable missing at the seam, and the continuation is retired against that sha.",
+    "written_at": 1796311536.101
    },
    {
     "id": "a-dead-awaited-edge-is-reported-on-the-brief",
     "lane": "H_harness",
     "side": "other",
-    "what": "For every continuation held on a file (seat_continuation.live() waits_for) and every queued unit run with --awaits, find the job or landing that would write that file, using the launch register, the landing logs and the held claim. When that writer has DIED or does not exist, list the edge on the orientation brief, naming the waiter, the file and the dead writer's log. Add a control whose mutation (treating a died writer as live) hides a real case. Use the D48 Q1 edge of 06:47Z (the waiter was d48-split-smart-meters-by-mode-q1, and the writer was land-se-seat-executor-1796278336).",
-    "why": "Carried, not drawn last stretch. Three instances so far, each found by a person reading logs. Today it took a transcript recovery to unstick D48. Done means the reporter and its control are on origin and the dead-edge wrong row can be marked corrected.",
-    "written_at": 1796300809.809
+    "what": "Smallest version only. In the orientation brief's continuation-queue section, for each row with waits_for, look up the launch register for a job whose --artefact equals that file. If that job's state is DIED, or no job names the file, print \"DEAD EDGE: <continuation> waits on <file>; writer <job> died (log <path>)\" beside the row. Add one control: feed it the register row land-se-seat-executor-1796278336 as DIED with the D48 .sha as the awaited file, and require that a mutation reading DIED as live hides it. Do not build a general dependency graph.",
+    "why": "It has not been drawn for two stretches running, so I have narrowed it to one file and one control. Every instance so far was found by a person reading logs, and today's queue holds eight file-held rows. Done means the line prints on origin under a control that can go red, and the dead-edge wrong row is marked corrected.",
+    "written_at": 1796311536.101
    }
   ],
   "not_now": [
    {
-    "what": "Pause or kill the running C30 census arm ALL_61106 to give rankq the room now",
-    "why": "61106 is at 2022-03 and is the one arm still missing from Q0's six, so killing it costs hours of compute and leaves the census incomplete. Holding the not-yet-started UPLIFT chain (focus 3b) gets rankq the next gap at no loss. Revisit if rankq is still queued at the first orientation after 61106 ends."
+    "what": "Keep rankq-is-admitted-ahead-of-the-c30-uplift-chain in focus",
+    "why": "Spent. ceda27cb3 fixed the false hold, and rankq has been running since about 14:34Z. Its grade releases on the continuation the-rankq-regrade-on-the-refit-world-is-graded, so focus would add nothing."
    },
    {
-    "what": "Put the B8 pair, EP1 held-out or EP1-A4 grades in focus",
-    "why": "All three are already queued or running (B8 is on probe 6 of 8), and each has a held continuation that releases on its artefact. Focus cannot make them faster; only box room can, and focus 3 is the room."
+    "what": "Build a general \"a landing's bytes survive its death\" mechanism now",
+    "why": "The third loss today came from the same known red, not from a new cause, and focus 1 removes that red. My trigger was a loss after both fixes, and that has not happened yet. If a landing's only copy is lost after focus 1 is green, this is next ahead of new work."
    },
    {
-    "what": "Fast-forward the shared checkout, dispose of sim/settlement_time.py, or look into the quiet naive-organ",
-    "why": "Every result in flight runs from a pinned worktree, so none of these changes a number. settlement_time.py is still untracked, and it stays listed as wrong until a worker draws it. The other seven daemons are alive, so a quiet naive-organ is not a frozen guest."
+    "what": "Hold or reorder the C30 UPLIFT chain, or kill any running arm",
+    "why": "rankq already has its room. The chain and the B8 pair are using the remaining memory as queued, and changing that order now buys no earlier thesis reading."
    },
    {
-    "what": "Reap the worktrees whose commits no remote ref keeps (the October b12 and value-test trees, and c30-woken-wt's SALVAGE commits)",
-    "why": "Twice today, a transcript was the only copy of lost work. Unlanded bytes are evidence (G5), and the c30 tree is held by a live queued job."
+    "what": "Dispose of sim/settlement_time.py, fast-forward the shared checkout, or look into the quiet naive-organ",
+    "why": "None of these changes a number. Every result in flight runs from a pinned worktree, and deleting untracked bytes destroys evidence. The file stays listed as wrong until a worker compares it with c99ccf892."
    },
    {
-    "what": "Build a general \"a landing's bytes survive its death\" mechanism",
-    "why": "Both of today's losses came from a landing that died on a red its turn could have seen. fb810785d now catches the message half before arming, and focus 1 removes the test red that killed Q1. If a third loss happens after those two fixes, the mechanism is next."
+    "what": "Reap the worktrees whose commits no remote ref keeps",
+    "why": "Three transcript-or-tree recoveries in one day argue for keeping every unlanded byte. c30-woken-wt is still held by queued arms."
    }
   ],
   "for_the_director": [],
@@ -321,10 +313,10 @@
   "problems": [
    {
     "key": "triage:the-live-renewal-belief-ranks-leavers-backwards",
-    "what": "THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 12:23 3 Dec -- still queued (5h), behind a false landing hold (a golden-set sandbox commit gate) and the C30 UPLIFT chain. Not yet graded. Focus 3.",
-    "last_at": "2026-12-03T12:23:04.399358+00:00",
+    "what": "THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 15:22 3 Dec -- rankq is now running (admitted after ceda27cb3), not yet graded.",
+    "last_at": "2026-12-03T15:22:09.646517+00:00",
     "first_at": "2026-11-30T03:20:58.479282+00:00",
-    "times_listed": 32,
+    "times_listed": 33,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -334,10 +326,10 @@
    },
    {
     "key": "triage:metered-electricity-barely-moves-year-to-year",
-    "what": "THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 12:23 3 Dec -- unchanged. Owned by W2_30, gated behind W1_14.",
-    "last_at": "2026-12-03T12:23:04.399358+00:00",
+    "what": "THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 15:22 3 Dec -- unchanged. Owned by W2_30, gated behind W1_14.",
+    "last_at": "2026-12-03T15:22:09.646517+00:00",
     "first_at": "2026-11-30T03:20:58.479282+00:00",
-    "times_listed": 32,
+    "times_listed": 33,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -347,10 +339,10 @@
    },
    {
     "key": "triage:settlement-books-no-standing-charge-the-bill-charges",
-    "what": "THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 12:23 3 Dec -- unchanged; latent.",
-    "last_at": "2026-12-03T12:23:04.399358+00:00",
+    "what": "THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 15:22 3 Dec -- unchanged; latent.",
+    "last_at": "2026-12-03T15:22:09.646517+00:00",
     "first_at": "2026-11-30T03:20:58.479282+00:00",
-    "times_listed": 32,
+    "times_listed": 33,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -360,10 +352,10 @@
    },
    {
     "key": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief",
-    "what": "THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 12:23 3 Dec -- unchanged at R3. EP1-A4 awaits rankq, and the EP1 held-out run awaits the B8 pair (probe 6 of 8).",
-    "last_at": "2026-12-03T12:23:04.399358+00:00",
+    "what": "THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 15:22 3 Dec -- unchanged. rankq is running, EP1-A4 waits on it, and the B8 pair is on probe pounds_61003.",
+    "last_at": "2026-12-03T15:22:09.646517+00:00",
     "first_at": "2026-11-30T03:20:58.479282+00:00",
-    "times_listed": 32,
+    "times_listed": 33,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -372,24 +364,11 @@
     "reason": "Triaged 2026-11-18 by the delivery seat, ahead of the 7-day line. It is the thesis's live test, not a defect to accept. s.12c traced nine of ten flips to the 0.30 retention cut, and the skip pair measuring that cut has been running since 13:08Z. Corrected when s.12f reads skip1 and skip0 and the advantage over the baseline is published with its interval, whichever sign it has. If it stays negative, the next lever is the one s.12e names."
    },
    {
-    "key": "text:the b12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10z), and each was refused on a different cheap gate: the next trailer, the graded trailer's held/missed, and the closed-half refile",
-    "what": "THE MACHINE'S, NEW. The B12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10Z), and each was refused on a different cheap gate: the NEXT trailer, the Graded trailer's held/missed, and the closed-half refile. Each gate was found one refusal at a time instead of being pre-run. [Earlier tails are in decisions.jsonl.] 3 Dec -- corrected by fb810785d on origin: hand_off runs the commit-msg chain on the landing's tree before arming, and refuses on a red with the gate's words. The closed-half refile is a pre-commit gate, so it is still found only in the unit.",
-    "last_at": "2026-12-03T12:23:04.399358+00:00",
-    "first_at": "2026-12-02T00:22:14.406855+00:00",
-    "times_listed": 12,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
     "key": "text:two lanes built the director's time-convention steer in parallel",
-    "what": "THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway. 12:23 3 Dec -- the file is still untracked.",
-    "last_at": "2026-12-03T12:23:04.399358+00:00",
+    "what": "THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway. 15:22 3 Dec -- still untracked.",
+    "last_at": "2026-12-03T15:22:09.646517+00:00",
     "first_at": "2026-12-02T18:21:18.390759+00:00",
-    "times_listed": 7,
+    "times_listed": 8,
     "corrected": false,
     "fate": null,
     "status": null,
@@ -399,11 +378,63 @@
    },
    {
     "key": "text:a queued long job waits on another job's success artefact, so it deadlocks when that job dies",
-    "what": "THE MACHINE'S, NEW. A queued long job waits on another job's SUCCESS artefact, so it deadlocks when that job dies. The B8 pair (pid 3387285) awaits /var/tmp/se-ep1held/readout.json, and the EP1 relaunch that would write it died in 0 s at 20:19:33Z because its pinned worktree /var/tmp/se-ep1held-wt had been removed. Nothing reported the dead edge. The unit simply waits. 12:23 3 Dec -- the D48 instance was unstuck by hand (367b2c4be wrote the .sha at 10:33Z). The class is unchanged, and the reporter was not drawn. Focus 4.",
-    "last_at": "2026-12-03T12:23:04.399358+00:00",
+    "what": "THE MACHINE'S, NEW. A queued long job waits on another job's SUCCESS artefact, so it deadlocks when that job dies. The B8 pair (pid 3387285) awaits /var/tmp/se-ep1held/readout.json, and the EP1 relaunch that would write it died in 0 s at 20:19:33Z because its pinned worktree /var/tmp/se-ep1held-wt had been removed. Nothing reported the dead edge. The unit simply waits. 15:22 3 Dec -- the reporter was not drawn for a second stretch. Focus 3, narrowed.",
+    "last_at": "2026-12-03T15:22:09.646517+00:00",
     "first_at": "2026-12-02T21:21:14.653819+00:00",
-    "times_listed": 6,
+    "times_listed": 7,
     "corrected": false,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "text:origin is red on two collections tests (test_the_world_counts_every_consent_offer_the_company_made: 0 live consent offers; test_an_answered_live_run_decides_the_consent_offer_both_ways: its fixture writes the live gap ledger)",
+    "what": "THE WORLD'S OR THE COMPANY'S, NEW. Origin is red on two collections tests (test_the_world_counts_every_consent_offer_the_company_made: 0 live Consent offers; test_an_answered_live_run_decides_the_consent_offer_both_ways: its fixture writes the live gap ledger). The D48 Q1 landing died on that red at 10:49-11:06Z, and its tree was reset, losing the work. It was recovered from a transcript, which makes two transcript recoveries in one day. 15:22 3 Dec -- bisected to 311939bb7e, not yet fixed. It killed the D48 three-way split landing at 15:15Z too. Focus 1.",
+    "last_at": "2026-12-03T15:22:09.646517+00:00",
+    "first_at": "2026-12-03T12:23:04.399358+00:00",
+    "times_listed": 2,
+    "corrected": false,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "text:the admission hold \"landings come before experiments\" counts a commit gate inside the golden set's sandbox repo (/tmp/golden_g04_.../repo, pid 2573998) as a pending landing, so a 40-run golden set can hold every queued experiment, rankq included",
+    "what": "THE MACHINE'S, NEW. The admission hold \"landings come before experiments\" counts a commit gate inside the golden set's sandbox repo (/tmp/golden_g04_.../repo, pid 2573998) as a pending landing, so a 40-run golden set can hold every queued experiment, rankq included. 15:22 3 Dec -- corrected by ceda27cb3 on origin: a commit gate counts only when it reads this repository's object store, and rankq was admitted.",
+    "last_at": "2026-12-03T15:22:09.646517+00:00",
+    "first_at": "2026-12-03T12:23:04.399358+00:00",
+    "times_listed": 2,
+    "corrected": true,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "text:the executor armed the d48 three-way split landing while origin was known red on the tests it would select, although focus said not to",
+    "what": "THE MACHINE'S, NEW. The executor armed the D48 three-way split landing while origin was known red on the tests it would select, although focus said not to. It was refused at 15:15Z, and the work is gone from the shared tree. One minute later a second landing (RANKQ_ADMITTED_AHEAD_OF_C30_DISPOSITION) died on a severity header of 'info', a cheap gate that a pre-run would have caught.",
+    "last_at": "2026-12-03T15:22:09.646517+00:00",
+    "first_at": "2026-12-03T15:22:09.646517+00:00",
+    "times_listed": 1,
+    "corrected": false,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "text:the b12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10z), and each was refused on a different cheap gate: the next trailer, the graded trailer's held/missed, and the closed-half refile",
+    "what": "THE MACHINE'S, NEW. The B12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10Z), and each was refused on a different cheap gate: the NEXT trailer, the Graded trailer's held/missed, and the closed-half refile. Each gate was found one refusal at a time instead of being pre-run. [Earlier tails are in decisions.jsonl.] 3 Dec -- corrected by fb810785d on origin: hand_off runs the commit-msg chain on the landing's tree before arming, and refuses on a red with the gate's words. The closed-half refile is a pre-commit gate, so it is still found only in the unit.",
+    "last_at": "2026-12-03T12:23:04.399358+00:00",
+    "first_at": "2026-12-02T00:22:14.406855+00:00",
+    "times_listed": 12,
+    "corrected": true,
     "fate": null,
     "status": null,
     "retired": false,
@@ -430,32 +461,6 @@
     "first_at": "2026-12-03T09:24:57.144236+00:00",
     "times_listed": 2,
     "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:origin is red on two collections tests (test_the_world_counts_every_consent_offer_the_company_made: 0 live consent offers; test_an_answered_live_run_decides_the_consent_offer_both_ways: its fixture writes the live gap ledger)",
-    "what": "THE WORLD'S OR THE COMPANY'S, NEW. Origin is red on two collections tests (test_the_world_counts_every_consent_offer_the_company_made: 0 live Consent offers; test_an_answered_live_run_decides_the_consent_offer_both_ways: its fixture writes the live gap ledger). The D48 Q1 landing died on that red at 10:49-11:06Z, and its tree was reset, losing the work. It was recovered from a transcript, which makes two transcript recoveries in one day. Focus 1.",
-    "last_at": "2026-12-03T12:23:04.399358+00:00",
-    "first_at": "2026-12-03T12:23:04.399358+00:00",
-    "times_listed": 1,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the admission hold \"landings come before experiments\" counts a commit gate inside the golden set's sandbox repo (/tmp/golden_g04_.../repo, pid 2573998) as a pending landing, so a 40-run golden set can hold every queued experiment, rankq included",
-    "what": "THE MACHINE'S, NEW. The admission hold \"landings come before experiments\" counts a commit gate inside the golden set's sandbox repo (/tmp/golden_g04_.../repo, pid 2573998) as a pending landing, so a 40-run golden set can hold every queued experiment, rankq included. Focus 3.",
-    "last_at": "2026-12-03T12:23:04.399358+00:00",
-    "first_at": "2026-12-03T12:23:04.399358+00:00",
-    "times_listed": 1,
-    "corrected": false,
     "fate": null,
     "status": null,
     "retired": false,
@@ -1282,18 +1287,63 @@
     "reason": null
    }
   ],
-  "distinct": 74,
+  "distinct": 75,
   "triaged": 5,
   "triaged_by_fate": {
    "fix": 5,
    "fold": 0,
    "accept": 0
   },
-  "untriaged": 69,
+  "untriaged": 70,
   "distinct_open": 17,
-  "rows": 308,
+  "rows": 317,
   "triage_register": "read",
   "entries": [
+   {
+    "at": "2026-12-03T15:22:09.646517+00:00",
+    "corrected": false,
+    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
+   },
+   {
+    "at": "2026-12-03T15:22:09.646517+00:00",
+    "corrected": false,
+    "problem": "triage:metered-electricity-barely-moves-year-to-year"
+   },
+   {
+    "at": "2026-12-03T15:22:09.646517+00:00",
+    "corrected": false,
+    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
+   },
+   {
+    "at": "2026-12-03T15:22:09.646517+00:00",
+    "corrected": false,
+    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
+   },
+   {
+    "at": "2026-12-03T15:22:09.646517+00:00",
+    "corrected": false,
+    "problem": "text:two lanes built the director's time-convention steer in parallel"
+   },
+   {
+    "at": "2026-12-03T15:22:09.646517+00:00",
+    "corrected": false,
+    "problem": "text:a queued long job waits on another job's success artefact, so it deadlocks when that job dies"
+   },
+   {
+    "at": "2026-12-03T15:22:09.646517+00:00",
+    "corrected": false,
+    "problem": "text:origin is red on two collections tests (test_the_world_counts_every_consent_offer_the_company_made: 0 live consent offers; test_an_answered_live_run_decides_the_consent_offer_both_ways: its fixture writes the live gap ledger)"
+   },
+   {
+    "at": "2026-12-03T15:22:09.646517+00:00",
+    "corrected": true,
+    "problem": "text:the admission hold \"landings come before experiments\" counts a commit gate inside the golden set's sandbox repo (/tmp/golden_g04_.../repo, pid 2573998) as a pending landing, so a 40-run golden set can hold every queued experiment, rankq included"
+   },
+   {
+    "at": "2026-12-03T15:22:09.646517+00:00",
+    "corrected": false,
+    "problem": "text:the executor armed the d48 three-way split landing while origin was known red on the tests it would select, although focus said not to"
+   },
    {
     "at": "2026-12-03T12:23:04.399358+00:00",
     "corrected": false,
@@ -2863,8 +2913,8 @@
     "problems": []
    }
   ],
-  "outstanding": 238,
-  "corrected": 70,
+  "outstanding": 246,
+  "corrected": 71,
   "correction_not_recorded": 0,
   "empty_means": ""
  },
@@ -2872,10 +2922,41 @@
   "focus": [
    "origin-is-green-on-the-answered-live-consent-run",
    "d48-k2-three-way-split-by-smart-mode",
-   "rankq-is-admitted-ahead-of-the-c30-uplift-chain",
    "a-dead-awaited-edge-is-reported-on-the-brief"
   ],
   "steer_checks": [
+   {
+    "by_class": {
+     "lane_0": {
+      "drawn": [
+       "origin-is-green-on-the-answered-live-consent-run",
+       "d48-k2-three-way-split-by-smart-mode",
+       "rankq-is-admitted-ahead-of-the-c30-uplift-chain"
+      ],
+      "focus": [
+       "origin-is-green-on-the-answered-live-consent-run",
+       "d48-k2-three-way-split-by-smart-mode",
+       "rankq-is-admitted-ahead-of-the-c30-uplift-chain",
+       "a-dead-awaited-edge-is-reported-on-the-brief"
+      ],
+      "steered": true
+     }
+    },
+    "drawn": [
+     "origin-is-green-on-the-answered-live-consent-run",
+     "d48-k2-three-way-split-by-smart-mode",
+     "rankq-is-admitted-ahead-of-the-c30-uplift-chain"
+    ],
+    "focus": [
+     "origin-is-green-on-the-answered-live-consent-run",
+     "d48-k2-three-way-split-by-smart-mode",
+     "rankq-is-admitted-ahead-of-the-c30-uplift-chain",
+     "a-dead-awaited-edge-is-reported-on-the-brief"
+    ],
+    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 3.0h since 2026-12-03T12:23:04.399358+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
+    "steered": true,
+    "window": "this stretch only -- the 3.0h since 2026-12-03T12:23:04.399358+00:00"
+   },
    {
     "by_class": {
      "lane_0": {
@@ -3001,34 +3082,6 @@
     "note": "the previous direction named work the draw then took (measured over this stretch only -- the 3.0h since 2026-12-03T00:23:01.336476+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
     "steered": true,
     "window": "this stretch only -- the 3.0h since 2026-12-03T00:23:01.336476+00:00"
-   },
-   {
-    "by_class": {
-     "lane_0": {
-      "drawn": [
-       "b8-pounds-pair-waits-on-the-weights-book-not-a-dead-readout",
-       "ep1-held-out-replication-can-be-admitted-by-the-box"
-      ],
-      "focus": [
-       "b8-pounds-pair-waits-on-the-weights-book-not-a-dead-readout",
-       "ep1-held-out-replication-can-be-admitted-by-the-box",
-       "worker-finding-the-world-wins-a-prospect-in-percent-while-it-keeps-a-customer-in-pounds"
-      ],
-      "steered": true
-     }
-    },
-    "drawn": [
-     "b8-pounds-pair-waits-on-the-weights-book-not-a-dead-readout",
-     "ep1-held-out-replication-can-be-admitted-by-the-box"
-    ],
-    "focus": [
-     "b8-pounds-pair-waits-on-the-weights-book-not-a-dead-readout",
-     "ep1-held-out-replication-can-be-admitted-by-the-box",
-     "worker-finding-the-world-wins-a-prospect-in-percent-while-it-keeps-a-customer-in-pounds"
-    ],
-    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 3.0h since 2026-12-02T21:21:14.653819+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
-    "steered": true,
-    "window": "this stretch only -- the 3.0h since 2026-12-02T21:21:14.653819+00:00"
    }
   ],
   "steered_recently": true,
@@ -3036,14 +3089,14 @@
  },
  "the_queues_link_to_the_map": {
   "available": true,
-  "population": 221,
-  "chained": 219,
+  "population": 222,
+  "chained": 220,
   "minted": 84,
-  "unminted": 135,
+  "unminted": 136,
   "unminted_by_kind": {
    "alarm": 1,
    "directive": 2,
-   "finding": 116,
+   "finding": 117,
    "reference": 1,
    "unknown": 15
   },
@@ -3313,11 +3366,11 @@
     },
     {
      "date": "2026-12-03",
-     "commit": "b8878b21f",
-     "population": 221,
-     "chained": 219,
+     "commit": "ceda27cb3",
+     "population": 222,
+     "chained": 220,
      "minted": 84,
-     "unminted": 135,
+     "unminted": 136,
      "unread": 83
     }
    ]
