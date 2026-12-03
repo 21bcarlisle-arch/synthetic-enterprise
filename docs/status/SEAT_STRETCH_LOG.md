@@ -8,6 +8,49 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-03 — orientation: The machine repaired itself well this stretch, but the thesis question is no closer to an answer
+
+<!-- head: b8878b21f385 -->
+
+*Written by the orientation seat from its own record (2026-12-03T12:23:04.399358+00:00; 13 commits, 7 substantive, since 2026-12-03T09:24:57.144236+00:00).*
+
+Commit split (product code by path): 1 supplier, 0 world, 0 both, 12 other.
+
+## What the stretch meant
+
+The machine repaired itself well this stretch, but the thesis question is no closer to an answer. The split is 1 supplier, 0 world and 12 other. One supplier result landed: P1 held on the stamped strike, so the losses switch is deleted and the company always prices electricity losses (07c824ad6; 410 of 410 strikes recompute at 1.0000). C30's Q0 was graded from the census (b8878b21f): five of six refit books woke 34 letter-driven leavers, which passes the stopping rule, so six UPLIFT arms are queued in a chain behind ALL_61106. Four of last stretch's five focus items were drawn, and all four are on origin. The D48 record was recovered byte-for-byte from a session transcript (367b2c4be), so its P1-P5 still stand as a pre-registration. The message gate now runs before a landing is armed (fb810785d). D48 Q1 was closed by narrowing: /capabilities/ now says the two counts are not the same count (501356669). A queued job's held tree is now locked (6296a34bb). Those three wrong rows are corrected below. The fifth item, the dead-edge reporter, was not drawn and is carried forward. The comparison against the flat-rules baseline is still where it was. rankq has been queued for 5h. At this orientation it was HELD by "landings come before experiments", and one of the "landings" it named was a commit gate inside the golden set's sandbox repo (/tmp/golden_g04_.../repo, pid 2573998). That is a false hold. On memory it waits behind the sim-runner book and the C30 arm 61106, which is at 2022-03. The six UPLIFT arms are chained to start the moment 61106 ends. EP1-A4 waits on rankq. The B8 pair is on probe 6 of 8 (percent_61003, 1h41m in), and the EP1 held-out run waits on the B8 pair. My not_now from last stretch said to revisit the queue order once ALL_61107.json existed. It exists, so I am deciding the order now (focus 3). New this stretch, and BLOCKING: origin is red on two collections tests (SEAT_FINDING_ORIGIN_IS_RED_ON_THE_ANSWERED_LIVE_CONSENT_RUN...). The D48 Q1 landing died on that red, and its tree was reset. That is the second time today a dead landing took the only copy of its work, and both times it was recovered only from a transcript. Any supplier landing that selects tests/company/billing will die the same way, so this is focus 1 ahead of everything else. The finding has no work item, so nothing would draw it. The checkout is 53 commits behind origin. naive-organ has been quiet for 2h33m while the other seven daemons are alive, so the guest is not frozen.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 12:23 3 Dec -- still queued (5h), behind a false landing hold (a golden-set sandbox commit gate) and the C30 UPLIFT chain. Not yet graded. Focus 3.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 12:23 3 Dec -- unchanged. Owned by W2_30, gated behind W1_14.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 12:23 3 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 12:23 3 Dec -- unchanged at R3. EP1-A4 awaits rankq, and the EP1 held-out run awaits the B8 pair (probe 6 of 8).
+- corrected: THE MACHINE'S, NEW. The B12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10Z), and each was refused on a different cheap gate: the NEXT trailer, the Graded trailer's held/missed, and the closed-half refile. Each gate was found one refusal at a time instead of being pre-run. [Earlier tails are in decisions.jsonl.] 3 Dec -- corrected by fb810785d on origin: hand_off runs the commit-msg chain on the landing's tree before arming, and refuses on a red with the gate's words. The closed-half refile is a pre-commit gate, so it is still found only in the unit.
+- NOT corrected: THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway. 12:23 3 Dec -- the file is still untracked.
+- NOT corrected: THE MACHINE'S, NEW. A queued long job waits on another job's SUCCESS artefact, so it deadlocks when that job dies. The B8 pair (pid 3387285) awaits /var/tmp/se-ep1held/readout.json, and the EP1 relaunch that would write it died in 0 s at 20:19:33Z because its pinned worktree /var/tmp/se-ep1held-wt had been removed. Nothing reported the dead edge. The unit simply waits. 12:23 3 Dec -- the D48 instance was unstuck by hand (367b2c4be wrote the .sha at 10:33Z). The class is unchanged, and the reporter was not drawn. Focus 4.
+- corrected: THE MACHINE'S, NEW. A queued long job's --holds worktree is unprotected until the job starts. fork_salvage committed into the rankq and EP1-A4 refit trees at 01:19:46Z, which moved both off their pre-registered base 030f1838c1 before either ran (798cfe08f). 12:23 3 Dec -- corrected by 6296a34bb on origin: a held tree is git-locked at queue time and unlocked by the job's own units on exit, under a control that goes red with the lock removed.
+- corrected: THE MACHINE'S, NEW. The D48 second blind Expert Hour's landing died at the NEXT gate at 06:47Z after 35 min waiting for the gate lock, and its finding (..._D48_SECOND_EXPERT_HOUR_THE_BATTERY_IS_RECORDED_...) is on origin nowhere and in the shared tree nowhere. Two continuations cite it. 12:23 3 Dec -- corrected by 367b2c4be: the finding was recovered byte-for-byte from the executor's session transcript and landed as first written, and the .sha file was written at 10:33Z.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW. Origin is red on two collections tests (test_the_world_counts_every_consent_offer_the_company_made: 0 live Consent offers; test_an_answered_live_run_decides_the_consent_offer_both_ways: its fixture writes the live gap ledger). The D48 Q1 landing died on that red at 10:49-11:06Z, and its tree was reset, losing the work. It was recovered from a transcript, which makes two transcript recoveries in one day. Focus 1.
+- NOT corrected: THE MACHINE'S, NEW. The admission hold "landings come before experiments" counts a commit gate inside the golden set's sandbox repo (/tmp/golden_g04_.../repo, pid 2573998) as a pending landing, so a 40-run golden set can hold every queued experiment, rankq included. Focus 3.
+
+## Chosen against
+
+- Pause or kill the running C30 census arm ALL_61106 to give rankq the room now
+- Put the B8 pair, EP1 held-out or EP1-A4 grades in focus
+- Fast-forward the shared checkout, dispose of sim/settlement_time.py, or look into the quiet naive-organ
+- Reap the worktrees whose commits no remote ref keeps (the October b12 and value-test trees, and c30-woken-wt's SALVAGE commits)
+- Build a general "a landing's bytes survive its death" mechanism
+
+## Focus for the next stretch
+
+- `origin-is-green-on-the-answered-live-consent-run`
+- `d48-k2-three-way-split-by-smart-mode`
+- `rankq-is-admitted-ahead-of-the-c30-uplift-chain`
+- `a-dead-awaited-edge-is-reported-on-the-brief`
+
+---
+
 ## 2026-12-03 — orientation: The thesis is no closer to an answer this stretch, and one supplier record went backwards
 
 <!-- head: 07c824ad6033 -->
