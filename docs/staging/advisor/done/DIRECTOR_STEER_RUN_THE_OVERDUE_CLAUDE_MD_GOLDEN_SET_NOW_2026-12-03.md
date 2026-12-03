@@ -48,3 +48,18 @@ Probable failure mode: **a stale clone that makes the minimal arm look better or
 Proportionality: harness trial, pre-registered. Implement directly.
 
 — Director steer, 3 Dec 2026, his words above; the reading and drafting are the advisor's.
+
+## Done
+
+Outcome 1 is done in `ca45564141`. All 40 golden-set runs were launched on 3 Dec at 11:05Z (paired
+units `golden-e-e-full` and `golden-e-e-minimal`, joined by `golden-e-e-join`, which writes
+`/var/tmp/golden_e_e/both.done`). The runs use the pre-registered base `18f201c5bf`, which is kept
+and the reason given in that commit. The reading-log row (Freehand, ADOPT) and backlog row E-e also
+landed there. The slip is filed as a class in
+`docs/staging/SEAT_FINDING_A_PRE_REGISTERED_DECIDER_SLIPPED_WITH_NOTHING_TO_DRAW_IT_2026-12-03.md`.
+Outcomes 2 and 3 cannot be done until the runs finish: the per-line keep, drop or move verdict
+against the 17 Nov lineage predictions, the live-arm reading, and the Freehand citation with where
+our case differs. They are the held continuation `e-e-golden-set-grade-and-per-line-verdict`.
+Outcome 5 is respected: no cost-meter work was started.
+
+Decision: measurement yes

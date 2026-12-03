@@ -118,7 +118,7 @@ INHERITED_BY_NAME = ("SE_NTFY_TOPIC",)
 
 def systemd_run_argv(unit: str, command: list, *, workdir: str, log: str,
                      description: str, env: dict | None = None,
-                     inherit: dict | None = None) -> list:
+                     inherit: dict | None = None, stop_post=()) -> list:
     """The launch argv. Built here so a test can assert its shape without running anything.
 
     Every property on it is a death this project already paid for; the docstring at the top of this
@@ -133,6 +133,7 @@ def systemd_run_argv(unit: str, command: list, *, workdir: str, log: str,
         f"--property=StandardError=append:{log}",
         "--setenv=PYTHONUNBUFFERED=1",
     ]
+    argv += [f"--property=ExecStopPost={line}" for line in stop_post]
     for key, value in (env or {}).items():
         argv.append(f"--setenv={key}={value}")
     inherit = os.environ if inherit is None else inherit
@@ -556,6 +557,103 @@ def stop(unit: str, *, runner=subprocess.run) -> None:
         pass
 
 
+# A QUEUED JOB'S --holds TREES ARE LOCKED WHILE IT WAITS. A waiting job writes no liveness record
+# (see `launch`), so `seat_executor.worktree_is_live` cannot see its holds, and on 3 Dec salvage
+# committed into two queued re-grades' trees; the hand reset that repaired them discarded rankq's
+# pinned uncommitted patch and killed its run at the pin check. `fork_salvage.salvage_all` already
+# skips a locked tree, so the queue locks each one and the job's units unlock it on exit. Only a
+# lock carrying THIS job's reason is ever released: a hand lock is left exactly as it was found.
+
+def hold_reason(job: str) -> str:
+    return f"held by queued long job {unit_name(job)} (launch_long_job --holds); unlocked when it exits"
+
+
+def worktree_lock_reason(tree, *, runner=subprocess.run):
+    """The lock reason git holds for `tree`: a string, "" when locked without one, None when not
+    locked or not a linked worktree git can name."""
+    want = Path(tree).resolve()
+    try:
+        res = runner(["git", "-C", str(want), "worktree", "list", "--porcelain"],
+                     capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if res.returncode != 0:
+        return None
+    current = None
+    for line in res.stdout.splitlines():
+        if line.startswith("worktree "):
+            current = Path(line[len("worktree "):].strip()).resolve()
+        elif current == want and (line == "locked" or line.startswith("locked ")):
+            return line[len("locked"):].strip()
+    return None
+
+
+def lock_held_trees(job: str, trees, *, runner=subprocess.run, say=print) -> list[str]:
+    """Lock every `--holds` tree for `job`. Returns the trees now locked under this job's reason.
+    A tree already locked by anyone else is left alone and named; one git refuses to lock is
+    named too, because an unprotected hold must not read as a protected one."""
+    reason, ours = hold_reason(job), []
+    for tree in trees:
+        path = str(Path(tree).resolve())
+        found = worktree_lock_reason(path, runner=runner)
+        if found == reason:
+            ours.append(path)
+            continue
+        if found is not None:
+            say(f"  . {path} is already locked ({found or 'no reason given'}): left as found, and "
+                "this job will not unlock it")
+            continue
+        try:
+            res = runner(["git", "-C", path, "worktree", "lock", "--reason", reason, path],
+                         capture_output=True, text=True, timeout=30)
+            ok, why = res.returncode == 0, (res.stderr or res.stdout or "").strip()[:300]
+        except (OSError, subprocess.SubprocessError) as exc:
+            ok, why = False, str(exc)
+        if ok:
+            ours.append(path)
+            say(f"  . locked {path} while {job} waits")
+        else:
+            say(f"  ! could NOT lock {path} ({why}): salvage can still commit into it while "
+                f"{job} waits")
+    return ours
+
+
+def release_held_trees(job: str, trees, *, unless_live: str | None = None,
+                       runner=subprocess.run, held=None) -> list[str]:
+    """Unlock each tree still locked under `job`'s own reason. With `unless_live`, do nothing
+    while that unit is held: the queue unit exits the moment the job starts, and the job's unit
+    then owns the lock until its own exit."""
+    if unless_live and (held or name_is_held)(unless_live, runner=runner):
+        return []
+    reason, released = hold_reason(job), []
+    for tree in trees:
+        path = str(Path(tree).resolve())
+        if worktree_lock_reason(path, runner=runner) != reason:
+            continue
+        try:
+            res = runner(["git", "-C", path, "worktree", "unlock", path],
+                         capture_output=True, text=True, timeout=30)
+        except (OSError, subprocess.SubprocessError):
+            continue
+        if res.returncode == 0:
+            released.append(path)
+    return released
+
+
+RELEASE_HOLDS_FLAG = "--release-holds"
+
+
+def release_stop_post(job: str, trees, *, unless_live: str | None = None) -> str:
+    """The ExecStopPost line that releases `job`'s locks whatever the unit's result. Run from this
+    repo (`env -C`): a unit's own workdir may be a scratch tree pinned to an older base."""
+    argv = [shutil.which("env") or "/usr/bin/env", "-C", str(_REPO), sys.executable, "-m",
+            "background.launch_long_job", RELEASE_HOLDS_FLAG, job]
+    if unless_live:
+        argv += ["--unless-live", unless_live]
+    argv += ["--", *(str(Path(t).resolve()) for t in trees)]
+    return "-" + shlex.join(argv)
+
+
 #: How long a new long job waits for a pending landing before it gives up with the reason. Not a
 #: domain constant: a landing's gate takes 10-30 minutes, so this covers two back to back.
 LANDING_HOLD_SECONDS = 90 * 60
@@ -743,7 +841,7 @@ def launch(job: str, command: list, *, artefact: str, workdir: str | None = None
         argv = systemd_run_argv(
             unit, command, workdir=workdir, log=log,
             description=description or f"long job {job} (launched by background.launch_long_job)",
-            env=env)
+            env=env, stop_post=[release_stop_post(job, holds)] if holds else ())
         try:
             res = runner(argv, capture_output=True, text=True, timeout=120)
         except (OSError, subprocess.SubprocessError) as exc:
@@ -862,7 +960,7 @@ def unmet_awaits(unit: str, *, runner=subprocess.run) -> list[str] | None:
 
 
 def hand_off_queue(argv: list, job: str, *, cwd: str | None = None, runner=subprocess.run,
-                   launcher_cgroup: str | None = None) -> str:
+                   launcher_cgroup: str | None = None, holds=()) -> str:
     """Move a launch that has to WAIT into a transient unit of its own, and return that unit.
 
     THE DEFECT. `launch` gives the ADMITTED job a cgroup of its own; the wait for admission ran in
@@ -888,7 +986,9 @@ def hand_off_queue(argv: list, job: str, *, cwd: str | None = None, runner=subpr
                *argv]
     run = systemd_run_argv(unit, command, workdir=cwd or os.getcwd(), log=log,
                            description=f"queued launch of {job} (background.launch_long_job)",
-                           env={"PYTHONPATH": str(_REPO)})
+                           env={"PYTHONPATH": str(_REPO)},
+                           stop_post=[release_stop_post(job, holds, unless_live=unit_name(job))]
+                           if holds else ())
     try:
         res = runner(run, capture_output=True, text=True, timeout=120)
     except (OSError, subprocess.SubprocessError) as exc:
@@ -921,6 +1021,17 @@ def main(argv: list | None = None) -> int:
         entry = mark_waiting(argv[1], argv[2])
         print(f"{entry['unit']}: peak {entry.get('peak_mb')} MB not counted until {argv[2]} exists")
         return 0
+    if argv[:1] == [RELEASE_HOLDS_FLAG]:
+        # A unit's ExecStopPost: <job> [--unless-live <unit>] -- <tree>...
+        rest = argv[1:]
+        if not rest or "--" not in rest:
+            print(f"usage: {RELEASE_HOLDS_FLAG} <job> [--unless-live <unit>] -- <tree>...")
+            return 2
+        head, trees = rest[:rest.index("--")], rest[rest.index("--") + 1:]
+        unless = head[head.index("--unless-live") + 1] if "--unless-live" in head[:-1] else None
+        for tree in release_held_trees(head[0], trees, unless_live=unless):
+            print(f"unlocked {tree}: {head[0]} no longer holds it")
+        return 0
     from background.secrets_location import load_secret_env
     load_secret_env(only=INHERITED_BY_NAME)      # never overwrites a topic the caller already has
     parser = argparse.ArgumentParser(
@@ -936,7 +1047,7 @@ def main(argv: list | None = None) -> int:
     parser.add_argument("--holds", action="append", default=[], metavar="WORKTREE",
                         help="a worktree this job will act on without a process inside it "
                              "(repeatable); salvage and the reaper treat it as live while the "
-                             "unit is active")
+                             "unit is active, and a queued launch git-locks it until it exits")
     parser.add_argument("--log", help="one file for BOTH streams (default: /var/tmp/<unit>.log)")
     parser.add_argument("--description")
     parser.add_argument("--setenv", action="append", default=[], metavar="K=V")
@@ -1022,9 +1133,11 @@ def main(argv: list | None = None) -> int:
                 print(f"REFUSED: {exc}")
                 return 1
             if hands_off:
+                locked = lock_held_trees(args.job, args.holds)
                 try:
-                    queue = hand_off_queue(argv, args.job)
+                    queue = hand_off_queue(argv, args.job, holds=args.holds)
                 except LaunchRefused as refused:
+                    release_held_trees(args.job, locked)
                     print(f"REFUSED: {refused}")
                     return 1
                 print(f"QUEUED in unit {queue} (no room yet: {exc}). The wait survives this "

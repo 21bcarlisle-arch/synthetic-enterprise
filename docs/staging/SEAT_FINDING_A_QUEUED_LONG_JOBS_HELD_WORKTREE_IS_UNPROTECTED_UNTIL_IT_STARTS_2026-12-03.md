@@ -42,3 +42,23 @@ tree, because salvage already skips locked trees (`fork_salvage.salvage_all`, th
 is the smaller of the two. It needs a matching unlock when the unit exits.
 
 **Reverse:** `git worktree unlock <tree>` for each of the two trees once its run has ended.
+
+## Fixed (3 Dec, delivery seat, claim `a-queued-long-jobs-held-worktree-is-locked-while-it-waits`)
+
+The smaller fix is built. When `launch_long_job` hands a launch to its queue unit, it now runs
+`git worktree lock` on each `--holds` tree, with the reason `held by queued long job <unit> ...`.
+Both units carry an `ExecStopPost` that unlocks only a lock with that exact reason, so a hand lock
+stays as it was found. The queue unit's release does nothing while the job unit is live, because the
+queue unit exits the moment the job starts and the job unit then holds the lock until it exits,
+whatever its result. The `--holds` help text now says this.
+
+Control: `tests/background/test_a_queued_long_jobs_held_tree_is_locked_while_it_waits.py`. It
+queues a job holding a scratch worktree with an uncommitted diff and runs `fork_salvage.salvage_all`,
+with the liveness leg forced to not-live so that only the lock protects the tree. It asserts that
+HEAD and the diff are unchanged. A partition leg shows that salvage does move the same tree when
+nothing is queued. **Mutation:** with the `lock_held_trees` call in `main` replaced by `[]`, two
+tests go red. A real `systemd-run` unit carrying the release line unlocked its scratch tree on exit.
+
+Not touched: the live trees `se-rankq-refit-wt`, `se-ep1a4-refit-wt`, `se-ep1held-wt` and
+`b8pounds-wt`. Units already queued were launched by the old code and carry no release line, so
+their hand locks still need the hand unlock named above.
