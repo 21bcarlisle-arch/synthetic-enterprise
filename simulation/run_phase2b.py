@@ -1100,6 +1100,9 @@ def strike_gas_fixed_term(
         "forward_price_gbp_per_mwh": sim_fwd,
         "company_forward_price_gbp_per_mwh": company_fwd,
         "unit_rate_gbp_per_mwh": _gas_strike.unit_rate_gbp_per_mwh,
+        # Gas has no ceiling, so the strike is the rate; carried under the electricity key so one
+        # reader grades both fuels.
+        "unit_rate_struck_gbp_per_mwh": _gas_strike.unit_rate_gbp_per_mwh,
         "locked_policy_cost_gbp_per_mwh": _gas_strike.locked_policy_cost_gbp_per_mwh,
         "locked_network_cost_gbp_per_mwh": _gas_strike.locked_network_cost_gbp_per_mwh,
         "tariff_type": tariff_type,
@@ -3960,6 +3963,10 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
         # Logged without the world-forward fallback: a term the company quoted no forward for
         # reads None in the book, not the world's number under the company's name.
         _term_company_fwd = term.get("company_forward_price_gbp_per_mwh")
+        # The strike that forward produced, read off the term BEFORE `decide_renewal` below
+        # re-prices `unit_rate`: the chain's rate is a different quantity (P1 at book level failed
+        # on it, SEAT_FINDING_P1_AT_BOOK_LEVEL_..._2026-12-02.md). None where nothing was struck.
+        _term_struck = term.get("unit_rate_struck_gbp_per_mwh")
         unit_rate = term["unit_rate_gbp_per_mwh"]
         term_tariff_type = term.get("tariff_type", "fixed")
         # A spliced segment carries the index of the term it replaced and advances nothing.
@@ -6529,6 +6536,9 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
             "volume_mwh": _volume_mwh, "admitted": _admitted,
             # The forward the strike was built from, so a pricing pair can test its move against it.
             "company_forward_price_gbp_per_mwh": _term_company_fwd,
+            "unit_rate_struck_gbp_per_mwh": _term_struck,
+            # "first_term_quote" where the strike is the campaign's quote, not the forward above.
+            "struck_by": term.get("struck_by"),
         })
 
         # KNIFE3 step 23 (§3r): the backward-looking arm of the SAME desk — was the

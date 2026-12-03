@@ -317,6 +317,9 @@ class RenewalOffer:
     company_forward_price_gbp_per_mwh: float
     locked_policy_cost_gbp_per_mwh: float
     locked_network_cost_gbp_per_mwh: float
+    #: `strike_fixed_unit_rate`'s rate before the competitive ceiling: what the forward struck,
+    #: so a pricing pair can be graded on the strike rather than on the rate the ceiling left.
+    struck_unit_rate_gbp_per_mwh: float | None
 
 
 def estimate_forward_price(
@@ -580,6 +583,7 @@ def quote_renewal(
         company_forward_price_gbp_per_mwh=company_fwd,
         locked_policy_cost_gbp_per_mwh=locked_policy,
         locked_network_cost_gbp_per_mwh=locked_network,
+        struck_unit_rate_gbp_per_mwh=_strike.unit_rate_gbp_per_mwh,
     )
 
 

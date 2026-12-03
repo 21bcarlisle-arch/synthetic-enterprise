@@ -8,6 +8,7 @@ returned no `term_margin_log`, and `term_ended` returned nothing to say whether 
 from __future__ import annotations
 
 import math
+from datetime import date, timedelta
 
 import pytest
 
@@ -16,7 +17,7 @@ from company.pricing.renewal_rate_chain import PortfolioMarginBook
 WINDOW_END = "2017-12-31"
 FIELDS = {"billing_account", "customer_id", "commodity", "term_start", "tariff_type", "net_margin",
           "revenue", "standing_charge_revenue", "standing_charge_cost", "volume_mwh", "admitted",
-          "company_forward_price_gbp_per_mwh"}
+          "company_forward_price_gbp_per_mwh", "unit_rate_struck_gbp_per_mwh", "struck_by"}
 
 
 def _end(book, tariff_type, account="A", held=False):
@@ -64,3 +65,40 @@ def test_a_fixed_electricity_row_carries_the_forward_its_strike_was_built_from(r
     fixed = [r for r in run["term_margin_log"]
              if r["commodity"] == "electricity" and r["tariff_type"] == "fixed"]
     assert fixed and all(r["company_forward_price_gbp_per_mwh"] > 0 for r in fixed)
+
+
+def test_the_stamped_strike_is_the_forward_s_strike_read_before_the_chain(run):
+    """P1 at book level failed on the rate AFTER `decide_renewal`: B12's prior put 161 terms at
+    exactly 1.02x their strike (`SEAT_FINDING_P1_AT_BOOK_LEVEL_..._2026-12-02.md`). The property:
+    every fixed electricity row not struck at a quote carries `strike_fixed_unit_rate` at its own
+    forward. Red with the row reading `unit_rate` after the chain (C1's 2016 first term logs
+    116.30, its strike 114.0209), and red on the code before this, where the key was absent.
+    Both sides of the quote partition are reached, so a row filter that dropped either is red too.
+    """
+    from company.pricing.renewal_desk import strike_fixed_unit_rate
+    from simulation.policy_costs import get_electricity_network_cost_per_mwh
+    from simulation.renewals import (
+        CONTRACT_LENGTH_DAYS,
+        NOTICE_DAYS,
+        published_electricity_policy_cost_over_term,
+    )
+    from simulation.run_phase2b import _SEGMENT_OF
+
+    fixed = [r for r in run["term_margin_log"]
+             if r["commodity"] == "electricity" and r["tariff_type"] == "fixed"]
+    struck = [r for r in fixed if r["struck_by"] is None]
+    quoted = [r for r in fixed if r["struck_by"] == "first_term_quote"]
+    assert struck and quoted and len(struck) + len(quoted) == len(fixed)
+    for r in struck:
+        start = date.fromisoformat(r["term_start"][:10])
+        expected = strike_fixed_unit_rate(
+            tariff_type="fixed",
+            company_forward_price_gbp_per_mwh=r["company_forward_price_gbp_per_mwh"],
+            eac_kwh=3000, term_start=start.isoformat(),
+            published_policy_cost_per_mwh=published_electricity_policy_cost_over_term(
+                start, CONTRACT_LENGTH_DAYS, start - timedelta(days=NOTICE_DAYS)),
+            published_network_cost_per_mwh=get_electricity_network_cost_per_mwh(
+                start.isoformat(), _SEGMENT_OF.get(r["customer_id"], "resi")),
+            commodity="electricity").unit_rate_gbp_per_mwh
+        assert r["unit_rate_struck_gbp_per_mwh"] == pytest.approx(expected, abs=1e-6), r
+    assert all(r["unit_rate_struck_gbp_per_mwh"] > 0 for r in quoted)

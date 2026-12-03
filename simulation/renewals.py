@@ -310,6 +310,8 @@ def contracted_first_term(term_dict: dict, quoted_unit_rate_gbp_per_mwh: float |
     return {**term_dict,
             "unit_rate_gbp_per_mwh": quoted_unit_rate_gbp_per_mwh,
             "notice_date_unit_rate_gbp_per_mwh": term_dict["unit_rate_gbp_per_mwh"],
+            # The quote is the strike this term was contracted on, whatever the notice date gave.
+            "unit_rate_struck_gbp_per_mwh": quoted_unit_rate_gbp_per_mwh,
             "struck_by": "first_term_quote"}
 
 
@@ -377,6 +379,9 @@ def price_fixed_term(
         "acquisition_date": term_start_str,
         "notice_date": notice_date.isoformat(),
         "unit_rate_gbp_per_mwh": unit_rate,
+        # The strike before the ceiling and before `renewal_rate_chain.decide_renewal`: the rate
+        # the forward above produced, which is what a pricing pair is graded on.
+        "unit_rate_struck_gbp_per_mwh": offer.struck_unit_rate_gbp_per_mwh,
         "forward_price_gbp_per_mwh": sim_fwd,
         "company_forward_price_gbp_per_mwh": company_fwd,
         # What the company locked at signing, carried so the term's own cost floor can be read

@@ -22,10 +22,10 @@ dates, the product and segment, the EAC on record, the published spot history an
 market participant can look up, the published levy/network schedules for that term,
 and the rate the customer is on today.
 
-Out: a `RenewalOffer` — four numbers. No engine, no pricing function, no decision
-class, no decision log, no approval queue. `tests/company/interfaces/
-test_renewal_offer_seam.py` exists to keep that true and is mutation-proven: a
-`desk=`/`engine=` convenience argument or a widened `__all__` would restore the
+Out: a `RenewalOffer` — five numbers (the fifth is the strike before the ceiling). No
+engine, no pricing function, no decision class, no decision log, no approval queue.
+`tests/company/interfaces/test_renewal_offer_seam.py` exists to keep that true and is
+mutation-proven: a `desk=`/`engine=` convenience argument or a widened `__all__` would restore the
 removed dependency WITHOUT creating a single wall edge, because the import would
 still terminate on the exempt seam package and the ratchet is blind to it by
 construction.
