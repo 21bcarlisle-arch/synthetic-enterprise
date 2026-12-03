@@ -73,3 +73,13 @@ run. That is different work, so I carried on.
 
 The control is on origin, and rankq's `member_13131_14141.json` exists. The second part is still open: it waits
 on b8-pounds-pair leaving and on 61102 finishing. It is handed on with a file-gated continuation.
+
+## Outcome (re-measured 2026-12-03 15:45Z by the tick that drew this item again)
+
+- (a) Landed on origin as ceda27cb3. The control uses the real line and covers the whole partition.
+- (b) rankq was admitted. `longjob-rankq-regrade-refit-fix0-repin.service` started at about 14:34Z. At 15:44Z its
+  driver is running the twin child (pid 3270865, about 4.4 GB RSS), and `/var/tmp/se-rankq-refit-out/rankq/` is still
+  empty. The thaw fired as designed and 61103 is now running beside rankq, with 61104–61107 queued. Available memory
+  is 11 GB. Nothing blocks the member file except the job's own run time.
+- The remainder (the member file exists, the C30 thaw was clean) is carried by the file-gated continuation
+  `rankq-admitted-check-the-c30-thaw-and-the-false-hold-landing`. The delivery-lane item is released.
