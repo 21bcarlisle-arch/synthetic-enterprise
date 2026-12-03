@@ -103,3 +103,42 @@ def test_a_budget_below_the_curves_anchor_is_priced_at_the_class_weight(monkeypa
     run_phase2b._box_admission()
     assert seen == [None, 5000.0], f"declared weights {seen}: a negative peak must fall back"
     assert resource_headroom.weight_for("sim_run", None) > 0, "the fallback has no class weight"
+
+
+def test_a_budget_ABOVE_the_curves_measured_range_is_off_the_curve(monkeypatch):
+    """Keyed to the curve's own top, not to today's numbers: at the top the curve prices the run,
+    one customer-year past it the curve declines. Defect: seed_family's all_wins budget (1e9)
+    was extrapolated to 998,567,889 MB on 2 Dec."""
+    import simulation.net_new_acquisition as nna
+    from simulation.premise_population import load_whole_run_rss_curve
+    top = load_whole_run_rss_curve()["top_customer_years"]
+    monkeypatch.setattr(nna, "SETTLEMENT_CUSTOMER_YEAR_BUDGET", top)
+    on, basis = run_phase2b.budgeted_run_peak_mb()
+    assert on is not None and on > 0, f"the top of the measured range was not priced: {basis}"
+    monkeypatch.setattr(nna, "SETTLEMENT_CUSTOMER_YEAR_BUDGET", top + 1)
+    off, basis = run_phase2b.budgeted_run_peak_mb()
+    assert off is None and "above the curve's measured range" in basis, (off, basis)
+
+
+def test_a_40_founder_all_wins_member_is_ADMITTED_on_an_empty_box(monkeypatch, tmp_path):
+    """The leg that proves the branch can be taken: the weight `_box_admission` declares for a
+    seed_family all_wins member, put to the real `admit` on an empty 24 GB box, is admitted -- and
+    three of them (one wave) fit the box's budget together."""
+    import simulation.net_new_acquisition as nna
+    from background import live_ledger_guard, resource_headroom
+    from tools.seed_family import SHAPES
+    monkeypatch.setattr(nna, "SETTLEMENT_CUSTOMER_YEAR_BUDGET", SHAPES["all_wins"]["budget"])
+    assert SHAPES["all_wins"]["founders"] == 40
+    seen = []
+    monkeypatch.setattr(live_ledger_guard, "in_test_process", lambda: False)
+    monkeypatch.setattr(resource_headroom, "queued", lambda job, weight_mb, log: seen.append(weight_mb))
+    run_phase2b._box_admission()
+    weight = resource_headroom.weight_for("sim_run", seen[0])
+    meminfo = tmp_path / "meminfo"
+    meminfo.write_text("MemTotal: 24611840 kB\nMemAvailable: 24000000 kB\n")
+    decision = resource_headroom.admit("sim_run", weight_mb=weight,
+                                       reservations_path=tmp_path / "ledger.json",
+                                       launch_records_path=tmp_path / "lr.json", residents=[],
+                                       meminfo_path=meminfo)
+    assert decision["admitted"], decision["reason"]
+    assert 3 * weight <= decision["budget_mb"], f"a wave of three at {weight} MB cannot fit"
