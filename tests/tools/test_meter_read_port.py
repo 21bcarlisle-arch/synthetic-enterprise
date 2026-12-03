@@ -114,3 +114,18 @@ def test_port_is_runtime_checkable_protocol():
         pass
 
     assert not isinstance(_NotAPort(), MeterReadPort)
+
+
+def test_read_remotely_round_trips_and_its_absence_stays_absent():
+    """The mode crosses the port losslessly, and an entry without it does not gain one (an absent
+    key is "not known"). Defect caught: the port dropping the field, or writing None/False for it."""
+    from tools.meter_read_port import MeterReadMessage
+
+    base = {"customer_id": "C", "period_end": "2024-06-30", "meter_type": "smart",
+            "delay_days": 0, "status": "actual", "estimated_consumption_kwh": None,
+            "true_consumption_kwh": 1.0, "consecutive_estimated_count": 0,
+            "forced_catch_up": False, "must_read_attempted": False}
+    for value in (True, False):
+        entry = {**base, "read_remotely": value}
+        assert MeterReadMessage.from_log_entry(entry).to_log_entry() == entry
+    assert MeterReadMessage.from_log_entry(base).to_log_entry() == base

@@ -21,6 +21,7 @@ from company.billing.billing_accuracy import (
     direct_debit_money_line,
     estimated_billing_outstanding_grade,
     estimated_share_by_year_and_meter,
+    meter_kind_from_read_log,
     move_out_final_bills,
     published_view,
     unbilled_accrual,
@@ -655,6 +656,40 @@ def test_the_estimated_share_splits_by_meter_and_counts_meters_at_the_years_last
     assert row["estimated_share"] == pytest.approx(8 / 13)
     assert row["accounts"] == 4
     assert row["traditional_share_of_accounts"] == pytest.approx(1 / 4)  # T only: E ends smart
+
+
+def test_a_smart_meters_mode_comes_from_the_read_log_and_is_never_guessed_from_the_type():
+    """Every branch reachable in one statement, then each: a smart meter read remotely, one read by
+    hand, one whose log does not say, and a dumb meter, which has no mode. Defect caught: a log
+    without the field read as smart mode (the count DESNZ makes would then undercount)."""
+    kinds = {meter_kind_from_read_log(e) for e in (
+        {"meter_type": "smart", "read_remotely": True},
+        {"meter_type": "smart", "read_remotely": False},
+        {"meter_type": "smart"},
+        {"meter_type": "traditional"})}
+    assert kinds == {"smart", "smart_traditional_mode", "smart_unknown_mode", "traditional"}
+    assert meter_kind_from_read_log({"meter_type": "smart", "read_remotely": None}) == \
+        "smart_unknown_mode"
+
+
+def test_the_could_not_be_read_remotely_share_counts_both_kinds_and_withholds_on_an_unknown():
+    """DESNZ's 35.8% counts traditional meters and smart meters in traditional mode, so the book's
+    like count must too. Defect caught: the share counting traditional meters only (1/3, not
+    2/3), or an unknown mode counted as a remote read rather than withholding the share."""
+    def split(modes):
+        bills, types = [], {}
+        for cid, kind in modes:
+            bills.append(_bill(cid, "2024-12-28", "estimated", 100.0))
+            types[(cid, "2024-12-28")] = kind
+        return estimated_share_by_year_and_meter(bills, types)["by_fuel"]["electricity"][0]
+
+    known = split((("S", "smart"), ("M", "smart_traditional_mode"), ("T", "traditional")))
+    assert known["could_not_be_read_remotely_share_of_accounts"] == pytest.approx(2 / 3)
+    assert known["traditional_share_of_accounts"] == pytest.approx(1 / 3)
+    assert known["accounts_mode_not_known"] == 0
+    unknown = split((("S", "smart_unknown_mode"), ("T", "traditional")))
+    assert unknown["could_not_be_read_remotely_share_of_accounts"] is None
+    assert unknown["accounts_mode_not_known"] == 1
 
 
 def test_the_split_reads_the_meter_type_and_never_the_worlds_use():

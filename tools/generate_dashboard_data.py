@@ -2700,17 +2700,22 @@ def _write_billing_accuracy_feed(feed, data, source):
 
     The review-toggle arms are rebuilt here from the run's own bills, not read from the run: the
     run books one arm, and the page must show both before the toggle is turned (D48, 2026-10-16)."""
-    from company.billing.billing_accuracy import dd_review_arms, published_view
+    from company.billing.billing_accuracy import (
+        dd_review_arms,
+        meter_kind_from_read_log,
+        published_view,
+    )
     from company.interfaces.bill_assembly import held_bills
     from simulation.dd_balance_book import review_arms_from_run
 
     # The held set is named by the issuance door, so the accrual and the "billed" figures are
     # published from this run's bills even when its output predates them.
     bills = data.get("bills")
-    # Only the meter type crosses: the read log also carries the world's use, which is not read.
+    # Only the meter type and whether it was read remotely cross: the read log also carries the
+    # world's use, which is not read.
     read_log = data.get("meter_read_log")
-    meter_types = ({(m["customer_id"], m["period_end"]): m["meter_type"] for m in read_log}
-                   if read_log else None)
+    meter_types = ({(m["customer_id"], m["period_end"]): meter_kind_from_read_log(m)
+                    for m in read_log} if read_log else None)
     block = published_view(data.get("billing_accuracy"), source, bills,
                            held_bills(bills) if bills else None, meter_types)
     if block.get("available"):

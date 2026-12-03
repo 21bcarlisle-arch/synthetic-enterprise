@@ -710,8 +710,10 @@ def contact_features(own_records, as_of: str, payment_behaviour: str | None) -> 
     billed. Tenure runs from the first bill.
     """
     start = date.fromisoformat(as_of)
-    window_open = (start.replace(year=start.year - 1) if (start.month, start.day) != (2, 29)
-                   else date(start.year - 1, 2, 28))
+    try:
+        window_open = start.replace(year=start.year - 1)
+    except ValueError:  # 29 February: the year before has no such day
+        window_open = date(start.year - 1, 2, 28)
     first, bill, billed = None, 0.0, False
     for r in own_records:
         settled = r.get("settlement_date")

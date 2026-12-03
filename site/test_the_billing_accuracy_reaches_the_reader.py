@@ -23,10 +23,12 @@ R15 -- the mutations, each run and reverted:
   * drop the open-exposure or the barred-plus-open column of `billacc-ddarms`, or the step-up
     columns -> `test_both_review_arms_reach_the_reader_with_the_exposure_beside_the_share` and
     `test_the_published_feeds_review_arms_reach_the_reader` red.
-  * drop the `billacc-k2split` render, or either meter's column, or the DESNZ comparator ->
-    `test_the_estimated_share_by_year_and_meter_reaches_the_reader` reds, as it does when the
-    caption stops saying a smart meter in traditional mode is counted as smart; render a feed without
-    the split as a figure -> `test_a_feed_without_the_meter_split_renders_its_absence_and_never_a_zero` reds.
+  * drop the `billacc-k2split` render, any mode's column, the could-not-be-read-remotely share or
+    the DESNZ comparator -> `test_the_estimated_share_by_year_and_meter_reaches_the_reader` reds;
+    render an unknown mode as a figure -> `test_a_smart_meter_with_no_mode_on_the_log_is_not_known_and_never_a_remote_read`
+    reds; render a pre-split feed without saying smart counts either mode ->
+    `test_a_feed_from_before_the_mode_split_keeps_saying_smart_counts_either_mode` reds; render a
+    feed without the split as a figure -> `test_a_feed_without_the_meter_split_renders_its_absence_and_never_a_zero` reds.
   * drop the `billacc-unbilled` render, or its held-on-a-read column ->
     `test_the_unbilled_accrual_reaches_the_reader_and_never_inside_the_estimate_tables` and
     `test_the_published_feeds_unbilled_accrual_reaches_the_reader` red.
@@ -144,13 +146,14 @@ def _accrual() -> dict:
             "month_ends": [unbilled_accrual(bills, held, "2023-06")]}
 
 
-def _meter_split() -> dict:
-    """Through the company's own split: one smart account (1 of 4 billed on estimates) and one
-    traditional (3 of 4), in 2024."""
+def _meter_split(modes=(("S", "smart", "eaaa"), ("M", "smart_traditional_mode", "eeaa"),
+                        ("T", "traditional", "eeea"))) -> dict:
+    """Through the company's own split, in 2024: a smart meter in smart mode (1 of 4 billed on
+    estimates), one in traditional mode (2 of 4) and a traditional meter (3 of 4)."""
     from company.billing.billing_accuracy import estimated_share_by_year_and_meter
 
     bills, types = [], {}
-    for cid, kind, bases in (("S", "smart", "eaaa"), ("T", "traditional", "eeea")):
+    for cid, kind, bases in modes:
         for m, basis in enumerate(bases, start=1):
             end = f"2024-{m:02d}-28"
             bills.append({"customer_id": cid, "period_end": end, "commodity": "electricity",
@@ -401,13 +404,39 @@ def test_the_published_feeds_unbilled_accrual_reaches_the_reader():
 
 
 def test_the_estimated_share_by_year_and_meter_reaches_the_reader(shown):
+    """THE THREE-WAY SPLIT (D48 blind pass, 2026-12-03, Q1, DISQUALIFYING): a smart meter the
+    supplier had to read by hand is its own column, and traditional plus smart-in-traditional-mode
+    is set beside DESNZ as the like count. Fires on: a mode column dropped, the could-not-be-read-
+    remotely share dropped or computed from traditional meters alone (would read 33.3%)."""
     text = shown["billacc-k2split"]
-    # Year, accounts, blended, traditional share of accounts, smart, traditional.
+    # Year, accounts, blended, traditional share, could not be read remotely, smart mode,
+    # traditional mode, mode not known, traditional.
+    assert "2024 3 50.0% 33.3% 66.7% 25.0% 50.0% — 75.0%" in text
+    assert "nationally 35.8% of domestic electricity meters" in text
+    assert "which is the count DESNZ makes" in text
+
+
+def test_a_smart_meter_with_no_mode_on_the_log_is_not_known_and_never_a_remote_read():
+    """A log that does not say whether a smart meter was read remotely gives an unknown-mode cell
+    and withholds the like count, naming why. Fires on: the mode guessed from the type (the share
+    would print 33.3% or 0%), or the withheld share rendered as a figure."""
+    feed = _feed()
+    feed["K2_by_year_and_meter_type"] = _meter_split(
+        (("S", "smart_unknown_mode", "eaaa"), ("T", "traditional", "eeea")))
+    text = _render(feed)["billacc-k2split"]
+    assert "2024 2 50.0% 50.0% not known (1 accounts' mode not on the read log) — — 25.0% 75.0%" in text
+
+
+def test_a_feed_from_before_the_mode_split_keeps_saying_smart_counts_either_mode():
+    """A feed published before the mode crossed counts a smart meter in traditional mode as smart,
+    and the page must still say so (the narrowing landed 3 Dec). Fires on: the old table rendered
+    under the new caption, or either half of its sentence dropped."""
+    feed = _feed()
+    old = feed["K2_by_year_and_meter_type"] = _meter_split(
+        (("S", "smart", "eaaa"), ("T", "traditional", "eeea")))
+    old.pop("split_by_smart_mode")
+    text = _render(feed)["billacc-k2split"]
     assert "2024 2 50.0% 50.0% 25.0% 75.0%" in text
-    assert "Nationally 35.8% of domestic electricity meters" in text
-    # TWO COUNTS, EACH SAYING WHAT IT COUNTS (D48 blind pass, 2026-12-03, Q1): DESNZ's figure is
-    # traditional meters plus smart meters in traditional mode, while the book's column counts a
-    # smart meter in traditional mode as smart. Fires on: either half of that sentence dropped.
     assert "a smart meter that is not sending reads (traditional mode) is counted as smart" in text
     assert "counts traditional meters and smart meters in traditional mode" in text
 

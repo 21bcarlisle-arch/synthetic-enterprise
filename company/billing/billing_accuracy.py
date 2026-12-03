@@ -483,6 +483,27 @@ def billing_accuracy_summary(bills: Iterable[dict], direct_debit: dict | None = 
     }
 
 
+#: The meter kinds the K2 split publishes. "smart" is a smart meter read remotely that period;
+#: "smart_traditional_mode" one the supplier had to read by hand (not DCC-enrolled, or its
+#: scheduled reads failed: K7, from its own read receipts); "smart_unknown_mode" a smart meter on a
+#: read log that does not say which. A dumb meter has no mode, so "traditional" is never split.
+COULD_NOT_BE_READ_REMOTELY_KINDS = ("traditional", "smart_traditional_mode")
+
+
+def meter_kind_from_read_log(entry: dict) -> str:
+    """The K2 split's meter kind for one published read-log entry: the meter type on record and,
+    for a smart meter, whether it was read remotely that period. A log without the mode gives
+    "smart_unknown_mode", never a guess from the type (unbilled_energy_and_revenue_assurance.md
+    §2 K2, Correction 2026-12-03)."""
+    kind = entry["meter_type"]
+    if kind != "smart":
+        return kind
+    remote = entry.get("read_remotely")
+    if remote is None:
+        return "smart_unknown_mode"
+    return "smart" if remote else "smart_traditional_mode"
+
+
 def estimated_share_by_year_and_meter(bills: Iterable[dict],
                                       meter_types: dict[tuple[str, str], str] | None) -> dict:
     """K2 per fuel and calendar year of the period end, split by the meter type the supplier holds
@@ -495,7 +516,12 @@ def estimated_share_by_year_and_meter(bills: Iterable[dict],
 
     `meter_types` maps (customer_id, period_end) to the meter type, a fact on the national metering
     record the supplier reads, not the world's use. A bill it does not name is counted as
-    "unknown", never guessed. None publishes the split as an absence."""
+    "unknown", never guessed. None publishes the split as an absence.
+
+    Each year also carries `could_not_be_read_remotely_share_of_accounts`: accounts whose meter at
+    the year's last bill is traditional or smart in traditional mode. That is the count DESNZ's
+    35.8%/45.3% makes, so it is the like comparison. It is None, with the number of accounts that
+    stop it, when any account's meter or mode is not known: an unknown is not a remote read."""
     if meter_types is None:
         return {"available": False, "reason": (
             "the publish was handed no meter type per bill, so the estimated share cannot be split "
@@ -527,16 +553,21 @@ def estimated_share_by_year_and_meter(bills: Iterable[dict],
                 cell["estimated_share"] = (cell["estimated_kwh"] / cell["billed_kwh"]
                                            if cell["billed_kwh"] else None)
             meters = [k for (f, y, _), (_, k) in last_in_year.items() if f == fuel and y == year]
+            unknown = sum(k in ("unknown", "smart_unknown_mode") for k in meters)
             rows.append({
                 "year": year, "billed_kwh": billed, "estimated_kwh": estimated,
                 "estimated_share": estimated / billed if billed else None,
                 "accounts": len(meters),
                 "traditional_share_of_accounts": (
                     sum(k == "traditional" for k in meters) / len(meters) if meters else None),
+                "could_not_be_read_remotely_share_of_accounts": (
+                    sum(k in COULD_NOT_BE_READ_REMOTELY_KINDS for k in meters) / len(meters)
+                    if meters and not unknown else None),
+                "accounts_mode_not_known": unknown,
                 "by_meter_type": kinds,
             })
         out[fuel] = rows
-    return {"available": True, "by_fuel": out,
+    return {"available": True, "by_fuel": out, "split_by_smart_mode": True,
             "published_traditional_share_of_domestic_meters_end_2024":
                 dict(PUBLISHED_TRADITIONAL_SHARE_OF_DOMESTIC_METERS_END_2024)}
 

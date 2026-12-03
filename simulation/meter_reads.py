@@ -527,6 +527,10 @@ class MeterReadEvent:
     # None on every other read. docs/market_research/a_gas_read_is_a_volume_and_the_bill_converts_it.md C1.
     read_unit: Optional[str] = None
     register_volume: Optional[float] = None
+    # Whether the meter was read remotely this period: a smart meter enrolled with the DCC whose
+    # scheduled reads return. The supplier knows this from its own read receipts (K7), so it is an
+    # observable, not the world's mode draw. None where the builder did not evaluate it.
+    read_remotely: Optional[bool] = None
 
 
 def meter_type_for_customer(customer: dict) -> str:
@@ -599,6 +603,7 @@ def simulate_read(
             status="actual",
             true_consumption_kwh=true_consumption_kwh,
             consecutive_estimated_count=0,
+            read_remotely=communicating,
         )
 
     # Drawn after the ordinary read, from its own key, so the ordinary stream is unchanged.
@@ -608,6 +613,7 @@ def simulate_read(
             customer_id=customer_id, period_end=period_end, meter_type=meter_type,
             delay_days=0, status="actual", true_consumption_kwh=true_consumption_kwh,
             consecutive_estimated_count=0, must_read_attempted=True,
+            read_remotely=communicating,
         )
 
     return MeterReadEvent(
@@ -620,6 +626,7 @@ def simulate_read(
         consecutive_estimated_count=consecutive_estimated_count + 1,
         forced_catch_up=False,
         must_read_attempted=attempted,
+        read_remotely=communicating,
     )
 
 
@@ -650,8 +657,9 @@ def simulate_final_read(
     (`CLOSING_READ_CUSTOMER_GIVEN_GAP`), so none is drawn until it is sourced. Otherwise the
     answer is the period's ordinary read, which is estimated.
     """
-    if is_communicating(customer_id, meter_type, meter.get("half_hourly", False),
-                        meter.get("commodity", "electricity")):
+    communicating = is_communicating(customer_id, meter_type, meter.get("half_hourly", False),
+                                     meter.get("commodity", "electricity"))
+    if communicating:
         given = True
     elif CLOSING_READ_CUSTOMER_GIVEN_SHARE is not None:
         rng = random.Random(f"closingread_{customer_id}_{period_end}")
@@ -665,7 +673,7 @@ def simulate_final_read(
         customer_id=customer_id, period_end=period_end,
         meter_type=meter_type, delay_days=0, status="actual",
         true_consumption_kwh=true_consumption_kwh,
-        consecutive_estimated_count=0, forced_catch_up=True,
+        consecutive_estimated_count=0, forced_catch_up=True, read_remotely=communicating,
     )
 
 
@@ -751,9 +759,11 @@ def read_event_to_log_entry(event: MeterReadEvent) -> dict:
     """The one serialisation of a read event into a published log entry.
 
     Single-sourced (2026-08-15) so the log the pipeline publishes and any
-    other reader of the same events cannot drift in shape.
+    other reader of the same events cannot drift in shape. `read_remotely` is
+    written only when the event evaluated it: an absent key is "not known",
+    and a reader must never fill it in from the meter type.
     """
-    return {
+    entry = {
         "customer_id": event.customer_id,
         "period_end": event.period_end,
         "meter_type": event.meter_type,
@@ -765,6 +775,9 @@ def read_event_to_log_entry(event: MeterReadEvent) -> dict:
         "forced_catch_up": event.forced_catch_up,
         "must_read_attempted": event.must_read_attempted,
     }
+    if event.read_remotely is not None:
+        entry["read_remotely"] = event.read_remotely
+    return entry
 
 
 def meter_read_log_from_events(events: list[MeterReadEvent]) -> list[dict]:

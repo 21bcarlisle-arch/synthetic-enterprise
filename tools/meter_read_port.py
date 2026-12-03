@@ -59,6 +59,9 @@ class MeterReadMessage:
     consecutive_estimated_count: int = 0
     forced_catch_up: bool = False
     must_read_attempted: bool = False  # UNC M5.10 gas must-read (simulation/meter_reads.py)
+    # Read remotely this period (DCC-enrolled, scheduled reads returning): the supplier's own
+    # read-receipt fact (K7). None is "not known" and round-trips as an absent key, never a guess.
+    read_remotely: Optional[bool] = None
     schema_version: str = SCHEMA_VERSION
 
     @property
@@ -92,6 +95,7 @@ class MeterReadMessage:
             consecutive_estimated_count=entry.get("consecutive_estimated_count", 0),
             forced_catch_up=entry.get("forced_catch_up", False),
             must_read_attempted=entry.get("must_read_attempted", False),
+            read_remotely=entry.get("read_remotely"),
             schema_version=entry.get("schema_version", SCHEMA_VERSION),
         )
 
@@ -114,6 +118,8 @@ class MeterReadMessage:
             "forced_catch_up": self.forced_catch_up,
             "must_read_attempted": self.must_read_attempted,
         }
+        if self.read_remotely is not None:
+            entry["read_remotely"] = self.read_remotely
         if include_schema_version:
             entry["schema_version"] = self.schema_version
         return entry

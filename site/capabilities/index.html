@@ -5147,6 +5147,35 @@ details.evidence > summary { cursor: pointer; }
           + 'Not available, so absent rather than zero. ' + esc(ks.reason
             || "The published feed predates this split, so it appears at the next publish.")
           + '</p>'
+        : ks.split_by_smart_mode ? Object.keys(ks.by_fuel || {}).sort().map(function (f) {
+            /* Three ways (D48, 3 Dec, Q1): a smart meter the supplier had to read by hand is its
+               own column, so traditional plus smart in traditional mode is the count DESNZ makes. */
+            var unk = function (r) {
+              return r.could_not_be_read_remotely_share_of_accounts == null && r.accounts_mode_not_known
+                ? "not known (" + esc(r.accounts_mode_not_known) + " accounts' mode not on the read log)"
+                : pct(r.could_not_be_read_remotely_share_of_accounts);
+            };
+            return table("Billed on estimates by year and meter: " + esc(f)
+              + ". A smart meter in smart mode is one the supplier read remotely that month; one "
+              + "in traditional mode is a smart meter it had to read by hand, as its own read "
+              + "receipts show. The could-not-be-read-remotely column counts traditional meters and "
+              + "smart meters in traditional mode, which is the count DESNZ makes: nationally "
+              + pct(nat[f]) + " of domestic " + esc(f) + " meters could not be read remotely at "
+              + "the end of 2024",
+              ["Year", "Accounts", "Billed on estimates",
+               "Accounts on a traditional meter",
+               "Accounts that could not be read remotely (traditional + smart in traditional mode)",
+               "Smart, smart mode: billed on estimates",
+               "Smart, traditional mode: billed on estimates",
+               "Smart, mode not known: billed on estimates",
+               "Traditional meters: billed on estimates"],
+              ks.by_fuel[f].map(function (r) {
+                return tr([esc(r.year), esc(r.accounts), pct(r.estimated_share),
+                  pct(r.traditional_share_of_accounts), unk(r), mshare(r, "smart"),
+                  mshare(r, "smart_traditional_mode"), mshare(r, "smart_unknown_mode"),
+                  mshare(r, "traditional")]);
+              }).join(""));
+          }).join("")
         : Object.keys(ks.by_fuel || {}).sort().map(function (f) {
             /* DESNZ's figure counts dumb meters AND smart meters in traditional mode; the book's
                column counts dumb meters only, because the meter's mode does not reach the

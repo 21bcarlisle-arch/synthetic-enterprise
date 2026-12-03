@@ -606,3 +606,22 @@ def test_an_unknown_arm_or_an_unrecorded_approval_is_refused_by_name():
         mr.meter_registration_study([100.0], "gas", "mid_class_1_5", "worst_case")
     with pytest.raises(ValueError, match="no legal limit"):
         mr.meter_registration_study([100.0], "gas", "national_approval")
+
+
+def test_the_published_read_log_carries_whether_the_meter_was_read_remotely():
+    """K7: a supplier knows from its own read receipts whether its smart meter was read remotely.
+    The log entry carries the period's mode, both values reachable among smart meters, and a dumb
+    meter is never read remotely. Defect caught: the field dropped from the entry, or set from the
+    meter type rather than the mode (every smart meter would read True)."""
+    seen = {}
+    for i in range(400):
+        cid = f"SYN-RR-{i:04d}"
+        entry = mr.read_event_to_log_entry(mr.simulate_read(cid, "2024-06-30", "smart", 250.0, 0))
+        seen.setdefault(entry["read_remotely"], cid)
+        assert entry["read_remotely"] == mr.is_communicating(cid, "smart")
+    assert set(seen) == {True, False}, "both modes must be reachable over 400 smart meters"
+    dumb = mr.read_event_to_log_entry(mr.simulate_read("SYN-RR-0000", "2024-06-30",
+                                                       "traditional", 250.0, 0))
+    assert dumb["read_remotely"] is False
+    unset = mr.read_event_to_log_entry(mr.MeterReadEvent("C", "2024-06-30", "smart", 0, "actual"))
+    assert "read_remotely" not in unset
