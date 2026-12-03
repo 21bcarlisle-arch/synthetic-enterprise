@@ -913,8 +913,55 @@ def _is_waiter(row: dict) -> bool:
     return row.get("kind") == WAITER_KIND
 
 
+#: The gate's own register label (`tools/pre_commit_test_gate.py`): "commit gate in <its ROOT>".
+_GATE_LABEL = "commit gate in "
+
+
+def _object_store_of(root: Path) -> Path | None:
+    """The object store a checkout reads, from the filesystem alone (this runs under the ledger
+    lock, so no subprocess): a linked worktree's `commondir`, a surgical-land extract's ONE
+    alternates hop (it lends the real store read-only), else its own `.git/objects`. None when
+    the checkout is not there to ask."""
+    dotgit = root / ".git"
+    try:
+        if dotgit.is_file():
+            gitdir = Path(dotgit.read_text().split("gitdir:", 1)[1].strip())
+            gitdir = gitdir if gitdir.is_absolute() else (root / gitdir)
+            common = gitdir / "commondir"
+            base = (gitdir / common.read_text().strip()) if common.exists() else gitdir
+            return (base / "objects").resolve()
+        if dotgit.is_dir():
+            alt = dotgit / "objects" / "info" / "alternates"
+            lines = alt.read_text().split() if alt.exists() else []
+            return Path(lines[0]).resolve() if lines else (dotgit / "objects").resolve()
+    except (OSError, IndexError):
+        return None
+    return None
+
+
+def _is_foreign_landing(row: dict, home_store: Path | None, fs_root: Path | None) -> bool:
+    """A commit gate running in ANOTHER repository is not a landing of ours.
+
+    Defect (2026-12-03): the golden-set trial (`tools/claude_md_golden_set.py`) runs sealed clones
+    under /tmp/golden_*/repo whose own gates register in this same box-wide register, so "commit
+    gate in /tmp/golden_g04_knowledge_first_build_full_65zb1qk4/repo pid 2573998" held rankq's
+    11.8 GB grade behind a sandbox's landing. A clone (`--shared`) borrows from its own bare
+    origin, and its surgical-land extracts borrow from the clone, so one hop never reaches ours.
+    A gate whose checkout cannot be read still counts: unknown is not foreign."""
+    label = str(row.get("label") or "")
+    if _is_waiter(row) or not label.startswith(_GATE_LABEL):
+        return False
+    where = Path(label[len(_GATE_LABEL):].strip())
+    if fs_root is not None and where.is_absolute():
+        where = fs_root / where.relative_to("/")
+    theirs = _object_store_of(where)
+    ours = home_store or _object_store_of(PROJECT_DIR)
+    return theirs is not None and ours is not None and theirs != ours.resolve()
+
+
 def landing_hold_reason(path: Path | None = None, wait_as: str | None = None,
-                        proc_root: Path | None = None) -> str | None:
+                        proc_root: Path | None = None, home_store: Path | None = None,
+                        fs_root: Path | None = None) -> str | None:
     """Why this process must wait now, or None. FIRST IN, FIRST OUT between landings and runs.
 
     The register is in arrival order. A row waits only for live rows of the OTHER kind ahead of it:
@@ -949,7 +996,8 @@ def landing_hold_reason(path: Path | None = None, wait_as: str | None = None,
             # The landing's own work in a child process (no row of its own): never held.
             return None
         ahead = rows if mine is None else rows[:mine]
-        blockers = [r for r in ahead if _is_waiter(r) == landing]
+        blockers = [r for r in ahead if _is_waiter(r) == landing
+                    and not _is_foreign_landing(r, home_store, fs_root)]
         if not landing and wait_as is not None:
             if blockers and mine is None:
                 rows.append({"pid": pid, "starttime": _proc_starttime(pid, proc_root),

@@ -260,3 +260,44 @@ def test_a_declared_peak_above_the_whole_box_REFUSES_AT_ONCE_and_names_itself(tm
         with rh.queued("sim_run", weight_mb=7066, deadline_seconds=0, sleep=slept.append, **kw):
             pass
     assert not isinstance(waited.value, rh.NeverFits), "a job that fits the box refused at once"
+
+
+def test_a_commit_gate_in_another_repository_does_not_hold_our_experiments(tmp_path, monkeypatch):
+    """Defect (2026-12-03): rankq's grade was held by "commit gate in
+    /tmp/golden_g04_knowledge_first_build_full_65zb1qk4/repo pid 2573998" -- a golden-set sandbox
+    clone's own gate, in the box-wide register. Only gates in this repository's checkouts are
+    landings. THE WHOLE PARTITION: the sandbox gate does not hold; a gate in our linked worktree and
+    in our surgical-land extract (alternates into our store) still do. Counting every gate on the
+    box fails the first leg; counting none fails the other two."""
+    monkeypatch.delenv(rh.LANDING_ENV, raising=False)
+    home = tmp_path / "home/synthetic-enterprise/.git"
+    (home / "objects").mkdir(parents=True)
+    golden = tmp_path / "tmp/golden_g04_knowledge_first_build_full_65zb1qk4"
+    (golden / "origin.git/objects").mkdir(parents=True)
+    (golden / "repo/.git/objects/info").mkdir(parents=True)
+    (golden / "repo/.git/objects/info/alternates").write_text(str(golden / "origin.git/objects") + "\n")
+    extract = tmp_path / "var/tmp/surgical-land-ours"
+    (extract / ".git/objects/info").mkdir(parents=True)
+    (extract / ".git/objects/info/alternates").write_text(str(home / "objects") + "\n")
+    wt_git = home / "worktrees/seat"
+    wt_git.mkdir(parents=True)
+    (wt_git / "commondir").write_text("../..\n")
+    worktree = tmp_path / "var/tmp/se-seat"
+    worktree.mkdir(parents=True)
+    (worktree / ".git").write_text(f"gitdir: {wt_git}\n")
+
+    def held(label):
+        landings = tmp_path / f"landings_{abs(hash(label))}.json"
+        proc, row = _claimant(label)
+        try:
+            _register(landings, row)
+            return rh.landing_hold_reason(landings, home_store=home / "objects", fs_root=tmp_path)
+        finally:
+            _end(proc)
+
+    real_line = "commit gate in /tmp/golden_g04_knowledge_first_build_full_65zb1qk4/repo"
+    assert held(real_line) is None, "a sandbox repository's commit gate held our experiment"
+    assert "landings come before experiments" in (held("commit gate in /var/tmp/se-seat") or ""), \
+        "a gate in our own linked worktree no longer holds"
+    assert "landings come before experiments" in (held("commit gate in /var/tmp/surgical-land-ours") or ""), \
+        "a gate in our surgical-land extract no longer holds"
