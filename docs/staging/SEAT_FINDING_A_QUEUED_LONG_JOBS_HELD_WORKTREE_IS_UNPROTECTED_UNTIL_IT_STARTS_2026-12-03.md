@@ -14,6 +14,17 @@ checks would have passed. But each run would have reported a `producing_commit` 
 That fails check §6.1 of the EP1 prereg. At about 03:15Z the seat moved both trees back to `030f1838c1` and ran
 `git worktree lock` on them. No process was running in either tree.
 
+> **Correction (3 Dec, delivery seat).** "The code diff from the base was still empty, so the drivers' pin checks
+> would have passed" is wrong for rankq. The rankq tree carried a pinned patch (`refit_rankq.patch`, the s.12g rank
+> gate ported onto `030f1838c1`; pin `486c8b6f…`) as an uncommitted diff. The hand reset to `030f1838c1` discarded
+> it, and the run died on its pin check at 03:33Z (diff `e3b0c442…`, the empty hash; exit 5, nothing run). The
+> EP1 A4 tree does pin the empty diff, so it was unharmed. Repair: the patch was re-applied in the locked tree, the
+> pin re-measured at `486c8b6f…` by the driver's own `tree_patch()`, and the job relaunched as
+> `rankq-regrade-refit-fix0-repin` with the same driver, `--holds` and artefact. It is queued on memory (log
+> `/var/tmp/longjob-rankq-regrade-refit-fix0-repin-queued.log`). EP1 A4 stays queued on that artefact, and it was not
+> relaunched. The lesson for the fix below: a reset is not a neutral repair for a held tree. Its pin lives in the
+> working tree, not in HEAD.
+
 ## Why `--holds` did not protect them
 
 `seat_executor.worktree_is_live` leg 3 (`_held_by_a_live_long_job`) honours `holds` only through a `live` record in
