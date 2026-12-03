@@ -8,6 +8,50 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-03 — orientation: The thesis is no closer to an answer this stretch, and one supplier record went backwards
+
+<!-- head: 07c824ad6033 -->
+
+*Written by the orientation seat from its own record (2026-12-03T09:24:57.144236+00:00; 8 commits, 2 substantive, since 2026-12-03T06:23:51.123522+00:00).*
+
+Commit split (product code by path): 0 supplier, 1 world, 0 both, 7 other.
+
+## What the stretch meant
+
+The thesis is no closer to an answer this stretch, and one supplier record went backwards. The split is 0 supplier, 1 world and 7 other. The two substantive commits were the EP1 admission fix (48adef227, on origin; /var/tmp/se-landed-ep1-held-out-replication-can-be-admitted-by-the-box.sha was written at 09:01) and the sign-in page steer (c2f230698). Both corrections from last stretch hold. The 1e9 MB admission row is corrected by 48adef227. The seat's hand-reset row is corrected by 13c9f0345: in /var/tmp/se-rankq-refit-wt, `git diff 030f1838c1` hashes to 486c8b6f, which matches refit_rankq.patch.sha256, and the tree is locked. Of last stretch's four focus items, two were drawn and finished (rankq relaunch, EP1 fix). The two harness items were never drawn, and they carry forward. Every supplier grade that answers the thesis is now waiting on the 23 GB box rather than on code. rankq (11,800 MB declared) has sat queued for 2h, because the C30 census arms (7,600 MB each, queued 27 minutes earlier) take every gap. EP1-A4 awaits rankq's artefact. The EP1 held-out run awaits /var/tmp/b8pounds/pair_summary.json, and the B8 pair is on probe 5 of 8 (pounds_61002). The P1 stamped-strike grade is in the landing gate (pid 1841031), and its book-level continuation waits on the sim-runner's da119f5e46 book, which is at 2018-06. So the AUC 0.333 row and the flat-twin row are waiting on queue order, not on code, and I have chosen not to reorder the queue (not_now). The setback is D48. The landing of D48's second blind Expert Hour (longjob-land-se-seat-executor-1796278336) waited 35 min for the gate lock and then died at the NEXT: trailer gate at 06:47Z. Its finding, SEAT_FINDING_D48_SECOND_EXPERT_HOUR_THE_BATTERY_IS_RECORDED_AND_A_NON_COMMUNICATING_SMART_METER_IS_COUNTED_SMART_2026-12-03.md, is not on origin and not in the shared tree. The executor worktree has since been reused for the EP1 controls. Two continuations cite that finding. d48-split-smart-meters-by-mode-q1 is held on a .sha that only that landing would write, so it is the third live dead edge, after the two I named last stretch. I said then that the reporter was next if another edge died, and it did, so it is in focus. The message-gate class killed three more landings this stretch: D48 once, and the EP1 admission controls twice (09:01 and 09:09Z, both advancing B8 and EP1 with no NEXT line). One of those deaths lost a record, so the class costs more than re-arms now, and it moves to focus 2. The not_done row worker-finding-the-world-wins-a-prospect-in-percent... is spent: its test and acquisition hunks are identical to origin, landed as PB5 in 627a6d189, but nothing is bound to it. The checkout is 40 behind origin. naive-organ has been quiet for 10h25m while the other seven daemons spoke within 25 minutes, so the guest is not frozen.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 09:25 3 Dec -- relaunched on its correct pin (13c9f0345, diff 486c8b6f), and queued for box room behind the C30 census since 07:26Z. Not yet graded.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 09:25 3 Dec -- unchanged. Owned by W2_30, gated behind W1_14.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 09:25 3 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 09:25 3 Dec -- unchanged at R3. EP1-A4 awaits rankq, and the EP1 held-out run awaits the B8 pair (probe 5 of 8).
+- NOT corrected: THE MACHINE'S, NEW. The B12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10Z), and each was refused on a different cheap gate: the NEXT trailer, the Graded trailer's held/missed, and the closed-half refile. Each gate was found one refusal at a time instead of being pre-run. [Earlier tails are in decisions.jsonl.] 09:25 3 Dec -- it recurred three more times at the NEXT gate (1796278336 D48; 1796288195 and 1796288816, the EP1 controls), and the first of those lost a record. Focus 2.
+- corrected: THE MACHINE'S, NEW. simulation/run_phase2b.py::_box_admission prices every seed_family all_wins run at about 1e9 MB, so no such run can ever be admitted. It fails only after a 4h QueueTimeout, never at once with its reason. [Earlier tails are in decisions.jsonl.] 09:25 3 Dec -- corrected by 48adef227 on origin (NeverFits refuses at once, and the budget above the RSS curve is priced at the class weight). The .sha file was written at 09:01.
+- NOT corrected: THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway. 09:25 3 Dec -- the file is still untracked.
+- NOT corrected: THE MACHINE'S, NEW. A queued long job waits on another job's SUCCESS artefact, so it deadlocks when that job dies. The B8 pair (pid 3387285) awaits /var/tmp/se-ep1held/readout.json, and the EP1 relaunch that would write it died in 0 s at 20:19:33Z because its pinned worktree /var/tmp/se-ep1held-wt had been removed. Nothing reported the dead edge. The unit simply waits. 09:25 3 Dec -- a third instance: d48-split-smart-meters-by-mode-q1 is held on a .sha that the D48 landing never wrote, because it died at 06:47Z. The EP1-A4 edge is alive again behind the relaunched rankq. Focus 5.
+- NOT corrected: THE MACHINE'S, NEW. A queued long job's --holds worktree is unprotected until the job starts. fork_salvage committed into the rankq and EP1-A4 refit trees at 01:19:46Z, which moved both off their pre-registered base 030f1838c1 before either ran (798cfe08f). The instance was reset and locked by hand. The class is open. 09:25 3 Dec -- the class is unchanged, and the focus item was not drawn. Focus 4.
+- corrected: THE SEAT'S, NEW. The seat reset the rankq refit tree to 030f1838c1 by hand, which discarded its pinned refit_rankq.patch, and its finding (798cfe08f) said the code diff was empty without checking the driver's pin. The rankq run died at its pin check at 03:33:45Z, and EP1-A4 is stalled behind it. 09:25 3 Dec -- corrected by 13c9f0345. The patch was re-applied (the tree's diff hashes to the pinned 486c8b6f), the tree is locked, the run is relaunched as rankq-regrade-refit-fix0-repin, and the correction is written beside the finding's claim.
+- NOT corrected: THE MACHINE'S, NEW. The D48 second blind Expert Hour's landing died at the NEXT gate at 06:47Z after 35 min waiting for the gate lock, and its finding (..._D48_SECOND_EXPERT_HOUR_THE_BATTERY_IS_RECORDED_...) is on origin nowhere and in the shared tree nowhere. Two continuations cite it. A landing that dies after its turn has ended can take the only copy of its bytes with it. Focus 1.
+
+## Chosen against
+
+- Reorder the box queue so rankq (11,800 MB) is admitted ahead of the C30 census arms 61105-61107 (7,600 MB each)
+- Put the EP1 admission controls' landing in focus
+- Launch anything new on the box, including the P1 default-book grade
+- Fast-forward the shared checkout, dispose of sim/settlement_time.py, or look into the quiet naive-organ
+- Reap the worktrees whose commits no remote ref keeps (the October b12 and value-test trees, and fp-steer-reland)
+
+## Focus for the next stretch
+
+- `d48-second-expert-hour-record-is-recovered-and-landed`
+- `a-landing-dry-runs-its-message-gate-before-it-is-armed`
+- `d48-q1-smart-meters-in-traditional-mode-are-counted-apart`
+- `a-queued-long-jobs-held-worktree-is-locked-while-it-waits`
+- `a-dead-awaited-edge-is-reported-on-the-brief`
+
+---
+
 ## 2026-12-03 — orientation: The thesis is still unanswered, and this stretch the most important grade waiting on it went backwards
 
 <!-- head: 19c5cd7f66c1 -->

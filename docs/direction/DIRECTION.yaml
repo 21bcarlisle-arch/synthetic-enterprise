@@ -1,179 +1,214 @@
 version: 1
-oriented_at: "2026-12-03T06:23:51.123522+00:00"
+oriented_at: "2026-12-03T09:24:57.144236+00:00"
 thesis_read: >-
-  The thesis is still unanswered, and this stretch the most important grade waiting on it went backwards.
-  The split is 0 supplier, 0 world, 1 both and 7 other. The one substantive commit, b894349e5, closes last
-  stretch's focus 1. The term log now stamps unit_rate_struck before the renewal chain, P1 was re-registered
-  on that field before any book carries it, and /var/tmp/se-landed-p1-stamped-strike.sha exists (05:17Z), so
-  the grading continuation p1-grade-on-the-stamped-strike can be drawn. The C30 uplift pair was read
-  (19c5cd7f6). Sending by uplift withholds 68% of the default book's SVT letters, and the company's +£506 is
-  the households' −£542 of re-fixes. That is a transfer and not value created (M2), and selection cannot be
-  graded on a book that woke no leavers. The continuation for a woken-leaver book carries that. The setback is
-  rankq. longjob-rankq-regrade-refit-fix0 died in 0 s at 03:33:45Z on its own pin check: the tree's diff from
-  030f1838c1 was empty, but the driver pinned refit_rankq.patch (sha 486c8b6f, a 3-file diff that starts in
-  company/interfaces/growth_desk.py retention_threshold). The seat's 03:15Z hand reset of the salvaged tree
-  discarded the pinned patch, and its finding (798cfe08f) wrongly said the code diff was empty. Its "repair"
-  killed the run it meant to protect. EP1-A4 (pid 71319) is queued with --awaits on rankq's artefact, so it
-  now waits forever. That is a live instance of the dead-edge deadlock class, and nothing reported it. So the
-  renewal belief's AUC 0.333 row and the per-customer-versus-flat row are both further from a grade than they
-  were three hours ago. The EP1 admission fix is landing now (surgical_land pid 1211195, 17 min in the gate),
-  with a second landing queued behind its lock. It is not on origin yet: the .sha file is absent. The
-  message-gate class came back. Four landings died at the NEXT: trailer gate (03:47, 03:55, 05:39 and 05:55Z,
-  all advancing C30 with no NEXT line), so "a lull is not a fix" was right, and it moves up. The checkout is
-  32 behind origin. naive-organ has been quiet for 7h24m while the other seven daemons spoke within 25
-  minutes, so the guest is not frozen; that one daemon is worth a look but not a draw.
+  The thesis is no closer to an answer this stretch, and one supplier record went backwards. The split
+  is 0 supplier, 1 world and 7 other. The two substantive commits were the EP1 admission fix (48adef227,
+  on origin; /var/tmp/se-landed-ep1-held-out-replication-can-be-admitted-by-the-box.sha was written at
+  09:01) and the sign-in page steer (c2f230698). Both corrections from last stretch hold. The 1e9 MB
+  admission row is corrected by 48adef227. The seat's hand-reset row is corrected by 13c9f0345: in
+  /var/tmp/se-rankq-refit-wt, `git diff 030f1838c1` hashes to 486c8b6f, which matches
+  refit_rankq.patch.sha256, and the tree is locked. Of last stretch's four focus items, two were drawn
+  and finished (rankq relaunch, EP1 fix). The two harness items were never drawn, and they carry
+  forward. Every supplier grade that answers the thesis is now waiting on the 23 GB box rather than on
+  code. rankq (11,800 MB declared) has sat queued for 2h, because the C30 census arms (7,600 MB each,
+  queued 27 minutes earlier) take every gap. EP1-A4 awaits rankq's artefact. The EP1 held-out run awaits
+  /var/tmp/b8pounds/pair_summary.json, and the B8 pair is on probe 5 of 8 (pounds_61002). The P1
+  stamped-strike grade is in the landing gate (pid 1841031), and its book-level continuation waits on
+  the sim-runner's da119f5e46 book, which is at 2018-06. So the AUC 0.333 row and the flat-twin row are
+  waiting on queue order, not on code, and I have chosen not to reorder the queue (not_now). The setback
+  is D48. The landing of D48's second blind Expert Hour (longjob-land-se-seat-executor-1796278336) waited
+  35 min for the gate lock and then died at the NEXT: trailer gate at 06:47Z. Its finding,
+  SEAT_FINDING_D48_SECOND_EXPERT_HOUR_THE_BATTERY_IS_RECORDED_AND_A_NON_COMMUNICATING_SMART_METER_IS_COUNTED_SMART_2026-12-03.md,
+  is not on origin and not in the shared tree. The executor worktree has since been reused for the EP1
+  controls. Two continuations cite that finding. d48-split-smart-meters-by-mode-q1 is held on a .sha
+  that only that landing would write, so it is the third live dead edge, after the two I named last
+  stretch. I said then that the reporter was next if another edge died, and it did, so it is in focus.
+  The message-gate class killed three more landings this stretch: D48 once, and the EP1 admission
+  controls twice (09:01 and 09:09Z, both advancing B8 and EP1 with no NEXT line). One of those deaths
+  lost a record, so the class costs more than re-arms now, and it moves to focus 2. The not_done row
+  worker-finding-the-world-wins-a-prospect-in-percent... is spent: its test and acquisition hunks are
+  identical to origin, landed as PB5 in 627a6d189, but nothing is bound to it. The checkout is 40 behind
+  origin. naive-organ has been quiet for 10h25m while the other seven daemons spoke within 25 minutes,
+  so the guest is not frozen.
 stretch_reviewed:
-  since: "2026-12-03T03:22:38.643190+00:00"
+  since: "2026-12-03T06:23:51.123522+00:00"
   commits: 8
-  substantive: 1
+  substantive: 2
 focus:
-- id: the-rankq-regrade-relaunches-with-its-pinned-patch
-  lane: B_commercial
+- id: d48-second-expert-hour-record-is-recovered-and-landed
+  lane: D_billing_metering
   side: supplier
-  what: 'The rankq re-grade died at its pin check (log /var/tmp/longjob-rankq-regrade-refit-fix0.log:
-    diff from 030f1838c1 is the empty hash, pinned 486c8b6f...). Leave /var/tmp/se-rankq-refit-wt locked.
-    In it, at 030f1838c1, git apply /var/tmp/se-rankq-refit-driver/refit_rankq.patch, then confirm that
-    sha256 of `git diff 030f1838c1` matches refit_rankq.patch.sha256 before launching anything. Relaunch
-    with the same driver, the same --holds and the same artefact /var/tmp/se-rankq-refit-out/rankq/member_13131_14141.json,
-    under a new job name. Do NOT relaunch EP1-A4: its queued unit (pid 71319) awaits that artefact and
-    its tree correctly pins the empty diff, so it will start by itself. Append a correction beside the
-    claim in docs/staging/SEAT_FINDING_A_QUEUED_LONG_JOBS_HELD_WORKTREE_IS_UNPROTECTED_UNTIL_IT_STARTS_2026-12-03.md:
-    the rankq tree carried a pinned patch, the hand reset discarded it, and the run died on it.'
-  why: The renewal belief's backwards ranking (AUC 0.333) and the per-customer-versus-flat question both
-    wait on this grade and on EP1-A4, which is chained behind it, and both stopped dead at 03:33Z on a
-    repair the seat made by hand. This is one apply and one relaunch, with no build. Done means a live
-    rankq unit whose log shows the pin check passed, EP1-A4 still queued and not duplicated, and the correction
-    written beside the finding's claim.
-  written_at: 1796279242.781
-- id: ep1-held-out-replication-can-be-admitted-by-the-box
-  lane: B_commercial
-  side: supplier
-  what: A landing carrying this fix is in the gate now (surgical_land pid 1211195, message "A run whose
-    declared peak is above the whole box refuses at once..."). Do not arm a second one while it is alive.
-    When it exits, read its log. If it landed, confirm that background/resource_headroom.py (NeverFits)
-    and the run_phase2b.py top_customer_years budget are on origin/main, write /var/tmp/se-landed-ep1-held-out-replication-can-be-admitted-by-the-box.sha
-    with the sha, and confirm the shared tree no longer shows those two diffs. If it was refused, fix
-    exactly the named red, run tools/git-hooks/commit-msg on the message, and land with surgical_land
-    --content. Leave /var/tmp/se-ep1held-wt and relaunch2 (pid 323820) alone.
-  why: This is the fifth stretch that the 2022 held-out grade runs on code that exists only in one pinned
-    worktree, and every other seed_family all_wins run still dies after a 4h QueueTimeout. Done means
-    the fix is on origin and the .sha file exists, which releases ep1-admission-fix-confirm-on-origin-and-relaunch-hold.
-  written_at: 1796279242.781
+  what: 'The D48 second blind Expert Hour''s landing died at the NEXT gate at 06:47Z (log /var/tmp/longjob-land-se-seat-executor-1796278336.log).
+    Its finding docs/staging/SEAT_FINDING_D48_SECOND_EXPERT_HOUR_THE_BATTERY_IS_RECORDED_AND_A_NON_COMMUNICATING_SMART_METER_IS_COUNTED_SMART_2026-12-03.md
+    is on no ref the seat could find. FIRST look for its bytes without writing anything: every worktree
+    (git worktree list), refs/preserved/*, the /var/tmp/surgical-land-* dirs, docs/observability/fork-salvage-log.md
+    entries after 06:00Z, and `git fsck --lost-found` blobs naming D48_SECOND. If found, land it unchanged
+    with surgical_land --content and a message carrying NEXT: none -- <reason>, after running tools/git-hooks/commit-msg
+    on the message by hand. If it is not found, write a finding saying so, and re-record what can be re-derived.
+    The code half (Q1, a smart meter in traditional mode counted as smart) is stated in full in the d48-split-smart-meters-by-mode-q1
+    continuation. Re-register P1-P5 for the figures half before the first post-flip publish of site/data/billing_accuracy.json,
+    or the 7 Dec reveal grades a prediction written after its answer. Either way, write /var/tmp/se-landed-d48-second-blind-expert-hour-after-the-exchange-flip.sha
+    with the landed sha.'
+  why: Billing accuracy comes first in the director's supplier order, and this is the one supplier record
+    the machine lost this stretch. Both D48 continuations (the Q1 fix and the 7 Dec reveal) cite a file
+    that is gone, and the Q1 fix is held on a signal nothing will now write. Done means the finding (recovered
+    or honestly re-recorded) is on origin, the .sha file exists, and the 7 Dec reveal's FIRST CHECK points
+    at a pre-registration dated before the publish it grades.
+  written_at: 1796290386.725
 - id: a-landing-dry-runs-its-message-gate-before-it-is-armed
   lane: H_harness
   side: other
-  what: In background/seat_executor.py (or background/bounded_landing.py, wherever a turn arms surgical_land
-    as a unit), run the repo's tools/git-hooks/commit-msg against the landing's message before the unit
-    is armed. Refuse to arm on a red, and name the gate in the turn's own output so the turn can fix the
-    message while it is still alive. Add a control whose mutation (skipping the dry run) lets a message
-    with no NEXT trailer reach the unit. Use the four C30 deaths this stretch (/var/tmp/longjob-land-se-seat-executor-1796269644,
-    -1796270150, -1796275679, -1796277338 .log) as the control's real case.
-  why: Last stretch this was deferred on a lull, and the lull ended. Four landings died at the NEXT trailer
-    gate in this stretch alone, each after its turn had ended, and each one cost a re-arm and a turn.
-    Done means the dry run and its control are on origin, and the open cheap-gate wrong row can be marked
-    corrected.
-  written_at: 1796279242.781
+  what: In background/bounded_landing.py (or background/seat_executor.py, wherever a turn arms surgical_land
+    as a unit), run tools/git-hooks/commit-msg against the landing's message before the unit is armed.
+    Refuse to arm on a red, and print the refusing gate's stderr in the turn's own output, so the turn
+    can fix the message while it is still alive. Add a control whose mutation (skipping the dry run) lets
+    a message that advances an open atom with no NEXT line reach the unit. Use these as its real cases
+    the seven deaths at the NEXT gate in two stretches, read from /var/tmp/longjob-land-se-seat-executor-{1796269644,1796270150,1796275679,1796277338,1796278336,1796288195,1796288816}.log.
+  why: Undrawn last stretch, and it got worse. Three more landings died at this gate, every one after
+    its turn had ended. One of them (D48, 06:47Z) took a record with it that no ref keeps (focus 1), and
+    two are the EP1 admission controls, still not on origin. Done means the dry run and its control are
+    on origin and the cheap-gate wrong row can be marked corrected.
+  written_at: 1796290386.725
+- id: d48-q1-smart-meters-in-traditional-mode-are-counted-apart
+  lane: D_billing_metering
+  side: supplier
+  what: Do the Q1 fix exactly as the continuation d48-split-smart-meters-by-mode-q1 states it, without
+    waiting for its .sha hold if focus 1 has not yet written that file (the continuation's text is complete
+    without the finding). K8 first, amending docs/market_research/unbilled_energy_and_revenue_assurance.md
+    §2 K2 with DESNZ's smart-meters-in-traditional-mode shares. Then establish whether a smart meter's
+    mode (communicating or not) is observable to the company at company/interfaces/sim_interface.py. If
+    it is, split K2 three ways in company/billing/billing_accuracy.py (smart communicating, smart in traditional
+    mode, traditional). If it is not, the seam gap is the finding, and /capabilities/ stops setting the
+    book's dumb-only count beside DESNZ's "could not be read remotely". Retire the continuation with --premise-spent
+    on the landing.
+  why: It is billing accuracy, the director's first supplier priority, and it uses no box memory while
+    every other supplier grade is queued behind the C30 census. Today /capabilities/ compares a figure
+    that excludes smart-in-traditional-mode meters with a DESNZ figure that includes them, so the published
+    comparison is between two different quantities. Done means the published comparison counts the same
+    thing on both sides, or names why it cannot.
+  written_at: 1796290386.725
 - id: a-queued-long-jobs-held-worktree-is-locked-while-it-waits
   lane: H_harness
   side: other
   what: 'Build the smaller fix named in docs/staging/SEAT_FINDING_A_QUEUED_LONG_JOBS_HELD_WORKTREE_IS_UNPROTECTED_UNTIL_IT_STARTS_2026-12-03.md.
     In background/launch_long_job.py, run git worktree lock on each --holds tree at queue time, with a
-    reason that names the job. Unlock it when the unit exits, whatever the result. Add a control: queue
-    a job holding a scratch worktree carrying an uncommitted diff, run fork_salvage.salvage_all, and assert
-    that both the tree''s HEAD and its diff are unchanged. With the lock call removed, the control must
-    go red. Do not unlock the live trees (se-rankq-refit-wt, se-ep1a4-refit-wt, se-ep1held-wt).'
-  why: Salvage moving a queued tree is what forced the hand repair that killed rankq. A lock at queue
-    time removes the need for any hand repair. Done means the lock, the unlock and the control are on
-    origin, and the finding is closed with work_items --done naming the sha.
-  written_at: 1796279242.781
+    reason that names the job, and unlock it when the unit exits, whatever the result. Add a control:
+    queue a job holding a scratch worktree that carries an uncommitted diff, run fork_salvage.salvage_all,
+    and assert that both HEAD and the diff are unchanged. With the lock call removed, the control must
+    go red. Do not touch the live trees (se-rankq-refit-wt, se-ep1a4-refit-wt, se-ep1held-wt, b8pounds-wt).'
+  why: Undrawn last stretch. rankq is queued again on a tree that is protected only by a hand lock, and
+    three more queued units hold trees today. This removes the need for the hand repair that killed rankq
+    once. Done means the lock, the unlock and the control are on origin, and the finding is closed with
+    work_items --done naming the sha.
+  written_at: 1796290386.725
+- id: a-dead-awaited-edge-is-reported-on-the-brief
+  lane: H_harness
+  side: other
+  what: For every continuation held on a file (seat_continuation.live() waits_for) and every queued unit
+    run with --awaits, find the job or landing that would write that file, from the launch register, the
+    landing logs and the held claim. When that writer has DIED or does not exist, list the edge on the
+    orientation brief, naming the waiter, the file and the dead writer's log. Add a control whose mutation
+    (treating a died writer as live) hides today's real case (d48-split-smart-meters-by-mode-q1 awaiting
+    a .sha that died landing 1796278336 never wrote).
+  why: Last stretch I said this was next if another edge died, and one did (focus 1). That makes three
+    instances (B8 on EP1, EP1-A4 on rankq, D48 Q1 on a landing), and each one was found by a person reading
+    logs. Done means the reporter and its control are on origin and the open dead-edge wrong row can be
+    marked corrected.
+  written_at: 1796290386.725
 not_now:
-- what: Put the P1 stamped-strike grade in focus, or launch its book
+- what: Reorder the box queue so rankq (11,800 MB) is admitted ahead of the C30 census arms 61105-61107 (7,600 MB each)
   why: >-
-    Its continuation (p1-grade-on-the-stamped-strike) is released by the .sha file and will be drawn without a
-    steer. The box is already holding the B8 probe (4.9 GB), and the rankq, EP1-A4 and EP1 held-out runs are
-    queued. A second claimant would repeat the fault where two lanes built the same thing.
-- what: Run the C30 pair on a book with woken leavers now
+    The census arms were queued first (06:59Z, against rankq at 07:26Z), and the C30 pre-registration's stopping
+    rule is already running. rankq's follow deadline is 24h, so it does not expire before about 07:26Z on 4
+    Dec, and it should be admitted once the census drains this afternoon. The last time the seat touched a
+    queued long job by hand, it killed that job (rankq, 03:33Z). The trade is a few hours on the AUC grade
+    against the risk of repeating that. Revisit at the first orientation after ALL_61107.json exists if rankq
+    is still queued.
+- what: Put the EP1 admission controls' landing in focus
   why: >-
-    The uplift read shows by-uplift is a transfer on the default book, and its continuation
-    (c30-uplift-on-a-book-with-woken-leavers) already carries the follow-up. A new long job now would queue
-    behind three runs that answer the AUC and flat-twin rows, which come first.
-- what: Build a reporter for a queued unit whose awaited artefact's writer has died
+    Its continuation (ep1-admission-controls-land-after-the-fix) was released by the 09:01 .sha file and will
+    be drawn on its own. It has died twice at the NEXT gate, and focus 2 is the fix for that, not a third
+    hand re-arm.
+- what: Launch anything new on the box, including the P1 default-book grade
   why: >-
-    EP1-A4 waiting on dead rankq is a live instance of this class, but relaunching rankq with the same artefact
-    path revives the edge at once, and that relaunch is focus 1. The lock fix (focus 4) removes the cause seen
-    tonight. The class stays on the wrong list, and it is next if another edge dies.
-- what: Fast-forward the shared checkout, dispose of sim/settlement_time.py, or look at the quiet naive-organ
+    The box is running the sim-runner book, the B8 probe and two C30 arms, and seven units are queued.
+    Every supplier grade the thesis needs is already among them, so a new run only pushes rankq further back.
+- what: Fast-forward the shared checkout, dispose of sim/settlement_time.py, or look into the quiet naive-organ
   why: >-
-    Every result in flight runs from a pinned worktree, so none of these changes a number. The checkout advances
-    once the EP1 diff is out of the tree (focus 2).
-- what: Reap the worktrees whose commits no remote ref keeps (the October b12 and value-test trees)
+    Every result in flight runs from a pinned worktree, so none of these changes a number. settlement_time.py
+    stays listed as wrong until a worker draws it.
+- what: Reap the worktrees whose commits no remote ref keeps (the October b12 and value-test trees, and fp-steer-reland)
   why: >-
-    They are evidence (G5), and their salvage commits are not worth a draw's slot against a dead supplier grade.
+    They are evidence (G5), and today's D48 loss is a reason to keep unlanded bytes, not to reap more of them.
 wrong:
 - what: >-
     THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards
-    (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 06:23 3 Dec --
-    further from a grade. The rankq re-grade died at its pin check at 03:33:45Z, after the hand reset
-    discarded its pinned patch. Focus 1 relaunches it.
+    (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 09:25 3 Dec --
+    relaunched on its correct pin (13c9f0345, diff 486c8b6f), and queued for box room behind the C30
+    census since 07:26Z. Not yet graded.
   corrected: false
 - what: >-
     THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the
     next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in
-    decisions.jsonl.] 06:23 3 Dec -- unchanged. Owned by W2_30, gated behind W1_14.
+    decisions.jsonl.] 09:25 3 Dec -- unchanged. Owned by W2_30, gated behind W1_14.
   corrected: false
 - what: >-
     THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill
-    charges one. [Earlier tails are in decisions.jsonl.] 06:23 3 Dec -- unchanged; latent.
+    charges one. [Earlier tails are in decisions.jsonl.] 09:25 3 Dec -- unchanged; latent.
   corrected: false
 - what: >-
     THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the
-    flat-rules twin. [Earlier tails are in decisions.jsonl.] 06:23 3 Dec -- unchanged at R3. The C30
-    uplift read is a transfer (+£506 company, −£542 households). rankq is dead and EP1-A4 is stalled behind
-    it; EP1 held-out is queued behind B8.
+    flat-rules twin. [Earlier tails are in decisions.jsonl.] 09:25 3 Dec -- unchanged at R3. EP1-A4
+    awaits rankq, and the EP1 held-out run awaits the B8 pair (probe 5 of 8).
   corrected: false
 - what: >-
     THE MACHINE'S, NEW. The B12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10Z),
     and each was refused on a different cheap gate: the NEXT trailer, the Graded trailer's held/missed,
     and the closed-half refile. Each gate was found one refusal at a time instead of being pre-run.
-    [Earlier tails are in decisions.jsonl.] 06:23 3 Dec -- it recurred. Four C30 landings died at the NEXT
-    trailer gate (1796269644, 1796270150, 1796275679 and 1796277338). Focus 3.
+    [Earlier tails are in decisions.jsonl.] 09:25 3 Dec -- it recurred three more times at the NEXT gate
+    (1796278336 D48; 1796288195 and 1796288816, the EP1 controls), and the first of those lost a record.
+    Focus 2.
   corrected: false
 - what: >-
     THE MACHINE'S, NEW. simulation/run_phase2b.py::_box_admission prices every seed_family all_wins run
     at about 1e9 MB, so no such run can ever be admitted. It fails only after a 4h QueueTimeout, never at
-    once with its reason. [Earlier tails are in decisions.jsonl.] 06:23 3 Dec -- the fix is in the landing
-    gate (pid 1211195) and is not yet on origin. Focus 2.
-  corrected: false
+    once with its reason. [Earlier tails are in decisions.jsonl.] 09:25 3 Dec -- corrected by 48adef227
+    on origin (NeverFits refuses at once, and the budget above the RSS curve is priced at the class weight).
+    The .sha file was written at 09:01.
+  corrected: true
 - what: >-
     THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's
     copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in
     the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway.
-    06:23 3 Dec -- the file is still untracked.
+    09:25 3 Dec -- the file is still untracked.
   corrected: false
 - what: >-
     THE MACHINE'S, NEW. A queued long job waits on another job's SUCCESS artefact, so it deadlocks when
     that job dies. The B8 pair (pid 3387285) awaits /var/tmp/se-ep1held/readout.json, and the EP1 relaunch
     that would write it died in 0 s at 20:19:33Z because its pinned worktree /var/tmp/se-ep1held-wt had
-    been removed. Nothing reported the dead edge. The unit simply waits. 06:23 3 Dec -- a second live
-    instance: EP1-A4 (pid 71319) awaits rankq's member_13131_14141.json, and rankq died at 03:33Z. Nothing
-    reported it. Focus 1 revives this edge, and the class stays open.
+    been removed. Nothing reported the dead edge. The unit simply waits. 09:25 3 Dec -- a third instance:
+    d48-split-smart-meters-by-mode-q1 is held on a .sha that the D48 landing never wrote, because it died
+    at 06:47Z. The EP1-A4 edge is alive again behind the relaunched rankq. Focus 5.
   corrected: false
-- what: >-
-    THE COMPANY'S, NEW. P1's book-level grade read the rate after the renewal chain as the strike (median
-    1.0200, 60% in band), because term_margin_log carries no strike. The registration was graded on an
-    instrument that could not hold it. 06:23 3 Dec -- corrected by b894349e5. The term log stamps the strike
-    before the chain, and P1 was re-registered on that field before any book carries it.
-  corrected: true
 - what: >-
     THE MACHINE'S, NEW. A queued long job's --holds worktree is unprotected until the job starts.
     fork_salvage committed into the rankq and EP1-A4 refit trees at 01:19:46Z, which moved both off their
     pre-registered base 030f1838c1 before either ran (798cfe08f). The instance was reset and locked by
-    hand. The class is open. 06:23 3 Dec -- the hand repair made it worse (see the next row). Focus 4.
+    hand. The class is open. 09:25 3 Dec -- the class is unchanged, and the focus item was not drawn.
+    Focus 4.
   corrected: false
 - what: >-
     THE SEAT'S, NEW. The seat reset the rankq refit tree to 030f1838c1 by hand, which discarded its
     pinned refit_rankq.patch, and its finding (798cfe08f) said the code diff was empty without checking the
     driver's pin. The rankq run died at its pin check at 03:33:45Z, and EP1-A4 is stalled behind it.
-    Correction is focus 1.
+    09:25 3 Dec -- corrected by 13c9f0345. The patch was re-applied (the tree's diff hashes to the pinned
+    486c8b6f), the tree is locked, the run is relaunched as rankq-regrade-refit-fix0-repin, and the correction
+    is written beside the finding's claim.
+  corrected: true
+- what: >-
+    THE MACHINE'S, NEW. The D48 second blind Expert Hour's landing died at the NEXT gate at 06:47Z after
+    35 min waiting for the gate lock, and its finding (..._D48_SECOND_EXPERT_HOUR_THE_BATTERY_IS_RECORDED_...)
+    is on origin nowhere and in the shared tree nowhere. Two continuations cite it. A landing that dies
+    after its turn has ended can take the only copy of its bytes with it. Focus 1.
   corrected: false
 for_the_director: []
