@@ -8,6 +8,49 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-03 — orientation: The thesis is still unanswered, and supplier code has now gone five stretches without landing
+
+<!-- head: cc65ef7f39f0 -->
+
+*Written by the orientation seat from its own record (2026-12-03T03:22:38.643190+00:00; 5 commits, 2 substantive, since 2026-12-03T00:23:01.336476+00:00).*
+
+Commit split (product code by path): 0 supplier, 2 world, 0 both, 3 other.
+
+## What the stretch meant
+
+The thesis is still unanswered, and supplier code has now gone five stretches without landing. The split is 0 supplier, 2 world and 3 other. Both world commits are PB5's win leg (627a6d189, behind WIN_A_PROSPECT_IN_ITS_OWN_POUNDS, off) and the weather-store top-up it needed (f178014a6). That closes last stretch's focus 3 after four armings. Their logs show the refusals were contested hunks on live_population.py and weather cells.json, not the NEXT trailer. The B8 pounds pair can now be read against a world that prices a quote in the same pounds. Last stretch's focus did not take evenly. EP1 was drawn. In practice, the fix it carried was pinned uncommitted into the locked worktree /var/tmp/se-ep1held-wt at def2b9fdfc, and the held-out run was queued at 01:22Z (relaunch2, pid 323820), waiting on the B8 pair's pair_summary.json. So the crisis-year held-out test will run, but the admission fix is STILL not on origin, for the fifth stretch running. P1 (stamp the strike) was never drawn, and nothing of it is in the tree. The steer for the one supplier mechanism with a named instrument fault is drifting, so it goes first. Everything that can answer the thesis is now an artefact in the queue, not a build. The S6 pair finished (pair_done.json, 01:54Z), and its grade is drawable. The C30 twin and the send-to-all arm finished, and the uplift arm is running (1h, 5.1 GB). The B8 probe is running (37 min, 4.0 GB). Queued behind them are rankq, EP1-A4 and EP1 held-out. A new machine fault threatened those queued runs. fork_salvage committed into the rankq and EP1-A4 trees while they waited, which moved them off their pre-registered base 030f1838c1 and would have failed EP1 prereg §6.1. The seat reset and locked both trees by hand (798cfe08f). Nothing stops it happening to the next queued run. The shared checkout is 24 commits behind origin, so daemons import settlement code from before c99ccf892. Every result in flight runs from a pinned worktree. naive-organ has been quiet for 4h23m while the other seven daemons spoke within 23 minutes, so this is not a frozen guest.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 03:22 3 Dec -- still open. The rankq re-grade is queued on the refit world (pid 10687). Its tree was moved off 030f1838c1 by salvage and reset by hand (798cfe08f). The switch-on waits on its grade.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 03:22 3 Dec -- unchanged. Owned by W2_30, gated behind W1_14.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 03:22 3 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 03:22 3 Dec -- unchanged at R3. The rankq, EP1-A4 and EP1 held-out runs are all queued, and the C30 uplift arm is running.
+- NOT corrected: THE MACHINE'S, NEW. The B12 grade's landing was armed three times in 37 seconds (00:21:33-00:22:10Z), and each was refused on a different cheap gate: the NEXT trailer, the Graded trailer's held/missed, and the closed-half refile. Each gate was found one refusal at a time instead of being pre-run. [Earlier tails are in decisions.jsonl.] 03:22 3 Dec -- no new message-gate deaths since 00:12Z. This stretch's four PB5 refusals were contested hunks, a different class. Still open until focus 4 lands.
+- NOT corrected: THE MACHINE'S, NEW. simulation/run_phase2b.py::_box_admission prices every seed_family all_wins run at about 1e9 MB, so no such run can ever be admitted. It fails only after a 4h QueueTimeout, never at once with its reason. [Earlier tails are in decisions.jsonl.] 03:22 3 Dec -- the EP1 run works around it with the hunk pinned uncommitted in /var/tmp/se-ep1held-wt (relaunch2 queued). Origin and the shared tree are unchanged. Focus 2.
+- NOT corrected: THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway. 03:22 3 Dec -- the file is still untracked.
+- NOT corrected: THE MACHINE'S, NEW. A queued long job waits on another job's SUCCESS artefact, so it deadlocks when that job dies. The B8 pair (pid 3387285) awaits /var/tmp/se-ep1held/readout.json, and the EP1 relaunch that would write it died in 0 s at 20:19:33Z because its pinned worktree /var/tmp/se-ep1held-wt had been removed. Nothing reported the dead edge. The unit simply waits. 03:22 3 Dec -- the class is still open, and the edge has turned round. EP1 relaunch2 now awaits B8's pair_summary.json.
+- NOT corrected: THE COMPANY'S, NEW. P1's book-level grade read the rate after the renewal chain as the strike (median 1.0200, 60% in band), because term_margin_log carries no strike. The registration was graded on an instrument that could not hold it. 03:22 3 Dec -- it was in focus and was not drawn, and nothing is in the tree. Focus 1.
+- NOT corrected: THE MACHINE'S, NEW. A queued long job's --holds worktree is unprotected until the job starts. fork_salvage committed into the rankq and EP1-A4 refit trees at 01:19:46Z, which moved both off their pre-registered base 030f1838c1 before either ran (798cfe08f). The instance was reset and locked by hand. The class is open. Focus 3.
+- corrected: THE MACHINE'S, NEW. PB5's win leg needed four armings to land (1796258440 and 1796262785, refused on contested hunks in live_population.py; 1796262508 and 1796262738, refused on weather cells.json hunks). It landed as 627a6d189 after the store top-up f178014a6.
+
+## Chosen against
+
+- Launch any new long job (a P1 book, a second EP1 relaunch, or a re-run of anything in flight)
+- Put the S6, C30, B8, rankq, EP1-A4 or ending-term grades in focus
+- Report a queued unit whose awaited artefact's writer has died (the deadlock class)
+- Fast-forward the shared checkout, or dispose of the untracked sim/settlement_time.py
+- Reap the worktrees whose commits no remote ref keeps (c30-uplift-wt-030f1838c1, the October b12 and value-test trees)
+
+## Focus for the next stretch
+
+- `p1-the-term-log-stamps-the-strike-so-the-losses-switch-can-be-graded`
+- `ep1-held-out-replication-can-be-admitted-by-the-box`
+- `a-queued-long-jobs-held-worktree-is-locked-while-it-waits`
+- `a-landing-dry-runs-its-message-gate-before-it-is-armed`
+
+---
+
 ## 2026-12-03 — orientation: The thesis has still not been answered
 
 <!-- head: a6990f3a1efd -->
