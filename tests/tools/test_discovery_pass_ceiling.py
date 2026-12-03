@@ -314,6 +314,16 @@ def test_MUTATION_an_uncomputable_ceiling_closes_the_tier_rather_than_reopening_
 IDLE_DISCOVERY_DRAW_ENTRY_POINTS = ("single", "concurrent")
 
 
+@pytest.fixture
+def old_ladder(monkeypatch):
+    """The map cut-over (`docs/work/cutover.yaml`, maturity_map on since 1 Dec) retires the
+    concurrent draw to `[]`, so on the live tree rung 1 reads 'offers nothing' and every rung
+    below it is vacuous. The wiring under test only runs again if the cut-over is reversed to
+    shadow, so it is asserted with the old ladder stood up, which is exactly that state."""
+    from background import supervisor
+    monkeypatch.setattr(supervisor, "_the_map_is_in_the_store", lambda: False)
+
+
 def _offered_ids(entry: str) -> set:
     """Ids this idle-discovery entry point will hand out, as a set.
 
@@ -339,7 +349,7 @@ def _offered_ids(entry: str) -> set:
 
 
 @pytest.mark.parametrize("entry", IDLE_DISCOVERY_DRAW_ENTRY_POINTS)
-def test_every_idle_discovery_entry_point_honours_the_pass_ceiling(entry, monkeypatch):
+def test_every_idle_discovery_entry_point_honours_the_pass_ceiling(entry, monkeypatch, old_ladder):
     """Saturating an atom must remove it from THIS draw, whichever draw it is."""
     monkeypatch.setattr(ceiling, "saturated_ids", lambda *a, **k: set())
     offered = _offered_ids(entry)
@@ -356,7 +366,7 @@ def test_every_idle_discovery_entry_point_honours_the_pass_ceiling(entry, monkey
 
 @pytest.mark.parametrize("entry", IDLE_DISCOVERY_DRAW_ENTRY_POINTS)
 def test_MUTATION_every_entry_point_is_empty_when_every_offered_atom_is_saturated(
-        entry, monkeypatch):
+        entry, monkeypatch, old_ladder):
     """The property the ruling actually asked for -- the system cannot run indefinitely --
     asserted on the production path and not only on its sibling.
 
@@ -375,7 +385,7 @@ def test_MUTATION_every_entry_point_is_empty_when_every_offered_atom_is_saturate
 
 
 @pytest.mark.parametrize("entry", IDLE_DISCOVERY_DRAW_ENTRY_POINTS)
-def test_MUTATION_an_uncomputable_ceiling_closes_every_entry_point(entry, monkeypatch):
+def test_MUTATION_an_uncomputable_ceiling_closes_every_entry_point(entry, monkeypatch, old_ladder):
     """Fail-closed in the same direction on both. An entry point that reopened an unbounded
     lane on an unreadable ledger would be the ruling defeated by an exception handler."""
     def boom(*a, **k):
