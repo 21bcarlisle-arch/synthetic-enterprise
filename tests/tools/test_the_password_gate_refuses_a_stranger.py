@@ -121,8 +121,9 @@ def test_the_stranger_meets_the_summary_and_only_the_galaxy_is_open(tmp_path):
     assert 'name="next" value="/proof/?x=1"' in body
     assert 'src="/code/galaxy.png"' in body and 'alt="A network map' in body
     assert "<script" not in body
-    # The thesis is an open question on a public page, never a proven one.
-    assert "still open" in body and "proven" not in body.lower()
+    # Director, 3 Dec: the page shows the idea and the execution, never a result. Keyed to the
+    # property, not the copy: no claim the thesis is proven, and no money figure at all.
+    assert "proven" not in body.lower() and "£" not in body and "&pound;" not in body
     assert 'role="alert"' in wrong["body"] and "not right" in wrong["body"]
 
 
@@ -158,3 +159,19 @@ def test_the_snapshot_is_the_top_level_only():
             assert band in svg, band
         for inner in ("THE GOVERNANCE", "NOW —", "EVOLVES INTO", "Mission", "<a ", "three currencies"):
             assert inner not in svg, inner
+
+
+def test_every_built_chip_is_a_capability_the_capabilities_page_marks_live(tmp_path):
+    # Director, 3 Dec: "Show only functions the Capabilities page marks Live." Defect: a chip
+    # naming a function that is Building or Planned, or one that has fallen back from Live since
+    # the list was written, standing on a public page as built. The first assert is the partition
+    # control: a section that renders no chips passes every subset check.
+    import re
+    body = _drive(tmp_path, [{"path": "/", "env": ENV}])[0]["body"]
+    section = body.split('aria-label="What has been built"', 1)[1].split("</section>", 1)[0]
+    chips = [c.replace("&#39;", "'") for c in re.findall(r"<li>(.*?)</li>", section)]
+    assert len(chips) >= 10
+    door = json.loads((ROOT / "site/data/capabilities_door.json").read_text())
+    live = {e["name"] for side in ("world", "supplier") for e in door[side]["entries"]
+            if e["status"] == "Live"}
+    assert set(chips) <= live, sorted(set(chips) - live)

@@ -104,8 +104,9 @@ function page(status, message) {
   });
 }
 
-// The public sign-in page: the director's steer of 1 Dec, adapted from the advisor's v0.1 design.
-// Every line is a public claim under Poesys's name. The thesis stays an open question. The figures
+// The public sign-in page: the director's steers of 1 and 3 Dec (v0.3 design) and his 2 Dec diagram ruling.
+// Every line is a public claim under Poesys's name: no results claim about the thesis, and no money figure.
+// The "Built from nothing" chips are the Capabilities page's own Live names (site/data/capabilities_door.json). The figures
 // are fixed, rounded DOWN from origin; each one's source command is in functions/SIGN_IN_FIGURES.md.
 // The colours are site/brand/tokens.css's values, copied in because that file sits behind the gate.
 function signIn(message, back) {
@@ -164,11 +165,28 @@ form .note{font-size:12px;color:var(--grey-15)}
 .galaxy .pic{flex:2 1 560px}
 .galaxy img{width:100%;height:auto;display:block}
 .honest{padding-top:88px;padding-bottom:88px;display:flex;flex-direction:column;gap:40px}
-.honest .h{display:flex;flex-direction:column;gap:16px}
+.honest .h,.loop .h{display:flex;flex-direction:column;gap:16px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
 .cards div{border-top:3px solid var(--black);padding-top:18px;display:flex;flex-direction:column;gap:8px}
 .cards b{font-size:18px}
 .cards p{font-size:15px;line-height:1.5}
+.built{padding-top:88px;display:flex;flex-direction:column;gap:32px}
+.built .h{display:flex;flex-direction:column;gap:16px}
+.built h2{max-width:900px}
+.halves{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px}
+.halves .t{font-size:15px;font-weight:700;border-bottom:2px solid var(--black);padding-bottom:8px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{padding:8px 12px;background:var(--grey-05);font-size:14px}
+.loop{padding-bottom:88px;display:flex;flex-direction:column;gap:32px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.steps li{border:2px solid var(--black);padding:20px;display:flex;flex-direction:column;gap:8px}
+.steps .n{font-size:13px;font-weight:700;color:var(--blue-bright)}
+.steps b{font-size:17px}
+.steps p{font-size:14px;line-height:1.5}
+.data{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.data div{background:var(--grey-05);padding:24px;display:flex;flex-direction:column;gap:8px}
+.data b{font-size:18px}
+.data p{font-size:15px;line-height:1.55}
 .stands{padding-top:72px;padding-bottom:72px;gap:40px}
 .stands .h{flex:1 1 380px;display:flex;flex-direction:column;gap:14px}
 .stands h2{font-size:32px;line-height:1.15;letter-spacing:-.5px}
@@ -182,7 +200,8 @@ h2{font-size:28px}
 .hero,.galaxy,.stands{flex-basis:auto}
 .hero .lead,form,.galaxy .words,.galaxy .pic,.stands .h,.stands p{flex-basis:100%}
 .head,.honest,.galaxy{padding-top:56px}
-.model,.honest,.galaxy{padding-bottom:56px}
+.model,.honest,.galaxy,.loop{padding-bottom:56px}
+.built{padding-top:56px}
 }
 </style></head>
 <body>
@@ -220,6 +239,38 @@ ${message ? `<div class="alert" role="alert">${escapeHtml(message)}</div>` : ""}
 </div>
 </section>
 
+<section class="wrap built" aria-label="What has been built">
+<div class="h">
+<div class="eyebrow">Built from nothing in six months</div>
+<h2>A whole energy market and a whole supplier, from the first line of code in June 2026</h2>
+</div>
+<div class="halves">
+<div><div class="t">The world</div>
+<ul class="chips">
+<li>Weather that behaves like weather</li>
+<li>Prices formed from weather and the generation stack</li>
+<li>Ten years of real settlement data, revealed in order</li>
+<li>Buildings with real thermal behaviour</li>
+<li>Households with hidden lives</li>
+<li>Business customers that fail like businesses</li>
+<li>The industry&#39;s own settlement timetable</li>
+<li>Direct debit on the Bacs rails</li>
+</ul></div>
+<div><div class="t">The supplier</div>
+<ul class="chips">
+<li>Bills that add up</li>
+<li>Estimated bills, and the correction when the read arrives</li>
+<li>Money matched to the right account</li>
+<li>Telling can&#39;t-pay from won&#39;t-pay</li>
+<li>Noticing a customer who has stopped heating their home</li>
+<li>Weather-normalised demand</li>
+<li>A real set of books</li>
+<li>Hedging, and the margin it explains</li>
+<li>Its own regulatory obligations, tracked</li>
+</ul></div>
+</div>
+</section>
+
 <section class="wrap head">
 <div class="eyebrow">How it works</div>
 <h2>Two halves, and a wall between them</h2>
@@ -230,6 +281,24 @@ ${message ? `<div class="alert" role="alert">${escapeHtml(message)}</div>` : ""}
 <div class="scored">
 <div class="t">Every decision is scored on what it does for the household and for the supplier</div>
 <ul class="needs"><li>Money</li><li>Cash flow</li><li>Time</li><li>Carbon</li><li>Peace of mind</li></ul>
+</div>
+</section>
+
+<section class="wrap loop" aria-label="The knowledge loop">
+<div class="h">
+<div class="eyebrow">The knowledge loop</div>
+<h2>It learns the industry the way an expert does, then makes the world push back</h2>
+</div>
+<ol class="steps">
+<li><span class="n">1</span><b>Research</b><p>Regulation, published data, academic work and what customers actually say about their supplier.</p></li>
+<li><span class="n">2</span><b>Knowledge</b><p>Written up with sources, mechanisms and the gaps nobody has filled, before any code is built.</p></li>
+<li><span class="n">3</span><b>The world reacts</b><p>Households in the world feel the pain points real customers report, and respond to them.</p></li>
+<li><span class="n">4</span><b>The supplier tests</b><p>It tries ways to do better for its customers, each with a prediction written down first.</p></li>
+<li><span class="n">5</span><b>Insight</b><p>What it learns is published with a trust grade, and feeds the next round of research. Then the loop turns again, deeper.</p></li>
+</ol>
+<div class="data">
+<div><b>Every fact has a place and a grade</b><p>One light taxonomy tags every page of the knowledge base on five facets: its subject, whether it is outside knowledge or the project&#39;s own insight, whether it belongs to the world or the supplier, how far it can be trusted, and what it is used for.</p></div>
+<div><b>No new number without a source</b><p>A rate, price or threshold added to the supplier&#39;s code must declare where it came from, and an automated check refuses one that cannot. The older ones without a source are counted as a debt that is only allowed to shrink. A figure nobody can source is marked unknown rather than guessed.</p></div>
 </div>
 </section>
 
@@ -264,10 +333,10 @@ ${message ? `<div class="alert" role="alert">${escapeHtml(message)}</div>` : ""}
 <section class="sunken">
 <div class="wrap row stands">
 <div class="h">
-<div class="eyebrow">Where it stands</div>
-<h2>The question is still open, and that is the point</h2>
+<div class="eyebrow">Why it matters</div>
+<h2>A test most retail strategies never face</h2>
 </div>
-<p>The world is now realistic enough to answer back. Early tests show that much of what looks like value in energy retail is money moving between customer and supplier, not value being created. The open question is whether deciding customer by customer can find the households where a different offer genuinely leaves both sides better off. Each published run says what it can and cannot conclude yet.</p>
+<p>Most supplier strategies are judged on profit, which cannot tell value created from money moved between customer and supplier. Poesys can. Its world knows each household&#39;s hidden truth, so every offer is scored on what it really did for the household as well as the supplier. That makes it a place to find, and prove, the decisions that leave both sides better off, at the scale of a whole market and the pace of a machine.</p>
 </div>
 </section>
 </main>

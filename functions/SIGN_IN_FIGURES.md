@@ -18,3 +18,15 @@ the page never states a figure above what origin shows.**
 
 Three of the advisor's v0.1 figures stood above origin and were cut to it: 40,000 tests (35,887),
 90 domain invariants (50), and 289 research notes (276 Markdown notes; 306 files counting data).
+
+## The "Built from nothing" chips (director's steer, 3 Dec)
+
+The chips are the Capabilities page's own names for every function it marks **Live**
+(`site/data/capabilities_door.json`, `world` and `supplier` entries with `status == "Live"`), and
+nothing else. Refresh them with the figures. A chip that is no longer Live reds
+`tests/tools/test_the_password_gate_refuses_a_stranger.py::test_every_built_chip_is_a_capability_the_capabilities_page_marks_live`.
+At 3 Dec, the advisor's v0.3 design named five functions that are not Live, and they were left off:
+the price cap and the 2022 crisis (Building), supplier failures (not on the page), quotes built
+like the cap (the pricing engine is Planned), and debt decisions (the collections journey is
+Building). Three Live functions the design omitted were added: business customers that fail like
+businesses, money matched to the right account, and weather-normalised demand.

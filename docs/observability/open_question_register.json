@@ -1537,6 +1537,12 @@
       "question": "Should we have mcp for UK?",
       "status": "answered",
       "disposition": "ANSWERED (2026-12-02). No: the advisor recommended against an MCP server for UK market data (the company may not open a socket; a live feed would leak the future into historical runs; Elexon, NESO and Open-Meteo are already held locally; an unvetted intermediary adds risk and no knowledge) and recommended taking the source's documented time conventions instead. He replied 'Yes' at 11:21 GMT. The convention is declared on docs/market_research/gb_time_convention_and_clock_change_days_2026-12-02.md."
+    },
+    "995f30abc2d3": {
+      "ruling": "DIRECTOR_STEER_THE_FRONT_PAGE_SHOWS_HOW_SMART_THE_IDEA_IS_AND_HOW_FAST_AND_DEEP_THE_EXECUTION_2026-12-03.md",
+      "question": "And maybe something about data (taxonomy, ontology etc?",
+      "status": "answered",
+      "disposition": "ANSWERED (2026-12-03). Yes to the taxonomy, no to the ontology. The sign-in page's knowledge-loop section now carries two data claims, each checked against the tree. 'Every fact has a place and a grade': five facets on every Knowledge page, checked by site/knowledge/test_every_page_carries_its_five_facets.py. 'No new number without a source': tests/architecture/test_a_domain_constant_carries_its_origin.py, scoped to company/ and saas/ and ratcheting a debt. No ontology is claimed, because the project has a taxonomy and a seam vocabulary, not a formal ontology, as the advisor's addendum advised."
     }
   }
 }

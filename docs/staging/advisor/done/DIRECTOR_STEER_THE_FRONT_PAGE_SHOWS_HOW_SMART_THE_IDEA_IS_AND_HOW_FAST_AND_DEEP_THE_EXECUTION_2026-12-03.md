@@ -444,3 +444,46 @@ return { accent: this.props.accent ?? '#0047FF' };
 </html>
 
 ```
+
+## Done
+
+*Worker, 3 Dec.* The sign-in page (`functions/_middleware.js`, `signIn`) now follows the v0.3 design,
+with these sections in order: hero, five figures, **Built from nothing in six months**, How it works
+(the model diagram, as ruled on 2 Dec), **The knowledge loop** (five placed steps, then the two data
+claims), the galaxy, the six honesty cards, and **Why it matters: a test most retail strategies never
+face**, which replaces "Where it stands". The page carries no money figure at all.
+
+Each claim was checked before it went up. Where a design line was stronger than the tree, it was
+softened or dropped:
+
+- **Chips:** only functions the Capabilities page marks Live, under that page's own names. Five
+  design chips are not Live and were left off: the price cap and 2022 (Building), supplier
+  failures (no such entry), quotes built like the cap (the pricing engine is Planned), and debt
+  decisions (the collections journey is Building). Three Live functions were added: business
+  failures, payment matching, and weather-normalised demand. The list and the refresh rule are in
+  `functions/SIGN_IN_FIGURES.md`.
+- **Figures:** the page keeps the origin-rounded figures (35,000 tests, 50 rules, 270 notes), not
+  the design's 40,000, 90 and 289. Those three were cut to origin on 1 Dec and have not moved
+  past them since.
+- **"Every fact has a place and a grade":** this holds for every served Knowledge page, all
+  facet-checked by `site/knowledge/test_every_page_carries_its_five_facets.py`, which passes on
+  origin. It is worded "every page of the knowledge base", not "every page and every claim".
+- **"No number without a source":** `test_a_domain_constant_carries_its_origin.py` is in force,
+  but it covers `company/` and `saas/` only, and it ratchets a baselined debt of unsourced
+  constants. The line now reads "No new number without a source", and the page says that the
+  older unsourced constants are a debt that may only shrink.
+- **Ontology:** the page does not claim one.
+- Loop step 3 reads "respond to them", not "respond as real customers do". The behavioural
+  fidelity behind that stronger claim is not established.
+- The galaxy keeps "redrawn from the code itself", not "every week". The cadence was not
+  verified.
+
+Controls, in `tests/tools/test_the_password_gate_refuses_a_stranger.py`:
+
+- The summary test no longer pins the copy "still open". It now checks the property: no
+  "proven", and no `£` anywhere on the public page.
+- A new test checks that every chip is a Live capability, and that at least ten chips render.
+- Mutations: a Planned chip added, the chips emptied, and a `£` figure inserted each turn a test
+  red.
+
+Decision: harness changed
