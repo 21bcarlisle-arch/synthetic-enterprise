@@ -2777,6 +2777,50 @@
           "body": "It does not grade the world against these shapes; the world has nothing to grade. It is a fidelity scope, not a build: the smallest change that would let the floor fail is to give ordinary prepayment households the supply-event feed that debt-fitted meters already have, with a duration and a gas link to cold, and to couple prepayment to tenure. That is a world change, and it gets its own knowledge amendment first. The PSR, ability to pay and the forced-installation rules are on the vulnerability page; debt collection has its own page."
         }
       }
+    },
+    "the-bus-matrix": {
+      "meta": {
+        "topic_id": "the-bus-matrix",
+        "title": "The bus matrix: every event in a supplier's life written once, described by the same few dimensions, with each figure defined once",
+        "subtitle": "Rows are events: a half hour of use, a bill, a direct debit change, a payment. Columns are the dimensions every event shares: who, where, on what terms, and when. Each column is defined once, each figure is defined once over one event, and each event is seen three ways: what really happened, what the supplier observes, and what it infers.",
+        "wall_placement": "Method page. It describes how this project organises its own definitions, from a published method (Kimball and Ross, The Data Warehouse Toolkit, 3rd ed., 2013) and the industry's published data flows (Elexon, Bacs). It quotes no figure from this project's simulation. Statements about our code are about code read, not run.",
+        "claim_freshness": {
+          "last_verified": "2026-12-03",
+          "written": "2026-12-03",
+          "source": "Kimball and Ross, The Data Warehouse Toolkit, 3rd ed. (Wiley, 2013), ch. 1, 4, 5; Elexon P300 Final Requirements 2.0 (D0010, D0036, D0275); Elexon settlement run timetable; Bacs ARUDD reason codes",
+          "note": "Written for the director's steer of 3 Dec 2026 (a conformed event model, the bus matrix, v1 billing and payments) and its amendment (the knowledge layer, three views, the standards). Research note: docs/market_research/the_bus_matrix_events_conformed_dimensions_and_metrics_defined_once_2026-12-03.md."
+        }
+      },
+      "rungs": {
+        "headline": {
+          "heading": "The claim, in one sentence",
+          "body": "If every event in a supplier's life is written once, at a declared grain, against dimensions that mean the same thing everywhere, then a figure can be defined once and checked, and the project's costliest recurring error, one meaning with two homes, can be refused when it is written instead of found months later."
+        },
+        "plain": {
+          "heading": "In plain terms",
+          "body": "Picture one table. Each row is something that happens: a half hour of electricity used, a bill sent, a direct debit changed, a payment taken or missed, a household's circumstances changing. Each column is a way of describing it: which household, which home and meter, which tariff, and when.\nA tick means that row is described by that column. The columns are shared: \"when\" means exactly the same thing for a half hour of use as for a bill. That sharing is the whole point. If two rows meant slightly different things by \"when\", a figure built from both would be wrong in a way neither row shows.\nEvery row says what one line of it is (\"one line per meter per half hour\"), and every figure is defined once, over one row. The average unit rate is the total cost divided by the total energy, not the average of each bill's own rate."
+        },
+        "theory": {
+          "heading": "How it works",
+          "body": "THE METHOD. Kimball and Ross (The Data Warehouse Toolkit, 3rd ed., 2013) design one business process at a time in four steps: choose the process, declare the grain, identify the dimensions, identify the facts. The bus matrix lays the processes as rows against the conformed dimensions as columns. A conformed dimension means the same thing, with the same keys, wherever it is used. When an attribute changes, a new dated row is kept rather than the old one overwritten (a type 2 slowly changing dimension), so an event can be read as it was then or as it is now.\nFOUR LAYERS. Knowledge says what is true and why, with its sources and gaps. The bus lays events against shared dimensions, with metrics defined once. Code and data conform to the bus, with one home per definition. Checks, tests and observability refuse a second definition, prove the checks can fail, and make every published figure name the event and metric it comes from.\nTHREE VIEWS OF EACH EVENT. World truth is what really happened and why; only the harness sees it. Supplier observes is what a real supplier receives, from which source and after what lag; the epistemic wall sits between the two. Supplier infers is what it estimates from what it observed. The harness may grade an inference against the truth, and the grade never goes back to the company.\nTHE LAGS ARE THE INDUSTRY'S OWN. Meter reads arrive on the D0010 flow; half-hourly data reaches the supplier on D0036 and D0275 (Elexon P300); settlement volumes are final after the RF run at 14 months, shortening to four under market-wide half-hourly settlement; a failed direct debit comes back through Bacs ARUDD with a reason code.\nWHAT WE BORROW. The concept register already uses SKOS's field names. From the utility and energy standards (IEC CIM, SAREF4ENER) we borrow names where they fit and adopt no schema. From semantic-layer practice and lineage tools we take the idea, each metric defined once and each figure traceable, and no new dependency."
+        },
+        "expected_shape": {
+          "heading": "What it should look like when it works",
+          "body": "• Each v1 event (half-hour consumption, bill issued, DD changed, payment taken or missed, circumstance changed) has one grain sentence and one home.\n• Time and household are derived only through their declared definitions; a second definition is refused when it is written.\n• Bill shock appears as two metrics over two events, the bill changing and the direct debit changing, never as one percentage across both.\n• Every published billing or payment figure names its event and metric.\n• A new event, such as a prepayment top-up, is added as a row reusing existing columns, and costs less time or fewer errors than the last comparable addition."
+        },
+        "live_evidence": {
+          "heading": "Live evidence",
+          "body": "WHAT IS IN PLACE. The concept register (docs/design/the_map/concepts.yaml) already declares one home per concept per layer, and the bus builds on it. GB settlement time has had one declared convention and one helper since 2 Dec (sim/settlement_clock.py), which is the time dimension's finest level.\nWHAT THE CODE SHOWS TODAY, read not run. The average unit rate is computed once per bill as unit charge over kWh, and re-weighted by kWh across bills elsewhere, which agrees with total cost over total energy. Bill shock is named in about twenty modules, and one function computes a bill-difference percentage two ways. Whether those are second definitions or readers of one is what the check will settle.\nNOT YET BUILT. The declared model file and its check come next; this page comes first."
+        },
+        "residuals": {
+          "heading": "Where our picture is still weak",
+          "body": "Four things are open. (1) Which of bill shock's twenty mentions are live definitions. (2) Whether the model makes an addition cheaper here, which needs a baseline written before the prepayment row starts. (3) How many days after a collection a Bacs ARUDD return arrives: not stated in the sources we hold. (4) The catalogue title of the D0086 change-of-supplier read flow: not yet confirmed against the published catalogue."
+        },
+        "scope_delta": {
+          "heading": "What this page does not yet establish",
+          "body": "v1 is billing and payments only. Customers and offers, then the market, follow only after v1 has prevented at least one define-twice error or made one addition cheaper. The world's physics (weather, merit order, how a house holds heat) is not event-shaped and is out of scope. There is no rewrite: code conforms to the declaration, and is changed only where the check finds a second definition."
+        }
+      }
     }
   }
 }

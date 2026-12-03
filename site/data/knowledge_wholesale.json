@@ -2082,6 +2082,20 @@
       ],
       "theme": "billing",
       "why": "A prepayment household going without heat is where the comfort and health floor is breached in life, and the simulated world does not yet let it happen."
+    },
+    {
+      "id": "the-bus-matrix",
+      "title": "The bus matrix: every event in a supplier's life written once, described by the same few dimensions, with each figure defined once",
+      "kind": "page",
+      "blurb": "How Poesys keeps one meaning in one place. Kimball's bus matrix lays events against shared dimensions; v1 covers billing and payments, and each event records what really happened, what a real supplier observes and after what lag, and what it can infer.",
+      "rate_of_change": "slow",
+      "reviewed": {
+        "last_verified": "2026-12-03",
+        "source": "see the page's own sources"
+      },
+      "atoms": "none -- a method page; the declared v1 model and its check are built next, under the director's 3 Dec steer",
+      "theme": "billing",
+      "why": "Our costliest recurring failure is one meaning defined in two places: bill shock measured as one percentage across two experiences, clock-change days handled in a dozen paths. A shared model and one check stop the second definition being written."
     }
   ],
   "edges": [
@@ -2694,6 +2708,26 @@
       "from": "prepayment-and-self-disconnection",
       "type": "prerequisite-for",
       "to": "debt-and-collections"
+    },
+    {
+      "from": "the-bus-matrix",
+      "type": "part-of",
+      "to": "payments-and-direct-debit"
+    },
+    {
+      "from": "the-bus-matrix",
+      "type": "part-of",
+      "to": "metering-and-reads"
+    },
+    {
+      "from": "the-bus-matrix",
+      "type": "prerequisite-for",
+      "to": "prepayment-and-self-disconnection"
+    },
+    {
+      "from": "what-a-supplier-can-see-of-a-house",
+      "type": "prerequisite-for",
+      "to": "the-bus-matrix"
     }
   ],
   "review_policy": {
