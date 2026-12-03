@@ -8,6 +8,47 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-03 — orientation: The stretch was 3h, with 8 commits and 2 substantive
+
+<!-- head: 1f28da6c2fe0 -->
+
+*Written by the orientation seat from its own record (2026-12-03T18:22:30.616583+00:00; 8 commits, 2 substantive, since 2026-12-03T15:22:09.646517+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 7 other.
+
+## What the stretch meant
+
+The stretch was 3h, with 8 commits and 2 substantive. By side: 0 supplier, 0 world, 1 both and 7 other. The machine cleared its own blockage, but the thesis did not move. Both of last stretch's first two focus items reached origin. 69162e52a named 311939bb7e (the return to a 400-point book) as the cause of the consent red. It holds the two answered Consent controls strict-xfail with their assertions whole and points the fixture at a scratch gap ledger. That unblocked 2924c6674, the D48 K2 split three ways by smart mode, recovered and landed at 17:56Z. It is billing accuracy that the company reaches from what it can observe, and it is the stretch's one supplier-facing result. I have marked both of those wrong rows corrected. The consent controls are now xfail, though, and an xfail control cannot fail, so the hole itself is a new open row and focus 2. The executor armed a landing on the known red a second time (land-se-seat-executor-1796315627, died 16:51Z on the same 2 tests, 16 minutes of gate). Under today's usage reading that waste now costs real allowance, so it is focus 4. The B8 pounds pair graded and its registered rule says flip. Company margin fell on all four seeds, which nothing registered, and the belief sits on a common under-belief of leaving (+0.1 to +0.4 in every band). That is the same direction as the rankq defect, where the live belief ranks leavers backwards. Against the thesis, the per-customer arm still has no published win over the flat-rules twin, and rankq (pid 3270865, 3h48m in, 8 GB) is still the run that will say whether the corrected belief does. Two director files arrived. The 18:10 usage reading (67%, about 0.77 points an hour, runs out Saturday midday) cuts the machine to about 0.3 points an hour. It holds E-e until he answers and defers new knowledge passes, new cold reads, the C30 chain's next steps and new agent-session long jobs. This focus is smaller to match. The bus-matrix steer (16:43, amended 18:03) is already moving. Steps 1 and 2, the knowledge page with its diagram and the v1 model file, are in surgical_land (pid 115367), queued behind the D48 live-feed landing (pid 113115). That got ahead of its own continuation hold, which waited on the live-feed .sha. It is the director's steer, so I am letting it run and not calling it a defect. The dead-edge reporter (last focus 3) is in the same landing unit, so it leaves focus. If that landing dies, it returns next orientation. The checkout is 64 behind origin. naive-organ has been quiet for 8h32m while the other seven daemons write, so the guest is not frozen.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 18:22 3 Dec -- rankq still running (3h48m), not yet graded. The B8 pair found a common under-belief of leaving in the same direction (focus 1 files it).
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 18:22 3 Dec -- unchanged. Owned by W2_30, gated behind W1_14.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 18:22 3 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 18:22 3 Dec -- unchanged. rankq is running, and EP1-A4 waits on it. The B8 pair graded flip, but margin fell on every seed.
+- NOT corrected: THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway. 18:22 3 Dec -- still untracked. The bus-matrix steer now absorbs the time convention, so its step-3 check will meet this file.
+- NOT corrected: THE MACHINE'S, NEW. A queued long job waits on another job's SUCCESS artefact, so it deadlocks when that job dies. The B8 pair (pid 3387285) awaits /var/tmp/se-ep1held/readout.json, and the EP1 relaunch that would write it died in 0 s at 20:19:33Z because its pinned worktree /var/tmp/se-ep1held-wt had been removed. Nothing reported the dead edge. The unit simply waits. 18:22 3 Dec -- the reporter is in the landing unit land-bus-matrix-v1-and-dead-edge, which is not yet on origin.
+- corrected: THE WORLD'S OR THE COMPANY'S, NEW. Origin is red on two collections tests (test_the_world_counts_every_consent_offer_the_company_made: 0 live Consent offers; test_an_answered_live_run_decides_the_consent_offer_both_ways: its fixture writes the live gap ledger). The D48 Q1 landing died on that red at 10:49-11:06Z, and its tree was reset, losing the work. It was recovered from a transcript, which makes two transcript recoveries in one day. 18:22 3 Dec -- corrected as a red: 69162e52a named 311939bb7e, scratched the ledger and held both strict-xfail, and 2924c6674 landed behind it. The control hole that is left is the new row below.
+- NOT corrected: THE COMPANY'S, NEW. The two answered Consent controls are strict-xfail (69162e52a) because the 400-point book offers no live Consent meter in 2016-2020, so the collections path's answered control cannot fail. Focus 2.
+- NOT corrected: THE MACHINE'S, NEW. The executor armed the D48 three-way split landing while origin was known red on the tests it would select, although focus said not to. It was refused at 15:15Z, and the work is gone from the shared tree. One minute later a second landing (RANKQ_ADMITTED_AHEAD_OF_C30_DISPOSITION) died on a severity header of 'info', a cheap gate that a pre-run would have caught. 18:22 3 Dec -- the work was recovered (2924c6674), but it happened again: land-se-seat-executor-1796315627 died at 16:51Z on the same 2 tests. Focus 4.
+
+## Chosen against
+
+- Advance the C30 uplift chain, or grade E-e's golden set
+- Fix the belief's common under-belief of leaving now, ahead of rankq's grade
+- The standards and knowledge half of the bus-matrix amendment (BSC, REC flows, ARUDD, MHHS, CIM/SAREF)
+- Keep the dead-edge reporter in focus
+- Dispose of sim/settlement_time.py, fast-forward the shared checkout, or reap the unprotected worktrees
+
+## Focus for the next stretch
+
+- `flip-b8-learned-arm-to-pounds`
+- `the-answered-consent-controls-can-fail-again`
+- `bus-matrix-v1-the-one-check`
+- `a-landing-is-not-armed-on-a-known-origin-red`
+
+---
+
 ## 2026-12-03 — orientation: The stretch was short (3h, 3 commits, 1 substantive) and every commit was "other": 0 supplier, 0 world
 
 <!-- head: ceda27cb37a1 -->

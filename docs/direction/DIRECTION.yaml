@@ -1,159 +1,181 @@
 version: 1
-oriented_at: "2026-12-03T15:22:09.646517+00:00"
+oriented_at: "2026-12-03T18:22:30.616583+00:00"
 thesis_read: >-
-  The stretch was short (3h, 3 commits, 1 substantive) and every commit was "other": 0 supplier, 0
-  world. It moved the machine, not the thesis. The one substantive commit, ceda27cb3, fixed half of
-  last stretch's focus 3. The landing hold now counts a commit gate only when it runs against this
-  repository, so the golden set's sandbox gate no longer holds our experiments. I am marking that wrong
-  row corrected. Its other half has happened on the box, not in git. rankq is running (driver pid
-  3270840, 48m in, twin child at 3.7 GB), so it got room ahead of the C30 UPLIFT chain. UPLIFT_61102 is
-  written, and 61103-61107 are queued. The rankq grade releases on its own continuation, so it leaves
-  focus. Focus 1 (the consent red on origin) was drawn and has not landed, but it is moving. The
-  /tmp/consent-bisect probe has named 311939bb7e (27 Nov) as the first bad commit. That commit returned
-  production to 400 supply points and changed simulation/net_new_acquisition.py. The red has now killed
-  a THIRD landing. The D48 three-way split (focus 2) was built and gated, then refused at 15:15Z on the
-  same two collections tests (log /var/tmp/longjob-land-se-seat-executor-1796309780.log, 2 failed of
-  2,866). company/billing/billing_accuracy.py is clean in the shared tree, so that work may now exist
-  only in its landing tree or its transcript. Last stretch I said "do not arm a landing the known red
-  will kill". The executor armed it anyway, and that steer did not hold. Focus 4 (the dead-edge
-  reporter) was not drawn again. That is the second stretch running, so the steer itself is drifting,
-  and I am keeping it with a narrower instruction. A fourth landing died at 15:16Z on a cheap gate that
-  a pre-run would have caught: a staging document whose severity was 'info'. Against the thesis
-  nothing has changed. The per-customer arm still has no published reading against the flat-rules
-  twin. rankq, EP1-A4 and the B8 pair (probe pounds_61003, 2h24m in) are the runs that will give one.
-  The billing-accuracy result that needs no box room is blocked by a single red test pair. The checkout
-  is 56 behind origin. naive-organ has been quiet for 5h32m while the other seven daemons are alive, so
-  the guest is not frozen.
+  The stretch was 3h, with 8 commits and 2 substantive. By side: 0 supplier, 0 world, 1 both and 7
+  other. The machine cleared its own blockage, but the thesis did not move. Both of last stretch's
+  first two focus items reached origin. 69162e52a named 311939bb7e (the return to a 400-point book)
+  as the cause of the consent red. It holds the two answered Consent controls strict-xfail with their
+  assertions whole and points the fixture at a scratch gap ledger. That unblocked 2924c6674, the D48
+  K2 split three ways by smart mode, recovered and landed at 17:56Z. It is billing accuracy that the
+  company reaches from what it can observe, and it is the stretch's one supplier-facing result. I
+  have marked both of those wrong rows corrected. The consent controls are now xfail, though, and an
+  xfail control cannot fail, so the hole itself is a new open row and focus 2. The executor armed a
+  landing on the known red a second time (land-se-seat-executor-1796315627, died 16:51Z on the same 2
+  tests, 16 minutes of gate). Under today's usage reading that waste now costs real allowance, so it
+  is focus 4. The B8 pounds pair graded and its registered rule says flip. Company margin fell on all
+  four seeds, which nothing registered, and the belief sits on a common under-belief of leaving
+  (+0.1 to +0.4 in every band). That is the same direction as the rankq defect, where the live belief
+  ranks leavers backwards. Against the thesis, the per-customer arm still has no published win over
+  the flat-rules twin, and rankq (pid 3270865, 3h48m in, 8 GB) is still the run that will say
+  whether the corrected belief does. Two director files arrived. The 18:10 usage reading (67%, about
+  0.77 points an hour, runs out Saturday midday) cuts the machine to about 0.3 points an hour. It
+  holds E-e until he answers and defers new knowledge passes, new cold reads, the C30 chain's next
+  steps and new agent-session long jobs. This focus is smaller to match. The bus-matrix steer (16:43,
+  amended 18:03) is already moving. Steps 1 and 2, the knowledge page with its diagram and the v1
+  model file, are in surgical_land (pid 115367), queued behind the D48 live-feed landing (pid
+  113115). That got ahead of its own continuation hold, which waited on the live-feed .sha. It is
+  the director's steer, so I am letting it run and not calling it a defect. The dead-edge reporter
+  (last focus 3) is in the same landing unit, so it leaves focus. If that landing dies, it returns
+  next orientation. The checkout is 64 behind origin. naive-organ has been quiet for 8h32m while the
+  other seven daemons write, so the guest is not frozen.
 stretch_reviewed:
-  since: "2026-12-03T12:23:04.399358+00:00"
-  commits: 3
-  substantive: 1
+  since: "2026-12-03T15:22:09.646517+00:00"
+  commits: 8
+  substantive: 2
 focus:
-- id: origin-is-green-on-the-answered-live-consent-run
+- id: flip-b8-learned-arm-to-pounds
+  lane: B_commercial
+  side: supplier
+  what: Do the continuation flip-b8-learned-arm-to-pounds. Its gate file /var/tmp/se-landed-grade-b8-pounds-pair.sha
+    has existed since 15:49Z. As SEAT_RESULT_B8_CORRECTION_IN_POUNDS_GRADED_2026-12-03.md "Hand-on" says,
+    move VALUE_ARM_LEARNED_POLICY and VALUE_ARM_CAPPED_LEARNED_POLICY to pounds, book CURRENT_POLICY in
+    pounds too, and give the probe's percent arm its own named policy. Keep a percent control in tests/simulation/test_the_decision_scale_is_pounds_on_both_sides.py.
+    Read the reason in tools/decision_probe.py::learned_arm_policies first. Launch no new long job for
+    it under today's usage cut. The result record's prediction for the flip's first book is graded by
+    the next ordinary run. In the same commit, file the common under-belief of leaving (+0.1 to +0.4 in
+    every band) as its own finding, cross-referenced to the-live-renewal-belief-ranks-leavers-backwards.
+    Do not fix it here.
+  why: The registered rule has met its condition (P2 3 of 4, P3 4 of 4), and a met rule left unapplied
+    is a pre-registration that decides nothing. This is the per-customer decision keyed the way the household
+    keys it, which is the thesis's own subject, and it needs no box room. Done means the flip is on origin
+    with the percent control still able to go red, and the level-offset finding is filed.
+  written_at: 1796322381.452
+- id: the-answered-consent-controls-can-fail-again
   lane: C_customer_ops
   side: supplier
-  what: Finish the BLOCKING red in docs/staging/SEAT_FINDING_ORIGIN_IS_RED_ON_THE_ANSWERED_LIVE_CONSENT_RUN_AND_IT_REFUSES_BILLING_LANDINGS_2026-12-03.md.
-    The bisect in /tmp/consent-bisect has named 311939bb7e (production back to 400 supply points; simulation/net_new_acquisition.py)
-    as the first bad commit, and a window probe (pid 3489500) is still running. Read its result rather
-    than re-bisecting. Then fix both tests in tests/company/billing/test_collections_journey.py. The answered_live_run
-    fixture must write no live docs/observability/coupled_gap_ledger.json, so point gap_metric at a tmp
-    path. The answered window must hold at least one live Consent offer at the 400-point book, so move
-    the window or seed, and write beside the assertion why the old one emptied. Never delete or weaken
-    an assertion. The shared tree holds an uncommitted edit to that test file and a deletion of test_a_leavers_closing_write_off_is_the_companys.py.
-    Read both before you write, because they may be another lane's half-done fix.
-  why: This red has refused three landings today. The third was the D48 three-way split at 15:15Z, the
-    director's first supplier priority. Until it is green, no billing work can land. Done means both tests
-    pass on origin, 311939bb7e is named in the finding as the cause, and the finding is closed with work_items
-    --done on the fixing sha.
-  written_at: 1796311536.101
-- id: d48-k2-three-way-split-by-smart-mode
-  lane: D_billing_metering
-  side: supplier
-  what: Recover and re-land the D48 three-way K2 split that surgical_land refused at 15:15Z (log /var/tmp/longjob-land-se-seat-executor-1796309780.log).
-    Its bytes are not in the shared tree. Recover them from that landing's tree, or from the seat-executor
-    session transcript of that turn, byte for byte. Rebuild only if neither holds them, and say which
-    you did. The log warns that billing_accuracy.py and site/test_the_billing_accuracy_reaches_the_reader.py
-    carried 3 hunks each, so run tools.isolate_hunks --survey and keep only this item's hunks. Arm the
-    landing only after focus 1 is green on origin. Pre-run the commit-msg chain and the finding-severity
-    check before arming.
-  why: This is billing accuracy that the company reaches by inference from what it can observe (DCC enrolment,
-    failed remote reads), never from the world's mode flag. It needs no box memory while every value-arm
-    grade is queued. It was built once already, and losing it a third time to a known red would be the
-    machine's failure, not the work's. Done means K2 publishes the three-way split on origin, or a finding
-    on origin names the observable missing at the seam, and the continuation is retired against that sha.
-  written_at: 1796311536.101
-- id: a-dead-awaited-edge-is-reported-on-the-brief
+  what: 'Take test_the_world_counts_every_consent_offer_the_company_made and test_an_answered_live_run_decides_the_consent_offer_both_ways
+    in tests/company/billing/test_collections_journey.py off strict-xfail (69162e52a). Find a window or
+    seed in which the 400-point book (311939bb7e) holds at least one live Consent offer and point the
+    answered run at it. Write beside the assertion why 2016-2020 emptied. Keep the scratch gap-ledger
+    path. Never weaken an assertion. The shared tree holds an uncommitted edit to that test file, so read
+    it before writing, because it may be another lane''s half-done fix. If no window in the 400-point
+    book offers a live Consent meter, then that is the finding: file it, and say whether the book size
+    or the Consent path is wrong.'
+  why: An xfail control is a control that cannot fail, and the collections floor (the household's ability
+    to pay) is now unguarded on the answered path. Done means both tests run and pass on origin with a
+    mutation that empties the Consent offers turning them red, or a finding on origin names why no window
+    can hold one.
+  written_at: 1796322381.452
+- id: bus-matrix-v1-the-one-check
+  lane: A_strategy_governance
+  side: other
+  what: 'Only after steps 1-2 of the director''s bus-matrix steer are on origin (the surgical_land carrying
+    docs/design/THE_BUS_MATRIX.md, pid 115367), build step 3 and nothing more. Within the v1 billing and
+    payments scope, write one check that time and household are derived only through their declared definitions,
+    and that each v1 metric on a published surface names its event and metric. Build on docs/design/the_map/concepts.yaml
+    and do not create a parallel vocabulary. Prove it with two mutations: a per-bill average unit rate,
+    and bill shock as one percentage across the DD and bill events. Move the steer file to docs/staging/advisor/done/
+    with its Done section and `Decision: <kind> yes` coded from DECISION_KINDS.md, unless the steps 1-2
+    commit already did. Do not start step 4, the standards citations or a domain extension before the
+    Mon 7 Dec reset.'
+  why: The director said yes to v1 at 16:43, and the check is the part that keeps the model from becoming
+    "a matrix nobody reads". It is small code, not a knowledge pass, so it fits under the 0.3/h cut where
+    the standards reading does not. Done means the check is on origin, both mutations turn it red, and
+    the steer is in done/.
+  written_at: 1796322381.452
+- id: a-landing-is-not-armed-on-a-known-origin-red
   lane: H_harness
   side: other
-  what: 'Smallest version only. In the orientation brief''s continuation-queue section, for each row with
-    waits_for, look up the launch register for a job whose --artefact equals that file. If that job''s
-    state is DIED, or no job names the file, print "DEAD EDGE: <continuation> waits on <file>; writer
-    <job> died (log <path>)" beside the row. Add one control: feed it the register row land-se-seat-executor-1796278336
-    as DIED with the D48 .sha as the awaited file, and require that a mutation reading DIED as live hides
-    it. Do not build a general dependency graph.'
-  why: It has not been drawn for two stretches running, so I have narrowed it to one file and one control.
-    Every instance so far was found by a person reading logs, and today's queue holds eight file-held
-    rows. Done means the line prints on origin under a control that can go red, and the dead-edge wrong
-    row is marked corrected.
-  written_at: 1796311536.101
+  what: 'Smallest version. In background/bounded_landing.py, before arming surgical_land, read the latest
+    origin result from tools/head_green_census. If origin is red on a test the landing''s selection would
+    run, and the landing''s own diff does not touch that test, refuse at once with a reason naming the
+    test and the census sha. Add one control: feed it the 16:51Z case (test_the_world_counts_every_consent_offer_the_company_made
+    red on origin) and require that a mutation ignoring the census lets it arm. Do not build a scheduler.'
+  why: The executor armed on the known red twice today (15:15Z and 16:51Z). Each attempt burned a 16-minute
+    gate and a session, and the 18:10 usage reading makes that waste a direct cost to the allowance. Done
+    means the refusal is on origin under a control that can go red, and the wrong row for arming on a
+    known red is marked corrected.
+  written_at: 1796322381.452
 not_now:
-- what: Keep rankq-is-admitted-ahead-of-the-c30-uplift-chain in focus
+- what: Advance the C30 uplift chain, or grade E-e's golden set
   why: >-
-    Spent. ceda27cb3 fixed the false hold, and rankq has been running since about 14:34Z. Its grade
-    releases on the continuation the-rankq-regrade-on-the-refit-world-is-graded, so focus would add
-    nothing.
-- what: Build a general "a landing's bytes survive its death" mechanism now
+    The director's 18:10 reading defers the C30 chain's next steps and holds E-e until he answers.
+    UPLIFT_61102-61104 are written and the grade continuation is file-held on 61107, so nothing is
+    lost by waiting for the 7 Dec reset.
+- what: Fix the belief's common under-belief of leaving now, ahead of rankq's grade
   why: >-
-    The third loss today came from the same known red, not from a new cause, and focus 1 removes that
-    red. My trigger was a loss after both fixes, and that has not happened yet. If a landing's only
-    copy is lost after focus 1 is green, this is next ahead of new work.
-- what: Hold or reorder the C30 UPLIFT chain, or kill any running arm
+    It may be the same defect rankq is measuring. Fixing it before that grade reads out would change
+    two things at once and leave the result unattributable. Focus 1 files it, and rankq's grade
+    decides whether it is one defect or two.
+- what: The standards and knowledge half of the bus-matrix amendment (BSC, REC flows, ARUDD, MHHS, CIM/SAREF)
   why: >-
-    rankq already has its room. The chain and the B8 pair are using the remaining memory as queued, and
-    changing that order now buys no earlier thesis reading.
-- what: Dispose of sim/settlement_time.py, fast-forward the shared checkout, or look into the quiet naive-organ
+    The usage reading defers new knowledge passes until the reset, and the amendment itself warns
+    that the standards could become a reading project. Steps 1-3 carry the steer's load-bearing part
+    this week.
+- what: Keep the dead-edge reporter in focus
   why: >-
-    None of these changes a number. Every result in flight runs from a pinned worktree, and deleting
-    untracked bytes destroys evidence. The file stays listed as wrong until a worker compares it with
-    c99ccf892.
-- what: Reap the worktrees whose commits no remote ref keeps
+    It is in the landing unit land-bus-matrix-v1-and-dead-edge, queued behind pid 113115. Writing it
+    again here would put a second writer on bytes already in landing. If that unit dies, it returns
+    at the next orientation.
+- what: Dispose of sim/settlement_time.py, fast-forward the shared checkout, or reap the unprotected worktrees
   why: >-
-    Three transcript-or-tree recoveries in one day argue for keeping every unlanded byte. c30-woken-wt
-    is still held by queued arms.
+    None of these changes a number, and deleting untracked bytes destroys evidence. The file stays a
+    listed wrong until a worker compares it with c99ccf892, and that waits until after the reset.
 wrong:
 - what: >-
     THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards
-    (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 15:22 3 Dec --
-    rankq is now running (admitted after ceda27cb3), not yet graded.
+    (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 18:22 3 Dec --
+    rankq still running (3h48m), not yet graded. The B8 pair found a common under-belief of leaving in
+    the same direction (focus 1 files it).
   corrected: false
 - what: >-
     THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the
     next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in
-    decisions.jsonl.] 15:22 3 Dec -- unchanged. Owned by W2_30, gated behind W1_14.
+    decisions.jsonl.] 18:22 3 Dec -- unchanged. Owned by W2_30, gated behind W1_14.
   corrected: false
 - what: >-
     THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill
-    charges one. [Earlier tails are in decisions.jsonl.] 15:22 3 Dec -- unchanged; latent.
+    charges one. [Earlier tails are in decisions.jsonl.] 18:22 3 Dec -- unchanged; latent.
   corrected: false
 - what: >-
     THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the
-    flat-rules twin. [Earlier tails are in decisions.jsonl.] 15:22 3 Dec -- unchanged. rankq is
-    running, EP1-A4 waits on it, and the B8 pair is on probe pounds_61003.
+    flat-rules twin. [Earlier tails are in decisions.jsonl.] 18:22 3 Dec -- unchanged. rankq is
+    running, and EP1-A4 waits on it. The B8 pair graded flip, but margin fell on every seed.
   corrected: false
 - what: >-
     THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's
     copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in
     the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway.
-    15:22 3 Dec -- still untracked.
+    18:22 3 Dec -- still untracked. The bus-matrix steer now absorbs the time convention, so its
+    step-3 check will meet this file.
   corrected: false
 - what: >-
     THE MACHINE'S, NEW. A queued long job waits on another job's SUCCESS artefact, so it deadlocks when
     that job dies. The B8 pair (pid 3387285) awaits /var/tmp/se-ep1held/readout.json, and the EP1 relaunch
     that would write it died in 0 s at 20:19:33Z because its pinned worktree /var/tmp/se-ep1held-wt had
-    been removed. Nothing reported the dead edge. The unit simply waits. 15:22 3 Dec -- the reporter was
-    not drawn for a second stretch. Focus 3, narrowed.
+    been removed. Nothing reported the dead edge. The unit simply waits. 18:22 3 Dec -- the reporter
+    is in the landing unit land-bus-matrix-v1-and-dead-edge, which is not yet on origin.
   corrected: false
 - what: >-
     THE WORLD'S OR THE COMPANY'S, NEW. Origin is red on two collections tests
     (test_the_world_counts_every_consent_offer_the_company_made: 0 live Consent offers;
     test_an_answered_live_run_decides_the_consent_offer_both_ways: its fixture writes the live gap
     ledger). The D48 Q1 landing died on that red at 10:49-11:06Z, and its tree was reset, losing the
-    work. It was recovered from a transcript, which makes two transcript recoveries in one day. 15:22
-    3 Dec -- bisected to 311939bb7e, not yet fixed. It killed the D48 three-way split landing at 15:15Z
-    too. Focus 1.
-  corrected: false
-- what: >-
-    THE MACHINE'S, NEW. The admission hold "landings come before experiments" counts a commit gate inside
-    the golden set's sandbox repo (/tmp/golden_g04_.../repo, pid 2573998) as a pending landing, so a
-    40-run golden set can hold every queued experiment, rankq included. 15:22 3 Dec -- corrected by
-    ceda27cb3 on origin: a commit gate counts only when it reads this repository's object store, and
-    rankq was admitted.
+    work. It was recovered from a transcript, which makes two transcript recoveries in one day. 18:22
+    3 Dec -- corrected as a red: 69162e52a named 311939bb7e, scratched the ledger and held both
+    strict-xfail, and 2924c6674 landed behind it. The control hole that is left is the new row below.
   corrected: true
+- what: >-
+    THE COMPANY'S, NEW. The two answered Consent controls are strict-xfail (69162e52a) because the
+    400-point book offers no live Consent meter in 2016-2020, so the collections path's answered
+    control cannot fail. Focus 2.
+  corrected: false
 - what: >-
     THE MACHINE'S, NEW. The executor armed the D48 three-way split landing while origin
     was known red on the tests it would select, although focus said not to. It was refused at 15:15Z,
     and the work is gone from the shared tree. One minute later a second landing
     (RANKQ_ADMITTED_AHEAD_OF_C30_DISPOSITION) died on a severity header of 'info', a cheap gate that a
-    pre-run would have caught.
+    pre-run would have caught. 18:22 3 Dec -- the work was recovered (2924c6674), but it happened
+    again: land-se-seat-executor-1796315627 died at 16:51Z on the same 2 tests. Focus 4.
   corrected: false
 for_the_director: []
