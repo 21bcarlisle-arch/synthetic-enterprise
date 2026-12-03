@@ -104,3 +104,41 @@ and that is written here.
 - **Order check:** this record's predictions are on origin at `0599ce9d9a`, before any arm started, so the pair
   is not void under "If a launch came first". `arm.py`'s output does not carry `producing_commit`. Step 1 of the
   reader therefore checks the base sha in `BASE_SHA` and the unit's `WorkingDirectory`.
+
+## Readout (3 Dec 2026; written after the runs, and the predictions above are unedited)
+
+**For the director:** choosing who gets the letter by uplift sent about a third as many letters (it held back 68%).
+The company came out £506 better and households £542 worse, so the money moved from households to the company
+and none was created. This book woke no leavers in either arm, so whether the rule picks the right households
+cannot be tested here. The thesis is **not shown**, and it is not refuted either.
+
+**Step 1 (provenance).** `BASE_SHA` reads `030f1838c1f36d205bd856b876165a60e5c26e6d`, which is an ancestor of origin/main.
+By the time this turn drew, the worktree `/var/tmp/c30-uplift-wt-030f1838c1` had already been removed, so its HEAD
+could not be re-read here. An earlier reading turn (whose landing was refused at the message gate, so it never
+reached origin) recorded that the arms ran 030f1838c1's code, and that the only commits in the run worktree
+touched files the runs write. That claim is quoted, not re-verified. Order: `TWIN.json` mtime is 00:31 GMT. The
+journal stamps the end of `longjob-c30-uplift-twin` at 00:31:23 and the start of `longjob-c30-uplift-uplift` at
+02:19:12, so TWIN finished before UPLIFT started. ALL ran 01:07 to 02:18.
+
+**grade.py** (`python3 -I /var/tmp/c30-uplift/grade.py ALL.json UPLIFT.json`, from `/tmp`):
+
+| Measure | Value |
+|---|---|
+| M1, household H(UPLIFT) − H(ALL) | **−£542.1** (H_all £667.0, H_uplift £124.9) |
+| M2, company total_net(UPLIFT) − total_net(ALL) | **+£505.5** |
+| M3, share of ALL's letters withheld | **0.678** (403 of 594) |
+| M4, selection | **None**: 0 of 0 woken `price_position` leavers |
+| Evidence levels (UPLIFT's decisions) | cell 401 · whole twin 101 · no evidence by this date 86 · payment band 3 |
+
+- **P1 missed:** "0.40 (0.25 to 0.55)". The result was 0.678, outside the band. The wrong-if ("over 0.75") did
+  not fire, so the rule cut deeper than predicted but is still not the flat rule.
+- **P2 cannot be graded (neither held nor missed):** "0.00 (−0.20 to +0.20)". ALL woke 0 leavers on this book (the
+  same as the 3 Dec default-book count, 0 in 594), so M4 has no denominator. The selection question passes, unanswered,
+  to `c30-uplift-on-a-book-with-woken-leavers`.
+- **P3 held:** +£505.5 sits within +£0.5k to +£6.0k, just above the lower edge. It did not hold for the predicted
+  reason. With no woken leavers, the company did not save leavers it would otherwise have woken. Its gain is the
+  re-fixes it withheld, which kept households on the higher default rate.
+- **P4 held:** −£542.1 sits within −£1.0k to −£0.2k.
+
+**Reading (M2: transfer is not creation).** The company's +£506 almost exactly mirrors the households' −£542.
+This is value transferred, not created by targeting. Gradable selection needs a book where the letter wakes leavers.
