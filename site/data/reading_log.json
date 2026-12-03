@@ -967,13 +967,83 @@
     "label": "Learning",
     "anchor": "c-build.learning"
    }
+  },
+  {
+   "read": "3 Dec",
+   "source": "A search-engine AI-mode summary on holons, ontology and semantic layers, unverified by the advisor; shared by the director",
+   "claim": "Context and meaning, not code, are the durable asset",
+   "evidence": "Unverified summary",
+   "verdict": "ADOPT (as framing)",
+   "done": "Prompted the bus-matrix steer of 3 Dec. Built from the primary method instead (Kimball and Ross 2013): `docs/market_research/the_bus_matrix_events_conformed_dimensions_and_metrics_defined_once_2026-12-03.md`, published as site/knowledge/the-bus-matrix/",
+   "concept": "Data and lineage",
+   "placed": {
+    "kind": "step",
+    "label": "Data and lineage",
+    "anchor": null
+   }
+  },
+  {
+   "read": "3 Dec",
+   "source": "Julia Diez, an article on ontology (the link would not open for the advisor); shared by the director",
+   "claim": "Not read",
+   "evidence": "Unread",
+   "verdict": "UNREAD",
+   "done": "Nothing taken. Logged as written; the title was not given",
+   "concept": "Data and lineage",
+   "placed": {
+    "kind": "step",
+    "label": "Data and lineage",
+    "anchor": null
+   }
+  },
+  {
+   "read": "29 Nov",
+   "source": "\"harness2\", an agent-harness repository; shared by the director",
+   "claim": "Re-checked against our harness",
+   "evidence": "Open-source repository",
+   "verdict": "REJECT",
+   "done": "Nothing beyond what our harness already does. Exact title lost in the advisor's context compaction; logged as written",
+   "concept": "Agents and models",
+   "placed": {
+    "kind": "step",
+    "label": "Agents and models",
+    "anchor": null
+   }
+  },
+  {
+   "read": "29 Nov",
+   "source": "arXiv 2606.19610; shared by the director",
+   "claim": "Not recorded",
+   "evidence": "Preprint",
+   "verdict": "REJECT",
+   "done": "Not applicable to us. Title lost in the advisor's context compaction; logged as written",
+   "concept": "—",
+   "placed": {
+    "kind": "none",
+    "label": null,
+    "anchor": null
+   }
+  },
+  {
+   "read": "29 Nov",
+   "source": "Discussion, not a source: whether LeCun's world-model findings imply simulation is needed; raised by the director",
+   "claim": "Answered in chat from the Counterfactual World Models row above",
+   "evidence": "Not a source",
+   "verdict": "NOTE",
+   "done": "Nothing new to log as a source",
+   "concept": "—",
+   "placed": {
+    "kind": "none",
+    "label": null,
+    "anchor": null
+   }
   }
  ],
  "placed": {
   "concept": 20,
-  "step": 34,
+  "step": 37,
   "unplaced": 6,
-  "none": 9
+  "none": 11
  },
- "rejected": 4
+ "rejected": 6
 }

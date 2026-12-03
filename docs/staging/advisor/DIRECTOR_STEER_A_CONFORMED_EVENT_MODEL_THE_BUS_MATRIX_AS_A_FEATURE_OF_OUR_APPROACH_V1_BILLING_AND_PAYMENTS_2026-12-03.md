@@ -147,3 +147,25 @@ The director's words, from chat on Thu 3 Dec, after reviewing the advisor's v1 d
 | 29 Nov | Discussion, not a source: whether LeCun's world-model findings imply simulation is needed | Director | Answered in chat, from the Counterfactual World Models row already logged; nothing new to log as a source. | NOTE |
 
 The advisor lost the exact titles of the two 29 Nov rows when its context was compacted. If the machine cannot identify them, it logs them as written.
+
+## Progress, 3 Dec (delivery seat): outcome 1 landed; not yet Done
+
+- **Outcome 1, the knowledge page (K8), with the amendment's four-layer diagram:**
+  `docs/market_research/the_bus_matrix_events_conformed_dimensions_and_metrics_defined_once_2026-12-03.md`,
+  published as `site/knowledge/the-bus-matrix/` (topic, graph node and four edges, facets, index card
+  in "Metering, billing, debt and regulation", knowledge-map row). It carries the three views per
+  event, the v1 rows checked, the lags cited from the industry's flows, and adopt/borrow/idea
+  verdicts for each standard.
+- **Checked against the advisor's draft, corrected beside it on the page (§4):** market state and
+  weather are not ticked on v1 rows (physics is out of scope; price reaches a half hour through its
+  measures); a bill and a DD change have no hidden truth, since the supplier makes them.
+- **Standards verified:** D0010, D0036 and D0275 confirmed (Elexon P300); D0086 confirmed only as a
+  change-of-supplier read flow, its catalogue title is a GAP; the ARUDD return lag in days is a GAP.
+- **Reading-log rows appended** (the five owed rows; the 29 Nov titles logged as written).
+- **Discovery for the check:** average unit rate has one per-bill home (`saas/bill_generator.py`);
+  bill shock is named in about twenty modules, and `saas/customer_reaction.py` computes a
+  bill-difference percentage two ways.
+- **Still owed:** outcome 2 (the declared v1 model file, built on `concepts.yaml`, visibility built
+  with the interface steward), outcome 3 (the one mutation-proven check), outcome 4 (the extension
+  path measured on the prepayment row, baseline written first), and a `build.*` concept so the page
+  sits on How it's built's map once the check exists to enforce it.
