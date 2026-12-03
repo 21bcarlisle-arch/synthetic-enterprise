@@ -182,3 +182,64 @@ is `/var/tmp/s6pair/pair_done.json`, and the books are `run_output_{off,on}.json
 P1–P4 from that pair, plus the §5 script run over the off arm: the off arm's moved list must equal §5's
 if its account set is the same. Before grading, check that both books stamp
 `smart_meter_exchange: "on"`.
+
+## 7. The grade, on the one-variable pair (3 Dec)
+
+**The pair is valid.** `/var/tmp/s6pair/run_output_off.json` stamps `producing_commit` `cadb561743`
+and `run_output_on.json` stamps `81cc88dd5a`. Both stamp `execution_mode.smart_meter_exchange: "on"`
+and run seed 20260724. The §5 script, run at `origin/main` over the off arm's 830 drawn accounts,
+gives §5's table row for row and the **same 15 moved accounts**. The on arm gives the same 15.
+
+**Refutation test: not refuted. The switch stays on.** The ranges below are as registered and are
+not re-fitted.
+
+| | registered | realised | verdict |
+|---|---|---|---|
+| P1 elec private renters traditional at acquisition | +1 to +4 pp | 0.707 → 0.747, +4.0 pp (same account set, so §5 by construction) | holds, at the top edge |
+| P1 elec owners | −1 to −3 pp | 0.721 → 0.703, −1.8 pp | holds |
+| P1 social renters | 0 | 0 on both fuels | holds |
+| P1 national acquisition-smart share | within ±1.5 pp | elec 0.2842 → 0.2863 (+0.2 pp), gas 0.2927 → 0.2927 | holds |
+| P2 elec private renters est/billed kWh | 0 to +2.0 pp | 0.4775 → 0.4881, +1.06 pp | holds |
+| P2 elec owners | 0 to −1.5 pp | 0.5162 → 0.5064, −0.97 pp | holds |
+| P2 gas private renters | 0 to +3 pp | 0.5672 → 0.5724, +0.52 pp | holds |
+| P2 gas owners ("the same way" as elec) | 0 to −1.5 pp | 0.5168 → 0.4937, −2.31 pp | **refuted range** |
+| P2 book K2, elec | within ±0.7 pp | 0.4943 → 0.4909, −0.34 pp | holds |
+| P2 book K2, gas | within ±0.7 pp | 0.5301 → 0.5202, −0.98 pp | **refuted range** |
+| P3 private-renter true-ups | 0 to +15 | elec 337 → 346 (+9), gas 304 → 305 (+1) | holds |
+| P3 private-renter accounts with a barred true-up | 0 or +1 | 0 → 0 on both fuels | holds |
+| P3 book-wide barred true-ups | within ±3 | elec 9 → 7, gas 4 → 3 (−3 in all) | holds, at the edge |
+| P3 barred £ | within ±£500 | barred kWh elec 101.9 → 89.8, gas 1,756.5 → 1,718.8: a few pounds | holds |
+| P4 set of won drawn ids | differs by ≤ 2 | 830 and 830, symmetric difference **0**; total wins 384 and 384 | holds |
+
+**Why P2 missed on gas: the tilt reaches accounts it does not move.** 23 of the 1,021 billed accounts
+differ between the arms. Only 7 of them are on the moved list. The other 16 are listed here, and the
+estimated-kWh change is split by where it lands:
+
+- **The gas legs of moved electricity homes (5 legs):** `PROS-2017-0153g`, `PROS-2020-0240g`,
+  `PROS-2023-0166g`, `PROS-2024-0297g` and `PROS-2025-0013g`. Their own draw did not move, but they
+  follow their electricity leg. A dual home's gas read rides on the electricity read's occasion
+  (`meter_reads`, q6 `dual_fuel_read_together_share`; K7 "a dual home's two legs share one hub").
+  This is designed coupling, and the prereg failed to foresee it. It carries most of the gas move.
+  For example, `PROS-2020-0240g` goes from 84,304 to 4,915 estimated kWh when its owner home's
+  electricity leg moves traditional → smart.
+- **Untraced (11 accounts):** `SYN-2016-233`/`233g`, `SYN-2016-326`, `SYN-2016-475`/`475g` and
+  `SYN-2016-483`/`483g`, plus the OCC successors of 326 and 475 (`OCC-86ff01fa0246`,
+  `OCC-288aa561d534` and `OCC-6d64d30c0993`/`g`). None of them is moved by the draw at its
+  acquisition year: 233, 326 and 483 are owners whose draw is identical in every year from 2015 to
+  2025, and 475 moves only at 2017, after its 2016 acquisition. Yet their reads change a lot, for
+  example `SYN-2016-483g` falls from 88 estimated bills to 2. **I cannot yet say by what path.**
+  The candidates are a shared read or visit resource allocated across the book (a moved account
+  takes or frees a visit), or a world stream keyed other than per account. Either would break the
+  isolation that `_draw_smart_meter`'s docstring and the exchange's "moves no other draw" claim.
+  The wins are untouched (P4), so this cannot reach the company through acquisition.
+
+**What this changes.** The pre-registered refutation conditions (P1, the national mean, P4) all held,
+so the switch stays on. Turning it off on an unregistered criterion after reading the answer would be
+the post-hoc move this file exists to prevent. The untraced reach is a real defect candidate in the
+isolation of the read stream, not of the tilt, and it is handed on as its own trace: re-run one moved
+account's flag in isolation and diff the read draws of `SYN-2016-483`. The P2 gas ranges are recorded
+as refuted and not re-fitted. The leg coupling means the next prediction on a meter switch must scale
+gas from the home, not the leg.
+
+The pair's build worktrees `/var/tmp/s6pair/wt-{off,on}` were already gone at grading. The grading
+worktree `wt-grade` (at `origin/main`) is removed with this commit.
