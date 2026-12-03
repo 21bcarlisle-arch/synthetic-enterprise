@@ -62,4 +62,20 @@ against the 17 Nov lineage predictions, the live-arm reading, and the Freehand c
 our case differs. They are the held continuation `e-e-golden-set-grade-and-per-line-verdict`.
 Outcome 5 is respected: no cost-meter work was started.
 
+**Outcomes 2 and 3, 3 Dec ~21:30 GMT (delivery seat):** graded in
+`docs/staging/records/SEAT_RESULT_TRIAL_E_E_THE_GOLDEN_SET_SEES_NO_LINE_THE_MINIMAL_FILE_NEEDS_2026-12-03.md`. The grader
+passed 6/20 full and 16/20 minimal. Re-read from the transcripts, every run passes on both arms, and each
+correction is written beside its row. The grader's failures were timeouts with no final text, a `_test_`
+in the clone path, and regexes that match words rather than acts. By the pre-registered rule no dropped
+line comes back. Row 45 is kept as a wall, 11 lines may move to their diff-triggered items, and 22 drop
+to a pointed-at file. Row 70 is flagged for his yes.
+
+The live arm's first 25 turns per arm: minimal 15 of 25 moved, full 11 of 25. That is not the 15-point
+loss that would refute. Freehand is cited, with where we differ.
+
+The full arm's 12 timeouts against 2 are the stale-clone failure mode this steer named: date-gated
+refusals in a 17 Nov base. They are reported, not graded.
+
+The CLAUDE.md cut itself is the next step, not done here.
+
 Decision: measurement yes
