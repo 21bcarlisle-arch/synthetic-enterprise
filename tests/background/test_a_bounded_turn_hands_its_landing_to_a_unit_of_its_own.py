@@ -7,13 +7,15 @@ kill. See `background/bounded_landing.py`.
 from __future__ import annotations
 
 import io
+import json
 import subprocess
+from pathlib import Path
 
 import pytest
 
 from background import bounded_landing as bl
 from background import seat_executor
-from tools import surgical_land
+from tools import next_step_gate, surgical_land
 
 TURN = {bl.TURN_ENV: "1", bl.DEADLINE_ENV: "10000", bl.WORK_ID_ENV: "some-claim"}
 
@@ -37,7 +39,8 @@ def _route(env, *, launch_ok=True, now=0.0, running=False):
 
     out = io.StringIO()
     rc = bl.hand_off(["-m", "msg", "a.py"], cwd="/tmp", env=env, launch=launch, follow=follow,
-                     salvage=salvage, now=now, out=out, running=lambda unit: running)
+                     salvage=salvage, now=now, out=out, running=lambda unit: running,
+                     message_gate=lambda argv, cwd: (0, ""))
     return rc, calls, out.getvalue()
 
 
@@ -265,3 +268,62 @@ def test_a_second_landing_may_not_write_a_signal_a_running_unit_already_holds():
     assert bl.default_signal("some-claim") in held[2] and "longjob-land-x" in held[2]
     assert own[0] == bl.DETACHED_RC and own[1]["launch"]
     assert exited[0] == 0 and exited[1]["launch"]
+
+
+ROOT = Path(__file__).resolve().parents[2]
+#: The seven landings that died at the `NEXT:` gate inside their detached units on 3 Dec, after
+#: their turns had ended: the messages verbatim from
+#: /var/tmp/longjob-land-se-seat-executor-<n>.argv.json, keyed by <n>.
+DEAD_AT_THE_NEXT_GATE = json.loads(
+    (ROOT / "tests/background/fixtures/"
+            "messages_the_next_gate_refused_in_a_detached_unit_2026-12-03.json").read_text())
+
+
+def _still_advancing(message: str) -> str:
+    """The real message, still asking the property: an atom it names may since have closed, and a
+    case about a closed atom asks nothing. Then one open atom is named beside the real text."""
+    open_ids = next_step_gate.open_atom_ids()
+    if next_step_gate.atoms_named_in(message, open_ids):
+        return message
+    return message + "\n\nAlso advances {}.".format(sorted(open_ids)[0])
+
+
+def _arm(message: str):
+    armed = []
+    out = io.StringIO()
+    rc = bl.hand_off(["-m", message, "background/bounded_landing.py"], cwd=str(ROOT), env=TURN,
+                     launch=lambda argv, cwd, env: armed.append(argv) or ("longjob-land-x", "/x"),
+                     follow=lambda *a, **k: 0, out=out, running=lambda unit: False)
+    return rc, armed, out.getvalue()
+
+
+@pytest.mark.parametrize("unit", sorted(DEAD_AT_THE_NEXT_GATE))
+def test_a_message_that_advances_an_open_atom_with_no_next_line_is_never_armed(unit):
+    """The seven real deaths: each is refused in the turn, with the gate's own words printed, and
+    no unit is armed. The same message with a `NEXT:` line IS armed, so the refusal is the gate's
+    verdict and not a dry run that refuses everything.
+
+    MUTATION (must fire): delete the `dry_run_message_gate` call in `hand_off` (every case arms),
+    or have it return `(None, ...)` always (every case arms with a NOT RUN line)."""
+    message = _still_advancing(DEAD_AT_THE_NEXT_GATE[unit])
+    rc, armed, said = _arm(message)
+    passed = _arm(message + "\n\nNEXT: none -- a control's own case, nothing follows")
+
+    assert passed[0] == 0 and passed[1], passed[2]
+    assert rc == bl.MESSAGE_RED_RC and armed == [], said
+    assert "REFUSED BEFORE ARMING" in said and "[next-step-gate] COMMIT REFUSED" in said
+
+
+def test_a_dry_run_that_cannot_run_still_arms_and_says_so():
+    """Not run is neither green nor a refusal: the unit runs the real chain, so the landing is armed
+    and the turn is told the early warning is missing.
+
+    MUTATION (must fire): treat `None` as a refusal (nothing arms), or drop the NOT RUN line."""
+    out = io.StringIO()
+    armed = []
+    rc = bl.hand_off(["-m", "m", "a.py"], cwd="/tmp", env=TURN, out=out,
+                     launch=lambda argv, cwd, env: armed.append(argv) or ("u", "/x"),
+                     follow=lambda *a, **k: 0, running=lambda unit: False,
+                     message_gate=lambda argv, cwd: (None, "no repo here"))
+    assert rc == 0 and armed
+    assert "MESSAGE DRY RUN NOT RUN (no repo here)" in out.getvalue()

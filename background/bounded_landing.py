@@ -28,6 +28,14 @@ writes the landed sha to the turn's `SE_LANDED_SIGNAL`, or to `default_signal(wo
 none, so a continuation held
 on this landing is released even when the turn that armed it has already ended.
 
+THE MESSAGE IS ASKED BEFORE THE UNIT IS ARMED (`dry_run_message_gate`, 2026-12-03). A detached
+unit refuses a message the turn can no longer fix: on 3 Dec seven landings died at the `NEXT:`
+gate after their turns had ended (`/var/tmp/longjob-land-se-seat-executor-{1796269644,...,
+1796288816}.log`), one taking a record no ref kept (D48, 06:47Z) and two the EP1 admission
+dispositions. The `commit-msg` chain reads only the message and the staged tree and takes seconds,
+so it runs in the turn, against the tree the landing would create, and a red is printed here and
+nothing is armed.
+
 IF THE HAND-OFF CANNOT BE MADE (no systemd, a refusal), the landing runs in place only when the turn
 has longer left than `LANDING_WINDOW_SECONDS`. Inside that window it is REFUSED BY NAME and the
 diff is saved to a `refs/salvage/bounded-landing/*` ref, so the work outlives the refusal.
@@ -38,6 +46,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -275,10 +284,64 @@ def _follow(unit: str, log: str, left: float | None, *, out) -> int:
 
 #: `hand_off`'s exit status for a landing DETACHED to its unit: EX_TEMPFAIL, not a result yet.
 DETACHED_RC = 75
+#: `hand_off`'s exit status when the landing's message is refused by its `commit-msg` chain.
+MESSAGE_RED_RC = 5
+MSG_HOOK_REL = "tools/git-hooks/commit-msg"
+#: Not a domain constant: the chain is four short Python gates (`MESSAGE_GATE_TIMEOUT_SECONDS` in
+#: `tools/surgical_land` bounds the same chain inside the unit); a hung dry run must not eat the turn.
+DRY_RUN_TIMEOUT_SECONDS = 300
+
+
+def dry_run_message_gate(argv: list, cwd: str, *, runner=subprocess.run) -> tuple[int | None, str]:
+    """Run HEAD's `commit-msg` chain on this landing's message, with a throwaway index holding the
+    tree the landing would create, so the level-move and REUSE legs read the same staged change
+    the unit's extract would show them. Returns `(rc, gate output)`, or `(None, why)` when the dry
+    run did not run.
+
+    NOT RUN IS NOT GREEN, AND IT IS NOT A REFUSAL EITHER: the unit still runs the real chain, so a
+    dry run that cannot run costs only the early warning, and it says so by name. A `--merge` is not
+    dry-run: its REUSE leg subtracts the other parent's modules by `MERGE_HEAD`, which only the
+    extract carries, so a dry run here would ask the merge to justify the trunk's own modules."""
+    from tools import surgical_land as sl
+
+    try:
+        args, _ = sl.build_parser().parse_known_args(list(argv))
+    except SystemExit:
+        return None, "its argv did not parse; surgical_land will say why"
+    if args.verify or not args.message:
+        return None, "it is not a landing"
+    if args.merge:
+        return None, "a --merge landing's REUSE leg needs MERGE_HEAD, which only the extract has"
+    root = Path(cwd)
+    try:
+        content: dict = {k: None for k in args.content_remove}
+        for spec in args.content:
+            repo_path, _, src = spec.partition("=")
+            content[repo_path] = Path(src).read_bytes()
+        parent = sl._git_text(root, "rev-parse", "HEAD")
+        tree = sl.build_resulting_tree(root, list(args.paths), parent, content)
+        hook = runner(["git", "show", f"{parent}:{MSG_HOOK_REL}"], cwd=cwd, capture_output=True,
+                      timeout=60)
+        if hook.returncode != 0:
+            return None, f"HEAD has no {MSG_HOOK_REL}"
+        with tempfile.TemporaryDirectory(prefix="se-msg-dry-run-") as tmp:
+            index, msg, chain = (Path(tmp, n) for n in ("index", "COMMIT_EDITMSG", "commit-msg"))
+            chain.write_bytes(hook.stdout)
+            msg.write_text(args.message, encoding="utf-8")
+            env = dict(os.environ, GIT_INDEX_FILE=str(index))
+            if runner(["git", "read-tree", tree], cwd=cwd, env=env, capture_output=True,
+                      timeout=60).returncode != 0:
+                return None, f"the landing's tree {tree[:9]} could not be read into an index"
+            r = runner(["sh", str(chain), str(msg)], cwd=cwd, env=env, capture_output=True,
+                       text=True, timeout=DRY_RUN_TIMEOUT_SECONDS)
+    except Exception as exc:  # noqa: BLE001 - named in the output; the unit still gates
+        return None, f"{type(exc).__name__}: {exc}"
+    return r.returncode, (r.stdout or "") + (r.stderr or "")
 
 
 def hand_off(argv: list, *, cwd: str | None = None, env=None, launch=None, follow=None,
-             salvage=None, now: float | None = None, out=None, running=None) -> int | None:
+             salvage=None, now: float | None = None, out=None, running=None,
+             message_gate=None) -> int | None:
     """None: land in place. An int: the landing was handled here, and this is its exit status --
     `DETACHED_RC` when it is still running in its own unit and the turn should end, 4 when its
     landed signal is one a running unit already holds (`signal_holder`).
@@ -290,7 +353,10 @@ def hand_off(argv: list, *, cwd: str | None = None, env=None, launch=None, follo
     WAITING_ON_THEIR_OWN_LANDING_2026-11-25.md). The unit lands, promotes under `SE_WORK_ID` and
     writes the signal; the executor reads the in-flight record and settles the claim when the unit
     exits. Only a unit that is NOT running once launched (it finished, or never started) is
-    followed, which then returns at once with its real status."""
+    followed, which then returns at once with its real status.
+
+    `MESSAGE_RED_RC` when the landing's message is refused by `dry_run_message_gate`: nothing is
+    armed, and the gate's own words are printed while the turn can still fix the message."""
     env = os.environ if env is None else env
     out = out or sys.stdout
     if not in_bounded_turn(env):
@@ -311,6 +377,15 @@ def hand_off(argv: list, *, cwd: str | None = None, env=None, launch=None, follo
               f"`{LANDED_SIGNAL_ENV}=/var/tmp/se-landed-<what-this-lands>.sha python3 -m "
               "tools.surgical_land ...`. Nothing was gated or changed.", file=out)
         return 4
+    mrc, said = (message_gate or dry_run_message_gate)(list(argv), cwd)
+    if mrc is None:
+        print(f"MESSAGE DRY RUN NOT RUN ({said}); the unit still runs the real chain.", file=out)
+    elif mrc != 0:
+        print(f"REFUSED BEFORE ARMING: the `commit-msg` chain is RED (rc={mrc}) on this landing's "
+              "message. A unit armed with it dies at this gate after the turn has ended, with "
+              "nobody left to fix it. Fix the message and re-run; nothing was armed or changed. "
+              f"The gate said:\n{said.rstrip()}", file=out)
+        return MESSAGE_RED_RC
     try:
         unit, log = launch(list(argv), cwd, env)
     except Exception as exc:  # noqa: BLE001 - every refusal is named below

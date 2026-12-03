@@ -2222,7 +2222,9 @@ def name_the_contested_paths(paths, supplied=None, root=None, out=None) -> list[
     return named
 
 
-def main(argv: list[str] | None = None) -> int:
+def build_parser() -> argparse.ArgumentParser:
+    """The door's argv, ONE parser: `bounded_landing.dry_run_message_gate` reads a landing's
+    message and paths with it before the unit is armed, so the two cannot disagree on the argv."""
     ap = argparse.ArgumentParser(
         prog="surgical_land",
         description="Commit exactly-named paths with the pre-commit gate run against the tree "
@@ -2260,6 +2262,11 @@ def main(argv: list[str] | None = None) -> int:
                          "exempting it from the stale-copy refusal. Printed on the landing, "
                          "because an exemption nobody can see is a hole rather than a decision.")
     ap.add_argument("paths", nargs="*", help="the exact paths to land")
+    return ap
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = build_parser()
     args = ap.parse_args(argv)
     if args.verify:
         rc, text = verify(ROOT, args.verify)
