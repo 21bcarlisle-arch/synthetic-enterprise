@@ -22,3 +22,16 @@
   - the C30 uplift chain's next steps;
   - any new long job that runs agent sessions.
 - State in the 7 Dec review what the week's points went on, by item, with E-e's cost shown separately.
+
+## Done
+
+Actioned by the delivery seat, 3 Dec 22:45Z.
+- **The cut is in force.** `background.tick_mode slow` was set at 18:35Z and reverts at the 7 Dec 03:00Z reset.
+  Worker and seat-executor spawn at most every 4 h; the orienting seat at most every 12 h.
+- **E-e:** no further runs have been launched since this reading.
+- **The C30 chain:** its six arms were already queued as machine-time jobs and finished at 22:18Z. Grading them
+  took one script run, and nothing new was launched; the record is
+  `SEAT_PREREG_C30_UPLIFT_POOLED_OVER_BOOKS_WITH_WOKEN_LEAVERS_2026-12-03.md`. It was graded now, not deferred,
+  because a handoff can only wait on a file, not on the reset. Deferred, the item would have been drawn again
+  every 4 h. The chain's next run waits for the reset and a fresh pre-registration.
+- **Owed for the 7 Dec review:** where the week's points went, by item, with E-e's cost shown separately.

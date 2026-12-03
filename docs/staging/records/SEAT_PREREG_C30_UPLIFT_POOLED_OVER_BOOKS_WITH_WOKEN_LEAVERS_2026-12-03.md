@@ -144,3 +144,55 @@ workdir and PYTHONPATH `/var/tmp/c30-woken-wt-030f1838c1`, `SE_POPULATION_SEED=<
 waits on the one before it (`--awaits`, follow deadline 14 h). The last output, `UPLIFT_61107.json`, is expected
 around 20:00Z. Then grade with `python3 -I /var/tmp/c30-woken/grade_pooled.py /var/tmp/c30-woken-out` (reader
 steps 1 and 3).
+
+## Graded (3 Dec 2026, 22:40Z): P1 to P4 all held; the uplift rule does not select
+
+**Q0, completed.** `ALL_61106.json`: 634 letters, **8** woken leavers (2018, 2021, 2023, 2024). Pooled over six
+books: 3,665 letters, **42** woken leavers. That is under 48, so **Q0 held**, and n clears the target of 32.
+*Correction beside the 12:10Z section:* it says the per-book mean "missed low". The mean was **higher** than
+predicted (now 7.0 against 4), and every book falls inside the predicted 0-to-9 range. Q0's stated refutation is
+on the pooled count only.
+
+**Reader checks.**
+- All six units `longjob-c30-woken-uplift-6110{2..7}` show `Result=success`, `ExecMainStatus=0`.
+- Every `UPLIFT_*.json` has `evidence /var/tmp/c30-uplift-out/TWIN.json`.
+- **Base.** `/var/tmp/c30-woken-wt-030f1838c1` no longer exists; it was removed after the chain finished, so its
+  HEAD cannot be read now. Its salvage commits are kept: `3acba032d6`, then `4b48f0c3f5` (20:08Z), then
+  `8c5db5ec5f` (22:18Z, the minute `UPLIFT_61107.json` was written). Salvage commits record uncommitted work too.
+  `git diff --name-only 030f1838c1 8c5db5ec5f` lists **five files, all under `docs/`**. So every arm ran the base's
+  code, and the drift is the docs-only salvage already described above.
+
+**Grader output** (`python3 -I /var/tmp/c30-woken/grade_pooled.py /var/tmp/c30-woken-out`, from `/tmp`):
+
+```
+61102: M1 -260.6  M2 +5844.2  withheld 431/625  woken withheld 5/5
+61103: M1 -988.2  M2 +2521.2  withheld 415/610  woken withheld 3/4
+61104: M1 -35.5  M2 -748.9  withheld 378/575  woken withheld 6/9
+61105: M1 -681.2  M2 -518.4  withheld 414/594  woken withheld 3/8
+61106: M1 -285.8  M2 +3790.9  withheld 435/634  woken withheld 6/8
+61107: M1 -531.6  M2 +3895.9  withheld 417/627  woken withheld 7/8
+POOLED M1 -2782.9  M2 +14785.0  M3 0.679 (2490/3665)
+POOLED M4 +0.035 (30/42 woken withheld)  P(k>=30 | random cut) 0.382  P(k<=30 | random cut) 0.738
+```
+
+| | Predicted | Measured | Grade |
+|---|---|---|---|
+| **P1** M3 | 0.65 (0.50 to 0.80) | **0.679** (2,490 of 3,665) | **held** |
+| **P2** M4 | 0.00 (−0.20 to +0.20) | **+0.035** (30 of 42; upper tail 0.38) | **held**: no selection, the thesis's first win is not shown |
+| **P3** M2, company | +£3k (+£0.5k to +£15k) | **+£14,785** | **held**, at the top of the range |
+| **P4** M1, household | −£3k (−£6k to −£1k) | **−£2,783** | **held** |
+
+**What this earns, by the reading fixed before the run.** P2 held. With 42 woken leavers the test had about 0.9
+power (the table above: 0.90 at n = 40, w = 0.68) against a true M4 of +0.20, and the rule withheld leavers at the same rate it withheld letters (71% against
+68%). So the uplift rule is a random cut as far as leavers go. The company's +£14.8k comes alongside a household
+loss of −£2.8k. By M2 that pair reads as **transfer**: re-fixes withheld, which households pay for. It is not
+value created by targeting. The leavers' gain at a rival is unrecorded (GAP §7.5a), so neither figure is a total.
+
+Two of the six books have a negative M2: 61104 at −£749 and 61105 at −£518. The per-book spread (−£0.7k to +£5.8k)
+is wide against the pooled mean. With six books, that spread is the honest bound on P3, and P3 is a sign
+prediction that holds on the pool, not on every book.
+
+**Next question (not launched; usage is held to 0.3/h until the 7 Dec reset).** This is about what the twin knows,
+not about adding books. `TWIN.json` is one half-book on seed 61101, and it held 4 woken leavers. An uplift model fitted
+on 4 positives cannot tell leavers from re-fixers. The smallest run that answers this is the same six pairs with
+evidence pooled from the six ALL books (42 positives). It waits for the reset and a fresh pre-registration.
