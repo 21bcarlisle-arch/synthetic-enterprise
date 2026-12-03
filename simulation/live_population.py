@@ -1128,7 +1128,57 @@ def market_cheapest_ex_vat(commodity: str, date_str: str) -> Optional[float]:
     return default * (1.0 - gap) / (1.0 + DOMESTIC_VAT_RATE)
 
 
-def first_term_offer_fn(*, elec_daily, gas_daily):
+#: THE WIN LEG IN THE PROSPECT'S OWN POUNDS (PB5, 2026-12-02), OFF. Every prospect's response to our
+#: quote was scaled by the one market-average `CALIBRATION_ANNUAL_BILL_GBP`, so a large home was not
+#: cheaper to win, while the renewal leg already feels the differential against the household's own
+#: billed pounds. Ofgem/BMG 2024: households value savings "in absolute terms rather than in
+#: proportion to their bill". Taken, the offer carries `prospect_annual_bill_gbp` and the funnel
+#: feels the differential against it. A baseline fidelity change, decided blind to company results;
+#: off so standing books reproduce. Evidence: `docs/market_research/pounds_or_percent_the_scale_a_gb_
+#: switching_decision_keys_on_2026-12-02.md` §3.1. Prereg:
+#: `docs/staging/records/SEAT_PREREG_THE_WIN_LEG_IN_THE_PROSPECTS_OWN_POUNDS_2026-12-02.md`.
+WIN_A_PROSPECT_IN_ITS_OWN_POUNDS: bool = False
+
+
+def prospect_annual_bill_gbp(prospect, in_market, base_seed: Optional[int] = None) -> Optional[float]:
+    """This prospect's own annual bill, ex-VAT, at the market's cheapest deal on its in-market day.
+
+    The pounds the household would set our quote against: its own consumption on each fuel the home
+    takes from us (`_won_fuel_arrangement`, the same coin the won book reads) at
+    `market_cheapest_ex_vat`, plus a year of the cap's standing charge. EX-VAT, the basis of the
+    renewal leg's billed `revenue_gbp`, so the two legs feel one scale.
+
+    None, never a guess, where the market rate is unknown or the home takes no fuel the published
+    tables can price. A dual home whose gas band has no published AQ is scaled on its electricity
+    alone, which understates its pounds (the conservative direction for "large homes are cheaper to
+    win", F11).
+    """
+    from simulation.policy_costs import (
+        get_electricity_standing_charge_per_day,
+        get_gas_standing_charge_per_day,
+    )
+
+    day = in_market.isoformat()
+    seed = _DEFAULT_BASE_SEED if base_seed is None else base_seed
+    arrangement = _won_fuel_arrangement(prospect, seed)
+    legs = []
+    if arrangement != "gas" and prospect.eac_kwh:
+        legs.append(("electricity", float(prospect.eac_kwh),
+                     get_electricity_standing_charge_per_day(day, prospect.segment)))
+    if arrangement != "electricity":
+        aq = _gas_aq_kwh(prospect.customer_id, prospect.consumption_band)
+        if aq is not None:
+            legs.append(("gas", aq, get_gas_standing_charge_per_day(day, prospect.segment)))
+    total = 0.0
+    for fuel, kwh, standing_per_day in legs:
+        rate = market_cheapest_ex_vat(fuel, day)
+        if not rate:
+            return None
+        total += kwh * rate / 1000.0 + 365.0 * standing_per_day
+    return total if total > 0 else None
+
+
+def first_term_offer_fn(*, elec_daily, gas_daily, base_seed: Optional[int] = None):
     """The campaign's quote, asked before the win (`plan_growth_campaign(first_term_offer_fn=)`).
 
     The company strikes and gates the first term through `growth_desk.quote_first_term`, from the
@@ -1196,6 +1246,8 @@ def first_term_offer_fn(*, elec_daily, gas_daily):
                   # term can be contracted on it (`CONTRACT_THE_FIRST_TERM_AT_THE_QUOTED_STRIKE`).
                   # The funnel reads only the two keys above.
                   "unit_rate_per_mwh": quote.unit_rate_per_mwh}
+        if WIN_A_PROSPECT_IN_ITS_OWN_POUNDS:
+            result["annual_bill_gbp"] = prospect_annual_bill_gbp(prospect, in_market, base_seed)
         if not gas:
             # THE GAS HALF OF A DUAL-FUEL QUOTE (2026-11-27). Each fuel is its own contract with
             # its own unit rate on its own label (§14 of the first-term page), so a household
@@ -1245,7 +1297,7 @@ QUOTED_FIRST_TERM_RATE_KEY = "quoted_first_term_unit_rate_gbp_per_mwh"
 FIRST_TERM_QUOTE_STATE: dict = {"state": None}
 
 
-def _campaign_offer_fn():
+def _campaign_offer_fn(base_seed: Optional[int] = None):
     from sim.cache_store import daily_ssp_rows, get_cached_daily_ssp
     from sim.gas_prices_history import load_nbp_history
 
@@ -1258,7 +1310,7 @@ def _campaign_offer_fn():
         gas = daily_ssp_rows(load_nbp_history())
     except OSError:
         gas = None
-    return first_term_offer_fn(elec_daily=elec, gas_daily=gas)
+    return first_term_offer_fn(elec_daily=elec, gas_daily=gas, base_seed=base_seed)
 
 
 def _quote_recorder(offer_fn, quoted_strikes: dict):
@@ -1377,7 +1429,7 @@ def _resolve_campaign(book: List[dict], seed: int, *, persist: bool = True,
         # that prospect's position against the market's cheapest deal. Daily rows, never the
         # half-hourly file: 2 MB rather than 376 MB at import. No SSP cache means no quote, said
         # in the record below rather than priced off a stand-in.
-        first_term_offer_fn=_quote_recorder(_campaign_offer_fn(), quoted_strikes),
+        first_term_offer_fn=_quote_recorder(_campaign_offer_fn(seed), quoted_strikes),
     )
     # The seed the won homes' fuel coin is drawn on (`_won_customer_dicts`).
     outcome["base_seed"] = seed

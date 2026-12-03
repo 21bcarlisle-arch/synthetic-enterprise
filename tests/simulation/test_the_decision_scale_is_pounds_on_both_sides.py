@@ -157,3 +157,110 @@ def test_the_desk_books_equal_pounds_as_equal_exposure():
     assert max(pounds) - min(pounds) < 1e-9, pounds
     percent = [_desk_booked_exposure(p, k, VALUE_ARM_LEARNED_POLICY) for p, k in triple]
     assert max(percent) - min(percent) > 0.05, f"the percent-keyed desk must red this: {percent}"
+
+
+# --- The world's WIN leg: a prospect taking our quote (PB5, 2026-12-02) -------------------------
+#
+# Behind `live_population.WIN_A_PROSPECT_IN_ITS_OWN_POUNDS` (off). Three links, each its own leg:
+# the funnel feels the differential against the bill it is handed, the campaign hands it the bill
+# the offer carries, and the offer carries the prospect's own bill when the switch is taken.
+# Breaking any one of them leaves the run percent-keyed, and one of these reds.
+
+def _win(pct: float, bill: float | None) -> float:
+    from simulation.acquisition_funnel import _quote_to_application_rate
+    return _quote_to_application_rate("resi", pct, None, bill)
+
+
+def test_the_world_win_decision_answers_equal_pounds_equally():
+    responses = [_win(d, b) for d, b in _SAME_POUNDS]
+    assert max(responses) < 1.0, f"the clamp would make the invariance vacuous: {responses}"
+    assert max(responses) - min(responses) < 1e-9, responses
+    dearer = [_win(-d, b) for d, b in _SAME_POUNDS]
+    assert max(dearer) - min(dearer) < 1e-9, dearer
+
+
+def test_a_percent_keyed_win_leg_reds_the_invariance():
+    """The control can fail: the market-average scale, the leg as it stood before PB5."""
+    responses = [_win(d, None) for d, _ in _SAME_POUNDS]
+    assert max(responses) - min(responses) > 0.05, responses
+
+
+def test_the_win_decision_rises_with_the_bill_and_adds_no_level_term_at_parity():
+    cheaper = [_win(-0.05, b) for b in (600.0, 1700.0, 3400.0)]
+    assert cheaper[0] < cheaper[1] < cheaper[2], cheaper
+    parity = [_win(0.0, b) for b in (600.0, 1700.0, 3400.0)]
+    assert max(parity) - min(parity) < 1e-12, parity
+
+
+def test_a_non_domestic_prospect_keeps_the_market_scale():
+    from simulation.acquisition_funnel import _quote_to_application_rate
+    assert (_quote_to_application_rate("SME", -0.05, None, 500_000.0)
+            == _quote_to_application_rate("SME", -0.05))
+
+
+class _Spy:
+    def __init__(self):
+        self.kw = []
+
+    def __call__(self, segment, seed, term_start, credit_bureau, total_amount_gbp, **kw):
+        self.kw.append(kw)
+
+        class _R:
+            won = False
+            total_cost_gbp = total_amount_gbp
+            stage_reached = "application"
+        return _R()
+
+
+def _campaign_kwargs(offer):
+    import datetime as dt
+
+    import simulation.net_new_acquisition as nna
+    spy = _Spy()
+    nna.plan_growth_campaign(
+        years=[2018], base_seed=42, opening_net_assets_gbp=2_000_000.0,
+        accounts_held_at_start=14, horizon_end=dt.date(2026, 1, 1), credit_bureau=None,
+        cost_per_quote_gbp={"resi": 20.0, "SME": 50.0}, run_funnel=spy,
+        quote_budget_fn=lambda net_assets_gbp, accounts_held, quotes_issued_to_date=0,
+        wins_to_date=0, as_of=None: {
+            "quotes": 8, "binding": "capital", "headroom_gbp": net_assets_gbp},
+        customer_year_budget=100_000.0, first_term_offer_fn=offer,
+    )
+    assert spy.kw, "the campaign must reach the funnel for this to test anything"
+    return spy.kw
+
+
+def test_the_campaign_hands_the_funnel_the_bill_the_offer_carries_and_nothing_when_it_carries_none():
+    with_bill = _campaign_kwargs(lambda p, d: {
+        "quoted": True, "price_differential_pct": -0.05, "annual_bill_gbp": float(p.eac_kwh)})
+    assert all(kw.get("annual_bill_gbp") is not None for kw in with_bill), with_bill
+    without = _campaign_kwargs(lambda p, d: {"quoted": True, "price_differential_pct": -0.05})
+    assert all("annual_bill_gbp" not in kw for kw in without), without
+
+
+def _offer_prospect(eac_kwh: float):
+    from types import SimpleNamespace
+    return SimpleNamespace(segment="resi", commodity="electricity", tariff_type=None,
+                           eac_kwh=eac_kwh, customer_id=f"PB5-{int(eac_kwh)}",
+                           consumption_band=None, premise=None)
+
+
+def _offer(eac_kwh: float):
+    import datetime as dt
+
+    from simulation.live_population import first_term_offer_fn
+    history = [((dt.date(2015, 11, 1) + dt.timedelta(days=i)).isoformat(), 48, 40.0)
+               for i in range(3500)]
+    return first_term_offer_fn(elec_daily=history, gas_daily=None)(
+        _offer_prospect(eac_kwh), dt.date(2018, 6, 1))
+
+
+def test_the_switch_puts_the_prospects_own_pounds_on_the_offer(monkeypatch):
+    import simulation.live_population as lp
+    assert lp.WIN_A_PROSPECT_IN_ITS_OWN_POUNDS is False, "standing books reproduce: off"
+    off = _offer(2900.0)
+    assert off["quoted"] and "annual_bill_gbp" not in off, off
+    monkeypatch.setattr(lp, "WIN_A_PROSPECT_IN_ITS_OWN_POUNDS", True)
+    bills = [_offer(k)["annual_bill_gbp"] for k in (1500.0, 2900.0, 6000.0)]
+    assert all(b is not None for b in bills), bills
+    assert bills[0] < bills[1] < bills[2], bills

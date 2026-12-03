@@ -124,3 +124,19 @@ learned leg at both sites: equal pounds book equal exposure, equal pounds get eq
 the percent-keyed arm is shown to fail both. The pair that would turn the switch on is
 pre-registered in `docs/staging/records/SEAT_PREREG_B8_CORRECTION_IN_POUNDS_2026-12-02.md`. It has not
 been run.
+
+## 6. §3.1 is built, behind a switch (2026-12-02)
+
+`simulation.live_population.WIN_A_PROSPECT_IN_ITS_OWN_POUNDS` (default off) puts each prospect's
+own annual bill on the campaign's offer: ex-VAT, at the market's cheapest deal, plus a year of the
+cap's standing charge, across the fuels the home takes (`prospect_annual_bill_gbp`). The funnel's
+quote→application stage feels the differential against that bill, which is the renewal leg's own
+scale. Measured on the drawn prospects (seed 20260724): the 2018 median bill is £671 and the 2024
+median £1,258, both under the old £1,700. So the switch also **damps** the win response in every
+year to 2021. That is a level change, not only a size slope, and it is pre-registered as such:
+`docs/staging/records/SEAT_PREREG_THE_WIN_LEG_IN_THE_PROSPECTS_OWN_POUNDS_2026-12-02.md`. Not run.
+The control in §4 now covers the win leg at its three links: the funnel, the campaign's hand-off
+and the offer.
+
+**GAP:** both world legs are ex-VAT, while the household is shown an inc-VAT figure. That
+understates the pounds felt by 5% on both legs alike.

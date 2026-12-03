@@ -141,7 +141,8 @@ class AcquisitionFunnelResult:
 
 
 def _quote_to_application_rate(segment: str, price_differential_pct: float = 0.0,
-                               price_sensitivity: float | None = None) -> float:
+                               price_sensitivity: float | None = None,
+                               annual_bill_gbp: float | None = None) -> float:
     """Quote -> application, and the ONE stage our own price position reaches.
 
     Atom `PB3_book_growth_as_earned_outcome`, exit criterion (b1), 2026-08-25. Until now
@@ -177,8 +178,14 @@ def _quote_to_application_rate(segment: str, price_differential_pct: float = 0.0
     with one weight whether it is being won or kept. None is the one population response, exactly
     as before. At parity it changes nothing either way: it scales the differential, and the
     differential is zero.
+
+    `annual_bill_gbp` (PB5, 2026-12-02) is THIS prospect's own annual bill at the market's cheapest
+    deal, so the differential is felt as the pounds it is worth to this home, as the renewal leg
+    already feels it. None keeps the one market-average scale. Domestic only, by `bill_scale_for`'s
+    rule: a non-domestic prospect keeps the market-average scale whatever is passed.
     """
     from simulation.market_switching_propensity import (
+        bill_scale_for,
         offer_position_multiplier,
         perceived_price_differential,
     )
@@ -186,7 +193,8 @@ def _quote_to_application_rate(segment: str, price_differential_pct: float = 0.0
     base = QUOTE_TO_APPLICATION.get(segment, QUOTE_TO_APPLICATION["resi"])
     felt = (price_differential_pct if price_sensitivity is None
             else perceived_price_differential(price_differential_pct, price_sensitivity))
-    return min(1.0, base * offer_position_multiplier(felt))
+    return min(1.0, base * offer_position_multiplier(
+        felt, bill_scale_for(segment, annual_bill_gbp)))
 
 
 def _credit_check_to_onboarding_rate(segment: str) -> float:
@@ -222,7 +230,8 @@ def _stage_day_offset(seed: str, stage: str) -> int:
 
 def run_acquisition_funnel(segment, seed, term_start, credit_bureau, total_amount_gbp,
                            price_differential_pct: float = 0.0,
-                           price_sensitivity: float | None = None):
+                           price_sensitivity: float | None = None,
+                           annual_bill_gbp: float | None = None):
     """Run quote -> application -> credit_check -> onboarding -> cooling_off.
 
     credit_bureau must expose .check_credit(applicant_id, segment, seed) -> result
@@ -247,6 +256,9 @@ def run_acquisition_funnel(segment, seed, term_start, credit_bureau, total_amoun
 
     price_sensitivity is the prospect's own latent elasticity, or None for the one population
     response -- see `_quote_to_application_rate`. Sim-internal; nothing here returns it.
+
+    annual_bill_gbp is the prospect's own annual bill in pounds, or None for the market-average
+    scale -- see `_quote_to_application_rate`. Sim-internal, like the elasticity.
 
     THE WALL (KNIFE pass 3, design B6_cpa_is_company_accounting)
     ------------------------------------------------------------
@@ -295,8 +307,10 @@ def run_acquisition_funnel(segment, seed, term_start, credit_bureau, total_amoun
         seed, "application",
         # The two-argument call when no weight is given, so the switch-off run makes exactly the
         # call it made before the 2026-10-08 ruling.
-        _quote_to_application_rate(segment, price_differential_pct) if price_sensitivity is None
-        else _quote_to_application_rate(segment, price_differential_pct, price_sensitivity),
+        _quote_to_application_rate(segment, price_differential_pct)
+        if price_sensitivity is None and annual_bill_gbp is None
+        else _quote_to_application_rate(segment, price_differential_pct, price_sensitivity,
+                                        annual_bill_gbp),
     )
     _record("application", passed)
     if not passed:

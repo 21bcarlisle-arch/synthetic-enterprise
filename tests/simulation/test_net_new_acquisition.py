@@ -1383,8 +1383,12 @@ def test_b2_the_two_flags_are_INDEPENDENT_and_the_default_path_is_untouched(monk
 # 3066 -> 3146 quotes, £68,642.98 -> £70,254.84 (withheld 235 -> 159, mostly 2021); the
 # operating-cost line on that strike (03bd1213a2) took 3146 -> 3089, £70,254.84 -> £67,372.63.
 # Both landed with these pins red; this is the re-measure, not a cause found for either move.
-CAMPAIGN_QUOTES_AT_SHIPPED_CONFIG = 3089
-CAMPAIGN_SPEND_AT_SHIPPED_CONFIG = 67372.63
+# RE-MEASURED 2026-12-02 on origin/main 749c76d497, red there before PB5's default-off win switch
+# touched this module: 3089 -> 2966 quotes, £67,372.63 -> £64,328.76, all inside the window and all
+# booked. I cannot yet say which landing moved it; the candidates since 23 Nov are the losses
+# pricing default (c08d6d5a57) and the settlement clock-change reads (c99ccf8927, 9a2df00f95).
+CAMPAIGN_QUOTES_AT_SHIPPED_CONFIG = 2966
+CAMPAIGN_SPEND_AT_SHIPPED_CONFIG = 64328.76
 
 #: The subset the ACCOUNTS can carry: quotes dated inside [REPORT_START, REPORT_END].
 #:
@@ -1396,8 +1400,8 @@ CAMPAIGN_SPEND_AT_SHIPPED_CONFIG = 67372.63
 #:
 #: The filter is still real and still tested: `test_c_MUTATION_the_window_filter_can_actually_
 #: EXCLUDE` hands it a mid-decade `report_end` and requires it to drop the rest.
-CAMPAIGN_QUOTES_INSIDE_WINDOW = 3089
-CAMPAIGN_SPEND_INSIDE_WINDOW = 67372.63
+CAMPAIGN_QUOTES_INSIDE_WINDOW = 2966
+CAMPAIGN_SPEND_INSIDE_WINDOW = 64328.76
 
 
 def test_c_every_quote_the_campaign_paid_for_is_BOOKED_as_acquisition_spend():

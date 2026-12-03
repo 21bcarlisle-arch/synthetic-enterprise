@@ -1485,6 +1485,10 @@ def plan_growth_campaign(
                     # new parameter.
                     **({} if offer is None
                        else {"price_differential_pct": offer["price_differential_pct"]}),
+                    # The prospect's own pounds (PB5), present only when the offer carries
+                    # them, which only `live_population.WIN_A_PROSPECT_IN_ITS_OWN_POUNDS` does.
+                    **({"annual_bill_gbp": offer["annual_bill_gbp"]}
+                       if offer is not None and offer.get("annual_bill_gbp") is not None else {}),
                     # The prospect's OWN elasticity, passed only when the switch is on so an
                     # injected test funnel and the switch-off run see the old call exactly.
                     **({"price_sensitivity": price_elasticity_for_prospect(
