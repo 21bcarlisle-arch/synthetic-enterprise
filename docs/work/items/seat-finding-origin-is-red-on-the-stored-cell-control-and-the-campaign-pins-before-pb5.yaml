@@ -1,0 +1,26 @@
+id: seat-finding-origin-is-red-on-the-stored-cell-control-and-the-campaign-pins-before-pb5
+title: Origin is red on the stored-cell control and on the campaign pins, and neither red is PB5's (2026-12-03)
+lane: world
+kind: correctness
+affects: null
+class: standard
+severity: LATENT
+source: finding
+evidence:
+- docs/staging/SEAT_FINDING_ORIGIN_IS_RED_ON_THE_STORED_CELL_CONTROL_AND_THE_CAMPAIGN_PINS_BEFORE_PB5_2026-12-03.md
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: W1_14_weather_cells_for_household_heat_load
+blocked_by: []
+occurrences: 1
+state: open
+opened_at: '2026-12-03T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked: null
+obsolete: null
+finding_lane: W1_market_weather
