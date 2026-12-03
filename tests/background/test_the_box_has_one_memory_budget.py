@@ -230,3 +230,33 @@ def test_a_landing_waits_only_for_runs_that_were_refused_before_it(tmp_path, mon
         for p in procs:
             if p.poll() is None:
                 _end(p)
+
+
+def test_a_declared_peak_above_the_whole_box_REFUSES_AT_ONCE_and_names_itself(tmp_path, monkeypatch):
+    """Defect: EP1 R1's held-out members declared 998,567,889 MB against a 23,010 MB box and
+    queued four hours each before QueueTimeout (2 Dec). A weight no wait can admit refuses on the
+    first ask. A weight that fits, on a box that is full right now, still QUEUES: a door that
+    refuses everything reds the second half."""
+    monkeypatch.delenv(rh.ADMITTED_ENV, raising=False)
+    real_admit = rh.admit
+    box = {"available_mb": 23000.0}
+
+    def admit(job_class, **kw):
+        kw.update(_box(tmp_path, box["available_mb"], total_mb=24034.0))
+        return real_admit(job_class, **kw)
+
+    monkeypatch.setattr(rh, "admit", admit)
+    kw = {"reservations_path": tmp_path / "ledger.json", "landings_path": tmp_path / "landings.json",
+          "deferral_log_path": tmp_path / "d.jsonl"}
+    slept = []
+    with pytest.raises(rh.NeverFits, match=r"sim_run declares 998,567,889 MB, above the whole "
+                                           r"23,010 MB box budget"):
+        with rh.queued("sim_run", weight_mb=998567889, deadline_seconds=0, sleep=slept.append,
+                       **kw):
+            pytest.fail("a job larger than the box was admitted")
+    assert slept == [], f"it waited {len(slept)} poll(s) for room that can never exist"
+    box["available_mb"] = 1500.0
+    with pytest.raises(rh.QueueTimeout) as waited:
+        with rh.queued("sim_run", weight_mb=7066, deadline_seconds=0, sleep=slept.append, **kw):
+            pass
+    assert not isinstance(waited.value, rh.NeverFits), "a job that fits the box refused at once"
