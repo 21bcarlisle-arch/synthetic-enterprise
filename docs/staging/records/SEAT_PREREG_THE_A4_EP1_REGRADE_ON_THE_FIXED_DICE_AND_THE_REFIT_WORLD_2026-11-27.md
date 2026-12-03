@@ -111,8 +111,25 @@ question (R5).
 
 ## 7. Pin (written by the launching tick, before launch)
 
-- Base sha: *(not yet)*
-- Re-ported `ep1.patch` sha256: *(not yet)*
+- Base sha: `030f1838c1f36d205bd856b876165a60e5c26e6d` (the sha in `/var/tmp/se-fix0-anchor-refit-landed.sha`; the
+  rankq re-grade's base). Detached, locked worktree `/var/tmp/se-ep1a4-refit-wt`, which carries
+  `tests/simulation/test_an_offer_is_answered_on_the_roll_the_floor_redrew.py`.
+- Re-ported `ep1.patch` sha256: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`, **the empty
+  diff**. This corrects §1's expectation that the void patch needed porting: the three decision-path pieces
+  (`clv_three_horizon.discount_rate_at`, the chain passing `discount_rate`, the policy field
+  `renewal_discount_rate_dated`) are already on origin at the base. The driver refuses to run if
+  `git diff 030f1838c1 -- company saas sim simulation tools tests` hashes to anything else.
+- Driver `/var/tmp/se-ep1a4-refit-driver/driver.py` sha256 `9b2ce963…`, wrapper `run.sh` `2a601734…`, grader
+  `grade_ep1.py` `0f1156fe…` (unchanged from the void grade's; all in that directory's `SOURCES`). Output
+  `/var/tmp/se-ep1a4-refit-out`, never `/var/tmp/vtn-out`.
+- **Book size, stated before any output exists:** at this base seed 61118 draws 850 accounts, not 1,027.
+- **Order of events, for §6.3.** The run was queued at 00:08:53Z on 3 Dec as
+  `longjob-ep1-a4-regrade-refit-fix0-queued`, behind the rankq re-grade. This pin was written to disk before then,
+  but both landings of it were refused (no `NEXT:` trailer), so at queue time it was not on origin. `run.sh`
+  will not start the driver until this pin line is on `origin/main` (it exits 7 otherwise). So the launch still
+  cannot come before the pin. At 03:1xZ the run worktree was found moved by `fork_salvage` to a `SALVAGE(auto)`
+  commit (observability files only; code diff still empty). It was put back at the base and `git worktree lock`ed
+  before any output, so `producing_commit` should read the base.
 
 ## Reverse
 
