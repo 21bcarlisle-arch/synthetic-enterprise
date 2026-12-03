@@ -27,8 +27,11 @@ def _flat_history(price: float, start: str = "2015-11-01", end: str = "2025-06-0
 
 
 def _prospect(tariff_type=None, commodity="electricity"):
+    # customer_id and consumption_band are on every real prospect: the offer strikes the gas half
+    # of a dual-fuel quote on the AQ its band publishes (`_gas_aq_kwh`, 27 Nov). Without them the
+    # fixture raised AttributeError before any electricity outcome could be read.
     return SimpleNamespace(segment="resi", commodity=commodity, tariff_type=tariff_type,
-                           eac_kwh=2900.0)
+                           eac_kwh=2900.0, customer_id="prospect-test", consumption_band="MEDIUM")
 
 
 def test_every_outcome_of_the_quote_is_reachable_and_tellable_apart():

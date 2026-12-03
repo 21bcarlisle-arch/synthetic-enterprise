@@ -26,21 +26,18 @@ THE COMPANY'S READING, stated so it can be disagreed with:
     and non-domestic losses are not published here (GAP). The world charges none to a non-domestic
     supply. That disagreement is counted in the pre-registration and not hidden.
 
-DEFAULT ON since 2026-12-02. The pair graded none of its pre-registered off-rule's conditions,
-once each was read on the book the company would have had rather than on the sample this machine's
-settlement ceiling fixes. The record is in `docs/staging/records/`:
-`SEAT_RESULT_THE_LOSSES_SWITCH_FLIPS_ON_THE_REPRESENTED_BOOK_2026-12-02.md`.
-Off, every function here returns its input unchanged. The switch is kept only as the pair's
-instrument, and goes once a book on this default has been graded.
+ALWAYS ON. It was a switch from 1 Dec, defaulted on 2 Dec
+(`docs/staging/records/SEAT_RESULT_THE_LOSSES_SWITCH_FLIPS_ON_THE_REPRESENTED_BOOK_2026-12-02.md`),
+and deleted on 3 Dec once a default book graded P1
+(`docs/staging/records/SEAT_PREREG_P1_ON_THE_STAMPED_STRIKE_2026-12-03.md`): on the da119f5e46
+book, 410 of 410 stamped strikes recompute to 1.0000 with losses and to a median 1.0401 without,
+so the book can tell the arms apart and it is the on arm. There is no off arm to take.
 """
 from __future__ import annotations
 
 import json
 from bisect import bisect_right
 from pathlib import Path
-
-#: Taken 2026-12-02 on the represented book. Off is the pair's other arm, nothing more.
-COMPANY_PRICES_SETTLEMENT_LOSSES: bool = True
 
 _CAP_LOSS_COMMONS = (
     Path(__file__).resolve().parents[2]
@@ -86,12 +83,10 @@ def energy_cost_per_metered_mwh(forward_gbp_per_mwh: float, *, commodity: str | 
     """The forward price restated per metered MWh: what the energy behind one MWh on the meter
     costs once settlement has grossed it up for losses.
 
-    Unchanged when the switch is off, and for gas, whose shrinkage is a different mechanism
-    (Unidentified Gas, `gas_settlement`). With the switch on, a caller that does not say which
-    fuel it prices is refused rather than priced as gas.
+    Unchanged for gas, whose shrinkage is a different mechanism (Unidentified Gas,
+    `gas_settlement`). A caller that does not say which fuel it prices is refused rather than
+    priced as gas.
     """
-    if not COMPANY_PRICES_SETTLEMENT_LOSSES:
-        return forward_gbp_per_mwh
     if commodity is None:
         raise ValueError("pricing electricity losses needs the commodity: an unnamed fuel would be "
                          "priced without losses, which asserts they are zero")

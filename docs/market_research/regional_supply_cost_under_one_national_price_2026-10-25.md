@@ -250,6 +250,10 @@ book the company would have had, gave net +£7.5k and electricity accounts at en
 On the settled sample, which this machine's ceiling holds at a fixed size, it read +£14.6k and +2%.
 `docs/staging/records/SEAT_RESULT_THE_LOSSES_SWITCH_FLIPS_ON_THE_REPRESENTED_BOOK_2026-12-02.md`.
 
+*Update 2026-12-03.* The switch is deleted: the company always prices electricity losses. P1 graded
+on the default book at da119f5e46 (`docs/staging/records/SEAT_PREREG_P1_ON_THE_STAMPED_STRIKE_2026-12-03.md`):
+410 of 410 stamped strikes recompute at 1.0000 with losses on, and at a median 1.0401 with them off.
+
 **The finding this produces, and its direction.** Losses are not a regional subtlety. They are a
 **national ~9–12% uplift on the energy line**, and the world omits all of it. It is published in the
 cap: the cap's DF allowance is scaled by the loss multiplier, as shown in §1. So any revenue or price

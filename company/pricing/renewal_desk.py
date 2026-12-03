@@ -251,7 +251,7 @@ def strike_fixed_unit_rate(
     if tariff_type == "flex":
         return FixedRateStrike(None, locked_policy, locked_network)
 
-    # Per METERED MWh: settlement grosses electricity up for losses (`settlement_losses`, off).
+    # Per METERED MWh: settlement grosses electricity up for losses (`settlement_losses`).
     return FixedRateStrike(
         price_fixed_tariff(
             energy_cost_per_metered_mwh(company_forward_price_gbp_per_mwh, commodity=commodity,

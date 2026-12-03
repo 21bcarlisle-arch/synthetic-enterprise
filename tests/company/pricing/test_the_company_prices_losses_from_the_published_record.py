@@ -4,7 +4,7 @@ never from the world's reading of it.
 Defect this catches: the company's loss uplift taken from `simulation.hedged_settlement`'s
 `SETTLEMENT_LOSSES_APPLIED`, from `simulation.policy_costs.get_electricity_loss_multiplier`, or from
 any world module. That would hand the supplier the world's settlement as a pricing input (W6, the
-epistemic wall). It also catches a switch that cannot be taken, and a gas term priced with
+epistemic wall). It also catches electricity priced without losses, and a gas term priced with
 electricity's losses.
 """
 from __future__ import annotations
@@ -33,16 +33,15 @@ def _strike(commodity: str) -> float:
     ).unit_rate_gbp_per_mwh
 
 
-def test_the_switch_can_be_taken_and_moves_the_floor_and_the_strike_together(monkeypatch):
-    """One control over the partition: off moves nothing, on lifts electricity's floor and strike
-    by the same amount, and leaves gas alone."""
-    monkeypatch.setattr(losses, "COMPANY_PRICES_SETTLEMENT_LOSSES", False)
-    off = {c: (_floor(c), _strike(c)) for c in ("electricity", "gas")}
-    assert off["electricity"] == off["gas"]
-
-    monkeypatch.setattr(losses, "COMPANY_PRICES_SETTLEMENT_LOSSES", True)
+def test_electricity_carries_losses_in_the_floor_and_the_strike_together_and_gas_does_not():
+    """One control over the partition. Gas at the same inputs is the no-losses price (its
+    shrinkage is another mechanism), so electricity must sit above it by the same amount in the
+    floor and the strike. The off arm was deleted on 3 Dec after P1 graded
+    (docs/staging/records/SEAT_PREREG_P1_ON_THE_STAMPED_STRIKE_2026-12-03.md)."""
+    off = {"electricity": (_floor("gas"), _strike("gas"))}
     on = {c: (_floor(c), _strike(c)) for c in ("electricity", "gas")}
-    assert on["gas"] == off["gas"]
+    assert on["gas"][0] == pytest.approx(
+        pre_margin_unit_rate(80.0, "2022-04-01", 20.0, 30.0, commodity="gas"))
     lift_floor = on["electricity"][0] - off["electricity"][0]
     lift_strike = on["electricity"][1] - off["electricity"][1]
     assert lift_floor > 0
@@ -52,19 +51,17 @@ def test_the_switch_can_be_taken_and_moves_the_floor_and_the_strike_together(mon
                            commodity="electricity") == on["electricity"][0]
 
 
-def test_the_uplift_is_the_published_column_in_force_on_the_pricing_date(monkeypatch):
+def test_the_uplift_is_the_published_column_in_force_on_the_pricing_date():
     """Apr-Sep 2022's published GB median, single rate, read from the commons artefact itself."""
     import json
     record = json.loads(losses._CAP_LOSS_COMMONS.read_text())
     column = next(p for p in record["periods"] if p["starts"] <= "2022-04-01" < p["ends_before"])
-    monkeypatch.setattr(losses, "COMPANY_PRICES_SETTLEMENT_LOSSES", True)
     assert losses.energy_cost_per_metered_mwh(
         100.0, commodity="electricity", as_of="2022-04-01"
     ) == pytest.approx(100.0 * column["single_rate"]["gb_median"])
 
 
-def test_switched_on_an_unnamed_fuel_is_refused_with_its_reason(monkeypatch):
-    monkeypatch.setattr(losses, "COMPANY_PRICES_SETTLEMENT_LOSSES", True)
+def test_an_unnamed_fuel_is_refused_with_its_reason():
     with pytest.raises(ValueError, match="needs the commodity"):
         _floor(None)
 
@@ -75,7 +72,6 @@ def test_the_uplift_does_not_move_when_the_world_settles_differently(monkeypatch
     import simulation.hedged_settlement as world_settlement
     import simulation.policy_costs as world_costs
 
-    monkeypatch.setattr(losses, "COMPANY_PRICES_SETTLEMENT_LOSSES", True)
     before = _floor("electricity")
     monkeypatch.setattr(world_settlement, "SETTLEMENT_LOSSES_APPLIED",
                         not world_settlement.SETTLEMENT_LOSSES_APPLIED)
