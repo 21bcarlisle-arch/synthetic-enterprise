@@ -60,7 +60,7 @@ def test_the_company_renewal_belief_rises_with_size_at_a_fixed_percentage_and_no
 # percent-keyed exposure breaks the invariance above for any non-zero delta. The ledger below
 # teaches a delta from renewals booked through the churn desk's own exposure, so learning and
 # applying are both under test: switch either one back to percent and the equal-pounds triple
-# answers unequally (`_PERCENT_KEYED` proves it can).
+# answers unequally (the `_IN_PERCENT_` arm proves it can).
 
 def _learned_ledger():
     from company.crm.competitive_pressure import CompetitivePressureLedger
@@ -102,23 +102,23 @@ def _learned_spread(policy) -> tuple[float, list[float]]:
 
 
 def test_the_learned_correction_answers_equal_pounds_equally():
-    from company.policy.decision_policy import VALUE_ARM_LEARNED_IN_POUNDS_POLICY
-    delta, responses = _learned_spread(VALUE_ARM_LEARNED_IN_POUNDS_POLICY)
+    from company.policy.decision_policy import VALUE_ARM_LEARNED_POLICY
+    delta, responses = _learned_spread(VALUE_ARM_LEARNED_POLICY)
     assert abs(delta) > 0.01, f"the ledger must teach a correction for this to test it: {delta}"
     assert max(responses) - min(responses) < 1e-9, responses
 
 
 def test_a_percent_keyed_learned_correction_reds_the_invariance():
-    """The control can fail: the standing percent-keyed arm, same ledger, same triple."""
-    from company.policy.decision_policy import VALUE_ARM_LEARNED_POLICY
-    delta, responses = _learned_spread(VALUE_ARM_LEARNED_POLICY)
+    """The control can fail: the graded pair's percent-keyed arm, same ledger, same triple."""
+    from company.policy.decision_policy import VALUE_ARM_LEARNED_IN_PERCENT_POLICY
+    delta, responses = _learned_spread(VALUE_ARM_LEARNED_IN_PERCENT_POLICY)
     assert abs(delta) > 0.01, delta
     assert max(responses) - min(responses) > 1e-3, responses
 
 
 def test_the_pound_keyed_correction_adds_no_level_term_at_parity():
-    from company.policy.decision_policy import VALUE_ARM_LEARNED_IN_POUNDS_POLICY
-    parity = [_learned_company(0.0, k, VALUE_ARM_LEARNED_IN_POUNDS_POLICY)
+    from company.policy.decision_policy import VALUE_ARM_LEARNED_POLICY
+    parity = [_learned_company(0.0, k, VALUE_ARM_LEARNED_POLICY)
               for k in (1250.0, 2500.0, 5000.0)]
     assert max(parity) - min(parity) < 1e-12, parity
 
@@ -149,13 +149,17 @@ def test_the_desk_books_equal_pounds_as_equal_exposure():
     """The learning half: invariance at the apply site holds for ANY delta, so it cannot see a
     slope learned per percent and applied per pound. This leg can."""
     from company.policy.decision_policy import (
-        VALUE_ARM_LEARNED_IN_POUNDS_POLICY,
+        VALUE_ARM_LEARNED_IN_PERCENT_POLICY,
         VALUE_ARM_LEARNED_POLICY,
     )
     triple = ((0.10, 2500.0), (0.05, 5000.0), (0.20, 1250.0))
-    pounds = [_desk_booked_exposure(p, k, VALUE_ARM_LEARNED_IN_POUNDS_POLICY) for p, k in triple]
+    pounds = [_desk_booked_exposure(p, k, VALUE_ARM_LEARNED_POLICY) for p, k in triple]
     assert max(pounds) - min(pounds) < 1e-9, pounds
-    percent = [_desk_booked_exposure(p, k, VALUE_ARM_LEARNED_POLICY) for p, k in triple]
+    # The reference run books what every learned arm later applies, so it must book in pounds too.
+    from company.policy.decision_policy import CURRENT_POLICY
+    booked = [_desk_booked_exposure(p, k, CURRENT_POLICY) for p, k in triple]
+    assert max(booked) - min(booked) < 1e-9, booked
+    percent = [_desk_booked_exposure(p, k, VALUE_ARM_LEARNED_IN_PERCENT_POLICY) for p, k in triple]
     assert max(percent) - min(percent) > 0.05, f"the percent-keyed desk must red this: {percent}"
 
 

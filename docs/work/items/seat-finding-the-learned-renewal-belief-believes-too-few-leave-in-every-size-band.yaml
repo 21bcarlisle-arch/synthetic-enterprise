@@ -1,0 +1,28 @@
+id: seat-finding-the-learned-renewal-belief-believes-too-few-leave-in-every-size-band
+title: The learned renewal belief believes too few households leave, by +0.1 to +0.4,
+  in every size band on every seed. This level error is larger than the slope error
+  B8's pound keying fixed
+lane: supplier
+kind: correctness
+affects: null
+class: standard
+severity: LATENT
+source: finding
+evidence:
+- docs/staging/SEAT_FINDING_THE_LEARNED_RENEWAL_BELIEF_BELIEVES_TOO_FEW_LEAVE_IN_EVERY_SIZE_BAND_2026-12-04.md
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: B8_discovered_price_sensitivity_holdout
+blocked_by: []
+occurrences: 1
+state: open
+opened_at: '2026-12-04T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked: null
+obsolete: null
+finding_lane: B_commercial

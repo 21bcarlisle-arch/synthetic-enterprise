@@ -147,9 +147,10 @@ class DecisionPolicy:
     #: policy, so no run that does not ask for it moves.
     learn_price_response: bool = False
     #: PB5 (2026-12-02): learn and apply that correction per POUND of move -- own move x the rate
-    #: term's own size scale -- rather than per percent. Off on every existing policy, so the
-    #: graded B8 books reproduce; the pair that would turn it on is pre-registered in
-    #: docs/staging/records/SEAT_PREREG_B8_CORRECTION_IN_POUNDS_2026-12-02.md.
+    #: term's own size scale -- rather than per percent. The field default stays False so a policy
+    #: built from scratch is unchanged; CURRENT_POLICY turns it on, and every policy built from it
+    #: inherits it, since the pre-registered pair met its rule on 2026-12-03
+    #: (docs/staging/records/SEAT_RESULT_B8_CORRECTION_IN_POUNDS_GRADED_2026-12-03.md).
     learn_price_response_in_pounds: bool = False
     #: (2026-10-03) The value scorer knows a household that STAYS pays at most its default: a
     #: domestic fix cannot auto-renew, so a stayer refuses one above the default and is billed the
@@ -477,6 +478,11 @@ CURRENT_POLICY = DecisionPolicy(
     tone_mode="ab_test",
     retention_holdout_drawn_blind_before_treatment=B8_BLIND_HOLDOUT_ON_IN_THE_STANDING_POLICY,
     renewal_discount_rate_dated=EP1_DATED_DISCOUNT_RATE_IN_THE_STANDING_POLICY,
+    # Books the slope in pounds. It never applies it (`learn_price_response` is off), so no
+    # decision of this policy moves, but every learned arm built from it reads the ledger it books.
+    # Booked in percent, a pound-keyed arm would apply a slope learned per percent to a move in
+    # pounds (`tools/decision_probe.py::learned_arm_policies`).
+    learn_price_response_in_pounds=True,
 )
 
 # Pre-Phase-14a/15b/43b state: naive flat-discount retention with a
@@ -503,15 +509,16 @@ NAIVE_POLICY = DecisionPolicy(
 VALUE_ARM_POLICY = replace(
     CURRENT_POLICY, name="value_arm", renewal_margin_arm="value_based")
 
-#: The value arm pricing with the price response it learned from its own book (B8).
+#: The value arm pricing with the price response it learned from its own book (B8), keyed in
+#: pounds as it inherits from CURRENT_POLICY (PB5, flipped 2026-12-04 by the graded pair).
 VALUE_ARM_LEARNED_POLICY = replace(
     VALUE_ARM_POLICY, name="value_arm_learned", learn_price_response=True)
 
-#: PB5: the learned value arm with its correction keyed in pounds. The right-hand arm of the pair
-#: pre-registered in docs/staging/records/SEAT_PREREG_B8_CORRECTION_IN_POUNDS_2026-12-02.md; not run yet.
-VALUE_ARM_LEARNED_IN_POUNDS_POLICY = replace(
-    VALUE_ARM_LEARNED_POLICY, name="value_arm_learned_in_pounds",
-    learn_price_response_in_pounds=True)
+#: The percent-keyed learned arm, the left-hand arm of the graded pair, kept runnable as the
+#: control. Probe it only over a ledger booked in percent (`decision_probe.learned_arm_policies`).
+VALUE_ARM_LEARNED_IN_PERCENT_POLICY = replace(
+    VALUE_ARM_LEARNED_POLICY, name="value_arm_learned_in_percent",
+    learn_price_response_in_pounds=False)
 
 #: The value arm scoring a stayer at what it is billed, which is never above the default.
 VALUE_ARM_CAPPED_POLICY = replace(
@@ -522,6 +529,11 @@ VALUE_ARM_CAPPED_POLICY = replace(
 #: made it push the wrong way.
 VALUE_ARM_CAPPED_LEARNED_POLICY = replace(
     VALUE_ARM_CAPPED_POLICY, name="value_arm_capped_learned", learn_price_response=True)
+
+#: Its percent-keyed control, as VALUE_ARM_LEARNED_IN_PERCENT_POLICY is the learned arm's.
+VALUE_ARM_CAPPED_LEARNED_IN_PERCENT_POLICY = replace(
+    VALUE_ARM_CAPPED_LEARNED_POLICY, name="value_arm_capped_learned_in_percent",
+    learn_price_response_in_pounds=False)
 
 #: B11 (2026-10-16): the supplier with no per-customer view, the baseline EP17's per-customer
 #: switch has to beat. CURRENT_POLICY still targets retention by its own churn belief (tiers) and

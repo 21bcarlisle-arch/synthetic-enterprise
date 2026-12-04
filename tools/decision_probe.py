@@ -58,7 +58,7 @@ LEVEL_GRID = tuple(range(5, 155, 5))
 LAST_REFERENCE_EVENTS: list = []
 
 
-def learned_arm_policies(price_response_in_pounds: bool = False):
+def learned_arm_policies(price_response_in_pounds: bool = True):
     """(reference, learned, capped learned) for one keying of B8's learned correction.
 
     THE KEYING IS SET ON THE REFERENCE RUN TOO, because the churn desk books the slope under the
@@ -68,21 +68,23 @@ def learned_arm_policies(price_response_in_pounds: bool = False):
     correction (`learn_price_response` off), so its keying changes only what is booked, never a
     decision, and the reference book is the same in both arms of the pair
     (SEAT_PREREG_B8_CORRECTION_IN_POUNDS_2026-12-02.md).
+
+    Pounds is the standing keying since the pair graded (SEAT_RESULT_B8_CORRECTION_IN_POUNDS_
+    GRADED_2026-12-03.md): the named policies are pound-keyed, and percent is the control.
     """
     from dataclasses import replace
 
     from company.policy.decision_policy import (
         CURRENT_POLICY,
+        VALUE_ARM_CAPPED_LEARNED_IN_PERCENT_POLICY,
         VALUE_ARM_CAPPED_LEARNED_POLICY,
-        VALUE_ARM_LEARNED_IN_POUNDS_POLICY,
+        VALUE_ARM_LEARNED_IN_PERCENT_POLICY,
         VALUE_ARM_LEARNED_POLICY,
     )
-    if not price_response_in_pounds:
+    if price_response_in_pounds:
         return CURRENT_POLICY, VALUE_ARM_LEARNED_POLICY, VALUE_ARM_CAPPED_LEARNED_POLICY
-    return (replace(CURRENT_POLICY, learn_price_response_in_pounds=True),
-            VALUE_ARM_LEARNED_IN_POUNDS_POLICY,
-            replace(VALUE_ARM_CAPPED_LEARNED_POLICY, name="value_arm_capped_learned_in_pounds",
-                    learn_price_response_in_pounds=True))
+    return (replace(CURRENT_POLICY, learn_price_response_in_pounds=False),
+            VALUE_ARM_LEARNED_IN_PERCENT_POLICY, VALUE_ARM_CAPPED_LEARNED_IN_PERCENT_POLICY)
 
 
 def _annual_mwh(records, customer_id: str, commodity: str, term_start: str) -> float | None:
@@ -126,7 +128,7 @@ def _believed(chain) -> float | None:
 
 
 def probe(report_end: str | None = None, roll_seed: int | None = None,
-          price_response_in_pounds: bool = False) -> list[dict]:
+          price_response_in_pounds: bool = True) -> list[dict]:
     """Run the control path once and return one row per probed renewal.
 
     `roll_seed` re-draws every account's renewal dice (`churn_roll_for_renewal`) at that seed, as
@@ -134,7 +136,8 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
     never touches a rule's offer or the world's P(stay); it changes which renewals happen.
 
     `price_response_in_pounds` keys B8's learned correction in pounds on the reference run's
-    booking and on both learned arms (`learned_arm_policies`); off, both are keyed per percent.
+    booking and on both learned arms (`learned_arm_policies`), the standing keying; off, all
+    three are keyed per percent, the graded pair's left arm kept as a control.
     """
     import random
     from dataclasses import replace
@@ -656,15 +659,22 @@ def main(argv=None) -> int:
                     help="re-draw every renewal's dice at this seed (same book, different path)")
     ap.add_argument("--book-seed", type=int, default=None,
                     help="draw the book at this base seed (EP17; refused without his record)")
+    ap.add_argument("--price-response-in-percent", action="store_true",
+                    help="key B8's learned correction per percent (the graded pair's left arm,"
+                         " a control); pounds is the standing keying")
     ap.add_argument("--price-response-in-pounds", action="store_true",
-                    help="key B8's learned correction in pounds (the pair's right arm)")
+                    help="the standing keying; accepted so the pair's scripts still run")
     args = ap.parse_args(argv)
     report_end = f"{args.end_year}-12-31" if args.end_year else None
     refusal = book_seed_refusal(args.book_seed)
     if refusal:
         print(f"REFUSED: {refusal}")
         return 2
-    keying = {"price_response_in_pounds": True} if args.price_response_in_pounds else {}
+    if args.price_response_in_percent and args.price_response_in_pounds:
+        print("REFUSED: --price-response-in-percent and --price-response-in-pounds name opposite keyings.")
+        return 2
+    in_pounds = not args.price_response_in_percent
+    keying = {"price_response_in_pounds": in_pounds}
     if args.world:
         # PAST THE RECORD, inside one named world, as the A/B does with --world: every rule and
         # every re-asked roll reads the same forward prices and analogue-year weather.
@@ -687,7 +697,7 @@ def main(argv=None) -> int:
     levelled = with_level(rows, level) if level is not None else []
     result = {"rows": all_rows, "riding_legs": len(all_rows) - len(rows),
               "book_seed": args.book_seed,
-              "price_response_keying": "pounds" if args.price_response_in_pounds else "percent",
+              "price_response_keying": "pounds" if in_pounds else "percent",
               "learned_residual_by_size_band": learned_residual_by_size_band(rows),
               "value_median_margin_gbp_per_mwh": level,
               "score_value_vs_flat": {
