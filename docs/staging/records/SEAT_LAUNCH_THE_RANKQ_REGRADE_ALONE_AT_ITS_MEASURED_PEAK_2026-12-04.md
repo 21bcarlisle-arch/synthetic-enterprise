@@ -18,7 +18,7 @@ Dec 04 04:11:11 ... Consumed 18h 12min CPU over 13h 36min wall clock, 20.8G memo
 ```
 
 `MemoryPeak=22409527296` B (20.9 GiB). The twin arm finished at 22:28Z and its member and control files are on disk,
-so the driver keeps it. The rankq child had run 5 h 43 m when it was killed. The declaration was about 9 GB short.
+so the driver keeps it. The rankq child had run 5 h 43 m when it was killed. The declaration was about 9 GB short. *Correction, 4 Dec 17:58Z: wrong diagnosis. The relaunch at 21,500 died the same way 5 h 40 m in (21.4G, 1.7G swap, 16:12:26Z). The peak was `fork_map`'s twelve trace workers, not the job: see `SEAT_LAUNCH_RANKQ_RERUNS_SERIAL_AFTER_A_SECOND_FORK_OOM_2026-12-04.md`.*
 Admission had counted the job at 11.8 GB, so it let other work in beside it. The etarms2 driver had been held behind
 rankq, and its s2 arms started one minute after the death (04:12:19Z).
 
