@@ -1190,6 +1190,33 @@ as cash earmarked to the written-off bill. Cash dated after the run's end does n
 learner's in-run reading is pre-registered (I1 to I6 in the finding) and is not yet graded on a
 book. Agency commission is still not deducted.
 
+### 7.8 The 90-day rung waits for an answered plan offer, and is decided again once there is one (2026-12-04)
+
+**What the rules require.** SLC 27.6 and 27.8 order an ability-to-pay arrangement offer before any
+recovery step, and 27.8C makes charges not recoverable until 27.5-27.8 are met. §4's fixed point 2
+says the same in practice: "SLC 27 contact and a plan offer come before escalation". A prepayment
+meter by Consent (SLC 28.22) is an escalation. So the order is offer, answer, then the meter.
+
+**What the code did.** The 90-day rung (`PREPAYMENT_STEP`) took its Consent decision once, the
+day the journey reached it. A journey first observed past day 28 reaches the rung with no plan
+offered: on origin 32fe27a82f, at the `high` plan-answer row, 5 of the 2017 window's 6 rung
+decisions were of that shape (first seen at 61 to 213 days overdue). The gate's 27.8 column rightly
+withheld each one. The desk then re-offered the plan at the rung when a further bill was missed,
+and the household answered, but the desk never took the rung's decision again. ACC-PROS-2016-0374
+declined three re-offers and was never asked about a meter.
+
+**The design choice.** A declined re-offer at the rung is followed by that rung's Consent decision,
+taken again through the same gate. It is not taken after an agreed offer, because the journey ends
+on the arrangement. It is not taken after an unanswered offer either, because 27.8 would withhold
+it again on the same ground. The order check allows a Consent decision after an arrangement offer
+only in that place. On the 2017 window this gives two live offers (ACC-SYN-2016-306,
+ACC-SYN-2016-003) and a withhold on S&RP unanswered (-0374).
+
+**GAP.** Whether a real supplier re-asks about a Consent meter after every declined arrangement or
+waits a set interval is supplier policy and is not published. Re-deciding at each declined re-offer
+is the smallest order that SLC 27.8 permits, and the gate's other columns (S&RP, leaver, 27A, own
+hold) still apply each time.
+
 ---
 
 ## 8. Gaps

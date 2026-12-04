@@ -363,10 +363,16 @@ LIVE_WINDOW_END = "2016-12-31"
 #: strict-xfail again, with both assertions whole. An offer in this window turns them XPASS, which
 #: is red. The window stays 2017 because the leaver guard below still bites here
 #: (ACC-SYN-2016-276). SEAT_FINDING_ORIGIN_IS_RED_ON_THE_ANSWERED_LIVE_CONSENT_RUN_..._2026-12-03.md.
+#:
+#: Correction, 4 Dec: the book was the trigger, not the cause. Five of 2017's six rung decisions
+#: were journeys first observed past day 28 (e.g. ACC-PROS-2016-0374 at 80 days). They reached the
+#: rung with no plan offered, so 27.8 withheld them, and the desk never decided the rung again
+#: once the household answered a re-offer there: -0374 declined three and was never asked. With the
+#: rung decided again after a declined re-offer, 2017 holds two live offers (ACC-SYN-2016-306 on
+#: 2017-03-17, -003 on 2017-12-16) and withholds -0374 on S&RP unanswered. So the marks are
+#: dropped. `made` asserts the offer exists, so an emptied window is red, not vacuous.
+#: (test_the_consent_rung_is_decided_again_after_a_declined_reoffer.py.)
 ANSWERED_WINDOW_END = "2017-12-31"
-_NO_LIVE_CONSENT_OFFER_ON_THE_400_POINT_BOOK = (
-    "311939bb7e (400 supply points): the answered window 2016-2020 holds no live Consent offer, "
-    "so this control has nothing to decide on")
 
 
 @pytest.fixture(scope="module")
@@ -469,8 +475,6 @@ def test_a_live_run_withholds_the_prepayment_offer_at_the_ninety_day_rung(live_j
                for s in shipped), [s["decision"][:80] for s in shipped]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError,
-                   reason=_NO_LIVE_CONSENT_OFFER_ON_THE_400_POINT_BOOK)
 def test_an_answered_live_run_decides_the_consent_offer_both_ways(answered_live_run):
     """With the world's answers on, some household is offered, and no withhold says "never asked"
     or "no watch" (W2_43): the desk asks the S&RP questions and holds its own 27A watch."""
@@ -483,8 +487,6 @@ def test_an_answered_live_run_decides_the_consent_offer_both_ways(answered_live_
             assert NO_SELF_DISCONNECTION_WATCH not in s["decision"], s["decision"]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError,
-                   reason=_NO_LIVE_CONSENT_OFFER_ON_THE_400_POINT_BOOK)
 def test_the_world_counts_every_consent_offer_the_company_made(answered_live_run):
     """The world-side concealing count is over every offer the desk made, the end-of-run advance's
     included: taken before the journeys' last advance it counted 4 of 5 (C32 tenth pass). Defect:

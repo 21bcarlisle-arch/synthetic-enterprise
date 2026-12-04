@@ -92,3 +92,13 @@ marks turn red and come off.
 - The run still writes `docs/observability/fidelity_evidence_ledger.json` from a test process.
 - At the `low` row the 2017 run raises on an arrangement offered on a £0.00 debt. That is filed
   separately: `SEAT_FINDING_THE_DESK_OFFERS_AN_ARRANGEMENT_ON_A_ZERO_DEBT_AND_THE_RUN_RAISES_2026-12-03.md`.
+
+## Correction (4 Dec): the book was the trigger, the desk was the cause
+
+"No window we can afford holds an offer on this book" was true of the desk, not of the book. In
+2017, 5 of the 6 rung decisions were journeys first observed past day 28. 27.8 withheld each one on
+no answered plan, which was right. The desk then re-offered at the rung and the household answered,
+but the rung was never decided again (ACC-PROS-2016-0374 declined three times and was never asked).
+With the rung decided again after a declined re-offer (debt_and_collections.md s7.8), the 2017
+window holds 2 live offers and both controls run off xfail and pass. My earlier ranking took the
+bisect's commit as the cause without asking what the desk did with the households that book drew.

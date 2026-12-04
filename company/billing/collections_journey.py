@@ -447,6 +447,11 @@ def lawful_successors(segment: Segment) -> Dict[Optional[str], frozenset]:
                 else frozenset()):
             table[before] = table[before] | {PLAN_REOFFER_STEP}
         table[PLAN_REOFFER_STEP] = frozenset({ARRANGEMENT_OFFERED})
+        if PREPAYMENT_STEP in rungs:
+            # A declined re-offer at the 90-day rung is followed by that rung's Consent decision,
+            # taken again; the leg in `assert_journey_order_lawful` holds it to that rung.
+            table[ARRANGEMENT_OFFERED] = table[ARRANGEMENT_OFFERED] | {
+                PREPAYMENT_OFFERED, PREPAYMENT_WITHHELD}
     # A write-off may follow any open stage. When debt younger than the bar is still owed, the
     # journey goes on from it (to the ladder, or to another write-off a year on); otherwise it is
     # the exit, and the exit is the last stage.
@@ -456,6 +461,14 @@ def lawful_successors(segment: Segment) -> Dict[Optional[str], frozenset]:
     table[WRITE_OFF] = working | {WRITE_OFF} | (
         {PLAN_REOFFER_STEP} if PLAN_OFFER_STEP in ladder else frozenset())
     return table
+
+
+def _current_rung(stages: list) -> Optional[str]:
+    """The last selector step among `stages`, read as `_Journey.current_step` reads it."""
+    steps = [s["stage"] for s in stages
+             if s["stage"] not in (ARRANGEMENT_OFFERED, PREPAYMENT_OFFERED, PREPAYMENT_WITHHELD,
+                                   PLAN_REOFFER_STEP, WRITE_OFF)]
+    return steps[-1] if steps else None
 
 
 class UnlawfulJourneyOrderError(Exception):
@@ -489,6 +502,15 @@ def assert_journey_order_lawful(journey: dict, segment: Segment) -> None:
             raise UnlawfulJourneyOrderError(
                 f"{journey.get('account_id')}: {PREPAYMENT_STEP} on {s['on']} with no "
                 f"{PREPAYMENT_OFFERED} or {PREPAYMENT_WITHHELD} recorded after it")
+    for i, s in enumerate(stages[2:], start=2):
+        offer, step = stages[i - 1], stages[i - 2]
+        if (s["stage"] in (PREPAYMENT_OFFERED, PREPAYMENT_WITHHELD)
+                and offer["stage"] == ARRANGEMENT_OFFERED
+                and (step["stage"] != PLAN_REOFFER_STEP or offer.get("household_acceptance") is not False
+                     or _current_rung(stages[:i - 2]) != PREPAYMENT_STEP)):
+            raise UnlawfulJourneyOrderError(
+                f"{journey.get('account_id')}: a Consent decision on {s['on']} after an arrangement "
+                f"offer that was not a declined re-offer at the {PREPAYMENT_STEP} rung")
     previous, previous_on = None, None
     for s in stages:
         if s["stage"] not in table.get(previous, frozenset()):
@@ -864,6 +886,12 @@ class CollectionsJourneyDesk:
                           "a further bill missed once the plan was offered: the SLC 27.6 offer again",
                           view)
             self._offer_arrangement(journey, on, view)
+            # At the 90-day rung the Consent decision was taken before this answer existed: a journey
+            # first seen past day 28 reaches the rung with no plan offered, so 27.8 withheld it. A
+            # declined offer is an answered one, so the rung is decided again now. 5 of the 6 rung
+            # decisions in the 2017 answered window were of that shape, and none was ever retaken.
+            if action == PREPAYMENT_STEP and journey.stages[-1].get("household_acceptance") is False:
+                self._offer_prepayment(journey, on, view)
         self._refuse_issued(journey, judged, account_id, ledger)
         if journey.exit in (ARRANGEMENT, PREPAYMENT):
             self._closed.append(self._open.pop(account_id))
