@@ -59,3 +59,13 @@ DIRECTION.yaml's "1 MB" is corrected beside the claim.
 only the seat's own "Progress, 3 Dec" section and changes none of his words. It is **not** moved to `done/` here. Its
 outcomes 2 to 4 are still owed. The archive-question gate refuses `done/` until questions bc91c6327ca3 and 4de58c38c076
 are disposed. Focus row `bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin` owns that landing and that move.
+
+## Confirmed running (4 Dec, 11:17Z, re-drawn turn)
+
+The queue admitted rankq once the census ended. `longjob-rankq-regrade-refit-fix0-repin` has been active since
+**10:32:08Z**, and `.launch_records.json` row 895 records it at `peak_mb 21500.0`, asserted live by this record. At
+11:17Z the unit held 4.3 GB (peak so far 7.1 GB), and the box had 17.5 GB available. `longjob-etarms2-driver` and
+`longjob-etarms2-s3-flat-queued` are still `FreezerState=frozen`. `se-thaw-etarms2-after-rankq` is active.
+`longjob-ep1-a4-regrade-refit-fix0-queued` runs `--peak-mb 21500`, read from its live ExecStart. Its artefact directory
+`/var/tmp/se-rankq-refit-out/rankq/` exists and is still empty, which is the file the held continuations wait on. Nothing
+else was changed on this pass.
