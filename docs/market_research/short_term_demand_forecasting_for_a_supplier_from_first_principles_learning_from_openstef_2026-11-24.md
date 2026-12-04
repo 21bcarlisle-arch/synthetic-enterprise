@@ -245,3 +245,67 @@ All three are falsifiable by the benchmark's first arms.
   2016–2025.
 - Grading of the GEFCom papers, Hong and Fan, and the vanilla benchmark.
 - Whether OpenSTEF originated at Alliander.
+
+## 6. The consumer for the band: hedge volume at the critical fractile (director's steer, 4 Dec)
+
+*Worker tick, 2026-12-04, K8 for
+`docs/staging/advisor/done/DIRECTOR_STEER_SIZE_THE_HEDGE_AT_THE_CRITICAL_FRACTILE_OF_THE_QUANTILE_FORECAST_WITH_WEATHER_CONDITIONED_COSTS_2026-12-04.md`.
+§2.4's GAP ("no decision consumes a volume band today") now has a named consumer.*
+
+**The advisor's code reading, checked on origin `a052136847`.** Confirmed. `decide_hedge_fraction`
+(`company/trading/hedge_decision.py`) takes one `eac_kwh` and solves the hedge fraction from
+`VaR = fwd_price × unhedged_mwh × vol_term × z_95`, where `vol_term` comes from
+`estimate_price_volatility(price_records)`. Volume enters as a point; its uncertainty enters nowhere.
+`hedge_desk.decide_term_hedge` passes `volume_kwh=eac_kwh` (as §0 already recorded).
+
+**What the rule is.** Textbook newsvendor, not the shared paper's contribution: with Cu the cost per
+MWh of being short (buying the gap at the system price above the hedge price) and Co the cost per MWh
+of being long (selling the excess back below the hedge price, plus spread), the volume that minimises
+expected cost is the q* = Cu / (Cu + Co) quantile of the demand distribution. GB has had a single
+imbalance price since P305 (5 Nov 2015), so short and long settle at the same price, and the asymmetry
+between Cu and Co comes from where that price sits relative to the hedge price, and from spread, not
+from two cash-out prices.
+
+**Why conditioning is the point (K2).** The plain rule treats Cu as independent of demand. In GB it is
+not: a cold, still spell raises domestic demand and the system price together, so a shortfall costs
+most in exactly the states where it occurs. Averaging Cu over all states asserts a zero correlation,
+the one value we know is wrong. The conditioned rule estimates Cu and Co per weather state the
+company can see (at minimum season × temperature band) and so sits at a higher quantile than the
+unconditional fractile in winter. **Reuse:** `company/pricing/weather_price_belief.py` is already the
+company's observables-only price-on-weather fit, deliberately linear; it under-predicts the cold-still
+tail by construction, so a conditioned Cu built on it will itself be biased low in the states that
+matter. That bias is the belief-vs-truth gap, kept, not corrected here.
+
+**Inputs, all observable.** Published system prices (`sim_interface`'s system-price history,
+point-in-time), the company's own forward prices and bid-ask cost (`compute_bid_ask_cost`), public
+weather as the company sees it (climatology until `EP15_forecast_feed` passes its leak test, §4.2), and
+its own quantile forecast of term volume (§2.4). No Cu or Co is picked; both are estimated from those
+series, and a cell with too few observations carries `None` with its count, not a fill.
+
+**The benchmark arms.** One arm added to the queued forecast benchmark, judged as the 16 Nov steer
+says (hedge and imbalance cost through the hedge path, forward years):
+
+- (a) today's EAC-sized hedge;
+- (b) the unconditional fractile of the quantile forecast;
+- (c) the weather-conditioned fractile.
+
+**Prediction, filed before any run (the advisor's, adopted).** (c) ≤ (b) ≤ (a) on hedge-plus-imbalance
+cost, with the gap widest in winters with cold, still spells and in 2021–22.
+**The seat's addition, also before any run:** (d) in forward years outside 2021–22, (b) and (c) will
+differ from each other by less than the forward sample's bound, because the conditioned gain lives in a
+handful of tail states; a "no difference" there is not evidence against conditioning.
+
+**Precondition: the world must be able to defeat it.** If forward weather and price move independently
+in the run, (b) and (c) collapse together and the result means nothing. That coupling is the 11 Nov
+steer (`DIRECTOR_STEER_FORWARD_WEATHER_AND_PRICES_MUST_MOVE_TOGETHER_AND_SPELLS_MUST_LAST_2026-11-11.md`),
+still queued, not built. Whoever runs the arms first measures the weather–price correlation in the run's
+forward years; if it is absent, the result is published as "we cannot tell", never as "the simple
+fractile is enough".
+
+**What this does not do.** No Gaussian process: the quantile model gives the band, and the paper calls
+the kernel choice its main difficulty. Revisit only if the bands fail their calibration check. No
+change to live sizing: the fractile is an arm until the benchmark adopts it.
+
+**GAPs added.** The cell scheme (season × temperature band, or finer) and its minimum count; whether
+domestic term volume's band at term scale is wide enough for the fractile to move the hedge by more
+than the bid-ask cost; the weather–price correlation the run's forward years actually carry.

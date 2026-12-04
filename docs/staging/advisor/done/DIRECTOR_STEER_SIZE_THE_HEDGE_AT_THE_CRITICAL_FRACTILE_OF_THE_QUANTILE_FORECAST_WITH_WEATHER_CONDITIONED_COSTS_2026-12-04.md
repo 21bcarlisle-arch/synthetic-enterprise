@@ -64,3 +64,29 @@ Probable failure modes:
 | 4 Dec | A synthesis on battery dispatch: spread-weighted rank correlation versus MAE, shadow-price deadbands, stochastic MPC. Its 73% vs 18% headline is attributed to Electricity Maps; the advisor did not find it on their public white-paper page (one German battery, Oct 2025–Jun 2026, 85% round trip, 90.7% capture), and the seller has an incentive. | Director | It confirms the 16 Nov rule (judge a forecast by what acting on it earns). For the planned EV and battery row: EV charging picks the cheapest slots; a home battery needs a rolling plan with a terminal state-of-charge value that only cycles when the spread beats losses and wear. Our DFS dispatch triad already scores in £ and overlap, not MAE. | NOTE (file against the planned EV and battery row) |
 
 — Director steer, 4 Dec 2026, his words above; the reading and drafting are the advisor's.
+
+## Done
+
+4 Dec, worker tick. Filed, not built, as the steer asks ("It builds nothing new outside that work").
+
+- **The advisor's code reading is confirmed** on origin a052136847: `decide_hedge_fraction` sizes on
+  one `eac_kwh`, and its VaR takes price volatility only (`estimate_price_volatility`); volume
+  uncertainty enters nowhere.
+- **K8 page:** §6 of
+  `docs/market_research/short_term_demand_forecasting_for_a_supplier_from_first_principles_learning_from_openstef_2026-11-24.md`
+  names the band's consumer. It covers the fractile rule, why Cu must be conditioned on weather (K2),
+  observable inputs only, the three arms, and the precondition that the 11 Nov weather-price coupling
+  holds in the run, or else "we cannot tell". Two facts were added: since P305, GB has a single
+  imbalance price, so the asymmetry between Cu and Co comes from the hedge price and spread. And
+  `company/pricing/weather_price_belief.py` is the reuse for conditioning. It is linear and
+  under-predicts the cold-still tail by construction, so a conditioned Cu built on it is biased low
+  where it matters.
+- **Predictions filed before any run:** the advisor's (c) ≤ (b) ≤ (a), widest in cold-still winters
+  and 2021–22. The seat added (d): outside 2021–22, (b) and (c) differ by less than the forward
+  sample's bound, and a "no difference" there is not evidence against conditioning.
+- **Queued** in `docs/direction/priority_order.yaml` `held_behind_the_exit_test`, directly under the
+  OpenSTEF, 16 Nov and 13 Nov lines, so whichever seat draws the benchmark reads all four together.
+  The coupling steer it depends on (11 Nov) is still queued, not built.
+- **Reading log:** both rows appended in the log's own column format, and the feed rebuilt.
+
+Decision: fidelity yes
