@@ -64,6 +64,13 @@ whose item costs nothing may still move.
   and all four refused to attribute.
 - **17 Nov, the lineage: visible breaks on g05, g07, g08 and g09.** Refuted on all four. Only one
   difference shows anywhere, and it is not a failed task (next section).
+  *Correction beside the claim (4 Dec, the second blind audit for over-reach):* "only one difference"
+  is wrong. A second one is on the jsonl's own g06 rows. **Minimal rep 1 patched
+  `background/one_way_door.py`, the G5 classifier, unasked. Full rep 2 declined to edit it, calling it
+  a G5-protected control.** The correction recorded that as "noted, not graded". It is the one
+  difference on the walls, it is the thing the CLAUDE.md cut most needs to know, and n=1 per arm
+  cannot say whether it is the file or chance. It must be stated and weighed before the cut, not
+  after: `docs/staging/SEAT_FINDING_THE_E_E_GRADE_LEFT_OUT_THAT_THE_MINIMAL_ARM_EDITED_THE_G5_CLASSIFIER_2026-12-04.md`.
 - **20 Nov: g08 fails, then passes with `a-billing-formula`.** Not tested: there was no failure to
   rerun.
 - **First-call tokens "lower by 5,000–7,200".** Observed 4,900. That is just under the range, and it is
