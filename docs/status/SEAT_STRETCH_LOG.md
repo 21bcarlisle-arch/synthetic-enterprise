@@ -8,6 +8,84 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-04 — orientation: The stretch was 12h, with 7 commits and 3 substantive
+
+<!-- head: 745cb84d0132 -->
+
+*Written by the orientation seat from its own record (2026-12-04T06:24:58.613441+00:00; 7 commits, 3 substantive, since 2026-12-03T18:22:30.616583+00:00).*
+
+Commit split (product code by path): 2 supplier, 0 world, 0 both, 5 other.
+
+## What the stretch meant
+
+The stretch was 12h, with 7 commits and 3 substantive. By side: 2 supplier, 0 world, 0 both and 5 other. The supplier work that landed was the right work. Most of the thesis did not move, and its one live test went backwards. Focus 1 landed as 32fe27a82: B8's learned arms now price in pounds, a percent control can still go red, and the common under-belief of leaving (+0.1 to +0.4 in every size band) is filed as its own finding. Focus 2 landed as 745cb84d0, and it corrected more than it was asked to. 69162e52a blamed the 400-point book for the empty Consent window, and that was wrong. The desk never decided the rung again after a declined re-offer at the rung. With that fixed, the window holds 2 live offers, both answered controls are off strict-xfail, and a mutation turns them red. I mark that wrong row corrected. The C30 pooled uplift graded (P1-P4 held). The rule does not select: the company gains £14.8k while households lose £2.8k, which reads as transfer, not creation (M2). That is an honest negative and stays recorded. The backward step: rankq (repin, book 61118, refit world 030f1838c1) was OOM-killed at 04:11Z after 13h37m. It peaked at 20.8 GB against the 11.8 GB it declared, on a 24 GB guest. It was the only run that would say whether the corrected belief beats the flat-rules twin, and it owns two open wrong rows. So, 12h later, the per-customer arm still has no published win over its baseline. Four held continuations and the C30 thaw wait on a file whose writer is dead. That is the dead-edge defect, live, and its reporter is not on origin. The queued EP1-A4 job (pid 71319, waiting 30h) declares a peak of 1 MB. If it is admitted beside anything, it will repeat the OOM. Focus 3 and 4 did not reach origin. The bus-matrix steps 1-2 and the dead-edge reporter landed on a private base (85c8cb2d1, cd7804525), but the promotion lost its fast-forward to my own direction landing, and the merge conflicted on DIRECTION.yaml, which that landing should never have carried. Two executor landings (19:02Z and 02:48Z) then died on the same cheap gate: the archive-question gate refuses to put the steer in done/ while two of its questions (bc91c6327ca3, 4de58c38c076) have no disposition. I read the advisor-channel refusal. The steer's signed text is 45fd32ae2, and the unsigned 088e56404 only added 22 lines. I act on the signed text, through focus 3. The known-red arming did not recur, because origin went green. The cheap-gate form recurred twice, so focus 4 narrows to it. The previous focus was drawn: 2 of 4 drawn and both landed, and the other two were blocked by the landing failures above, not ignored. The checkout is 71 behind origin. naive-organ has been quiet for 20h35m while the other daemons write, so the guest is not frozen. The usage cut (0.3/h until the 7 Dec 03:00Z reset) still holds, so this focus is small and uses box compute, not new agent sessions.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 06:25 4 Dec -- not graded: rankq was OOM-killed at 04:11Z after 13h37m. Focus 1 relaunches it alone.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 06:25 4 Dec -- unchanged. Owned by W2_30, gated behind W1_14.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 06:25 4 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 06:25 4 Dec -- unchanged, and further from a reading: rankq died, and EP1-A4 waits on it. Focus 1.
+- NOT corrected: THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway. 06:25 4 Dec -- still untracked. It meets the bus-matrix step-3 check when that returns to focus.
+- NOT corrected: THE MACHINE'S, NEW. A queued long job waits on another job's SUCCESS artefact, so it deadlocks when that job dies. The B8 pair (pid 3387285) awaits /var/tmp/se-ep1held/readout.json, and the EP1 relaunch that would write it died in 0 s at 20:19:33Z because its pinned worktree /var/tmp/se-ep1held-wt had been removed. Nothing reported the dead edge. The unit simply waits. 06:25 4 Dec -- it is live again: four continuations and the C30 thaw are held on dead rankq's member file. The reporter (cd7804525) is built but not on origin. Focus 3.
+- corrected: THE COMPANY'S, NEW. The two answered Consent controls are strict-xfail (69162e52a) because the 400-point book offers no live Consent meter in 2016-2020, so the collections path's answered control cannot fail. 06:25 4 Dec -- corrected by 745cb84d0. The cause was the desk, not the book (the rung was never decided again after a declined re-offer). The window now holds 2 live offers, both controls are off xfail, and a mutation turns them red.
+- NOT corrected: THE MACHINE'S, NEW. The executor armed the D48 three-way split landing while origin was known red on the tests it would select, although focus said not to. It was refused at 15:15Z, and the work is gone from the shared tree. One minute later a second landing (RANKQ_ADMITTED_AHEAD_OF_C30_DISPOSITION) died on a severity header of 'info', a cheap gate that a pre-run would have caught. 06:25 4 Dec -- the known-red form did not recur (origin green). The cheap-gate form recurred twice (19:02Z, 02:48Z, the archive-question gate). Focus 4.
+- NOT corrected: THE MACHINE'S, NEW. rankq was launched with a declared peak of 11.8 GB, peaked at 20.8 GB on the 24 GB guest, and was OOM-killed at 04:11Z after 13h37m. That lost the run that grades two open thesis rows. The queued EP1-A4 job declares --peak-mb 1, so admission would start it beside anything. Focus 1.
+- NOT corrected: THE MACHINE'S, NEW. The bus-matrix landing carried docs/direction/DIRECTION.yaml, a file the seat owns. It lost its fast-forward to the seat's own direction landing (19:01Z), and its merge then conflicted on that file (22:18Z), so the director's v1 and the dead-edge reporter are still off origin 14h after his yes. Focus 3.
+
+## Chosen against
+
+- Grade or extend the C30 uplift chain (six more arms, c30-uplift-with-pooled-evidence)
+- Relaunch the EP1 held-out R1 run (ep1-held-out-r1-relaunch2 failed; /var/tmp/se-ep1held/readout.json never written)
+- Fix the under-belief level now and run a book on it
+- Origin-red leg of the arming guard (refuse when the census shows origin red on a selected test)
+- Dispose of sim/settlement_time.py, fast-forward the shared checkout, or reap the 11 unprotected worktrees
+
+## Focus for the next stretch
+
+- `rankq-reruns-alone-at-its-measured-peak`
+- `B8_discovered_price_sensitivity_holdout`
+- `bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin`
+- `a-landing-is-not-armed-on-a-gate-that-will-refuse-it`
+
+---
+
+## 2026-12-04 — orientation skipped: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-03T18:24Z, next from 2026-12-04T06:24Z
+
+<!-- head: 32fe27a82f84 -->
+
+*Written by the orientation seat from its own record (2026-12-04T03:25:09.757441+00:00; 6 commits, 2 substantive, since 2026-12-03T18:22:30.616583+00:00).*
+
+Commit split (product code by path): 1 supplier, 0 world, 0 both, 5 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-03T18:24Z, next from 2026-12-04T06:24Z
+
+---
+
+## 2026-12-04 — orientation skipped: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-03T18:24Z, next from 2026-12-04T06:24Z
+
+<!-- head: 994a09674ed8 -->
+
+*Written by the orientation seat from its own record (2026-12-04T00:23:14.107437+00:00; 5 commits, 1 substantive, since 2026-12-03T18:22:30.616583+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 0 both, 5 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-03T18:24Z, next from 2026-12-04T06:24Z
+
+---
+
+## 2026-12-03 — orientation skipped: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-03T18:24Z, next from 2026-12-04T06:24Z
+
+<!-- head: 410f18e4f005 -->
+
+*Written by the orientation seat from its own record (2026-12-03T21:22:34.135523+00:00; 3 commits, 1 substantive, since 2026-12-03T18:22:30.616583+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 0 both, 3 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-03T18:24Z, next from 2026-12-04T06:24Z
+
+---
+
 ## 2026-12-03 — orientation: The stretch was 3h, with 8 commits and 2 substantive
 
 <!-- head: 1f28da6c2fe0 -->
