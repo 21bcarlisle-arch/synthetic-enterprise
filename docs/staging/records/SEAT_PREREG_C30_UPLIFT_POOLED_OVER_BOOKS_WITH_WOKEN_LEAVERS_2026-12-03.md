@@ -188,6 +188,14 @@ power (the table above: 0.90 at n = 40, w = 0.68) against a true M4 of +0.20, an
 loss of −£2.8k. By M2 that pair reads as **transfer**: re-fixes withheld, which households pay for. It is not
 value created by targeting. The leavers' gain at a rival is unrecorded (GAP §7.5a), so neither figure is a total.
 
+> **Correction, 4 Dec (director's steer, `docs/staging/advisor/DIRECTOR_STEER_MARGIN_FROM_FEWER_DISCOUNTS_IS_FINE_WHEN_THE_HOUSEHOLD_VALUES_LOW_HASSLE_AND_CAN_AFFORD_IT_2026-12-04.md`).**
+> "Reads as transfer" is incomplete. A money split alone cannot say transfer: fewer re-fix discounts is a fair
+> exchange for a household that weights low hassle and can afford it, and a rip-off for one that weights price
+> or is under money pressure. The verdict is owed per segment of hidden weights and affordability, with the
+> utility change and the reputation effect beside the money. This pooled run cannot give it: it records no
+> utility and no grievance per segment. Until it is re-read that way, the +£14.8k / −£2.8k pair is a money
+> split, not a verdict.
+
 Two of the six books have a negative M2: 61104 at −£749 and 61105 at −£518. The per-book spread (−£0.7k to +£5.8k)
 is wide against the pooled mean. With six books, that spread is the honest bound on P3, and P3 is a sign
 prediction that holds on the pool, not on every book.

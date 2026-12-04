@@ -57,10 +57,41 @@ def test_workers_are_sized_by_free_memory_and_never_take_a_landings_room(monkeyp
     memory at the floor gives the serial path. A fixed count passes the first and fails this."""
     monkeypatch.delenv("SE_FORK_WORKERS", raising=False)
     floor = fm._memory_floor_mb()
-    plenty = fm.workers_for(100, available_mb=floor + 10_000)
+    small_parent = 100
+    plenty = fm.workers_for(100, available_mb=floor + 100_000, parent_mb=small_parent)
     assert plenty == max(1, (os.cpu_count() or 1) - fm.RESERVED_CPUS)
-    assert fm.workers_for(100, available_mb=floor + 2 * fm.WORKER_PSS_MB) == 2
-    assert fm.workers_for(100, available_mb=floor - 1) == 1
+    assert fm.workers_for(100, available_mb=floor + 2 * small_parent, parent_mb=small_parent) == 2
+    assert fm.workers_for(100, available_mb=floor - 1, parent_mb=small_parent) == 1
     import background.resource_headroom as rh
     monkeypatch.setattr(rh, "sample", lambda: {"available_mb": None})
-    assert fm.workers_for(100) == 1, "unreadable memory must be the serial path"
+    assert fm.workers_for(100, parent_mb=small_parent) == 1, "unreadable memory must be the serial path"
+    monkeypatch.setattr(fm, "_parent_mb", lambda: None)
+    assert fm.workers_for(100, available_mb=floor + 100_000) == 1, (
+        "an unreadable parent size must be the serial path")
+
+
+def test_a_worker_is_priced_at_the_parents_own_size_so_a_full_book_does_not_fork_twelve(monkeypatch):
+    """Defect (4 Dec 2026, rankq OOM-killed twice, ~19 h lost): a worker priced at a fixed 620 MB
+    while each one un-shares a share of an ~8 GB parent. Given the box alone (~17 GB free) the old
+    rule forked 12 workers and the unit died at 21.4G + 1.7G swap on a 24 GB guest.
+
+    Both sides of one partition, so a rule that always refuses cannot pass: the same free memory
+    forks a pool for an 80-founder parent (10 Oct, ~1,337 MB) and refuses one for the full book."""
+    monkeypatch.delenv("SE_FORK_WORKERS", raising=False)
+    monkeypatch.setattr(os, "cpu_count", lambda: 16)
+    free_when_alone = 17_000
+    small = fm.workers_for(10_000, available_mb=free_when_alone, parent_mb=1_337)
+    full = fm.workers_for(10_000, available_mb=free_when_alone, parent_mb=8_015)
+    assert small > 1, "an 80-founder parent on a free box must still fork"
+    assert full == 1, f"a full-book parent forked {full} workers into {free_when_alone} MB"
+    assert small * 1_337 <= free_when_alone - fm._memory_floor_mb()
+
+
+def test_the_parent_size_is_resident_plus_swapped_read_from_proc(tmp_path):
+    """Defect: the price reads RSS only, so a parent half in swap (rankq: 6,979 + 1,036 MB) is
+    priced at the half it still holds, or an unreadable status reads as a size."""
+    status = tmp_path / "status"
+    status.write_text("Name:\tpython3\nVmRSS:\t 7146496 kB\nVmSwap:\t 1060864 kB\n")
+    assert fm._parent_mb(str(status)) == (7146496 + 1060864) / 1024
+    assert fm._parent_mb(str(tmp_path / "absent")) is None
+    assert fm._parent_mb() > 0, "this process's own status must be readable on Linux"

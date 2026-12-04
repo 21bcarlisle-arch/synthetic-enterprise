@@ -28,3 +28,14 @@ The advisor reads "does create hassle" as "**doesn't** create hassle" (saves it)
    - The value test's scoring (step 5 of the redesign, and the utility a run later) reports, per segment of weights and affordability: the money split, the utility change, and the long-term reputation effect. The verdict is per segment, not a single pooled "transfer".
    - A K8 page first: the evidence on willingness to pay for service and convenience in energy and comparable markets (telecoms, insurance, banking), the loyalty-penalty literature (CMA 2016; the FCA 2021 general-insurance pricing remedy), and the evidence on long-term retention after feeling ripped off.
    - Put it in the 7 Dec weekly review under supplier and knowledge.
+
+## Progress, 4 Dec (worker): not yet Done
+
+- **Ask 1, the C30 reading: corrected beside the claim** in
+  `docs/staging/records/SEAT_PREREG_C30_UPLIFT_POOLED_OVER_BOOKS_WITH_WOKEN_LEAVERS_2026-12-03.md`. The +£14.8k / −£2.8k
+  pair is now a money split, not a verdict, until it is re-read per segment of weights and affordability.
+- **Still owed, in his order:** the K8 page (willingness to pay for service and convenience in energy, telecoms,
+  insurance and banking; the CMA 2016 and FCA 2021 loyalty-penalty evidence; retention after feeling ripped off; and
+  the risk that a supplier assumes a household values low hassle, which the world must decide). Then the value
+  test's per-segment report: money split, utility change and reputation effect. Then an item in the 7 Dec weekly
+  review under supplier and knowledge. This file stays in the advisor room so the next tick draws it.

@@ -22,3 +22,29 @@ more workers it forks. Running a job alone, the remedy for every other OOM here,
 **What a fix needs, not done here.** Price a worker from the parent's own RSS at fork time, measured, not chosen.
 Then show at real inputs (a 40-founder and a full book) that the pool it picks would have fitted. Changing `fork_map`
 moves the pin of every run on that base. It belongs with a run boundary, not mid-run.
+
+**Correction, 4 Dec (the fix's author).** "Each one costs about 6 GB" read each worker's anon RSS from the task dump.
+RSS counts a copy-on-write page once in every process that still shares it, so it over-counts. The unit's own
+peak counts each page once: (21.4G + 1.7G swap − 8.0 GB parent) / 12 = about **1.26 GB of unique memory per
+worker**, 0.16 of the parent, and still growing at the kill. The conclusion stands. Twelve workers at 1.26 GB
+over an 8 GB parent is 23.1 GB on a 24 GB guest, and the old rule's arithmetic reproduces both measurements:
+8,753 MB against 8,749 measured on 10 Oct, and 23,135 against 23.1 GB here.
+
+## Fixed
+
+`workers_for` now prices each worker at the parent's own VmRSS + VmSwap, read at fork time from
+`/proc/self/status`. That is the bound on what a worker can un-share. The measured fractions (at least 0.46 on 10 Oct,
+at least 0.16 here) are both floors, so neither is a price. `WORKER_PSS_MB` is removed; nothing else read it.
+
+| case | parent MB | free MB | old rule (620) | new rule | worst-case peak, new |
+|---|---|---|---|---|---|
+| 80-founder, 10 Oct, box free | 1,337 | 17,000 | 12 | 10 | 14,707 |
+| 80-founder, box shared | 1,337 | 8,000 | 7 | 3 | 5,348 |
+| full book (rankq, 4 Dec), alone | 8,015 | 17,000 | 12 (died at 23.1 GB) | 1, serial | 8,015 |
+| full book, the most free a 24 GB guest leaves | 8,015 | 13,919 | 12 | 1, serial | 8,015 |
+
+Floor 3,214 MB (undeclared reserve plus a commit gate), 12 usable cores. A full book goes serial, which is the
+workaround already in use. Control: `tests/simulation/test_fork_map.py::test_a_worker_is_priced_at_the_parents_own_size_so_a_full_book_does_not_fork_twelve`.
+Its mutation (restore the fixed 620) fails with "a full-book parent forked 12 workers into 17000 MB". rankq (pid 45444)
+and the queued EP1-A4 run pinned trees with `SE_FORK_WORKERS=1` and were not touched. The fix reaches a run only
+from its next fresh base.
