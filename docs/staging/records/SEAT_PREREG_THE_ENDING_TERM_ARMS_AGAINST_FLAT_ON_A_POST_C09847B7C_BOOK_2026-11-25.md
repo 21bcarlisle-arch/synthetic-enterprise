@@ -270,3 +270,73 @@ started. Sections 2, 3 and 6 are unchanged and are what this run grades.
 - **Disclosed.** To confirm the arm output carries `retention_log` and `desk_belief_log`, I opened
   the void `s2/all_on_ending_term.json`'s key set and saw its offer count (37). No departure,
   money or flat-arm figure was read.
+
+## 8. Reading frame from the rankq re-grade, filed before the grade (2026-12-05)
+
+**Written 2026-12-05 by the delivery seat (executor), claim
+`the-ending-term-against-flat-seeds-2-7-are-preregistered-on-the-refit-world`.** The item asked for a new
+pre-registration that supersedes this one on the fixed base. **That premise is spent, and nothing here is superseded.**
+§7 already pinned the re-take on `9f19fe5a88`. That commit descends from `030f1838c1` (`git merge-base --is-ancestor`
+holds). The arm outputs on disk carry `world_identity.digest` = **`3f5d1f61f355e9a3`** (`s2/flat.json` and
+`s4/flat.json`), which is the rankq re-grade's world. The run is live under `longjob-etarms2-driver`. At filing,
+`s2` and `s3` are complete, `s4/flat` is complete, and `s4/all_on_ending_term` is queued for memory. **Disclosed:** to
+confirm the base, I read only the digest field of those two outputs. I read no departure, money, offer or log figure from
+any etarms2 output. §2, §3 and §6 stand as filed. This section adds the reading frame the rankq result
+(`SEAT_RESULT_THE_RANKQ_REGRADE_ON_THE_REFIT_FIX0_WORLD_2026-12-05.md`, §6) owed this run. It changes no prediction
+and no decision rule.
+
+### 8.1 Volume or aim: this comparison is volume, by construction
+
+Flat (`FLAT_SUPPLIER_POLICY`) makes **no** targeted retention offer (`tools/per_customer_switch_arms.py`: "flat makes
+none"). So `all_on_ending_term − flat` is **offers against no offers**. It is a volume comparison, and nothing in it
+measures aim. The rankq pair was different: rankq made 46% of the twin's offers (10.7% against 23.2% of asked renewals),
+so neither volume nor aim was held fixed there. Here volume is the whole difference. The grade must therefore print:
+- **Volume:** offers per arm per seed, and offers ÷ asked renewals. Flat's must read 0. A non-zero flat count voids the
+  frame and is read first.
+- **Aim, inside the arm only:** the offered households' mean percentile among the arm's stayers' conditioned beliefs, as
+  `offered.py` read it for rankq (rankq 0.77, twin 0.31). Context, not a test: no flat counterpart exists.
+- No sentence in the grade may say the bundle "aims better than flat". It can only say that offering beat, tied or lost
+  to not offering.
+
+### 8.2 Regimes read apart, never pooled
+
+Dating follows the rankq grade's §3 rule, fixed now rather than at grading. Each household-seed belongs to the regime of
+the **first** renewal at which the arms differ on whether an offer was made. Since flat makes none, that is the arm's
+first offer to that household. Households with no such renewal form their own row. Rows sum to the whole. Regimes:
+**1** pre-cap 2016–18, **2** cap era 2019–H1 2021, **3** crisis H2 2021–23, **4** after 2024.
+- Regimes 1 and 2 are each signed on their own. Differing signs, or an interval through zero, read **"we cannot tell"**
+  for that regime.
+- Regimes 3 and 4 are printed **beside** them as counts and contributions. They are not signed into any thesis reading.
+  Prior: on this world regime 3 had **0** offer-differing renewals in the rankq pair, and regime 4 had 6.
+- The §3 decision rule is still graded on the whole, as filed. The regime rows say where it came from. They cannot
+  rescue or sink it.
+
+### 8.3 After 2024 is flagged
+
+On `3f5d1f61f355e9a3`, regime 4's anchor is still the borrowed **20.817509**, never refit
+(`docs/staging/SEAT_FINDING_THE_REGIME_4_ANCHOR_WAS_NEVER_REFIT_AND_THE_WORLD_STILL_LEAVES_TOO_OFTEN_AFTER_2024_2026-12-05.md`).
+The world leaves too often after 2024. That inflates departures there, and so inflates the value of an offer there.
+Every regime-4 row, and any departure or money figure dated after 1 Jan 2024, carries **"unrefit world"** beside it. If
+more than a third of the whole departure-gross difference falls in regime 4, the grade must say so in its plain-English
+paragraph. A pass of §3 that leans on regime 4 is reported as **conditional on that refit**, as well as on P10c (§0.3).
+
+### 8.4 Money is a split, not a verdict (4 Dec steer)
+
+`departure` gross, household net and net are splits of **company** money between supplier and household. None of them is
+a value-created verdict (M2, M3). No current run scores retention in household utility, and the per-segment reading the
+steer asks for has no carrier yet (`docs/staging/SEAT_FINDING_THE_MARGIN_STEERS_ASKS_HAVE_NO_CARRIER_2026-12-05.md`).
+So a §3 pass proposes the bundle **as a money split that clears the 23 Oct rule**. It is not "value created", and the
+grade's headline must use those words.
+
+### 8.5 Priors carried in, for context only
+
+From the rankq pair on the same world:
+- rankq − twin was **−£0.148 per household-year (−0.509, +0.134)**, which reads "cannot tell";
+- belief AUC was 0.695 for the choosing supplier and 0.270 for the flat-rule one;
+- asked renewals fell ×0.62 against the void book.
+
+So the household-year denominator here should sit near the rankq twin's **≈4,200 per seed**, not §6.2's 2,000–2,600.
+§6.2's per-household-year ranges are left as filed, and the grade reports both denominators. A seed whose household-years
+fall outside 3,000–5,500 is flagged, not voided.
+
+**Reverse:** append-only record; delete this section.
