@@ -204,3 +204,28 @@ prediction that holds on the pool, not on every book.
 not about adding books. `TWIN.json` is one half-book on seed 61101, and it held 4 woken leavers. An uplift model fitted
 on 4 positives cannot tell leavers from re-fixers. The smallest run that answers this is the same six pairs with
 evidence pooled from the six ALL books (42 positives). It waits for the reset and a fresh pre-registration.
+
+> **Correction, 5 Dec (worker tick, measured):** the six ALL books can't serve as uplift evidence. Every row in
+> `ALL_6110{2..7}.json` has `contact_arm` None, so none is `treated` or `holdout`. Those runs had no holdout.
+> They also carry no `company_tenure_years`/`company_trailing_bill_gbp`, because the features are written only
+> when a holdout or the sender reads them. `UpliftEvidence.decide` therefore finds no arm at any level and
+> returns "no evidence by this date: send". Arms built from that evidence would re-run send-to-all, not test
+> targeting. The 42 woken leavers are not positives for this model. The model compares stay shares between a
+> coin-drawn treated arm and a coin-drawn holdout, per cell. It never fits woken leavers as labels, so
+> "fitted on 4 positives" above is also the wrong frame.
+>
+> **What the twin actually gives** (`TWIN.json`, `holdout_accounts` at 12 months): treated 243 accounts, stay
+> 0.963; holdout 258, stay 0.992. Whole-twin uplift is −2.9 pp, with SE 1.3 pp. Six such twins pooled would bring the
+> whole-twin SE to about 0.54 pp. Per cell (3 bands × bill × tenure, about 12 occupied), that is about 1.9 pp,
+> the same size as the effect. So pooling six twins sharpens the band and whole-twin levels, but a
+> cell-level choice stays mostly noise.
+>
+> **The smallest run that answers "does more twin evidence make the rule select":** six half-holdout twin books
+> (`--holdout 0.5`), on seeds disjoint from 61102..61107 so the evidence is out of sample, merged harness-side
+> into one evidence file with each `customer_id` prefixed by its seed (`holdout_accounts` groups by id, and ids
+> repeat across books). Then the same six UPLIFT arms on 61102..61107, graded against the ALL arms already on
+> disk. That is 12 book-runs, about 15 h serial, and it waits for the 7 Dec reset and its own pre-registration.
+> The prediction to file then, before any run: with evidence at about 0.5 pp whole-twin and about 1.9 pp per
+> cell, the rule mostly falls back to the band and twin levels. A twin-level reading of −2.9 pp withholds
+> almost every letter. M3 rises toward 1 and M4 stays inside ±0.20, which still shows no selection. If that
+> holds, the binding limit is the cell design (§7.5c), not the amount of evidence.

@@ -40,7 +40,9 @@ The advisor reads "does create hassle" as "**doesn't** create hassle" (saves it)
   test's per-segment report: money split, utility change and reputation effect. Then an item in the 7 Dec weekly
   review under supplier and knowledge. This file stays in the advisor room so the next tick draws it.
 
-## Moved to done, 5 Dec (delivery seat)
+## Done, 5 Dec (delivery seat): moved to done
+
+Decision: none -- his words are a steer and answer no recommendation
 
 Seen, and acted on from the signed text (`ebc046d3f`). The progress note above came in the later unsigned commit `f33b3e54b`.
 It is a worker's note, not direction, and nothing in it changes the asks. Ask 1 is applied to the rankq re-grade
