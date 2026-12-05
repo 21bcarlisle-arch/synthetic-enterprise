@@ -1543,6 +1543,18 @@
       "question": "And maybe something about data (taxonomy, ontology etc?",
       "status": "answered",
       "disposition": "ANSWERED (2026-12-03). Yes to the taxonomy, no to the ontology. The sign-in page's knowledge-loop section now carries two data claims, each checked against the tree. 'Every fact has a place and a grade': five facets on every Knowledge page, checked by site/knowledge/test_every_page_carries_its_five_facets.py. 'No new number without a source': tests/architecture/test_a_domain_constant_carries_its_origin.py, scoped to company/ and saas/ and ratcheting a debt. No ontology is claimed, because the project has a taxonomy and a seam vocabulary, not a formal ontology, as the advisor's addendum advised."
+    },
+    "bc91c6327ca3": {
+      "ruling": "DIRECTOR_STEER_A_CONFORMED_EVENT_MODEL_THE_BUS_MATRIX_AS_A_FEATURE_OF_OUR_APPROACH_V1_BILLING_AND_PAYMENTS_2026-12-03.md",
+      "question": "What can the supplier see?",
+      "status": "answered",
+      "disposition": "ANSWERED (2026-12-05). Per event, on the knowledge page docs/market_research/the_bus_matrix_events_conformed_dimensions_and_metrics_defined_once_2026-12-03.md (site/knowledge/the-bus-matrix/) section 4, column 'Supplier observes (source, lag)', with the lags cited from the industry's own flows: meter reads by DTC D0010; half-hourly data by D0036 and D0275 (Elexon P300); the change-of-supplier read by D0086 (its catalogue title a GAP); settlement volumes final from SF to RF, shortening under MHHS; a failed direct debit by Bacs ARUDD (the return lag in days a GAP). Half-hour use is seen only from a communicating smart meter, under an access rule that is dated (the 2012 framework, then SLC 47 as modified in 2022), added to the page on 5 Dec. A bill and a DD change the supplier makes, so it sees them at once. The declaration docs/design/the_map/bus_matrix.yaml carries each row's visibility."
+    },
+    "4de58c38c076": {
+      "ruling": "DIRECTOR_STEER_A_CONFORMED_EVENT_MODEL_THE_BUS_MATRIX_AS_A_FEATURE_OF_OUR_APPROACH_V1_BILLING_AND_PAYMENTS_2026-12-03.md",
+      "question": "supplier sees it?",
+      "status": "answered",
+      "disposition": "ANSWERED (2026-12-05). The steer's amendment replaced this single column with three (world truth, supplier observes, supplier infers); the page docs/market_research/the_bus_matrix_events_conformed_dimensions_and_metrics_defined_once_2026-12-03.md (site/knowledge/the-bus-matrix/) section 4 fills all three for the five v1 rows, and the 'observes' column is answered with its industry flows as in bc91c6327ca3. Corrections to the advisor's draft ticks are recorded beside it: half-hour use is dated, not 'yes after the read lag'; market state and weather are not v1 dimensions; a bill and a DD change have no hidden truth."
     }
   }
 }

@@ -104,6 +104,19 @@ the settlement price, which are attributes of that row's measures, not separate 
 bill and a DD change have **no hidden truth**: the supplier makes them, so truth and observation are
 the same record. The interesting rows for the wall are consumption, payment and circumstance.
 
+A third correction, added 5 Dec 2026: **half-hour use is not simply "seen after the read lag"**. A
+supplier sees it only from a smart meter that is communicating, and only at the granularity the
+access rules allow, and those rules changed inside our 2016–2025 record: Ofgem's 2012 Data Access and
+Privacy Framework gave the supplier monthly data without consent, daily data unless the household
+opted out, and half-hourly data only with its opt-in; SLC 47 as modified in 2022 made
+settlement-purpose half-hourly access the default, with an opt-out
+(`smart_meters_and_half_hourly_settlement_2026-10-25.md`, lines 157–172). **[P]** The visibility of
+this row is therefore a dated rule, not one answer. A traditional meter, or a smart meter in
+traditional mode, is seen only at a read (D0010), and between reads through an estimate. The
+simulated household chooses no data granularity yet (`meter.hh_data_consent`, a gap in the concept
+register). The declaration `docs/design/the_map/bus_matrix.yaml` carries this as the row's
+`visibility.rule`.
+
 ### The lags, from the industry's own flows (K2: cited, not chosen)
 
 | What | Standard | Status |

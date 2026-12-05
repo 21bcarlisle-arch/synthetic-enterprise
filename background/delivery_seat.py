@@ -1776,6 +1776,42 @@ def _drawn_never_landed(now: datetime) -> list[dict]:
     return delivery_lane.drawn_without_landing(now=now.timestamp())
 
 
+def dead_edges(waits_for: list, register: list, verdict: str) -> list[dict]:
+    """The awaited files no live writer will ever produce: the dead edges of the continuation queue.
+
+    A continuation held on a file waits for ever when the job meant to write it has died, and every
+    instance so far (the B8 pair on the EP1 readout, D48 on its landing .sha) was found by a person
+    reading logs. The writer is the launch-register row whose `artefact` IS the awaited file; the
+    latest such row speaks for it. DIED is a dead edge; no row at all is an unwatched one. "No
+    row" is said only of a READABLE register: an absent or unreadable one cannot tell us nothing
+    was launched, so it reports nothing rather than a false alarm on every held row.
+    """
+    from background import launch_liveness
+    from background.episode_prior import READABLE
+
+    if verdict != READABLE:
+        return []
+    out = []
+    for path in waits_for or []:
+        writers = sorted((r for r in register if r.get("artefact") == path),
+                         key=lambda r: str(r.get("launched_at") or ""))
+        if not writers:
+            out.append({"file": path, "job": None, "log": None})
+        elif writers[-1].get("claim") == launch_liveness.DIED:
+            out.append({"file": path, "job": writers[-1].get("job"), "log": writers[-1].get("log")})
+    return out
+
+
+def _dead_edge_line(cid: str, edge: dict) -> str:
+    # Not "DEAD": at real inputs on 3 Dec, 6 of 7 such rows had a writer running unregistered under
+    # that name (a landing's .sha, a chain's later output), so "dead" would have been wrong 6 times.
+    if edge["job"] is None:
+        return ("UNWATCHED EDGE: {} waits on {}; no launched job names it as its artefact, so "
+                "nothing can say whether it is coming").format(cid, edge["file"])
+    return "DEAD EDGE: {} waits on {}; writer {} died (log {})".format(
+        cid, edge["file"], edge["job"], edge["log"])
+
+
 def _continuation_queue(now: datetime, since: datetime) -> dict:
     """The handoff store as the DRAW sees it: what `live()` will offer, and what was retired.
 
@@ -1797,12 +1833,16 @@ def _continuation_queue(now: datetime, since: datetime) -> dict:
         retired = seat_continuation.retired()
     except Exception as exc:  # the brief must still assemble; the gap is stated, not hidden
         return {"readable": False, "why": f"{type(exc).__name__}: {exc}"}
+    from background import launch_liveness
+
+    register, register_verdict = launch_liveness.load_register()
     stretch_start = since.timestamp()
     return {
         "readable": True,
         "offered": [{"id": i.get("id"), "what": str(i.get("what") or "")[:200],
                      "hours_old": round((t - float(i.get("written_at") or 0.0)) / 3600.0, 1),
-                     "waits_for": awaited_paths(i)}
+                     "waits_for": awaited_paths(i),
+                     "dead_edges": dead_edges(awaited_paths(i), register, register_verdict)}
                     for i in offered],
         # A RETIREMENT IS A FINISH, not a queue entry. Scoped to the stretch because an older one
         # is history; tombstones are kept and labelled, since a focus row finished this stretch is
@@ -2122,10 +2162,12 @@ def _render_continuation_queue(queue: dict | None) -> str:
         "\n\nTHE CONTINUATION QUEUE, read through `seat_continuation.live()` -- exactly what the "
         "draw will offer, {} row(s). A row that is not listed here is NOT queued, whatever the "
         "raw store holds:\n\n".format(len(offered))
-        + ("\n".join("- {} ({}h old{}): {}".format(
+        + ("\n".join("- {} ({}h old{}): {}{}".format(
             r["id"], r["hours_old"],
             "".join("; HELD until {} exists".format(p) for p in r.get("waits_for") or []),
-            r["what"]) for r in offered) or "- (none)")
+            r["what"],
+            "".join("\n  " + _dead_edge_line(r["id"], e) for e in r.get("dead_edges") or []))
+            for r in offered) or "- (none)")
         + "\n\nRETIRED THIS STRETCH -- finished by the tick that held them; not queued, not "
           "owed:\n\n"
         + ("\n".join("- {} at {}{}".format(r["id"], r["retired_at"],

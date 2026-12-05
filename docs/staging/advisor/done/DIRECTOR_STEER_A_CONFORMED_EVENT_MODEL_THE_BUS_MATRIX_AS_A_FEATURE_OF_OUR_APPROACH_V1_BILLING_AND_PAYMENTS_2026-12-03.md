@@ -169,3 +169,23 @@ The advisor lost the exact titles of the two 29 Nov rows when its context was co
   with the interface steward), outcome 3 (the one mutation-proven check), outcome 4 (the extension
   path measured on the prepayment row, baseline written first), and a `build.*` concept so the page
   sits on How it's built's map once the check exists to enforce it.
+
+## Done, 5 Dec (worker): outcomes 1 and 2 landed; the rest carried by a finding
+
+- **Outcome 2, the declared v1 model file:** `docs/design/the_map/bus_matrix.yaml`, five events with
+  grain, why, home and visibility; four conformed dimensions (time absorbs `sim.settlement_clock`, the
+  2 Dec convention); four metrics defined once over one event each. Every module and concept id it
+  names resolves. Conformed to the knowledge page: market state and weather are not v1 dimensions.
+  A second explanation page written beside it in a worktree (`THE_BUS_MATRIX.md`) was not landed,
+  because it restated the published page and disagreed with it on those two columns; its one new
+  correction (half-hour visibility is a dated access rule) was moved onto the published page.
+- **The two questions this steer carries** (`bc91c6327ca3`, `4de58c38c076`) are answered in the
+  register, citing the page's observed column and its industry flows.
+
+Signed text 45fd32ae2 acted on; 088e56404 unsigned addition read (a progress note, checked against
+the tree, no new ask). Outcome 1 is `088e56404`; outcome 2 is `docs/design/the_map/bus_matrix.yaml`.
+Outcomes 3-5 (the mutation-proven check, the extension path measured on the prepayment row, the
+evidence gate before extending) and the interface steward's pass on the visibility column are owed,
+carried by `docs/staging/WORKER_FINDING_THE_BUS_MATRIX_STEER_IS_TWO_FIFTHS_ANSWERED_AND_ITS_REST_HAD_NO_WORK_ITEM_2026-12-05.md`.
+
+Decision: strategy yes

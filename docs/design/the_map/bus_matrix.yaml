@@ -1,0 +1,119 @@
+# The bus matrix, v1: billing and payments. Explained in plain words on the knowledge page
+# docs/market_research/the_bus_matrix_events_conformed_dimensions_and_metrics_defined_once_2026-12-03.md
+# (site/knowledge/the-bus-matrix/); this file is the declaration that page describes.
+# Director steer, 3 Dec 2026. A declaration that code conforms to, not a rewrite.
+#
+# REUSE: every event and metric points at the concept register (docs/design/the_map/concepts.yaml)
+# through `concepts:`; this file adds only what the register has no field for -- grain, the
+# dimension ticks, the visibility column and the metric formulas. A name here that is not a
+# register concept id or a module path is a finding, not new vocabulary.
+#
+# `home` is the module that writes the event today, read from the tree on 3 Dec 2026; `null` with
+# a `gap:` reason where no single home exists yet. Visibility rows are the delivery seat's first
+# reading and are OWED a pass by the interface steward before the check (step 3) enforces them.
+
+version: 1
+scope: billing_and_payments
+
+dimensions:
+  time:
+    definition: "A GB local settlement day of 46, 48 or 50 half-hour periods; each period's instant is UTC."
+    hierarchy: [settlement_period, day, month, season]
+    home: sim.settlement_clock
+    convention: docs/market_research/gb_time_convention_and_clock_change_days_2026-12-02.md
+  household:
+    definition: "The people who live in a home and pay for its energy; occupies a premise from a move-in date to a move-out date."
+    hierarchy: [household, account]
+    history: "type 2: an attribute change (moving, PSR, ability to pay) is a new dated version"
+    home: null
+    gap: {home: "no single module defines the household identity across world and supplier; named by the check in step 3"}
+  premise_and_meter:
+    definition: "A premise has one or more meter points (MPAN, MPRN); a meter is smart or traditional, and a smart meter may stop communicating."
+    hierarchy: [meter, premise, postcode, gsp_group]
+    concepts: [meter.smart_meter]
+    home: simulation.premise_population
+  tariff:
+    definition: "The price terms an account is on for a dated interval: unit rates by register, standing charge, term end, exit fee."
+    concepts: [tariff.default_tariff, tariff.fixed_term_end, tariff.exit_fee, tariff.time_of_use]
+    history: "type 2: a renewal or switch of product is a new dated version"
+    home: null
+    gap: {home: "tariff terms are held in several company modules; one home is named by the check in step 3"}
+
+# Market state and weather are NOT v1 dimensions: they are the world's physics and wholesale market,
+# out of the steer's scope, and a half hour's cost reaches them only through the tariff and the
+# settlement price, which are measures of that row (knowledge page section 4).
+
+events:
+  - id: half_hour_consumption
+    prefLabel: Half hour of use
+    grain: "one row per meter per settlement period"
+    why: "money (cost) and carbon; the base every bill is built from"
+    dimensions: [time, household, premise_and_meter, tariff]
+    concepts: [meter.smart_meter, meter.hh_data_consent, settle.reconciliation_run]
+    visibility:
+      observed: dated
+      rule: "smart and communicating only; monthly/daily/half-hourly by the 2012 framework, SLC 47 as modified in 2022 after; a traditional meter is seen only at a read"
+      source: docs/market_research/smart_meters_and_half_hourly_settlement_2026-10-25.md
+  - id: bill_issued
+    prefLabel: Bill issued
+    grain: "one row per account per billing period"
+    why: "money (cost) and certainty; bill shock for standard-credit households"
+    dimensions: [time, household, premise_and_meter, tariff]
+    home: saas.bill_generator
+    visibility: {observed: "yes", rule: "the supplier issues it"}
+  - id: dd_amount_changed
+    prefLabel: Direct debit amount changed
+    grain: "one row per account per direct debit review"
+    why: "cash flow and control; bill shock for direct-debit households"
+    dimensions: [time, household, tariff]
+    concepts: [collect.amount]
+    home: company.billing.dd_review
+    visibility: {observed: "yes", rule: "the supplier decides it"}
+  - id: payment_taken_or_missed
+    prefLabel: Payment taken or missed
+    grain: "one row per account per collection attempt"
+    why: "cash flow, arrears and ability to pay; the comfort-and-health floor"
+    dimensions: [time, household]
+    concepts: [collect.collection, collect.arrears, collect.dd_failure_rate]
+    home: company.billing.dd_collections_desk
+    visibility:
+      observed: "yes, late"
+      rule: "a failed collection is learned from the Bacs return report after the collection date"
+      gap: {lag: "the Bacs timetable has not been read into the knowledge layer; no number is given"}
+  - id: household_circumstance_changed
+    prefLabel: Household's life changed
+    grain: "one row per household per change"
+    why: "the value the supplier can create for that household shifts"
+    dimensions: [time, household, premise_and_meter]
+    concepts: [vuln.psr, vuln.ability_to_pay]
+    home: null
+    gap: {home: "the world changes circumstances in several modules; no single event stream yet"}
+    visibility: {observed: partly, rule: "a move or a PSR request if the household says so; most changes never"}
+
+metrics:
+  - id: average_unit_rate
+    event: half_hour_consumption
+    formula: "sum(cost) / sum(kWh) over the half hours in scope"
+    refused: "the mean of per-bill unit rates (weights a small bill as heavily as a large one)"
+    home: saas.bill_generator
+  - id: bill_shock_bill
+    event: bill_issued
+    population: "standard credit"
+    formula: "change in the bill total against the previous bill, with the previous total published beside it"
+    source: docs/market_research/what_bill_shock_is.md
+    home: saas.bill_generator
+  - id: bill_shock_dd
+    event: dd_amount_changed
+    population: "direct debit"
+    formula: "change in the monthly amount at a review against the amount before it"
+    source: docs/market_research/what_bill_shock_is.md
+    home: null
+    gap: {home: "no function computes it as its one definition yet; the check in step 3 names one"}
+  - id: arrears
+    event: payment_taken_or_missed
+    formula: "billed and due minus paid, on an account, as of a date"
+    concepts: [collect.arrears]
+    home: company.billing.account_ledger
+
+planned_rows: [prepayment_top_up_or_self_disconnection, ev_charge_or_battery_cycle, offer_made_and_answered,
+               switch_in_or_out, complaint_or_contact]
