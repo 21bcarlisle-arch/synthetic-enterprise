@@ -165,6 +165,7 @@ FIELD_CONSUMPTION = {
     "retention_holdout_drawn_blind_before_treatment": {"via": "run_argument"},
     "retention_offers_on_the_save_rate_lower_bound": {"via": "run_argument"},
     "retention_skips_the_belief_threshold_when_save_odds_weigh": {"via": "run_argument"},
+    "retention_save_odds_split_by_side_of_the_published_default": {"via": "run_argument"},
     "retention_cutoff_reads_the_calibrated_belief": {"via": "run_argument"},
     "retention_cut_at_the_flips": {"via": "run_argument"},
     "next_best_action_decides_per_household": {"via": "run_argument"},

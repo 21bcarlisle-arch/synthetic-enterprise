@@ -929,6 +929,74 @@ papers. None gives a retention-offer response. The record is the one already rea
    world's concavity makes that share decide the result. Whether real desks offer to them is a
    practitioner question (K4).
 
+### 9h. Aiming the save-odds guard: which side of the published default the renewal sits on (2026-12-05)
+
+Written before the build it governs (K8). §9g found that 81% of the bundle's offers went where a cut
+buys little. This section asks whether the company could have seen that, and whether its guard
+should weigh it.
+
+**The quantity.** The sign of the renewal's position against the default tariff the household would
+otherwise pay: `(our renewal unit rate − the published default unit rate) ÷ the published default`,
+on one VAT basis, on the roll date. Below zero, the household is already paying less than its
+default alternative. Zero or above, it is not. Only the sign is used. The boundary is zero because
+zero is where the comparison changes meaning, not because a threshold was fitted.
+
+**What a real supplier can observe.** The published default (the Ofgem cap, and the Energy Price
+Guarantee where it bound the household's bill) is public, and the company already carries it:
+`company.pricing.renewal_rate_chain.cap_ceiling_ex_vat` (ex-VAT, the strike's own basis). Its own
+renewal rate is its own. So the sign is observable at the seam with nothing crossing it. Rivals'
+published fixes are also public in the real market, but the seam carries no competitor price
+(`company/interfaces/sim_interface.py` has none), and the world's electricity reference is a rival
+that chases the company's prior-quarter rate (`simulation/customer_events._reference_level_gbp_per_mwh`).
+The company cannot read that, so the default is the proxy. **GAP:** a company-side feed of
+published competitor fixes. It would be a seam change, so it goes through the interface steward.
+
+**The proxy against the world's own reference, on §9g's 99 offers.** The sign against the household's
+default and the sign against the world's reference agree on 87 of 99 offers. The gradient holds on
+the observable axis:
+
+| renewal vs published default | offers | mean ΔP(stay) per offer | mean P(leave) without offer |
+|---|---|---|---|
+| below −20% | 18 | 0.007 | 0.38 |
+| −20% to −10% | 49 | 0.013 | 0.34 |
+| −10% to 0 | 25 | 0.045 | 0.37 |
+| 0 to +10% | 5 | 0.057 | 0.55 |
+| above +10% | 2 | 0.093 | 0.55 |
+
+Below the default (92 offers): 0.020 per offer. At or above it (7 offers): 0.067. The discount was
+the same on both sides (5.0% and 4.7%). These are the world's ΔP(stay), read from the book, so they
+describe this world's shape. They are not evidence about GB.
+
+**What is published.** Nothing gives a retention-offer response by the household's side of the
+market. The nearest evidence is in the gradients of
+`retention_slope_per_pound_of_renewal_cut.md`: they are concave in the saving, and steepest in the
+first pounds (Deller's first-£100 bin). Read the other way, a household already below its default
+has less saving left to gain by leaving, so its leaving is less likely to be about price, and a price
+cut is less likely to stop it. That is logic, not a measurement. **GAP:** the save rate of a
+discounted offer, split by the household's position against the market.
+
+**What the design chooses, and why.**
+1. **The guard learns its save rate separately on each side, not a new constant.** With
+   `retention_save_odds_split_by_side_of_the_published_default` on, the ledger key the save-odds
+   guard reads and books becomes `<ending-term type>|below_the_published_default` or
+   `|at_or_above_the_published_default`. Everything else stays the same: the rate (§9, or §9e against
+   the holdout), the interval (§9f), the cutoff skip (§11f) and the holdout booking. If offers below
+   the default save nothing, the company's own book shows it, and the guard stops paying cuts there.
+   It does not assume this in advance. A fixed down-weight would be a number nobody can source.
+2. **Unsplit where the sign cannot be read.** Before the cap (to 31 Dec 2018), on a non-domestic leg,
+   or with no renewal rate, the key stays the bare type. Pre-2019 published SVTs exist, but the
+   company carries none (GAP). Mixing split and bare keys costs only learning time: a stratum with no
+   closed year falls back to the standing guard, as every unlearned type already does.
+3. **Single-rate default for every leg.** A ToU leg's lawful benchmark is the multi-register cap,
+   0.4–8% lower (SLC 28AD.4). Reading a ToU rate against the single-rate cap puts some legs below
+   the default that are not. That error splits less, and so errs towards the standing guard (F11).
+4. **Off on every standing policy.** The run refuses it without `retention_weighs_save_odds`, because
+   nothing else reads the key. Splitting roughly halves each stratum's learning sample. On §9g's
+   rate of about 17 offers a run, the at-or-above stratum would close only about 3 offers a year. So
+   the cost is slower learning, and the first run must say whether it can tell anything at all.
+   **No run is launched with this section.** A run needs its own prereg, which states the predicted
+   share of offers below the default and the saves expected on each side before any result is read.
+
 ## 10. Does a roll offer reach the leaving household's choice? A trace (2026-10-22)
 
 Prereg §7(b) found that 37 households left at the very roll they were offered on, under both `flat`

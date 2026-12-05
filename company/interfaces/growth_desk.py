@@ -73,6 +73,7 @@ __all__ = [
     "retention_value_protected",
     "retention_value_at_save_rate_lower_bound",
     "retention_value_weighed_by_save_odds",
+    "save_odds_kind",
 ]
 
 
@@ -517,6 +518,37 @@ def retention_value_weighed_by_save_odds(value_protected: float | None, *, belie
     if rate is None:
         return value_protected, None, reason
     return max(0.0, min(1.0, belief)) * rate * value_protected, rate, reason
+
+
+#: The two sides of the published default a save-odds stratum is keyed on (`save_odds_kind`).
+BELOW_THE_PUBLISHED_DEFAULT = "below_the_published_default"
+AT_OR_ABOVE_THE_PUBLISHED_DEFAULT = "at_or_above_the_published_default"
+
+
+def save_odds_kind(ending_term_type: str | None, *, split: bool, renewal_rate: float | None,
+                   commodity: str, on: str, domestic: bool) -> str | None:
+    """(2026-12-05) The ledger key the save-odds guard learns and reads its save rate under.
+
+    Off, or wherever the side cannot be read, this is the ending-term type unchanged. On, the type
+    gains the side of the published default this renewal's own rate sits on, both ex-VAT
+    (`renewal_rate_chain.cap_ceiling_ex_vat`, net of the EPG because that was the household's
+    alternative bill). Only the sign is used, so no threshold is chosen. The side cannot be read
+    before the cap (2019), on a non-domestic leg, or with no rate. In those cases the key stays the
+    bare type. Knowledge: §9h of
+    `docs/market_research/a_save_offer_against_the_switching_rules_and_the_seam.md`.
+    """
+    from datetime import date
+
+    from company.pricing.renewal_rate_chain import cap_ceiling_ex_vat
+
+    if not split or ending_term_type is None or renewal_rate is None or not domestic:
+        return ending_term_type
+    default = cap_ceiling_ex_vat(commodity, date.fromisoformat(on[:10]), multi_register=False)
+    if default is None or default <= 0.0:
+        return ending_term_type
+    side = (BELOW_THE_PUBLISHED_DEFAULT if renewal_rate < default
+            else AT_OR_ABOVE_THE_PUBLISHED_DEFAULT)
+    return f"{ending_term_type}|{side}"
 
 
 #: The desk's churn estimate over which the retention guard weighs an offer at all. NAMED

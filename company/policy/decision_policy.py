@@ -325,6 +325,12 @@ class DecisionPolicy:
     #: refuses it on without the weighing. `THE_VALUE_TEST_REDESIGN.md` §12c; knowledge §11.
     retention_skips_the_belief_threshold_when_save_odds_weigh: bool = False
 
+    #: (2026-12-05) The save-odds guard learns and reads its save rate separately for renewals
+    #: priced below the published default and at or above it (`growth_desk.save_odds_kind`), so a
+    #: cut aimed where it buys nothing shows up in the company's own book. Off on every standing
+    #: policy; the run refuses it on without `retention_weighs_save_odds`. Knowledge §9h.
+    retention_save_odds_split_by_side_of_the_published_default: bool = False
+
     #: (2026-11-18) The retention cutoff reads the desk belief scaled by its own observed-over-expected
     #: on closed renewal years (`growth_desk.retention_cutoff_belief`). Only the cutoff reads it; the
     #: value test, the cut tiers and the logged belief keep the desk's number. Off on every standing

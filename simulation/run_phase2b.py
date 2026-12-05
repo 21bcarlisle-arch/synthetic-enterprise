@@ -94,6 +94,7 @@ from company.interfaces.growth_desk import (
     retention_value_at_save_rate_lower_bound,
     retention_value_protected,
     retention_value_weighed_by_save_odds,
+    save_odds_kind,
 )
 from company.interfaces.hedge_desk import build_hedge_desk, hedge_mandate
 from company.interfaces.move_with_us import request_move_with_us_offer
@@ -1656,6 +1657,12 @@ def _refuse_save_odds_with_no_ending_term(policy) -> None:
             "retention_skips_the_belief_threshold_when_save_odds_weigh lets the save-odds weighing "
             "carry the belief in place of the 0.30 cutoff, and this policy leaves "
             "retention_weighs_save_odds off, so nothing would carry it: switch both on")
+    if (policy.retention_save_odds_split_by_side_of_the_published_default
+            and not policy.retention_weighs_save_odds):
+        raise ValueError(
+            "retention_save_odds_split_by_side_of_the_published_default splits the save rate the "
+            "save-odds guard weighs, and this policy leaves retention_weighs_save_odds off, so "
+            "nothing would read the split: switch both on")
     if (policy.retention_offers_on_the_save_rate_lower_bound
             and not policy.retention_save_rate_learned_against_holdout):
         raise ValueError(
@@ -4779,10 +4786,17 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
                     company_est_pre,
                     calibrate=policy.retention_cutoff_reads_the_calibrated_belief,
                     account_id=billing_account, renewal_year=_renewal_year)
+                # §9h (2026-12-05): the save rate's key, split by the side of the published default
+                # this renewal's own rate sits on where the policy asks; else the bare type.
+                _save_odds_kind = save_odds_kind(
+                    _ending_term_type,
+                    split=policy.retention_save_odds_split_by_side_of_the_published_default,
+                    renewal_rate=unit_rate, commodity=commodity, on=term_start_str,
+                    domestic=segment_for_churn == "resi")
                 _considered, _considered_why = retention_considers_the_renewal(
                     _cutoff_belief, threshold=retention_threshold(policy.retention_cut_at_the_flips),
                     skip_threshold=policy.retention_skips_the_belief_threshold_when_save_odds_weigh,
-                    ending_term_type=_ending_term_type, renewal_year=_renewal_year)
+                    ending_term_type=_save_odds_kind, renewal_year=_renewal_year)
                 _considered_on_save_odds = _considered_why == CONSIDERED_ON_THE_SAVE_ODDS
                 if _considered:
                     eac_for_ret = company_eac  # Phase 23a: use company estimate
@@ -4940,7 +4954,7 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
                         _value_protected, _interval, _save_rate_refusal, _save_rate_reason = (
                             retention_value_at_save_rate_lower_bound(
                                 _value_protected, belief=company_est_pre,
-                                ending_term_type=_ending_term_type, renewal_year=_renewal_year,
+                                ending_term_type=_save_odds_kind, renewal_year=_renewal_year,
                                 offer_cost=ret_cost))
                         _save_rate = None if _interval is None else _interval[1]
                         retention_save_rate_lower_bound_log.append({
@@ -4956,7 +4970,7 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
                         _value_protected, _save_rate, _save_rate_reason = (
                             retention_value_weighed_by_save_odds(
                                 _value_protected, belief=company_est_pre,
-                                ending_term_type=_ending_term_type, renewal_year=_renewal_year))
+                                ending_term_type=_save_odds_kind, renewal_year=_renewal_year))
                     # Whether it WOULD offer is read before the coin matters, on both arms: only
                     # those renewals are the experiment, so a row is due on either arm exactly then.
                     _would_offer = _value_protected is not None and (
@@ -5003,7 +5017,7 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
                         # holdout's losses against the offered ones (prereg §15).
                         _no_offer_reason = "held_out_to_learn_the_save_rate"
                         book_retention_holdout(
-                            renewal_year=_renewal_year, ending_term_type=_ending_term_type,
+                            renewal_year=_renewal_year, ending_term_type=_save_odds_kind,
                             account_id=billing_account, belief=company_est_pre)
                         retention_save_holdout_log.append({
                             "customer_id": billing_account, "event_date": term_start_str,
@@ -5032,7 +5046,7 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
                         )
                         if policy.retention_weighs_save_odds:
                             book_retention_offer(
-                                renewal_year=_renewal_year, ending_term_type=_ending_term_type,
+                                renewal_year=_renewal_year, ending_term_type=_save_odds_kind,
                                 account_id=billing_account, belief=company_est_pre)
                         retention_log.append({
                             "customer_id": billing_account,
@@ -5051,6 +5065,9 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
                             **({"save_rate": round(_save_rate, 4)}
                                if _save_rate is not None else {}),
                             # Only on the switch, so a run with it off writes the same rows.
+                            **({"save_odds_kind": _save_odds_kind}
+                               if policy.retention_save_odds_split_by_side_of_the_published_default
+                               else {}),
                             **({"considered": _considered_why}
                                if policy.retention_skips_the_belief_threshold_when_save_odds_weigh
                                else {}),
