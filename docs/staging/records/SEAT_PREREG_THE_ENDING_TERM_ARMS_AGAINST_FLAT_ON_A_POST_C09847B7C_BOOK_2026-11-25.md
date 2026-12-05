@@ -340,3 +340,9 @@ So the household-year denominator here should sit near the rankq twin's **≈4,2
 fall outside 3,000–5,500 is flagged, not voided.
 
 **Reverse:** append-only record; delete this section.
+
+## 9. Graded (2026-12-05)
+
+Graded in `SEAT_RESULT_THE_ENDING_TERM_ARMS_AGAINST_FLAT_ON_THE_REFIT_WORLD_2026-12-05.md`. §3 **not met**: no seed moved
+a single departure, and mean net was −£424.82 ± £171.51. The bundle stays off. E0-E2 held. E3, E5, E5n, E6 and P6.2
+were refuted. P6.3 missed. P6.1, P6.4 and P6.5 held.
