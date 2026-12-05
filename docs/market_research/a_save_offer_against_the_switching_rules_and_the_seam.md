@@ -856,6 +856,79 @@ for this section.
   zero. The effect is about a hundredth, and it errs towards refusing.) That is the claim to
   test: that on this book, acting only on what the company can infer means making no retention offers.
 
+### 9g. A 3–8% save offer at a fix ending: the published response set beside this world's (2026-12-05)
+
+Written for the 5 Dec grade of the ending-term arms
+(`docs/staging/records/SEAT_RESULT_THE_ENDING_TERM_ARMS_AGAINST_FLAT_ON_THE_REFIT_WORLD_2026-12-05.md` §7).
+Across six seeds, the bundle's 99 offers moved no departures. The world answered each offer with
++0.024 P(stay), or 0.0047 per point of discount. The question is whether that is too low for GB. If
+it is, no retention policy can be tested here.
+
+**The quantity.** This is §9a's save rate, read two ways: (i) the rise in one household's P(stay) per
+£/yr of cut, the unit of the published gradients in
+`retention_slope_per_pound_of_renewal_cut.md` §1; (ii) the share of would-have-left households
+kept. Percent of discount is not a unit any GB source uses, and households decide in pounds
+(`pounds_or_percent_the_scale_a_gb_switching_decision_keys_on_2026-12-02.md` §1). So the world's
+figure is converted first and compared second.
+
+**The world's answer, in pounds.** Read from the six `all_on_ending_term.json` books by
+`/var/tmp/se-saveoffer-k8/read.py`. The cut is unit rate × discount, and 7 of 99 events carry no
+unit rate.
+
+| | n | mean cut | mean ΔP(stay) | per £/MWh | per £/yr |
+|---|---|---|---|---|---|
+| electricity | 68 | £6.33/MWh | 0.0253 | 0.0040 | **0.0016** at 2.54 MWh (0.0010–0.0026 over p10–p90 EAC 1.54–3.83 MWh) |
+| gas | 24 | £1.77/MWh | 0.0067 | 0.0038 | **0.00033** at 11.5 MWh |
+
+The consumption figures are assumptions, not reads from the book. The electricity figure is the
+B8 decision set's measured mean (the slope page, *Units*). The gas figure is Ofgem's medium TDCV.
+The offered households' own EACs were not read, so the per-£/yr column carries that range.
+
+- **Save rate among would-have-left households:** Σ ΔP(stay) ÷ Σ (1 − P(stay without offer)) =
+  **0.064**. Mean P(stay) without an offer was 0.63.
+- **A 5% electricity offer is about £16 a year.** For gas it is about £20.
+- **81% of the offers went to households already priced below the market reference** (mean −9.4%).
+  On those, ΔP(stay) was 0.013. On the 19 offers at or above the reference it was 0.069. The world's
+  response curve is concave (the slope page, §2), so a cut on a price already below the market buys
+  little. This is the world's shape working as built, not a fault.
+
+**Set beside the published record.** No new source was found this pass. The searches covered Ofgem
+trials, the Fixed Retention Tariff derogation papers and monitoring letters, and the BAT renewal
+papers. None gives a retention-offer response. The record is the one already read:
+
+| published | per £/yr | at the world's £16 electricity cut |
+|---|---|---|
+| Deller et al. (2021), opted-in choosers, average marginal effect | 0.0013–0.0016 | 2.1–2.6 pp |
+| Deller et al., raw first-£100 bin | ~0.0024 | ~3.8 pp |
+| Ofgem CMOL / CMOC, default-tariff stock, 30 days | 0.00005–0.00013 | 0.1–0.2 pp |
+| Ofgem EFTC, supplier letter at fix end, no discount | external loss 6% → 6% | 0 |
+| Ascarza et al. (2016), proactive retention contact, mobile | churn 6% → 10% | negative |
+| this world, electricity | **0.0016** | **2.5 pp** |
+
+**What this establishes.**
+1. **The world's electricity response is not too low. It is at the steep end of the published range**,
+   equal to Deller's average marginal effect for households that had opted into a switch and were
+   looking at an offer. That is the most responsive population on record. Every population-level GB
+   figure is an order of magnitude flatter. The gas response per £ is about 5× flatter than
+   electricity's. It matches no published gas-specific figure, because none exists (GAP). **No world
+   finding is filed.** The evidence does not say the world is off. Under the baseline/curriculum split, a change
+   would need a fidelity reason, and this pass found none.
+2. **The zero saves come from the offer's size, not from a world that cannot respond.** A 3–8% cut on a
+   unit rate is about £8–£25 a year for electricity at 2.54 MWh. On the published record, that buys about 1–4 pp of P(stay) even from
+   households that are actively choosing. 2.35 expected saves over six seeds is what the record
+   predicts.
+3. **The retention leg is falsifiable here, but not by offers this small.** At the world's slope, one
+   save in expectation needs about £600 of cut, spread across about 40 offers of £16
+   (1 ÷ 0.0016 ≈ £625 per save). Every offer also pays the cut to the households who would have stayed anyway (mean P(stay) 0.63).
+   That share is transfer under M2. Whether a larger, targeted save offer (§7's depth question) creates
+   value is still open. It is a question for the company's own holdout (§9e), not for this page.
+4. **Still a GAP: the causal save rate of a discounted retention offer at a GB domestic fix ending.**
+   Every gradient above is observational in the saving, or it measures a contact without a discount.
+   §9c stands.
+5. **GAP: what share of real save offers go to households already priced below the market.** The
+   world's concavity makes that share decide the result. Whether real desks offer to them is a
+   practitioner question (K4).
+
 ## 10. Does a roll offer reach the leaving household's choice? A trace (2026-10-22)
 
 Prereg §7(b) found that 37 households left at the very roll they were offered on, under both `flat`
