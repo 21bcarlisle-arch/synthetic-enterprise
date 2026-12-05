@@ -107,3 +107,15 @@ re-read only if both of its sides are re-run on the refit base.
 is graded **void, filed late**. The miss is written here and nothing is predicted after it.
 
 **Reverse:** nothing to reverse. This is a record. It changes no code and launches nothing.
+
+## Graded, 5 Dec (step 3)
+
+Full reading: `docs/staging/records/SEAT_RESULT_THE_RANKQ_REGRADE_ON_THE_REFIT_FIX0_WORLD_2026-12-05.md`. Provenance passed:
+both configurations are `030f1838c1` + patch `486c8b6f9cd6718e`, world `3f5d1f61f355e9a3`. The run started 3 Dec, after this record
+reached origin.
+- **Q1 held:** 0.714 / 0.676, mean 0.695.
+- **Q2 held:** 0.294 / 0.245, mean 0.270.
+- **Q3 missed:** 42 / 34, under 50. Book size alone (×0.83) does not explain it. The asked rows fell ×0.62. The leaver share among asked
+  rows rose (17.9% / 14.6% against 13.1% / 13.7%).
+- **N1 void:** no cut configuration ran.
+- **Plain-English headline held:** rankq − twin −£0.148 (−£0.509 to +£0.134), cannot tell.

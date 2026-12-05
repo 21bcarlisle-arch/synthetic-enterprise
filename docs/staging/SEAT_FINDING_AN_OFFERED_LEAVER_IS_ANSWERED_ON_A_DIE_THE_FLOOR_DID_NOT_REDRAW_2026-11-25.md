@@ -122,3 +122,13 @@ The direction item named the ruling's question keys as `b455c078aa40`, `30860a9d
 register's own keys for this ruling are `bf3bddc83e5e`, `53c2cb2a27d5` and `6949a76857a7`. Those are the ones closed.
 
 NEXT: none -- the re-grade waits on the director's word (s.4); the 2021-23 world leave rate is a fidelity item
+
+## s.4 graded, 5 Dec (refit fix-0 world `3f5d1f61f355e9a3`)
+
+- **R1 missed on sign:** −£0.148 (−£0.509 to +£0.134). The interval straddles zero, so we cannot tell.
+- **R2 held:** 0 off-roll keeps in both arms.
+- **R3 held:** the control arm reads +£0.008.
+
+By regime: R1a missed (regime 1 +0.008, regime 2 −0.109, signs differ, cannot tell). R1b void (no regime-4 difference, and the
+regime-4 anchor was never refit). R1c held (0 crisis decisions).
+`docs/staging/records/SEAT_RESULT_THE_RANKQ_REGRADE_ON_THE_REFIT_FIX0_WORLD_2026-12-05.md`.

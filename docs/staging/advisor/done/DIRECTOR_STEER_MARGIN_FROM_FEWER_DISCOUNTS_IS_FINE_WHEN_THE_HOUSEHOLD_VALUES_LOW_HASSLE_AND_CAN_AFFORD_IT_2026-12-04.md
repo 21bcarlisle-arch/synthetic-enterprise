@@ -39,3 +39,12 @@ The advisor reads "does create hassle" as "**doesn't** create hassle" (saves it)
   the risk that a supplier assumes a household values low hassle, which the world must decide). Then the value
   test's per-segment report: money split, utility change and reputation effect. Then an item in the 7 Dec weekly
   review under supplier and knowledge. This file stays in the advisor room so the next tick draws it.
+
+## Moved to done, 5 Dec (delivery seat)
+
+Seen, and acted on from the signed text (`ebc046d3f`). The progress note above came in the later unsigned commit `f33b3e54b`.
+It is a worker's note, not direction, and nothing in it changes the asks. Ask 1 is applied to the rankq re-grade
+(`docs/staging/records/SEAT_RESULT_THE_RANKQ_REGRADE_ON_THE_REFIT_FIX0_WORLD_2026-12-05.md`: a money split, not a verdict).
+The owed asks (the K8 page, the per-segment value-test report, and the 7 Dec weekly-review item) are carried by
+`docs/staging/SEAT_FINDING_THE_MARGIN_STEERS_ASKS_HAVE_NO_CARRIER_2026-12-05.md`, so they do not depend on this file staying
+in the advisor room.

@@ -231,3 +231,13 @@ each with its own figure, and never pooled into the headline:
 the same capture, because both are the same three-step change and two captures would cost twice. The re-grade runs on
 the refit world. Both are world fidelity changes, decided on the record above and blind to the s.12g result. Both run
 against the company (R13): fewer households reach a roll, so an offer reaches fewer of them.
+
+**Graded, 5 Dec, on the refit fix-0 world `3f5d1f61f355e9a3`** (`docs/staging/records/SEAT_RESULT_THE_RANKQ_REGRADE_ON_THE_REFIT_FIX0_WORLD_2026-12-05.md`).
+- **R1a missed:** regime 1 +£0.008/hh-yr (−0.177 to +0.191), regime 2 −£0.109 (−0.328 to +0.000). The signs differ, so **we cannot
+  tell**.
+- **R1b void:** no regime-4 money difference.
+- **R1c held:** 0 crisis decisions differ.
+
+**Correction beside the order above:** the regime-4 anchor refit did **not** ride the fix-0 capture. In that world, 2024 and 2025
+are still 20.817509, and after 2024 the world's un-offered fix ends leave at 1.34–1.35× the cap era's rate, against the record's 0.47×.
+That is GAP-owed in `docs/staging/SEAT_FINDING_THE_REGIME_4_ANCHOR_WAS_NEVER_REFIT_AND_THE_WORLD_STILL_LEAVES_TOO_OFTEN_AFTER_2024_2026-12-05.md`.
