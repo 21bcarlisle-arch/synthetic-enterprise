@@ -83,3 +83,20 @@ on b8-pounds-pair leaving and on 61102 finishing. It is handed on with a file-ga
   is 11 GB. Nothing blocks the member file except the job's own run time.
 - The remainder (the member file exists, the C30 thaw was clean) is carried by the file-gated continuation
   `rankq-admitted-check-the-c30-thaw-and-the-false-hold-landing`. The delivery-lane item is released.
+
+## Closed (continuation `rankq-admitted-check-the-c30-thaw-and-the-false-hold-landing`, 5 Dec ~06:40Z)
+
+All three checks were re-measured against the units and origin, not taken from the item:
+1. **The thaw ran.** `se-thaw-c30-61103-after-rankq` logged `thawed 2026-12-03T14:34:13Z`. `longjob-c30-woken-uplift-61103-queued`
+   logged "Unit now thawed" at 14:34:13 and exited with `Result=success` at 15:26:20. The C30 chain moved.
+2. **The false-hold fix is on origin.** `/var/tmp/se-landed-…sha` = `ceda27cb37`, which is on `origin/main`, and
+   `_is_foreign_landing` is in `origin/main:background/resource_headroom.py`. Nothing needed re-landing.
+3. **rankq's AUC is graded.** The member file was written on 5 Dec at 02:54Z by the third (serial) attempt. The two forked
+   attempts had been OOM-killed. Its peak was 10.1 GB, against the launch record's "under 10 GB; wrong above 12 GB". That
+   misses the point prediction by 0.1 GB and stays inside the refutation bound. Another lane graded it first (`7e139a06ae`,
+   04:14Z): Q1 held, 0.695; Q2 held, 0.270; Q3 missed, 42/34 leavers. An independent re-run of the pre-registered reader
+   (`auc.py`, pointed at `/var/tmp/se-rankq-refit-out`) gives the same numbers to three places.
+   **EP1-A4 is unblocked on the file.** Its queue no longer waits on the rankq artefact. It now queues on room: 20,500 MB
+   declared, and the etarms2 s4 `flat` arm (7,500 MB) is running. That is the ordinary admission order and needs no
+   hold. The landing hold it also printed (`surgical-land-3i4g26ug`, pid 1640144) is spent: both the process and the
+   extract are gone.
