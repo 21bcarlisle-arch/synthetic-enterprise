@@ -50,6 +50,45 @@ does in this world.
 - **H1 cannot tell or refuted:** the switch stays off and the +0.152 is reported as a
   six-cast result that did not replicate.
 
+## Deviation: the run was relaunched (2 Dec, 14:41Z, before any member finished)
+
+The first launch (07:51Z, `systemd-run` of `drive.sh def2b9fdfc`) measured nothing. A bare
+`systemd-run` holds no admission, so every member asked the box for itself. It priced itself on
+the settlement budget `seed_family` patches to 1e9 customer-years, and so declared 998,567,889 MB
+against a 23,010 MB box. Wave 1 queued 14,400 s and exited rc=1 with `QueueTimeout` at 11:52Z,
+and wave 2 was due to die the same way at about 15:52Z. No book was written. The unit was stopped
+at 14:40Z and its directory kept as evidence at `/var/tmp/se-ep1held.queue-dead-20261202`. The
+prereg hash it pinned (`0286488f…`) is in that directory.
+
+The relaunch differs in two things only, and neither touches the measurement:
+- the worktree is `def2b9fdfc` plus the admission hunk (`simulation/run_phase2b.py`,
+  `simulation/premise_population.py`, `background/resource_headroom.py`), as landed on main. A
+  budget above the curve's measured range is now priced at the `sim_run` class weight (7,066 MB),
+  and a weight above the whole box refuses at once;
+- `drive.sh` is started through `background.launch_long_job` with a declared peak of 10,500 MB
+  (3 × `MEMBER_PEAK_MB`), the route M7 took on 1 Dec. Its members therefore run inside an
+  admitted holder.
+
+Same seeds (61107-61112), founders, shape, policy, `read.py` and hypotheses. Not changed: the
+admission price still ignores founders, so a 4,000-founder all_wins book is not priced on its own
+size (a GAP, not this run's question).
+
+## Deviation 2: the relaunch never ran, and was launched again (5 Dec, 18:5xZ)
+
+The 14:41Z/20:19Z relaunch did not measure anything either. At 20:19:33Z `drive.sh` exited 2
+("worktree is not at def2b9fdfc"; launch record `ep1-held-out-r1-relaunch-def2b9fdfc`, died). A
+later attempt rebuilt the worktree and started wave 1 at 22:27:34Z from inside a bounded tick, and
+the tick's teardown SIGKILLed it at 22:28 (worker-tick-log, DOOMED-AT-TEARDOWN). Its directory is
+kept at `/var/tmp/se-ep1held.aborted-20261202T2227`; the three member logs hold only import
+warnings. No book was written, and nothing relaunched it for three days.
+
+On 5 Dec the same `drive.sh def2b9fdfc` was launched through `background.launch_long_job --detach`
+as `ep1-held-out-r1-relaunch2-def2b9fdfc` (peak 10,500 MB, artefact
+`/var/tmp/se-ep1held/readout.json`). The worktree `/var/tmp/se-ep1held-wt` is at def2b9fdfc with
+only the admission hunk applied, as above. The job is queued behind
+`longjob-ep1-a4-regrade-refit-fix0` (20,500 MB declared), because the box cannot hold both.
+Seeds, arguments, `read.py` and hypotheses are unchanged. No book from any launch has been read.
+
 ## Result
 
 *Appended below after the read. No line above is to be edited.*
