@@ -8,6 +8,135 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-06 — orientation: The stretch ran 27h with 17 commits, 9 of them substantive: 0 supplier, 3 world, 1 both and 13 other
+
+<!-- head: 1b474b85d0d3 -->
+
+*Written by the orientation seat from its own record (2026-12-06T00:20:29.084923+00:00; 17 commits, 9 substantive, since 2026-12-04T21:20:28.089856+00:00).*
+
+Commit split (product code by path): 0 supplier, 3 world, 1 both, 13 other.
+
+## What the stretch meant
+
+The stretch ran 27h with 17 commits, 9 of them substantive: 0 supplier, 3 world, 1 both and 13 other. Two of the three world commits were a SALVAGE symlink and its removal, so supplier code got one real commit (1b474b85d). Even so, this is the first stretch in weeks where the thesis question got an honest reading. On the refit world, the per-customer arm (rankq) against the flat-rules twin is -GBP 0.15 per household-year (-0.51 to +0.13): we cannot tell them apart (7e139a06a). The flat twin's old win of -GBP 2.45 was the wiring fault. So the thesis has not gone backwards. It has gone from "loses" to "cannot tell". That is progress in honesty, not in advantage. The inference half now works: the choosing belief ranks leavers AUC 0.695, and the live default ranks them 0.270, still backwards. But rankq makes only 46% of the twin's offers (50 of 467 asked, against 109 of 469). So a correct ranking is buying "fewer offers", not "better-aimed offers". That is what a belief that under-counts leavers in level would do, and it is why B8's under-belief stays first. The ending-term bundle moved no departure in six seeds (9279778e0). The world answered at Deller's published effect, and the offers were too small (about GBP 16/yr for about 2.5 pp), with 81% of them going to households already below market. The company's own answer to that is the save-odds guard keyed by side of the published default (1b474b85d). It is default-off and has not been run. The world has an error that biases every after-2024 retention value upward: the regime-4 anchor was never refit. It is still 2016's 20.8, so the after-2024 leave rate is about 2.9x the record (the regime-4 finding). Machine: fork_map now prices a worker at the parent's RSS+swap (f33b3e54b). rankq finished serially, and EP1-A4 is running at 9.6 GB and has reached Nov 2024 on its first member. The bus matrix and the dead-edge reporter reached origin (c35bc2c72). But the shared checkout is 95 commits behind origin, so the running seat does not load the reporter. The steer partly drifted: 2 of last stretch's 5 focus items were drawn and landed (fork_map, bus matrix). B8's cause, PB5's level and the CLAUDE.md cut were never drawn. Tick mode is slow until 7 Dec 03:00Z, which allows about six executor spawns a day, and B8 has now been carried undrawn for two stretches. My CLAUDE.md item named the wrong paths, so the landing door read it as "nothing to land". It is rewritten below with CLAUDE.md as its subject.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- graded at last (7e139a06a): the choosing belief ranks at 0.695 (held), but the live default the twin uses still ranks at 0.270, backwards. No default policy carries the corrected one.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- unchanged. Owned by W2_30, gated behind W1_14.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- graded on the refit world: rankq - twin -0.148 (-0.509, +0.134), cannot tell, with rankq making 46% of the twin's offers. Focus 1 works the leading cause.
+- NOT corrected: THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway. 00:20 6 Dec -- still untracked; not_now.
+- NOT corrected: THE MACHINE'S, NEW. A queued long job waits on another job's SUCCESS artefact, so it deadlocks when that job dies. The B8 pair (pid 3387285) awaits /var/tmp/se-ep1held/readout.json, and the EP1 relaunch that would write it died in 0 s at 20:19:33Z because its pinned worktree /var/tmp/se-ep1held-wt had been removed. Nothing reported the dead edge. The unit simply waits. 00:20 6 Dec -- the reporter reached origin (c35bc2c72), but the shared checkout is 95 commits behind, so the running seat does not load it. EP1-R1 sat dead three days before a hand relaunch (a0904fa39).
+- NOT corrected: THE MACHINE'S, NEW. The executor armed the D48 three-way split landing while origin was known red on the tests it would select, although focus said not to. It was refused at 15:15Z, and the work is gone from the shared tree. One minute later a second landing (RANKQ_ADMITTED_AHEAD_OF_C30_DISPOSITION) died on a severity header of 'info', a cheap gate that a pre-run would have caught. 00:20 6 Dec -- neither form recurred for a second stretch; the guard is unbuilt.
+- corrected: THE MACHINE'S, NEW. rankq was launched with a declared peak of 11.8 GB, peaked at 20.8 GB on the 24 GB guest, and was OOM-killed at 04:11Z after 13h37m. That lost the run that grades two open thesis rows. The queued EP1-A4 job declares --peak-mb 1, so admission would start it beside anything. 00:20 6 Dec -- corrected: fork_map prices a worker at the parent's RSS+swap (f33b3e54b), rankq finished serially and was graded (7e139a06a), and EP1-A4 is running at 9.6 GB with no OOM.
+- corrected: THE MACHINE'S, NEW. The bus-matrix landing carried docs/direction/DIRECTION.yaml, a file the seat owns. It lost its fast-forward to the seat's own direction landing (19:01Z), and its merge then conflicted on that file (22:18Z), so the director's v1 and the dead-edge reporter are still off origin 14h after his yes. 00:20 6 Dec -- corrected: both landed without the file (c35bc2c72, 02:46Z 5 Dec), and the steer is in done/.
+- corrected: THE SEAT'S, THIS STRETCH. I diagnosed the first rankq OOM as a declared peak 9 GB too low, and I directed a relaunch "alone at its measured peak". The real cause was fork_map's per-worker price. Running it alone gave the pool more room to fork, and the relaunch OOM'd at 21.4G after 5h40m. 00:20 6 Dec -- corrected by f33b3e54b, which fixed the price itself rather than the declaration.
+- NOT corrected: THE MACHINE'S, THIS STRETCH. SALVAGE(auto) committed a symlink, sim/cache, to the trunk (7a8aea435, 10:39Z 5 Dec). The wall-crossing walker refuses any tree carrying a link, so every landing touching company/ or saas/ was gated red until 424a994fd removed it at 23:15Z. The salvage path still runs `git add -A` in a fork worktree with no link check (background/fork_salvage.py), so it can recur.
+- corrected: THE SEAT'S, THIS STRETCH. My CLAUDE.md-cut focus item named background/claude_md_integrity.py and background/one_way_door.py as its paths, never CLAUDE.md itself, so the landing door read it as "nothing to land" and the director's third item went undrawn. Rewritten in this record with CLAUDE.md as its subject.
+
+## Chosen against
+
+- Fast-forward the shared checkout, which is 95 commits behind origin, so the daemons load the dead-edge reporter and fork_map's fix
+- Run the side-keyed save-odds guard (1b474b85d) against flat on a book
+- Guard background/fork_salvage.py against committing a symlink (sim/cache, 7a8aea435)
+- Start the C30 uplift arms or the hedge-fractile arm (c)
+- Dispose of the untracked sim/settlement_time.py, or reap the 10 unprotected worktrees
+
+## Focus for the next stretch
+
+- `B8_discovered_price_sensitivity_holdout`
+- `EP1_clv_three_horizon`
+- `PB5_pounds_or_percent_resolved`
+- `regime-4-anchor-refit-against-qep-2-7-1`
+- `the-claude-md-cut-from-trial-e-e`
+
+---
+
+## 2026-12-05 — orientation skipped: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-05T09:26Z, next from 2026-12-05T21:26Z
+
+<!-- head: 0a7e873912f0 -->
+
+*Written by the orientation seat from its own record (2026-12-05T21:22:09.742968+00:00; 15 commits, 7 substantive, since 2026-12-04T21:20:28.089856+00:00).*
+
+Commit split (product code by path): 0 supplier, 2 world, 0 both, 13 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-05T09:26Z, next from 2026-12-05T21:26Z
+
+---
+
+## 2026-12-05 — orientation skipped: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-05T09:26Z, next from 2026-12-05T21:26Z
+
+<!-- head: 9279778e0b0d -->
+
+*Written by the orientation seat from its own record (2026-12-05T18:24:40.446914+00:00; 13 commits, 6 substantive, since 2026-12-04T21:20:28.089856+00:00).*
+
+Commit split (product code by path): 0 supplier, 2 world, 0 both, 11 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-05T09:26Z, next from 2026-12-05T21:26Z
+
+---
+
+## 2026-12-05 — orientation skipped: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-05T09:26Z, next from 2026-12-05T21:26Z
+
+<!-- head: 934cd697ac4e -->
+
+*Written by the orientation seat from its own record (2026-12-05T15:20:28.988558+00:00; 12 commits, 6 substantive, since 2026-12-04T21:20:28.089856+00:00).*
+
+Commit split (product code by path): 0 supplier, 2 world, 0 both, 10 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-05T09:26Z, next from 2026-12-05T21:26Z
+
+---
+
+## 2026-12-05 — orientation skipped: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-05T09:26Z, next from 2026-12-05T21:26Z
+
+<!-- head: 934cd697ac4e -->
+
+*Written by the orientation seat from its own record (2026-12-05T12:23:07.363096+00:00; 12 commits, 6 substantive, since 2026-12-04T21:20:28.089856+00:00).*
+
+Commit split (product code by path): 0 supplier, 2 world, 0 both, 10 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-05T09:26Z, next from 2026-12-05T21:26Z
+
+---
+
+## 2026-12-05 — orientation skipped: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-04T21:22Z, next from 2026-12-05T09:22Z
+
+<!-- head: 7e139a06aee6 -->
+
+*Written by the orientation seat from its own record (2026-12-05T06:23:23.838527+00:00; 8 commits, 4 substantive, since 2026-12-04T21:20:28.089856+00:00).*
+
+Commit split (product code by path): 0 supplier, 1 world, 0 both, 7 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-04T21:22Z, next from 2026-12-05T09:22Z
+
+---
+
+## 2026-12-05 — orientation skipped: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-04T21:22Z, next from 2026-12-05T09:22Z
+
+<!-- head: c35bc2c7268b -->
+
+*Written by the orientation seat from its own record (2026-12-05T03:20:41.342528+00:00; 7 commits, 3 substantive, since 2026-12-04T21:20:28.089856+00:00).*
+
+Commit split (product code by path): 0 supplier, 1 world, 0 both, 6 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-04T21:22Z, next from 2026-12-05T09:22Z
+
+---
+
+## 2026-12-05 — orientation skipped: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-04T21:22Z, next from 2026-12-05T09:22Z
+
+<!-- head: 1f25ce368d29 -->
+
+*Written by the orientation seat from its own record (2026-12-05T00:20:29.839722+00:00; 6 commits, 2 substantive, since 2026-12-04T21:20:28.089856+00:00).*
+
+Commit split (product code by path): 0 supplier, 1 world, 0 both, 5 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-04T21:22Z, next from 2026-12-05T09:22Z
+
+---
+
 ## 2026-12-04 — orientation: The stretch ran 15h with 7 commits
 
 <!-- head: 7222e6528111 -->

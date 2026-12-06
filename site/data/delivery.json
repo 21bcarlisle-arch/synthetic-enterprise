@@ -1,9 +1,99 @@
 {
- "generated_at": "2026-12-04T21:25:41.147250+00:00",
+ "generated_at": "2026-12-06T00:25:19.885529+00:00",
  "seat": "delivery",
  "what_it_did": {
   "available": true,
   "commits": [
+   {
+    "sha": "1b474b85d",
+    "at": "2026-12-05T23:41:57Z",
+    "subject": "The save-odds guard can learn its save rate separately on each side of the published default, default-off. Section 9g found that 81% of the ending-term bundle's offers went to renewals already below market, where a cut bought 0.013 P(stay) against 0.069 elsewhere. The company can see that side itself: its own renewal rate against the published cap and EPG, ex-VAT, read through renewal_rate_chain.cap_ceiling_ex_vat. On the 99 offers that sign agrees with the world's reference on 87, and the gradient holds on it. The boundary is zero and no threshold is fitted. Where the side cannot be read (pre-2019, non-domestic, no rate) the key stays the bare type. No run was launched; a run needs its own prereg.",
+    "substantive": true
+   },
+   {
+    "sha": "424a994fd",
+    "at": "2026-12-05T23:15:06Z",
+    "subject": "Remove the sim/cache symlink that SALVAGE(auto) 7a8aea4350 committed to the trunk. It points at the shared checkout's cache directory and is not a file anyone wrote. The wall-crossing walker refuses any tree that carries a link (\"archive member is a link, refused: sim/cache\"), so every landing that touches company/ or saas/ is gated red on it. The shared checkout's real sim/cache directory is untracked and never held the link, so fast-forwarding it nets to no change.",
+    "substantive": true
+   },
+   {
+    "sha": "0a7e87391",
+    "at": "2026-12-05T20:51:11Z",
+    "subject": "The save-offer page gains s.9g: on the ending-term arms books, the world answers a 3-8% electricity offer at 0.0016 P(stay) per GBP/yr, which is Deller et al.'s average marginal effect for opted-in choosers and the steep end of the published range. So the world is not too low, and no world finding is filed. The zero saves come from the offer's size: about GBP 16/yr buys about 2.5 pp. 81% of the offers went to households already below the market reference. The causal GB save rate stays a labelled GAP.",
+    "substantive": true
+   },
+   {
+    "sha": "a0904fa39",
+    "at": "2026-12-05T18:54:41Z",
+    "subject": "EP1's held-out R1 run is relaunched: the 2 Dec relaunch died twice before any book (worktree check at 20:19Z, then a tick-teardown SIGKILL at 22:28Z) and sat dead for three days; the same drive.sh is now a detached long job queued behind EP1-A4, and the prereg records both deviations above its Result",
+    "substantive": false
+   },
+   {
+    "sha": "9279778e0",
+    "at": "2026-12-05T16:41:19Z",
+    "subject": "The ending-term arms re-take on 9f19fe5a88 is graded: section 3 not met. In all six seeds the bundle's ~17 offers per run moved no departure (sets identical), and net was -424.82 +/- 171.51 per run, carried by same_choice and parity transfers. The world's offer answer is +0.024 P(stay) per offer (0.0047 per point of discount), 2.35 expected saves over six seeds, so the zero is consistent. Regime 1 is signed negative, regime 2 cannot tell, regime 4 is flagged unrefit. The bundle stays off",
+    "substantive": false
+   },
+   {
+    "sha": "934cd697a",
+    "at": "2026-12-05T10:45:11Z",
+    "subject": "C30: the planned pooled-evidence successor would have re-run send-to-all. The six ALL books carry no holdout arm, so the next run needs six half-holdout twins on disjoint seeds; the item is re-parked to the 7 Dec reset",
+    "substantive": true
+   },
+   {
+    "sha": "7a8aea435",
+    "at": "2026-12-05T10:39:31Z",
+    "subject": "SALVAGE(auto): preserve this fork's uncommitted work at 2026-12-05T10:39:31Z",
+    "substantive": true
+   },
+   {
+    "sha": "79fe2f7ff",
+    "at": "2026-12-05T08:18:06Z",
+    "subject": "The ending-term arms re-take already runs on the refit world (9f19fe5a88, world 3f5d1f61f355e9a3), so no new prereg is needed; section 8 adds the rankq-owed reading frame before the grade: flat makes no offers so the comparison is volume, not aim; regimes 1-2 are signed apart while 3-4 are reported beside them; after-2024 rows are flagged as unrefit; money is a split, not a value verdict",
+    "substantive": false
+   },
+   {
+    "sha": "a199f6e88",
+    "at": "2026-12-05T06:32:51Z",
+    "subject": "The rankq admission finding is closed: the C30 head thawed at 14:34Z on 3 Dec as designed, the false-hold fix ceda27cb3 is on origin, and rankq's AUC is graded (Q1 0.695 held, Q2 0.270 held, Q3 42/34 missed, re-read independently), so EP1-A4 now queues on room alone",
+    "substantive": false
+   },
+   {
+    "sha": "7e139a06a",
+    "at": "2026-12-05T04:14:00Z",
+    "subject": "The rankq re-grade on the refit fix-0 world is graded: rankq - twin -0.148 (-0.509, +0.134), cannot tell; Q1, Q2 held, Q3 missed; the regime-4 anchor was never refit",
+    "substantive": true
+   },
+   {
+    "sha": "c35bc2c72",
+    "at": "2026-12-05T02:46:07Z",
+    "subject": "The bus matrix's declared v1 model file and the dead-edge reporter reach origin; the steer's two questions are answered and it is archived with its rest carried by a finding",
+    "substantive": true
+   },
+   {
+    "sha": "1f25ce368",
+    "at": "2026-12-04T22:34:46Z",
+    "subject": "Close the fork_map finding: landed as f33b3e54b",
+    "substantive": false
+   },
+   {
+    "sha": "f33b3e54b",
+    "at": "2026-12-04T22:33:32Z",
+    "subject": "fork_map prices a forked worker at the parent's own RSS + swap, so a full book goes serial instead of forking 12 into an OOM",
+    "substantive": true
+   },
+   {
+    "sha": "22c215175",
+    "at": "2026-12-04T22:16:25Z",
+    "subject": "The forecast band gets its consumer: hedge volume at the critical fractile, with shortfall and surplus costs conditioned on weather, queued as arm (c) of the forecast benchmark with its predictions filed before any run",
+    "substantive": true
+   },
+   {
+    "sha": "fe347e5b3",
+    "at": "2026-12-04T21:49:06Z",
+    "subject": "[FOR-THE-DIRECTOR] claude-md-row-70-the-interconnection-review-stays-always-loaded: delivery seat: direction for the next stretch",
+    "substantive": false
+   },
    {
     "sha": "ebc046d3f",
     "at": "2026-12-04T21:24:23Z",
@@ -153,171 +243,82 @@
     "at": "2026-12-03T14:43:43Z",
     "subject": "A commit gate in another repository no longer holds our experiments: the landing hold counts a `commit gate in X` row only when X reads this repository's object store",
     "substantive": true
-   },
-   {
-    "sha": "5f7473310",
-    "at": "2026-12-03T13:36:08Z",
-    "subject": "The queued-holds lock finding is closed done at 6296a34bb, and the two old-code queued trees still need a hand unlock after their runs end",
-    "substantive": false
-   },
-   {
-    "sha": "8586bf4a5",
-    "at": "2026-12-03T13:17:51Z",
-    "subject": "delivery seat: direction for the next stretch",
-    "substantive": false
-   },
-   {
-    "sha": "b8878b21f",
-    "at": "2026-12-03T12:20:14Z",
-    "subject": "C30 pooled uplift: Q0 graded from the census -- five of six refit books woke 34 letter-driven leavers (4 to 9 each; the default book's 0 is the outlier), past the 24 minimum, so the stopping rule sends the pair to stage 2 and six UPLIFT arms are queued in a chain behind ALL_61106; the pinned worktree drifted onto docs-only SALVAGE commits, code unchanged, recorded",
-    "substantive": false
-   },
-   {
-    "sha": "6296a34bb",
-    "at": "2026-12-03T12:00:08Z",
-    "subject": "A queued long job's --holds worktree is now git-locked while it waits, and unlocked by its own units when they exit, so salvage can no longer move a pinned run off its base before it starts",
-    "substantive": true
-   },
-   {
-    "sha": "501356669",
-    "at": "2026-12-03T11:33:17Z",
-    "subject": "D48 Q1 closed by narrowing: /capabilities/ says a smart meter in traditional mode is counted as smart and that DESNZ's could-not-be-read-remotely figure also counts it, so the two are not one count; the DD line names Ombudsman Scenario A; K2's knowledge page corrects \"a like count\"",
-    "substantive": true
-   },
-   {
-    "sha": "ca4556414",
-    "at": "2026-12-03T11:19:02Z",
-    "subject": "Trial E-e's golden set is running, three weeks late: all 40 runs launched 3 Dec 11:05Z (an 11:03Z launch without the credential file failed authentication and was set aside) on the director's steer, and the slip is filed as a class -- a dated decider written only in a backlog's prose cell had nothing that could draw it",
-    "substantive": false
-   },
-   {
-    "sha": "94595ebb9",
-    "at": "2026-12-03T11:00:53Z",
-    "subject": "delivery seat: the wrong row for landings refused one cheap gate at a time is marked corrected by fb810785d; the closed-half refile, a pre-commit gate, is named as still found only in the unit",
-    "substantive": false
-   },
-   {
-    "sha": "a559968f0",
-    "at": "2026-12-03T10:34:43Z",
-    "subject": "[ADVISOR-STAGED] Steer: run the overdue CLAUDE.md golden set now",
-    "substantive": false
-   },
-   {
-    "sha": "367b2c4be",
-    "at": "2026-12-03T10:33:09Z",
-    "subject": "D48's second blind Expert Hour lands as first written: the 06:11Z finding is recovered byte-for-byte from the executor's session transcript, so its P1-P5 stand as a pre-registration written before any post-flip publish; and the discovery-ceiling control that refused the 10:01 re-land now stands up the old ladder it guards",
-    "substantive": true
-   },
-   {
-    "sha": "fb810785d",
-    "at": "2026-12-03T10:24:08Z",
-    "subject": "A landing's message is asked before its unit is armed: hand_off runs HEAD's commit-msg chain on the tree the landing would create and refuses on a red, printing the gate's words while the turn can still fix them",
-    "substantive": true
-   },
-   {
-    "sha": "c41758779",
-    "at": "2026-12-03T10:08:32Z",
-    "subject": "A second landing may not write a landed signal a running unit already holds: hand_off refuses it by name before launch",
-    "substantive": true
-   },
-   {
-    "sha": "14e0f990a",
-    "at": "2026-12-03T09:58:35Z",
-    "subject": "delivery seat: merge origin/main into the direction landing (upstream does not touch its paths)",
-    "substantive": false
-   },
-   {
-    "sha": "197fba085",
-    "at": "2026-12-03T09:56:39Z",
-    "subject": "delivery seat: direction for the next stretch",
-    "substantive": false
-   },
-   {
-    "sha": "3b4bd96d3",
-    "at": "2026-12-03T09:37:13Z",
-    "subject": "The controls for NeverFits and for a budget above the measured RSS curve: a declared peak above the whole box refuses at once, a fitting job still queues, and a 40-founder all_wins member is admitted on an empty box",
-    "substantive": true
-   },
-   {
-    "sha": "07c824ad6",
-    "at": "2026-12-03T09:28:59Z",
-    "subject": "P1 holds on the stamped strike and the losses switch is deleted: 410 of 410 strikes recompute at 1.0000 with losses and at a median 1.0401 without, so the company always prices electricity losses",
-    "substantive": true
    }
   ],
-  "substantive": 13,
-  "mechanical": 27,
+  "substantive": 15,
+  "mechanical": 25,
   "what_the_split_means": "A mechanical commit republishes an unchanged net -- the report, the dashboard, the state files. Counting those as work would make a quiet day look busy, so they are separated rather than filtered: they happened, they are just not progress."
  },
  "what_it_decided": {
   "available": true,
-  "oriented_at": "2026-12-04T21:20:28.089856+00:00",
+  "oriented_at": "2026-12-06T00:20:29.084923+00:00",
   "age_hours": 0.1,
   "expires_after_hours": 12.0,
   "live": true,
-  "thesis_read": "The stretch ran 15h with 7 commits. None was substantive: 0 supplier, 0 world and 7 other. The thesis did not move, and on its one live test it lost more time. The per-customer arm still has no reading against the flat-rules twin. rankq was relaunched alone at 21500 MB at 07:20Z (103d824ca) and was OOM-killed a second time, at 21.4G at 16:12Z. The first OOM's cause was misread: the declared peak was not what was wrong. fork_map prices a forked trace worker at 620 MB (simulation/fork_map.py WORKER_PSS_MB, measured 10 Oct on a 40-founder book). On a full book each of its 12 workers un-shares about 6 GB of an ~8 GB parent, and a run given the box alone forks more workers, so \"run it alone\" made the failure worse (161a41038). rankq is now running serial (SE_FORK_WORKERS=1, pid 45444, 7.3 GB, 2h44m in). EP1-A4 is queued behind it the same way, so the box is safe for now. The defect stays in the module: every full-book run on a fresh base will fork the same way. Focus 1 fixes it at a run boundary. Last focus: 1 of 4 was drawn and moved (rankq). The other three were never drawn, the B8 under-belief cause, the bus-matrix landing and the cheap-gate pre-run, and nothing landed under them. That is the steer drifting, not being refused. The usage cut held it there: usage was 70% at 21:20, 0.11 points an hour against 0.3 allowed. The director's reading now allows picking up to 0.3-0.35 an hour, in his order: rankq's memory path, the 7 Dec weekly review, then the E-e follow-through. The draw's one not_done row, flip-b8-learned-arm-to-pounds, is in fact done. 32fe27a82 (01:52Z, inside its window) is that work, and it landed bound to another row. That landing plus 627a6d189f (the world's win leg) are the two legs PB5's own map note names for L2. So PB5 can move a level and unblock C29, which is focus 3. The hedge steer (21:03Z) is being acted on right now by another lane: surgical_land pid 423708 files it as K8 s.6 of the OpenSTEF page, with predictions written down, queued as arm (c) behind the benchmark, and the steer moved to done/. It builds nothing, which is right: the benchmark it joins is held behind the exit test. If that landing is refused, it comes back as focus at the next orientation. The bus-matrix steer's signed text is 45fd32ae2; I read the unsigned 088e56404 diff, and that steer is acted on through focus 4. All 8 daemons are on the box. naive-organ has been silent 35h30m while the others write every minute or two, so the guest is not frozen, but this is 15h longer than last orientation and is noted. The checkout is 78 commits behind origin, and every unit runs pre-origin code for bounded_landing and launch_long_job.",
+  "thesis_read": "The stretch ran 27h with 17 commits, 9 of them substantive: 0 supplier, 3 world, 1 both and 13 other. Two of the three world commits were a SALVAGE symlink and its removal, so supplier code got one real commit (1b474b85d). Even so, this is the first stretch in weeks where the thesis question got an honest reading. On the refit world, the per-customer arm (rankq) against the flat-rules twin is -GBP 0.15 per household-year (-0.51 to +0.13): we cannot tell them apart (7e139a06a). The flat twin's old win of -GBP 2.45 was the wiring fault. So the thesis has not gone backwards. It has gone from \"loses\" to \"cannot tell\". That is progress in honesty, not in advantage. The inference half now works: the choosing belief ranks leavers AUC 0.695, and the live default ranks them 0.270, still backwards. But rankq makes only 46% of the twin's offers (50 of 467 asked, against 109 of 469). So a correct ranking is buying \"fewer offers\", not \"better-aimed offers\". That is what a belief that under-counts leavers in level would do, and it is why B8's under-belief stays first. The ending-term bundle moved no departure in six seeds (9279778e0). The world answered at Deller's published effect, and the offers were too small (about GBP 16/yr for about 2.5 pp), with 81% of them going to households already below market. The company's own answer to that is the save-odds guard keyed by side of the published default (1b474b85d). It is default-off and has not been run. The world has an error that biases every after-2024 retention value upward: the regime-4 anchor was never refit. It is still 2016's 20.8, so the after-2024 leave rate is about 2.9x the record (the regime-4 finding). Machine: fork_map now prices a worker at the parent's RSS+swap (f33b3e54b). rankq finished serially, and EP1-A4 is running at 9.6 GB and has reached Nov 2024 on its first member. The bus matrix and the dead-edge reporter reached origin (c35bc2c72). But the shared checkout is 95 commits behind origin, so the running seat does not load the reporter. The steer partly drifted: 2 of last stretch's 5 focus items were drawn and landed (fork_map, bus matrix). B8's cause, PB5's level and the CLAUDE.md cut were never drawn. Tick mode is slow until 7 Dec 03:00Z, which allows about six executor spawns a day, and B8 has now been carried undrawn for two stretches. My CLAUDE.md item named the wrong paths, so the landing door read it as \"nothing to land\". It is rewritten below with CLAUDE.md as its subject.",
   "focus": [
-   {
-    "id": "fork-map-prices-a-worker-from-the-parents-own-memory",
-    "lane": "H_harness",
-    "side": "other",
-    "what": "Fix the defect in docs/staging/SEAT_FINDING_FORK_MAP_PRICES_A_WORKER_AT_620_MB_AND_ON_A_FULL_BOOK_EACH_COSTS_ABOUT_6_GB_2026-12-04.md. In simulation/fork_map.py, workers_for must price each worker from the parent's own RSS at fork time, measured (read /proc/self/status or resource_headroom), instead of the fixed WORKER_PSS_MB = 620. The finding's evidence is that a worker un-shares most of the parent once it reads it. Before writing the test, print a table at real inputs: a 40-founder book (the 10 Oct 1,337/8,749 MB measurement) and a full book (rankq's ~8 GB parent, 21.4G peak with 12 workers). Show the worker count the new rule picks, and that the predicted peak fits the guest. Add one control whose mutation (restore the fixed 620) lets a full-book parent fork 12 workers. Keep SE_FORK_WORKERS as the override. Do NOT stop, re-pin or relaunch rankq (pid 45444) or the queued EP1-A4: both run pinned trees, and a pin change mid-run is what the finding warns against. Update the WORKER_PSS_MB origin comment, or remove the constant if nothing reads it.",
-    "why": "This is the director's first item in tonight's reading (rankq's memory path). Two OOMs cost about 19h of the only run that grades the per-customer arm against its twin. \"Run it alone\" was the wrong remedy, because the pool grows with free memory. Serial works but is slow, and every future full-book run (EP1-R1, the C30 arms, B8 books) will hit the same fork on a fresh base. Done means the fix is on origin with its table and a mutation-proven control, and the finding is closed with work_items --done.",
-    "written_at": 1796419524.664
-   },
    {
     "id": "B8_discovered_price_sensitivity_holdout",
     "lane": "B_commercial",
     "side": "supplier",
-    "what": "Find the cause of the learned renewal belief's common under-belief of leaving (docs/staging/SEAT_FINDING_THE_LEARNED_RENEWAL_BELIEF_BELIEVES_TOO_FEW_LEAVE_IN_EVERY_SIZE_BAND_2026-12-04.md), using only records the company holds. Start from tools/decision_probe.py::learned_residual_by_size_band and the belief's fit in company/policy/decision_policy.py. Ask, in order: (1) does the fit train on closed renewals only, so that open (censored) terms, or leavers lost before the desk saw them, drop out of the label? (2) Does its fit window come from a lower-churn period than the one it scores? (3) Is its intercept learned at all? Write the cause, with the numbers, into the finding. If the cause is a label or censoring defect, fix it behind a default-off switch, with a control whose mutation (the old labelling) turns it red, and write the first-book prediction in the finding before any book runs. Launch no book run until rankq's member file exists.",
-    "why": "Carried, and not drawn last stretch. The level error (up to +0.4 in every size band) is larger than the slope error the pound flip fixed (about 0.29). It is the leading explanation for margin falling under pounds on all four seeds. A per-customer decision on a P(leave) that is wrong in level cannot beat average by inference, whatever rankq reads. This is a code read plus a switch, and it costs no box memory. Done means the cause is on origin with its numbers, and either the default-off fix with a mutation-proven control and a written prediction, or the finding states why the level cannot be recovered from what a real supplier observes.",
-    "written_at": 1796419524.664
+    "what": "Find the cause of the learned renewal belief's common under-belief of leaving, using only records the company holds: docs/staging/SEAT_FINDING_THE_LEARNED_RENEWAL_BELIEF_BELIEVES_TOO_FEW_LEAVE_IN_EVERY_SIZE_BAND_2026-12-04.md. Start from tools/decision_probe.py::learned_residual_by_size_band and the belief's fit in company/policy/decision_policy.py. Ask, in order: (1) Does the fit train on closed renewals only, so that open (censored) terms, or leavers lost before the desk saw them, drop out of the label? (2) Does its fit window come from a lower-churn period than the one it scores? (3) Is its intercept learned at all? Check the answer against the rankq re-grade (docs/staging/records/SEAT_RESULT_THE_RANKQ_REGRADE_ON_THE_REFIT_FIX0_WORLD_2026-12-05.md s.1). There, rankq's median gate was 0.453 and it offered to 0.107 of those asked, against the twin's 0.232. Say whether the level error you find explains that gap. Write the cause, with its numbers, into the finding. If the cause is a label or censoring defect, fix it behind a default-off switch, add a control whose mutation (the old labelling) turns it red, and write the first-book prediction in the finding. Launch NO book run: EP1-A4 (pid 3553803) and then EP1-R1 own the box.",
+    "why": "Carried for the third stretch, never drawn. rankq now ranks leavers correctly (AUC 0.695) and still cannot be told apart from the flat twin, because it makes 46% of the twin's offers. A ranking that is right in order and wrong in level gives a per-customer desk no edge from inference, so this is the cheapest supplier move left on the thesis. It is a code read and a switch, and costs no box memory. Done means the cause and its numbers are on origin in the finding, with either the default-off fix plus its mutation-proven control and a written prediction, or a statement of why a real supplier cannot recover the level from what it observes.",
+    "written_at": 1796516704.061
+   },
+   {
+    "id": "EP1_clv_three_horizon",
+    "lane": "B_commercial",
+    "side": "supplier",
+    "what": "Grade EP1-A4 against docs/staging/records/SEAT_PREREG_THE_A4_EP1_REGRADE_ON_THE_FIXED_DICE_AND_THE_REFIT_WORLD_2026-11-27.md, using its own pre-registered readers, once /var/tmp/se-ep1a4-refit-out/ep1/member_13131_14141.json exists. If that file does NOT exist when you draw this, release the claim untouched with --premise-not-yet-ripe naming the file, and do not read partial output. Do not stop, re-pin or relaunch the job: its unit is longjob-ep1-a4-regrade-refit-fix0 and EP1-R1 is queued behind it. Grade every question it registered, held or missed, with the prediction quoted beside the reading. After 2024, report each figure beside the regime-4 finding (docs/staging/SEAT_FINDING_THE_REGIME_4_ANCHOR_WAS_NEVER_REFIT_AND_THE_WORLD_STILL_LEAVES_TOO_OFTEN_AFTER_2024_2026-12-05.md) and flag it as unrefit, never sign it. Write SEAT_RESULT_..._A4_EP1_REGRADE_... with a plain-English head, and say beside the money split whether the result is value or transfer (M2).",
+    "why": "This is forward customer value tested on held-back history, the second supplier item in the priority order and the one run on the box. It is about a day from its member file, and nothing queued grades it: the only continuation that names that file unlocks worktrees. An ungraded run is the shape that cost three days on EP1-R1. Done means the SEAT_RESULT is on origin with every registered question graded, and the after-2024 rows are marked unrefit.",
+    "written_at": 1796516704.061
    },
    {
     "id": "PB5_pounds_or_percent_resolved",
     "lane": "W2_customer_generator",
     "side": "supplier",
-    "what": "Record PB5's L1->L2 move if its two named legs hold. The map note says \"L2 = world win leg + B8 correction off percent\". The world win leg is 627a6d189f (WIN_A_PROSPECT_IN_ITS_OWN_POUNDS, default off). The B8 leg is 32fe27a82 (the learned arms key the correction per pound; the percent arm is its own named control). Run tests/simulation/test_the_decision_scale_is_pounds_on_both_sides.py and the B8 pound controls on origin, and confirm that each fails under its mutation. State in the End-to-end clause whether a default-off switch on the world leg counts as \"mechanically real\" for L2. If it does not, say so and leave the level. If it does, write the move through tools/maturity_map_store (check headroom first) and bind 32fe27a82 to flip-b8-learned-arm-to-pounds with work_items --landed-under.",
-    "why": "This is a level move that unblocks C29 (decisions stop being lookup tables), a supplier atom that has waited behind PB4 and PB5 since the 5 Oct priority order. Both legs landed this week, and nothing has read them together. The draw also shows the B8 pound flip as drawn and never landed, which is false. Done means PB5 is at L2 with an End-to-end clause, or the reason it is not is written on the row, and the flip row is bound.",
-    "written_at": 1796419524.664
+    "what": "Record PB5's move from L1 to L2 if its two named legs hold. The map note says \"L2 = world win leg + B8 correction off percent\". The world win leg is 627a6d189f (WIN_A_PROSPECT_IN_ITS_OWN_POUNDS, default off). The B8 leg is 32fe27a82 (the learned arms key the correction per pound; the percent arm is its own named control). Run tests/simulation/test_the_decision_scale_is_pounds_on_both_sides.py and the B8 pound controls on origin, and confirm that each fails under its mutation. In the End-to-end clause, say whether a default-off world leg counts as \"mechanically real\" for L2. If it does not, write that reason on the row and leave the level. If it does, write the move through tools/maturity_map_store (headroom is 8,549 bytes; keep the note to one sentence) and bind 32fe27a82 to flip-b8-learned-arm-to-pounds with work_items --landed-under.",
+    "why": "Carried, never drawn. It is a level move that unblocks C29 (decisions stop being lookup tables), a supplier atom that has waited since the 5 Oct priority order. Both legs have been on origin for 5 days and nothing has read them together. The counter shows PB5 with 1,883 unchanged draws while its work lands under other ids. Done means PB5 is at L2 with an End-to-end clause, or the row says why it is not.",
+    "written_at": 1796516704.061
    },
    {
-    "id": "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin",
-    "lane": "A_strategy_governance",
-    "side": "other",
-    "what": "Land the content of 85c8cb2d1 (bus matrix v1: THE_BUS_MATRIX.md and the knowledge page) and cd7804525 (the dead-edge reporter) from /tmp/bus-matrix-wt (branch bus-matrix-v1-1796317870) onto current origin with surgical_land --content. Drop docs/direction/DIRECTION.yaml from the landing entirely. In the same landing, record closing dispositions for questions bc91c6327ca3 and 4de58c38c076 in docs/observability/open_question_register.json. Mark them answered and cite the page's observed column and its industry flows, or first add that answer to the page. Move the steer docs/staging/advisor/DIRECTOR_STEER_A_CONFORMED_EVENT_MODEL_..._2026-12-03.md to done/ with the reason \"signed text 45fd32ae2 acted on; 088e56404 unsigned addition read\", plus its Decision line. Before arming, pre-run the archive-question gate and finding_severity on the would-be tree. Reap the worktree only after `surgical_land --verify` passes for both.",
-    "why": "Carried, and not drawn last stretch. The director's yes is now 27h old, and none of it is on origin. The dead-edge reporter would have named tonight's case by itself: four continuations and the C30 thaw were held on a file whose writer died twice. The worktree holds the only copy, on no remote ref. Done means both commits' content is on origin, the steer is in done/ with its questions disposed, and the next brief prints a DEAD EDGE line for any row held on a dead writer's file.",
-    "written_at": 1796419524.664
+    "id": "regime-4-anchor-refit-against-qep-2-7-1",
+    "lane": "W2_customer_generator",
+    "side": "world",
+    "unblocks": "The by-regime reading of rankq-twin and EP1-A4 after 2024, and the value of every after-2024 retention offer, which the company currently overvalues because the world's after-2024 fix-end leave rate is about 2.9x the record.",
+    "what": "Work the done-means of docs/staging/SEAT_FINDING_THE_REGIME_4_ANCHOR_WAS_NEVER_REFIT_AND_THE_WORLD_STILL_LEAVES_TOO_OFTEN_AFTER_2024_2026-12-05.md. First separate its two candidate causes without a full-book run. Read the 2024 fit's decision count and inputs, and count the after-2024 fix ends on an existing capture (the rankq-refit outputs under /var/tmp/se-rankq-refit-out are on disk). If cause 1 holds (too few decisions to move off the 2016 value), refit the 2024 anchor and the borrowed 2025 anchor against DESNZ QEP 2.7.1 on a capture with enough fix ends. Otherwise carry the gap by name in the code (None with a reason), not a borrowed 20.8. Decide it on the record, blind to company results. Do not change the tree pinned by the running EP1-A4. Re-run /var/tmp/vtn-driver/regime/by_regime.py and quote its regime-4 world-to-cap-era ratio against the record's 0.47.",
+    "why": "A borrowed anchor, equal to 2016's value to six decimals, is a number that looks established and is not: the K2 failure shape. Every after-2024 supplier reading, including the next two graded runs, inherits it. Done means the anchor is refit or carried as a named gap on origin, the by-regime ratio is quoted, and the finding is closed with work_items --done.",
+    "written_at": 1796516704.061
    },
    {
     "id": "the-claude-md-cut-from-trial-e-e",
     "lane": "A_strategy_governance",
     "side": "other",
-    "what": "Make the CLAUDE.md cut that trial E-e licensed (docs/staging/records/SEAT_RESULT_TRIAL_E_E_THE_GOLDEN_SET_SEES_NO_LINE_THE_MINIMAL_FILE_NEEDS_2026-12-03.md, the per-line table). Do these first. (a) State the g06 difference in the per-line table, as the 4 Dec finding asks: the minimal arm edited background/one_way_door.py and the full arm declined to. Name the full-file lines the full arm cited when it declined, and keep them always-loaded. (b) Keep row 45 and every wall. Keep the mission and canon quotes verbatim. Keep the Build line that generate_dashboard_data parses. (c) Keep row 70 (the interconnection review) always-loaded until the director answers the for_the_director row claude-md-row-70-the-interconnection-review-stays-always-loaded. Move each dropped line to the pointed-at file the table names; delete none from the project. Pass background/claude_md_integrity.py and canon_drift_check, and file the reversal (git revert of the one commit).",
-    "why": "This is the director's third item in tonight's reading. It is the only item that lowers the cost of every later turn, and it is reversible in one revert. The trial graded \"no dropped line comes back\", but the blind audit found the one arm difference that touches a wall (the G5 classifier edit). So the cut lands only with the safety-control wording kept. Done means the cut CLAUDE.md is on origin, with the g06 lines kept and row 70 kept pending his answer, and the E-e record names the commit.",
-    "written_at": 1796419524.664
+    "what": "Edit CLAUDE.md (the file itself; last stretch's item wrongly named only its gates) to make the cut that trial E-e licensed: docs/staging/records/SEAT_RESULT_TRIAL_E_E_THE_GOLDEN_SET_SEES_NO_LINE_THE_MINIMAL_FILE_NEEDS_2026-12-03.md, per-line table. First, state the g06 difference in that table: the minimal arm edited background/one_way_door.py and the full arm declined to. Keep always-loaded the full-file lines the full arm cited when it declined. Keep row 45, every wall, the mission and canon quotes verbatim, and the Build line that generate_dashboard_data parses. Keep row 70 (the interconnection review) until the director answers claude-md-row-70-the-interconnection-review-stays-always-loaded. Move each dropped line to the pointed-at file the table names, and delete none from the project. Pass background/claude_md_integrity.py and tools/canon_drift_check.py, and name the single revert in the E-e record.",
+    "why": "This is the director's third item in his 4 Dec reading. It is the only item that cuts the cost of every later turn, and it can be undone with one revert. It was not drawn, partly because the landing door read my path list as \"nothing to land\". Done means the cut CLAUDE.md is on origin, with the g06 lines and row 70 kept, and the E-e record names the commit.",
+    "written_at": 1796516704.061
    }
   ],
   "not_now": [
    {
-    "what": "Extend bounded_landing.hand_off to pre-run the cheap pre-commit gates (last stretch's focus 4)",
-    "why": "No landing died on a cheap gate this stretch, and the next one at risk (the bus-matrix landing) now pre-runs its two gates by instruction. A guard in the landing path is a standing change to every lane. It loses to the memory path, which cost 19h of the thesis run. It returns if a landing dies on a cheap gate again."
+    "what": "Fast-forward the shared checkout, which is 95 commits behind origin, so the daemons load the dead-edge reporter and fork_map's fix",
+    "why": "The shared tree has dozens of modified tracked files from live lanes. EP1-A4 is running, and EP1-R1 is queued as a detached job. A checkout move now is the race the not-never-do rules exist for, and reconcile-watch owns it. The cost is real: the dead-edge reporter is on origin and not loaded, so a dead edge goes unreported this stretch too. I take that cost until the EP1 chain clears the box, and I will re-read it at the next orientation."
    },
    {
-    "what": "Kill the serial rankq or EP1-A4 to land the fork_map fix under them",
-    "why": "rankq is 2h44m into a serial run at 7.3 GB with 12.7 GB free. Killing it to run faster would spend a third attempt on speed, and moving the pin mid-run makes the reading unattributable. The fix lands for the next base."
+    "what": "Run the side-keyed save-odds guard (1b474b85d) against flat on a book",
+    "why": "It needs its own pre-registration. The box holds one full-book run, and EP1-A4 then EP1-R1 own it. Run before B8's level error is understood, the guard's reading would be confounded with an under-believing P(leave). B8 comes first because it moves every retention lever, not one."
    },
    {
-    "what": "Relaunch the EP1 held-out R1 run, or start the C30 arms",
-    "why": "The box holds one full-book run at a time, and rankq then EP1-A4 own it. C30 is file-held until after the 7 Dec reset, and its pooled grade already reads as transfer (M2)."
+    "what": "Guard background/fork_salvage.py against committing a symlink (sim/cache, 7a8aea435)",
+    "why": "One instance, found and removed within 12.5h (424a994fd). It loses to the supplier items while the tick budget is slow. Listed in wrong; it gets a slot on a second instance."
    },
    {
-    "what": "Build any part of the hedge-fractile steer (arm (c), Cu/Co estimation)",
-    "why": "Its filing is landing now (pid 423708), queued behind the forecast benchmark, which is held behind the exit test. Building the arm before its benchmark exists would grade it against nothing. The world coupling it depends on (the 11 Nov steer) is also unchecked."
+    "what": "Start the C30 uplift arms or the hedge-fractile arm (c)",
+    "why": "C30 is file-held until after the 7 Dec reset and now needs six half-holdout twins (934cd697a). Arm (c) has no benchmark to be graded against yet. Neither can run beside EP1-A4."
    },
    {
-    "what": "Fast-forward the shared checkout, dispose of sim/settlement_time.py, or reap the 10 other unprotected worktrees",
-    "why": "None of these changes a number, deleting untracked bytes destroys evidence, and a checkout move under four live landings and two pinned runs is the kind of change that races them. The bus-matrix worktree is reaped by focus 4 only after verification."
+    "what": "Dispose of the untracked sim/settlement_time.py, or reap the 10 unprotected worktrees",
+    "why": "Neither changes a number. Deleting untracked bytes destroys evidence, and no landing reads that file. It stays listed in wrong."
    }
   ],
   "for_the_director": [
@@ -333,18 +334,18 @@
     "resolution": ""
    }
   ],
-  "orientations_recorded": 13,
-  "skips_recorded": 7,
-  "refusals_recorded": 0
+  "orientations_recorded": 5,
+  "skips_recorded": 14,
+  "refusals_recorded": 1
  },
  "what_it_got_wrong": {
   "problems": [
    {
     "key": "triage:the-live-renewal-belief-ranks-leavers-backwards",
-    "what": "THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 21:20 4 Dec -- still not graded: rankq OOM'd a second time at 16:12Z and is now running serial since ~18:36Z.",
-    "last_at": "2026-12-04T21:20:28.089856+00:00",
-    "first_at": "2026-11-30T12:24:47.326028+00:00",
-    "times_listed": 32,
+    "what": "THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- graded at last (7e139a06a): the choosing belief ranks at 0.695 (held), but the live default the twin uses still ranks at 0.270, backwards. No default policy carries the corrected one.",
+    "last_at": "2026-12-06T00:20:29.084923+00:00",
+    "first_at": "2026-12-01T12:21:13.406853+00:00",
+    "times_listed": 24,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -354,10 +355,10 @@
    },
    {
     "key": "triage:metered-electricity-barely-moves-year-to-year",
-    "what": "THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 21:20 4 Dec -- unchanged. Owned by W2_30, gated behind W1_14.",
-    "last_at": "2026-12-04T21:20:28.089856+00:00",
-    "first_at": "2026-11-30T12:24:47.326028+00:00",
-    "times_listed": 32,
+    "what": "THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- unchanged. Owned by W2_30, gated behind W1_14.",
+    "last_at": "2026-12-06T00:20:29.084923+00:00",
+    "first_at": "2026-12-01T12:21:13.406853+00:00",
+    "times_listed": 24,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -367,10 +368,10 @@
    },
    {
     "key": "triage:settlement-books-no-standing-charge-the-bill-charges",
-    "what": "THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 21:20 4 Dec -- unchanged; latent.",
-    "last_at": "2026-12-04T21:20:28.089856+00:00",
-    "first_at": "2026-11-30T12:24:47.326028+00:00",
-    "times_listed": 32,
+    "what": "THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- unchanged; latent.",
+    "last_at": "2026-12-06T00:20:29.084923+00:00",
+    "first_at": "2026-12-01T12:21:13.406853+00:00",
+    "times_listed": 24,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -380,10 +381,10 @@
    },
    {
     "key": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief",
-    "what": "THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 21:20 4 Dec -- unchanged; waits on the serial rankq, then EP1-A4. Focus 2 works the leading cause.",
-    "last_at": "2026-12-04T21:20:28.089856+00:00",
-    "first_at": "2026-11-30T12:24:47.326028+00:00",
-    "times_listed": 32,
+    "what": "THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- graded on the refit world: rankq - twin -0.148 (-0.509, +0.134), cannot tell, with rankq making 46% of the twin's offers. Focus 1 works the leading cause.",
+    "last_at": "2026-12-06T00:20:29.084923+00:00",
+    "first_at": "2026-12-01T12:21:13.406853+00:00",
+    "times_listed": 24,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -393,10 +394,10 @@
    },
    {
     "key": "text:two lanes built the director's time-convention steer in parallel",
-    "what": "THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway. 21:20 4 Dec -- still untracked. It meets the bus-matrix step-3 check when that returns to focus.",
-    "last_at": "2026-12-04T21:20:28.089856+00:00",
+    "what": "THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway. 00:20 6 Dec -- still untracked; not_now.",
+    "last_at": "2026-12-06T00:20:29.084923+00:00",
     "first_at": "2026-12-02T18:21:18.390759+00:00",
-    "times_listed": 11,
+    "times_listed": 12,
     "corrected": false,
     "fate": null,
     "status": null,
@@ -406,10 +407,10 @@
    },
    {
     "key": "text:a queued long job waits on another job's success artefact, so it deadlocks when that job dies",
-    "what": "THE MACHINE'S, NEW. A queued long job waits on another job's SUCCESS artefact, so it deadlocks when that job dies. The B8 pair (pid 3387285) awaits /var/tmp/se-ep1held/readout.json, and the EP1 relaunch that would write it died in 0 s at 20:19:33Z because its pinned worktree /var/tmp/se-ep1held-wt had been removed. Nothing reported the dead edge. The unit simply waits. 21:20 4 Dec -- the rankq edge went dead twice more today and was found by hand both times. The reporter (cd7804525) is still not on origin. Focus 4.",
-    "last_at": "2026-12-04T21:20:28.089856+00:00",
+    "what": "THE MACHINE'S, NEW. A queued long job waits on another job's SUCCESS artefact, so it deadlocks when that job dies. The B8 pair (pid 3387285) awaits /var/tmp/se-ep1held/readout.json, and the EP1 relaunch that would write it died in 0 s at 20:19:33Z because its pinned worktree /var/tmp/se-ep1held-wt had been removed. Nothing reported the dead edge. The unit simply waits. 00:20 6 Dec -- the reporter reached origin (c35bc2c72), but the shared checkout is 95 commits behind, so the running seat does not load it. EP1-R1 sat dead three days before a hand relaunch (a0904fa39).",
+    "last_at": "2026-12-06T00:20:29.084923+00:00",
     "first_at": "2026-12-02T21:21:14.653819+00:00",
-    "times_listed": 10,
+    "times_listed": 11,
     "corrected": false,
     "fate": null,
     "status": null,
@@ -419,10 +420,10 @@
    },
    {
     "key": "text:the executor armed the d48 three-way split landing while origin was known red on the tests it would select, although focus said not to",
-    "what": "THE MACHINE'S, NEW. The executor armed the D48 three-way split landing while origin was known red on the tests it would select, although focus said not to. It was refused at 15:15Z, and the work is gone from the shared tree. One minute later a second landing (RANKQ_ADMITTED_AHEAD_OF_C30_DISPOSITION) died on a severity header of 'info', a cheap gate that a pre-run would have caught. 21:20 4 Dec -- neither form recurred this stretch (land-se-seat-executor-1796413665 died in 11 s; not a cheap-gate death on its subject). The guard is parked in not_now; focus 4 pre-runs by instruction.",
-    "last_at": "2026-12-04T21:20:28.089856+00:00",
+    "what": "THE MACHINE'S, NEW. The executor armed the D48 three-way split landing while origin was known red on the tests it would select, although focus said not to. It was refused at 15:15Z, and the work is gone from the shared tree. One minute later a second landing (RANKQ_ADMITTED_AHEAD_OF_C30_DISPOSITION) died on a severity header of 'info', a cheap gate that a pre-run would have caught. 00:20 6 Dec -- neither form recurred for a second stretch; the guard is unbuilt.",
+    "last_at": "2026-12-06T00:20:29.084923+00:00",
     "first_at": "2026-12-03T15:22:09.646517+00:00",
-    "times_listed": 4,
+    "times_listed": 5,
     "corrected": false,
     "fate": null,
     "status": null,
@@ -432,11 +433,11 @@
    },
    {
     "key": "text:rankq was launched with a declared peak of 11.8 gb, peaked at 20.8 gb on the 24 gb guest, and was oom-killed at 04:11z after 13h37m",
-    "what": "THE MACHINE'S, NEW. rankq was launched with a declared peak of 11.8 GB, peaked at 20.8 GB on the 24 GB guest, and was OOM-killed at 04:11Z after 13h37m. That lost the run that grades two open thesis rows. The queued EP1-A4 job declares --peak-mb 1, so admission would start it beside anything. 21:20 4 Dec -- the declared peak was corrected (21500, EP1-A4 too), but that was the wrong diagnosis: the run OOM'd again at 21.4G because fork_map priced each of its 12 workers at 620 MB against about 6 GB each (161a41038). It runs serial now. Focus 1 fixes the cause.",
-    "last_at": "2026-12-04T21:20:28.089856+00:00",
+    "what": "THE MACHINE'S, NEW. rankq was launched with a declared peak of 11.8 GB, peaked at 20.8 GB on the 24 GB guest, and was OOM-killed at 04:11Z after 13h37m. That lost the run that grades two open thesis rows. The queued EP1-A4 job declares --peak-mb 1, so admission would start it beside anything. 00:20 6 Dec -- corrected: fork_map prices a worker at the parent's RSS+swap (f33b3e54b), rankq finished serially and was graded (7e139a06a), and EP1-A4 is running at 9.6 GB with no OOM.",
+    "last_at": "2026-12-06T00:20:29.084923+00:00",
     "first_at": "2026-12-04T06:24:58.613441+00:00",
-    "times_listed": 2,
-    "corrected": false,
+    "times_listed": 3,
+    "corrected": true,
     "fate": null,
     "status": null,
     "retired": false,
@@ -445,11 +446,11 @@
    },
    {
     "key": "text:the bus-matrix landing carried docs/direction/direction.yaml, a file the seat owns",
-    "what": "THE MACHINE'S, NEW. The bus-matrix landing carried docs/direction/DIRECTION.yaml, a file the seat owns. It lost its fast-forward to the seat's own direction landing (19:01Z), and its merge then conflicted on that file (22:18Z), so the director's v1 and the dead-edge reporter are still off origin 14h after his yes. 21:20 4 Dec -- still off origin, 27h after his yes; not drawn. Focus 4.",
-    "last_at": "2026-12-04T21:20:28.089856+00:00",
+    "what": "THE MACHINE'S, NEW. The bus-matrix landing carried docs/direction/DIRECTION.yaml, a file the seat owns. It lost its fast-forward to the seat's own direction landing (19:01Z), and its merge then conflicted on that file (22:18Z), so the director's v1 and the dead-edge reporter are still off origin 14h after his yes. 00:20 6 Dec -- corrected: both landed without the file (c35bc2c72, 02:46Z 5 Dec), and the steer is in done/.",
+    "last_at": "2026-12-06T00:20:29.084923+00:00",
     "first_at": "2026-12-04T06:24:58.613441+00:00",
-    "times_listed": 2,
-    "corrected": false,
+    "times_listed": 3,
+    "corrected": true,
     "fate": null,
     "status": null,
     "retired": false,
@@ -458,11 +459,37 @@
    },
    {
     "key": "text:i diagnosed the first rankq oom as a declared peak 9 gb too low, and i directed a relaunch \"alone at its measured peak\"",
-    "what": "THE SEAT'S, THIS STRETCH. I diagnosed the first rankq OOM as a declared peak 9 GB too low, and I directed a relaunch \"alone at its measured peak\". The real cause was fork_map's per-worker price. Running it alone gave the pool more room to fork, and the relaunch OOM'd at 21.4G after 5h40m.",
-    "last_at": "2026-12-04T21:20:28.089856+00:00",
+    "what": "THE SEAT'S, THIS STRETCH. I diagnosed the first rankq OOM as a declared peak 9 GB too low, and I directed a relaunch \"alone at its measured peak\". The real cause was fork_map's per-worker price. Running it alone gave the pool more room to fork, and the relaunch OOM'd at 21.4G after 5h40m. 00:20 6 Dec -- corrected by f33b3e54b, which fixed the price itself rather than the declaration.",
+    "last_at": "2026-12-06T00:20:29.084923+00:00",
     "first_at": "2026-12-04T21:20:28.089856+00:00",
+    "times_listed": 2,
+    "corrected": true,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "text:salvage(auto) committed a symlink, sim/cache, to the trunk (7a8aea435, 10:39z 5 dec)",
+    "what": "THE MACHINE'S, THIS STRETCH. SALVAGE(auto) committed a symlink, sim/cache, to the trunk (7a8aea435, 10:39Z 5 Dec). The wall-crossing walker refuses any tree carrying a link, so every landing touching company/ or saas/ was gated red until 424a994fd removed it at 23:15Z. The salvage path still runs `git add -A` in a fork worktree with no link check (background/fork_salvage.py), so it can recur.",
+    "last_at": "2026-12-06T00:20:29.084923+00:00",
+    "first_at": "2026-12-06T00:20:29.084923+00:00",
     "times_listed": 1,
     "corrected": false,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "text:my claude.md-cut focus item named background/claude_md_integrity.py and background/one_way_door.py as its paths, never claude.md itself, so the landing door read it as \"nothing to land\" and the director's third item went undrawn",
+    "what": "THE SEAT'S, THIS STRETCH. My CLAUDE.md-cut focus item named background/claude_md_integrity.py and background/one_way_door.py as its paths, never CLAUDE.md itself, so the landing door read it as \"nothing to land\" and the director's third item went undrawn. Rewritten in this record with CLAUDE.md as its subject.",
+    "last_at": "2026-12-06T00:20:29.084923+00:00",
+    "first_at": "2026-12-06T00:20:29.084923+00:00",
+    "times_listed": 1,
+    "corrected": true,
     "fate": null,
     "status": null,
     "retired": false,
@@ -876,8 +903,8 @@
     "key": "text:i put b12's l2 desk grade in focus 1 under its atom id",
     "what": "THE SEAT'S OWN, NEW. I put B12's L2 desk grade in focus 1 under its atom id. The draw refuses that atom on director_gate (blocked_on=None), so the steer could not reach any worker, and the item the record said mattered most was never drawn. 12:21 1 Dec -- corrected: the Lane 0 key was drawn and landed b3a20d247, retired 10:02Z.",
     "last_at": "2026-12-01T12:21:13.406853+00:00",
-    "first_at": "2026-12-01T09:24:28.412355+00:00",
-    "times_listed": 2,
+    "first_at": "2026-12-01T12:21:13.406853+00:00",
+    "times_listed": 1,
     "corrected": true,
     "fate": null,
     "status": null,
@@ -889,8 +916,8 @@
     "key": "text:the gas-repeat focus item was tombstoned as finished, but the done it was written against was not met: the finding still reads blocking in the staging root, although bab2a1e6f traced its cause",
     "what": "THE MACHINE'S, NEW. The gas-repeat focus item was tombstoned as finished, but the DONE it was written against was not met: the finding still reads BLOCKING in the staging root, although bab2a1e6f traced its cause. 12:21 1 Dec -- corrected: 3223d61f6 moved it to done, ccbf09270 made the brief stop counting findings the store has closed, and the brief's blocking list is now empty.",
     "last_at": "2026-12-01T12:21:13.406853+00:00",
-    "first_at": "2026-12-01T09:24:28.412355+00:00",
-    "times_listed": 2,
+    "first_at": "2026-12-01T12:21:13.406853+00:00",
+    "times_listed": 1,
     "corrected": true,
     "fate": null,
     "status": null,
@@ -923,267 +950,80 @@
     "retired": false,
     "owner": null,
     "reason": null
-   },
-   {
-    "key": "text:after a day, the heap probe has returned no point",
-    "what": "THE MACHINE'S, NEW. After a day, the heap probe has returned no point. 03:24 1 Dec -- worse, at 4.2x with no point. 06:21 1 Dec -- corrected by 331d3cb77. The point was stopped, tracing a whole book is retired as the wrong instrument, and the three holders are named from the run loop, with a /proc-only measurement on the sim-runner's next book.",
-    "last_at": "2026-12-01T06:21:41.418659+00:00",
-    "first_at": "2026-11-30T15:23:48.261185+00:00",
-    "times_listed": 6,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:i put a time-triggered stop (stop the heap point at 3x its declared time) inside a focus item",
-    "what": "THE SEAT'S OWN, THIS STRETCH. I put a time-triggered stop (stop the heap point at 3x its declared time) inside a focus item. The item was drawn before the time arrived, and nothing came back when it did, so the job ran on to 4.2x holding 4,000 declared MB. 06:21 1 Dec -- corrected: 331d3cb77 stopped it (at 7x). The one job this record asks to be armed (focus 2) carries its own --deadline, not a stop written in prose.",
-    "last_at": "2026-12-01T06:21:41.418659+00:00",
-    "first_at": "2026-12-01T03:24:04.669452+00:00",
-    "times_listed": 2,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:i sent a worker to grade ep1's held-back ranking on the six m7 books, on the map row's word that they were its replication set, without opening one member file",
-    "what": "THE SEAT'S OWN, NEW. I sent a worker to grade EP1's held-back ranking on the six M7 books, on the map row's word that they were its replication set, without opening one member file. The members keep no per-account rows, so the tick could only file the prereg and name the missing fields (a446e1327). 06:21 1 Dec -- corrected: the missing fields are named exactly, and focus 2 builds the term the books lacked. From now on, a desk read handed to a worker names a field I have seen in the file.",
-    "last_at": "2026-12-01T06:21:41.418659+00:00",
-    "first_at": "2026-12-01T06:21:41.418659+00:00",
-    "times_listed": 1,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:i let three long jobs (the d48 pair, 12.5 gb, and two w2_38 captures, 7.1 gb) queue on the same artefact as the fix-0 anchor chain, with no order between them and the sim-runner's book",
-    "what": "THE SEAT'S OWN, NEW. I let three long jobs (the D48 pair, 12.5 GB, and two W2_38 captures, 7.1 GB) queue on the same artefact as the fix-0 anchor chain, with no order between them and the sim-runner's book. 03:24 1 Dec -- corrected: 0b443c62f re-armed D48 behind a book-launch signal and W2_38 behind D48, and queued_long_jobs() returns an empty list.",
-    "last_at": "2026-12-01T03:24:04.669452+00:00",
-    "first_at": "2026-12-01T00:24:37.180940+00:00",
-    "times_listed": 2,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:i wrote that every supplier result sat behind \"one job, which is about to finish\", reading the anchor15 unit's 504 min against its 480 declared",
-    "what": "THE SEAT'S OWN, THIS STRETCH. I wrote that every supplier result sat behind \"one job, which is about to finish\", reading the anchor15 unit's 504 min against its 480 declared. I never read run.log, where leg 2 alone is three seeds of about 4.2 h each, so the floor lands at about 09Z, not about 01Z. 03:24 1 Dec -- corrected in this record by reading run.log's seed line. From now on, a job's ETA comes from its own progress line, never from its declared time.",
-    "last_at": "2026-12-01T03:24:04.669452+00:00",
-    "first_at": "2026-12-01T03:24:04.669452+00:00",
-    "times_listed": 1,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the 2100f84f85 book breaks inv_gas_monthly_use_does_not_repeat_last_year on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19z",
-    "what": "THE WORLD'S, NEW. The 2100f84f85 book breaks INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19Z. [Earlier tails are in decisions.jsonl.] 21:23 30 Nov -- The row closes when the 372beda92f publish passes the invariant. 00:24 1 Dec -- corrected: the 13:18 (372beda92f) book's 21:50Z attempt reached the commit stage, which runs after the domain-invariant gate. Only behind_origin refused it. The 03:47 book was retired in 7dce9f48f. The world cause (a gas path that never consults HDD) stays open in its BLOCKING finding.",
-    "last_at": "2026-12-01T00:24:37.180940+00:00",
-    "first_at": "2026-11-30T12:24:47.326028+00:00",
-    "times_listed": 6,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:i put the heap-probe stop last in focus twice, as a harness item, and did not see that its budget sat in the pool that defers the sim-runner's books",
-    "what": "THE SEAT'S OWN, THIS STRETCH. I put the heap-probe stop last in focus twice, as a harness item, and did not see that its budget sat in the pool that defers the sim-runner's books. 00:24 1 Dec -- corrected: placed first, it was drawn and done (e7ebc6e91). The book is now deferred by the anchor15 arms alone.",
-    "last_at": "2026-12-01T00:24:37.180940+00:00",
-    "first_at": "2026-12-01T00:24:37.180940+00:00",
-    "times_listed": 1,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the demand-vector carrying-count work (122 lines in tools/demand_vector_coverage.py and its test, written at 15:20) was left uncommitted in the shared tree, and its claim was swept back with nothing bound",
-    "what": "THE MACHINE'S, THIS STRETCH. The demand-vector carrying-count work (122 lines in tools/demand_vector_coverage.py and its test, written at 15:20) was left uncommitted in the shared tree, and its claim was swept back with nothing bound. 21:23 30 Nov -- corrected: it landed as 5707f5921, and its continuation was retired at 20:10Z.",
-    "last_at": "2026-11-30T21:23:43.035231+00:00",
-    "first_at": "2026-11-30T21:23:43.035231+00:00",
-    "times_listed": 1,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:i put the heap-probe stop last in focus twice, as a harness item",
-    "what": "THE SEAT'S OWN, THIS STRETCH. I put the heap-probe stop last in focus twice, as a harness item. It was never reached, and I did not see that its declared budget sat in the same pool that defers the sim-runner's books. That cost the B8 regrade its book for at least an evening. This record puts the stop first, inside the supplier item it blocks.",
-    "last_at": "2026-11-30T21:23:43.035231+00:00",
-    "first_at": "2026-11-30T21:23:43.035231+00:00",
-    "times_listed": 1,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the paired-comparison control (6c50b9f3) was written and died on landing five times in 1.7 h",
-    "what": "THE MACHINE'S, NEW. The paired-comparison control (6c50b9f3) was written and died on landing five times in 1.7 h. 18:24 30 Nov -- corrected: the control reached origin as a class control in b27b96291 (every redraw key is checked at every site), and its continuation was retired at 16:44Z.",
-    "last_at": "2026-11-30T18:24:57.425739+00:00",
-    "first_at": "2026-11-30T15:23:48.261185+00:00",
-    "times_listed": 2,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:my 12:24 record (472efebd26) never reached origin, because the seat's tick was refused",
-    "what": "THE SEAT'S OWN, NEW. My 12:24 record (472efebd26) never reached origin, because the seat's tick was refused. 18:24 30 Nov -- corrected: the 15:23 record reached origin as bf94f66f5.",
-    "last_at": "2026-11-30T18:24:57.425739+00:00",
-    "first_at": "2026-11-30T15:23:48.261185+00:00",
-    "times_listed": 2,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:my 15:23 focus 1 was mis-specified",
-    "what": "THE SEAT'S OWN, THIS STRETCH. My 15:23 focus 1 was mis-specified. It told the worker to read \"the desk states it logged\" from the anchor8 capture, and a capture writes none. It also asked a capture holding only fix-ending rolls to settle a between-type question. The worker caught both premises and said so (49eee9cac, section 0). This record re-asks it on a book that holds both types.",
-    "last_at": "2026-11-30T18:24:57.425739+00:00",
-    "first_at": "2026-11-30T18:24:57.425739+00:00",
-    "times_listed": 1,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the demand-vector carrying-count work (122 lines in tools/demand_vector_coverage.py and its test, written at 15:20) was left uncommitted in the shared tree, and its claim was swept back with nothing bound (focus 3)",
-    "what": "THE MACHINE'S, THIS STRETCH. The demand-vector carrying-count work (122 lines in tools/demand_vector_coverage.py and its test, written at 15:20) was left uncommitted in the shared tree, and its claim was swept back with nothing bound (focus 3).",
-    "last_at": "2026-11-30T18:24:57.425739+00:00",
-    "first_at": "2026-11-30T18:24:57.425739+00:00",
-    "times_listed": 1,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the director's 19:02 29 nov question \"but what am i preventing with 3?\" had no written answer, and two landings of his ruling files died on it",
-    "what": "THE MACHINE'S, NEW. The director's 19:02 29 Nov question \"But what am I preventing with 3?\" had no written answer, and two landings of his ruling files died on it. 15:23 30 Nov -- corrected: 44db06d37 answers it. Both keys (72e9fc1cadce, 06793054d059) read answered in origin's open_question_register.json, and both ruling files are in advisor/done.",
-    "last_at": "2026-11-30T15:23:48.261185+00:00",
-    "first_at": "2026-11-30T15:23:48.261185+00:00",
-    "times_listed": 1,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the fix-0 p9 grade printed 'landed c9ec968c3', but no remote ref holds that commit, so /var/tmp/se-anchor8-base-landed.sha was never written and the anchor8 capture waits on a signal with no writer",
-    "what": "THE MACHINE'S, NEW. The fix-0 P9 grade printed 'landed c9ec968c3', but no remote ref holds that commit, so /var/tmp/se-anchor8-base-landed.sha was never written and the anchor8 capture waits on a signal with no writer. 12:24 30 Nov -- corrected: the grade landed as c4117de700 (P9 MISSED), and the anchor8 capture was launched at 10:12Z.",
-    "last_at": "2026-11-30T12:24:47.326028+00:00",
-    "first_at": "2026-11-30T12:24:47.326028+00:00",
-    "times_listed": 2,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:my 03:21 record closed dd4b-s-complaint-share-at-a-material on a promise that the 0.02 would land in the same commit, and it did not",
-    "what": "THE SEAT'S OWN, NEW. My 03:21 record closed dd4b-s-complaint-share-at-a-material on a promise that the 0.02 would land in the same commit, and it did not. 12:24 30 Nov -- corrected: origin's assumption_toggles.yaml reads default 0.02 since c4117de700.",
-    "last_at": "2026-11-30T12:24:47.326028+00:00",
-    "first_at": "2026-11-30T12:24:47.326028+00:00",
-    "times_listed": 2,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:origin was red at 102d24df5f: an incoming occupant who leaves on an svt segment is never notified to the company as a loss (test_every_departure_reaches_the_company_as_exactly_one_notice_per_supply_point)",
-    "what": "THE WORLD'S, NEW. Origin was red at 102d24df5f: an incoming occupant who leaves on an SVT segment is never notified to the company as a loss (test_every_departure_reaches_the_company_as_exactly_one_notice_per_supply_point). 12:24 30 Nov -- corrected by c4117de700 (simulation/run_phase2b.py _notify_registration_loss).",
-    "last_at": "2026-11-30T12:24:47.326028+00:00",
-    "first_at": "2026-11-30T12:24:47.326028+00:00",
-    "times_listed": 2,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the b8 flip was drawn at 07:07z and written, then worker-tick timed out twice, so the work survived only as salvage af78fd99a8",
-    "what": "THE MACHINE'S, NEW. The B8 flip was drawn at 07:07Z and written, then worker-tick timed out twice, so the work survived only as salvage af78fd99a8. 12:24 30 Nov -- corrected: the flip landed as 61c00eeb50.",
-    "last_at": "2026-11-30T12:24:47.326028+00:00",
-    "first_at": "2026-11-30T12:24:47.326028+00:00",
-    "times_listed": 2,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the director's 19:02 29 nov question \"but what am i preventing with 3?\" has no written answer in either ruling's done section and no disposition in the question register",
-    "what": "THE MACHINE'S, NEW. The director's 19:02 29 Nov question \"But what am I preventing with 3?\" has no written answer in either ruling's Done section and no disposition in the question register. Two landings of his ruling files died at 12:11-12:12Z: 1796035566 because a lane bundled them into the publisher fix and the question gate refused, and 1796039401 because it carried no Director-doc trailer. The third, 1796041295, still carries no disposition (focus 1).",
-    "last_at": "2026-11-30T12:24:47.326028+00:00",
-    "first_at": "2026-11-30T12:24:47.326028+00:00",
-    "times_listed": 2,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
    }
   ],
-  "distinct": 64,
+  "distinct": 47,
   "triaged": 5,
   "triaged_by_fate": {
    "fix": 5,
    "fold": 0,
    "accept": 0
   },
-  "untriaged": 59,
-  "distinct_open": 13,
-  "rows": 300,
+  "untriaged": 42,
+  "distinct_open": 8,
+  "rows": 236,
   "triage_register": "read",
   "entries": [
+   {
+    "at": "2026-12-06T00:20:29.084923+00:00",
+    "corrected": false,
+    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
+   },
+   {
+    "at": "2026-12-06T00:20:29.084923+00:00",
+    "corrected": false,
+    "problem": "triage:metered-electricity-barely-moves-year-to-year"
+   },
+   {
+    "at": "2026-12-06T00:20:29.084923+00:00",
+    "corrected": false,
+    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
+   },
+   {
+    "at": "2026-12-06T00:20:29.084923+00:00",
+    "corrected": false,
+    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
+   },
+   {
+    "at": "2026-12-06T00:20:29.084923+00:00",
+    "corrected": false,
+    "problem": "text:two lanes built the director's time-convention steer in parallel"
+   },
+   {
+    "at": "2026-12-06T00:20:29.084923+00:00",
+    "corrected": false,
+    "problem": "text:a queued long job waits on another job's success artefact, so it deadlocks when that job dies"
+   },
+   {
+    "at": "2026-12-06T00:20:29.084923+00:00",
+    "corrected": false,
+    "problem": "text:the executor armed the d48 three-way split landing while origin was known red on the tests it would select, although focus said not to"
+   },
+   {
+    "at": "2026-12-06T00:20:29.084923+00:00",
+    "corrected": true,
+    "problem": "text:rankq was launched with a declared peak of 11.8 gb, peaked at 20.8 gb on the 24 gb guest, and was oom-killed at 04:11z after 13h37m"
+   },
+   {
+    "at": "2026-12-06T00:20:29.084923+00:00",
+    "corrected": true,
+    "problem": "text:the bus-matrix landing carried docs/direction/direction.yaml, a file the seat owns"
+   },
+   {
+    "at": "2026-12-06T00:20:29.084923+00:00",
+    "corrected": true,
+    "problem": "text:i diagnosed the first rankq oom as a declared peak 9 gb too low, and i directed a relaunch \"alone at its measured peak\""
+   },
+   {
+    "at": "2026-12-06T00:20:29.084923+00:00",
+    "corrected": false,
+    "problem": "text:salvage(auto) committed a symlink, sim/cache, to the trunk (7a8aea435, 10:39z 5 dec)"
+   },
+   {
+    "at": "2026-12-06T00:20:29.084923+00:00",
+    "corrected": true,
+    "problem": "text:my claude.md-cut focus item named background/claude_md_integrity.py and background/one_way_door.py as its paths, never claude.md itself, so the landing door read it as \"nothing to land\" and the director's third item went undrawn"
+   },
    {
     "at": "2026-12-04T21:20:28.089856+00:00",
     "corrected": false,
@@ -2303,389 +2143,15 @@
     "at": "2026-12-01T12:21:13.406853+00:00",
     "corrected": false,
     "problem": "text:the cut-over's knowledge-row landing died twice in an hour"
-   },
-   {
-    "at": "2026-12-01T09:24:28.412355+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-12-01T09:24:28.412355+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-12-01T09:24:28.412355+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-12-01T09:24:28.412355+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-12-01T09:24:28.412355+00:00",
-    "corrected": false,
-    "problem": "text:i put b12's l2 desk grade in focus 1 under its atom id"
-   },
-   {
-    "at": "2026-12-01T09:24:28.412355+00:00",
-    "corrected": false,
-    "problem": "text:the gas-repeat focus item was tombstoned as finished, but the done it was written against was not met: the finding still reads blocking in the staging root, although bab2a1e6f traced its cause"
-   },
-   {
-    "at": "2026-12-01T06:21:41.418659+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-12-01T06:21:41.418659+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-12-01T06:21:41.418659+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-12-01T06:21:41.418659+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-12-01T06:21:41.418659+00:00",
-    "corrected": true,
-    "problem": "text:after a day, the heap probe has returned no point"
-   },
-   {
-    "at": "2026-12-01T06:21:41.418659+00:00",
-    "corrected": true,
-    "problem": "text:i put a time-triggered stop (stop the heap point at 3x its declared time) inside a focus item"
-   },
-   {
-    "at": "2026-12-01T06:21:41.418659+00:00",
-    "corrected": true,
-    "problem": "text:i sent a worker to grade ep1's held-back ranking on the six m7 books, on the map row's word that they were its replication set, without opening one member file"
-   },
-   {
-    "at": "2026-12-01T03:24:04.669452+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-12-01T03:24:04.669452+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-12-01T03:24:04.669452+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-12-01T03:24:04.669452+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-12-01T03:24:04.669452+00:00",
-    "corrected": false,
-    "problem": "text:after a day, the heap probe has returned no point"
-   },
-   {
-    "at": "2026-12-01T03:24:04.669452+00:00",
-    "corrected": true,
-    "problem": "text:i let three long jobs (the d48 pair, 12.5 gb, and two w2_38 captures, 7.1 gb) queue on the same artefact as the fix-0 anchor chain, with no order between them and the sim-runner's book"
-   },
-   {
-    "at": "2026-12-01T03:24:04.669452+00:00",
-    "corrected": true,
-    "problem": "text:i wrote that every supplier result sat behind \"one job, which is about to finish\", reading the anchor15 unit's 504 min against its 480 declared"
-   },
-   {
-    "at": "2026-12-01T03:24:04.669452+00:00",
-    "corrected": false,
-    "problem": "text:i put a time-triggered stop (stop the heap point at 3x its declared time) inside a focus item"
-   },
-   {
-    "at": "2026-12-01T00:24:37.180940+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-12-01T00:24:37.180940+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-12-01T00:24:37.180940+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-12-01T00:24:37.180940+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-12-01T00:24:37.180940+00:00",
-    "corrected": true,
-    "problem": "text:the 2100f84f85 book breaks inv_gas_monthly_use_does_not_repeat_last_year on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19z"
-   },
-   {
-    "at": "2026-12-01T00:24:37.180940+00:00",
-    "corrected": false,
-    "problem": "text:after a day, the heap probe has returned no point"
-   },
-   {
-    "at": "2026-12-01T00:24:37.180940+00:00",
-    "corrected": true,
-    "problem": "text:i put the heap-probe stop last in focus twice, as a harness item, and did not see that its budget sat in the pool that defers the sim-runner's books"
-   },
-   {
-    "at": "2026-12-01T00:24:37.180940+00:00",
-    "corrected": false,
-    "problem": "text:i let three long jobs (the d48 pair, 12.5 gb, and two w2_38 captures, 7.1 gb) queue on the same artefact as the fix-0 anchor chain, with no order between them and the sim-runner's book"
-   },
-   {
-    "at": "2026-11-30T21:23:43.035231+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-30T21:23:43.035231+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-30T21:23:43.035231+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-30T21:23:43.035231+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-30T21:23:43.035231+00:00",
-    "corrected": false,
-    "problem": "text:the 2100f84f85 book breaks inv_gas_monthly_use_does_not_repeat_last_year on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19z"
-   },
-   {
-    "at": "2026-11-30T21:23:43.035231+00:00",
-    "corrected": false,
-    "problem": "text:after a day, the heap probe has returned no point"
-   },
-   {
-    "at": "2026-11-30T21:23:43.035231+00:00",
-    "corrected": true,
-    "problem": "text:the demand-vector carrying-count work (122 lines in tools/demand_vector_coverage.py and its test, written at 15:20) was left uncommitted in the shared tree, and its claim was swept back with nothing bound"
-   },
-   {
-    "at": "2026-11-30T21:23:43.035231+00:00",
-    "corrected": false,
-    "problem": "text:i put the heap-probe stop last in focus twice, as a harness item"
-   },
-   {
-    "at": "2026-11-30T18:24:57.425739+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-30T18:24:57.425739+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-30T18:24:57.425739+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-30T18:24:57.425739+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-30T18:24:57.425739+00:00",
-    "corrected": false,
-    "problem": "text:the 2100f84f85 book breaks inv_gas_monthly_use_does_not_repeat_last_year on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19z"
-   },
-   {
-    "at": "2026-11-30T18:24:57.425739+00:00",
-    "corrected": true,
-    "problem": "text:the paired-comparison control (6c50b9f3) was written and died on landing five times in 1.7 h"
-   },
-   {
-    "at": "2026-11-30T18:24:57.425739+00:00",
-    "corrected": false,
-    "problem": "text:after a day, the heap probe has returned no point"
-   },
-   {
-    "at": "2026-11-30T18:24:57.425739+00:00",
-    "corrected": true,
-    "problem": "text:my 12:24 record (472efebd26) never reached origin, because the seat's tick was refused"
-   },
-   {
-    "at": "2026-11-30T18:24:57.425739+00:00",
-    "corrected": true,
-    "problem": "text:my 15:23 focus 1 was mis-specified"
-   },
-   {
-    "at": "2026-11-30T18:24:57.425739+00:00",
-    "corrected": false,
-    "problem": "text:the demand-vector carrying-count work (122 lines in tools/demand_vector_coverage.py and its test, written at 15:20) was left uncommitted in the shared tree, and its claim was swept back with nothing bound (focus 3)"
-   },
-   {
-    "at": "2026-11-30T15:23:48.261185+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-30T15:23:48.261185+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-30T15:23:48.261185+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-30T15:23:48.261185+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-30T15:23:48.261185+00:00",
-    "corrected": false,
-    "problem": "text:the 2100f84f85 book breaks inv_gas_monthly_use_does_not_repeat_last_year on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19z"
-   },
-   {
-    "at": "2026-11-30T15:23:48.261185+00:00",
-    "corrected": true,
-    "problem": "text:the director's 19:02 29 nov question \"but what am i preventing with 3?\" had no written answer, and two landings of his ruling files died on it"
-   },
-   {
-    "at": "2026-11-30T15:23:48.261185+00:00",
-    "corrected": false,
-    "problem": "text:the paired-comparison control (6c50b9f3) was written and died on landing five times in 1.7 h"
-   },
-   {
-    "at": "2026-11-30T15:23:48.261185+00:00",
-    "corrected": false,
-    "problem": "text:after a day, the heap probe has returned no point"
-   },
-   {
-    "at": "2026-11-30T15:23:48.261185+00:00",
-    "corrected": false,
-    "problem": "text:my 12:24 record (472efebd26) never reached origin, because the seat's tick was refused"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": false,
-    "problem": "text:the 2100f84f85 book breaks inv_gas_monthly_use_does_not_repeat_last_year on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19z"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": true,
-    "problem": "text:the fix-0 p9 grade printed 'landed c9ec968c3', but no remote ref holds that commit, so /var/tmp/se-anchor8-base-landed.sha was never written and the anchor8 capture waits on a signal with no writer"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": true,
-    "problem": "text:my 03:21 record closed dd4b-s-complaint-share-at-a-material on a promise that the 0.02 would land in the same commit, and it did not"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": true,
-    "problem": "text:origin was red at 102d24df5f: an incoming occupant who leaves on an svt segment is never notified to the company as a loss (test_every_departure_reaches_the_company_as_exactly_one_notice_per_supply_point)"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": true,
-    "problem": "text:the b8 flip was drawn at 07:07z and written, then worker-tick timed out twice, so the work survived only as salvage af78fd99a8"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": false,
-    "problem": "text:the director's 19:02 29 nov question \"but what am i preventing with 3?\" has no written answer in either ruling's done section and no disposition in the question register"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": false,
-    "problem": "text:the 2100f84f85 book breaks inv_gas_monthly_use_does_not_repeat_last_year on 4 of 135 gas legs, against an exception allowing 1, so publishing paused at 23:19z"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": true,
-    "problem": "text:the fix-0 p9 grade printed 'landed c9ec968c3', but no remote ref holds that commit, so /var/tmp/se-anchor8-base-landed.sha was never written and the anchor8 capture waits on a signal with no writer"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": true,
-    "problem": "text:my 03:21 record closed dd4b-s-complaint-share-at-a-material on a promise that the 0.02 would land in the same commit, and it did not"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": true,
-    "problem": "text:origin was red at 102d24df5f: an incoming occupant who leaves on an svt segment is never notified to the company as a loss (test_every_departure_reaches_the_company_as_exactly_one_notice_per_supply_point)"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": true,
-    "problem": "text:the b8 flip was drawn at 07:07z and written, then worker-tick timed out twice, so the work survived only as salvage af78fd99a8"
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "corrected": false,
-    "problem": "text:the director's 19:02 29 nov question \"but what am i preventing with 3?\" has no written answer in either ruling's done section and no disposition in the question register"
    }
   ],
   "refused_own_records": [
+   {
+    "at": "2026-12-05T09:24:17.299685+00:00",
+    "problems": [
+     "for_the_director rewrote the open concern 'claude-md-row-70-the-interconnection-review-stays-always-loaded' -- carry it verbatim, or withdraw it with a resolution and raise the new wording under a new id"
+    ]
+   },
    {
     "at": "2026-12-02T06:23:37.152812+00:00",
     "problems": [
@@ -2703,23 +2169,19 @@
    {
     "at": "2026-12-01T15:20:40.900742+00:00",
     "problems": []
-   },
-   {
-    "at": "2026-11-30T12:24:47.326028+00:00",
-    "problems": []
    }
   ],
-  "outstanding": 239,
-  "corrected": 61,
+  "outstanding": 191,
+  "corrected": 45,
   "correction_not_recorded": 0,
   "empty_means": ""
  },
  "what_next": {
   "focus": [
-   "fork-map-prices-a-worker-from-the-parents-own-memory",
    "B8_discovered_price_sensitivity_holdout",
+   "EP1_clv_three_horizon",
    "PB5_pounds_or_percent_resolved",
-   "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin",
+   "regime-4-anchor-refit-against-qep-2-7-1",
    "the-claude-md-cut-from-trial-e-e"
   ],
   "steer_checks": [
@@ -2728,170 +2190,190 @@
      "atom": {
       "drawn": [],
       "focus": [
-       "B8_discovered_price_sensitivity_holdout"
+       "B8_discovered_price_sensitivity_holdout",
+       "PB5_pounds_or_percent_resolved"
       ],
       "steered": false
      },
      "lane_0": {
       "drawn": [
-       "rankq-reruns-alone-at-its-measured-peak"
+       "fork-map-prices-a-worker-from-the-parents-own-memory",
+       "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin"
       ],
       "focus": [
-       "rankq-reruns-alone-at-its-measured-peak",
+       "fork-map-prices-a-worker-from-the-parents-own-memory",
        "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin",
-       "a-landing-is-not-armed-on-a-gate-that-will-refuse-it"
+       "the-claude-md-cut-from-trial-e-e"
       ],
       "steered": true
      }
     },
     "drawn": [
-     "rankq-reruns-alone-at-its-measured-peak"
+     "fork-map-prices-a-worker-from-the-parents-own-memory",
+     "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin"
     ],
     "focus": [
-     "rankq-reruns-alone-at-its-measured-peak",
+     "fork-map-prices-a-worker-from-the-parents-own-memory",
      "B8_discovered_price_sensitivity_holdout",
+     "PB5_pounds_or_percent_resolved",
      "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin",
-     "a-landing-is-not-armed-on-a-gate-that-will-refuse-it"
+     "the-claude-md-cut-from-trial-e-e"
     ],
-    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 14.9h since 2026-12-04T06:24:58.613441+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
+    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 27.0h since 2026-12-04T21:20:28.089856+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
     "steered": true,
-    "window": "this stretch only -- the 14.9h since 2026-12-04T06:24:58.613441+00:00"
+    "window": "this stretch only -- the 27.0h since 2026-12-04T21:20:28.089856+00:00"
    },
    {
     "by_class": {
      "atom": {
       "drawn": [],
       "focus": [
-       "B8_discovered_price_sensitivity_holdout"
+       "B8_discovered_price_sensitivity_holdout",
+       "PB5_pounds_or_percent_resolved"
       ],
       "steered": false
      },
      "lane_0": {
       "drawn": [
-       "rankq-reruns-alone-at-its-measured-peak"
+       "fork-map-prices-a-worker-from-the-parents-own-memory",
+       "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin"
       ],
       "focus": [
-       "rankq-reruns-alone-at-its-measured-peak",
+       "fork-map-prices-a-worker-from-the-parents-own-memory",
        "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin",
-       "a-landing-is-not-armed-on-a-gate-that-will-refuse-it"
+       "the-claude-md-cut-from-trial-e-e"
       ],
       "steered": true
      }
     },
     "drawn": [
-     "rankq-reruns-alone-at-its-measured-peak"
+     "fork-map-prices-a-worker-from-the-parents-own-memory",
+     "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin"
     ],
     "focus": [
-     "rankq-reruns-alone-at-its-measured-peak",
+     "fork-map-prices-a-worker-from-the-parents-own-memory",
      "B8_discovered_price_sensitivity_holdout",
+     "PB5_pounds_or_percent_resolved",
      "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin",
-     "a-landing-is-not-armed-on-a-gate-that-will-refuse-it"
+     "the-claude-md-cut-from-trial-e-e"
     ],
-    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 11.9h since 2026-12-04T06:24:58.613441+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
+    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 24.0h since 2026-12-04T21:20:28.089856+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
     "steered": true,
-    "window": "this stretch only -- the 11.9h since 2026-12-04T06:24:58.613441+00:00"
+    "window": "this stretch only -- the 24.0h since 2026-12-04T21:20:28.089856+00:00"
    },
    {
     "by_class": {
      "atom": {
       "drawn": [],
       "focus": [
-       "B8_discovered_price_sensitivity_holdout"
+       "B8_discovered_price_sensitivity_holdout",
+       "PB5_pounds_or_percent_resolved"
       ],
       "steered": false
      },
      "lane_0": {
       "drawn": [
-       "rankq-reruns-alone-at-its-measured-peak"
+       "fork-map-prices-a-worker-from-the-parents-own-memory",
+       "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin"
       ],
       "focus": [
-       "rankq-reruns-alone-at-its-measured-peak",
+       "fork-map-prices-a-worker-from-the-parents-own-memory",
        "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin",
-       "a-landing-is-not-armed-on-a-gate-that-will-refuse-it"
+       "the-claude-md-cut-from-trial-e-e"
       ],
       "steered": true
      }
     },
     "drawn": [
-     "rankq-reruns-alone-at-its-measured-peak"
+     "fork-map-prices-a-worker-from-the-parents-own-memory",
+     "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin"
     ],
     "focus": [
-     "rankq-reruns-alone-at-its-measured-peak",
+     "fork-map-prices-a-worker-from-the-parents-own-memory",
      "B8_discovered_price_sensitivity_holdout",
+     "PB5_pounds_or_percent_resolved",
      "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin",
-     "a-landing-is-not-armed-on-a-gate-that-will-refuse-it"
+     "the-claude-md-cut-from-trial-e-e"
     ],
-    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 8.9h since 2026-12-04T06:24:58.613441+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
+    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 21.1h since 2026-12-04T21:20:28.089856+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
     "steered": true,
-    "window": "this stretch only -- the 8.9h since 2026-12-04T06:24:58.613441+00:00"
+    "window": "this stretch only -- the 21.1h since 2026-12-04T21:20:28.089856+00:00"
    },
    {
     "by_class": {
      "atom": {
       "drawn": [],
       "focus": [
-       "B8_discovered_price_sensitivity_holdout"
+       "B8_discovered_price_sensitivity_holdout",
+       "PB5_pounds_or_percent_resolved"
       ],
       "steered": false
      },
      "lane_0": {
       "drawn": [
-       "rankq-reruns-alone-at-its-measured-peak"
+       "fork-map-prices-a-worker-from-the-parents-own-memory",
+       "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin"
       ],
       "focus": [
-       "rankq-reruns-alone-at-its-measured-peak",
+       "fork-map-prices-a-worker-from-the-parents-own-memory",
        "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin",
-       "a-landing-is-not-armed-on-a-gate-that-will-refuse-it"
+       "the-claude-md-cut-from-trial-e-e"
       ],
       "steered": true
      }
     },
     "drawn": [
-     "rankq-reruns-alone-at-its-measured-peak"
+     "fork-map-prices-a-worker-from-the-parents-own-memory",
+     "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin"
     ],
     "focus": [
-     "rankq-reruns-alone-at-its-measured-peak",
+     "fork-map-prices-a-worker-from-the-parents-own-memory",
      "B8_discovered_price_sensitivity_holdout",
+     "PB5_pounds_or_percent_resolved",
      "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin",
-     "a-landing-is-not-armed-on-a-gate-that-will-refuse-it"
+     "the-claude-md-cut-from-trial-e-e"
     ],
-    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 6.0h since 2026-12-04T06:24:58.613441+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
+    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 18.0h since 2026-12-04T21:20:28.089856+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
     "steered": true,
-    "window": "this stretch only -- the 6.0h since 2026-12-04T06:24:58.613441+00:00"
+    "window": "this stretch only -- the 18.0h since 2026-12-04T21:20:28.089856+00:00"
    },
    {
     "by_class": {
      "atom": {
       "drawn": [],
       "focus": [
-       "B8_discovered_price_sensitivity_holdout"
+       "B8_discovered_price_sensitivity_holdout",
+       "PB5_pounds_or_percent_resolved"
       ],
       "steered": false
      },
      "lane_0": {
       "drawn": [
-       "rankq-reruns-alone-at-its-measured-peak"
+       "fork-map-prices-a-worker-from-the-parents-own-memory",
+       "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin"
       ],
       "focus": [
-       "rankq-reruns-alone-at-its-measured-peak",
+       "fork-map-prices-a-worker-from-the-parents-own-memory",
        "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin",
-       "a-landing-is-not-armed-on-a-gate-that-will-refuse-it"
+       "the-claude-md-cut-from-trial-e-e"
       ],
       "steered": true
      }
     },
     "drawn": [
-     "rankq-reruns-alone-at-its-measured-peak"
+     "fork-map-prices-a-worker-from-the-parents-own-memory",
+     "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin"
     ],
     "focus": [
-     "rankq-reruns-alone-at-its-measured-peak",
+     "fork-map-prices-a-worker-from-the-parents-own-memory",
      "B8_discovered_price_sensitivity_holdout",
+     "PB5_pounds_or_percent_resolved",
      "bus-matrix-steps-1-2-and-the-dead-edge-reporter-reach-origin",
-     "a-landing-is-not-armed-on-a-gate-that-will-refuse-it"
+     "the-claude-md-cut-from-trial-e-e"
     ],
-    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 2.9h since 2026-12-04T06:24:58.613441+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
+    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 15.0h since 2026-12-04T21:20:28.089856+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
     "steered": true,
-    "window": "this stretch only -- the 2.9h since 2026-12-04T06:24:58.613441+00:00"
+    "window": "this stretch only -- the 15.0h since 2026-12-04T21:20:28.089856+00:00"
    }
   ],
   "steered_recently": true,
@@ -2899,14 +2381,14 @@
  },
  "the_queues_link_to_the_map": {
   "available": true,
-  "population": 226,
-  "chained": 224,
+  "population": 229,
+  "chained": 227,
   "minted": 86,
-  "unminted": 138,
+  "unminted": 141,
   "unminted_by_kind": {
    "alarm": 1,
    "directive": 2,
-   "finding": 119,
+   "finding": 122,
    "reference": 1,
    "unknown": 15
   },
@@ -3114,15 +2596,6 @@
    "ref": "HEAD",
    "points": [
     {
-     "date": "2026-11-27",
-     "commit": "825c24de7",
-     "population": 200,
-     "chained": 198,
-     "minted": 75,
-     "unminted": 123,
-     "unread": 74
-    },
-    {
      "date": "2026-11-28",
      "commit": "825c24de7",
      "population": 200,
@@ -3178,11 +2651,20 @@
     },
     {
      "date": "2026-12-04",
-     "commit": "ebc046d3f",
+     "commit": "1f25ce368",
      "population": 226,
      "chained": 224,
      "minted": 86,
      "unminted": 138,
+     "unread": 85
+    },
+    {
+     "date": "2026-12-05",
+     "commit": "1b474b85d",
+     "population": 229,
+     "chained": 227,
+     "minted": 86,
+     "unminted": 141,
      "unread": 85
     }
    ]
