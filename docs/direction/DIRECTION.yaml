@@ -214,23 +214,44 @@ wrong:
   corrected: true
 for_the_director:
 - id: claude-md-row-70-the-interconnection-review-stays-always-loaded
-  raised: "2026-12-04"
+  raised: '2026-12-04'
   kind: canon_intent
   decision_kind: harness
-  what: >-
-    Trial E-e's rule would drop row 70 of CLAUDE.md, the interconnection review ("of what landed since
-    the last orientation, what else assumes it"), from the always-loaded file to a pointed-at one: its
-    golden case g07 passed on both arms. Your 30 Aug words make that review "the seat's alone", so
-    cutting it quietly would change something you worded.
-  proposal: >-
-    Keep row 70 always-loaded in the cut CLAUDE.md (focus 5 lands the cut with it in); drop it only on
-    your yes.
-  recommendation: >-
-    I recommend keeping it. It is about 900 characters of a 35,000 budget, and it is the one rule the
-    seat cannot get from any diff-triggered item, because no diff names it. One golden case passing on
-    both arms is weak evidence that it does no work; the VAT defect it was written for took weeks to
-    surface, not one task. Holding position: kept, and the cut proceeds without waiting. What would
-    change it: a second trial with an interconnection case that spans two landings, passing without the
-    line.
+  what: 'Trial E-e''s rule would drop row 70 of CLAUDE.md, the interconnection review ("of what landed
+    since the last orientation, what else assumes it"), from the always-loaded file to a pointed-at one:
+    its golden case g07 passed on both arms. Your 30 Aug words make that review "the seat''s alone", so
+    cutting it quietly would change something you worded.'
+  proposal: Keep row 70 always-loaded in the cut CLAUDE.md (focus 5 lands the cut with it in); drop it
+    only on your yes.
+  recommendation: 'I recommend keeping it. It is about 900 characters of a 35,000 budget, and it is the
+    one rule the seat cannot get from any diff-triggered item, because no diff names it. One golden case
+    passing on both arms is weak evidence that it does no work; the VAT defect it was written for took
+    weeks to surface, not one task. Holding position: kept, and the cut proceeds without waiting. What
+    would change it: a second trial with an interconnection case that spans two landings, passing without
+    the line.'
   status: open
-  resolution: ""
+  resolution: ''
+- id: outside-the-23-oct-ruling-the-prereg
+  raised: '2026-12-06'
+  kind: strategy
+  decision_kind: strategy
+  what: 'outside the 23 Oct ruling: the prereg registered H1 as licensing a PROPOSAL to switch on, not
+    a switch-on, and the switch moves an input to pricing while the books it was graded on show transfer,
+    not creation (M2), so a met ranking rule is not a met value rule. EP1''s shock-months-set-aside rate
+    (R1, switch EP1_SHOCK_MONTHS_SET_ASIDE_IN_THE_VALUATION) replicated on six held-out casts: at the
+    2022 cut R1 - R0 = +0.168 [+0.138, +0.197] (553 accounts, 6/6 books), against +0.152 on the six it
+    was chosen on.'
+  proposal: 'Switch R1 on in EP1''s valuation, but only after a paired run (R1 on against R1 off, same
+    casts) grades household saving and company margin together. The ranking gain is accuracy, not value:
+    on these books households paid GBP 442/home more than the default tariff while the company took GBP
+    229.50/home, which is transfer (M2). The shock shape is untested, because there is one price path.'
+  recommendation: 'I recommend you approve the paired R1-on/R1-off run as the gate to switch-on, not the
+    switch itself. Evidence: H1 supported on held-out casts, with no cost at 2023 (+0.013, cannot tell).
+    Trade-off: a better ranking acted on alone would aim margin-taking more precisely, which is the transfer
+    M2 forbids counting as value. Holding position: the switch stays off. What would change it: the paired
+    run showing household saving not worse with R1 on, at an interval that excludes harm.'
+  based_on: 67f49d6743
+  status: open
+  resolution: ''
+  evidence: docs/staging/records/SEAT_PREREG_EP1_R1_ON_SIX_HELD_OUT_CASTS_2026-12-02.md Result section
+    (H1-H7 all held); /var/tmp/ep1_held/grade_readout_20261206.txt
