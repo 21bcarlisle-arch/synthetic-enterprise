@@ -31,3 +31,67 @@ regime 4's world ÷ cap-era ratio within the record's band. This is a world-fide
 to company results. It runs against the company (fewer leavers to win back).
 
 **Reverse:** a record; it changes nothing.
+
+## Result, 6 Dec 2026: cause 1 is refuted, and no refit of this lever reaches the record
+
+*Delivery seat. No run was launched. The inputs are the committed anchor10 capture
+(`docs/reports/qep_g_second_qep_pass_anchor_departure_factors{,_svt_segment_decisions}.json`, which is byte-identical
+to `/var/tmp/se-anchor10-capture/departure_factors_anchor10.json`, world `3f5d1f61f355e9a3`), and the rankq-refit
+outputs in `/var/tmp/se-rankq-refit-out`. Decided on the record, blind to company results. Nothing in EP1-A4's pinned
+tree was touched.*
+
+**Two corrections to the finding above, beside it.**
+- "Equal to 2016's declared figure to six decimals ... hard to explain otherwise." It is explained by construction. 2016
+  is an unfitted edge year and takes the reference year's anchor (`MULTIPLIER_REFERENCE_YEAR = 2024`). So 2016 borrows
+  2024, not the other way round, and the equality says nothing about the fit. 2024's 20.817509 is the 3 Oct
+  fifth/sixth-pass fit (capture G, 4 renewal decisions).
+- "Fitted on 4 decisions" was true of capture G. On the current world's capture, 2024 carries **12** renewal decisions,
+  226 accounts and 783 SVT decisions.
+
+**The by-regime check, re-run.** `/var/tmp/vtn-driver/regime/by_regime.py` reads `/var/tmp/vtn-out` (the 23–24 Nov
+books). Run as written, it gives regime 4 at 0.52/0.42 (twin) and 0.50/0.44 (rankq), which is **1.14–1.24×**. The same
+script pointed at the refit world (`/var/tmp/regime4-anchor/by_regime_refit.py`, only `OUT` changed) gives:
+
+| Regime | twin n, left, rate | rankq n, left, rate |
+|---|---|---|
+| 2 cap era | 98, 49, 0.50 | 97, 48, 0.49 |
+| 4 after 2024 | 43, 29, 0.67 | 41, 27, 0.66 |
+
+On the refit world, regime 4's **world ÷ cap era is 1.34 (twin) and 1.35 (rankq)**, against the record's **0.47**. The
+world's own P column reads 0.58/0.48 = 1.21. This reproduces the finding.
+
+**Separating the causes on the capture, without a run.** `fit_whole_book` on anchor10 gives, for 2024: whole-book
+expected level **8.02%** against the record's **9.03%** (LOW, not high), an SVT floor of **5.17%**, and a refit anchor
+of **32.389163**, up from 20.817509. So the 2024 anchor is not high because it was fitted on too few decisions. On the
+current book it is too LOW for its own target. The mean un-offered fix-end P(leave) on the capture's renewal rows,
+through the fitter's own `_mean_probability`:
+
+| | cap era (2019–21) | after 2024 (2024–25) | ratio |
+|---|---|---|---|
+| anchors as landed | 0.485 | 0.592 | **1.22** |
+| 2024 (and borrowed 2025) refit to 32.39 only | 0.485 | ≈0.78 | **≈1.6** |
+| every year refit to the record | 0.701 | 0.779 | **1.11** |
+| the record (QEP 2.7.1, steady-share reading) | | | **0.47** |
+
+**Verdict.** Cause 1 is refuted on direction: doing what it asks moves regime 4 away from the record. Cause 2 (the
+survivor population) is not needed to explain it and was not tested. The cause is a third one, structural. The anchor
+is fitted so the WHOLE BOOK hits QEP 2.7.1, but it multiplies only the renewal-route hazards. The world's SVT route
+sits below the record in every year (2019: 13.6% against 20.8%; 2024: 5.17% against 9.03%). So each year's fix ends
+carry the residual, record minus SVT floor, spread over however many fix ends that year holds. That quotient has
+nothing to do with the record's steady-fix-end-share reading, and at a full fixed point it gives 1.11×, not 0.47×.
+
+**What was done.** The 2024 value is **not** refit, and **not** replaced with `NO_LEVEL_CORRECTION`. At 1.0 the 2024
+whole book would fall to about its 5.2% SVT floor, which swaps one wrong measure for another. Either change would also
+move `world_level_digest`, which is about an 18h arms retake (P13 shape), and both make the world less faithful on at
+least one published measure. The value stays. The gap is carried by name in `simulation/departure_level_anchor.py`,
+beside the table: what it stands on, what a refit would do, and why no value of this lever is right. This is the
+"carry the gap by name" branch of done-means. The literal `None` was not used, because `year_level_anchor` is on the
+run's hot path and every in-window `None` already resolves to a value (`NO_LEVEL_CORRECTION`), and that value is
+itself wrong here.
+
+**What follows (handed on, not built here, K8 first).** The lever that can bring regime 4 toward the record is on the
+SVT route, or in where the level is applied: an SVT floor nearer the published segment churn (`published_route_split`
+puts it at 9.4–14.4% tenure-composed), or an anchor that scales both routes. Either way it is a world design change. It
+needs a knowledge page before any build, because the record cannot separate the routes on its own (`phi` is a named
+GAP in `docs/reports/published_route_split.json`). Until then, every after-2024 retention reading on these worlds
+overstates what an offer saves. That runs in the company's favour, and it is stated rather than corrected.

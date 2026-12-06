@@ -268,6 +268,18 @@ NO_LEVEL_CORRECTION = 1.0
 #: to 3.6pp low, and their refits swing up to 3x (2019: 22.9 on 18 decisions), which is a
 #: sample-size result, not a level. Grades P9-P21:
 #: `docs/staging/SEAT_FINDING_THE_FIX0_CAPTURES_TWICE_COUNTED_DEPARTURES_ARE_THE_WORLD_RE_ASKED_AT_AN_OFFER_NOT_TWO_FUELS_2026-11-27.md`.
+#: ─────────────────────────────────────────────────────────────────────────────────────────────
+#: 2024 IS A NAMED GAP, KEPT AT ITS 3 OCT VALUE ON PURPOSE (2026-12-06). It was not borrowed from
+#: 2016: 2016 borrows 2024, as the reference year. On the committed anchor10 capture 2024 stands on
+#: 12 renewal decisions. Its whole-book level is 8.02% against the record's 9.03%, and
+#: `fit_whole_book` returns 32.389163. A refit RAISES it and makes the after-2024 fix-end
+#: over-departure worse: un-offered fix ends after 2024 against the cap era run 1.22x now, about
+#: 1.6x with 2024 alone refit, and 1.11x with every year refit, while the record reads 0.47x. No
+#: value of this lever is right on both. It is fitted to the whole book and reaches only the renewal
+#: route, and the SVT floor sits below the record in every year (2024: 5.17% against 9.03%). So the
+#: fix end carries the residual, and the residual is not what the record says the fix end did. The
+#: cause is on the SVT route or in where the anchor reaches. Neither is a refit:
+#: `docs/staging/SEAT_FINDING_THE_REGIME_4_ANCHOR_WAS_NEVER_REFIT_AND_THE_WORLD_STILL_LEAVES_TOO_OFTEN_AFTER_2024_2026-12-05.md`.
 YEAR_LEVEL_ANCHOR: dict[int, float] = {
     2017: 6.202429,
     2018: 4.295421,
