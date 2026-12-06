@@ -198,3 +198,12 @@ and this is neither. Both remedies change the shared churn belief, so they go kn
 - The pressure multiplier's value per year on this run. One probe run that prints `reading(year)` would
   settle point 2's code reading.
 - One book (default), four roll seeds. 2016 has n = 3.
+
+## Redrawn 6 Dec 2026: spent
+
+The item `b8-learned-belief-under-belief-cause` was drawn again after this page's cause landed in
+50906744c. Its three questions, its rankq check and its B8 pair check are all answered above. The
+verdict was not a label or censoring defect, so the default-off switch the item allowed has nothing
+to switch. The successor work is the K8 page 251095cd7 and the three builds filed in 2d3559197
+(`SEAT_FINDING_THE_RENEWAL_BELIEF_MEASURES_A_FIX_AGAINST_THE_CAP_AND_APPLIES_ITS_CENTRED_SLOPE_THROUGH_ZERO_2026-12-06.md`).
+Nothing was redone. The claim is released.
