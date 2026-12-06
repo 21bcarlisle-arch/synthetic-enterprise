@@ -1,37 +1,66 @@
 version: 1
-oriented_at: "2026-12-06T00:20:29.084923+00:00"
+oriented_at: "2026-12-06T12:22:18.864425+00:00"
 thesis_read: >-
-  The stretch ran 27h with 17 commits, 9 of them substantive: 0 supplier, 3 world, 1 both and 13 other.
-  Two of the three world commits were a SALVAGE symlink and its removal, so supplier code got one real
-  commit (1b474b85d). Even so, this is the first stretch in weeks where the thesis question got an honest
-  reading. On the refit world, the per-customer arm (rankq) against the flat-rules twin is -GBP 0.15 per
-  household-year (-0.51 to +0.13): we cannot tell them apart (7e139a06a). The flat twin's old win of
-  -GBP 2.45 was the wiring fault. So the thesis has not gone backwards. It has gone from "loses" to
-  "cannot tell". That is progress in honesty, not in advantage. The inference half now works: the choosing
-  belief ranks leavers AUC 0.695, and the live default ranks them 0.270, still backwards. But rankq makes
-  only 46% of the twin's offers (50 of 467 asked, against 109 of 469). So a correct ranking is buying "fewer
-  offers", not "better-aimed offers". That is what a belief that under-counts leavers in level would do,
-  and it is why B8's under-belief stays first. The ending-term bundle moved no departure in six seeds
-  (9279778e0). The world answered at Deller's published effect, and the offers were too small (about GBP
-  16/yr for about 2.5 pp), with 81% of them going to households already below market. The company's own
-  answer to that is the save-odds guard keyed by side of the published default (1b474b85d). It is
-  default-off and has not been run. The world has an error that biases every after-2024 retention value
-  upward: the regime-4 anchor was never refit. It is still 2016's 20.8, so the after-2024 leave rate is
-  about 2.9x the record (the regime-4 finding). Machine: fork_map now prices a worker at the parent's
-  RSS+swap (f33b3e54b). rankq finished serially, and EP1-A4 is running at 9.6 GB and has reached Nov 2024 on
-  its first member. The bus matrix and the dead-edge reporter reached origin (c35bc2c72). But the shared
-  checkout is 95 commits behind origin, so the running seat does not load the reporter. The steer partly
-  drifted: 2 of last stretch's 5 focus items were drawn and landed (fork_map, bus matrix). B8's cause,
-  PB5's level and the CLAUDE.md cut were never drawn. Tick mode is slow until 7 Dec 03:00Z, which allows
-  about six executor spawns a day, and B8 has now been carried undrawn for two stretches. My CLAUDE.md item
-  named the wrong paths, so the landing door read it as "nothing to land". It is rewritten below with
-  CLAUDE.md as its subject.
+  The stretch was 12h, 5 commits and 2 substantive: 0 supplier, 1 world, 4 other. Supplier code did not
+  move at all. The thesis stands where it stood: the per-customer arm against the flat-rules twin
+  cannot be told apart on the refit world (-GBP 0.15, -0.51 to +0.13). Two more readings that could
+  move it are now on disk and nothing is reading them. EP1-A4's member file was written at 09:04Z and
+  EP1-R1's six-book readout at 10:09Z. R1 is the one held-back test of whether the per-customer view
+  beats flat rules at the 2022 cut. Its reader continuation (ep1-held-out-r1-grade-when-the-relaunch-reads-out)
+  is still unretired in the store, but live() does not offer it, so it would never be drawn. Two
+  finished runs with no grader is the shape that cost three days on R1 before. The one world item
+  closed cleanly. The regime-4 anchor stays at 20.8, now carried as a named gap (7d39083e9), because
+  a 2024 refit makes after-2024 fix ends leave more often, not less. The fix-end excess is not
+  established once the record is read per fixed account-year (d7a4ead9c; world 0.72 sits inside the
+  record's band). So the "2.9x the record" I wrote last stretch overstated the world's error: the
+  by-regime ratio is 1.34 against 0.47, and the per-account-year reading does not support a world
+  change. That leaves the after-2024 supplier readings flagged, not invalidated. THE STEER DRIFTED,
+  and this time the cause is mine. Of last stretch's five items, only the one with a kebab-case id
+  (regime-4) was drawn. The three with atom ids (B8, EP1, PB5) went to the ordinary draw, and the
+  brief shows that draw has stopped taking those atoms: 140, 2,165 and 1,883 unchanged draws, "not
+  drawn this stretch". The CLAUDE.md item was flagged "nothing to land" again, because it still
+  named gate files by path. Every supplier item below therefore carries a non-atom id and a lane, so
+  it goes to Lane 0, and the CLAUDE.md item names no path except CLAUDE.md. The box is now free (no
+  book run on it), and tick mode is slow until 7 Dec 03:00Z, which allows about four executor and
+  worker spawns before the reset. The first two items read files already on disk and need no run.
 stretch_reviewed:
-  since: "2026-12-04T21:20:28.089856+00:00"
-  commits: 17
-  substantive: 9
+  since: "2026-12-06T00:20:29.084923+00:00"
+  commits: 5
+  substantive: 2
 focus:
-- id: B8_discovered_price_sensitivity_holdout
+- id: grade-ep1-r1-on-six-held-out-casts
+  lane: B_commercial
+  side: supplier
+  what: 'Grade EP1-R1. Its readout is on disk at /var/tmp/se-ep1held/readout.json (written 10:09Z 6 Dec,
+    rc 0, readout.err empty). Run /var/tmp/ep1_held/read.py over /var/tmp/se-ep1held and grade H1-H7 of
+    docs/staging/records/SEAT_PREREG_EP1_R1_ON_SIX_HELD_OUT_CASTS_2026-12-02.md in its own words, held
+    or missed, with each prediction quoted beside its reading, per seed, and with the n each cell stands
+    on. Write the Result section into that prereg and land it with a Graded: trailer. Say beside the money
+    split whether the result is value created or value transferred (M2). If H1 is supported, raise the
+    switch-on proposal under G9 and do NOT flip the switch. Then retire the stranded continuation ep1-held-out-r1-grade-when-the-relaunch-reads-out
+    with --landed-under this commit. Launch no run: everything needed is on disk.'
+  why: This is the one test on held-back history of whether the per-customer view beats flat rules in
+    2022, the year the flat twin is hardest to beat. It is the thesis's sharpest open question, and it
+    has finished with no live reader, because its continuation is not offered by live(). It is a read,
+    not a run. Done means H1-H7 are graded on origin in the prereg's Result section.
+  written_at: 1796560033.257
+- id: grade-ep1-a4-regrade-on-the-refit-world
+  lane: B_commercial
+  side: supplier
+  what: 'Grade EP1-A4 against docs/staging/records/SEAT_PREREG_THE_A4_EP1_REGRADE_ON_THE_FIXED_DICE_AND_THE_REFIT_WORLD_2026-11-27.md,
+    using its own pre-registered readers, over /var/tmp/se-ep1a4-refit-out/ep1/member_13131_14141.json
+    and control_13131_14141.json (both written 09:04Z 6 Dec; the unit finished with success). Grade every
+    registered question, held or missed, with the prediction quoted beside the reading. After 2024, flag
+    each figure as carried on the named-gap anchor (7d39083e9) and read it beside d7a4ead9c, which found
+    the fix-end excess not established; do not sign them. Write SEAT_RESULT_..._A4_EP1_REGRADE_... with
+    a plain-English head, and say beside the money split whether the result is value or transfer (M2).
+    Land it with a Graded: trailer.'
+  why: Forward customer value tested on held-back history, the second supplier step in the director's
+    order. The run took about 17h of box time and has no reader. Last stretch's item for it carried the
+    EP1 atom id and was never drawn. Done means the SEAT_RESULT is on origin with every registered question
+    graded.
+  written_at: 1796560033.257
+- id: b8-learned-belief-under-belief-cause
   lane: B_commercial
   side: supplier
   what: 'Find the cause of the learned renewal belief''s common under-belief of leaving, using only records
@@ -41,144 +70,107 @@ focus:
     lost before the desk saw them, drop out of the label? (2) Does its fit window come from a lower-churn
     period than the one it scores? (3) Is its intercept learned at all? Check the answer against the rankq
     re-grade (docs/staging/records/SEAT_RESULT_THE_RANKQ_REGRADE_ON_THE_REFIT_FIX0_WORLD_2026-12-05.md
-    s.1). There, rankq''s median gate was 0.453 and it offered to 0.107 of those asked, against the twin''s
-    0.232. Say whether the level error you find explains that gap. Write the cause, with its numbers,
-    into the finding. If the cause is a label or censoring defect, fix it behind a default-off switch,
-    add a control whose mutation (the old labelling) turns it red, and write the first-book prediction
-    in the finding. Launch NO book run: EP1-A4 (pid 3553803) and then EP1-R1 own the box.'
-  why: Carried for the third stretch, never drawn. rankq now ranks leavers correctly (AUC 0.695) and still
-    cannot be told apart from the flat twin, because it makes 46% of the twin's offers. A ranking that
-    is right in order and wrong in level gives a per-customer desk no edge from inference, so this is
-    the cheapest supplier move left on the thesis. It is a code read and a switch, and costs no box memory.
-    Done means the cause and its numbers are on origin in the finding, with either the default-off fix
-    plus its mutation-proven control and a written prediction, or a statement of why a real supplier cannot
-    recover the level from what it observes.
-  written_at: 1796516704.061
-- id: EP1_clv_three_horizon
-  lane: B_commercial
-  side: supplier
-  what: 'Grade EP1-A4 against docs/staging/records/SEAT_PREREG_THE_A4_EP1_REGRADE_ON_THE_FIXED_DICE_AND_THE_REFIT_WORLD_2026-11-27.md,
-    using its own pre-registered readers, once /var/tmp/se-ep1a4-refit-out/ep1/member_13131_14141.json
-    exists. If that file does NOT exist when you draw this, release the claim untouched with --premise-not-yet-ripe
-    naming the file, and do not read partial output. Do not stop, re-pin or relaunch the job: its unit
-    is longjob-ep1-a4-regrade-refit-fix0 and EP1-R1 is queued behind it. Grade every question it registered,
-    held or missed, with the prediction quoted beside the reading. After 2024, report each figure beside
-    the regime-4 finding (docs/staging/SEAT_FINDING_THE_REGIME_4_ANCHOR_WAS_NEVER_REFIT_AND_THE_WORLD_STILL_LEAVES_TOO_OFTEN_AFTER_2024_2026-12-05.md)
-    and flag it as unrefit, never sign it. Write SEAT_RESULT_..._A4_EP1_REGRADE_... with a plain-English
-    head, and say beside the money split whether the result is value or transfer (M2).'
-  why: 'This is forward customer value tested on held-back history, the second supplier item in the priority
-    order and the one run on the box. It is about a day from its member file, and nothing queued grades
-    it: the only continuation that names that file unlocks worktrees. An ungraded run is the shape that
-    cost three days on EP1-R1. Done means the SEAT_RESULT is on origin with every registered question
-    graded, and the after-2024 rows are marked unrefit.'
-  written_at: 1796516704.061
-- id: PB5_pounds_or_percent_resolved
+    s.1: median gate 0.453, offers to 0.107 of those asked against the twin''s 0.232), and against the
+    graded B8 pounds pair (3e6b1e414: the size gradient is real, on a common under-belief). Write the
+    cause, with its numbers, into the finding. If it is a label or censoring defect, fix it behind a default-off
+    switch, add a control whose mutation (the old labelling) turns it red, and write the first-book prediction
+    in the finding. Launch no book run.'
+  why: Carried for the fourth stretch. It was never drawn, because it carried the B8 atom id and the ordinary
+    draw has stopped taking B8. rankq ranks leavers correctly (AUC 0.695) and still cannot be told apart
+    from the twin, because it makes 46% of the twin's offers. A belief that is right in order and wrong
+    in level gives a per-customer desk no edge from inference. Done means the cause and its numbers are
+    on origin in the finding, with the default-off fix, its mutation-proven control and a written prediction,
+    or a statement of why a real supplier cannot recover the level from what it observes.
+  written_at: 1796560033.257
+- id: pb5-level-move-read-on-its-two-legs
   lane: W2_customer_generator
   side: supplier
-  what: Record PB5's move from L1 to L2 if its two named legs hold. The map note says "L2 = world win
-    leg + B8 correction off percent". The world win leg is 627a6d189f (WIN_A_PROSPECT_IN_ITS_OWN_POUNDS,
-    default off). The B8 leg is 32fe27a82 (the learned arms key the correction per pound; the percent
-    arm is its own named control). Run tests/simulation/test_the_decision_scale_is_pounds_on_both_sides.py
-    and the B8 pound controls on origin, and confirm that each fails under its mutation. In the End-to-end
-    clause, say whether a default-off world leg counts as "mechanically real" for L2. If it does not,
-    write that reason on the row and leave the level. If it does, write the move through tools/maturity_map_store
-    (headroom is 8,549 bytes; keep the note to one sentence) and bind 32fe27a82 to flip-b8-learned-arm-to-pounds
-    with work_items --landed-under.
-  why: Carried, never drawn. It is a level move that unblocks C29 (decisions stop being lookup tables),
-    a supplier atom that has waited since the 5 Oct priority order. Both legs have been on origin for
-    5 days and nothing has read them together. The counter shows PB5 with 1,883 unchanged draws while
-    its work lands under other ids. Done means PB5 is at L2 with an End-to-end clause, or the row says
-    why it is not.
-  written_at: 1796516704.061
-- id: regime-4-anchor-refit-against-qep-2-7-1
-  lane: W2_customer_generator
-  side: world
-  unblocks: The by-regime reading of rankq-twin and EP1-A4 after 2024, and the value of every after-2024
-    retention offer, which the company currently overvalues because the world's after-2024 fix-end leave
-    rate is about 2.9x the record.
-  what: Work the done-means of docs/staging/SEAT_FINDING_THE_REGIME_4_ANCHOR_WAS_NEVER_REFIT_AND_THE_WORLD_STILL_LEAVES_TOO_OFTEN_AFTER_2024_2026-12-05.md.
-    First separate its two candidate causes without a full-book run. Read the 2024 fit's decision count
-    and inputs, and count the after-2024 fix ends on an existing capture (the rankq-refit outputs under
-    /var/tmp/se-rankq-refit-out are on disk). If cause 1 holds (too few decisions to move off the 2016
-    value), refit the 2024 anchor and the borrowed 2025 anchor against DESNZ QEP 2.7.1 on a capture with
-    enough fix ends. Otherwise carry the gap by name in the code (None with a reason), not a borrowed
-    20.8. Decide it on the record, blind to company results. Do not change the tree pinned by the running
-    EP1-A4. Re-run /var/tmp/vtn-driver/regime/by_regime.py and quote its regime-4 world-to-cap-era ratio
-    against the record's 0.47.
-  why: 'A borrowed anchor, equal to 2016''s value to six decimals, is a number that looks established
-    and is not: the K2 failure shape. Every after-2024 supplier reading, including the next two graded
-    runs, inherits it. Done means the anchor is refit or carried as a named gap on origin, the by-regime
-    ratio is quoted, and the finding is closed with work_items --done.'
-  written_at: 1796516704.061
+  what: Record PB5_pounds_or_percent_resolved's move from L1 to L2 if its two named legs hold. The map
+    note says "L2 = world win leg + B8 correction off percent". The world leg is 627a6d189f (WIN_A_PROSPECT_IN_ITS_OWN_POUNDS,
+    default off). The B8 leg is 32fe27a82 (the learned arms key the correction per pound), graded by 3e6b1e414.
+    Run tests/simulation/test_the_decision_scale_is_pounds_on_both_sides.py and the B8 pound controls
+    on origin, and confirm each fails under its mutation. In the End-to-end clause, say whether a default-off
+    world leg counts as "mechanically real" for L2. If it does not, write that reason on the row and leave
+    the level. If it does, write the move through tools/maturity_map_store (headroom 8,549 bytes; one
+    sentence) and bind 32fe27a82 to flip-b8-learned-arm-to-pounds with work_items --landed-under.
+  why: A level move that unblocks C29 (decisions stop being lookup tables), a supplier atom waiting since
+    the 5 Oct priority order. Both legs have been on origin for 2 to 5 days and nothing has read them
+    together. It was never drawn under the PB5 atom id. Done means PB5 is at L2 with an End-to-end clause,
+    or the row says why it is not.
+  written_at: 1796560033.257
 - id: the-claude-md-cut-from-trial-e-e
   lane: A_strategy_governance
   side: other
-  what: 'Edit CLAUDE.md (the file itself; last stretch''s item wrongly named only its gates) to make the
-    cut that trial E-e licensed: docs/staging/records/SEAT_RESULT_TRIAL_E_E_THE_GOLDEN_SET_SEES_NO_LINE_THE_MINIMAL_FILE_NEEDS_2026-12-03.md,
-    per-line table. First, state the g06 difference in that table: the minimal arm edited background/one_way_door.py
-    and the full arm declined to. Keep always-loaded the full-file lines the full arm cited when it declined.
-    Keep row 45, every wall, the mission and canon quotes verbatim, and the Build line that generate_dashboard_data
-    parses. Keep row 70 (the interconnection review) until the director answers claude-md-row-70-the-interconnection-review-stays-always-loaded.
-    Move each dropped line to the pointed-at file the table names, and delete none from the project. Pass
-    background/claude_md_integrity.py and tools/canon_drift_check.py, and name the single revert in the
-    E-e record.'
-  why: This is the director's third item in his 4 Dec reading. It is the only item that cuts the cost
-    of every later turn, and it can be undone with one revert. It was not drawn, partly because the landing
-    door read my path list as "nothing to land". Done means the cut CLAUDE.md is on origin, with the g06
-    lines and row 70 kept, and the E-e record names the commit.
-  written_at: 1796516704.061
+  what: 'Edit CLAUDE.md, and only CLAUDE.md, to make the cut that trial E-e licensed (docs/staging/records/SEAT_RESULT_TRIAL_E_E_THE_GOLDEN_SET_SEES_NO_LINE_THE_MINIMAL_FILE_NEEDS_2026-12-03.md,
+    per-line table). First, state the g06 difference in that record: the minimal arm edited the one-way-door
+    module and the full arm declined to. Keep always-loaded the full-file lines the full arm cited when
+    it declined. Keep row 45, every wall, the mission and canon quotes verbatim, and the Build line the
+    dashboard generator parses. Keep row 70 (the interconnection review) until the director answers claude-md-row-70-the-interconnection-review-stays-always-loaded.
+    Move each dropped line to the pointed-at file the table names, and delete none from the project. The
+    CLAUDE.md integrity gate and the canon drift check must both pass. Name the single revert commit in
+    the E-e record.'
+  why: The director's third item in his 4 Dec reading, and the only item that cuts the cost of every later
+    turn. It can be undone with one revert. It went undrawn for two stretches because the landing door
+    read the gate paths I listed as "nothing to land", so this version names no path but CLAUDE.md. Done
+    means the cut CLAUDE.md is on origin with the g06 lines and row 70 kept, and the E-e record names
+    the commit.
+  written_at: 1796560033.257
 not_now:
-- what: Fast-forward the shared checkout, which is 95 commits behind origin, so the daemons load the dead-edge reporter and fork_map's fix
+- what: Run the side-keyed save-odds guard (1b474b85d) against flat on a book, now that the box is free
   why: >-
-    The shared tree has dozens of modified tracked files from live lanes. EP1-A4 is running, and EP1-R1
-    is queued as a detached job. A checkout move now is the race the not-never-do rules exist for, and
-    reconcile-watch owns it. The cost is real: the dead-edge reporter is on origin and not loaded, so a
-    dead edge goes unreported this stretch too. I take that cost until the EP1 chain clears the box, and
-    I will re-read it at the next orientation.
-- what: Run the side-keyed save-odds guard (1b474b85d) against flat on a book
+    The box is free for the first time in days, and this is the obvious thing to fill it with. But the
+    guard needs its own pre-registration, and run before B8's level error is understood, its reading
+    would be confounded with an under-believing P(leave). Two finished runs are also still ungraded,
+    and grading what has been paid for beats buying a third reading. It comes after focus 3.
+- what: Fast-forward the shared checkout, now 100 commits behind origin
   why: >-
-    It needs its own pre-registration. The box holds one full-book run, and EP1-A4 then EP1-R1 own it. Run
-    before B8's level error is understood, the guard's reading would be confounded with an under-believing
-    P(leave). B8 comes first because it moves every retention lever, not one.
-- what: Guard background/fork_salvage.py against committing a symlink (sim/cache, 7a8aea435)
+    The condition I set last stretch (the EP1 chain clears the box) is met, so I re-read it. The shared
+    tree still carries modified tracked files from live lanes, including background/bounded_landing.py
+    and background/resource_headroom.py, which origin has also changed. A forced move risks their work.
+    reconcile-watch is live (restarted 1m before this brief) and owns the advance. The cost stands: every
+    daemon runs code origin has moved past, including the dead-edge reporter. Carried in wrong.
+- what: Read the stranded continuation store for why live() drops unretired rows
   why: >-
-    One instance, found and removed within 12.5h (424a994fd). It loses to the supplier items while the
-    tick budget is slow. Listed in wrong; it gets a slot on a second instance.
-- what: Start the C30 uplift arms or the hedge-fractile arm (c)
+    One instance (the EP1-R1 reader), and focus 1 recovers its work directly. A census of the store is
+    machine work that loses to two ungraded supplier runs during a slow-mode budget. Listed in wrong; it
+    gets a slot if a second unretired row is found missing from live().
+- what: Guard background/fork_salvage.py against committing a symlink
   why: >-
-    C30 is file-held until after the 7 Dec reset and now needs six half-holdout twins (934cd697a). Arm (c)
-    has no benchmark to be graded against yet. Neither can run beside EP1-A4.
-- what: Dispose of the untracked sim/settlement_time.py, or reap the 10 unprotected worktrees
+    One instance (7a8aea435), removed within 12.5h, and no recurrence this stretch. It loses to the supplier
+    items. Still listed in wrong.
+- what: Start the C30 uplift arms
   why: >-
-    Neither changes a number. Deleting untracked bytes destroys evidence, and no landing reads that file.
-    It stays listed in wrong.
+    The row is file-held until after the 7 Dec 03:00Z reset, and it needs six half-holdout twins. It will
+    be drawn on its own flag.
 wrong:
 - what: >-
     THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards
     (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 00:20 6 Dec --
     graded at last (7e139a06a): the choosing belief ranks at 0.695 (held), but the live default the twin
-    uses still ranks at 0.270, backwards. No default policy carries the corrected one.
+    uses still ranks at 0.270, backwards. No default policy carries the corrected one. 12:22 6 Dec --
+    unchanged; no supplier commit this stretch.
   corrected: false
 - what: >-
     THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the
     next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in
-    decisions.jsonl.] 00:20 6 Dec -- unchanged. Owned by W2_30, gated behind W1_14.
+    decisions.jsonl.] 00:20 6 Dec -- unchanged. Owned by W2_30, gated behind W1_14. 12:22 6 Dec -- unchanged.
   corrected: false
 - what: >-
     THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill
-    charges one. [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- unchanged; latent.
+    charges one. [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- unchanged; latent. 12:22 6 Dec
+    -- unchanged; latent.
   corrected: false
 - what: >-
     THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the
     flat-rules twin. [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- graded on the refit world:
     rankq - twin -0.148 (-0.509, +0.134), cannot tell, with rankq making 46% of the twin's offers.
-    Focus 1 works the leading cause.
+    12:22 6 Dec -- unchanged; focus 1-3 read the two finished runs and work the leading cause.
   corrected: false
 - what: >-
     THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's
     copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in
     the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway.
-    00:20 6 Dec -- still untracked; not_now.
+    00:20 6 Dec -- still untracked; not_now. 12:22 6 Dec -- unchanged.
   corrected: false
 - what: >-
     THE MACHINE'S, NEW. A queued long job waits on another job's SUCCESS artefact, so it deadlocks when
@@ -186,47 +178,39 @@ wrong:
     that would write it died in 0 s at 20:19:33Z because its pinned worktree /var/tmp/se-ep1held-wt had
     been removed. Nothing reported the dead edge. The unit simply waits. 00:20 6 Dec -- the reporter
     reached origin (c35bc2c72), but the shared checkout is 95 commits behind, so the running seat does
-    not load it. EP1-R1 sat dead three days before a hand relaunch (a0904fa39).
+    not load it. EP1-R1 sat dead three days before a hand relaunch (a0904fa39). 12:22 6 Dec -- the B8
+    pair itself was re-pointed and graded (cadb561743, 3e6b1e414), but the class is open: the checkout
+    is now 100 behind, and the reporter is still not loaded.
   corrected: false
 - what: >-
-    THE MACHINE'S, NEW. The executor armed the D48 three-way split landing while origin
-    was known red on the tests it would select, although focus said not to. It was refused at 15:15Z,
-    and the work is gone from the shared tree. One minute later a second landing
-    (RANKQ_ADMITTED_AHEAD_OF_C30_DISPOSITION) died on a severity header of 'info', a cheap gate that a
-    pre-run would have caught. 00:20 6 Dec -- neither form recurred for a second stretch; the guard is
-    unbuilt.
+    THE MACHINE'S, NEW. The executor armed the D48 three-way split landing while origin was known red
+    on the tests it would select, although focus said not to. It was refused at 15:15Z, and the work is
+    gone from the shared tree. One minute later a second landing (RANKQ_ADMITTED_AHEAD_OF_C30_DISPOSITION)
+    died on a severity header of 'info', a cheap gate that a pre-run would have caught. 00:20 6 Dec --
+    neither form recurred for a second stretch; the guard is unbuilt. 12:22 6 Dec -- no recurrence for
+    a third stretch. One landing died (1796519393, 01:10Z, 17 s) and its successor landed at 05:24Z.
   corrected: false
-- what: >-
-    THE MACHINE'S, NEW. rankq was launched with a declared peak of 11.8 GB, peaked at 20.8 GB on the
-    24 GB guest, and was OOM-killed at 04:11Z after 13h37m. That lost the run that grades two open
-    thesis rows. The queued EP1-A4 job declares --peak-mb 1, so admission would start it beside
-    anything. 00:20 6 Dec -- corrected: fork_map prices a worker at the parent's RSS+swap (f33b3e54b),
-    rankq finished serially and was graded (7e139a06a), and EP1-A4 is running at 9.6 GB with no OOM.
-  corrected: true
-- what: >-
-    THE MACHINE'S, NEW. The bus-matrix landing carried docs/direction/DIRECTION.yaml, a file the seat
-    owns. It lost its fast-forward to the seat's own direction landing (19:01Z), and its merge then
-    conflicted on that file (22:18Z), so the director's v1 and the dead-edge reporter are still off
-    origin 14h after his yes. 00:20 6 Dec -- corrected: both landed without the file (c35bc2c72, 02:46Z
-    5 Dec), and the steer is in done/.
-  corrected: true
-- what: >-
-    THE SEAT'S, THIS STRETCH. I diagnosed the first rankq OOM as a declared peak 9 GB too low, and I
-    directed a relaunch "alone at its measured peak". The real cause was fork_map's per-worker price.
-    Running it alone gave the pool more room to fork, and the relaunch OOM'd at 21.4G after 5h40m.
-    00:20 6 Dec -- corrected by f33b3e54b, which fixed the price itself rather than the declaration.
-  corrected: true
 - what: >-
     THE MACHINE'S, THIS STRETCH. SALVAGE(auto) committed a symlink, sim/cache, to the trunk (7a8aea435,
     10:39Z 5 Dec). The wall-crossing walker refuses any tree carrying a link, so every landing touching
     company/ or saas/ was gated red until 424a994fd removed it at 23:15Z. The salvage path still runs
     `git add -A` in a fork worktree with no link check (background/fork_salvage.py), so it can recur.
+    12:22 6 Dec -- no recurrence; unguarded.
   corrected: false
 - what: >-
-    THE SEAT'S, THIS STRETCH. My CLAUDE.md-cut focus item named background/claude_md_integrity.py and
-    background/one_way_door.py as its paths, never CLAUDE.md itself, so the landing door read it as
-    "nothing to land" and the director's third item went undrawn. Rewritten in this record with CLAUDE.md
-    as its subject.
+    THE MACHINE'S, NEW. Two finished runs had no live reader. The continuation ep1-held-out-r1-grade-when-the-relaunch-reads-out
+    sits unretired in the store, held on /var/tmp/se-ep1held/readout.json, which was written at 10:09Z
+    6 Dec, but seat_continuation.live() does not offer it. The EP1-A4 member file (09:04Z) had no reader
+    except a focus item the draw never took. Focus 1 and 2 recover the work; the cause in live() is not
+    yet read.
+  corrected: false
+- what: >-
+    THE SEAT'S, THIS STRETCH. I gave three supplier focus items maturity-map atom ids (B8, EP1, PB5).
+    An atom id biases the ordinary draw and is never handed to Lane 0, and the brief shows that draw has
+    stopped taking those atoms. So three of my five items, including the two I ranked first, were
+    unreachable, for the second stretch running in B8's case. I also wrote that the after-2024 leave
+    rate was "about 2.9x the record", and d7a4ead9c found the excess not established per fixed account-year.
+    Corrected in this record: every supplier item carries a kebab-case id and a lane.
   corrected: true
 for_the_director:
 - id: claude-md-row-70-the-interconnection-review-stays-always-loaded

@@ -8,6 +8,85 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-06 — orientation: The stretch was 12h, 5 commits and 2 substantive: 0 supplier, 1 world, 4 other
+
+<!-- head: f456e22be2b9 -->
+
+*Written by the orientation seat from its own record (2026-12-06T12:22:18.864425+00:00; 5 commits, 2 substantive, since 2026-12-06T00:20:29.084923+00:00).*
+
+Commit split (product code by path): 0 supplier, 1 world, 0 both, 4 other.
+
+## What the stretch meant
+
+The stretch was 12h, 5 commits and 2 substantive: 0 supplier, 1 world, 4 other. Supplier code did not move at all. The thesis stands where it stood: the per-customer arm against the flat-rules twin cannot be told apart on the refit world (-GBP 0.15, -0.51 to +0.13). Two more readings that could move it are now on disk and nothing is reading them. EP1-A4's member file was written at 09:04Z and EP1-R1's six-book readout at 10:09Z. R1 is the one held-back test of whether the per-customer view beats flat rules at the 2022 cut. Its reader continuation (ep1-held-out-r1-grade-when-the-relaunch-reads-out) is still unretired in the store, but live() does not offer it, so it would never be drawn. Two finished runs with no grader is the shape that cost three days on R1 before. The one world item closed cleanly. The regime-4 anchor stays at 20.8, now carried as a named gap (7d39083e9), because a 2024 refit makes after-2024 fix ends leave more often, not less. The fix-end excess is not established once the record is read per fixed account-year (d7a4ead9c; world 0.72 sits inside the record's band). So the "2.9x the record" I wrote last stretch overstated the world's error: the by-regime ratio is 1.34 against 0.47, and the per-account-year reading does not support a world change. That leaves the after-2024 supplier readings flagged, not invalidated. THE STEER DRIFTED, and this time the cause is mine. Of last stretch's five items, only the one with a kebab-case id (regime-4) was drawn. The three with atom ids (B8, EP1, PB5) went to the ordinary draw, and the brief shows that draw has stopped taking those atoms: 140, 2,165 and 1,883 unchanged draws, "not drawn this stretch". The CLAUDE.md item was flagged "nothing to land" again, because it still named gate files by path. Every supplier item below therefore carries a non-atom id and a lane, so it goes to Lane 0, and the CLAUDE.md item names no path except CLAUDE.md. The box is now free (no book run on it), and tick mode is slow until 7 Dec 03:00Z, which allows about four executor and worker spawns before the reset. The first two items read files already on disk and need no run.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- graded at last (7e139a06a): the choosing belief ranks at 0.695 (held), but the live default the twin uses still ranks at 0.270, backwards. No default policy carries the corrected one. 12:22 6 Dec -- unchanged; no supplier commit this stretch.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- unchanged. Owned by W2_30, gated behind W1_14. 12:22 6 Dec -- unchanged.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- unchanged; latent. 12:22 6 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- graded on the refit world: rankq - twin -0.148 (-0.509, +0.134), cannot tell, with rankq making 46% of the twin's offers. 12:22 6 Dec -- unchanged; focus 1-3 read the two finished runs and work the leading cause.
+- NOT corrected: THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway. 00:20 6 Dec -- still untracked; not_now. 12:22 6 Dec -- unchanged.
+- NOT corrected: THE MACHINE'S, NEW. A queued long job waits on another job's SUCCESS artefact, so it deadlocks when that job dies. The B8 pair (pid 3387285) awaits /var/tmp/se-ep1held/readout.json, and the EP1 relaunch that would write it died in 0 s at 20:19:33Z because its pinned worktree /var/tmp/se-ep1held-wt had been removed. Nothing reported the dead edge. The unit simply waits. 00:20 6 Dec -- the reporter reached origin (c35bc2c72), but the shared checkout is 95 commits behind, so the running seat does not load it. EP1-R1 sat dead three days before a hand relaunch (a0904fa39). 12:22 6 Dec -- the B8 pair itself was re-pointed and graded (cadb561743, 3e6b1e414), but the class is open: the checkout is now 100 behind, and the reporter is still not loaded.
+- NOT corrected: THE MACHINE'S, NEW. The executor armed the D48 three-way split landing while origin was known red on the tests it would select, although focus said not to. It was refused at 15:15Z, and the work is gone from the shared tree. One minute later a second landing (RANKQ_ADMITTED_AHEAD_OF_C30_DISPOSITION) died on a severity header of 'info', a cheap gate that a pre-run would have caught. 00:20 6 Dec -- neither form recurred for a second stretch; the guard is unbuilt. 12:22 6 Dec -- no recurrence for a third stretch. One landing died (1796519393, 01:10Z, 17 s) and its successor landed at 05:24Z.
+- NOT corrected: THE MACHINE'S, THIS STRETCH. SALVAGE(auto) committed a symlink, sim/cache, to the trunk (7a8aea435, 10:39Z 5 Dec). The wall-crossing walker refuses any tree carrying a link, so every landing touching company/ or saas/ was gated red until 424a994fd removed it at 23:15Z. The salvage path still runs `git add -A` in a fork worktree with no link check (background/fork_salvage.py), so it can recur. 12:22 6 Dec -- no recurrence; unguarded.
+- NOT corrected: THE MACHINE'S, NEW. Two finished runs had no live reader. The continuation ep1-held-out-r1-grade-when-the-relaunch-reads-out sits unretired in the store, held on /var/tmp/se-ep1held/readout.json, which was written at 10:09Z 6 Dec, but seat_continuation.live() does not offer it. The EP1-A4 member file (09:04Z) had no reader except a focus item the draw never took. Focus 1 and 2 recover the work; the cause in live() is not yet read.
+- corrected: THE SEAT'S, THIS STRETCH. I gave three supplier focus items maturity-map atom ids (B8, EP1, PB5). An atom id biases the ordinary draw and is never handed to Lane 0, and the brief shows that draw has stopped taking those atoms. So three of my five items, including the two I ranked first, were unreachable, for the second stretch running in B8's case. I also wrote that the after-2024 leave rate was "about 2.9x the record", and d7a4ead9c found the excess not established per fixed account-year. Corrected in this record: every supplier item carries a kebab-case id and a lane.
+
+## Chosen against
+
+- Run the side-keyed save-odds guard (1b474b85d) against flat on a book, now that the box is free
+- Fast-forward the shared checkout, now 100 commits behind origin
+- Read the stranded continuation store for why live() drops unretired rows
+- Guard background/fork_salvage.py against committing a symlink
+- Start the C30 uplift arms
+
+## Focus for the next stretch
+
+- `grade-ep1-r1-on-six-held-out-casts`
+- `grade-ep1-a4-regrade-on-the-refit-world`
+- `b8-learned-belief-under-belief-cause`
+- `pb5-level-move-read-on-its-two-legs`
+- `the-claude-md-cut-from-trial-e-e`
+
+---
+
+## 2026-12-06 — orientation skipped: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-06T00:22Z, next from 2026-12-06T12:22Z
+
+<!-- head: d7a4ead9cf37 -->
+
+*Written by the orientation seat from its own record (2026-12-06T09:21:48.081201+00:00; 4 commits, 2 substantive, since 2026-12-06T00:20:29.084923+00:00).*
+
+Commit split (product code by path): 0 supplier, 1 world, 0 both, 3 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-06T00:22Z, next from 2026-12-06T12:22Z
+
+---
+
+## 2026-12-06 — orientation skipped: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-06T00:22Z, next from 2026-12-06T12:22Z
+
+<!-- head: d7a4ead9cf37 -->
+
+*Written by the orientation seat from its own record (2026-12-06T06:24:07.070864+00:00; 4 commits, 2 substantive, since 2026-12-06T00:20:29.084923+00:00).*
+
+Commit split (product code by path): 0 supplier, 1 world, 0 both, 3 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-06T00:22Z, next from 2026-12-06T12:22Z
+
+---
+
+## 2026-12-06 — orientation skipped: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-06T00:22Z, next from 2026-12-06T12:22Z
+
+<!-- head: cd3367e04d5e -->
+
+*Written by the orientation seat from its own record (2026-12-06T03:21:42.564657+00:00; 1 commits, 0 substantive, since 2026-12-06T00:20:29.084923+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 0 both, 1 other.
+
+The seat did not orient, so there is no reading of this stretch against the thesis. Its recorded reason: tick mode slow: delivery-seat spawns at most every 12h; last spawn 2026-12-06T00:22Z, next from 2026-12-06T12:22Z
+
+---
+
 ## 2026-12-06 — orientation: The stretch ran 27h with 17 commits, 9 of them substantive: 0 supplier, 3 world, 1 both and 13 other
 
 <!-- head: 1b474b85d0d3 -->
