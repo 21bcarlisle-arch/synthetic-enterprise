@@ -95,3 +95,19 @@ puts it at 9.4–14.4% tenure-composed), or an anchor that scales both routes. E
 needs a knowledge page before any build, because the record cannot separate the routes on its own (`phi` is a named
 GAP in `docs/reports/published_route_split.json`). Until then, every after-2024 retention reading on these worlds
 overstates what an offer saves. That runs in the company's favour, and it is stated rather than corrected.
+
+## Correction, 6 Dec 2026, beside "off by a factor of about 2.9" and "the record says 0.47×"
+
+The record's 0.47 is whole-market switching per **account-year**. The world's 1.34–1.35 is P(leave) per **un-offered
+fix-end decision**. These are different quantities, and the steady-share reading that joins them fails on a published
+input: the default-tariff share went from 0.51–0.53 in 2019 to 0.80–0.86 in 2024.
+
+Solved per **fixed account-year** on the record's own identity, the after-2024 ÷ 2019 band is:
+- **0.60–1.43** if SVT churn fell with the market;
+- **0.01–1.39** on the trial and CIM readings;
+- **0.01–0.27** only if SVT churn held constant through the crisis, which is the least supported of the three.
+
+The world reads **0.72** at a full refit. So "every retention offer after 2024 looks worth more than it is" is **not
+established**, and neither handed-on candidate (a higher SVT floor, an anchor on both routes) is supported. What decides
+it is the 2022–25 default-household departure rate, and CIM waves 3–6 crossed by tariff can read that. K8 page §8:
+`docs/market_research/what_happens_at_the_end_of_a_fix_and_whether_the_world_does_it_2026-11-25.md`.

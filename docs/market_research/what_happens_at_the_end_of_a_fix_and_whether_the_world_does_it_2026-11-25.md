@@ -203,6 +203,8 @@ on the second decimal. The world holds no 2022–23 roll at all: those fix ends 
   chosen-switching ratio for regime 3 is at or below the table's figure, so the world's error there is at least as large
   as shown. The GAP stays open. It is narrowed, not closed.
 
+*Correction, 6 Dec, beside the claim (§8): the 0.47 below is a whole-book ratio per account-year. It was applied to a per-fix-end-decision quantity, and its steady-share assumption is contradicted by the published default-tariff share (0.51–0.53 in 2019 against 0.80–0.86 in 2024). On the record's own identity, regime 4's fixed-route ratio is not established. It lies in 0.60–1.43 if SVT churn fell with the market, and in 0.01–1.39 on the trial and CIM readings. The world reads 0.72 per fixed account-year at a full refit. "Wrong by more than a factor of two" is withdrawn as unestablished.*
+
 **Regime 4 is the larger defect, and nobody had asked about it.** On the record, after 2024 the market switched at
 under half the cap era's rate. In the world, households leave 14–24% *more* often at a fix end than in the cap era.
 §6 already traced this to the level anchor (20.8, fitted on 4 decisions and borrowed by 2025). Read by regime, it is
@@ -241,3 +243,97 @@ against the company (R13): fewer households reach a roll, so an offer reaches fe
 **Correction beside the order above:** the regime-4 anchor refit did **not** ride the fix-0 capture. In that world, 2024 and 2025
 are still 20.817509, and after 2024 the world's un-offered fix ends leave at 1.34–1.35× the cap era's rate, against the record's 0.47×.
 That is GAP-owed in `docs/staging/SEAT_FINDING_THE_REGIME_4_ANCHOR_WAS_NEVER_REFIT_AND_THE_WORLD_STILL_LEAVES_TOO_OFTEN_AFTER_2024_2026-12-05.md`.
+
+## 8. Where the after-2024 level belongs, the SVT route or the fix end (6 Dec; no run launched)
+
+*K8 page for item `svt-route-carries-the-after-2024-level-not-the-fix-end`, written before any world change. It
+follows the Result of 6 Dec in
+`docs/staging/SEAT_FINDING_THE_REGIME_4_ANCHOR_WAS_NEVER_REFIT_AND_THE_WORLD_STILL_LEAVES_TOO_OFTEN_AFTER_2024_2026-12-05.md`.
+Pre-registered:
+`docs/staging/records/SEAT_PREREGISTRATION_THE_AFTER_2024_FIXED_ROUTE_PER_ACCOUNT_YEAR_AGAINST_THE_RECORDS_IDENTITY_2026-12-06.md`.
+Decided on the record and blind to company results.*
+
+**The quantity, said before it is divided.** §7 compared two different things.
+- The **record's** 0.47 is whole-market electricity transfers per account-year, 2024–25 over the cap era.
+- The **world's** 1.22–1.35 is P(leave) per *un-offered fix-end decision*.
+
+The record's identity is `R = s·H_svt + (1−s)·H_fixed`, per account-year. `s` is the published default-tariff share,
+and `H_fixed` is departures per *fixed* account-year. P(leave | fix end) is `H_fixed` divided by fix ends per fixed
+account-year. Nothing publishes that conversion, and in the world it moves between eras: 0.229 in 2019, a mean of 0.295
+over 2019–21, and 0.202 in 2024.
+
+**What the rules require.** Nothing at this level of detail. The end-of-term notice rules are covered in §2 and in
+`switching_gradient_by_tariff_and_payment_what_the_record_can_grade.md` §5.
+
+**What the published record says.**
+
+| Input | 2019 | 2024 | Source |
+|---|---|---|---|
+| R, switching per account-year | 20.82% | 9.03% | DESNZ QEP 2.7.1 (`published_route_split.json`) |
+| s, default-tariff share | 0.51–0.53 | **0.80–0.86** | `tools/published_tariff_mix` |
+| H_svt, structural band (M) | 0.094–0.144 | same, if held constant | `svt_rates_active_passive_2016_2025.md` s.4, tenure-composed |
+| H_svt, direct readings | 0.085–0.17 (CMOL 2017, CMOC 2018 control arms) | ≈0.049 a year (CIM w6 C4, variable tariff, 2.5% in six months, self-report) | `switching_gradient_…` s.6.1 and s.1 |
+
+**The steady-share reading in §7 fails on a published input.** `s` rose from about 0.52 to about 0.83. Even if both
+routes' hazards fell by the same factor, the whole-book ratio would not equal the fix-end ratio.
+
+Solving the identity for `H_fixed` gives the band each reading of `H_svt` admits. The computation reads published inputs
+only and uses no world code. It runs as a 30-line read of `published_route_split.json`; the script is kept in the
+pre-registration's Result.
+
+| Reading of H_svt | H_fixed 2019 | H_fixed 2024 | **2024 ÷ 2019** |
+|---|---|---|---|
+| (a) structural band, held constant | 0.275–0.337 | 0.004–0.075 | **0.01–0.27** |
+| (b) structural band × the market (×0.434) | 0.275–0.337 | 0.201–0.394 | **0.60–1.43** |
+| (c) trial arms 2017–18; CIM w6 widened ×1–2.4 for the survey-to-trial gap | 0.248–0.347 | 0.005–0.344 | **0.01–1.39** |
+| record alone (admissible H_svt) | 0.002–0.362 | 0.005–0.49 | unbounded |
+
+The ×2.4 in (c) is the ratio of the CMA 2015 survey (SVT, 7.0% a year) to the 2017–18 trial arms (8.5–17%). It is a
+stated belief, not a measurement, and the same instrument gap is assumed to hold in 2025.
+
+**What the world does** (anchor10 capture, world `3f5d1f61f355e9a3`, the fitter's own `_sum_probability`, at a full
+refit of every year to the record):
+
+| | 2019 | cap era 2019–21 | 2024 |
+|---|---|---|---|
+| s (SVT account-day share) | 0.645 | | 0.737 |
+| H_svt | 0.211 | | 0.070 |
+| H_fixed | 0.203 | 0.203 | 0.147 |
+| **H_fixed ratio to 2024** | 0.72 | 0.72 | 1 |
+
+At the landed anchors the same ratio is 1.05 against 2019 alone, and 0.75 against 2019–21.
+
+**Verdict.**
+1. **The world's fixed route after 2024 is inside the record on readings (b) and (c), and outside only on (a).** Reading
+   (a) holds the default-household churn constant through the crisis. CIM w6's 2025 reading, about 4.9% a year, sits
+   below that band's floor at face value, so (a) is the least supported of the three.
+2. **The "factor of 2.9" in the finding is not established.** It divided a per-decision rate by a per-account-year
+   ratio, and the per-decision rate exceeds the per-account one because the world's fix ends per fixed account-year
+   fall after 2024.
+3. **Neither candidate change is supported.** *Raise the SVT floor:* the world's 2024 `H_svt` of 0.070 is inside
+   reading (c) and above (b), and only reading (a) asks for more. *An anchor that reaches both routes:* that solves
+   one equation for each year with one lever, and it collapses the cap era's fix-end leaving. In 2019 the whole book
+   at anchor 1.0 reads 14.13%, so the shared anchor is about 20.82 / 14.13 ≈ 1.5 against today's 8–23. The renewal route
+   would then give about 1.5 × 0.53pp over a 0.355 fixed share, so `H_fixed` ≈ 0.02. That is far below every
+   reading's 0.25–0.35, which trades one break for a larger one. This is arithmetic on the attribution file's own
+   figures (`departure_level_route_attribution.json`), linear in the anchor, and was not re-driven.
+4. **What the record does contradict is the world's composition, in both eras.** The world's s is 0.645 against the
+   published 0.51–0.53 in 2019, and 0.737 against 0.80–0.86 in 2024. That is already measured in
+   `docs/reports/svt_composition_vs_published.json` and is a separate question from the fix-end level.
+
+**What is unknown (GAP).**
+- **The default-household external departure rate, 2022–2025, measured directly.** It is the input that decides
+  between (a), (b) and (c). Ofgem's CIM data tables cross C4 (switched supplier, past six months) with A13 (tariff
+  type), and only wave 6 has been read. Waves 3–6 by tariff would give the trend through and after the crisis on one
+  instrument. That is the next knowledge step, and it needs only the published XLSX that
+  `gb_domestic_switcher_split_cim_2022_2025.md` s.6 names.
+- φ, as before (`published_route_split.json`).
+- Fix ends per fixed account-year in the record (term-length mix by era).
+
+**Which choices the design makes, and why.** **No world change.** The anchor table, the SVT drift and the digest stay
+as they are. The regime-4 fix-end reading is carried as *not established* rather than *wrong*. That reverses part of
+§7's verdict, and it reverses it against the company's interest only in the sense that §7's error claim no longer
+discounts after-2024 offer value: no world number moves, so no company figure moves. The by-regime check should be
+graded per fixed account-year against the band for the reading that applies, not per decision against 0.47. If the
+CIM waves 3–6 by tariff put 2024's `H_svt` inside reading (a), this section's verdict reverses, and the SVT drift's
+market scaling (`departure_risks.svt_inertia_hazard`, `× market_switching_multiplier / base`) is the term to change.
