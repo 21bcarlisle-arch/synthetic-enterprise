@@ -284,6 +284,16 @@ written only when all four configurations are on disk. It is queued behind the P
 the serial rankq rerun's measured 8 h 58 min and 10.1 GB peak. The grade is the seat continuation
 `renewal-belief-p1-book-pair-grade`, keyed to this artefact.
 
+**Relaunched, 7 Dec 2026 ~23:40 UTC, with nothing changed.** The 12:43 launch never ran a configuration. It
+exited 3 at `run.sh`'s own pin check ("worktree HEAD is not fefd760fc7") because the worktree had moved off its
+pin before the job reached it. Its log is kept at `/var/tmp/p1book-out.died-20261207T1243/`. The relaunch
+recreates `/var/tmp/p1book-wt` detached at `fefd760fc758a082cdd50a1092e67373257c6c7c`, git-locks it
+(reason `renewal-belief-p1-book-pair`) before launch, and re-asserts HEAD in the launch line ahead of `run.sh`.
+A dry import on that tree read book seed 61118 with 850 accounts, and the code diff hashes to the empty-diff
+pin (`e3b0c442…`). Driver, grader, configurations, seeds and predictions are unchanged. The P2 pair has
+cleared, so the job now queues for memory behind the d48 same-period pair (12.5 GB), in
+`longjob-renewal-belief-p1-book-pair-queued`.
+
 ## 4b. Why P1 does not reach 2024–25: the leading cause (7 Dec 2026, before any build)
 
 *Delivery seat, claim `renewal-belief-2024-25-under-belief-cause`. Read only. Nothing was run except two
