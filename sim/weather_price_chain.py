@@ -523,10 +523,10 @@ def forward_year_levels(year: int, net_flow_case: str,
     THE WIND FLEET MUST COME FROM THE SAME PATH. FES turns GB into a net exporter by 2030 because its
     renewable fleet outgrows demand. If the chain gets FES's export with the fleet that
     sim/renewable_capacity_trend holds flat past 2025, demand rises and no wind is added to meet
-    it, so price rises through a definition mismatch alone. On a cold, windy day at gas £35/MWh and
-    carbon £70/t, 2030 prices £95-104 across the cases, against £86.6 for the same day in 2025. A
-    forward price is honest only when the wind fleet is taken from renewable_fleet_band on the case
-    the net flow comes from, and that fleet draw is not built.
+    it, so price rises through a definition mismatch alone. So callers take `forward_year_inputs`,
+    which reads the fleet (`forward_wind_fleet_mw`) from the same case, and the SAP form refuses a
+    forward year with no fleet. On a cold, windy day (2 °C, 8 m/s, gas £35/MWh, carbon £70/t) 2030
+    prices £99-109 on the flat fleet and £46-69 on each case's own (2025 on the record: £90.8).
 
     Refuses a record year, because the record has its own levels. Refuses a year past 2035 because
     s.5a read no later column, and refuses an unknown case."""
@@ -552,6 +552,64 @@ def forward_year_levels(year: int, net_flow_case: str,
     dy = demand_year_term_mw(params)
     demand_term = float(np.mean([dy[k] for k in _ND_HELD_YEARS]))
     return net_export_mw, demand_term
+
+
+# renewable_fleet_band, read per case: NESO ES1 transmission-connected wind (offshore + onshore),
+# Capacity MW, the same tables and cases as the net flow above (electricity page s.6b). AGWS, which
+# the fleet scalar is matched to, is the transmission fleet. 2024 is history shared by all five FES
+# pathways; the 2026 Outlook leaves it blank, so it takes FES's (its 2025 agrees within 0.04%).
+FORWARD_TRANSMISSION_WIND_MW: Dict[str, Dict[int, float]] = {
+    "falling_behind":         {2024: 23321.5, 2025: 24480.5, 2026: 24480.5, 2028: 36031.88,
+                               2030: 49923.54, 2032: 69504.64, 2035: 79176.94},
+    "electric_engagement":    {2024: 23321.5, 2025: 24480.5, 2026: 31946.52, 2028: 43065.47,
+                               2030: 66577.27, 2032: 79776.97, 2035: 92382.97},
+    "holistic_transition":    {2024: 23321.5, 2025: 24966.93, 2026: 32365.13, 2028: 40274.97,
+                               2030: 66236.77, 2032: 87888.97, 2035: 111231.87},
+    "hydrogen_evolution":     {2024: 23321.5, 2025: 24480.5, 2026: 31359.83, 2028: 40206.64,
+                               2030: 60856.84, 2032: 82658.44, 2035: 102859.74},
+    "ten_year_forecast_2025": {2024: 23321.5, 2025: 24480.5, 2026: 30349.33, 2028: 40456.04,
+                               2030: 60748.94, 2032: 82500.74, 2035: 88629.04},
+    "ten_year_outlook_2026":  {2024: 23321.5, 2025: 24490.3, 2026: 26444.79, 2028: 35744.62,
+                               2030: 47860.47, 2032: 61442.24, 2035: 81947.74},
+}
+# The last magnitude-bearing record year: 2025 holds 158 days in 6 months and clamps to it.
+_FLEET_BASE_YEAR = 2024
+
+
+def forward_wind_fleet_mw(year: int, net_flow_case: str) -> float:
+    """A forward year's effective wind fleet: the record's 2024 effective scalar times the case's
+    FES transmission wind capacity over its own 2024. A ratio, not FES's MW, because the scalar is
+    mean-matched to AGWS output and is not installed capacity (s.6b: AGWS 2024 is 53.6 TWh against FES
+    transmission's 73.6, a GAP), so only FES's growth is taken. Same refusals as
+    `forward_year_levels`, so the two cannot cover different years."""
+    from sim.renewable_capacity_trend import capacity_wind
+
+    y = int(year)
+    if y <= 2025:
+        raise YearLevelRequiredError(
+            f"year {y} is a record year; its fleet is the record's (capacity_wind({y}))")
+    if net_flow_case not in FORWARD_TRANSMISSION_WIND_MW:
+        raise YearLevelRequiredError(
+            f"unknown fleet case {net_flow_case!r}; the band's cases are "
+            f"{sorted(FORWARD_TRANSMISSION_WIND_MW)}")
+    cols = FORWARD_TRANSMISSION_WIND_MW[net_flow_case]
+    if y > max(cols):
+        raise YearLevelRequiredError(
+            f"year {y} is past the last ES1 column read ({max(cols)}): electricity page s.6b")
+    ks = sorted(cols)
+    ratio = float(np.interp(y, ks, [cols[k] for k in ks])) / cols[_FLEET_BASE_YEAR]
+    return capacity_wind(_FLEET_BASE_YEAR) * ratio
+
+
+def forward_year_inputs(year: int, net_flow_case: str,
+                        params: "ChainParams | None" = None) -> Dict[str, float]:
+    """Everything a forward `derive_price` call needs that the record would supply, from ONE case:
+    `derive_price(..., carbon_price_gbp_per_tonne=c, **forward_year_inputs(2030, case))`. The
+    band's must_share is the reason this exists: FES's export is the result of FES's fleet, so a
+    net flow from one case beside a fleet from another (or the flat one) prices a mismatch."""
+    ne, dy = forward_year_levels(year, net_flow_case, params)
+    return {"year": int(year), "net_export_mw": ne, "demand_year_term_mw_": dy,
+            "wind_fleet_mw": forward_wind_fleet_mw(year, net_flow_case)}
 
 
 class YearLevelRequiredError(ValueError):
@@ -737,6 +795,11 @@ def _derive_price_sap(temp_c, wind_speed_ms, gas_price, p: ChainParams, year,
                       carbon, wind_fleet_mw, net_export_mw, dy_mw):
     leg = _fit_price_leg_sap()
     ne, dy = _sap_year_levels(year, net_export_mw, dy_mw, p)
+    if wind_fleet_mw is None and (year is None or str(int(year)) not in leg.net_export_mw_by_year):
+        raise YearLevelRequiredError(
+            f"year={year} is not a record year and no wind_fleet_mw was passed, so the fleet would be "
+            "the record's held flat while the net flow is FES's, whose export comes from FES's fleet "
+            "(renewable_fleet_band must_share). Pass forward_year_inputs(year, case)")
     demand = np.atleast_1d(demand_from_weather(temp_c, p))
     n = len(demand)
     fleet = (np.broadcast_to(np.asarray(wind_fleet_mw, float), (n,)) if wind_fleet_mw is not None

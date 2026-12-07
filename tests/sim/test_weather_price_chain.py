@@ -320,8 +320,11 @@ def test_the_sap_form_refuses_a_forward_year_without_its_levels(params, monkeypa
         wpc.derive_price(**draw, year=2031)
     with pytest.raises(wpc.YearLevelRequiredError):
         wpc.derive_price(**draw)
-    tight = wpc.derive_price(**draw, year=2031, net_export_mw=0.0, demand_year_term_mw_=3000.0)
-    loose = wpc.derive_price(**draw, year=2031, net_export_mw=0.0, demand_year_term_mw_=-3000.0)
+    with pytest.raises(wpc.YearLevelRequiredError, match="must_share"):
+        wpc.derive_price(**draw, year=2031, net_export_mw=0.0, demand_year_term_mw_=3000.0)
+    fleet = dict(year=2031, net_export_mw=0.0, wind_fleet_mw=20_000.0)
+    tight = wpc.derive_price(**draw, **fleet, demand_year_term_mw_=3000.0)
+    loose = wpc.derive_price(**draw, **fleet, demand_year_term_mw_=-3000.0)
     assert tight > loose
 
 
@@ -341,7 +344,8 @@ def test_a_forward_year_takes_its_levels_from_the_curriculums_bands(params, monk
     for case in cases:
         ne, dy = wpc.forward_year_levels(2029, case, params)
         assert np.isfinite(wpc.derive_price(**draw, year=2029, net_export_mw=ne,
-                                            demand_year_term_mw_=dy))
+                                            demand_year_term_mw_=dy,
+                                            wind_fleet_mw=wpc.forward_wind_fleet_mw(2029, case)))
     for year, case in ((2025, "falling_behind"), (2036, "falling_behind"), (2030, "nope")):
         with pytest.raises(wpc.YearLevelRequiredError):
             wpc.forward_year_levels(year, case, params)
@@ -371,6 +375,55 @@ def test_a_forward_year_takes_its_levels_from_the_curriculums_bands(params, monk
     rec = wpc.demand_year_term_mw(params)
     assert wpc.forward_year_levels(2031, "falling_behind", params)[1] == pytest.approx(
         np.mean([rec["2023"], rec["2024"], rec["2025"]]))
+
+
+def test_a_forward_years_fleet_and_net_flow_come_from_one_case(params, monkeypatch):
+    """renewable_fleet_band's must_share: FES's export is the result of FES's fleet. One control over
+    the partition first (every case prices, each refusal fires), then the property: the inputs
+    carry the named case's fleet AND net flow, the cases' fleets differ (so a fixed-case read
+    cannot pass), the fleet is the record's 2024 scalar times the case's own growth, and the table
+    is the electricity page's s.6b table."""
+    import re
+    from pathlib import Path
+
+    import sim.gas_prices_history as g
+    from sim.renewable_capacity_trend import capacity_wind
+    monkeypatch.setattr(g, "WORLD_GAS_RECORD_IS_SPLICED_SAP", True)
+    draw = dict(temp_c=3.0, wind_speed_ms=8.0, cloud_pct=70.0, day_of_year=20, gas_price=30.0,
+                params=params, carbon_price_gbp_per_tonne=_CARBON)
+    cases = wpc.FORWARD_TRANSMISSION_WIND_MW
+    assert set(cases) == set(wpc.FORWARD_NET_FLOW_TWH_IMPORT)
+    for year, case in ((2025, "falling_behind"), (2036, "falling_behind"), (2030, "nope")):
+        with pytest.raises(wpc.YearLevelRequiredError):
+            wpc.forward_wind_fleet_mw(year, case)
+    base = capacity_wind(2024)
+    fleets = {}
+    for case, cols in cases.items():
+        inp = wpc.forward_year_inputs(2030, case, params)
+        assert np.isfinite(wpc.derive_price(**draw, **inp))
+        assert inp["net_export_mw"] == wpc.forward_year_levels(2030, case, params)[0]
+        assert inp["wind_fleet_mw"] == pytest.approx(base * cols[2030] / cols[2024])
+        fleets[case] = inp["wind_fleet_mw"]
+    assert len({round(f) for f in fleets.values()}) == len(cases)
+    assert min(fleets.values()) > base  # every case grows its fleet; the flat one is the mismatch
+    # More wind on the same day, same levels, prices lower: the fleet reaches price.
+    inp = wpc.forward_year_inputs(2030, "electric_engagement", params)
+    flat = dict(inp, wind_fleet_mw=base)
+    assert wpc.derive_price(**draw, **inp) < wpc.derive_price(**draw, **flat)
+    page = (Path(__file__).resolve().parents[2]
+            / "docs/market_research/how_the_gb_electricity_price_forms_2026-11-24.md").read_text()
+    names = {"Falling Behind": "falling_behind", "Electric Engagement": "electric_engagement",
+             "Holistic Transition": "holistic_transition", "Hydrogen Evolution": "hydrogen_evolution",
+             "Ten Year Forecast \\(FES 2025\\)": "ten_year_forecast_2025",
+             "Ten Year Outlook \\(2026\\)": "ten_year_outlook_2026"}
+    sec = page[page.index("## 6b."):page.index("## 7.")]
+    for name, case in names.items():
+        m = re.search(r"\| " + name + r" \|(.*)\|\n", sec)
+        assert m, name
+        cells = [c.strip().replace(",", "") for c in m.group(1).split("|")]
+        for y, c in zip((2024, 2025, 2026, 2028, 2030, 2032, 2035), cells):
+            if c != "(blank)":
+                assert abs(cases[case][y] - int(c)) <= 0.5, (case, y)
 
 
 def test_the_sap_leg_is_never_fitted_on_the_proxy(monkeypatch):

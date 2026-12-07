@@ -738,6 +738,58 @@ put the chain's over-coupling to wind in this link.*
   coordinates) has not been brought into the world. Without it, the curve has to be fitted, not
   built.
 
+## 6b. A forward wind fleet: what FES publishes per case, and how the chain's fleet reads it
+
+*Added 7 Dec by the worker, before building the forward fleet (the steer's item 4), as K8 requires. The
+band is `renewable_fleet_band` in `docs/design/curriculum/forward_years.json`. Its anchor gives the total
+across the cases (49 GW to 113-124 GW of wind plus solar by 2030). It does not give a path for each case.*
+
+- **What FES publishes.** The same ES1 tables §5a reads (`fes2025_es1_v006.csv`, sha256 `7b795744…`;
+  `10yo2026_es1_v001.csv`, sha256 `a88fd382…`; NESO Data Portal, both re-fetched 7 Dec) give Capacity (MW)
+  and Generation (TWh) for each technology, by connection (Transmission, Distributed, Distributed-Micro),
+  pathway and year. Transmission-connected wind (offshore plus onshore), in MW:
+
+  | Case | 2024 | 2025 | 2026 | 2028 | 2030 | 2032 | 2035 |
+  |---|---|---|---|---|---|---|---|
+  | Falling Behind | 23,322 | 24,481 | 24,481 | 36,032 | 49,924 | 69,505 | 79,177 |
+  | Electric Engagement | 23,322 | 24,481 | 31,947 | 43,065 | 66,577 | 79,777 | 92,383 |
+  | Holistic Transition | 23,322 | 24,967 | 32,365 | 40,275 | 66,237 | 87,889 | 111,232 |
+  | Hydrogen Evolution | 23,322 | 24,481 | 31,360 | 40,207 | 60,857 | 82,658 | 102,860 |
+  | Ten Year Forecast (FES 2025) | 23,322 | 24,481 | 30,349 | 40,456 | 60,749 | 82,501 | 88,629 |
+  | Ten Year Outlook (2026) | (blank) | 24,490 | 26,445 | 35,745 | 47,860 | 61,442 | 81,948 |
+
+  The 2024 column is the same in all five FES pathways (14,771.5 MW offshore plus 8,550 MW onshore). Unlike
+  the net-flow 2024 column (§5a, GAP 11a), it is history the pathways share. The 2026 Outlook leaves 2024
+  blank. Its 2025 (24,490) matches FES 2025's (24,481) within 0.04%.
+- **Which connection the chain's fleet is.** AGWS is BM-unit wind (§6a), so it is the transmission fleet.
+  Embedded wind is outside it, and so is the distributed column. ND is held flat (§8a) on the premise that
+  embedded growth nets off demand growth, so the distributed column belongs to the demand side, not to this
+  fleet.
+- **Why the chain takes a ratio, not FES's MW.** The chain's wind fleet is an *effective* scalar on its
+  aggregate curve, mean-matched to AGWS output. It is not installed capacity. On the record it is
+  12,043 MW in 2024, the last full year (`sim/renewable_capacity_trend`; 2025 has 158 days in 6 months, so it is
+  not magnitude-bearing and clamps to 2024). FES's 2024 transmission wind is 23,322 MW installed. FES generates
+  73.6 TWh from it, while AGWS's 2024 mean (6.12 GW) is 53.6 TWh [calc]. Why AGWS sits 27% under FES's
+  transmission generation is a GAP. Taking FES's MW directly would put that gap into the fleet. Scaling the
+  record's 2024 effective fleet by the case's capacity over its own 2024 keeps the chain's definition, and
+  takes only FES's growth.
+- **Capacity or generation ratio.** Both were printed at real inputs. In 2030, the capacity ratios
+  over 2024 are 2.14 / 2.86 / 2.84 / 2.61 / 2.60 (FB / EE / HT / HE / TYF), and the generation ratios are
+  2.04 / 2.91 / 2.84 / 2.43 / 2.45. They agree within 7% in every case, and within 1% for HT. The capacity
+  ratio is used because it is the fleet. Generation is a dispatch output on one weather year, with
+  curtailment taken off, and the chain's weather and price leg already do both of those things. Stated belief:
+  the newer offshore fleet's higher load factor would raise the effective ratio slightly above the capacity
+  ratio. FES's own generation ratio does not show this, because curtailment offsets it.
+- **What it carries, and what it does not.** (1) The fleet and the net flow come from one case, as the
+  band's `must_share` requires. FES's export is the result of this fleet. (2) Transmission solar is
+  in neither. The SAP form is solar-out (`d2a4630783`). FES has transmission solar rising from 0.2 GW (2024)
+  to 9.1-12.4 GW (2030), about 10 TWh. Its absence makes a forward residual too high, and so the forward
+  price too high. This is a stated bias with a sign, not a fix. (3) The aggregate curve's shape is the
+  record's. A fleet that is mostly offshore far from shore may smooth differently, and no published source read
+  says how.
+- **GAP.** (6b-i) Why AGWS 2024 wind (53.6 TWh) sits under FES's transmission wind generation (73.6 TWh).
+  (6b-ii) Transmission solar in a solar-out leg. (6b-iii) Past 2035, as §5a: no later column has been read.
+
 ## 7. Capacity Market, scarcity and the Balancing Mechanism
 
 - **Capacity Market (CM).** CM pays firm capacity £/kW-year to be available, through auctions four

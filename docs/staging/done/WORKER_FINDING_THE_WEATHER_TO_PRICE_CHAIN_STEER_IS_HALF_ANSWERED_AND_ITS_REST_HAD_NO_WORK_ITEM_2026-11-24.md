@@ -1029,3 +1029,23 @@ will re-fire the hold, so the next re-arm should move the file aside itself.
   only when the fleet comes from `renewable_fleet_band` on the same case, and that draw is not built.
 - **Still owed:** the forward fleet draw on the same case (gated by the band's `must_share`), then item 5's
   forward levy on the forward price. S7's one-variable book pair is still queued behind S8's.
+
+## Progress, 7 Dec (worker, the forward wind fleet on the net-flow case)
+
+- **K8 first.** Electricity page §6b: NESO ES1 transmission wind (offshore plus onshore) Capacity by case,
+  2024-2035, re-fetched 7 Dec (sha256 `7b795744…`, `a88fd382…`). The chain's fleet is AGWS, which is the
+  transmission fleet. So the forward fleet is the record's 2024 effective scalar (12,043 MW) times the case's
+  capacity over its own 2024. A ratio is used, not FES's MW, because AGWS 2024 is 53.6 TWh against FES
+  transmission's 73.6 TWh (GAP 6b-i). Capacity and generation ratios agree within 7%.
+- **Built.** `FORWARD_TRANSMISSION_WIND_MW`, `forward_wind_fleet_mw(year, case)`, and
+  `forward_year_inputs(year, case)`, which gives every forward level from one case. The SAP form now refuses
+  a non-record year with no `wind_fleet_mw`, naming must_share. Three mutations each red the new control:
+  a fixed-case fleet, the refusal removed, and the ratio based on 2025.
+- **At real inputs** (2 °C, 8 m/s, gas £35, carbon £70): on the flat fleet, 2030 is £99-109. On each case's
+  own fleet it is £46-69 (FB 68.8, EE 46.4, HT 46.9, HE 51.8, TYF 60.0, TYO 67.3). 2025 on the record is £90.8.
+  The 856758c1e note gave £95-104 against £86.6, but it did not record its draw. This draw reproduces its
+  direction and spread, not its level.
+- **Not a forecast yet.** The SAP form is solar-out, and FES adds 9-12 GW of transmission solar by 2030 (GAP
+  6b-ii), so forward prices are biased high. The price leg is also asked to price residuals far below any it
+  was fitted on.
+- **Still owed:** item 5's forward levy on this forward price. S7's one-variable book pair is still queued.
