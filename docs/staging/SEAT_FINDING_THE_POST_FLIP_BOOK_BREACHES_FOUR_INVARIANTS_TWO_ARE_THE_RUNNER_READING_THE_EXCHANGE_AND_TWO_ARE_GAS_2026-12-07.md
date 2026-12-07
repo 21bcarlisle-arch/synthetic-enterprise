@@ -108,3 +108,158 @@ publish is refused on those two, named above, until P1's run is graded.
 - **Not yet graded on a book.** The next publish cycle regenerates both panels. Prediction: CARBON
   reads 0 breaches on the next graded book. If it does not, the remaining breach is a panel built from
   a different page copy than the other.
+
+## P1 graded, cheap route, no book (7 Dec, item `post-flip-gas-p1-grade-c68e5d6f01`)
+
+**Verdict: P1 CONFIRMED for the level. c68e5d6f01 owns PROS-2024-0325g's Jan 2025.** The ESTIMATED_RUN half
+is confirmed for 1 of the 4 homes and unread for 3.
+
+Probes: `/var/tmp/se-p1/probe.py` and `hh.py`, run at 9d5c556d2b from the worktree root. The run logs
+already on disk record the registry AQ line, which prints when the own-reads AQ moves more than 10% from the draw:
+
+| Run (log) | Has c68e5d6f01? | PROS-2024-0325g registry AQ |
+|---|---|---|
+| `/var/tmp/longjob-w238v2-capture.log` (25 Nov) | no | drawn 9,712.5 → 12,141 kWh |
+| `/var/tmp/c32c8/r2021.log` (1 Dec 19:17) | no | drawn 9,712.5 → 10,834 kWh |
+| `/var/tmp/b8pounds/*`, `/var/tmp/longjob-c30-uplift-*` (3 Dec on) | yes | drawn 9,712.5 → **57,099 kWh** |
+| `/var/tmp/s6pair/run_off.log` (3 Dec, S6 **off**) | yes | **57,099 kWh** |
+
+So the next suspect, 81cc88dd5a (S6), is ruled out for this home: with S6 off the AQ is the same 57,099.
+
+**Why, one home, directly** (`probe.py`). The register gives PROS-2024-0325g a steady EPC multiplier of 1.25
+from 2016 to 2025, with no heat pump and no change, so this is not a small multiplier on the trace day
+being divided out. The dwelling's own fabric trace (C1 weather, 2016) burns **60,610 kWh** of gas, and
+`annual_kwh_at_reference_hdd` = **64,761 kWh** (177 kWh/day). With the switch on, the world base is
+64,761 / 1.25 = 51,808, and the settled level is 64,761 at reference. With the switch off, the base is the
+drawn 9,712.5 and the level is 12,141, which is the pre-flip Jan's 1,847 kWh. Jan 2025 at 9,736 kWh is
+314 kWh/day in a cold month, consistent with a 177 kWh/day annual mean.
+
+The dwelling (`hh.py`): detached, pre-1919, floor-area band 5, partial insulation, no loft or cavity
+insulation, old combi boiler, EPC D. SERL's band-5 median (Fig 44) is 57.19 kWh/day. **The trace is 3.1x it.**
+
+**ESTIMATED_RUN, one of the four.** PROS-2016-0374g: drawn 6,331 × 1.55 = 9,813 kWh, against a trace level of
+**19,242** (terraced, pre-1919, band 2, poor insulation: 53 kWh/day against SERL terraced 24.19). The
+same switch doubles its level. PROS-2017-0297g has no register record on 2016-01-01, so the probe cannot
+build its trace. It is a band-1 flat (HLC 27 W/K) in the 2 Dec pair, so a level overshoot is NOT the
+expected cause for it, and P1 may be wrong for this one. OCC-984394008a4bg is an incoming occupier's leg,
+and the probe does not reach it. **That 1 of 4 is what is measured. The other 3 need the book.**
+
+## The class is the fabric trace's top end: no prebound term
+
+On the 2 Dec pair's `on` arm (`/var/tmp/se-gaslevel/pair_rows.json`, 91 gas-heated fabric homes, 2022), 23
+homes settle above 1.5x SERL's median for their built form and **10 above 2x**. All 10 are high heat-loss
+dwellings, HLC 361 to 584 W/K: PROS-2019-0318 99.3 kWh/day (2.77x), PROS-2021-0236 98.0, SYN-2016-570 86.5, …
+The physics turns a big leaky house into its full calculated demand. The published record says real
+occupants of poorly rated homes do not: **prebound**. Sunikka-Blank & Galvin 2012 find measured heating
+about 30% below calculated on average, and about 40% below for the least efficient homes, with a sixfold
+spread within a band (already in the commons: `docs/market_research/gas_boilers_and_heating_controls_2026-10-25.md`
+§8, `heat_pumps_and_fabric_measures_2026-10-25.md` row 9). The K8 page for c68e5d6f01
+(`a_gas_heated_homes_annual_level_is_its_dwellings_serl_figs_44_45_2026-12-02.md` §5) names a small-home GAP
+but not this one, and its Q3 FAIL (band 5 +71%, band 3 +34%) is the same shape seen from the aggregate.
+
+**I cannot yet say** whether prebound is the whole of it. Rival explanations, untested: the
+band→floor-area round trip overstating a band-5 dwelling's area; a set point and heating hours that are
+not occupancy-conditioned; the old-boiler efficiency applied at the low end of its range. Each is a
+one-variable probe on `probe.py` before any build.
+
+**Not done here, on purpose.** I have not added a clamp to the switch or the world level. A ceiling picked
+to clear PROS-2024-0325g would be a number chosen because a number was needed. The fix is a world physics
+change (R13, baseline fidelity, blind to P&L): a K8 amendment to §5 first, then the build. It is handed on as
+its own item. The ESTIMATED_RUN exception is NOT widened.
+
+**P2 stands as filed.** It is independent of the level: a held-then-caught-up bill still splits across
+the two panels whatever the level. It is handed on separately.
+
+*(The two sections above were landed as 86df3d3a8 but lost their promotion to a merge conflict, so they
+reached origin only with the next commit to this file. P2 has since landed: see "P2, 7 Dec" above.)*
+
+## Top end: pre-registration, filed before any arm ran (7 Dec, item `gas-trace-top-end-prebound-k8-then-probe`)
+
+**Correction to "no prebound term", above.** The world has one. `fabric_demand_path.build_fabric_series`
+feeds each year's `comfort_constraint_for` the PREVIOUS year's heating bill (at 4p/kWh, pressure
+0.35 x (bill / £1,200 - 1)). The EFUS set-point offset by EPC band (`setpoint_offset_for_fabric`: E -1.0 °C,
+F/G -1.8 °C) is a second fabric-linked term. What is true is narrower. **The world level reads only
+the trace's first 365 days** (`run_phase2b._gas_fit_end`), and that year has no prior bill, so it is
+generated without the bill-pressure half. Two of the item's four rival probes also point the WRONG way
+on the code's own constants. Band 5 is heated as 144 m², against a 230 m² band midpoint
+(`floor_area_m2`'s 1..6 bedroom clamp). An OLD boiler already runs at 0.80, which is the top of the
+non-condensing range. Fixing either would raise the level.
+
+Measure: each home's `annual_kwh_at_reference_hdd`, C1 weather 2016-17, over the 91 gas-heated fabric
+homes of the 2 Dec pair. The harness is `/var/tmp/se-p1/top/arms.py`. Each arm changes one thing
+against `base`. The count is homes whose level / 365 is above 2x SERL Fig 45's median for their built
+form, read on the base arm first.
+
+| Arm | One change | Prediction |
+|---|---|---|
+| P0 | level read from the trace's 2nd year (bill pressure acting) | Only homes whose heating bill exceeds £1,200 at 4p (about 30 MWh of heating) move. PROS-2024-0325g falls 15-30%, so it is still above 2x SERL band 5. The count above 2x falls by at most 3 |
+| (a) | published prebound, scaled by EPC | **Not a run: arithmetic, an upper bound.** Sunikka-Blank & Galvin compare measured use against a standard-occupancy CALCULATION. The trace is not that, because it already carries EFUS set points by EPC and the bill pressure. Laying 30-40% on top double-counts whatever share of the gap those terms already are. It is shown only to size the question |
+| (b) | band homes at their band midpoint area | **Wrong-way:** band-5 levels RISE 30-60%, and the count above 2x does not fall |
+| (c) | occupancy-conditioned schedule | Not wired on the trace path (`premise_trace.py:2177` passes no `daytime_occupancy_rate`). Prediction: mixed, with a median move under 10%. It cannot close a 2-3x top end |
+| (d) | old boiler 0.80 -> 0.70 | **Wrong-way:** heating rises about 14% on old-boiler homes |
+| (e) | **added:** EFUS E4, 63% of mains-gas homes leave a room off (`partial_home_heating_for`'s documented unbuilt gas arm) | Gas homes fall about 8-15% at the median. The count above 2x falls by 1-3. Alone it does not close the top end |
+
+**Prediction for the whole, filed now:** no single sourced arm brings the count above 2x to 0. If
+P0 + (e) together leave more than 3 homes above 2x, the remaining cause is not on this list. The
+next suspects are then the fabric's own U-values for pre-1919 solid walls (measured in situ about
+1.3-1.6 against RdSAP's 2.1; BRE/SPAB) and the single-zone model. That would be a new K8 question, not a clamp.
+
+## Top end: graded (7 Dec). No world build: the comparator was the defect, not the trace
+
+76 of the 91 homes built a trace (15 have no register record on 2016-01-01). On the base arm, **13 of
+76** are above 2x their built form's SERL median. The levels are on each home's electricity-leg seed;
+see the second finding below for why that differs from the gas leg the book settles.
+
+| Arm | Result | Prediction |
+|---|---|---|
+| P0, 2nd year | Count 13 -> 13. Median y2/y1 1.017. PROS-2024-0325g 64,761 -> 60,928 (**-5.9%**, intensity 0.05 -> 0.41) | Count fall held (0, at most 3 predicted). **PROS-2024-0325g's 15-30% was wrong: it fell 6%.** At 4p the year-1 heating bill passes £1,200 only above about 30 MWh, so the term barely fires (top-end intensities 0.05-0.125) |
+| (a), arithmetic | Count 13 -> 4, but the median falls 11,612 -> 8,365 (**-28%**, which breaks the SERL centre the 2 Dec grade passed), and p90/median goes only 2.29 -> 2.20 | Held: laid on top it double-counts, and a flat cut moves the centre, not the spread |
+| (b), area | Band 5 **+58-59%** (PROS-2019-0318 30.7 -> 48.9 MWh). Count 13 -> 12 on n 68 | Held: wrong-way, 30-60% |
+| (c), occupancy | Median **-3.9%**, top end -2 to -8%. Count 13 -> 12 | Held for size (under 10%). "Mixed" was wrong: every home fell |
+| (d), boiler 0.70 (direction only, not a sourced value) | Old-boiler homes **+13.3%**. Count 13 -> 15. 11 of the 13 top-end homes have OLD boilers | Held: wrong-way, about 14% |
+| (e), gas rooms off (E4 63%) | Median **-5.4%** (p10 -15.9%). Count 13 -> 12 | Count fall held (1). **The median move, predicted 8-15%, was smaller** |
+
+**The filed whole held:** no single sourced arm reaches 0, and P0 + (e) leave about 12. By the filed
+rule the remaining cause "is not on this list". Before naming a new suspect I graded the instrument,
+and **the instrument was the defect.** "Above 2x a median" is not a property of the world. Against
+the published *spread* (`need_domestic_gas_high_tail.md`, DESNZ NEED 2024, 37,400 gas-heated
+records):
+
+| | NEED 2024, all gas-heated | Book base, 76 homes |
+|---|---|---|
+| median | 10,000 | 11,612 |
+| p90 / median | 1.95 | 2.29 |
+| p95 / median | 2.35 | 2.74 |
+| share above 2x the median | about 9% (between p90 and p95) | 14.5% (11 of 76) |
+| above 50,000 | 0.57% | 0 |
+
+The book's spread runs about 17% wider at p90, and 11 of 76 against about 6.8 expected is +1.7 sd.
+**That is not outside the published spread at this n. We cannot tell.** PROS-2024-0325g's 64,761 sits
+in NEED's pre-1930 detached over-150 m² class, where 13.3% are above 50,000. NEED is 2024 use, after
+the crisis cut, against a pre-crisis trace level, and that tilts the comparison *against* the world.
+By built form only flats sit outside: p90/median 1.29, the known small-end GAP (K8 §5).
+
+**So, on purpose, nothing is built:** no clamp, no prebound term laid on top, and the ESTIMATED_RUN
+exception not widened. A control keyed to "a home's level far outside the spread for its class" is
+the right property. Here it would need NEED's class-conditioned percentiles, which the commons carries for
+four detached rows only (GAP, named in K8 §5). A check against today's two numbers would be keyed to an
+answer.
+
+**What this does to the item's WHY.** It said the two publish refusals come from the top end. That
+holds for neither. CARBON 2 was the panels' split (P2, landed ad3ce502aa; it predicts 0 on the next
+graded book). In ESTIMATED_RUN, 3 of the 4 gas runs are UNDER-estimates (r 0.255-0.331), which an
+overshooting level cannot produce. PROS-2017-0297g is a band-1 flat (HLC 27): a home with a small heating
+share uses more in summer than the class shape bills, which mirrors exception cause (b). Only
+PROS-2016-0374g (r 3.146) fits the level. **The next book is what grades both.**
+
+## Second finding, en route: one household's two fuel legs are drawn as different occupants
+
+**Severity: LATENT.** `fabric_physics._base_seed_for` and `premise_trace._base_seed_for` key every
+behaviour draw (set point, schedule, away days, appliances) on the premise id. The gas leg's trace is
+built under `PROS-2024-0325g` and the electricity leg's under `PROS-2024-0325`, so the same dwelling
+with the same HLC 584 W/K burns **64,761 kWh of gas on one draw and 43,129 on the other**. The world
+settles gas from the first and electricity from the second: two sets of people in one house. It does
+not move the distribution, since both are fair draws. It does break the coupling a dual-fuel customer's
+two bills should share, for example a long absence showing on one bill and not the other. About 34 gas
+accounts lack the `g` suffix (the ESTIMATED_RUN exception's own count), so the right key is the
+household, not a string strip. Handed on, not built.

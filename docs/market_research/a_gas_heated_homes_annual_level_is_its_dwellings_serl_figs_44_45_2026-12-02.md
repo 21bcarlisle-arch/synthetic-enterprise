@@ -74,5 +74,47 @@ heat-pump switch) still moves the settled gas by its ratio, as it did before.
   own balance point differs by home; the error is in the shape, not the year's total at reference.
 - **n is small** at the large end (2 and 3 homes in floor-area bands 4 and 5).
 
+- **The top end (added 7 Dec, item `gas-trace-top-end-prebound-k8-then-probe`).** On the 2 Dec
+  pair's `on` arm, 10 of 91 gas-heated fabric homes settle above 2x SERL Fig 45's median for their
+  built form, and all 10 have HLC 361-584 W/K. PROS-2024-0325g (detached, pre-1919, band 5, EPC D,
+  old combi) has a trace level of 64,761 kWh/yr, which is 3.1x SERL's band-5 median. **A median cannot
+  grade a tail.** The published spread is in the commons (`need_domestic_gas_high_tail.md`, DESNZ
+  NEED 2024, a 50,000-dwelling record-level sample):
+  - **All gas-heated homes:** median 10,000, p90 19,500 and p95 23,500 kWh. About one real home in ten sits above 2x
+    the median.
+  - **Detached:** p90 is 1.84x the median and p95 is 2.25x.
+  - **Detached, pre-1930, over 150 m²** (PROS-2024-0325g's class): median 24,600, and 13.3% are above
+    50,000 kWh, where DESNZ stops publishing a reading.
+
+  So "10 of 91 above 2x" is not by itself outside the published spread, and 64,761 is in a class
+  where about one home in seven and a half is above 50,000. What is not established is the book's
+  spread *by class* against NEED's. NEED is 2024 use, after the crisis cut, and SERL Figs 44/45 publish no
+  percentiles. GAP.
+- **Prebound** (`gas_boilers_and_heating_controls_2026-10-25.md` §8, Sunikka-Blank & Galvin 2012):
+  measured heating is about 30% below calculated on average, about 40% below for the least efficient
+  homes and about 17% for efficient ones, with a sixfold spread within a band. The comparison is
+  measured use against a *standard-occupancy calculation*. The world's trace is not one: it already
+  carries EFUS's set point by EPC band (`setpoint_offset_for_fabric`, E -1.0 °C, F/G -1.8 °C) and a
+  bill-pressure response (`comfort_constraint_for`). So the published gap cannot be laid on top
+  without double-counting. **How much of the gap those terms already carry is a GAP.**
+- **The level reads the one year with no bill pressure.** `run_phase2b` reads the level from the
+  trace's first 365 days. That year is generated with `prior_year_bill_gbp=None`, so the world's own
+  bill-pressure response never reaches the settled gas level. It acts only on homes whose heating
+  costs more than £1,200 a year at 4p/kWh (about 30 MWh), which is exactly the top end.
+- **Two named rivals point the other way.** A band-5 home is heated as 144 m² against the band's
+  230 m² midpoint (`fabric_physics.floor_area_m2`'s bedroom clamp), and an old boiler runs at 0.80,
+  the top of the non-condensing range. Correcting either raises the top end.
+- **Rooms left off.** EFUS E4: 63% of mains-gas homes leave at least one room unheated by the main
+  system. The world builds this for electric-heated homes only (`partial_home_heating_for`).
+  Unbuilt for gas, and it lowers gas homes' heat.
+- **Probed 7 Dec, one variable at a time, predictions filed first.** 76 homes, 13 above 2x the built-form
+  median. Moves: reading the level from the 2nd year 0; the area round trip +58% at band 5 (wrong-way);
+  occupancy hours -4%; old boiler +13% (wrong-way); gas rooms off -5%. None reaches the top end, and
+  the published gap laid on top moves the centre 28% and the spread hardly at all. **Against NEED's
+  spread the book is about 17% wide at p90, +1.7 sd at n 76: not shown outside it. No world change was
+  made.** The control the property wants needs NEED's class-conditioned percentiles by built form and
+  age, and the commons has four rows. GAP. Grades and the rest are in
+  `docs/staging/SEAT_FINDING_THE_POST_FLIP_BOOK_BREACHES_FOUR_INVARIANTS_TWO_ARE_THE_RUNNER_READING_THE_EXCHANGE_AND_TWO_ARE_GAS_2026-12-07.md`.
+
 Comparator for the build: SERL Figs 44 and 45 above, by band and built form. Never any company
 outcome.
