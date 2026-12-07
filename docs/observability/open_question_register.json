@@ -1555,6 +1555,24 @@
       "question": "supplier sees it?",
       "status": "answered",
       "disposition": "ANSWERED (2026-12-05). The steer's amendment replaced this single column with three (world truth, supplier observes, supplier infers); the page docs/market_research/the_bus_matrix_events_conformed_dimensions_and_metrics_defined_once_2026-12-03.md (site/knowledge/the-bus-matrix/) section 4 fills all three for the five v1 rows, and the 'observes' column is answered with its industry flows as in bc91c6327ca3. Corrections to the advisor's draft ticks are recorded beside it: half-hour use is dated, not 'yes after the read lag'; market state and weather are not v1 dimensions; a bill and a DD change have no hidden truth."
+    },
+    "71fc07412ed2": {
+      "ruling": "DIRECTOR_STEER_A_ROW_FOR_THE_DIRECTOR_PROCEEDS_ON_ITS_RECOMMENDATION_UNLESS_IT_NAMES_A_WALL_2026-12-07.md",
+      "question": "You have started asking me to approve things ?",
+      "status": "answered",
+      "disposition": "ANSWERED (2026-12-07). Yes. Two rows were relayed as approval requests on 7 Dec: the R1 reporting switch (ep1-r1-is-a-reporting-switch-and), whose text said it 'stays off until you answer', and the row-70 holding position. Neither named a G5 class or a G9 clause, so neither needed his answer. The record is in the steer's own 'Why it happened' section."
+    },
+    "84c298b0a1b8": {
+      "ruling": "DIRECTOR_STEER_A_ROW_FOR_THE_DIRECTOR_PROCEEDS_ON_ITS_RECOMMENDATION_UNLESS_IT_NAMES_A_WALL_2026-12-07.md",
+      "question": "Why?",
+      "status": "answered",
+      "disposition": "ANSWERED (2026-12-07). Nothing stopped a row from holding work without naming why it was his. The row's free text held the R1 switch pending his answer, despite his 29 Jul ruling (quoted in background/recommendation_guard.py), and the advisor relayed open rows as asks. The rows carried no field saying whether the work waits, so the advisor could not tell a wall from a courtesy."
+    },
+    "363c699819e0": {
+      "ruling": "DIRECTOR_STEER_A_ROW_FOR_THE_DIRECTOR_PROCEEDS_ON_ITS_RECOMMENDATION_UNLESS_IT_NAMES_A_WALL_2026-12-07.md",
+      "question": "How do we prevent this where possible?",
+      "status": "answered",
+      "disposition": "ANSWERED (2026-12-07). Every for_the_director row now carries holding: proceed by default. director_concerns --raise refuses three kinds of row: one with holding: wait whose wait_reason is not a G5 class or a G9 clause (direction.wait_reasons()); one whose text says the work waits on him without declaring a wait; and one that proceeds yet names a wait reason. direction.validate refuses a reasonless wait on the record itself, and both legs are mutation-proven (tests/background/test_director_concerns.py). The Monday note lists 'Waiting on you' (walls only) apart from 'Decided, proceeding -- say if you object'."
     }
   }
 }

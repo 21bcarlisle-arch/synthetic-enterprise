@@ -10,7 +10,9 @@ THE LIST IS `DIRECTION.yaml`'s `for_the_director`, and that record is rewritten 
 seat every stretch. So a concern written there would vanish at the next rewrite unless something
 carries it. Three halves, each a mechanism:
 
-  * THIS CLI writes a row with a stable `id`, refuses one with no proposal or no recommendation
+  * THIS CLI writes a row with a stable `id` and a `holding` position (`proceed` unless it names
+    a G5 class or G9 clause that makes it his -- director, 7 Dec; `holding_refusal`), refuses one
+    with no proposal or no recommendation
     (director, 19 Oct: reserved items too arrive with "I recommend X"), refuses a switch-on his
     23 Oct ruling made the machine's own (`switch_on_refusal`), and runs
     `recommendation_guard.check_message` over `what` + `proposal` so a bare ask never enters the
@@ -322,6 +324,41 @@ def switch_on_refusal(kind: str, *texts: str) -> str | None:
             f"results were seen, say so in the text as '{OUTSIDE_THE_RULING} <why>' and raise again")
 
 
+# A ROW WHOSE TEXT SAYS THE WORK WAITS ON HIM (7 Dec: "the switch stays off until you answer" held a
+# reversible simulation switch with no wall named). The text is read so a row cannot say it waits
+# while its field says it proceeds; `proceed and say if you object` does not match.
+_WAITS_ON_HIM = re.compile(
+    r"\buntil (?:you|he|the director)\b[^.;]{0,30}?\b(?:answer|rule|approve|decide|reply|say)s?\b"
+    r"|\buntil (?:your|his|the director's) (?:yes|answer|ruling|approval|go)\b"
+    r"|\b(?:wait(?:s|ing)?|held|hold(?:s|ing)?) (?:on|for) (?:you|your|him|his|the director)\b",
+    re.I)
+
+
+def holding_refusal(kind: str, holding: str | None, wait_reason: str | None,
+                    *texts: str) -> tuple[str, str | None]:
+    """The row's (holding, wait_reason), or ConcernRefused naming what makes it his.
+
+    A `reserved` row waits on its G5 class unless it says otherwise. Any other row proceeds on its
+    recommendation; it may wait only on a reason in `direction.wait_reasons()`."""
+    if holding is None and kind == "reserved":
+        holding = "wait"
+    holding = holding or "proceed"
+    text = " ".join(t or "" for t in texts)
+    said = _WAITS_ON_HIM.search(text)
+    if said and holding != "wait":
+        raise ConcernRefused(
+            f"the row says the work waits on the director ({said.group(0)!r}) but declares no wait. "
+            "A row proceeds on its recommendation and stays open for his objection (director, "
+            "7 Dec); reword it so the work proceeds, or raise it with --holding wait and a "
+            f"--wait-reason that makes it his: one of {', '.join(direction_mod.wait_reasons())}")
+    row = {"id": "the new concern", "status": "open", "holding": holding,
+           "wait_reason": wait_reason}
+    problem = direction_mod.holding_problem(row)
+    if problem:
+        raise ConcernRefused(problem)
+    return holding, (wait_reason if holding == "wait" else None)
+
+
 def _today(now: datetime | None) -> str:
     return (now or datetime.now(timezone.utc)).date().isoformat()
 
@@ -343,7 +380,8 @@ def based_on_snapshot(path: Path | None = None) -> str:
 
 def raise_concern(kind: str, what: str, proposal: str, evidence: str | None = None, *,
                   recommendation: str = "", g5_class: str | None = None, path: Path | None = None,
-                  now: datetime | None = None, decision_kind: str | None = None) -> dict:
+                  now: datetime | None = None, decision_kind: str | None = None,
+                  holding: str | None = None, wait_reason: str | None = None) -> dict:
     """Append an OPEN concern. Refuses one with no proposal, no recommendation, an unknown kind, a
     bare ask, or a `reserved` one that names no G5 class (and a G5 class on any other kind), and
     one with no decision kind (`direction.DECISION_KINDS`; a `reserved` row is `g5` and only it)."""
@@ -380,6 +418,10 @@ def raise_concern(kind: str, what: str, proposal: str, evidence: str | None = No
         {"id": "the new concern", "status": "open", "recommendation": recommendation})
     if lacks:
         raise ConcernRefused(lacks)
+    if kind == "reserved" and holding in (None, "wait") and not wait_reason:
+        wait_reason = g5_class
+    holding, wait_reason = holding_refusal(kind, holding, wait_reason, what, proposal,
+                                           recommendation)
     decision_kind = decision_kind or ("g5" if kind == "reserved" else None)
     if decision_kind not in direction_mod.DECISION_KINDS or (
             (decision_kind == "g5") != (kind == "reserved")):
@@ -396,8 +438,10 @@ def raise_concern(kind: str, what: str, proposal: str, evidence: str | None = No
     row = {"id": _unique_id(_slug(what), {str(r.get("id")) for r in rows}),
            "raised": _today(now), "kind": kind, "decision_kind": decision_kind, "what": what,
            "proposal": proposal,
-           "recommendation": recommendation, "based_on": based_on_snapshot(path),
-           "status": "open", "resolution": ""}
+           "recommendation": recommendation, "holding": holding,
+           "based_on": based_on_snapshot(path), "status": "open", "resolution": ""}
+    if wait_reason:
+        row["wait_reason"] = wait_reason
     if g5_class:
         row["g5_class"] = g5_class
     if evidence:
@@ -752,7 +796,7 @@ def _debt_line(d: dict) -> str:
 
 def monday_note(now: datetime | None = None, *, closes: dict | None = None,
                 open_rows_now: list[dict] | None = None, landing=None) -> str:
-    """The director's Monday note: four sections, plain words, two minutes. Empty says none."""
+    """The director's Monday note: five sections, plain words, two minutes. Empty says none."""
     now = now or datetime.now(timezone.utc)
     today = _today(now)
     week_ago = (now.date() - timedelta(days=7)).isoformat()
@@ -806,9 +850,14 @@ def monday_note(now: datetime | None = None, *, closes: dict | None = None,
                          + (f" -- {short(own, 200)}" if own else "") + f" -- {landed(r['id'])}.")
     if not decided:
         lines.append("None.")
+    # Only a row that names its wall waits on him; the rest are decided and proceeding (7 Dec).
+    waiting = [r for r in open_rows_now if (r.get("holding") or "proceed") == "wait"]
     lines += ["", "## Waiting on you", ""]
+    lines += [f"- **{r.get('id')}** ({r.get('wait_reason')}): {short(r.get('what'))} -- "
+              f"{short(r.get('recommendation'))}" for r in waiting] or ["None."]
+    lines += ["", "## Decided, proceeding -- say if you object", ""]
     lines += [f"- **{r.get('id')}**: {short(r.get('what'))} -- {short(r.get('recommendation'))}"
-              for r in open_rows_now] or ["None."]
+              for r in open_rows_now if r not in waiting] or ["None."]
     lines += ["", "## Closed on the seat's own recommendation", ""]
     own = [r for r in this_week if r.get("status") == "withdrawn"]
     # THE RECOMMENDATION, not the resolution: a seat close is closed ON its recommendation, and
@@ -854,6 +903,10 @@ def main(argv=None) -> int:
                          "until he rules and what would change it")
     ap.add_argument("--resolution")
     ap.add_argument("--g5-class", help="for --kind reserved: which G5 class it is")
+    ap.add_argument("--holding", choices=direction_mod.HOLDINGS,
+                    help="proceed (default; reserved defaults to wait): does the work wait on him")
+    ap.add_argument("--wait-reason",
+                    help="with --holding wait: the G5 class or G9 clause that makes it his")
     ap.add_argument("--work-id", help="closing: the claim id whose landing meets the commitment")
     ap.add_argument("--done-means", help="closing: what will have landed when it is done")
     ap.add_argument("--due", help="closing: the date it is due by (YYYY-MM-DD)")
@@ -892,7 +945,8 @@ def main(argv=None) -> int:
                 raise ConcernRefused("--raise needs --kind")
             row = raise_concern(args.kind, args.what or "", args.proposal or "", args.evidence,
                                 recommendation=args.recommendation or "",
-                                g5_class=args.g5_class, decision_kind=args.decision_kind)
+                                g5_class=args.g5_class, decision_kind=args.decision_kind,
+                                holding=args.holding, wait_reason=args.wait_reason)
         else:
             rid = args.answer or args.withdraw
             commitment = ({"work_id": args.work_id, "done_means": args.done_means,

@@ -18,7 +18,7 @@ from background import director_concerns as dc
 
 GOOD_WHAT = "The canon reads value-sharing as a fixed split; the code learns it per household."
 GOOD_PROPOSAL = "investigate: whether the canon meant a fixed split"
-GOOD_RECOMMENDATION = "I recommend a learned split; holding the fixed one until he rules"
+GOOD_RECOMMENDATION = "I recommend a learned split; proceeding on it, say if you object"
 
 
 def _record(**over) -> dict:
@@ -512,7 +512,7 @@ def test_closing_from_the_rules_start_names_its_commitment_or_why_none(record_fi
         assert done["status"] == "answered" and d.validate(dc.read_raw()) == []
 
 
-def test_the_monday_note_has_four_sections_and_says_none_when_one_is_empty():
+def test_the_monday_note_has_five_sections_and_says_none_when_one_is_empty():
     now = datetime(2026, 11, 2, 7, tzinfo=timezone.utc)
     closes = {
         "his": {"id": "his", "status": "answered", "closed_on": "2026-10-30",
@@ -525,7 +525,7 @@ def test_the_monday_note_has_four_sections_and_says_none_when_one_is_empty():
         "old": {"id": "old", "status": "answered", "closed_on": "2026-10-01", "resolution": "x"}}
     note = dc.monday_note(now, closes=closes, open_rows_now=[], landing=_no_landing)
     heads = [ln for ln in note.splitlines() if ln.startswith("## ")]
-    assert len(heads) == 4
+    assert len(heads) == 5
     waiting = note.split("## Waiting on you")[1].split("## ")[0]
     assert waiting.strip() == "None."
     assert "**his**" in note and "OVERDUE since 2026-10-31" in note
@@ -790,3 +790,55 @@ def test_the_rung_zero_text_tells_the_lane_to_code_the_answer():
 
     assert "Decision: <decision_kind> <answer_code>" in inspect.getsource(
         advisor_channel.rung_zero_text)
+
+
+# ── holding: a row proceeds on its recommendation unless it names its wall (director, 7 Dec) ──
+
+
+@pytest.mark.parametrize("kind, kw, rec, holding, refused_for", [
+    # the proceeding branch, by default and by the CLI's explicit word
+    ("strategy", {}, GOOD_RECOMMENDATION, "proceed", None),
+    ("strategy", {"holding": "proceed"}, GOOD_RECOMMENDATION, "proceed", None),
+    # the waiting branches: a G5 class and a G9 clause each earn the wait
+    ("reserved", {"g5_class": "real_money"}, GOOD_RECOMMENDATION, "wait", None),
+    ("strategy", {"holding": "wait", "wait_reason": "g9_changes_his_ruling"},
+     GOOD_RECOMMENDATION, "wait", None),
+    # the defect: a waiting row with no reason, by field and by text
+    ("strategy", {"holding": "wait"}, GOOD_RECOMMENDATION, None, "names no reason"),
+    ("strategy", {"holding": "wait", "wait_reason": "it is important"}, GOOD_RECOMMENDATION,
+     None, "names no reason"),
+    ("measurement_like", {}, "I recommend R1; the switch stays off until you answer", None,
+     "waits on the director"),
+    ("strategy", {}, "I recommend R1; holding the fixed one until he rules", None,
+     "waits on the director"),
+    ("strategy", {"wait_reason": "real_money"}, GOOD_RECOMMENDATION, None, "proceeds yet names"),
+])
+def test_a_row_waits_on_him_only_when_it_names_the_wall_that_makes_it_his(
+        record_file, kind, kw, rec, holding, refused_for):
+    kind = "strategy" if kind == "measurement_like" else kind
+    if kind == "reserved" and kw.get("g5_class") not in d.g5_classes():
+        kw = {**kw, "g5_class": d.g5_classes()[0]}
+    if refused_for:
+        with pytest.raises(dc.ConcernRefused, match=refused_for):
+            _raise(kind, GOOD_WHAT, GOOD_PROPOSAL, recommendation=rec, **kw)
+        return
+    row = _raise(kind, GOOD_WHAT, GOOD_PROPOSAL, recommendation=rec, **kw)
+    assert row["holding"] == holding
+    assert (row.get("wait_reason") in d.wait_reasons()) == (holding == "wait")
+    assert not d._concern_problems([row])
+
+
+def test_both_holdings_are_reachable_and_the_record_refuses_a_reasonless_wait(record_file):
+    rows = [_raise("strategy", GOOD_WHAT, GOOD_PROPOSAL, recommendation=GOOD_RECOMMENDATION),
+            _raise("reserved", GOOD_WHAT + " Again.", GOOD_PROPOSAL,
+                   recommendation=GOOD_RECOMMENDATION, g5_class=d.g5_classes()[0])]
+    assert {r["holding"] for r in rows} == {"proceed", "wait"}
+    bad = {**rows[0], "holding": "wait"}
+    assert any("names no reason" in p for p in d._concern_problems([bad]))
+    note = dc.monday_note(datetime(2026, 12, 7, 8, tzinfo=timezone.utc), closes={},
+                          open_rows_now=rows, landing=_no_landing)
+    waiting = note.split("## Waiting on you")[1].split("## ")[0]
+    proceeding = note.split("## Decided, proceeding")[1].split("## ")[0]
+    wid, pid = (f"**{rows[1]['id']}**", f"**{rows[0]['id']}**")
+    assert wid in waiting and pid not in waiting
+    assert pid in proceeding and wid not in proceeding

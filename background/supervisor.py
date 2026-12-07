@@ -7478,6 +7478,16 @@ def run_cycle() -> None:
     except Exception as e:  # noqa: BLE001
         log(f"§4 missing-block surface failed (non-fatal): {e}")
 
+    # THE ADVISOR'S INBOX (director, 7 Dec 07:58 GMT: "Yes fix it."): one `ls-remote` per cycle, so a
+    # relay pushed to `advisor/inbox` reaches main within one cycle, landed through the full gates by
+    # a detached unit (background/advisor_inbox.py). Before the busy check: a working session must
+    # not delay his words. Best-effort: a failure never breaks the cycle.
+    try:
+        from background import advisor_inbox
+        log(advisor_inbox.tick())
+    except Exception as e:  # noqa: BLE001
+        log(f"advisor inbox tick failed (non-fatal): {e}")
+
     # PULL-LOOP MIGRATION (2026-07-15): the supervisor no longer types into the
     # pane, so it no longer needs to clear copy-mode or auto-inject /clear
     # before a send (those existed only to make an injection land cleanly).

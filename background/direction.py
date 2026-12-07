@@ -194,6 +194,9 @@ def _concern_problems(rows) -> list[str]:
             problems.append(f"for_the_director[{i}].decision_kind {dk!r} -- one of "
                             f"{', '.join(DECISION_KINDS)}, and g5 exactly when the row is reserved "
                             f"({DECISION_KINDS_PAGE})")
+        holds = holding_problem(row)
+        if holds:
+            problems.append(holds)
         g5 = row.get("g5_class")
         if status == "open" and kind == "reserved" and g5 not in g5_classes():
             problems.append(f"for_the_director[{i}] is reserved and names no G5 class ({g5!r}) -- "
@@ -210,6 +213,42 @@ def g5_classes() -> tuple[str, ...]:
     shown as waiting on him."""
     from background.one_way_door import RESERVED_CATEGORIES
     return tuple(sorted(c.value for c in RESERVED_CATEGORIES))
+
+
+#: WHAT AN OPEN ROW DOES TO THE WORK WHILE IT IS OPEN (director, 7 Dec 07:56 GMT, after two rows
+#: were turned into requests for approval: "You have started asking me to approve things ? Why? How
+#: do we prevent this where possible?"). `proceed` is the default: the machine acts on the
+#: recommendation, records how to reverse it, and the row stays open for his objection. `wait` holds
+#: the work until he answers, and only a named reason earns it: a G5 class (`g5_classes`, the one
+#: list) or a G9 clause. A row with no `holding` field proceeds.
+HOLDINGS = ("proceed", "wait")
+G9_WAIT_REASONS = ("g9_changes_his_ruling", "g9_changes_a_curriculum_value",
+                   "g9_he_asked_to_see_it_first")
+
+
+def wait_reasons() -> tuple[str, ...]:
+    """Every reason that lets an open row hold work until he answers."""
+    return g5_classes() + G9_WAIT_REASONS
+
+
+def holding_problem(row) -> str | None:
+    """Why this OPEN row's holding position is not usable, or None. Closed rows hold nothing."""
+    if not isinstance(row, dict) or row.get("status") != "open":
+        return None
+    rid = row.get("id")
+    holding = row.get("holding") or "proceed"
+    if holding not in HOLDINGS:
+        return f"for_the_director row {rid!r}: holding must be one of {', '.join(HOLDINGS)}, got {holding!r}"
+    reason = row.get("wait_reason")
+    if holding == "wait" and reason not in wait_reasons():
+        return (f"for_the_director row {rid!r} holds work until the director answers but names no "
+                f"reason that makes it his (got {reason!r}). Name one of {', '.join(wait_reasons())}, "
+                "or let it proceed on its recommendation and stay open for his objection "
+                "(director, 7 Dec)")
+    if holding == "proceed" and reason:
+        return (f"for_the_director row {rid!r} proceeds yet names a wait reason {reason!r} -- "
+                "if the reason holds, the row waits; say which")
+    return None
 
 
 #: A RESERVED DECISION STILL ARRIVES WITH A RECOMMENDATION (director, 2026-10-19 16:38): *"Even items
