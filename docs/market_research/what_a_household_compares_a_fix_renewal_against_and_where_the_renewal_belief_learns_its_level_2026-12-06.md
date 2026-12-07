@@ -204,6 +204,9 @@ One probe pair on the B8 rows, changing one thing at a time, with the residual =
   rises from 0.08–0.11 to **0.15–0.30**, and the belief's derivative over the competitive range is
   non-zero in every year with a gap reading. *Wrong if* the 2019–20 believed level stays below 0.12, or if
   2022 beliefs move by more than 0.02 (in 2022 the two references coincide).
+  *Correction, 7 Dec (P1 probe pair): the 0.08–0.11 baseline is the bare reference term, not the
+  belief the value arm prices on, which read 0.36 off and 0.61 on (n = 38). The kill condition held, but
+  the band did not. Grade and R13 trip: the 2026-12-06 renewal-belief finding, "P1: graded".*
 - **P2 (centring only).** The learned arm's band residual falls to within ±0.05 of the value arm's in
   bands with n ≥ 30 (C1's original prediction, now with a stated mechanism). *Wrong if* the learned − value
   gap stays above 0.05 in a majority of band-seeds.

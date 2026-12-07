@@ -71,3 +71,58 @@ over the competitive range per year, from `believed_at_level` across the level g
 cheapest fix and the default (**non-zero in every year with a gap reading**); (iii) the 2022 shift in
 believed P(leave), mean |on − off| (**wrong if more than 0.02**). The R13 note stands: the headline
 advantage in 2019–21 should fall, not rise. No book run is launched.
+
+## P1: graded (7 Dec 2026, delivery seat, claim `renewal-belief-p1-probe-pair-grade`)
+
+The pair is from 53e8811dbc, wall 1:56 each, no failures. Grading script: `/var/tmp/p1grade/grade.py`.
+
+**Void check: passed.** Both runs have the same 238 rows (63 riding) and the same keys, book seed and
+pounds keying. Flat offers, flat world P(stay), flat stayer's bill, level-grid offers and level-grid world P
+are identical on every row. Only the five value-family arms' offers moved (value 72 rows, learned 17).
+None moved in 2016–18, where there is no cap and no gap reading.
+
+**(i) Predicted: from 0.08–0.11 to 0.15–0.30; wrong if it stays below 0.12.** Read on 2019–20 electricity
+non-riding rows, n = 38 (15 + 23), each run at its own value offer. Off: mean **0.359**, median 0.355.
+On: mean **0.605**, median 0.577, range 0.48–0.85. 2019: 0.368 → 0.638. 2020: 0.354 → 0.583.
+*Graded: not refuted under its stated condition. Its numbers missed at both ends.* The page's
+0.08–0.11 is the bare reference term at one-year tenure, but the arm prices on the enriched belief, and
+that was already 0.36. The +0.25 rise lands above the page's own band. The band was set on the wrong
+quantity. The correction sits beside it in the page's §4.
+
+**(ii) Predicted: the derivative is non-zero in every year with a gap reading.** Over the level grid
+between `default × (1 − gap)` and the default (ex VAT), the mean dP(leave)/d(£/MWh) and the rows with
+non-zero slope were:
+
+| Year | Off | On |
+|---|---|---|
+| 2019 | 0.00001 (2/18) | 0.0256 (18/18) |
+| 2020 | 0.0003 (8/29) | 0.0177 (29/29) |
+| 2021 | 0.0005 (3/9) | 0.0086 (9/9) |
+| 2024 | 0.0003 (1/6) | 0.0066 (6/6) |
+| 2025 | 0.0003 (3/9) | 0.0046 (8/9) |
+
+*Graded: confirmed* in every year with a gap reading. One 2025 row is still flat. The off column is the
+defect as the page described it.
+
+**(iii) Predicted: the 2022 shift is at most 0.02.** *Graded: cannot tell from this pair.* The probe has
+no renewal starting in 2022 or 2023. The 2022 equality rests on the unit witness alone (0.749 / 0.749 at
+the same offer, above). As a placebo, all 136 rows from 2016–18 shift by exactly 0.0000, both at the
+value offer and across the grid.
+
+**R13 tripped: the headline rose, which the page did not predict. Not a win.** Value against flat,
+margin only, went from £2,080.78 (snr 2.73) to £2,531.64 (snr 3.32), and value against level from
+−£3,665 to −£2,843. The page says to treat that as a defect in the build or in the grade.
+
+The evidence points at the grade's premise. In 2019–20, with the switch off, the arm believed 0.36
+while the world left at **0.78–0.84** at the arm's own offer. With the switch on, the belief sits
+within −0.05 to +0.10 of the world (2019: 0.638 against 0.585; 2020: 0.583 against 0.684). The value
+margin fell from £76.8 to £47.0 per MWh in 2019 and from £96.2 to £62.8 in 2020, so the arm kept more
+households. R13 assumed caution costs margin, and that only holds for a belief at or above the world.
+
+The build is not exonerated by argument. It is constrained by the void check: flat, grid and world P
+are untouched, and pre-cap rows are bit-identical. Nothing is credited and no level moves.
+`capped_vs_value` fell from £1,403 to £674, and `learned_vs_value` from −£378 to −£954.
+
+**What P1 does not reach.** In 2024–25 the arm still believes 0.33 and 0.37 where the world leaves at
+0.93 and 0.92, because the gap there is only 9–14%. That under-belief has some other cause. P2 and P3
+stay as filed.
