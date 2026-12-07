@@ -282,3 +282,19 @@ def test_every_ep1_key_the_producer_publishes_survives_the_reducer():
     )
     for key in published:
         assert extracted[key] is sentinels[key], f"{key} was rebuilt, not forwarded"
+
+
+def test_the_section_dates_the_r1_basis_change_and_names_each_basis():
+    """DEFECT: the published CLV changes basis mid-series (R0 to R1, director 7 Dec) and the page
+    does not say which basis a run was valued on, or says one it did not use. Over the partition:
+    R0, R1 and a run that does not say each print their own words, and the date is on all three."""
+    from saas.reporting.annual_report import EP1_R1_BASIS_CHANGED_ON, _margin_basis_line
+
+    r0 = _margin_basis_line({2020: {"margin_rate_in_use": "outside_shock"},
+                             2021: {"margin_rate_in_use": "all_months"}})
+    r1 = _margin_basis_line({2021: {"margin_rate_in_use": "outside_shock"}})
+    silent = _margin_basis_line(None)
+    assert "(R0)" in r0.split(".")[0] and "(R1)" in r1.split(".")[0]
+    assert "not stated" in silent.split(".")[0]
+    assert len({r0, r1, silent}) == 3
+    assert all(EP1_R1_BASIS_CHANGED_ON in line for line in (r0, r1, silent))

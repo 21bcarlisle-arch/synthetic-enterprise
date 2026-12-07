@@ -122,10 +122,14 @@ EP1_SHOCK_MONTHS = ("2021-09", "2023-03")
 
 #: (2026-12-02, EP1) Whether EP1 values an account by its margin per settled year OUTSIDE the shock
 #: window (R1, falling back to every month where it has none outside) rather than over every month
-#: (R0). Ready and off: R1 beat R0 at the 2022 cut by +0.152 [+0.126, +0.177] on six books of one
-#: world, and switch-on waits on a replication on a differently shaped shock (design note §4.3, F11).
-#: Both rates are published on every snapshot either way.
-EP1_SHOCK_MONTHS_SET_ASIDE_IN_THE_VALUATION: bool = False
+#: (R0). ON since 2026-12-07, the director's yes
+#: (docs/staging/advisor/done/DIRECTOR_RULING_R1_IS_THE_PUBLISHED_VALUATION_BASIS_AND_ROW_70_STAYS_LOADED_2026-12-07.md):
+#: R1 beat R0 at the 2022 cut by +0.168 [+0.138, +0.197] on six held-out casts, and it reaches no
+#: price or bill (docs/staging/records/SEAT_RESULT_EP1_R1_REACHES_NO_PRICE_OR_BILL_ON_ANY_ARM_2026-12-07.md).
+#: If any decision comes to read `three_horizon_clv`, it is a pricing input and goes back to the
+#: paired R1-on/R1-off run before it stays on. To reverse: set False. Both rates are published on
+#: every snapshot either way, and `margin_rate_in_use` names the one valued.
+EP1_SHOCK_MONTHS_SET_ASIDE_IN_THE_VALUATION: bool = True
 
 
 @dataclass(frozen=True)

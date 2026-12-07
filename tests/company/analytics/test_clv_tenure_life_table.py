@@ -205,7 +205,13 @@ def test_the_production_view_passes_the_table_and_each_accounts_position():
     assert observed_tenure_positions(records, _customers())["S"] == 6
     s = book.account("S").horizon(Horizon.TENURE_EXPECTED)
     assert s.time_model is TimeModel.BOOK_EXIT_LIFE_TABLE_BY_TENURE_YEAR
-    margin = settled_year_margins(view.cost_to_serve, records)["S"]
+    # The margin EP1 was valued on is whichever basis is in use (R1 since 7 Dec), with R1's
+    # fallback to every month for an account that settled none outside the shock window.
+    rates = view.settled_year_margin_rates
+    margin = rates[rates["in_use"]].get("S", rates["all_months"]["S"])
+    assert rates["all_months"]["S"] == pytest.approx(
+        settled_year_margins(view.cost_to_serve, records)["S"]
+    )
     # A per-YEAR margin for a per-year life table. `build_clv`'s figure is per renewal
     # point, which S has fewer of than settled years, so the two must differ here.
     assert margin != pytest.approx(

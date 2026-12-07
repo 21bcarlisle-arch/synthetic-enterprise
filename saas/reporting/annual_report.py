@@ -2333,6 +2333,35 @@ def _horizon_cell(hv: dict | None) -> str:
     return _fmt_gbp(hv["value_gbp"])
 
 
+#: The day EP1's published valuation changed basis from every settled month (R0) to the shock
+#: months set aside (R1), on the director's yes
+#: (docs/staging/advisor/done/DIRECTOR_RULING_R1_IS_THE_PUBLISHED_VALUATION_BASIS_AND_ROW_70_STAYS_LOADED_2026-12-07.md).
+#: A run published before it was valued on every month.
+EP1_R1_BASIS_CHANGED_ON = "2026-12-07"
+
+_MARGIN_BASIS_WORDS = {
+    "all_months": "every settled month (R0)",
+    "outside_shock": "settled months outside the 2021-09 to 2023-03 shock (R1)",
+}
+
+
+def _margin_basis_line(snapshots: object) -> str:
+    """Which margin per settled year this run's CLV was valued on, read from the run's own
+    newest snapshot, and the date the published series changed basis. A run that does not
+    say is printed as not saying, never assumed to be on either basis."""
+    in_use = None
+    if isinstance(snapshots, dict) and snapshots:
+        newest = snapshots[max(snapshots)]
+        if isinstance(newest, dict):
+            in_use = newest.get("margin_rate_in_use")
+    words = _MARGIN_BASIS_WORDS.get(in_use, "not stated by this run")
+    return (
+        f"**Margin per settled year:** {words}. The published series changed basis from R0 "
+        f"to R1 on {EP1_R1_BASIS_CHANGED_ON}; runs before that date were valued on R0, so "
+        "values either side of it are not comparable."
+    )
+
+
 def _three_horizon_clv_section(data: dict) -> str:
     """EP1 — what a customer is worth on three horizons, with each one's population.
 
@@ -2379,6 +2408,8 @@ def _three_horizon_clv_section(data: dict) -> str:
         f"{rate:.1%} discount rate."
         if isinstance(rate, (int, float))
         else f"**Aggregate basis:** `{basis}` (discount rate unstated).",
+        "",
+        _margin_basis_line(data.get("three_horizon_clv_snapshots")),
         "",
     ]
 

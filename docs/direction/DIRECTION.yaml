@@ -260,8 +260,12 @@ for_the_director:
     weeks to surface, not one task. Holding position: kept, and the cut proceeds without waiting. What
     would change it: a second trial with an interconnection case that spans two landings, passing without
     the line.'
-  status: open
-  resolution: ''
+  status: answered
+  resolution: 'Director 7 Dec 07:55, ''Yes, keep'' (docs/staging/advisor/done/DIRECTOR_RULING_R1_IS_THE_PUBLISHED_VALUATION_BASIS_AND_ROW_70_STAYS_LOADED_2026-12-07.md):
+    row 70 stays in the always-loaded CLAUDE.md; the E-e cut proceeds with it in.'
+  resolved: '2026-12-07'
+  answer_code: 'yes'
+  no_action: row 70 is already in CLAUDE.md; keeping it changes nothing
 - id: ep1-r1-is-a-reporting-switch-and
   raised: '2026-12-07'
   kind: strategy
@@ -269,10 +273,10 @@ for_the_director:
   what: 'ep1 r1 is a reporting switch and reaches no price. outside the 23 Oct ruling: the prereg registered
     H1 as licensing a PROPOSAL only, and the seat''s direction for this item says do not switch R1 on,
     so the machine does not flip it. Switch EP1_SHOCK_MONTHS_SET_ASIDE_IN_THE_VALUATION changes only the
-    published EP1 valuation (three_horizon_clv and its dated snapshots), read only at
-    simulation/run_phase4c_on_phase2b.py:910 and :1096, after every renewal is priced and every bill built. Switching it on moves no pound to or from any
-    household on any arm, value_arm_capped included. The 6 Dec row said it moved an input to pricing;
-    that was wrong and is withdrawn.'
+    published EP1 valuation (three_horizon_clv and its dated snapshots), read only at simulation/run_phase4c_on_phase2b.py:910
+    and :1096, after every renewal is priced and every bill built. Switching it on moves no pound to or
+    from any household on any arm, value_arm_capped included. The 6 Dec row said it moved an input to
+    pricing; that was wrong and is withdrawn.'
   proposal: Switch R1 on for the published EP1 valuation only, labelled as a reporting basis that moves
     no bill. Do not build a route from the EP1 valuation into pricing until a K8 page says what that decision
     would be; that build, not this switch, is what gets the paired household-saving and margin grade (M2).
@@ -283,7 +287,12 @@ for_the_director:
     would change it: any decision found to read three_horizon_clv, which would make it a pricing input
     and return it to the paired run.'
   based_on: a2e997fff2
-  status: open
-  resolution: ''
+  status: answered
+  resolution: 'Director 7 Dec 07:55, ''Yes, keep'' (docs/staging/advisor/done/DIRECTOR_RULING_R1_IS_THE_PUBLISHED_VALUATION_BASIS_AND_ROW_70_STAYS_LOADED_2026-12-07.md):
+    R1 switched on as the published EP1 basis, dated on the annual report''s EP1 section (EP1_R1_BASIS_CHANGED_ON).
+    If a decision comes to read three_horizon_clv it returns to the paired run.'
   evidence: docs/staging/records/SEAT_RESULT_EP1_R1_REACHES_NO_PRICE_OR_BILL_ON_ANY_ARM_2026-12-07.md;
     docs/staging/records/SEAT_PREREG_EP1_R1_ON_SIX_HELD_OUT_CASTS_2026-12-02.md Result
+  resolved: '2026-12-07'
+  answer_code: 'yes'
+  no_action: the switch lands in the same commit as this close; nothing further is owed

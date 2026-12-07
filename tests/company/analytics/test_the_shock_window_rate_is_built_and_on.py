@@ -1,4 +1,4 @@
-"""EP1's R1 (the shock months set aside) is built, published beside R0, and off.
+"""EP1's R1 (the shock months set aside) is built, published beside R0, and on (director, 7 Dec).
 
 Design note: docs/design/EP1_A_CRISIS_ROBUST_RATE_DESIGN_NOTE_2026-12-02.md §4.
 """
@@ -44,13 +44,14 @@ def _build_and_read_the_margins_ep1_was_handed(monkeypatch, records, customers):
     return view, seen[-1]
 
 
-def test_the_switch_is_off_and_both_positions_can_be_taken(monkeypatch):
-    """DEFECT: the switch is on by accident, or one of its positions cannot be reached, so the
-    off-position's byte-identity says nothing. Asked over the whole partition: off values on R0,
+def test_the_switch_is_on_and_both_positions_can_be_taken(monkeypatch):
+    """DEFECT: the switch is off against the director's 7 Dec yes, or one of its positions cannot
+    be reached, so the published basis says nothing. Asked over the whole partition: off values on R0,
     on values on R1 where the account has a month outside the window and on R0 where it has none,
     and on that fixture the two positions disagree."""
-    assert cvv.EP1_SHOCK_MONTHS_SET_ASIDE_IN_THE_VALUATION is False
+    assert cvv.EP1_SHOCK_MONTHS_SET_ASIDE_IN_THE_VALUATION is True
     records, customers = _with_shock_only_account()
+    monkeypatch.setattr(cvv, "EP1_SHOCK_MONTHS_SET_ASIDE_IN_THE_VALUATION", False)
     off, v_off = _build_and_read_the_margins_ep1_was_handed(monkeypatch, records, customers)
     monkeypatch.setattr(cvv, "EP1_SHOCK_MONTHS_SET_ASIDE_IN_THE_VALUATION", True)
     on, v_on = _build_and_read_the_margins_ep1_was_handed(monkeypatch, records, customers)
@@ -87,7 +88,7 @@ def test_every_snapshot_publishes_r0_and_r1_beside_each_other_and_names_the_one_
     series = cvv.build_three_horizon_clv_snapshots(
         _records(include_late=False), _customers(), PRICE_DIFFERENTIAL_PCT)
     for year in series["years"].values():
-        assert year["margin_rate_in_use"] == "all_months"
+        assert year["margin_rate_in_use"] == "outside_shock"
         assert year["shock_window"] == list(cvv.EP1_SHOCK_MONTHS)
     def pair(y):
         return {a: v["margin_per_settled_year"] for a, v in series["years"][y]["accounts"].items()

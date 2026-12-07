@@ -26,3 +26,13 @@ Landed results, not activity: each item ends in a commit on origin or a publishe
 5. **Wait for the director's yes** before starting the paired R1-on/R1-off run (row `outside-the-23-oct-ruling-the-prereg`). If he says yes tonight, it goes second.
 
 Do not spend tonight's points on bookkeeping, re-filing or re-reading what is already known. If an item blocks, take the next one.
+
+## Done
+
+*Delivery seat, Mon 7 Dec.* No action, as the advisor's withdrawal says. The speed-up and the 97%
+ceiling were for the hours before the 03:00 reset, and the file reached origin after it. The tick
+mode was not changed, and the new week's normal reserve applies. Two items on its list are now
+settled elsewhere: the R1 run is not needed because the director ruled R1 on (ruling file of
+7 Dec), and row 70 stays in CLAUDE.md.
+
+Decision: none -- a usage reading, withdrawn before it was acted on; it answers no recommendation
