@@ -89,6 +89,10 @@ read.
   *7 Dec, later:* the chain's SAP form is built and keyed to the same flag (read at call time), so a flip now
   carries both by construction. On the record it reproduces C3 to £0.01; off, it matches the parent exactly.
   S7 waits only on its flip commit (the default plus `publish_market_feed`) and that pair.
+  *7 Dec, flipped* (the commit that adds this line): `WORLD_GAS_RECORD_IS_SPLICED_SAP` is True, and
+  `publish_market_feed` reads the world's gas through `load_nbp_history()`, so it serves daily SAP. It had read
+  the monthly proxy file directly, so its "daily SAP" was one month's figure repeated. Its pair is the flip
+  against its parent, at seed 20260724, queued behind S8's pair at `/var/tmp/s7pair`.
 
 - **S8. #13, the win leg in the prospect's own pounds** (added 7 Dec). The switch is
   `WIN_A_PROSPECT_IN_ITS_OWN_POUNDS` (`simulation/live_population.py`, built `627a6d189f`). It is a world switch,

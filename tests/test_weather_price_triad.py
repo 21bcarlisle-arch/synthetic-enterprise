@@ -63,8 +63,11 @@ def test_score_is_the_worst_cell_not_the_average(measurement):
     pop = measurement["population_gap"].gap
     worst = measurement["worst_cell"]
     worst_gap = measurement["worst_gap"]
-    # The worst cell is the cold-and-still tail (the cell that stresses the physics).
-    assert worst == "cold_still_tail"
+    # The score is the worst-explained cell, whichever it is. Not pinned to the cold-still tail:
+    # on daily SAP (S7, 7 Dec) the tail's cold-snap gas is an observable, so the linear belief
+    # explains the tail better (gap 0.366 -> 0.202) and calm (0.218) is the worst cell.
+    assert worst_gap == max(c["gap"] for c in per_cell.values())
+    assert per_cell[worst]["gap"] == worst_gap
     # The SCORE (worst cell) is worse than the population average (the steer's point:
     # a model can nail the middle and fail the edge).
     assert worst_gap > pop
@@ -129,7 +132,8 @@ def test_score_cell_present_on_the_real_record(measurement):
     # without being a tautology that always passes.
     assert wpt._SCORE_CELL in measurement["per_cell"]
     assert measurement["per_cell"][wpt._SCORE_CELL]["n"] >= wpt._MIN_CELL_N
-    assert measurement["worst_cell"] == wpt._SCORE_CELL
+    # The score covers the tail: it is never better than the tail's own gap.
+    assert measurement["worst_gap"] >= measurement["per_cell"][wpt._SCORE_CELL]["gap"]
 
 
 def test_ledger_roundtrip_and_reader_sees_numeric_gap(measurement, tmp_path):
@@ -146,5 +150,5 @@ def test_ledger_roundtrip_and_reader_sees_numeric_gap(measurement, tmp_path):
     reloaded = load_gap_ledger(tmp_path / "gap.json")
     assert gap_measured(wpt.WORLD_ATOM_ID, reloaded)
     # the worst-cell provenance is preserved for audit.
-    assert entry["components"]["worst_cell"] == "cold_still_tail"
+    assert entry["components"]["worst_cell"] == measurement["worst_cell"]
     assert "population_gap" in entry["components"]

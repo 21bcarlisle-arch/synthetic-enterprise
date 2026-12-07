@@ -66,6 +66,16 @@ from sim import renewable_capacity_trend as rct
 from sim import weather_price_chain as wpc
 
 
+@pytest.fixture
+def proxy_form(monkeypatch):
+    """W1_7's arms (year=None, year_aware, the dispatchable re-stacking) belong to the chain's proxy
+    form. S7 (on since 7 Dec) prices on the SAP form, which drops them and refuses a call without a
+    record year, so these tests name the form they test rather than ride the default."""
+    import sim.gas_prices_history as g
+
+    monkeypatch.setattr(g, "WORLD_GAS_RECORD_IS_SPLICED_SAP", False)
+
+
 # ── the trajectory itself ─────────────────────────────────────────────────────────────
 def test_trajectory_covers_multiple_years_of_the_real_window():
     traj = rct.fleet_trajectory()
@@ -176,7 +186,7 @@ def test_same_weather_prices_differently_across_years():
     assert float(np.ravel(rd_late)[0]) < float(np.ravel(rd_early)[0])
 
 
-def test_year_none_is_backward_compatible():
+def test_year_none_is_backward_compatible(proxy_form):
     """year=None must reproduce the pre-W1_7 whole-window scalar path byte-for-byte —
     proving the SSP calibration gate is untouched."""
     p = wpc.fit_chain()
@@ -195,7 +205,7 @@ def test_year_none_is_backward_compatible():
 # prices_differently_across_years` above already shows year=early != year=late, but
 # that conflates TWO mechanisms now (renewable fleet growth AND dispatchable-fleet
 # shrinkage) -- these tests isolate the dispatchable-capacity half specifically.
-def test_derive_price_threads_year_into_the_dispatchable_denominator_too():
+def test_derive_price_threads_year_into_the_dispatchable_denominator_too(proxy_form):
     """derive_price must not silently drop `year` on its way to the merit-order call
     -- it must produce EXACTLY what calling price_engine.synthetic_price directly
     with the same (gas, demand, renewable, year) would, proving the re-stacking
@@ -238,7 +248,7 @@ def test_derive_price_year_aware_price_differs_even_with_the_renewable_fleet_hel
     assert price_2016 != price_2025
 
 
-def test_derive_price_on_record_year_aware_layers_dispatchable_capacity_too():
+def test_derive_price_on_record_year_aware_layers_dispatchable_capacity_too(proxy_form):
     """`derive_price_on_record(year_aware=True)` must thread each row's OWN year into
     the dispatchable side as well as the renewable side -- proven by reproducing one
     row's derived price from the underlying per-row demand/renewable/year via
@@ -524,7 +534,7 @@ def test_no_coal_check_FIRES_on_post_retirement_capacity_mutation():
 
 
 # ── year_aware layering onto the ground-truth series the harness measures against ──────
-def test_year_aware_ground_truth_series_layers_the_mechanism_without_reopening_calibration():
+def test_year_aware_ground_truth_series_layers_the_mechanism_without_reopening_calibration(proxy_form):
     """year_aware=False (default) stays byte-identical to the existing series
     (SSP calibration gate not re-opened, R12/S8). year_aware=True actually threads
     each row's own calendar year through the chain -- the mechanism LAYERED onto
@@ -544,7 +554,7 @@ def test_year_aware_ground_truth_series_layers_the_mechanism_without_reopening_c
     )
 
 
-def test_chain_vs_real_ssp_mae_year_aware_is_a_reported_diagnostic_not_a_target():
+def test_chain_vs_real_ssp_mae_year_aware_is_a_reported_diagnostic_not_a_target(proxy_form):
     """R12: report both MAEs; never assert one beats the other (that would be
     tuning the validator to flatter the mechanism, the sibling of goal-seeking the
     company's own margin)."""

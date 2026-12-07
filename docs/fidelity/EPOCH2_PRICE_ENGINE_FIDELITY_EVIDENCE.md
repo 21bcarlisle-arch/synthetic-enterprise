@@ -74,6 +74,25 @@ black-box linear fit.
 **Hard bar set by the recalibration brief:** MAE ≤ £34/MWh — **cleared** (£32.79, a further
 £1.17/MWh below the OLS baseline that set the bar).
 
+#### 2.1a On the world's gas record from 7 Dec 2026 (S7: GB daily SAP from 2018)
+
+The table above was fitted on the monthly TTF proxy. S7 (`WORLD_GAS_RECORD_IS_SPLICED_SAP`, on since 7 Dec 2026)
+splices daily SAP from 2018. The engine's constants are unchanged, and the same live recompute
+(`background/fidelity_emitter._fit_price_engine_live`, same n=157,106) now reads:
+
+| Metric | Naive (gas floor alone) | 3-feature OLS (emitter's live recompute) | Recalibrated engine |
+|---|---|---|---|
+| MAE | £35.259/MWh | £32.782/MWh | **£31.459/MWh** |
+| RMSE | | | **£69.295/MWh** |
+| R² | | | **0.4332** |
+
+**Correction, beside the table above:** the 3-feature OLS reads £34.143 on the proxy, not £33.96,
+from 24 Nov 2026. AGWS is now counted once per half-hour (`409c5ab039`). Before that, republished
+half-hours added wind twice, and the OLS's wind feature carried the doubles. Measured one variable,
+7 Dec: the OLS reads £33.958 at `409c5ab039`'s parent and £34.143 at `409c5ab039`, and the engine's
+MAE is £32.790 at both, because its form does not read AGWS wind. The engine still beats the OLS,
+by £1.35 rather than £1.17. Measured 7 Dec 2026, both gas positions, in one process.
+
 ### 2.2 Lift over the naive gas-floor-alone baseline
 
 ```

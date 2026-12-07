@@ -50,25 +50,57 @@ def real_record(live_fit, per_cell):
 # The live fit itself -- real data, matches the documented calibration
 # ===========================================================================
 
-def test_live_fit_matches_documented_full_window_calibration(live_fit):
-    """docs/fidelity/EPOCH2_PRICE_ENGINE_FIDELITY_EVIDENCE.md documents
-    MAE=£32.790/MWh, RMSE=£70.159/MWh, R2=0.4190 on the full real window
-    (n=157,106). This emitter RECOMPUTES the fit live rather than reading
-    that document -- assert the live numbers land on the documented ones
-    (proving this is the same real evidence, not a divergent recompute)."""
-    fit = live_fit["model_fit"]
-    assert live_fit["n"] == 157_106
-    assert fit["mae"] == pytest.approx(32.790, abs=0.01)
-    assert fit["rmse"] == pytest.approx(70.159, abs=0.01)
-    assert fit["r2"] == pytest.approx(0.4190, abs=0.001)
+#: Each position of S7 against the figures documented for it (EPOCH2 evidence §2.1 proxy, §2.1a SAP).
+_DOCUMENTED = {
+    False: dict(mae=32.790, rmse=70.159, r2=0.4190, floor=35.775, ols=34.143),
+    True: dict(mae=31.459, rmse=69.295, r2=0.4332, floor=35.259, ols=32.782),
+}
 
 
-def test_live_fit_naive_family_matches_documented_baselines(live_fit):
-    """Doc: naive gas-floor-alone MAE=£35.775/MWh; 3-feature OLS
-    MAE=£33.96/MWh. Both naive-family members must reproduce those figures
-    live."""
-    assert live_fit["naive_floor_mae_full"] == pytest.approx(35.775, abs=0.01)
-    assert live_fit["naive_ols_mae_full"] == pytest.approx(33.958, abs=0.01)
+@pytest.fixture(scope="module")
+def fit_by_position():
+    import sim.gas_prices_history as g
+
+    saved = g.WORLD_GAS_RECORD_IS_SPLICED_SAP
+    try:
+        out = {}
+        for on in (False, True):
+            g.WORLD_GAS_RECORD_IS_SPLICED_SAP = on
+            out[on] = fem._fit_price_engine_live()
+        return out
+    finally:
+        g.WORLD_GAS_RECORD_IS_SPLICED_SAP = saved
+
+
+def test_live_fit_matches_documented_full_window_calibration(live_fit, fit_by_position):
+    """docs/fidelity/EPOCH2_PRICE_ENGINE_FIDELITY_EVIDENCE.md documents the full-window fit
+    (n=157,106) on each gas record: §2.1 on the TTF proxy, §2.1a on daily SAP (S7). This emitter
+    RECOMPUTES the fit live rather than reading that document. Assert that each position lands on
+    its documented figures and that the default fit is the switch's own position, so this is
+    the same real evidence and not a divergent recompute."""
+    import sim.gas_prices_history as g
+
+    assert live_fit["model_fit"] == fit_by_position[g.WORLD_GAS_RECORD_IS_SPLICED_SAP]["model_fit"]
+    for on, doc in _DOCUMENTED.items():
+        fit = fit_by_position[on]["model_fit"]
+        assert fit_by_position[on]["n"] == 157_106
+        assert fit["mae"] == pytest.approx(doc["mae"], abs=0.01)
+        assert fit["rmse"] == pytest.approx(doc["rmse"], abs=0.01)
+        assert fit["r2"] == pytest.approx(doc["r2"], abs=0.001)
+
+
+def test_live_fit_naive_floor_matches_documented_baselines(fit_by_position):
+    """The naive gas-floor-alone MAE, per gas record (§2.1, §2.1a)."""
+    for on, doc in _DOCUMENTED.items():
+        assert fit_by_position[on]["naive_floor_mae_full"] == pytest.approx(doc["floor"], abs=0.01)
+
+
+def test_live_fit_naive_family_matches_documented_baselines(fit_by_position):
+    """The 3-feature OLS naive member, per gas record. On the proxy it is £34.143 from the AGWS
+    dedup (409c5ab039): the earlier £33.958 counted republished wind half-hours twice (§2.1a's
+    correction, measured one variable at the dedup and its parent)."""
+    for on, doc in _DOCUMENTED.items():
+        assert fit_by_position[on]["naive_ols_mae_full"] == pytest.approx(doc["ols"], abs=0.01)
 
 
 def test_lift_is_over_the_best_of_family_not_the_weaker_baseline(real_record):

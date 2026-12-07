@@ -13,14 +13,12 @@ here was always right (the world publishes prices, the supplier observes them);
 what was wrong was that the entry point sat inside a company module, making a
 legitimate crossing indistinguishable from an illegitimate one.
 """
-import csv
 import json
 from pathlib import Path
 
 from company.interfaces.market_feed_publication import publish_feed
 
 SSP_CACHE = Path("sim/cache/elexon_ssp_full.json")
-NBP_CSV = Path("sim/gas_data/nbp_sap.csv")
 FEED_PATH = Path("docs/market_data/price_feed.json")
 
 
@@ -28,35 +26,29 @@ def build_feed_prices(n_elec_periods: int = 48, n_gas_days: int = 10) -> list[di
     """Return recent spot prices from SIM data sources.
 
     Electricity: last n_elec_periods (48 = 24h) from Elexon SSP.
-    Gas: last n_gas_days daily NBP SAP prices.
+    Gas: the last n_gas_days of the world's gas record, through `load_nbp_history()` so the feed
+    follows S7 (`WORLD_GAS_RECORD_IS_SPLICED_SAP`): daily SAP when on. It used to read the monthly
+    TTF proxy file directly, so its "daily SAP" was one month's proxy repeated.
     """
     prices: list[dict] = []
 
     if SSP_CACHE.exists():
         ssp = json.loads(SSP_CACHE.read_text())
-        for record in ssp[-n_elec_periods:]:
+        for record in (ssp[-n_elec_periods:] if n_elec_periods > 0 else []):
             prices.append({
                 "fuel": "electricity",
                 "period": record.get("startTime", ""),
                 "price_gbp_per_mwh": record.get("systemSellPrice", 0.0),
             })
 
-    if NBP_CSV.exists():
-        rows: list[tuple[str, str]] = []
-        with open(NBP_CSV) as f:
-            for row in csv.reader(f):
-                if len(row) == 2:
-                    rows.append((row[0], row[1]))
-        for date_str, price_str in rows[-n_gas_days:]:
-            try:
-                price = float(price_str)
-            except ValueError:
-                continue
-            prices.append({
-                "fuel": "gas",
-                "period": date_str + "T00:00:00Z",
-                "price_gbp_per_mwh": price,
-            })
+    from sim.gas_prices_history import load_nbp_history
+
+    for record in (load_nbp_history()[-n_gas_days:] if n_gas_days > 0 else []):
+        prices.append({
+            "fuel": "gas",
+            "period": record["settlementDate"] + "T00:00:00Z",
+            "price_gbp_per_mwh": float(record["systemSellPrice"]),
+        })
 
     return prices
 

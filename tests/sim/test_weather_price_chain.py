@@ -29,6 +29,9 @@ from sim import weather_price_chain as wpc
 # A test input for the carbon argument, not a domain value: CPS + an allowance price of
 # the order the record shows (GBP 22-98/t across 2016-2025).
 _CARBON = 40.0
+# A record year, because the SAP form (S7, on since 7 Dec) prices a day only at its year's
+# net-export level and demand year term, and refuses a call that names no year.
+_YEAR = 2019
 
 
 @pytest.fixture(scope="module")
@@ -76,7 +79,7 @@ def test_r15_i1_price_is_derived_not_drawn(record, params):
     frozen = wpc.derive_price(
         temp_c=np.full(n, 10.0), wind_speed_ms=np.full(n, 6.0),
         cloud_pct=np.full(n, 50.0), day_of_year=np.full(n, 100),
-        gas_price=np.full(n, 30.0), params=params, carbon_price_gbp_per_tonne=_CARBON,
+        gas_price=np.full(n, 30.0), params=params, carbon_price_gbp_per_tonne=_CARBON, year=_YEAR,
     )
     assert float(np.std(frozen)) < 1e-6       # the control FIRES: no weather -> no price move
 
@@ -105,16 +108,16 @@ def test_r15_i3_merit_order_monotone_in_cold(params):
     # price must not fall.
     warm = wpc.derive_price(temp_c=8.0, wind_speed_ms=6.0, cloud_pct=50.0,
                             day_of_year=15, gas_price=40.0, params=params,
-                            carbon_price_gbp_per_tonne=_CARBON)
+                            carbon_price_gbp_per_tonne=_CARBON, year=_YEAR)
     cold = wpc.derive_price(temp_c=-3.0, wind_speed_ms=6.0, cloud_pct=50.0,
                             day_of_year=15, gas_price=40.0, params=params,
-                            carbon_price_gbp_per_tonne=_CARBON)
+                            carbon_price_gbp_per_tonne=_CARBON, year=_YEAR)
     assert cold > warm
     # still-and-cold is dearer still than cold-but-windy (low wind -> low output
     # -> tighter residual).
     cold_windy = wpc.derive_price(temp_c=-3.0, wind_speed_ms=12.0, cloud_pct=50.0,
                                   day_of_year=15, gas_price=40.0, params=params,
-                            carbon_price_gbp_per_tonne=_CARBON)
+                            carbon_price_gbp_per_tonne=_CARBON, year=_YEAR)
     assert cold > cold_windy
 
 
@@ -134,7 +137,7 @@ def test_r15_i3_price_monotone_in_residual_demand(params, monkeypatch):
     assert float(temps.max()) <= wpc.T_HEAT_C          # pure-HDD sweep (no CDD kink)
     kw = dict(wind_speed_ms=np.full(60, 6.0), cloud_pct=np.full(60, 50.0),
               day_of_year=np.full(60, 15), gas_price=np.full(60, 40.0), params=params,
-              carbon_price_gbp_per_tonne=_CARBON)
+              carbon_price_gbp_per_tonne=_CARBON, year=_YEAR)
     price = wpc.derive_price(temp_c=temps, **kw)
     rd = wpc.residual_demand(temps, kw["wind_speed_ms"], kw["cloud_pct"],
                              kw["day_of_year"], params)
@@ -174,10 +177,17 @@ def test_r15_i4_spike_comes_from_weather_residual_coupling(params):
     cut_all = dataclasses.replace(params, demand_b_hdd=0.0, demand_b_cdd=0.0,
                                   wind_fleet_mw=0.0, solar_fleet_mw=0.0)
     collapsed = wpc.cold_still_spike(cut_all)
-    assert collapsed["spike_ratio"] < 1.35
-    # The collapse removes at least three quarters of the excess over 1 (measured 24 Nov,
-    # fleet curve: 1.90 -> 1.20; the single curve's ratio was larger, so was its fall).
-    assert collapsed["spike_ratio"] - 1.0 < 0.25 * (healthy["spike_ratio"] - 1.0)
+    # Keyed to the property, not a number: with both couplings cut, what remains is the gas the
+    # tail days paid, so the ratio is bounded by the tail's gas over the rest's (carbon is additive
+    # in the floor and only pulls it towards 1). The healthy chain must break that bound, or the
+    # spike would not be weather. Measured 7 Dec: proxy gas 1.23 bounds 1.20 (healthy 1.90);
+    # daily SAP 1.63 bounds 1.49 (healthy 2.00), because daily SAP carries cold-snap gas that the
+    # monthly proxy averaged away. The old pin (< 1.35) was the proxy's gas ratio.
+    out = wpc.derive_price_on_record(cut_all)
+    tail = wpc.cold_still_tail_mask(out)
+    gas_ratio = float(out["gas_price"][tail].mean() / out["gas_price"][~tail].mean())
+    assert collapsed["spike_ratio"] <= gas_ratio
+    assert healthy["spike_ratio"] > gas_ratio
 
 
 def test_r12_chain_vs_real_ssp_is_a_reported_diagnostic(params):
@@ -227,7 +237,7 @@ def test_the_price_leg_refuses_a_call_without_carbon(params):
     under-prices silently. The refusal must name its reason, and the same call with carbon
     must price (the branch is takeable both ways)."""
     kw = dict(temp_c=5.0, wind_speed_ms=6.0, cloud_pct=50.0, day_of_year=15, gas_price=40.0,
-              params=params)
+              params=params, year=_YEAR)
     with pytest.raises(wpc.CarbonRequiredError, match="carbon"):
         wpc.derive_price(**kw)
     low = wpc.derive_price(**kw, carbon_price_gbp_per_tonne=20.0)

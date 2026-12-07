@@ -1,10 +1,11 @@
 """Phase 80 tests: market price feed publication."""
 import json
-import pytest
 from pathlib import Path
 
-from simulation.publish_market_feed import build_feed_prices, publish, SSP_CACHE, NBP_CSV
+import pytest
+
 from company.market.price_feed import PriceFeed
+from simulation.publish_market_feed import build_feed_prices, publish
 
 
 def test_build_feed_prices_returns_nonempty():
@@ -100,3 +101,24 @@ def test_build_feed_mixed_elec_and_gas():
     fuels = [p["fuel"] for p in prices]
     assert fuels.count("electricity") == 3
     assert fuels.count("gas") == 2
+
+
+def test_the_feeds_gas_follows_the_worlds_gas_switch(monkeypatch):
+    """Defect: the feed read the monthly TTF proxy file directly, so S7's flip to daily SAP never
+    reached it. Each position of the switch must serve its own record's tail."""
+    import sim.gas_prices_history as g
+
+    served = {}
+    for on in (False, True):
+        monkeypatch.setattr(g, "WORLD_GAS_RECORD_IS_SPLICED_SAP", on)
+        served[on] = [p["price_gbp_per_mwh"] for p in build_feed_prices(n_elec_periods=0, n_gas_days=5)]
+    assert served[False] == [r["systemSellPrice"] for r in g.load_ttf_proxy_history()[-5:]]
+    assert served[True] == [r["systemSellPrice"] for r in g.load_gas_baseline_spliced()[-5:]]
+    assert served[False] != served[True]
+
+
+def test_zero_gas_days_serves_no_gas():
+    """Defect: rows[-0:] is the whole record, so a count of 0 published every period held, on
+    either fuel."""
+    assert [p for p in build_feed_prices(n_elec_periods=2, n_gas_days=0) if p["fuel"] == "gas"] == []
+    assert [p for p in build_feed_prices(n_elec_periods=0, n_gas_days=2) if p["fuel"] != "gas"] == []

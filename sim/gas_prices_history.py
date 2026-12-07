@@ -120,10 +120,10 @@ def write_csv(records: list[dict], path: str) -> None:
 #: S7 in the switch order (SEAT_RECORD_THE_DEFAULT_OFF_SWITCHES_AND_THE_ORDER_THEY_FLIP_IN_2026-11-24 §3).
 #: On, `load_nbp_history()` -- the name every world gas reader and run_scenario's forward patch bind --
 #: returns the record with GB daily SAP from 2018-01-01 (decided 18 Nov, blind to company results:
-#: SEAT_RESULT_SPLICING_DAILY_SAP_INTO_THE_WORLDS_GAS_BASELINE_FROM_2018_2026-11-18). Off until its
-#: one-variable book: world switches go on the standing book one at a time. The flip must carry the
-#: weather-to-price chain's SAP form in the same change; the chain reads the proxy by name until then.
-WORLD_GAS_RECORD_IS_SPLICED_SAP = False
+#: SEAT_RESULT_SPLICING_DAILY_SAP_INTO_THE_WORLDS_GAS_BASELINE_FROM_2018_2026-11-18). Taken 7 Dec:
+#: the weather-to-price chain's SAP form (fefd760fc7) reads this flag at call time, so the flip moves
+#: the gas record and the chain together. Its book is a one-variable pair at the flip and its parent.
+WORLD_GAS_RECORD_IS_SPLICED_SAP = True
 
 
 def load_nbp_history(path: str | None = None) -> list[dict]:

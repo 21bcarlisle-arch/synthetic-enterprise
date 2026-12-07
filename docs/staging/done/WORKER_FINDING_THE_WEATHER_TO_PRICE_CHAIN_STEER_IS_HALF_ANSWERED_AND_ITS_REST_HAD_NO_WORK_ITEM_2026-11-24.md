@@ -975,3 +975,33 @@ will re-fire the hold, so the next re-arm should move the file aside itself.
 - **What is left of 1-6:** the S7 flip itself, a one-line default plus `simulation/publish_market_feed.py`,
   which reads `nbp_sap.csv` directly. Its book is a one-variable pair at the flip commit and its parent. After
   that comes item 5's forward levy, on a forward price that needs the two missing forward levels above.
+
+## Progress, 7 Dec (worker, item 4's build is taken: S7 flipped)
+
+- **S7 is on.** `WORLD_GAS_RECORD_IS_SPLICED_SAP` is now True, so the world's gas record and the chain's SAP form
+  (`fefd760fc7`) move together. `simulation/publish_market_feed` now reads `load_nbp_history()`. It had read the
+  monthly proxy file directly, and `[-0:]` published the whole record on either fuel when asked for none.
+  Both are fixed, and each fix has a control.
+- **The world pressed back on one pin, which was re-keyed to its property.** With both weather couplings cut,
+  the cold-still spike's remainder is 1.20 on the proxy and 1.49 on SAP. The test's `< 1.35` was the proxy's gas
+  ratio. On tail days, daily SAP is 44 against 27 on the rest, a ratio of 1.63; the proxy's ratio is 1.23,
+  because daily SAP carries cold-snap gas and the monthly proxy averaged it away. The control now asserts
+  that the remainder sits at or below the tail's gas ratio and that the healthy spike (2.00 on SAP, 1.90 on the
+  proxy) breaks it.
+- **Synthetic-weather unit tests now name a record year (2019).** The SAP form refuses a call with no year, by
+  design (`YearLevelRequiredError`). Every production caller goes through `derive_price_on_record`, which
+  carries each day's year.
+- **The world pressed back on the W1_6 triad's premise.** On daily SAP, the company's linear belief (gas +
+  temperature + wind, all observables) explains the cold-still tail far better: the gap goes from 0.366 to
+  0.202, and the population gap from 0.192 to 0.150. `calm` (0.218) is now the worst cell. The spike was
+  partly gas the proxy had hidden, and a real supplier sees gas. The triad's tests had pinned the worst cell
+  by name. They are re-keyed to the property (the score is the worst cell, and it covers the tail). The
+  triad's claim that the belief "under-predicts the spike" is weaker than it was. I cannot yet say how much of
+  the remaining tail gap is merit-order convexity rather than gas.
+- **The price engine's fidelity evidence on SAP** (`EPOCH2_PRICE_ENGINE_FIDELITY_EVIDENCE.md` §2.1a):
+  MAE £32.79 → £31.46, R² 0.419 → 0.433, naive floor £35.78 → £35.26, with the constants unchanged. The
+  proxy's OLS red on the HEAD register (£34.14 against £33.96) is kept red.
+- **Still owed:** S7's one-variable book pair, which is queued behind S8's pair. Forward years in the SAP form
+  need a forward net-flow level and an ND level. `forward_years.json` carries neither band (electricity page
+  §5a and §8a source them), so a forward chain price is refused by name. Item 5's forward levy waits on that
+  forward price.
