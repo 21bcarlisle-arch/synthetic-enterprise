@@ -231,3 +231,48 @@ def test_the_same_ref_recurring_refreshes_one_item_in_place(tmp_path):
     assert "`b.md`" in text and "2222222222" in text, "with the newer contents"
     assert "1111111111" not in text
     assert text.count("## Aged out at `{}`".format(other)) == 1
+
+
+def test_a_staged_blob_origins_history_holds_does_not_keep_an_abandoned_copy_forever(world):
+    """THE INDEX VERSION IS LOST ONLY IF NO BRANCH HOLDS IT. Measured on the shared tree
+    2026-12-07, 110 behind: a worker tick killed 2 Dec left the GB time-convention steer's done file
+    staged at a blob origin's c99ccf892 had itself written, with its own rival draft on disk. This
+    class refused it on every cadence ("the index holds a THIRD version ... preserving the disk
+    would lose it"), and the all-or-nothing rule held 60 other paths behind it. `restore_tracked_twin`
+    already drops exactly such an entry via `_staged_blob_refusal`; the verdict now asks that same
+    rule instead of a stricter copy of it.
+
+    MUTATIONS, each applied and reverted 2026-12-07: restore the strict `index_blob not in (HEAD,
+    disk)` check and `held_on_origin` stays held, so the partition line reds. Drop the check
+    entirely and `unheld` STILL does not advance -- the clearing act re-asks the same rule and
+    refuses mid-clear -- so the partition line alone is blind to it (an equivalence in outcome, by
+    defence in depth); the last two asserts red instead, because the verdict must refuse before
+    anything is preserved, not after."""
+    seed, clone_at = world
+    done = "docs/staging/advisor/done/A_STEER.md"
+    _commit(seed, "README", b"r\n", "c0")
+    held_on_origin, unheld = clone_at("held_on_origin"), clone_at("unheld")
+    _commit(seed, done, b"steer\n## Done\norigin's first landing\n", "origin lands it")
+    _commit(seed, done, b"steer\n## Done\norigin's later revision\n", "origin revises it")
+    for tree, staged in ((held_on_origin, b"steer\n## Done\norigin's first landing\n"),
+                         (unheld, b"steer\n## Done\na lane's staged work nobody holds\n")):
+        _git(tree, "fetch", "-q", "origin")
+        (tree / done).parent.mkdir(parents=True, exist_ok=True)
+        (tree / done).write_bytes(staged)
+        _git(tree, "add", done)
+        (tree / done).write_bytes(b"steer\n## Done\nthe killed tick's rival draft\n")
+        _age(tree / done, 111)
+
+    refuse_orphans = {"orphans_fn": lambda _p, paths: {p: (False, "fixture: refused") for p in paths}}
+    out = {n: _advance(t, **refuse_orphans) for n, t in (("held", held_on_origin), ("unheld", unheld))}
+
+    assert (out["held"]["advanced"], out["unheld"]["advanced"]) == (True, False), \
+        {k: v["reason"] for k, v in out.items()}
+    assert (held_on_origin / done).read_bytes() == b"steer\n## Done\norigin's later revision\n"
+    ref = _abandoned_refs(held_on_origin)[0]
+    assert _git(held_on_origin, "show", "{}:{}".format(ref, done)) == \
+        "steer\n## Done\nthe killed tick's rival draft", "the disk's bytes must be on the ref first"
+    assert _git(unheld, "show", ":{}".format(done)) == \
+        "steer\n## Done\na lane's staged work nobody holds", "an unheld staged blob is never dropped"
+    assert "THIRD version" in out["unheld"]["reason"], out["unheld"]["reason"]
+    assert not _abandoned_refs(unheld), "a refused verdict preserves and touches nothing"

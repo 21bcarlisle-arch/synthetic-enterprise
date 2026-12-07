@@ -1447,11 +1447,14 @@ def abandoned_copy_verdicts(project: Path | None = None, paths: list[str] | None
                                      "({}), so it is not aged out".format(age, exc))
             continue
         if staged.returncode == 0:
-            index_blob = (staged.stdout or "").strip()
-            if index_blob not in (_blob_in_head(project, path), _blob_here(project, path)):
-                verdicts[path] = (False, "untouched {:.1f}h, but the index holds a THIRD version, "
-                                         "equal to neither HEAD nor the disk, and preserving the "
-                                         "disk would lose it".format(age))
+            # The clearing act is `restore_tracked_twin`, which drops the entry by exactly this rule.
+            # A stricter copy here (HEAD or disk only) held the shared tree 110 behind for days on
+            # a staged blob origin's own history wrote (2026-12-07).
+            refusal = _staged_blob_refusal(project, path, _blob_in_head(project, path))
+            if refusal:
+                verdicts[path] = (False, "untouched {:.1f}h, but the index holds a THIRD version "
+                                         "and preserving the disk would lose it: {}".format(
+                                             age, refusal))
                 continue
         verdicts[path] = (True, "untouched {:.1f}h (over the {}h abandonment line) and in none of "
                                 "the six lossless classes, so it is ABANDONED: preserved on a ref, "
