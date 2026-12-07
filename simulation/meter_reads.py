@@ -921,6 +921,19 @@ class SimulatedReadFeed:
             return "smart"
         return meter_type
 
+    def meter_exchanged_on(self, customer_id: str, period_end: str) -> Optional[str]:
+        """The date this supply point's meter was exchanged, once `period_end` has reached it; else None.
+
+        The supplier fitted the meter, so the date is on its own metering record (s.4e). Without it a
+        bill's type moves Traditional -> Smart with nothing on the record to permit the move, which
+        INV_METER_TYPE_ONE_VALUE_PER_SUPPLY_POINT refuses (195 supply points on the 49c49f49f1 book).
+        A date after `period_end` is never returned: the record holds no exchange that has not happened.
+        """
+        exchanged = self._exchanged_on.get(customer_id)
+        if exchanged is not None and str(period_end)[:10] >= exchanged:
+            return exchanged
+        return None
+
     def _meter_of(self, customer_id: str) -> dict:
         return {**self._meter.get(customer_id, {}), "must_read_arm": self.must_read_arm}
 

@@ -1102,6 +1102,30 @@ def test_every_leg_of_the_meter_type_row_is_reachable():
     assert _grade_one(i, old_book, typed)[:2] == ("BREACHED", ["above"])
 
 
+def test_where_the_record_dates_its_exchanges_an_undated_first_change_breaches_again():
+    """A book whose bills carry `meter_exchanged_on` (the supplier's record of the visit, 7 Dec) must
+    date its one traditional -> smart change inside that bill's window. Undated or out of window it
+    breaches; in a book with no dates at all the first-smart-bill reading still stands. So the
+    permission cannot pass a relabel that has no exchange behind it, once the record can say so.
+
+    Mutation, run and reverted 2026-12-07: dropping the window test (`continue` whenever the book
+    dates exchanges) reds the second and third asserts."""
+    def acct(cid, exchanged=None):
+        pm = {"header": "Smart"}
+        a = dict(_printed_account(cid, "electricity", {"meter_type": "Smart", "panel_meters": pm}), customer_id=cid)
+        a["periods"] = [{"period_start": "2020-%02d-01" % m, "period_end": "2020-%02d-28" % m,
+                         "commodity": "electricity", "meter_type": t,
+                         "meter_exchanged_on": exchanged if m >= 2 else None}
+                        for m, t in enumerate(["traditional", "smart", "smart"], 1)]
+        return a
+    i = "INV_METER_TYPE_ONE_VALUE_PER_SUPPLY_POINT"
+    dated = acct("D", "2020-02-10")
+    assert _grade_one(i, dated)[:2] == ("CLEAN", [])
+    assert _grade_one(i, dated, acct("U"))[:2] == ("BREACHED", ["above"])
+    assert _grade_one(i, acct("O", "2020-03-10"))[:2] == ("BREACHED", ["above"])
+    assert _grade_one(i, acct("U"))[:2] == ("CLEAN", [])
+
+
 def test_every_leg_of_the_estimate_follows_the_reads_row_is_reachable():
     """On the reads rung (the supplier's reads span the declared switch from the supply start), an
     estimate at the rate the last reads show passes and three times it breaches; a single quote-rung

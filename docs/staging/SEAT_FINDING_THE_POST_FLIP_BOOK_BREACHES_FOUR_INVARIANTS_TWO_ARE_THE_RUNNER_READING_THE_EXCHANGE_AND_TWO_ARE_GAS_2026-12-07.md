@@ -68,3 +68,21 @@ publish is refused on those two, named above, until P1's run is graded.
 
 - Drop the per-bill type test in `ev_smart_billed_on_reads`: `test_a_smart_share_counts_only_bills_read_from_the_smart_meter` reds.
 - Permit every traditional → smart change, or every first change: `test_every_leg_of_the_meter_type_row_is_reachable` reds.
+
+## Progress, 7 Dec (worker): the exchange date is now on the record, and leg 2 checks it
+
+- **The concurrent attribution agrees.** The worker took the same draw in parallel. It re-ledgered
+  D48's own flip pair (`16a17bbf3e`, one variable). Fuel legs whose bill type changes: 0 off, 187 on.
+  Electricity 2016 smart-bill estimates: 0.545 by header and 0.110 by each bill's own meter in the
+  on arm, against 0.110 off. That matches the cause in the table above for both rows.
+- **One step past the reading fix.** The row permits Traditional → Smart "with a date". Dating the
+  move by the first smart bill infers the date from the change it permits, so any single relabel
+  passes. The supplier fitted the meter, so the date is its own (§4e, corrected beside its claim).
+  Each bill from the exchange now carries `meter_exchanged_on`: the world feed, then the bill, the
+  ledger and the raw export. Switched off, no key is added.
+  - **Where a book carries the field,** leg 2 requires that date inside the bill's window.
+  - **Books without it,** including the 49c49f49f1 book graded above, keep the first-smart-bill rule.
+    So this commit does not move that grade (still 9 across the two gas rows).
+- **Controls:** a dropped stamp reds the bill test, and a dropped window test reds the runner test.
+  Both were run and reverted.
+- **Still a GAP:** the new serial and the removal read, as above.

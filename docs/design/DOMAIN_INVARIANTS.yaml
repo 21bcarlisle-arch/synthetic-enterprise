@@ -2825,7 +2825,7 @@ invariants:
   family: read_duty
   grades: invoice
   counts: >-
-    Per book, per fuel, per year: the share of bills on accounts whose meter_type is Smart that carry read_type E. Numerator: Smart bills with read_type E. Denominator: all Smart bills in the year (A, E and
+    Per book, per fuel, per year: the share of bills billed on a Smart meter (the meter_type the bill's own period carries; before 2026-12-07 the account's header, which since the D48 exchange counted an exchanged account's traditional-era bills as Smart) that carry read_type E. Numerator: Smart bills with read_type E. Denominator: all Smart bills in the year (A, E and
     M; M is in the denominator only, because its meaning is not published to this reader). Unit graded: per fuel-year of the book, with a per-account flag.
   statement: >-
     A smart meter in smart mode sends its supplier the reads the supplier needs to bill, without consent: monthly data was never consent-gated, and since 3 November 2022 SLC 47 makes daily (Old System) or

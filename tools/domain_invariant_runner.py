@@ -2472,6 +2472,7 @@ def ev_meter_type_one_value(inv, book):
     # field" is a fact about the book, not the period: re-grading a 37abacdf42 book breached 1,293 of
     # 1,293 on bills that could not carry a type. One typed bill anywhere and None means unknown.
     book_carries_the_field = any(p.get("meter_type") is not None for a in book for p in a.periods)
+    book_dates_exchanges = any(p.get("meter_exchanged_on") for a in book for p in a.periods)
     for a in book:
         pm = (a.printed or {}).get("panel_meters")
         if not pm:
@@ -2491,18 +2492,26 @@ def ev_meter_type_one_value(inv, book):
             tally.hit("breach", "{} {} header={} but {}".format(a.cid, a.fuel, header, bad), 1, 0, "above")
         billed = [(p["period_start"], _meter_word("bill", {"smart": True, "traditional": False}.get(p["meter_type"])))
                   for p in a.periods if book_carries_the_field and "meter_type" in p]
+        ends = {p["period_start"]: (p.get("period_end"), p.get("meter_exchanged_on")) for p in a.periods}
         if not billed:
             continue
         if header != "hh" and header != billed[-1][1]:
             tally.hit("breach", "{} {} header={} but its latest bill holds {}".format(
                 a.cid, a.fuel, header, billed[-1][1]), 1, 0, "above")
-        changes = [(when, was, now) for (_, was), (when, now) in zip(billed, billed[1:]) if now != was]
-        for k, (when, was, now) in enumerate(changes):
+        changes = [(prev, when, was, now) for (prev, was), (when, now) in zip(billed, billed[1:]) if now != was]
+        for k, (prev, when, was, now) in enumerate(changes):
             # One traditional -> smart change is the exchange (41edb5fcd put it in the world), dated
             # by the first bill read from the new meter: the observable unbilled_energy_and_revenue_
             # assurance.md s.4e names. Anything else is a type that moved with no exchange behind it.
+            # A book whose bills carry `meter_exchanged_on` (the supplier's own record of the visit)
+            # must also date that change inside the bill's window, so a relabel with no exchange behind
+            # it breaches again rather than passing as the first change.
             if k == 0 and (was, now) == ("traditional", "smart"):
-                continue
+                if not book_dates_exchanges:
+                    continue
+                was_end, now_end, on = ends[prev][0], ends[when][0], ends[when][1]
+                if on and was_end and now_end and str(was_end)[:10] < str(on)[:10] <= str(now_end)[:10]:
+                    continue
             tally.hit("breach", "{} {} the bill from {} holds {} after {}, with no exchange date".format(
                 a.cid, a.fuel, when, now, was), 1, 0, "above")
     return tally

@@ -98,3 +98,19 @@ def test_with_the_switch_off_the_bill_run_is_byte_identical_to_one_type_per_acco
     before, _ = _bills(_OneTypePerAccount(SimulatedReadFeed(smart_meter_exchange=False, base_seed=42)))
     assert json.dumps(now, sort_keys=True, default=str) == json.dumps(before, sort_keys=True, default=str)
     assert {b["meter_type"] for b in now} == {"traditional"}
+
+
+def test_each_bill_from_the_exchange_carries_its_date_and_no_bill_before_it_does(traditional_account):
+    """The row INV_METER_TYPE_ONE_VALUE_PER_SUPPLY_POINT permits Traditional -> Smart only "with a
+    date" on the record. Before 2026-12-07 the bill moved type with none, and the publish was refused
+    on 195 supply points (49c49f49f1). The date is the supplier's own (it fitted the meter); no bill
+    whose period ends before the exchange carries it, so no future date crosses.
+
+    Mutation, run and reverted 2026-12-07: dropping the `meter_exchanged_on` stamp in
+    `build_monthly_bills` reds the first assert."""
+    bills, _ = _bills(SimulatedReadFeed(smart_meter_exchange=True, base_seed=42))
+    dated = {b["period_end"]: b.get("meter_exchanged_on") for b in bills}
+    assert {pe: d for pe, d in dated.items() if d} == {pe: EXCHANGED_ON for pe in dated if pe >= EXCHANGED_ON}
+    assert all(d is None for pe, d in dated.items() if pe < EXCHANGED_ON)
+    off, _ = _bills(SimulatedReadFeed(smart_meter_exchange=False, base_seed=42))
+    assert not any("meter_exchanged_on" in b for b in off)

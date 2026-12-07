@@ -1620,6 +1620,18 @@ stated belief. It is a belief about an average, not a measured supplier rate.
   reads arrive from a smart meter. That is the observable, the same fact the acquisition stamp
   already rendered, and no future date crosses the wall: the company learns of an exchange only from
   a read taken after it.
+  **Correction, 2026-12-07, beside the claim.** "Only from a read taken after it" contradicts this
+  section's own second bullet: the supplier fitted the meter, so the exchange date is on its own
+  metering record. Built that way, the bill's type moved Traditional to Smart with no date on the
+  record, and `INV_METER_TYPE_ONE_VALUE_PER_SUPPLY_POINT` (which permits the move only "with a date")
+  refused the publish on 195 supply points of the `49c49f49f1` book. On D48's own pair (`16a17bbf3e`, one
+  variable) the ledger's type changes were 0 off and 187 on. The runner first permitted one change dated
+  by the first smart bill (`9d5c556d2b`). Each bill from the exchange now also carries
+  `meter_exchanged_on`, and no bill before it does. Where a book carries that field, the row checks the
+  recorded date rather than inferring it. **GAP:** a real exchange also fits a new meter with a new
+  serial and takes a removal read on the old one (the D0150 flow). The record keeps one serial for life,
+  so every serial-keyed row reads two meters as one. Not built: it moves a dozen serial-keyed rows and the
+  page, and none of them can be graded without a full run.
 - **Behind a switch, now on by default (2026-12-01).** Turning it on moves every traditional
   account's reads after its exchange date, which moves the world digest. It landed off while the
   value arms were graded on the old world. It was flipped on once the off/on pair at `16a17bbf3`
