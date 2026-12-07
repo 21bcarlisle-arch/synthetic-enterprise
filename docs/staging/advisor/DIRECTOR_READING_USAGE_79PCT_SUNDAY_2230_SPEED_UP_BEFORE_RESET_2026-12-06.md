@@ -1,5 +1,7 @@
 **Severity:** BLOCKING · **Lane:** H_harness · **Epoch:** unassigned · **Atom:** `unminted`
 
+> **WITHDRAWN by the advisor, Mon 7 Dec 07:55 GMT: do not act on this file.** It was written on Sun 22:30 but did not reach origin until Mon 07:52, after the 03:00 reset, because the advisor's push stalled. The speed-up and the 97% ceiling were for the hours before the reset, which have passed. Do not set the tick mode to fast on account of this file. The new week's normal reserve applies. The work order below can still be read as a priority list for the week, but it carries no instruction to speed up.
+
 # [DIRECTOR-READING] Usage at 79% on Sun 6 Dec, 22:30 GMT: speed up and get work landed before the 03:00 reset
 
 **Type:** READING and STEER, through the advisor channel. The director's words, from chat:
