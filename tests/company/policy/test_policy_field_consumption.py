@@ -282,6 +282,16 @@ FIELD_CONSUMPTION = {
             VALUE_ARM_POLICY, name="value_arm_cheapest_fix",
             renewal_belief_against_cheapest_fix=True)),
     },
+    # P2 (2026-12-07): B8's slope applied about its window's mean exposure. Resolved from
+    # `active_policy()` in `applied_correction`; probed on the learned belief over a window whose
+    # mean exposure is 0.15, so through zero and centred disagree by delta x 0.15.
+    "renewal_belief_slope_centred": {
+        "via": "active_scope",
+        "probe": lambda: _churn_belief_against_learned_evidence(),
+        "arms": (VALUE_ARM_LEARNED_POLICY, dataclasses.replace(
+            VALUE_ARM_LEARNED_POLICY, name="value_arm_learned_centred",
+            renewal_belief_slope_centred=True)),
+    },
     "renewal_discount_rate_dated": {
         "via": "active_scope",
         "probe": lambda: _believed_value_under_the_active_arm(),

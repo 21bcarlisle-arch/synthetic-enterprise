@@ -263,19 +263,20 @@ def enriched_churn_estimate(
     # byte-identical. Lazy import: pricing imports this module.
     from company.pricing.discovered_price_sensitivity import (
         EVERY_CHANNEL,
+        applied_correction,
         correction_exposure,
         learned_correction,
         own_move,
     )
-    delta = learned_correction(EVERY_CHANNEL if channel_blind else payment_method, fuel,
-                               renewal_year)
-    if delta:
+    channel = EVERY_CHANNEL if channel_blind else payment_method
+    if learned_correction(channel, fuel, renewal_year):
         move = own_move(new_rate_gbp_per_mwh, old_rate_gbp_per_mwh, fuel, renewal_year,
                         segment=segment,
                         published_default_rate_gbp_per_mwh=published_default_rate_gbp_per_mwh)
         move = correction_exposure(move, annual_consumption_kwh, fuel, segment)
         if move is not None:
-            result += delta * move
+            # Through zero, or (P2's switch) centred at the window's mean exposure.
+            result += applied_correction(channel, fuel, renewal_year, move)
     return max(0.0, min(result, MAX_CHURN_PROBABILITY))
 
 

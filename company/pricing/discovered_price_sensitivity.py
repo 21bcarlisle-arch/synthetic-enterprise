@@ -136,6 +136,9 @@ class SlopeReading:
     raw_delta: float | None
     weight: float
     delta: float
+    #: The window's mean exposure, x-bar: the point the centred slope was fitted through. None
+    #: where the window cannot support a slope. P2 applies the slope about it.
+    mean_exposure: float | None = None
 
     @property
     def moved_from_prior(self) -> bool:
@@ -160,20 +163,48 @@ def slope_reading(sums: dict | None, payment_method: str, fuel: str) -> SlopeRea
     v_evidence = p_bar * (1.0 - p_bar) / sxx_c
     v_prior = PRIOR_DELTA_SD ** 2
     weight = v_prior / (v_prior + v_evidence)
-    return SlopeReading(payment_method, fuel, n, int(s["losses"]), raw, weight, weight * raw)
+    return SlopeReading(payment_method, fuel, n, int(s["losses"]), raw, weight, weight * raw,
+                        mean_x)
 
 
 def learned_correction(payment_method: str | None, fuel: str | None,
                        renewal_year: int | None) -> float:
     """The correction to apply to this renewal's belief, per unit own move: 0 unless the active
     policy asks for it, a run ledger is in scope, and the channel and fuel are learnable."""
+    reading = learned_reading(payment_method, fuel, renewal_year)
+    return reading.delta if reading is not None else 0.0
+
+
+def applied_correction(payment_method: str | None, fuel: str | None, renewal_year: int | None,
+                       exposure: float) -> float:
+    """What the learned slope adds to this renewal's P(leave) at `exposure`: the one definition
+    the pricing belief applies and the churn desk subtracts back out before booking.
+
+    Through zero, `delta x exposure`, unless the active policy sets P2's switch
+    (`renewal_belief_slope_centred`): then `delta x (exposure - x-bar)`, about the window mean the
+    slope was fitted through. `slope_reading` fits cov(residual, x) / var(x), which says nothing
+    about the level at x = 0, so through zero the slope also shifts every belief by `-delta x x-bar`.
+    docs/market_research/what_a_household_compares_a_fix_renewal_against_and_where_the_renewal_
+    belief_learns_its_level_2026-12-06.md s.3(a)."""
+    reading = learned_reading(payment_method, fuel, renewal_year)
+    if reading is None or not reading.delta:
+        return 0.0
+    from company.policy.decision_policy import active_policy
+    if active_policy().renewal_belief_slope_centred and reading.mean_exposure is not None:
+        return reading.delta * (float(exposure) - reading.mean_exposure)
+    return reading.delta * float(exposure)
+
+
+def learned_reading(payment_method: str | None, fuel: str | None,
+                     renewal_year: int | None) -> SlopeReading | None:
+    """The slope reading behind `learned_correction`, or None where no correction applies."""
     from company.crm.competitive_pressure import active_pressure_ledger
     from company.policy.decision_policy import active_policy
     if not active_policy().learn_price_response:
-        return 0.0
+        return None
     ledger = active_pressure_ledger()
     if ledger is None or not payment_method or fuel not in LEARNED_FUELS or renewal_year is None:
-        return 0.0
+        return None
     if payment_method == EVERY_CHANNEL:
         sums: dict = {}
         for method in sorted({m for (m, f, _y) in ledger.slope_sums if f == fuel}):
@@ -181,7 +212,7 @@ def learned_correction(payment_method: str | None, fuel: str | None,
                 sums[k] = sums.get(k, 0) + v
     else:
         sums = ledger.closed_slope_sums(str(payment_method), str(fuel), int(renewal_year))
-    return slope_reading(sums, str(payment_method), str(fuel)).delta
+    return slope_reading(sums, str(payment_method), str(fuel))
 
 
 # --- B8: the offer's effect, from the company's own coin-drawn holdout -------------------------

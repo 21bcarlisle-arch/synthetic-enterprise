@@ -129,7 +129,8 @@ def _believed(chain) -> float | None:
 
 def probe(report_end: str | None = None, roll_seed: int | None = None,
           price_response_in_pounds: bool = True,
-          renewal_belief_against_cheapest_fix: bool = False) -> list[dict]:
+          renewal_belief_against_cheapest_fix: bool = False,
+          renewal_belief_slope_centred: bool = False) -> list[dict]:
     """Run the control path once and return one row per probed renewal.
 
     `roll_seed` re-draws every account's renewal dice (`churn_roll_for_renewal`) at that seed, as
@@ -145,6 +146,9 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
     so the book, the path and every flat offer are the same in both halves of the pair, and only
     the belief the arms price on moves (SEAT_FINDING_THE_RENEWAL_BELIEF_MEASURES_A_FIX_AGAINST_THE_
     CAP_AND_APPLIES_ITS_CENTRED_SLOPE_THROUGH_ZERO_2026-12-06.md, P1).
+
+    `renewal_belief_slope_centred` sets P2's switch the same way. It moves only the arms that apply
+    a learned slope (learned, capped learned); every other arm, and the book, must be identical.
     """
     import random
     from dataclasses import replace
@@ -156,7 +160,7 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
         VALUE_ARM_POLICY,
         policy_scope,
     )
-    from company.pricing.discovered_price_sensitivity import learned_correction
+    from company.pricing.discovered_price_sensitivity import learned_correction, learned_reading
     from company.pricing.value_based_renewal import FLAT_AT_LEVEL
     from saas.tariff_pricing import TARGET_MARGIN_GBP_PER_MWH
 
@@ -169,6 +173,10 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
     if renewal_belief_against_cheapest_fix:
         level_base, learned_policy, capped_learned_policy, value_policy, capped_policy = (
             replace(p, renewal_belief_against_cheapest_fix=True) for p in (
+                level_base, learned_policy, capped_learned_policy, value_policy, capped_policy))
+    if renewal_belief_slope_centred:
+        level_base, learned_policy, capped_learned_policy, value_policy, capped_policy = (
+            replace(p, renewal_belief_slope_centred=True) for p in (
                 level_base, learned_policy, capped_learned_policy, value_policy, capped_policy))
     offers: dict[tuple, dict] = {}
     rows: list[dict] = []
@@ -191,6 +199,9 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
                 learned = real_price(inputs)
                 learned_delta = learned_correction(
                     inputs.payment_method, inputs.commodity, int(inputs.term_start[:4]))
+                reading = learned_reading(
+                    inputs.payment_method, inputs.commodity, int(inputs.term_start[:4]))
+                learned_mean_exposure = reading.mean_exposure if reading is not None else None
             # The value arm that knows a stayer is billed at most the default.
             with policy_scope(capped_policy):
                 capped = real_price(inputs)
@@ -215,6 +226,7 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
                           "value_capped": capped.unit_rate_gbp_per_mwh,
                           "value_capped_learned": capped_learned.unit_rate_gbp_per_mwh},
                 "learned_delta": learned_delta,
+                "learned_mean_exposure": learned_mean_exposure,
                 "levels": levels,
                 "believed_at_level": believed_at_level,
                 "believed_p_retain_learned": _believed(learned),
@@ -280,6 +292,7 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
             # offer it gives the company's OWN move, which is what a price slope is learned from.
             "old_rate_gbp_per_mwh": kw.get("old_rate_gbp_per_mwh"),
             "learned_delta": held["learned_delta"],
+            "learned_mean_exposure": held["learned_mean_exposure"],
             "believed_p_retain_value": held["believed_p_retain"],
             "believed_p_retain_learned": held["believed_p_retain_learned"],
             "believed_p_retain_capped": held["believed_p_retain_capped"],
@@ -376,6 +389,7 @@ def riding_leg_row(elec_row: dict, held: dict, cid: str, term_start: str, commod
         "true_p_retain": dict(elec_row["true_p_retain"]),
         "old_rate_gbp_per_mwh": None,
         "learned_delta": held["learned_delta"],
+        "learned_mean_exposure": held.get("learned_mean_exposure"),
         "believed_p_retain_value": held["believed_p_retain"],
         "believed_p_retain_learned": held.get("believed_p_retain_learned"),
         "believed_p_retain_capped": held["believed_p_retain_capped"],
@@ -682,6 +696,9 @@ def main(argv=None) -> int:
     ap.add_argument("--renewal-belief-against-cheapest-fix", action="store_true",
                     help="P1: the probed arms' churn belief reads the offer against the published"
                          " cheapest fix, not the default; the reference run is unchanged")
+    ap.add_argument("--renewal-belief-slope-centred", action="store_true",
+                    help="P2: the probed arms apply B8's learned slope centred at its window's"
+                         " mean exposure, not through zero; the reference run is unchanged")
     args = ap.parse_args(argv)
     report_end = f"{args.end_year}-12-31" if args.end_year else None
     refusal = book_seed_refusal(args.book_seed)
@@ -693,7 +710,8 @@ def main(argv=None) -> int:
         return 2
     in_pounds = not args.price_response_in_percent
     keying = {"price_response_in_pounds": in_pounds,
-              "renewal_belief_against_cheapest_fix": args.renewal_belief_against_cheapest_fix}
+              "renewal_belief_against_cheapest_fix": args.renewal_belief_against_cheapest_fix,
+              "renewal_belief_slope_centred": args.renewal_belief_slope_centred}
     if args.world:
         # PAST THE RECORD, inside one named world, as the A/B does with --world: every rule and
         # every re-asked roll reads the same forward prices and analogue-year weather.
@@ -718,6 +736,7 @@ def main(argv=None) -> int:
               "book_seed": args.book_seed,
               "price_response_keying": "pounds" if in_pounds else "percent",
               "renewal_belief_against_cheapest_fix": args.renewal_belief_against_cheapest_fix,
+              "renewal_belief_slope_centred": args.renewal_belief_slope_centred,
               "learned_residual_by_size_band": learned_residual_by_size_band(rows),
               "value_median_margin_gbp_per_mwh": level,
               "score_value_vs_flat": {

@@ -158,6 +158,10 @@ class DecisionPolicy:
     #: docs/market_research/what_a_household_compares_a_fix_renewal_against_and_where_the_renewal_belief_learns_its_level_2026-12-06.md
     #: s.2 and s.4 (P1). Resolved at the rate chain, beside the default it scales.
     renewal_belief_against_cheapest_fix: bool = False
+    #: P2 (2026-12-07): apply B8's learned slope centred at its window's mean exposure,
+    #: delta x (x - x-bar), instead of through zero. Off on every policy. Moves nothing unless
+    #: `learn_price_response` is on. Why, and its graded prediction: the same page, s.3(a) and s.4 (P2).
+    renewal_belief_slope_centred: bool = False
     #: (2026-10-03) The value scorer knows a household that STAYS pays at most its default: a
     #: domestic fix cannot auto-renew, so a stayer refuses one above the default and is billed the
     #: default. Off on every existing policy; `VALUE_ARM_CAPPED_POLICY` turns it on.

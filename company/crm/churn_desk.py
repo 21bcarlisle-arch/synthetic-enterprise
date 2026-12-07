@@ -191,8 +191,8 @@ def _book_price_response(ledger, observation: RenewalObservation, estimate: floa
     if observation.term_start is None or observation.fuel is None:
         return
     from company.pricing.discovered_price_sensitivity import (
+        applied_correction,
         correction_exposure,
-        learned_correction,
         own_move,
     )
     move = correction_exposure(own_move(
@@ -201,8 +201,8 @@ def _book_price_response(ledger, observation: RenewalObservation, estimate: floa
         observation.annual_consumption_kwh, observation.fuel, observation.segment)
     if move is None:
         return
-    pre = estimate - learned_correction(
-        observation.payment_method, observation.fuel, observation.renewal_year) * move
+    pre = estimate - applied_correction(
+        observation.payment_method, observation.fuel, observation.renewal_year, move)
     ledger.observe_price_response(
         observation.renewal_year, observation.payment_method, observation.fuel,
         observation.account_id, move, pre)

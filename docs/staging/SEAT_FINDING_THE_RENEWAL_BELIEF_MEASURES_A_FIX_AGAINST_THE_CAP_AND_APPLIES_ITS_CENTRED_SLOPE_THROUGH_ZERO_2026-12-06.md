@@ -126,3 +126,55 @@ are untouched, and pre-cap rows are bit-identical. Nothing is credited and no le
 **What P1 does not reach.** In 2024–25 the arm still believes 0.33 and 0.37 where the world leaves at
 0.93 and 0.92, because the gap there is only 9–14%. That under-belief has some other cause. P2 and P3
 stay as filed.
+
+## P2: built (7 Dec 2026, delivery seat, claim `renewal-belief-p2-centred-slope-build`)
+
+**The switch.** `DecisionPolicy.renewal_belief_slope_centred`, default False and on no named policy.
+`discovered_price_sensitivity.applied_correction` is now the one definition of what the learned slope
+adds: `delta × x` off, `delta × (x − x̄)` on, with x̄ the window's own mean exposure (`SlopeReading.
+mean_exposure`, `sx / n` of the same closed sums, so in the same pounds keying). The pricing belief
+(`enriched_churn_estimate`) adds it and the churn desk subtracts the same call before booking, so the
+learner still trains on the uncorrected belief under either arm. It moves nothing unless
+`learn_price_response` is on, so only the learned and capped-learned arms can move.
+
+**Printed at inputs before the tests** (window of 20, x̄ = 0.15, delta 1.67, default 260, 2,700 kWh):
+offers 200 / 234 / 260 / 300 / 330 read P(leave) 0 / 0 / 0.150 / 0.675 / 1.0 through zero and
+0 / 0 / 0 / 0.425 / 0.788 centred, a shift of −delta × x̄ = −0.25 wherever neither bound binds.
+
+**Controls.** `tests/company/crm/test_the_learned_slope_is_applied_about_its_window_mean_behind_p2s_switch.py`
+asserts the centred correction is 0 at x̄ and that the two applications differ by exactly delta × x̄
+at every x; the churn desk's booked belief is identical under either arm. Mutated to through zero,
+it goes red, and so does `test_policy_field_consumption.py[renewal_belief_slope_centred]`; restored, green.
+
+## P2: the probe pair, pre-registered (written before either run)
+
+**Protocol.** `python3 -m tools.decision_probe --out /var/tmp/p2probe/probe_{off,on}.json`, the `on`
+run adding `--renewal-belief-slope-centred` and nothing else. P1's switch is **off in both halves**:
+P1 is not credited (R13 trip), so P2 is graded against the landed default, one variable at a time.
+Default world, book and roll seed, pounds keying, both from the landed sha. One seed only: each run
+is about two hours at 5.6 GB, so a pair is what the machine holds. "Band-seeds" below is therefore
+bands at one seed, and it is said so in the grade.
+
+**Void check first.** Flat, value, value-blind and capped offers, every level-grid offer, world P(stay)
+and the book's keys must be identical across the pair: P2 moves only arms that apply a learned slope.
+If anything else differs, the pair is void. Rows with no learned slope (2016–17, `learned_delta` 0)
+must be bit-identical in every arm.
+
+**Baseline, already measured** (P1's `off` run, 53e8811dbc, electricity non-riding rows; residual =
+world P(leave) − believed, learned arm minus value arm): low n=37 **+0.064**, medium n=64 **+0.084**,
+high n=53 **+0.168**, above-cap n=12 +0.330 (under n=30, not graded).
+
+**(i) P2, unchanged from the page.** In each band with n ≥ 30, the learned − value residual gap falls
+to within ±0.05. *Wrong if* it stays above 0.05 in a majority of those bands (2 of 3).
+
+**(ii) The mechanism's sign, stated so it can fail.** The page's mechanism needs x̄ > 0 where delta < 0,
+so that centring *raises* the learned arm's believed leaving (on − off = −delta × x̄ > 0). Read per row
+from `learned_mean_exposure` and `learned_delta`. *Wrong if* the mean of −delta × x̄ over rows with a
+learned slope is ≤ 0: then the through-zero shift was not the C1 gap's cause, whatever (i) shows.
+
+**(iii) R13, re-stated after P1's trip.** P1 showed caution costs margin only where the belief is at or
+above the world. Here the learned arm under-believes in every band (residual +0.07 to +0.27), so P2
+should make it **more cautious and score better**: `learned_vs_value` rises from −£378 (towards or
+past 0), and value vs flat is unchanged to the penny (it does not apply the slope). *A defect, not a
+win,* if `learned_vs_value` rises while the learned arm's residual turns negative by more than 0.05
+in a band with n ≥ 30 (it would then be winning by over-believing leaving), or if value vs flat moves.
