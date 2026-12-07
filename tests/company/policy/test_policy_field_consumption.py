@@ -272,6 +272,16 @@ FIELD_CONSUMPTION = {
     # from `active_policy()` in the rate chain beside the arm. Probed on a 2024 term, after Ofgem's
     # 12.3% took effect, because before 1 Oct 2023 both arms discount at 0.10 and must agree.
     # Probed on the arm's believed value: see `_believed_value_under_the_active_arm`.
+    # P1 (2026-12-07): the churn belief reads the offer against the published cheapest fix.
+    # Resolved from `active_policy()` in the rate chain beside the arm. Domestic 2021 (gap 0.17 to
+    # 0.25), so the two references disagree; probed on the belief at the arm's own offer.
+    "renewal_belief_against_cheapest_fix": {
+        "via": "active_scope",
+        "probe": lambda: _believed_p_retain_under_the_active_arm(),
+        "arms": (VALUE_ARM_POLICY, dataclasses.replace(
+            VALUE_ARM_POLICY, name="value_arm_cheapest_fix",
+            renewal_belief_against_cheapest_fix=True)),
+    },
     "renewal_discount_rate_dated": {
         "via": "active_scope",
         "probe": lambda: _believed_value_under_the_active_arm(),
@@ -315,6 +325,14 @@ def _believed_value_under_the_active_arm() -> float:
     entries = _renewal_chain_under_the_active_arm(term_year=2024).value_arm_entries
     assert entries, "the arm priced nothing, so this probe cannot witness the rate"
     return entries[-1]["believed_expected_value_gbp"]
+
+
+def _believed_p_retain_under_the_active_arm() -> float:
+    """The arm's believed P(stay) at its own offer on a domestic 2021 renewal."""
+    entries = _renewal_chain_under_the_active_arm(
+        is_domestic=True, struck=140.0, term_year=2021).value_arm_entries
+    assert entries, "the arm priced nothing, so this probe cannot witness the belief"
+    return entries[-1]["believed_p_retain"]
 
 
 def _renewal_chain_under_the_active_arm(default_belief_rate: float | None = None,

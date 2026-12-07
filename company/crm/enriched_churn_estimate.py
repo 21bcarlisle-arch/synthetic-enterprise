@@ -178,6 +178,7 @@ def enriched_churn_estimate(
     arrears_state: str = ARREARS_STATE_UNKNOWN,
     published_default_rate_gbp_per_mwh: float | None = None,
     channel_blind: bool = False,
+    best_deal_gap_share: float | None = None,
 ) -> float:
     """Return enriched churn probability from rate-sensitivity and payment-behaviour signals.
 
@@ -248,6 +249,9 @@ def enriched_churn_estimate(
         # reads the offer's gap to it and the netting above is not applied. See
         # `estimate_churn_probability`'s `reference_rate_gbp_per_mwh`.
         reference_rate_gbp_per_mwh=published_default_rate_gbp_per_mwh,
+        # P1: measured against the market's cheapest fix when the caller reads the published gap.
+        # The B8 exposure below still reads the default: P1 changes the rate term's reference only.
+        best_deal_gap_share=best_deal_gap_share,
     )
     payment_est = combined_churn_probability(bill_shock_count, behaviour_score, satisfaction_score)
     result = _apply_market_conditions(max(rate_est, payment_est),

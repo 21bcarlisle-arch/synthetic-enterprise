@@ -578,6 +578,7 @@ def estimate_churn_probability(
     market_move_pct: float = 0.0,
     arrears_state: str = ARREARS_STATE_UNKNOWN,
     reference_rate_gbp_per_mwh: float | None = None,
+    best_deal_gap_share: float | None = None,
 ) -> float:
     """Estimate churn probability from observable renewal signals.
 
@@ -645,8 +646,19 @@ def estimate_churn_probability(
     conservative for the company in the direction that matters: it understates, never
     overstates, how hard a customer punishes a supplier-specific rise.
 
+    best_deal_gap_share: Ofgem's published gap between the market's cheapest deal and the default,
+        as a share of the default (`save_offer.published_best_deal_gap_share`). Given with a
+        reference, the rate term reads the offer against the CHEAPEST FIX, reference x (1 - gap),
+        not against the default: a household leaves a fix for the market's cheapest fix, and the
+        default is only the cost of doing nothing. Against the default every offer more than about
+        12% below it read 0, the whole competitive range. `None` is the default, unchanged.
+        docs/market_research/what_a_household_compares_a_fix_renewal_against_and_where_the_renewal_belief_learns_its_level_2026-12-06.md s.2.
+
     Returns: churn probability estimate in [0.0, 1.0), asymptotic and with no captive floor.
     """
+    if (reference_rate_gbp_per_mwh is not None and best_deal_gap_share is not None
+            and 0.0 <= best_deal_gap_share < 1.0):
+        reference_rate_gbp_per_mwh = reference_rate_gbp_per_mwh * (1.0 - best_deal_gap_share)
     if segment == "I&C":
         base_rate = IC_BASE_CHURN_RATE
         rate_sensitivity = IC_RATE_SENSITIVITY

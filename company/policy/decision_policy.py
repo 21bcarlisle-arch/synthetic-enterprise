@@ -152,6 +152,12 @@ class DecisionPolicy:
     #: inherits it, since the pre-registered pair met its rule on 2026-12-03
     #: (docs/staging/records/SEAT_RESULT_B8_CORRECTION_IN_POUNDS_GRADED_2026-12-03.md).
     learn_price_response_in_pounds: bool = False
+    #: P1 (2026-12-07): the renewal belief measures a domestic offer against the market's cheapest
+    #: fix, published default x (1 - Ofgem's published best-deal gap), instead of against the
+    #: default itself. Off on every policy. Why, and its graded prediction:
+    #: docs/market_research/what_a_household_compares_a_fix_renewal_against_and_where_the_renewal_belief_learns_its_level_2026-12-06.md
+    #: s.2 and s.4 (P1). Resolved at the rate chain, beside the default it scales.
+    renewal_belief_against_cheapest_fix: bool = False
     #: (2026-10-03) The value scorer knows a household that STAYS pays at most its default: a
     #: domestic fix cannot auto-renew, so a stayer refuses one above the default and is billed the
     #: default. Off on every existing policy; `VALUE_ARM_CAPPED_POLICY` turns it on.
