@@ -872,3 +872,10 @@ items:
     # 2026-12-02 00:22Z orientation: the 21:23 record was not committed either (decisions.jsonl committed: false), inside the same red. The red was cleared at d71786a47 (22:54Z), so the owner is now this record's own landing.
     owner: "the 2 Dec 00:22Z seat record's landing (the red's fix d71786a47 is on origin; the DuplicateWork cause ended when the cut-over claim retired at 17:20Z)"
     reason: "Triaged 2026-12-01 by the delivery seat. Not a-seat-record-is-refused-on-something-other-than-its-content (accepted 17 Nov): that row named different gates, and it asked to be reopened on another refusal. Corrected when a seat record lands on origin on its first attempt with origin green on the harness page test."
+  # 2026-12-07 03:22Z orientation: the D48 executor row is retired as accept, after five stretches with no recurrence.
+  - id: the-executor-arms-a-landing-into-a-known-red
+    problem: "The executor armed the D48 three-way split landing while origin was known red on the tests it would select, against focus. A second landing died a minute later on a cheap severity-header gate that a pre-run would have caught."
+    match: ["The executor armed the D48 three-way split landing while origin was known red"]
+    first_seen: "2026-12-03"
+    fate: accept
+    reason: "Triaged 2026-12-07 by the delivery seat. In five orientations since (4 Dec to 7 Dec), neither form recurred, and every DIED landing in that window was read: 1796519393 (successor landed 05:24Z 6 Dec) and 1796612786 (a stale-copy refusal, not a known red). The half about ignoring focus is the accepted class the-draw-cannot-read-a-standing-rulings-scope. Reopen as a fix if one landing is armed while origin is red on a test it selects."

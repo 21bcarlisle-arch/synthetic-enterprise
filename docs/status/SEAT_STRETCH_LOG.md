@@ -8,6 +8,50 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-07 — orientation: The stretch was 3h and 1 commit, my own record: 0 supplier, 0 world, 1 other, and 0 substantive
+
+<!-- head: 559794f9a74b -->
+
+*Written by the orientation seat from its own record (2026-12-07T03:22:47.475018+00:00; 1 commits, 0 substantive, since 2026-12-07T00:23:32.076591+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 0 both, 1 other.
+
+## What the stretch meant
+
+The stretch was 3h and 1 commit, my own record: 0 supplier, 0 world, 1 other, and 0 substantive. The split understates the stretch. Two of last stretch's five focus items were drawn, and both produced work. Focus 2 is finished and leaves focus: 559794f9a (on origin at 03:23Z) traced EP1_SHOCK_MONTHS_SET_ASIDE_IN_THE_VALUATION in code. It is read only after every renewal is priced and every bill built, so it reaches no price or bill on any arm. My 6 Dec concern, which said it moved a pricing input, was wrong and has been withdrawn. The held-out ranking gain (+0.168) is now a question about the reporting basis, not about value, and no paired run can measure it. Focus 1, P1, was BUILT but did not land. The worker built it in the shared checkout, now 108 commits behind origin. Its landing (1796612786) was refused in 3 s because its copy of company/crm/enriched_churn_estimate.py would delete BASE_ANNUAL_CHURN_PROBABILITY, which origin has. The P1 probe pair (pid 437117) is queued on /var/tmp/se-landed-renewal-belief-p1-cheapest-fix-reference.sha, which only that dead landing would have written. So the open dead-edge error has recurred on the thesis's critical path, and the stale checkout that focus 4 was deferred on is now its direct cause. The worker's at-real-inputs table is promising and is a prediction, not a result: through the chain, the value arm's 2020 believed P(stay) moves 0.578 to 0.267 and 2022 does not move. A second finding matters more for the thesis's BASELINE. On origin, test_a_run_under_the_flat_supplier_makes_no_retention_offer is red: the flat arm makes 0 offers but sizes a cut past the retention cut 5 times (past_the_cut 5, expected 0; /var/tmp/p1probe/origin_flat.log). If the flat twin is not flat, every rankq-versus-twin reading leans on a contaminated baseline. I cannot yet say whether this is a stale test or a real route, or which commit caused it. The thesis did not move in measured value this stretch. The work that would move it is one landing away, and the blocker is the machine, not the idea. PB5's level read and the CLAUDE.md cut went undrawn again. I cut focus to four this time and moved the CLAUDE.md cut to not_now rather than leave it last and undrawn a fourth time.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- graded at last (7e139a06a): the choosing belief ranks at 0.695 (held), but the live default the twin uses still ranks at 0.270, backwards. No default policy carries the corrected one. 12:22 6 Dec -- unchanged; no supplier commit this stretch. 00:23 7 Dec -- unchanged in code. The level half now has a cause (cap reference from 2019, 50906744c / 251095cd7), and focus 1 builds the first fix. 03:22 7 Dec -- P1 is built but refused on a stale copy; focus 1 lands it.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- unchanged. Owned by W2_30, gated behind W1_14. 12:22 6 Dec -- unchanged. 00:23 7 Dec -- unchanged. 03:22 7 Dec -- unchanged.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- unchanged; latent. 12:22 6 Dec -- unchanged; latent. 00:23 7 Dec -- unchanged; latent. 03:22 7 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 00:20 6 Dec -- graded on the refit world: rankq - twin -0.148 (-0.509, +0.134), cannot tell, with rankq making 46% of the twin's offers. 12:22 6 Dec -- unchanged; focus 1-3 read the two finished runs and work the leading cause. 00:23 7 Dec -- unchanged in value; the leading cause (the belief measured against the cap) is named and filed with predictions (2d3559197), and focus 1 builds P1. 03:22 7 Dec -- unchanged. The twin side of the comparison is now itself in question (focus 2).
+- NOT corrected: THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway. 00:20 6 Dec -- still untracked; not_now. 12:22 6 Dec -- unchanged. 00:23 7 Dec -- still untracked; focus 4's census names it. 03:22 7 Dec -- unchanged; the census was not drawn, and it is focus 3 now.
+- NOT corrected: THE MACHINE'S, NEW. A queued long job waits on another job's SUCCESS artefact, so it deadlocks when that job dies. The B8 pair (pid 3387285) awaits /var/tmp/se-ep1held/readout.json, and the EP1 relaunch that would write it died in 0 s at 20:19:33Z because its pinned worktree /var/tmp/se-ep1held-wt had been removed. Nothing reported the dead edge. The unit simply waits. 00:20 6 Dec -- the reporter reached origin (c35bc2c72), but the shared checkout is 95 commits behind, so the running seat does not load it. EP1-R1 sat dead three days before a hand relaunch (a0904fa39). 12:22 6 Dec -- the B8 pair itself was re-pointed and graded (cadb561743, 3e6b1e414), but the class is open: the checkout is now 100 behind, and the reporter is still not loaded. 00:23 7 Dec -- 107 behind; focus 4. 03:22 7 Dec -- RECURRED on the critical path. The P1 probe pair (pid 437117) is queued on a landing .sha that the dead landing 1796612786 will never write. Focus 1 clears the instance, focus 3 the cause.
+- NOT corrected: THE MACHINE'S, THIS STRETCH. SALVAGE(auto) committed a symlink, sim/cache, to the trunk (7a8aea435, 10:39Z 5 Dec). The wall-crossing walker refuses any tree carrying a link, so every landing touching company/ or saas/ was gated red until 424a994fd removed it at 23:15Z. The salvage path still runs `git add -A` in a fork worktree with no link check (background/fork_salvage.py), so it can recur. 12:22 6 Dec -- no recurrence; unguarded. 00:23 7 Dec -- no recurrence; origin's fork_salvage.py still has no link check. 03:22 7 Dec -- unchanged.
+- NOT corrected: THE MACHINE'S, NEW. Two finished runs had no live reader. The continuation ep1-held-out-r1-grade-when-the-relaunch-reads-out sits unretired in the store, held on /var/tmp/se-ep1held/readout.json, which was written at 10:09Z 6 Dec, but seat_continuation.live() does not offer it. The EP1-A4 member file (09:04Z) had no reader except a focus item the draw never took. Focus 1 and 2 recover the work; the cause in live() is not yet read. 00:23 7 Dec -- the work is recovered (R1 graded c29c1e006, A4 graded ca76ecc46); the cause in live() is still unread, so the class stays open. 03:22 7 Dec -- unchanged; not_now.
+- NOT corrected: THE MACHINE'S, THIS STRETCH. A worker built P1 in the shared checkout, 108 commits behind origin, and its landing (1796612786, 03:06Z) was refused as a stale copy of company/crm/enriched_churn_estimate.py that would delete origin's BASE_ANNUAL_CHURN_PROBABILITY. The thesis's lead build was lost for the stretch to a base, not to its content.
+- NOT corrected: THE COMPANY'S, THIS STRETCH. On origin, the flat-supplier twin sizes a retention cut 5 times (test_a_run_under_the_flat_supplier_makes_no_retention_offer red, past_the_cut 5, expected 0). The cause commit is unknown. If the route is real, the baseline every per-customer reading is set against is not flat.
+- corrected: THE SEAT'S, LAST STRETCH. My 6 Dec director row said R1 moved an input to pricing. 559794f9a showed it is read only after pricing and billing, so it reaches neither. Withdrawn, replaced with ep1-r1-is-a-reporting-switch-and, and focus 2 has left focus as done.
+
+## Chosen against
+
+- The CLAUDE.md cut from trial E-e (last stretch's focus 5)
+- Launch the paired R1-on/R1-off book run, or switch R1 on
+- Build P2 (the centred slope) or P3 (the regime window) while P1 is unlanded
+- Rebuild P1 from scratch in a fresh tree
+- Read why seat_continuation.live() did not offer the unretired EP1-R1 reader
+- Guard background/fork_salvage.py against committing a symlink
+
+## Focus for the next stretch
+
+- `renewal-belief-p1-cheapest-fix-reference`
+- `the-flat-twin-sizes-a-cut-on-origin`
+- `the-shared-checkout-is-108-behind-origin`
+- `pb5-level-move-read-on-its-two-legs`
+
+---
+
 ## 2026-12-07 — orientation: The stretch was 12h, 7 commits and 1 substantive: 0 supplier, 0 world, 7 other by the brief's split, but the "other" is mostly supplier reading, and it is the best-dir
 
 <!-- head: a833964a2fa2 -->
