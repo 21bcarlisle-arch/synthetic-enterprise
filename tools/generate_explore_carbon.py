@@ -60,6 +60,7 @@ from company.carbon.half_hourly_footprint import (
     measured_footprint,
 )
 from simulation.demand_model import HEATING_PERIOD_WEIGHTS
+from tools.generate_customer_consumption import monthly_energy_used
 
 PROJECT = Path(__file__).resolve().parent.parent
 HH_DAYS = PROJECT / "site" / "data" / "explore_hh_days.json"
@@ -455,21 +456,22 @@ def _household_gap_summary(accounts: list) -> dict:
 def _billed_by_year(detail: dict | None) -> tuple[dict[int, float], dict[int, int], str | None]:
     """({year: billed kWh}, {year: months billed}, last billed day) from one leg's own invoices.
 
-    THE COMPANY'S OWN BILLS, not the world's meter: `consumption_kwh` on an invoice is what the
-    supplier read and charged for. A year is the year the billed period STARTS in.
+    THE COMPANY'S OWN BILLS, not the world's meter, and THE USAGE PANEL'S OWN SERIES
+    (`monthly_energy_used`): each bill's usage in the months of its period, each catch-up line in
+    the months it covers. Summing usage lines alone left a held-then-caught-up run off this panel
+    while the usage panel showed it (PROS-2024-0325g gas 2025: +20,164 kWh for Jan-Feb on March's
+    bill; household_carbon_and_the_measures_that_save_it.md section 6b).
     """
+    invoices = (detail or {}).get("invoices") or []
     kwh: dict[int, float] = {}
-    months: dict[int, set] = {}
-    last = None
-    for inv in (detail or {}).get("invoices") or []:
-        start, end = str(inv.get("period_start") or ""), str(inv.get("period_end") or "")
-        if len(start) < 7 or inv.get("consumption_kwh") is None:
-            continue
-        year = int(start[:4])
-        kwh[year] = kwh.get(year, 0.0) + float(inv["consumption_kwh"])
-        months.setdefault(year, set()).add(start[:7])
-        last = max(last or end, end)
-    return kwh, {y: len(m) for y, m in months.items()}, last
+    months: dict[int, int] = {}
+    for month, k in monthly_energy_used(invoices).items():
+        year = int(month[:4])
+        kwh[year] = kwh.get(year, 0.0) + k
+        months[year] = months.get(year, 0) + 1
+    ends = [str(i.get("period_end") or "") for i in invoices
+            if i.get("period_start") and i.get("consumption_kwh") is not None]
+    return kwh, months, max(ends) if ends else None
 
 
 def _lost_on_or_after(detail: dict | None, closed_on: str) -> bool:

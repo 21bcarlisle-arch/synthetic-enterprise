@@ -696,6 +696,46 @@ Two hazards follow, both worth a control when this is built:
   the year could be estimated by weather-normalising the months held. That needs the company's own
   degree-day observable (§7), so it is not built.
 
+### 6b. A catch-up line is energy used in the months it covers, not in the month it is billed (2026-12-07)
+
+*K8 page for the carbon and usage panels' shared monthly series (`INV_CARBON_PANEL_KWH_MATCHES_USAGE_PANEL`,
+P2 of `SEAT_FINDING_THE_POST_FLIP_BOOK_BREACHES_FOUR_INVARIANTS_..._2026-12-07.md`).*
+
+- **What the rules and the bill say.** A read must be reflected on the next bill (SLC 21B.1, quoted in
+  `back_billing_and_liability.md` §12) **[sourced]**. An actual bill after an estimated or held run prints
+  the meter's register, so its reads span the bill's own month *and* the run: usage + catch-up = the
+  register advance (`back_billing_and_liability.md` §13) **[sourced]**. The catch-up line's kWh is
+  therefore the run's measured energy less what was already billed for it. It is energy used in the
+  run's period, billed late. It is not energy used in the month of the bill that carries it.
+- **What a held run looks like.** A held estimate was never sent, so it bills 0 kWh (§12 of the same
+  page). At the next read the whole run's energy arrives as one catch-up line. PROS-2024-0325g gas on
+  the 49c49f49f1 book: Jan and Feb 2025 held, March's bill carried +20,164 kWh for 1 Jan to 28 Feb
+  **[measured]**. The carbon panel, which summed each invoice's own usage line, counted none of it. The
+  usage panel, which summed the run's bills including the two held ones, printed the held estimates
+  (17,400 kWh) that the read later replaced. Neither printed the energy the meter measured.
+- **The design choice.** Both panels read ONE monthly series built from the page's own invoices: each
+  bill's usage line spread over its own period, plus each catch-up line spread over the period it
+  covers (`catchup_period_start` to `catchup_period_end`). A catch-up whose money rounded to nothing
+  carries no span and stays on its own bill's period. A held bill that no read has caught up is on
+  neither panel, because nothing about its energy has been measured or billed.
+- **What is not established [GAP].** How the run's energy divides between its months. A read-to-read
+  advance gives the total, not the split. Where every month of the run was billed, the catch-up scales
+  those months in proportion to what each billed, so the run keeps the supplier's own estimate shape
+  and sums to the advance. Where a month billed nothing (held), there is no shape, and the catch-up is
+  spread by days, the rule the back-billing cap uses for the barred share
+  (`BackBillingAssessment.barred_fraction`). Spreading every catch-up by days was tried first and
+  rejected on the numbers: a correction to an over-estimated gas run put summer months below zero
+  (PROS-2017-0396g, -8,602 kWh over Feb-Sep 2019) **[measured]**. Across a season change the by-days
+  split misplaces energy between months. A degree-day split would be better and needs the company's
+  own weather observable (§7). Annual totals and months counted are unaffected unless the run crosses a
+  year end, where the split decides which year carries the energy.
+- **What changes for a reader.** Where an estimated run was corrected at a read, the usage panel now
+  shows the read-corrected months rather than the estimates. The estimates themselves remain on the
+  bills. On the shared tree's pages (1,021 legs, 7 Dec) the new series differs from the old usage
+  panel by more than 1% on 1,921 of 4,096 account-years **[measured]**: the old panel printed estimates
+  as "metered exactly". PROS-2017-0396g's 2019 gas, billed at about 7x its meter, falls from 10,904 kWh
+  to 2,302 kWh, and the carbon panel had been counting the estimated 10,904.
+
 ---
 
 ## 7. Gaps

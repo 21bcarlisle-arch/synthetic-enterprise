@@ -7,9 +7,10 @@ never the underlying kWh. This module patches in a real "consumption" key,
 sourced entirely from data the simulation already produces -- no new
 consumption model, no fabrication:
 
-- Monthly kWh per fuel leg: aggregated from docs/reports/run_output_latest.json's
-  "bills" list (total_consumption_kwh per settlement period) -- the exact same
-  real figure that already flows into docs/state/billing_ledger.json invoices.
+- Monthly kWh per fuel leg: `monthly_energy_used` over the page's own invoices,
+  each catch-up line in the months it covers (the carbon panel reads the same
+  series). Until 2026-12-07 this summed the run's bills, which put held
+  estimates the supplier never sent on this panel and no catch-up anywhere.
 - Daily kWh + load-shape (weekday/weekend/seasonal average 48-period profile):
   derived from sim/hh_data/{cid}.csv, the simulation's real half-hourly
   settlement output, for the customers that actually have it.
@@ -47,8 +48,7 @@ from __future__ import annotations
 import csv
 import json
 import sys
-from collections import defaultdict
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
@@ -65,25 +65,76 @@ _SEASON_MONTHS = {
 }
 
 
-def _monthly_from_bills(bills):
-    """{cid: [{"month": "YYYY-MM", "kwh": x}, ...]}, sorted by month.
+def _spread(kwh, start, end, into):
+    """Add `kwh` to `into` by calendar month, in proportion to the days of [start, end] (inclusive)
+    that fall in each month. A month the period touches gets an entry even at 0 kWh."""
+    s = date.fromisoformat(str(start)[:10])
+    e = max(s, date.fromisoformat(str(end)[:10]))
+    days = (e - s).days + 1
+    d = s
+    while d <= e:
+        nxt = date(d.year + d.month // 12, d.month % 12 + 1, 1)
+        span = (min(nxt, e + timedelta(days=1)) - d).days
+        key = d.strftime("%Y-%m")
+        into[key] = into.get(key, 0.0) + kwh * span / days
+        d = nxt
 
-    Real settlement consumption, aggregated by calendar month of period_end.
+
+def _months_of(start, end):
+    """The calendar months [start, end] touches, as "YYYY-MM"."""
+    probe = {}
+    _spread(0.0, start, end, probe)
+    return sorted(probe)
+
+
+def monthly_energy_used(invoices):
+    """{"YYYY-MM": kWh} from one leg's own invoices: what the supplier billed, in the months it was used.
+
+    ONE SERIES FOR BOTH PANELS. The usage panel and the carbon panel read this, so they cannot print
+    two figures for one quantity. Each bill's usage line is spread over its own period; each catch-up
+    line over the period it covers (`catchup_period_start`..`catchup_period_end`), because a catch-up
+    is the run's measured energy less what was already billed for it. A held run bills 0 kWh, so its
+    energy arrives whole on the catch-up: PROS-2024-0325g gas, Jan-Feb 2025 held, +20,164 kWh on
+    March's bill. Summing usage lines alone left it off the carbon panel; summing the run's bills put
+    the held estimates on the usage panel. A catch-up with no span (its money rounded to nothing)
+    stays on its own bill's period.
+
+    THE SPLIT INSIDE A RUN IS NOT OBSERVED (household_carbon_and_the_measures_that_save_it.md section
+    6b, GAP). Where every month of the run was billed, the catch-up scales those months, so the run
+    keeps the estimates' own seasonal shape and sums to the register advance. Spread by days, a
+    correction to an over-estimated gas run put summer months below zero (PROS-2017-0396g, -8,602
+    kWh over Feb-Sep 2019). Where a month of the run billed nothing (held), the shape is unknown and
+    the catch-up is spread by days.
     """
-    by_cid = defaultdict(lambda: defaultdict(float))
-    for b in bills:
-        cid = b.get("customer_id")
-        period_end = b.get("period_end")
-        if not cid or not period_end:
+    base = {}
+    catchups = []
+    for inv in invoices or ():
+        start, end = inv.get("period_start"), inv.get("period_end")
+        if not start or not end:
             continue
-        month = period_end[:7]
-        by_cid[cid][month] += b.get("total_consumption_kwh", 0.0) or 0.0
-    out = {}
-    for cid, months in by_cid.items():
-        out[cid] = [
-            {"month": m, "kwh": round(months[m], 1)} for m in sorted(months)
-        ]
+        if inv.get("consumption_kwh") is not None:
+            _spread(float(inv["consumption_kwh"]), start, end, base)
+        if inv.get("catchup_kwh"):
+            catchups.append((float(inv["catchup_kwh"]),
+                             inv.get("catchup_period_start") or start,
+                             inv.get("catchup_period_end") or end))
+    out = dict(base)
+    for kwh, start, end in catchups:
+        months = _months_of(start, end)
+        billed = [base.get(m, 0.0) for m in months]
+        if all(b > 0 for b in billed):
+            run = sum(billed)
+            for m, b in zip(months, billed):
+                out[m] += kwh * b / run
+        else:
+            _spread(kwh, start, end, out)
     return out
+
+
+def _monthly_from_invoices(invoices):
+    """[{"month": "YYYY-MM", "kwh": x}, ...] sorted, from `monthly_energy_used`."""
+    months = monthly_energy_used(invoices)
+    return [{"month": m, "kwh": round(months[m], 1)} for m in sorted(months)]
 
 
 def _read_hh_rows(cid):
@@ -155,15 +206,17 @@ def load_shape_and_daily(cid):
 def generate(run_json_path=None):
     path = Path(run_json_path) if run_json_path else RUN_OUTPUT
     run = json.loads(path.read_text())
-    bills = run.get("bills", [])
-    monthly_by_cid = _monthly_from_bills(bills)
+    # The run names who has bills; the kWh come from each page's own invoices (patched in by
+    # generate_invoice_data, which runs first), the same record the carbon panel reads.
+    cids = sorted({b["customer_id"] for b in run.get("bills", []) if b.get("customer_id")})
 
     updated = 0
-    for cid, monthly in monthly_by_cid.items():
+    for cid in cids:
         cust_file = CUSTOMERS_DIR / (cid + ".json")
         if not cust_file.exists():
             continue
         existing = json.loads(cust_file.read_text())
+        monthly = _monthly_from_invoices(existing.get("invoices"))
         shape = load_shape_and_daily(cid)
         consumption = {
             "unit": "kWh",

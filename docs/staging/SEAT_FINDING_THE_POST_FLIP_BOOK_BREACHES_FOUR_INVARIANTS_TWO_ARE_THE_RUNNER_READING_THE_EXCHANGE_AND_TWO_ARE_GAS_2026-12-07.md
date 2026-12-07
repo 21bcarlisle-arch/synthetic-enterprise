@@ -86,3 +86,25 @@ publish is refused on those two, named above, until P1's run is graded.
 - **Controls:** a dropped stamp reds the bill test, and a dropped window test reds the runner test.
   Both were run and reverted.
 - **Still a GAP:** the new serial and the removal read, as above.
+
+## P2, 7 Dec (delivery seat): the two panels now read one series, and a catch-up sits in the months it covers
+
+- **The usage panel was wrong too, not only the carbon panel.** P2 assumed the usage panel held the
+  measured energy, but it did not. It summed the run's bills, so it printed the two held estimates
+  (9,736 + 7,664 kWh) that were never sent. March's read then measured 20,164 kWh. A carbon-only fix
+  would still have breached by about 2,800 kWh. *(Corrected beside P2's claim.)*
+- **The fix.** `tools/generate_customer_consumption.monthly_energy_used` builds a monthly series from
+  the page's own invoices. Each usage line goes in its own period, and each catch-up line goes in the
+  period it covers. The usage panel and `generate_explore_carbon._billed_by_year` both read it. Within
+  a run, the catch-up scales the billed months, which keeps the estimates' shape; where a month billed
+  nothing (held), it is spread by days. K8: `household_carbon_and_the_measures_that_save_it.md` §6b.
+- **What moves.** Every estimated run that was corrected at a read now shows read-corrected months on
+  both panels. 1,921 of 4,096 account-years move by more than 1% on the shared tree's pages. No month
+  goes negative (0 of 1,021 legs). Spreading everything by days gave negative summer months, so it was
+  rejected.
+- **Controls:** `tests/tools/test_a_held_then_caught_up_run_is_the_same_kwh_on_both_panels.py`. Three
+  mutations were run and reverted: drop the catch-up (4 red), the carbon panel back on usage lines
+  (1 red), everything by days (2 red).
+- **Not yet graded on a book.** The next publish cycle regenerates both panels. Prediction: CARBON
+  reads 0 breaches on the next graded book. If it does not, the remaining breach is a panel built from
+  a different page copy than the other.
