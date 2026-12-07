@@ -29,6 +29,8 @@ R15 -- the mutations, each run and reverted:
     reds; render a pre-split feed without saying smart counts either mode ->
     `test_a_feed_from_before_the_mode_split_keeps_saying_smart_counts_either_mode` reds; render a
     feed without the split as a figure -> `test_a_feed_without_the_meter_split_renders_its_absence_and_never_a_zero` reds.
+  * render the live feed's 2024 k2split row without a mode column, or a split feed under the
+    pre-split caption -> `test_the_published_feeds_k2_split_reaches_the_reader` reds.
   * drop the `billacc-unbilled` render, or its held-on-a-read column ->
     `test_the_unbilled_accrual_reaches_the_reader_and_never_inside_the_estimate_tables` and
     `test_the_published_feeds_unbilled_accrual_reaches_the_reader` red.
@@ -439,6 +441,52 @@ def test_a_feed_from_before_the_mode_split_keeps_saying_smart_counts_either_mode
     assert "2024 2 50.0% 50.0% 25.0% 75.0%" in text
     assert "a smart meter that is not sending reads (traditional mode) is counted as smart" in text
     assert "counts traditional meters and smart meters in traditional mode" in text
+
+
+def _pct(v) -> str:
+    return "\u2014" if v is None else "{:.1f}%".format(100 * v)
+
+
+def _k2_live_row(r: dict, split: bool) -> str:
+    """One year's row as the door prints it, from the feed's own cells: the split shape when the
+    feed says it is split by smart mode, the pre-split shape otherwise."""
+    def m(k: str) -> str:
+        return _pct(((r.get("by_meter_type") or {}).get(k) or {}).get("estimated_share"))
+
+    cells = [r["year"], str(r["accounts"]), _pct(r["estimated_share"]),
+             _pct(r["traditional_share_of_accounts"])]
+    if not split:
+        return " ".join(cells + [m("smart"), m("traditional")])
+    remote = r.get("could_not_be_read_remotely_share_of_accounts")
+    unknown = ("not known ({} accounts' mode not on the read log)".format(r["accounts_mode_not_known"])
+               if remote is None and r.get("accounts_mode_not_known") else _pct(remote))
+    return " ".join(cells + [unknown, m("smart"), m("smart_traditional_mode"),
+                             m("smart_unknown_mode"), m("traditional")])
+
+
+def test_the_published_feeds_k2_split_reaches_the_reader():
+    """The real feed, not a fixture (d48-k2-mode-split-live-feed-check): every fuel's 2024 row,
+    the year DESNZ's comparator is for, reaches the reader in the shape the feed declares. Once
+    the feed is split by smart mode, 2024's mode is known on every account (the read log carries
+    `read_remotely` from 2924c66744) and the like-for-like share is a figure beside DESNZ's.
+    Fires on: the live row dropped or mis-shaped, a split feed rendered under the pre-split
+    caption, or a split feed whose 2024 mode is not known (a run that did not log the mode)."""
+    live = published_json(FEED_REL)
+    ks = live.get("K2_by_year_and_meter_type") or {}
+    if not ks.get("available"):
+        pytest.fail("the published billing feed carries no K2 meter split: {}".format(
+            ks.get("reason", "the key is absent")))
+    split = bool(ks.get("split_by_smart_mode"))
+    text = _render(live)["billacc-k2split"]
+    rows = [r for f in sorted(ks["by_fuel"]) for r in ks["by_fuel"][f] if r["year"] == "2024"]
+    assert rows, "the published K2 split has no 2024 row, so nothing sits beside DESNZ"
+    for r in rows:
+        assert _k2_live_row(r, split) in text
+        if split:
+            assert r["accounts_mode_not_known"] == 0, r
+            assert r["could_not_be_read_remotely_share_of_accounts"] is not None, r
+    assert ("which is the count DESNZ makes" in text) is split
+    assert ("is counted as smart" in text) is not split
 
 
 def test_a_feed_without_the_meter_split_renders_its_absence_and_never_a_zero():

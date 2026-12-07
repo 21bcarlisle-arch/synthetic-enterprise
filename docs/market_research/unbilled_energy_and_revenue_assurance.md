@@ -163,7 +163,20 @@ Citizens Advice hold smart customers to a shorter standard (6 months, against 12
     mode filled from the world's own draw, which is what the next run will log): electricity smart
     mode 2.6% of kWh estimated over 810 bills, smart in traditional mode 66.1% over 57, traditional
     73.9%; 66.9% of accounts could not be read remotely against DESNZ's 35.8%. Gas: 1.8%, 79.6%,
-    70.6%; 70.0% against 45.3%. On the 8b6fea024 run: smart meters 7–16% of kWh on estimates, traditional
+    70.6%; 70.0% against 45.3%.
+  - **First logged run, 2026-12-07 (`run_output_49c49f49f1_20261207T053437Z.json`, read from the
+    regenerated feed before its publish commit reached origin).** Every 2024 account's mode is on
+    the log (`accounts_mode_not_known` 0, both fuels). Electricity: smart mode 2.4% of kWh
+    estimated, smart in traditional mode 65.7%, traditional 71.9%; 40.9% of 252 accounts could not
+    be read remotely against DESNZ's 35.8%, with 36.9% on a traditional meter. Gas: 1.9%, 65.8%,
+    72.2%; 44.2% of 199 against 45.3%. The per-mode shares held to within 2 points of the 3 Dec
+    reading; the could-not-be-read-remotely share fell from 66.9% to 40.9%, close to the Q1
+    arithmetic's ~0.45 / 0.48 on the exchange-on arm. Two things changed between 372beda92f and
+    49c49f49f1 that move it (the smart-meter exchange on by default, 41edb5fcd5, and S6's tenure
+    tilt, 81cc88dd5a), so which moved it how much is not said here. Held by
+    `site/test_the_billing_accuracy_reaches_the_reader.py::test_the_published_feeds_k2_split_reaches_the_reader`,
+    which renders whatever shape the published feed declares.
+  On the 8b6fea024 run: smart meters 7–16% of kWh on estimates, traditional
   75–82%, and 71% of the book's electricity accounts traditional in 2024 against 35.8% nationally
   (`WORKER_FINDING_D48_THE_ESTIMATED_SHARE_IS_FLAT_BECAUSE_NO_METER_IS_EVER_EXCHANGED_AFTER_ACQUISITION_2026-10-21.md`).
 - **GAP:** the size distribution of a true-up (£ or kWh per catch-up, share positive vs negative).
