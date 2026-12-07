@@ -1,6 +1,6 @@
 {
   "annotation": {
-    "checked_at": "2026-11-27T01:48:33Z",
+    "checked_at": "2026-12-01T02:22:00Z",
     "nonblocking_reds": [
       "ERROR tests/architecture/test_a_departure_reading_declares_its_population.py"
     ],
@@ -9,7 +9,7 @@
       "tree_state": "working-tree"
     },
     "nonblocking_reds_total": 1,
-    "open_findings": 27
+    "open_findings": 25
   },
   "figures_caveat": null,
   "last_verified": {
@@ -24,9 +24,9 @@
     "run_retained": true,
     "verified_at": "2026-12-01T01:49:49Z"
   },
-  "paused_gate": null,
-  "paused_reason": null,
-  "paused_since": null,
+  "paused_gate": "Refused by the domain-invariant check: 4 of its rules are broken and no dated exception covers them. One quantity on one page has one value [INV_CARBON_PANEL_KWH_MATCHES_USAGE_PANEL]: broken on 2 of 6,219 checked (unit: account-year on both panels); A smart meter in smart mode sends its supplier the reads the supplier needs to bill, without\u2026 [INV_SMART_METER_BILLED_ON_ITS_OWN_READS]: broken on 14 of 20 checked (unit: fuel-year of Smart bills); An estimated run is judged afterwards against what the meter later showed [INV_ESTIMATED_RUN_CONSISTENT_WITH_THE_METER]: broken on 7 of 2,336 checked (unit: run of estimated bills bounded by actual reads); Meter type is a fact about a supply point at a date, not about a household [INV_METER_TYPE_ONE_VALUE_PER_SUPPLY_POINT]: broken on 195 of 1,021 checked (unit: supply points printing a meter type).",
+  "paused_reason": "domain-invariant breaches at git=49c49f49f1 that no exception covers: INV_CARBON_PANEL_KWH_MATCHES_USAGE_PANEL 2 (no exception); INV_SMART_METER_BILLED_ON_ITS_OWN_READS 14 (no exception); INV_ESTIMATED_RUN_CONSISTENT_WITH_THE_METER 7 (7 breaches exceed the exception's max_breached 6); INV_METER_TYPE_ONE_VALUE_PER_SUPPLY_POINT 195 (no exception)",
+  "paused_since": "2026-12-07T04:29:29Z",
   "schema": 1,
   "showing_run": {
     "generated_at": "2026-12-01T01:49:49Z",
@@ -40,6 +40,6 @@
     "run_retained": true,
     "verified_at": "2026-12-01T01:49:49Z"
   },
-  "verification_state": "verified",
-  "written_at": "2026-12-01T01:49:49Z"
+  "verification_state": "paused",
+  "written_at": "2026-12-07T07:37:55Z"
 }
