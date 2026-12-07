@@ -97,3 +97,18 @@ def test_the_ladder_takes_rung_one_through_the_quiet_check():
     import inspect
     src = inspect.getsource(supervisor._self_refill_draw_ladder)
     assert "_publish_gate_wedge_draw()" in src and "_publish_gate_wedge_active()" not in src
+
+
+def test_a_queued_long_job_stays_armed_after_it_hands_off_to_its_job_unit():
+    """Defect: a wait declared on `<job>-queued` read "watcher gone" the moment the queue exited
+    to launch `<job>`, so the refill fired while the awaited work was running (7 Dec, the
+    same-period pair). The plain unit and a dead job must still read gone."""
+    q, job = "longjob-x-queued.service", "longjob-x.service"
+    plan = {
+        "queued": declared_wait.watcher_armed(q, lambda u: u == q),
+        "handed_off": declared_wait.watcher_armed(q, lambda u: u == job),
+        "job_dead": declared_wait.watcher_armed(q, lambda u: False),
+        "not_a_queue": declared_wait.watcher_armed("longjob-x.service", lambda u: u == "longjob-x-queued.service"),
+    }
+    assert plan["queued"] and plan["handed_off"]
+    assert not plan["job_dead"] and not plan["not_a_queue"]

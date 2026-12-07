@@ -60,6 +60,22 @@ def unit_is_active(unit: str) -> bool:
     return out in ("active", "activating")
 
 
+#: `launch_long_job.queue_unit_name`'s suffix. A queued launch waits in `<job unit>-queued` and
+#: that unit EXITS when it hands the job to `<job unit>`, so a wait declared while the job was
+#: queued would read "watcher gone" at the very moment the work starts.
+_QUEUE_SUFFIX = "-queued"
+
+
+def watcher_armed(unit: str, unit_active=unit_is_active) -> bool:
+    """The declared unit is active, or it is a long-job queue unit and the job it hands to is."""
+    if unit_active(unit):
+        return True
+    base = unit[:-len(".service")] if unit.endswith(".service") else unit
+    if base.endswith(_QUEUE_SUFFIX):
+        return unit_active(base[:-len(_QUEUE_SUFFIX)] + ".service")
+    return False
+
+
 def _file_mtime(path: str) -> float | None:
     try:
         return os.stat(path).st_mtime
@@ -121,7 +137,7 @@ def quiet_reason(state, waits, *, now: float | None = None, unit_active=unit_is_
                 return True, (f"{awaits} appeared {since / 60:.0f} min ago; the book is owed "
                               f"within 1 h of it (episode {age / 3600:.1f} h)")
             fired.append(f"{awaits} appeared {since / 3600:.1f} h ago and no book followed")
-        elif unit_active(unit):
+        elif watcher_armed(unit, unit_active):
             return True, (f"the owed book waits on {awaits} behind {unit}, which is armed "
                           f"(episode {age / 3600:.1f} h of the 72 h cap)")
         else:
@@ -169,7 +185,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         return 0
     for w in read_waits():
-        state = "active" if unit_is_active(str(w.get("unit"))) else "gone"
+        state = "active" if watcher_armed(str(w.get("unit"))) else "gone"
         present = "present" if _file_mtime(str(w.get("awaits"))) is not None else "absent"
         print(f"{w.get('unit')} [{state}] awaits {w.get('awaits')} [{present}] -- {w.get('why')}")
     return 0
