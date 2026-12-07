@@ -2384,19 +2384,28 @@ def ev_carbon_matches_usage(inv, book):
 
 
 def ev_smart_billed_on_reads(inv, book):
-    """Book leg: per fuel-year, the share of Smart accounts' bills on an estimate (each account's
-    first bill excluded), within [lower, upper(fuel)]. Account leg, flag: more than six estimated
+    """Book leg: per fuel-year, the share of Smart accounts' bills read from a smart meter that are on
+    an estimate (each account's first bill excluded), within [lower, upper(fuel)]. Account leg, flag: more than six estimated
     bills in a row on a Smart account."""
     tally = Tally("fuel-year of Smart bills")
     upper = inv.get("upper") or {}
     lower = float(inv.get("lower") or 0.0)
     counts = defaultdict(lambda: [0, 0])
+    # A Smart bill is one read from a smart meter. The header is the type at the page's date, so on an
+    # exchanged supply point it would count the traditional meter's bills as Smart ones: 14 fuel-years
+    # breached on the a2e997fff2 book, all of them the 195 exchanged points. A book whose bills carry
+    # no type falls back to the header.
+    typed = any(p.get("meter_type") is not None for a in book for p in a.periods)
     for a in book:
         pr = a.printed
         if pr is None or pr.get("meter_type") != "Smart":
             continue
+        own = {p["period_start"]: p.get("meter_type") for p in a.periods if p.get("period_start")}
         run = 0
         for i in _printed_bills(a)[1:]:
+            if typed and own.get(i["period_start"]) != "smart":
+                run = 0
+                continue
             c = counts[(a.fuel, int(i["period_start"][:4]))]
             c[1] += 1
             if i.get("read_type") == "E":
@@ -2454,8 +2463,8 @@ def _meter_word(panel: str, v):
 def ev_meter_type_one_value(inv, book):
     """Per account (one supply point), every meter-type rendering the household's pages print is one
     value (leg 1, breach). Leg 2 reads the bills' own `meter_type` from the export: the header equals
-    the latest bill's, and the type never changes between bills, since the record carries no
-    exchange or enrolment date that could permit it (breach). A book whose periods predate the
+    the latest bill's, and the type changes between bills only once, traditional to smart: the exchange,
+    dated by the first bill read from the new meter. A reversal or a second change breaches. A book whose periods predate the
     field skips leg 2. An HH header is a settlement class and sits beside 'none'.
     Leg 3 (the day-clock sentence) is drawn by the browser from the header, so it has no data here."""
     tally = Tally("supply points printing a meter type")
@@ -2487,10 +2496,15 @@ def ev_meter_type_one_value(inv, book):
         if header != "hh" and header != billed[-1][1]:
             tally.hit("breach", "{} {} header={} but its latest bill holds {}".format(
                 a.cid, a.fuel, header, billed[-1][1]), 1, 0, "above")
-        for (_, was), (when, now) in zip(billed, billed[1:]):
-            if now != was:
-                tally.hit("breach", "{} {} the bill from {} holds {} after {}, with no exchange date".format(
-                    a.cid, a.fuel, when, now, was), 1, 0, "above")
+        changes = [(when, was, now) for (_, was), (when, now) in zip(billed, billed[1:]) if now != was]
+        for k, (when, was, now) in enumerate(changes):
+            # One traditional -> smart change is the exchange (41edb5fcd put it in the world), dated
+            # by the first bill read from the new meter: the observable unbilled_energy_and_revenue_
+            # assurance.md s.4e names. Anything else is a type that moved with no exchange behind it.
+            if k == 0 and (was, now) == ("traditional", "smart"):
+                continue
+            tally.hit("breach", "{} {} the bill from {} holds {} after {}, with no exchange date".format(
+                a.cid, a.fuel, when, now, was), 1, 0, "above")
     return tally
 
 

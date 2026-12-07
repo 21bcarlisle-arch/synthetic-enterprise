@@ -1019,6 +1019,22 @@ def test_every_leg_of_the_smart_meter_row_is_reachable():
     assert _grade_one(i, acct("EEEEEEEEEE", meter="Traditional"), inv=inv)[0] == "UNREACHED"
 
 
+def test_a_smart_share_counts_only_bills_read_from_the_smart_meter():
+    """An exchanged supply point prints Smart, but its bills before the exchange were read from the
+    traditional meter. Defect this catches: the share read the header, so the 195 exchanged points of
+    the a2e997fff2 book put their traditional estimates into 14 fuel-years' Smart share. Mutation,
+    reds this: drop the per-bill type test in `ev_smart_billed_on_reads`."""
+    reads, types = "EEEE" + "AAAAAAAE", ["traditional"] * 4 + ["smart"] * 8
+    bills = [_bill("2020-%02d-01" % m, "2020-%02d-28" % m, read=r) for m, r in enumerate(reads, 1)]
+    a = _printed_account("X", "electricity", {"meter_type": "Smart", "invoices": bills})
+    a["periods"] = [{"period_start": b["period_start"], "period_end": b["period_end"], "commodity": "electricity",
+                     "meter_type": t} for b, t in zip(bills, types)]
+    inv = {"lower": 0.01, "upper": {"electricity": 0.15}}
+    assert _grade_one("INV_SMART_METER_BILLED_ON_ITS_OWN_READS", a, inv=inv)[:2] == ("CLEAN", [])
+    a["periods"] = [dict(p, meter_type="smart") for p in a["periods"]]
+    assert _grade_one("INV_SMART_METER_BILLED_ON_ITS_OWN_READS", a, inv=inv)[:2] == ("BREACHED", ["above"])
+
+
 def test_every_leg_of_the_dual_fuel_reads_together_row_is_reachable():
     """Cold read N30. Two Traditional legs read in the same periods pass; read in alternate
     periods breach above; read together every time flag below; a Smart leg, or a household with
@@ -1047,8 +1063,8 @@ def test_every_leg_of_the_meter_type_row_is_reachable():
     it); a panel contradicting the header breaches, and so does a missing type rendered as a value
     (omission is not neutrality); a header unlike the meter its reads were taken on breaches; a
     page printing no meter type is not graded. Leg 2 reads the bills' own `meter_type`: a header
-    unlike the latest bill's breaches, and so does a type that changes between bills with no
-    exchange date on the record. The control: the partition has both a pass and a breach."""
+    unlike the latest bill's breaches, and so does a type that changes between bills other than the
+    one traditional -> smart exchange. The control: the partition has both a pass and a breach."""
     def acct(header, sample, cast=None, bills=None):
         pm = {"header": header, "sample": sample}
         if cast is not None:
@@ -1068,7 +1084,14 @@ def test_every_leg_of_the_meter_type_row_is_reachable():
     assert _grade_one(i, acct(None, False))[:2] == ("BREACHED", ["above"])
     assert _grade_one(i, acct("HH", True))[:2] == ("BREACHED", ["above"])
     assert _grade_one(i, acct("Traditional", False, None, ["smart"]))[:2] == ("BREACHED", ["above"])
-    assert _grade_one(i, acct("Smart", True, None, ["traditional", "smart"]))[:2] == ("BREACHED", ["above"])
+    # The exchange (41edb5fcd): one traditional -> smart change, dated by the first smart bill, passes.
+    # A reversal, or a second change, has no exchange behind it and breaches. Partition control:
+    # the same leg holds a pass and a breach.
+    assert _grade_one(i, acct("Smart", True, None, ["traditional", "smart"]))[:2] == ("CLEAN", [])
+    assert _grade_one(i, acct("Traditional", False, None, ["smart", "traditional"]))[:2] == (
+        "BREACHED", ["above"])
+    assert _grade_one(i, acct("Smart", True, None, ["traditional", "smart", "traditional", "smart"]))[:2] == (
+        "BREACHED", ["above", "above"])
     assert _grade_one(i, acct("HH", None, None, ["traditional", "traditional"]))[:2] == ("CLEAN", [])
     assert _grade_one(i, _printed_account("M", "electricity", {"invoices": []}))[0] == "NOT_IN_EXPORT"
     # A book whose bills predate the field (every period None) skips leg 2. One typed bill anywhere
