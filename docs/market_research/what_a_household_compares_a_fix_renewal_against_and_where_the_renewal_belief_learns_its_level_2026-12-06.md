@@ -216,6 +216,70 @@ One probe pair on the B8 rows, changing one thing at a time, with the residual =
   more cautious, and it should *lower* their headline advantage in 2019–21. If the advantage rises without
   being predicted, treat it as a defect in the build or the grade, not a win.
 
+## 4a. P1 at book scale: the paired run, pre-registered (7 Dec 2026, before launch)
+
+*Delivery seat, claim `renewal-belief-p1-book-pair`. Written before any of the four configurations ran.*
+P1's probe was one seed, had no renewal in 2022, and graded margin only. This run grades the open row
+"the per-customer arm does not beat the flat twin" at book scale, and puts the household side next to the
+company side (M2).
+
+**Design. One variable only.** `renewal_belief_against_cheapest_fix` is off in the `*_off` configurations
+and on in the `*_on` ones. It is set on `CURRENT_POLICY` and `VALUE_ARM_POLICY` alike, as this driver family
+sets every switch. P2 (`renewal_belief_slope_centred`) is held off in all four.
+- `cut` is the per-customer arm: `renewal_belief_by_ending_term` plus `retention_cut_at_the_flips`, the 0.12 cut.
+- `twin` is the flat twin, with both of those off. The twin runs in both halves, because its value arm also
+  prices on the belief P1 moves.
+- Book 61118, churn pair 13131/14141, which is the refit grade's (`7e139a06a`).
+- Base `fefd760fc7`, unpatched. The pin is the empty diff (`e3b0c442…`).
+- `world_identity.digest` on that base is **`3f5d1f61f355e9a3`**, the refit grade's own world. It was read
+  before launch. Book 850 accounts, 400 founders, confirmed by dry run.
+- Driver `/var/tmp/p1book-driver/driver.py` (sha256 `b8780950…`), run serially by `run.sh`. Grader
+  `/var/tmp/p1book-grade/grade.py` (sha256 `f59966b8…`).
+- The money rows use `grade_new_book.py`'s method: 2,000 household resamples, seed 20261117, divided by
+  `twin_off`'s control household-years.
+- Grader self-test on the refit rankq/twin files: it reproduces the filed point, −0.148. Its interval reads
+  [−0.498, +0.146] where the filed one was [−0.509, +0.134], because it is the same method on a different
+  resample draw. Identical halves read exactly 0.
+
+**R13, as re-stated after P1's probe trip.** Raising the belief costs the company margin only where the
+belief sits at or above the world. Where it sits below, as P1's probe found in 2019–20 (0.36 against
+0.78–0.84), a higher belief lowers the offer, keeps households, and can raise the headline. So a headline
+rise is **not** by itself a defect. It is credited only if all three of these hold:
+- (a) C0 and G4b below hold. That means nothing moved that P1 cannot reach.
+- (b) In G4, the believed-minus-world gap shrinks in the years where the value arm's money moved.
+- (c) The household side (G1) does not fall. A company gain bought by charging households more would be
+  transfer, not value created (M2).
+
+If the headline rises while (b) fails, that is a defect in the build or in the grade, as §4 says.
+
+| | Measure (grader section) | Predicted | Wrong if |
+|---|---|---|---|
+| **C0** | Flat control arm, ON − OFF, both configurations | **exactly £0**, 0 moved units | Any moved unit. That would mean P1 reaches `flat_rules`, the halves differ by more than one thing, and G1–G3 are void |
+| **G4b** | Value-arm rows with a term start before 2019, ON against OFF | **identical** (no cap reading, so no gap) | Any row differs. The run is then void |
+| **G1** | Household saving against the default tariff, value arm, ON − OFF, £/hh-yr (mean of seeds, 95%) | **+£2.0 (+£0.5 to +£5.0)** in both `cut` and `twin`. Lower gap-year margins mean stayers pay less | Point at or below 0 in either configuration, or a lower bound below 0 in both. Above +£8 is a defect to find before reading anything else |
+| **G2** | Company margin: value-arm net, ON − OFF, £/hh-yr | **+£0.35 (−£0.15 to +£1.0)** per configuration. This is the probe's sign at book scale, damped by real lifetimes. The point is not expected to clear zero | Point below −£0.5 in either (R13's old direction, when it applies). Above +£2.0 is a defect to find first |
+| **G3 off** | `cut` − `twin`, advantage over the flat book, P1 off | **−£0.15 (−£0.60 to +£0.30)**, cannot tell. This is the refit grade's reading on the same book and world | Lower bound above 0 (the open row is closed without P1), or upper bound below −0.6 |
+| **G3 on** | `cut` − `twin`, advantage over the flat book, P1 on, with its interval | **−£0.10 (−£0.60 to +£0.40)**, cannot tell. P1 moves both value arms the same way, so the difference moves by under £0.30 | Shift ON − OFF in (cut − twin) beyond ±£0.50. A lower bound above 0 would close the open row in the per-customer arm's favour, credited only under R13 (a)–(c) |
+| **G4** | Believed against world P(leave) by year, value arm. The world's P is the one it states at the offered rate | See the four rows below | See the four rows below |
+| G4 2019–20 | | OFF believed ≈ 0.30–0.45 against world ≥ 0.70. ON believed **0.50–0.70**. The gap \|believed − world\| shrinks by ≥ 0.15 | ON believed below 0.45, or the gap shrinks by less than 0.10 |
+| G4 2021 | | ON − OFF believed rises **+0.05 to +0.20** (gap 0.167 is smaller) | Falls, or rises more than 2019–20 does |
+| G4 2022–23 | | ON − OFF believed within **±0.03** (the two references coincide) | Beyond ±0.05 |
+| G4 2024–25 | | ON − OFF believed rises **+0.02 to +0.12**. The gap to the world stays above 0.35. P1 does not reach the after-2024 under-belief, and that world is not refit | The gap closes below 0.25. That would be a surprise, to be explained before anything is credited |
+
+**What would change what we do.**
+- If G3-on's interval sits above zero and R13 (a)–(c) hold, P1 is a candidate for the standing value
+  policy, as its own decision with its own record. It is not made one by this grade.
+- If C0 or G4b fails, the run is void and P1's wiring is re-read.
+- If G1 is negative while G2 is positive, P1 is a transfer and is not adopted.
+- Whatever the result, the after-2024 world is still unrefit, so no reading of 2024–25 is credited
+  as fidelity.
+
+**Launch:** `longjob-renewal-belief-p1-book-pair`. Artefact `/var/tmp/p1book-out/pair_done.txt`, which is
+written only when all four configurations are on disk. It is queued behind the P2 probe pair
+(`longjob-renewal-belief-p2-probe-pair`, 11.5 GB). Expected wall time is about 36 h: four configurations at
+the serial rankq rerun's measured 8 h 58 min and 10.1 GB peak. The grade is the seat continuation
+`renewal-belief-p1-book-pair-grade`, keyed to this artefact.
+
 ## 5. What is not established
 
 - A small supplier's fix-end leave rate in any regime (GAP, §1). It is the number that would settle
