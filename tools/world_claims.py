@@ -79,7 +79,16 @@ ROUTES = ("founders", "trickle", "campaign")
 #: That is inside the band by 0.2 points, so `fixed_known_gaps` requires the entry to leave. The
 #: selection defect is still in the world (docs/market_research/do_homes_without_gas_switch_less_2026-11-15.md).
 #: Expect it to red here as a new gap when founders return to households.
-KNOWN_ROUTE_GAPS: dict = {}
+#: RE-LISTED 2026-12-07 AT S8: keying the win leg on each prospect's own pounds wins more small
+#: 2016-21 homes (PB5 grade, P5: dual-fuel share falls on 3 of 4 seeds), and the route reads 80.2% on
+#: SEEDS. The defect is not new: the flip moves the same selection back out of the band.
+KNOWN_ROUTE_GAPS: dict = {
+    ("campaign", "gas_home_share"):
+        "docs/staging/done/WORKER_FINDING_THE_CAMPAIGN_ROUTES_GAS_SHARE_SITS_ON_THE_BANDS_EDGE_AND_THE_"
+        "CHECK_HAS_NO_SAMPLING_ALLOWANCE_2026-11-13.md -- the entry weight never reads the meter, "
+        "and off-gas homes switch at about half the rate (Ofgem CES 2017: 10% vs 18%). 80.2% on "
+        "SEEDS once S8 took the win leg in the prospect's own pounds (82.5% before)",
+}
 
 
 def route_gaps(route: str, results: list[dict]) -> set:

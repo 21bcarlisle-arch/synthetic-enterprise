@@ -165,7 +165,7 @@ def test_the_desk_books_equal_pounds_as_equal_exposure():
 
 # --- The world's WIN leg: a prospect taking our quote (PB5, 2026-12-02) -------------------------
 #
-# Behind `live_population.WIN_A_PROSPECT_IN_ITS_OWN_POUNDS` (off). Three links, each its own leg:
+# Behind `live_population.WIN_A_PROSPECT_IN_ITS_OWN_POUNDS` (taken, S8). Three links, each its own leg:
 # the funnel feels the differential against the bill it is handed, the campaign hands it the bill
 # the offer carries, and the offer carries the prospect's own bill when the switch is taken.
 # Breaking any one of them leaves the run percent-keyed, and one of these reds.
@@ -261,7 +261,8 @@ def _offer(eac_kwh: float):
 
 def test_the_switch_puts_the_prospects_own_pounds_on_the_offer(monkeypatch):
     import simulation.live_population as lp
-    assert lp.WIN_A_PROSPECT_IN_ITS_OWN_POUNDS is False, "standing books reproduce: off"
+    # Both arms set explicitly: the property is what the switch does, not where it stands today.
+    monkeypatch.setattr(lp, "WIN_A_PROSPECT_IN_ITS_OWN_POUNDS", False)
     off = _offer(2900.0)
     assert off["quoted"] and "annual_bill_gbp" not in off, off
     monkeypatch.setattr(lp, "WIN_A_PROSPECT_IN_ITS_OWN_POUNDS", True)

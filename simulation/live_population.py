@@ -1128,16 +1128,19 @@ def market_cheapest_ex_vat(commodity: str, date_str: str) -> Optional[float]:
     return default * (1.0 - gap) / (1.0 + DOMESTIC_VAT_RATE)
 
 
-#: THE WIN LEG IN THE PROSPECT'S OWN POUNDS (PB5, 2026-12-02), OFF. Every prospect's response to our
-#: quote was scaled by the one market-average `CALIBRATION_ANNUAL_BILL_GBP`, so a large home was not
-#: cheaper to win, while the renewal leg already feels the differential against the household's own
-#: billed pounds. Ofgem/BMG 2024: households value savings "in absolute terms rather than in
-#: proportion to their bill". Taken, the offer carries `prospect_annual_bill_gbp` and the funnel
-#: feels the differential against it. A baseline fidelity change, decided blind to company results;
-#: off so standing books reproduce. Evidence: `docs/market_research/pounds_or_percent_the_scale_a_gb_
-#: switching_decision_keys_on_2026-12-02.md` §3.1. Prereg:
+#: THE WIN LEG IN THE PROSPECT'S OWN POUNDS (PB5, 2026-12-02), TAKEN (S8, 7 Dec 2026). Every
+#: prospect's response to our quote was scaled by the one market-average `CALIBRATION_ANNUAL_BILL_GBP`,
+#: so a large home was not cheaper to win, while the renewal leg already feels the differential
+#: against the household's own billed pounds. Ofgem/BMG 2024: households value savings "in absolute
+#: terms rather than in proportion to their bill". The offer carries `prospect_annual_bill_gbp` and the
+#: funnel feels the differential against it. A baseline fidelity change, decided blind to company
+#: results. Licensed by the campaign grade at four seeds (prereg §Grade, 7 Dec): C0-C1 and P1 on 4 of 4
+#: (439 flips, none wrong-way), P2 on 3 of 4; no book or CLV figure took part. Books before the flip
+#: were won percent-keyed: in 2016-21 the quotes sat 18-45% above the cheapest deal on ~£600 bills, so
+#: every acquisition-side reading re-bases. Evidence: `docs/market_research/pounds_or_percent_the_scale_
+#: a_gb_switching_decision_keys_on_2026-12-02.md` §3.1. Prereg and grade:
 #: `docs/staging/records/SEAT_PREREG_THE_WIN_LEG_IN_THE_PROSPECTS_OWN_POUNDS_2026-12-02.md`.
-WIN_A_PROSPECT_IN_ITS_OWN_POUNDS: bool = False
+WIN_A_PROSPECT_IN_ITS_OWN_POUNDS: bool = True
 
 
 def prospect_annual_bill_gbp(prospect, in_market, base_seed: Optional[int] = None) -> Optional[float]:

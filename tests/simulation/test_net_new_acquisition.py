@@ -1387,8 +1387,11 @@ def test_b2_the_two_flags_are_INDEPENDENT_and_the_default_path_is_untouched(monk
 # touched this module: 3089 -> 2966 quotes, £67,372.63 -> £64,328.76, all inside the window and all
 # booked. I cannot yet say which landing moved it; the candidates since 23 Nov are the losses
 # pricing default (c08d6d5a57) and the settlement clock-change reads (c99ccf8927, 9a2df00f95).
+# RE-MEASURED 2026-12-07 at S8 (PB5's win switch taken), one variable in fresh processes: off
+# 2966 quotes / £64,328.76, on 2966 / £65,016.80. The switch moves the spend and not the count;
+# which quotes' prices move, and why, is not yet traced.
 CAMPAIGN_QUOTES_AT_SHIPPED_CONFIG = 2966
-CAMPAIGN_SPEND_AT_SHIPPED_CONFIG = 64328.76
+CAMPAIGN_SPEND_AT_SHIPPED_CONFIG = 65016.80
 
 #: The subset the ACCOUNTS can carry: quotes dated inside [REPORT_START, REPORT_END].
 #:
@@ -1401,7 +1404,7 @@ CAMPAIGN_SPEND_AT_SHIPPED_CONFIG = 64328.76
 #: The filter is still real and still tested: `test_c_MUTATION_the_window_filter_can_actually_
 #: EXCLUDE` hands it a mid-decade `report_end` and requires it to drop the rest.
 CAMPAIGN_QUOTES_INSIDE_WINDOW = 2966
-CAMPAIGN_SPEND_INSIDE_WINDOW = 64328.76
+CAMPAIGN_SPEND_INSIDE_WINDOW = 65016.80
 
 
 def test_c_every_quote_the_campaign_paid_for_is_BOOKED_as_acquisition_spend():
