@@ -1049,3 +1049,18 @@ will re-fire the hold, so the next re-arm should move the file aside itself.
   6b-ii), so forward prices are biased high. The price leg is also asked to price residuals far below any it
   was fitted on.
 - **Still owed:** item 5's forward levy on this forward price. S7's one-variable book pair is still queued.
+
+## Closed, 7 Dec (worker): 1-4 and 6 landed, and 5 has its own item
+
+- **Item 4's build is landed.** The chain is on SAP (`fefd760fc7`, S7 flipped `3e672121c1`). It beats the gas-only
+  null on SAP in every regime: monthly MAE 4.21 / 16.82 / 6.17 against 4.97 / 17.44 / 9.84. That answers the
+  BLOCKING reason this item was filed under. Forward years now price from one case: net flow and demand
+  (`856758c1e9`) and the wind fleet (`9c51a104a`).
+- **Item 5 is not landed and is not ruled out.** The levy formula is graded on the record (±2% outside the
+  crisis). The forward levy is its own build. It has five inputs, and two of them are not yet in the repo:
+  the committed strike aggregate, and the CfD/non-CfD split of the case's fleet. Nothing consumes it yet. It
+  is carried at LATENT by
+  `docs/staging/WORKER_FINDING_THE_FORWARD_CFD_LEVY_IS_THE_LAST_YEARS_RATE_CARRIED_FLAT_AND_ITS_ENDOGENOUS_BUILD_HAS_FIVE_INPUTS_2026-12-07.md`,
+  together with a record-year gap found while scoping it: 2025 is billed at 2024's levy.
+- **Item 7 (placement)** was the weekly review's. It is moot now that 1-4 and 6 have landed.
+- **S7's one-variable book pair** is a switch-order obligation, not this steer's, and it stays queued behind S8's.
