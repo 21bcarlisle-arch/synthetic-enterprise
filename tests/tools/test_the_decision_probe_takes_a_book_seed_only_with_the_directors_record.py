@@ -39,7 +39,7 @@ def test_the_book_seed_is_refused_without_the_record_and_admitted_and_drawn_with
     monkeypatch.delitem(sys.modules, "simulation.run_phase2b", raising=False)
     seen = []
 
-    def drawn(report_end=None, roll_seed=None):
+    def drawn(report_end=None, roll_seed=None, **_switches):
         seen.append(lp._DEFAULT_BASE_SEED)
         lp._RUN_BASE_SEED = lp._DEFAULT_BASE_SEED
         return []
@@ -68,7 +68,7 @@ def test_a_book_seed_the_run_did_not_draw_refuses_after_the_run(tmp_path, monkey
     monkeypatch.setattr(lp, "_RUN_BASE_SEED", None)
     monkeypatch.delitem(sys.modules, "simulation.run_phase2b", raising=False)
     monkeypatch.setattr(auth, "BOOK_SEED_AUTHORISATION", _record(tmp_path, [OTHER]))
-    monkeypatch.setattr(dp, "probe", lambda report_end=None, roll_seed=None: [])
+    monkeypatch.setattr(dp, "probe", lambda report_end=None, roll_seed=None, **_switches: [])
     out = tmp_path / "probe.json"
     assert dp.main(["--out", str(out), "--book-seed", str(OTHER)]) == 2
     assert not out.exists()

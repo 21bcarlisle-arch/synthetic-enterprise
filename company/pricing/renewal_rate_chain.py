@@ -89,6 +89,7 @@ from company.compliance.domain_invariants import (
     vat_rate_for_segment,
 )
 from company.crm.churn_model import ARREARS_STATE_UNKNOWN
+from company.crm.save_offer import published_best_deal_gap_share
 from company.interfaces.customer_profitability import renewal_unit_rate_uplift
 from company.policy.decision_policy import DEFAULT_BELIEF_OWN_BOOK, active_policy
 from company.pricing.margin_feedback import compute_margin_surcharge
@@ -674,6 +675,14 @@ def decide_renewal_rate(
         discount_rate=(
             discount_rate_at(term_start) if active_policy().renewal_discount_rate_dated
             else DISCOUNT_RATE),
+        # P1, from the same active policy at the same site: Ofgem's published best-deal gap for
+        # the term start's quarter, so the churn belief measures the offer against the market's
+        # cheapest fix. Domestic only, as the default it scales is; None where the series has no
+        # reading, and the belief then reads the default as before.
+        best_deal_gap_share=(
+            published_best_deal_gap_share(term_start)
+            if active_policy().renewal_belief_against_cheapest_fix and is_domestic
+            and commodity in ("electricity", "gas") else None),
     )
     # THE DENOMINATOR, WRITTEN AT THE SAME SITE AS THE DECISION. Unconditional and before the two
     # branches below, so a renewal cannot reach the funnel through one path and miss it through

@@ -861,6 +861,7 @@ def decide_margin(
     default_belief_rate: float | None = None,
     stayer_default_rate_gbp_per_mwh: float | None = None,
     discount_rate: float = DISCOUNT_RATE_ANNUAL,
+    best_deal_gap_share: float | None = None,
 ) -> MarginDecision:
     """The offered margin for ONE customer, under ONE arm.
 
@@ -998,6 +999,8 @@ def decide_margin(
             # Constant across candidates: it is the market's level on the day, read from public
             # data. `None` (non-domestic, or no reading) keeps the move from the current rate.
             published_default_rate_gbp_per_mwh=published_default_rate_gbp_per_mwh,
+            # P1, None unless the policy asks: the offer against the market's cheapest fix.
+            best_deal_gap_share=best_deal_gap_share,
         )
         p_stay = max(0.0, 1.0 - float(p_leave))
         return p_stay, expected_value_gbp(
@@ -1479,6 +1482,7 @@ def renewal_margin_uplift(
     stayer_default_rate_gbp_per_mwh: float | None = None,
     pre_margin_rate_gbp_per_mwh: float | None = None,
     discount_rate: float = DISCOUNT_RATE_ANNUAL,
+    best_deal_gap_share: float | None = None,
 ) -> MarginArmUplift:
     """The £/MWh this renewal moves by, under ONE arm, from the supplier's own settled book.
 
@@ -1606,6 +1610,7 @@ def renewal_margin_uplift(
             ladder_multiplier=ladder_multiplier,
             flat_level_gbp_per_mwh=flat_level_gbp_per_mwh,
             published_default_rate_gbp_per_mwh=published_default_rate_gbp_per_mwh,
+            best_deal_gap_share=best_deal_gap_share,
             # PAYMENT HISTORY, which this adapter forwarded none of until 2026-10-03 -- so every
             # renewal it priced was priced as though the company kept no ledger. The STATE moves
             # the churn hazard (Ofgem CIM w6 Table 56); the unpaid BILLS move the bad-debt cost

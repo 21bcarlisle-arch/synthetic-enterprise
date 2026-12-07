@@ -128,7 +128,8 @@ def _believed(chain) -> float | None:
 
 
 def probe(report_end: str | None = None, roll_seed: int | None = None,
-          price_response_in_pounds: bool = True) -> list[dict]:
+          price_response_in_pounds: bool = True,
+          renewal_belief_against_cheapest_fix: bool = False) -> list[dict]:
     """Run the control path once and return one row per probed renewal.
 
     `roll_seed` re-draws every account's renewal dice (`churn_roll_for_renewal`) at that seed, as
@@ -138,6 +139,12 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
     `price_response_in_pounds` keys B8's learned correction in pounds on the reference run's
     booking and on both learned arms (`learned_arm_policies`), the standing keying; off, all
     three are keyed per percent, the graded pair's left arm kept as a control.
+
+    `renewal_belief_against_cheapest_fix` sets P1's switch on every PROBED arm (value, blind,
+    learned, capped, level grid) and on nothing else. The reference run's own policy is untouched,
+    so the book, the path and every flat offer are the same in both halves of the pair, and only
+    the belief the arms price on moves (SEAT_FINDING_THE_RENEWAL_BELIEF_MEASURES_A_FIX_AGAINST_THE_
+    CAP_AND_APPLIES_ITS_CENTRED_SLOPE_THROUGH_ZERO_2026-12-06.md, P1).
     """
     import random
     from dataclasses import replace
@@ -155,6 +162,14 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
 
     reference_policy, learned_policy, capped_learned_policy = learned_arm_policies(
         price_response_in_pounds)
+    # The level grid prices under the reference policy's other fields; the reference RUN keeps
+    # `reference_policy` itself, so P1's switch never reaches the book.
+    level_base, value_policy, capped_policy = (
+        reference_policy, VALUE_ARM_POLICY, VALUE_ARM_CAPPED_POLICY)
+    if renewal_belief_against_cheapest_fix:
+        level_base, learned_policy, capped_learned_policy, value_policy, capped_policy = (
+            replace(p, renewal_belief_against_cheapest_fix=True) for p in (
+                level_base, learned_policy, capped_learned_policy, value_policy, capped_policy))
     offers: dict[tuple, dict] = {}
     rows: list[dict] = []
     # (billing account, term start) -> the electricity row just written and the household's own
@@ -168,7 +183,7 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
     def priced(inputs):
         result = real_price(inputs)
         if inputs.term_index >= 1 and inputs.struck_unit_rate_per_mwh:
-            with policy_scope(VALUE_ARM_POLICY):
+            with policy_scope(value_policy):
                 value = real_price(inputs)
                 blind = real_price(replace(inputs, **dict.fromkeys(PAYMENT_HISTORY_ARGS)))
             # B8: the value arm pricing with the price response it learned from its own renewals.
@@ -177,13 +192,13 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
                 learned_delta = learned_correction(
                     inputs.payment_method, inputs.commodity, int(inputs.term_start[:4]))
             # The value arm that knows a stayer is billed at most the default.
-            with policy_scope(VALUE_ARM_CAPPED_POLICY):
+            with policy_scope(capped_policy):
                 capped = real_price(inputs)
             with policy_scope(capped_learned_policy):
                 capped_learned = real_price(inputs)
             levels, believed_at_level = {}, {}
             for level in LEVEL_GRID:
-                with policy_scope(replace(reference_policy, name="level_arm",
+                with policy_scope(replace(level_base, name="level_arm",
                                           renewal_margin_arm=FLAT_AT_LEVEL,
                                           renewal_margin_flat_level_gbp_per_mwh=float(level))):
                     at_level = real_price(inputs)
@@ -664,6 +679,9 @@ def main(argv=None) -> int:
                          " a control); pounds is the standing keying")
     ap.add_argument("--price-response-in-pounds", action="store_true",
                     help="the standing keying; accepted so the pair's scripts still run")
+    ap.add_argument("--renewal-belief-against-cheapest-fix", action="store_true",
+                    help="P1: the probed arms' churn belief reads the offer against the published"
+                         " cheapest fix, not the default; the reference run is unchanged")
     args = ap.parse_args(argv)
     report_end = f"{args.end_year}-12-31" if args.end_year else None
     refusal = book_seed_refusal(args.book_seed)
@@ -674,7 +692,8 @@ def main(argv=None) -> int:
         print("REFUSED: --price-response-in-percent and --price-response-in-pounds name opposite keyings.")
         return 2
     in_pounds = not args.price_response_in_percent
-    keying = {"price_response_in_pounds": in_pounds}
+    keying = {"price_response_in_pounds": in_pounds,
+              "renewal_belief_against_cheapest_fix": args.renewal_belief_against_cheapest_fix}
     if args.world:
         # PAST THE RECORD, inside one named world, as the A/B does with --world: every rule and
         # every re-asked roll reads the same forward prices and analogue-year weather.
@@ -698,6 +717,7 @@ def main(argv=None) -> int:
     result = {"rows": all_rows, "riding_legs": len(all_rows) - len(rows),
               "book_seed": args.book_seed,
               "price_response_keying": "pounds" if in_pounds else "percent",
+              "renewal_belief_against_cheapest_fix": args.renewal_belief_against_cheapest_fix,
               "learned_residual_by_size_band": learned_residual_by_size_band(rows),
               "value_median_margin_gbp_per_mwh": level,
               "score_value_vs_flat": {

@@ -101,7 +101,13 @@ MECHANISM_PARAMETERS = {
 #:   stayer_default_rate_gbp_per_mwh  the company's OWN default tariff for this fuel on the day,
 #:       ex-VAT: what a household that refuses the fix is billed (SLC 22C.7/22C.8). Published by the
 #:       company itself, so it is the most observable number on the page.
-MARKET_OBSERVABLES = {"published_default_rate_gbp_per_mwh", "stayer_default_rate_gbp_per_mwh"}
+#:   best_deal_gap_share  how far below the default the cheapest tariff on the market sat, as a share
+#:       of it (Ofgem RMI, `save_offer.published_best_deal_gap_share`, the quarter's first-month
+#:       reading). The cheapest tariff is what any comparison site lists on the day, so a supplier
+#:       reads it as its own rivals' published prices; Ofgem's series only records it. P1
+#:       (2026-12-07): the belief reads the offer against default x (1 - gap), default-off.
+MARKET_OBSERVABLES = {"published_default_rate_gbp_per_mwh", "stayer_default_rate_gbp_per_mwh",
+                      "best_deal_gap_share"}
 
 PERMITTED_OBSERVABLES = ACCOUNT_OBSERVABLES | MARKET_OBSERVABLES | MECHANISM_PARAMETERS
 
