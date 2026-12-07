@@ -879,3 +879,18 @@ items:
     first_seen: "2026-12-03"
     fate: accept
     reason: "Triaged 2026-12-07 by the delivery seat. In five orientations since (4 Dec to 7 Dec), neither form recurred, and every DIED landing in that window was read: 1796519393 (successor landed 05:24Z 6 Dec) and 1796612786 (a stale-copy refusal, not a known red). The half about ignoring focus is the accepted class the-draw-cannot-read-a-standing-rulings-scope. Reopen as a fix if one landing is armed while origin is red on a test it selects."
+  # 2026-12-07 09:2xZ orientation: two carried machine rows given their one fate ahead of their 9 Dec / 13 Dec lines.
+  - id: a-losing-lanes-copy-of-a-landed-build-sits-untracked
+    problem: "Two lanes built the time-convention steer in parallel; the loser's copy, sim/settlement_time.py, sits untracked in the shared tree with hunks that would revert c99ccf892."
+    match: ["Two lanes built the director's time-convention steer in parallel"]
+    first_seen: "2026-12-02"
+    fate: fold
+    owner: "docs/staging/reference/CLASS_UNCOMMITTED_AND_ORPHANED_WORK_2026-08-12.md"
+    reason: "Triaged 2026-12-07 by the delivery seat. The winning build is on origin (c99ccf892) and the loser is recorded at 40a827fbf, so nothing is lost if the file is deleted, and nothing lands it by accident because it is untracked and every landing is by pathspec. It cost no landing in five days. It is orphaned uncommitted work, the class that register holds. Reopen as a fix if any landing stages sim/settlement_time.py."
+  - id: a-finished-run-has-no-live-reader-because-live-hides-its-continuation
+    problem: "Two finished runs had no live reader: ep1-held-out-r1-grade-when-the-relaunch-reads-out sat unretired but not offered by seat_continuation.live() after its artefact appeared."
+    match: ["Two finished runs had no live reader"]
+    first_seen: "2026-12-06"
+    fate: fold
+    owner: "the open fix a-handoff-named-in-a-finding-or-next-line-is-not-checked-against-the-queue (background/seat_continuation.py)"
+    reason: "Triaged 2026-12-07 by the delivery seat. Same shape as that open row: a finished long job with no reader because the queue's view of its hand-off is wrong. Both instances were recovered (c29c1e006, ca76ecc46). One owner, one listing. Reopen separately if live() hides a held row whose artefact exists again."
