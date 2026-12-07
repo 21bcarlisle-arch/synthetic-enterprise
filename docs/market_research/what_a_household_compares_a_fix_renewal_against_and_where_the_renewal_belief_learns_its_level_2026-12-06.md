@@ -280,6 +280,80 @@ written only when all four configurations are on disk. It is queued behind the P
 the serial rankq rerun's measured 8 h 58 min and 10.1 GB peak. The grade is the seat continuation
 `renewal-belief-p1-book-pair-grade`, keyed to this artefact.
 
+## 4b. Why P1 does not reach 2024–25: the leading cause (7 Dec 2026, before any build)
+
+*Delivery seat, claim `renewal-belief-2024-25-under-belief-cause`. Read only. Nothing was run except two
+scripts over P1's probe pair (`/var/tmp/p1probe/probe_{off,on}.json`, built from 53e8811dbc):
+`/var/tmp/p1y24/rows.py` and `/var/tmp/p1y24/implied_m.py`.*
+
+**The quantity.** "The arm believes 0.33 / 0.37 where the world leaves at 0.93 / 0.92" is the 2024 / 2025
+mean P(leave) at **the value arm's own offer**, on electricity rows that do not ride on another leg (n = 8 / 10).
+Those offers are **281–362 £/MWh against a default of 213–257**, so they sit 30–60% above the cap. The world's
+0.97 on most of those rows is the world's ceiling at a price above the default. It is not a fix-end level.
+
+**What each candidate predicts, against the rows.**
+
+| Year | Rate term at the offer (P1 on) | Believed | World | Implied multiplier, median (range) | Published prior `market_conditions_multiplier` |
+|---|---|---|---|---|---|
+| 2019 | 0.42 | 0.64 | 0.58 | 2.02 (0.50–6.19) | 2.31 |
+| 2020 | 0.47 | 0.58 | 0.68 | 1.49 (0.36–3.17) | 2.24 |
+| 2021 | 0.44 | 0.66 | 0.68 | 1.69 (0.84–7.95) | 1.72 |
+| 2024 | 0.36 | 0.33 | 0.94 | 0.91 (0.48–2.08) | 1.00 |
+| 2025 | 0.37 | 0.37 | 0.92 | 0.96 (0.28–4.17) | 1.15 |
+
+The implied multiplier m solves 1 − believed = (1 − rate term)^m. The rate term is `estimate_churn_probability`
+at the row's own offer, old rate, published default and gap. Tenure is read from the account id's join year,
+which is approximate, so the ranges are wide. The engagement factor is folded into m.
+
+- **(b) is the leading cause: the company's level, not its learner.** The rate term at the arm's offer is about
+  the same in 2024–25 (0.36–0.37) as in 2019–21 (0.42–0.47). What changes is the multiplier, and the median
+  implied multiplier tracks the **published prior** in every year (0.91 against 1.00 in 2024, 2.02 against 2.31
+  in 2019). That prior is all-household switching per account-year, normalised to 2024 = 1.0 (DESNZ QEP 2.7.1).
+  Its 2024 / 2019 ratio is 0.43. d7a4ead9c showed that this ratio carries a change in composition. The
+  default-tariff share went from 0.51–0.53 to 0.80–0.86, and per **fixed** account-year the record admits
+  0.60–1.43, or 0.01–1.39 on the trial and CIM readings. So a fix-ender's belief is scaled by a whole-market
+  ratio that counts a different population. That is the "say what each one counts" defect. In 2019–21, the
+  multiplier of about 2 lifted a too-low base level up to the world. After 2024 it does not, so the belief
+  falls back to the bare rate term. Under P1 the multiplier also counts opportunity twice, because the
+  cheapest-fix reference already carries it ("nowhere to go" in 2022, §2). That is the same shape §3(a)
+  refused for a second intercept.
+- **(a) P3 does not predict it.** P3 changes only the window of the ledger's observed-over-expected update.
+  The ledger is armed in the run loop (`run_phase2b.py`, beside the loss booking). But the implied multiplier
+  sits at or just below the prior in every year, so the pooled update carries little weight here. A regime
+  window starting at 2023-Q3 would hold fewer closed decisions than the pooled one: the probe has no renewal
+  starting in 2022–23. With fewer decisions the reading falls back towards the prior, which is 1.00 / 1.15.
+  P3 can move 2024–25 by little, in either direction.
+- **(c) does not hold at the quantity the bands count.** The bands from d7a4ead9c are 2024 / 2019 ratios of
+  departures per fixed account-year. The world's reading on that measure is 1.05 against 2019 at the landed
+  anchors, and 0.72 at a refit. Both are inside 0.60–1.43. The 0.92–0.93 is P(leave) per decision at an
+  offer above the cap, which no band counts. At the market's cheapest fix (the nearest level-grid point) the
+  world reads a mean of 0.67 in 2024 (0.49–0.82), against 0.28–0.58 on the 2019 rows. That ratio, about 1.5,
+  is a per-decision reading, so it is set beside the bands, not graded against them. No world finding is filed.
+
+**How much (b) can explain, at real inputs.** If the 2024–25 rate term of 0.36 were scaled by a fixed-account
+multiplier at the band's 2024 / 2019 range against 2019's 2.31 (m from 1.39 to 3.30), the belief at the arm's
+offer would be **0.46–0.77**, against 0.33 today and 0.93 in the world. It closes some of the gap, not all of it.
+What is left is the rate term's slope above the default. The world leaves at 0.97 at offers 30–60% above the
+cap, and the belief gives 0.36. That is a second, smaller cause, recorded but not designed here. A higher
+belief also lowers the arm's own offer, which lowers the world's P(leave) at that offer, so the 0.93 target
+moves when the belief moves.
+
+**Prediction, filed before any build. Each line could fail.**
+1. A build that replaces the multiplier's prior **for fixed-term renewals** with a fixed-account switching
+   prior read from published series, on P1's probe pair otherwise unchanged, raises 2024–25 believed P(leave)
+   at the value offer from 0.33 / 0.37 to **0.45–0.70**. 2016–18 rows stay bit-identical. *Wrong if* the rise is
+   under 0.08, or if 2019–21 beliefs rise by more than 2024–25's do.
+2. P3 alone (the regime window) moves 2024–25 believed P(leave) by **under 0.05**. *Wrong if* it moves by 0.10
+   or more. In that case (a) was the leading cause and this section is wrong.
+3. Neither build brings the 2024–25 believed-minus-world gap below 0.15. *Wrong if* it does. That would mean
+   the slope above the default is not the remainder.
+
+**GAP that gates the build.** A fixed-account switching prior needs the departure rate of default-tariff
+households for 2022–25 (d7a4ead9c's open GAP), because R = s·H_svt + (1 − s)·H_fixed. CIM waves 3–6 crossed
+by tariff can read it. Until that is in the commons, the build carries `None` with that reason. It is not
+filled with 2019's multiplier. The next item is that knowledge read, then the build:
+`docs/staging/SEAT_FINDING_THE_RENEWAL_BELIEF_SCALES_A_FIX_ENDER_BY_ALL_HOUSEHOLD_SWITCHING_2026-12-07.md`.
+
 ## 5. What is not established
 
 - A small supplier's fix-end leave rate in any regime (GAP, §1). It is the number that would settle
