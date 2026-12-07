@@ -5212,3 +5212,20 @@
   simplifications_count: 0
   expert_hour: {status: not_attempted, last: null, findings: []}
   real_world_twin: "a pricing analyst noticing the margin report counts standing-charge income as profit while the cost floor counts the network cost twice."
+
+- id: PB5_pounds_or_percent_resolved
+  title: "P5: does the switching decision key on a percentage saving or on pounds a year, and what does the evidence say"
+  notes_rehomed: [gain]
+  lane: W2_customer_generator
+  value_stream: price_to_bill
+  epoch: 3
+  level_current: 2   # 2026-12-07: both legs on by default -- B8 books pounds (3e6b1e414), win leg flipped 9f9aa3330b on its 4-seed campaign grade; S8 book pair graded (prereg record). Was L1 (SEAT_FINDING_PB5_HOLDS_AT_L1_..._2026-12-07).
+  level_target: 2
+  loop_stage: build
+  dial_inherited: 80    # 2026-10-05 canon step 4 (DIRECTOR_CANON_THE_PRIORITY_ORDER_2026-10-05): C29 waits on this; below steps 2-3, above the levers
+  provenance: director_ruling
+  depends_on: []
+  couples_with: [PB4_engagement_separated_from_elasticity, B10_competitor_switching_response]
+  file_scope: ['simulation/customer_events.py', 'company/pricing/', 'docs/design/WHAT_A_HOUSEHOLD_DECIDES_ON.md', 'tests/simulation/test_the_decision_scale_is_pounds_on_both_sides.py']
+  expert_hour: {status: not_attempted, last: null, findings: []}
+  real_world_twin: "every GB price comparison site and the Ofgem cap headline itself, all of which present an annual GBP figure -- a household is told 'save £312 a year', never 'save 11%', so a supplier modelling the decision in percent is modelling a number the customer is never shown"

@@ -209,3 +209,56 @@ positions they needed did not occur.
 **What this does not decide.** Every seed wins about 60–75% more priced resi homes from 2016 to 2021 (winner sets
 differ by 139–183 ids). That is what the switch does to the book, and under R13 it takes no part in the flip.
 It does mean S8's standing book will move every acquisition-side reading, so S8 needs its one-variable pair.
+
+
+## S8's book pair: graded (7 Dec 2026, delivery seat, claim `re-hand-the-two-grades-the-outage-expired`)
+
+*Two default books, `tools.run_annual_report`, seed 20260724. Off is the flip's parent `067eaaed6f` and on is
+the flip `9f9aa3330b`, nothing else changed. Outputs: `/var/tmp/s8pair/run_output_{off,on}.json` and
+`report_{off,on}.md`, written 11:59Z and 13:26Z. No `failures.log`. The grade continuation
+`s8-win-leg-pair-grade` expired during the guest outage and was re-handed by direction. Under R13, nothing below
+takes part in whether the switch stays on. That was decided on the campaign grade above.*
+
+**(1) Both books carry the stamp of the commit that produced them. PASS.** `producing_commit.commit` is
+`067eaaed6f` off and `9f9aa3330b` on. Both were resolved at process start, and neither carries an
+imports-off-commit path. The world digest is the same in both (`3f5d1f61f355e9a3`), so the world did not move
+between arms.
+
+**(2) The won-id difference against the campaign probe's 139–183. Inside by count, but it measures a different
+set, so it confirms nothing.** The difference between the two books' settled won households (`PROS-*`, gas
+suffix stripped) is **141**: 81 off only and 60 on only, from 254 off and 233 on. 141 is inside 139–183. But
+the probe's band counted every campaign winner. The book holds a **settlement sample** of the winners
+(`net_new_acquisition.py`, `settle_within_budget`: "this pass only chooses which of the wins THIS MACHINE can
+afford to settle"). Its won-id difference is the switch's own change plus the sampler drawing a different
+subset when the number of wins changes. The two counts agree in number, but that does not show that the book
+reproduced the campaign. The campaign's own winner ids are not in the run output, so the like-for-like
+difference **cannot be read from this pair**. It is not explained away and not counted as a pass. The
+quantities that can be compared point the same way as the probe:
+
+| | off | on | |
+|---|---|---|---|
+| Funnel wins, 2016–21 (`acquisition_wins`) | 207 | 287 | +39%, against the probe's +60–75% for *priced* resi winners. This count also includes price-blind quotes, which the switch cannot move |
+| Funnel wins, 2022–25 | 177 | 175 | flat. The probe said the switch barely acts there |
+| Quotes issued (`acquisition_attempts`) | 3,047 | 3,046 | |
+| Settled households, whole run | 254 | 233 | **fewer**, because more wins means a thinner settlement sample |
+
+**(3) Every acquisition-side reading in the book is re-based by the switch. PASS, named here with off → on:**
+
+- **Won count.** Funnel wins 384 → 462. Settled households 254 → 233 (the report's own count is 231 settled).
+  Weighted electricity accounts at end 2025: 323.1 → 353.8.
+- **Campaign spend.** £65,802 → £66,504 (+1.1%). Quotes are unchanged, so the extra spend is downstream of a win.
+- **CAC per funnel win.** £171 → £144 over the run. In 2016–20 it is £194–281 off and £141–189 on, and
+  2021–25 is unchanged within £5.
+- **Gas-home and dual-fuel share of settled won households.** Gas-home 0.772 → 0.717, dual-fuel 0.728 → 0.682.
+  This matches the direction of the campaign probe's P5: the dearer-quote years win smaller and more
+  single-fuel homes.
+- **Net of the won cohort.** Settled, unweighted: £157,357 → £164,645, or £620 → £707 per household. Weighted
+  by the wins each settled household stands for: £499,124 → £587,810. Whole-book settled net £436,589 →
+  £441,891. Book enterprise value £190,344 → £174,512.
+
+Every acquisition reading from a book before `9f9aa3330b` was taken at the £1,700 win scale. It is not
+comparable with one taken after, and a series that spans the flip has to say so.
+
+**What it decides.** The switch stays on (decided above, blind to these numbers). S8's book is the standing
+book for PB5's L2. The like-for-like won-id comparison is owed and needs the campaign's winner ids in the run
+output. Without them, any book-pair grade on acquisition can only compare counts.

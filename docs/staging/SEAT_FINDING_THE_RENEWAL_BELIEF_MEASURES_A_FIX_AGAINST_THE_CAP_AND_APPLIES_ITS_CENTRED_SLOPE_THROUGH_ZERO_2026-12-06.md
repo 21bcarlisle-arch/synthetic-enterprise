@@ -184,3 +184,60 @@ after its own work had landed. The build is 4572416a1c on origin, the pre-regist
 above, and the probe pair is running as `longjob-renewal-belief-p2-probe-pair` from that sha. The grade is
 carried by continuation `renewal-belief-p2-probe-pair-grade`, held until `/var/tmp/p2probe/pair_done.txt`
 exists. Nothing was rebuilt and no second probe was launched. The claim is released.
+
+## P2: graded (7 Dec 2026, delivery seat, claim `re-hand-the-two-grades-the-outage-expired`)
+
+*The pair ran from `768aad9728` (`/var/tmp/p2probe/pair_done.txt`) at one seed, so "band" below means a band at
+that one seed. It finished at 12:43Z. Its grade continuation expired during the guest outage (13:31–21:56Z) and was
+re-handed by direction. Grader: `/var/tmp/p2grade/grade.py`, unchanged. Graded as registered, not re-fitted.*
+
+**Void check: the pair is not void, but the grader's last leg fired, and the probe is why.** Rows, keys, offers in
+every non-learned arm, the level grid, world P(stay) and stayer's bills are identical across the pair. All 96
+rows from 2016–17 are identical. The leg "a row with no learned slope is identical in every arm" flagged 8
+rows. All 8 are riding gas legs from 2018–25 with `learned_delta` 0.0, and in each of them only
+`believed_p_retain_learned` and `…_capped_learned` moved. That is the learned arms only, which is what the
+pre-registration says P2 moves. The cause is in the probe, not the build. The pricing belief is channel-blind
+(`value_based_renewal.py:991`, `channel_blind=True` → `EVERY_CHANNEL`), so it applies the slope pooled over
+channels. The probe's `learned_delta` / `learned_mean_exposure` columns read the household's own
+`payment_method` (`decision_probe.py:200-204`), and those 8 households pay by a channel with no gas slope of
+its own. **So the probe's slope columns do not show the slope the arm applied.** That also qualifies (ii) below.
+
+**(i) The band gap. Not refuted.** Learned − value residual gap, on (off):
+
+| Band | n | off | on | within ±0.05? |
+|---|---|---|---|---|
+| low | 37 | +0.064 | **+0.015** | yes |
+| medium | 64 | +0.084 | **+0.035** | yes |
+| high | 53 | +0.168 | **+0.120** | **no** |
+| above cap | 12 | +0.330 | +0.312 | ungraded (n < 30) |
+
+The off column reproduces the filed baseline exactly. The gap stays above 0.05 in 1 of 3 graded bands, and
+"wrong if" needed 2 of 3. The page's P2 line said every band would fall to within ±0.05. That is not what
+happened: the high band closes by 0.048 and stays at +0.120. Centring removes about 0.05 in every band
+(0.049 / 0.049 / 0.048), which is a level shift, not a fix in proportion to each band's gap. The high band's
+remaining +0.12 has a cause that P2 does not reach.
+
+**(ii) The mechanism's sign holds, read on the probe's columns.** The mean of −delta × x̄ is **+0.0731** over
+133 rows with a slope. It is positive in every year: delta −0.28 to −0.53 and x̄ +0.06 to +0.34 in each of
+2018–21 and 2024–25. The caveat from the void check applies. The columns are the household's own channel,
+while the arm applied the pooled one. The arms agree on direction: the learned belief of staying fell in 126 of the 132 rows where it moved
+and rose in 6 (3 riding gas legs and 3 electricity rows, which is what a centred slope does to a renewal whose
+own move sits below the window mean). But the size here (+0.073) is not the shift the arm actually applied.
+
+**(iii) R13 does not fire.** `learned_vs_value` goes from −£377.94 to **−£355.45**, +£22.49 against a bootstrap SD
+of £393 (SNR 0.90). That is a move in the predicted direction and well inside noise. **No money is credited.**
+Value vs flat is identical to the penny in all three bases (£2,080.78 / £2,098.91 / £2,026.19). In the on run,
+no band with n ≥ 30 has a learned residual below −0.05: low +0.221, medium +0.105, high +0.114. The learned arm
+still under-believes leaving everywhere, so whatever it gains is not won by over-believing.
+
+**What this decides.** P2 is graded **not refuted on (i), with (ii)'s sign holding**. The centred slope is the
+right base for P3, and P3 is built on it. It is **not** a flip on its own evidence. Centring closes the gap in
+low and medium, but not in high, and it buys no measurable money. The high band's +0.12 and the whole-book
+under-belief (learned residual +0.11 to +0.22) are the next question. **Correction to the K8 page's s.4 P2
+line**, beside the claim: the prediction "the gap falls to within ±0.05 in each band" held in 2 of 3 bands.
+High stayed at +0.120.
+
+**Owed, not built here.** The probe should report the slope the arm applied, i.e. the reading at the channel
+the pricing belief used. Until it does, a void check keyed on `learned_delta` flags every riding leg whose
+household's own channel has no slope. It should take the reading under `EVERY_CHANNEL`. This is the probe's
+column, not the company's belief. It is handed on as `decision-probe-reports-the-pooled-slope-the-arm-applied`.

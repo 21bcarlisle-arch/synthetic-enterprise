@@ -1,0 +1,27 @@
+id: seat-finding-a-ripe-continuation-expires-on-wall-clock-across-a-guest-outage
+title: A ripe continuation expires on wall-clock time across a guest outage, so the
+  work it was holding for is dropped with every input on disk
+lane: building
+kind: harness
+affects: null
+class: standard
+severity: LATENT
+source: finding
+evidence:
+- docs/staging/SEAT_FINDING_A_RIPE_CONTINUATION_EXPIRES_ON_WALL_CLOCK_ACROSS_A_GUEST_OUTAGE_2026-12-07.md
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: null
+blocked_by: []
+occurrences: 1
+state: open
+opened_at: '2026-12-07T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked: null
+obsolete: null
+finding_lane: H_harness

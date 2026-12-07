@@ -210,6 +210,10 @@ One probe pair on the B8 rows, changing one thing at a time, with the residual =
 - **P2 (centring only).** The learned arm's band residual falls to within ±0.05 of the value arm's in
   bands with n ≥ 30 (C1's original prediction, now with a stated mechanism). *Wrong if* the learned − value
   gap stays above 0.05 in a majority of band-seeds.
+  *Correction, 7 Dec (P2 probe pair, one seed): not refuted, but it did not hold in every band. Low went
+  +0.064 → +0.015 and medium +0.084 → +0.035. High went +0.168 → +0.120 and stays outside ±0.05: centring
+  removes about 0.05 in every band, a level shift rather than a fix in proportion to each band's gap. No
+  money is credited (learned vs value +£22, SNR 0.9). Grade: the 2026-12-06 renewal-belief finding, "P2: graded".*
 - **P3 (regime window).** The 2019 observed-over-expected multiplier, read at the start of 2020, sits
   above 1 where today it is pooled with 2016–18. *Wrong if* it is at or below 1.
 - **Against the thesis (R13).** Each of P1–P3 raises believed leaving. That makes the per-customer arms
