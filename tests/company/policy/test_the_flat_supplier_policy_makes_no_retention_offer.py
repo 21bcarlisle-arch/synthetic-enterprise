@@ -43,6 +43,11 @@ WINDOW_END = "2017-12-31"
 #: asked after the cut, so an unknown new reason counts against the flat arm.
 STOPPED_BEFORE_THE_CUT = {"below_threshold", "the_fix_has_no_room_above_its_cost_floor",
                           "the_fix_already_meets_the_best_published_deal"}
+#: B8's blind coin is drawn BEFORE the cut (run_phase2b), and since 61c00eeb50 put it on in
+#: CURRENT_POLICY the flat arm inherits it, so a held renewal's reason hides whether a cut was
+#: sized. Read that from the row's own `would_be_discount_pct`: 0.0 where the sizing gave no cut.
+#: Without this the flat arm read past_the_cut 5 on its blind-held rows, no cut among them.
+BLIND_HELD = "held_out_blind_before_treatment"
 
 
 def _differing(a, b) -> set[str]:
@@ -91,11 +96,15 @@ def test_every_household_gets_one_framing_and_the_tone_current_gives_it():
 
 
 def _arm(run) -> dict:
-    reasons = [e.get("no_offer_reason") for e in run["no_offer_churn_log"]]
+    rows = run["no_offer_churn_log"]
+    reasons = [e.get("no_offer_reason") for e in rows]
     return {
         "offers": (len(run["retention_log"]), len(run["retention_cost_events"])),
-        "past_the_cut": sum(r not in STOPPED_BEFORE_THE_CUT for r in reasons),
+        "past_the_cut": sum(
+            (e.get("would_be_discount_pct") or 0.0) > 0.0 if e.get("no_offer_reason") == BLIND_HELD
+            else e.get("no_offer_reason") not in STOPPED_BEFORE_THE_CUT for e in rows),
         "no_room": reasons.count("the_fix_has_no_room_above_its_cost_floor"),
+        "blind_held": reasons.count(BLIND_HELD),
     }
 
 
