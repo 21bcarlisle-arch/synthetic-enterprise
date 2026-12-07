@@ -178,3 +178,9 @@ should make it **more cautious and score better**: `learned_vs_value` rises from
 past 0), and value vs flat is unchanged to the penny (it does not apply the slope). *A defect, not a
 win,* if `learned_vs_value` rises while the learned arm's residual turns negative by more than 0.05
 in a band with n ≥ 30 (it would then be winning by over-believing leaving), or if value vs flat moves.
+
+**Re-draw, 7 Dec 2026 (delivery seat, claim `renewal-belief-p2-centred-slope-build`).** This item came back
+after its own work had landed. The build is 4572416a1c on origin, the pre-registration with R13 re-stated is
+above, and the probe pair is running as `longjob-renewal-belief-p2-probe-pair` from that sha. The grade is
+carried by continuation `renewal-belief-p2-probe-pair-grade`, held until `/var/tmp/p2probe/pair_done.txt`
+exists. Nothing was rebuilt and no second probe was launched. The claim is released.
