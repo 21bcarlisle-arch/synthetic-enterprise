@@ -1,0 +1,69 @@
+**Severity:** LATENT · **Lane:** W2_customer_generator · **Epoch:** 3 · **Atom:** `W2_30_per_household_half_hourly_electricity_and_seasonal_gas_shape`
+**Knowledge:** metering-and-reads (`docs/market_research/a_gas_meter_points_aq_is_made_from_its_own_reads.md`, read for this, not amended: the company already does what it says)
+
+# PROS-2017-0396g's ESTIMATED_RUN breach is the world's: a gas leg's heat pump reaches its meter at the next term, not the install (2026-12-07)
+
+Step 3 of `the-book-breaches-four-billing-invariants-and-the-publisher-refuses`. The question was whether the
+company's estimator re-derives the AQ from its own reads the way the knowledge page says a supplier does,
+and whether that is why 0396g was "still estimated on its pre-pump AQ 8 bills after an actual read".
+
+## The company does re-derive it. No company change is made
+
+`company/billing/monthly_bill_assembly.py` (the unread-month branch) bills an unread month from the account's own reads. It uses
+`estimate_unread_kwh` over the last three actual-read periods, or, once its reads span `MIN_ADVANCE_DAYS`,
+`annualised_advance_kwh` (`company/billing/unread_month_estimate.py`): the read pair nearest a year apart within
+182..731 days, divided by the profile weight of the days it covers. That is the page's s1 rule (Xoserve's
+AQ is "based on the consumption between two meter readings"), applied to the supplier's own reads. The
+registry AQ is held only until the reads span long enough.
+
+## What the reads told it (the page `site/data/customers/PROS-2017-0396g.json`, the 49c49f49f1 book)
+
+| actual read closes | register kWh | advance since the previous actual |
+|---|---|---|
+| 2018-03-31 | 12,014.2 | 12,014 over Dec 28 - Mar 31 (winter) |
+| 2018-09-30 | 16,947.4 | 4,933 over Apr - Sep |
+| 2019-01-31 | 24,646.2 | **7,699 over Oct - Jan**, a full heating winter |
+| 2019-10-31 | 26,254.6 | 1,608 over Feb - Oct (catch-up -8,601.6) |
+
+At the Feb 2019 bill, the nearest-year read pair (Mar 2018 to Jan 2019) holds 12,632 kWh, almost all
+pre-pump heating. Any supplier that estimates from its own reads, or a rolling Xoserve AQ (9-36 months), bills
+about 20,000 kWh a year from that pair. **The estimator read its reads correctly. The reads were pre-pump.**
+
+## Why the reads were pre-pump: the world moves gas use at the term boundary
+
+The page's timeline says **"Heat pump installed 2018-04-07"**. The meter's true monthly use (`consumption.monthly`)
+keeps a full heating season through Dec 2018 (1,537 / 2,638 / 3,280 kWh in Oct / Nov / Dec). It then drops to
+244 kWh in Jan 2019 and stays at 67-392 kWh. **The drop falls exactly on 2019-01-01, the day the
+`Fixed (Gas)` term that began 2017-12-28 rolled to `Standard Variable (Gas)`.**
+
+The route, read in code: `simulation/run_phase2b.py` (the gas branch of the term loop, `_gas_mult = ...gas_eac_multiplier_for_date(cid, term_start_str)`) sets the term's world `aq_kwh`
+from the multiplier at **term start**. A heat pump fitted mid-term (0.12 from `GAS_HEAT_PUMP_RESIDUAL_FRACTION`) reaches the
+meter only at the next term. On 0396g that is 269 days late. This is the lag that the 27 Nov heat-pump finding's P3 wrote down
+without naming it as a defect ("gain the 0.12 cut from their first term after the install",
+`docs/staging/done/SEAT_FINDING_A_HEAT_PUMP_HOMES_GAS_SETTLES_FLAT_FOREVER_AND_ITS_HEAT_REACHES_NO_METER_2026-11-27.md`).
+Physics has no tariff clock: a boiler stops burning on the day it is replaced. Any mid-term change in the gas
+multiplier is late in the same way, including EPC-band moves. The census of how many homes it touches has not been run.
+
+## Fixing the world would move the breach, not remove it (prediction, filed before any build)
+
+If the world moved gas use at the install date, the step would land between the Mar 2018 and Sep 2018 reads.
+The Apr-Aug 2018 bills are on the registry route, because their reads span less than 182 days, and they
+bill the pre-pump AQ: 4,868 kWh against a post-pump level of about 561 kWh for the same months (2019's
+true use). That is **r ≈ 8.7**, a breach on an earlier run of the same home. Oct-Dec 2018 would also be
+estimated high, from the Dec 2017 to Sep 2018 pair, which is mostly a pre-pump winter.
+**Prediction: with the lag fixed, PROS-2017-0396g still breaches ESTIMATED_RUN, on a 2018 run, with r in [5, 12].**
+The count at the gate does not fall for this home.
+
+That is not a company defect. A supplier cannot observe a heat pump being fitted (nothing in the change of
+supply or settlement flows carries it), so its estimate is wrong from the install until an actual read
+pair spans the change. A real supplier carries exactly this. **The breach is the invariant meeting a real
+step change between reads.** The exception's reason should name that cause ("use stepped between actual
+reads, from an event the supplier cannot observe"). The ceiling should not be raised.
+
+## What this changes
+
+- No company build, and no K8 amendment: the page's rule is already what the code does.
+- The world defect (gas multiplier read at term start) is handed on as its own item, knowledge-page first (K8 for
+  the world side: when a heat pump displaces gas, and what a dual-fuel home's meters show across the install).
+- For the step-2 pair's grader: 0396g is predicted to stay in both arms at r 7.144. The same-period switch
+  finds no earlier Feb-Sep advance for it.
