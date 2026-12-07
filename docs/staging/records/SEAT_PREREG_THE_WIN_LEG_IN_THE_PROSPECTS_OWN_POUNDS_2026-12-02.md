@@ -1,6 +1,6 @@
 **Severity:** RECORDED · **Lane:** W2_customer_generator · **Epoch:** 3 · **Atom:** `PB5_pounds_or_percent_resolved`
 
-# Pre-registration: what keying the world's win leg on each prospect's own pounds does to who the campaign wins (2026-12-02, NOT RUN)
+# Pre-registration: what keying the world's win leg on each prospect's own pounds does to who the campaign wins (2026-12-02; graded on the campaign 7 Dec, §Grade)
 
 *Worker, from `WORKER_FINDING_THE_WORLD_WINS_A_PROSPECT_IN_PERCENT_WHILE_IT_KEEPS_A_CUSTOMER_IN_POUNDS_2026-12-02.md`.
 Written before any book has been run with the switch on. The tables below come from the functions,
@@ -154,3 +154,58 @@ Three things must hold: C0 and C1, P1 with no wrong-way flip, and P2 on at least
 not be wrong-signed with its interval clear of zero on any seed. P4 and P5 are graded and published either
 way. They decide nothing, because they are what the switch does, not whether it works. The flip is a world
 switch, so it takes a standing book of its own: it is **S8** in the order, after S7's pair has been graded.
+
+
+## Grade, 7 Dec 2026: the switch is licensed to flip, and two magnitudes are refuted
+
+*Run after the amendment above landed (`3be3de3c9`). The pinned origin is `8cc9d31fd6` and the worktree is
+`/var/tmp/pb5probe-wt`. Each arm takes about 6 s. The outputs are `/var/tmp/pb5probe/seed_*.json` and the grader is
+`/var/tmp/pb5probe/grade.py`. Predictions are graded as registered and not re-fitted.*
+
+**What I did not know when I wrote the predictions.** From 2016 to 2021, almost every priced resi quote sits far
+above the market's cheapest deal, with a median of +18% to +45% (2016–20 all dearer; 2021 66% dearer). The
+quotes are nowhere near the ±5% my table assumed. Those prospects' bills run from about £500 to £700 (tercile
+cuts at £499 and £706 on seed 20260724), roughly a third of £1,700. So the switch cuts the felt gap by about two
+thirds. From 2022 to 2025 the quotes sit within about 1% of the market (median −1.3% to +0.3%), so the switch
+barely moves anything there. A quarter to a half of each year's quotes carry no priced offer and decide
+price-blind. Both arms treat those prospects identically.
+
+| | 20260724 | 20260725 | 20260726 | 20260727 | verdict |
+|---|---|---|---|---|---|
+| C0, the recorder is inert | ✓ | ✓ | ✓ | ✓ | holds |
+| C1, quoted resi carrying the bill (on) / none (off) | 1.000 / ✓ | 1.000 / ✓ | 1.000 / ✓ | 1.000 / ✓ | holds |
+| P1 flips, right way / wrong way | 116 / 0 | 100 / 0 | 114 / 0 | 109 / 0 | **holds** (439 / 0) |
+| P2 dearer, application off → on (n≈1,530) | 0.090 → 0.161 | 0.089 → 0.147 | 0.088 → 0.159 | 0.083 → 0.148 | toward 0.24 on all 4 |
+| P2 cheaper (n 31–34) | 0.324 → 0.265 | 0.355 → 0.258 | 0.294 → 0.235 | 0.194 → 0.194 | toward 0.24 on 3; unchanged on 27 |
+| P3 on, dearer, top − bottom tercile [95%] | −0.035 [−0.081, +0.011] | −0.035 [−0.080, +0.011] | −0.018 [−0.063, +0.028] | −0.067 [−0.109, −0.025] | predicted sign on all 4; clear on 1; never wrong-signed |
+| P3 off, dearer (flat expected) | +0.021 [−0.015, +0.056] | +0.014 | +0.034 [−0.001, +0.068] | +0.007 | flat |
+| P5 resi winners 2016–21, n off → on | 114 → 192 | 105 → 169 | 113 → 188 | 93 → 163 | |
+| P5 their mean bill, off → on | £663 → £611 (−8%) | £596 → £580 (−3%) | £640 → £586 (−8%) | £647 → £591 (−9%) | direction holds; size refuted |
+
+The P3 cheaper cell has n = 6/4/24 by tercile and cannot tell on any seed.
+
+**The flip rule holds.** C0–C1 hold on every seed. P1 has no wrong-way flip in 439. P2 holds on 3 of 4 seeds. P3 is
+never wrong-signed with its interval clear of zero. Under the rule this amendment registered, the switch is
+licensed to flip.
+
+**P4: the direction holds, the size is refuted.** In 2016–20 the priced funnel's wins per quote rise on every seed,
+toward the parity rate (0.24 × the off arm's own downstream conversion, 0.18–0.19). In 2021 the change is −0.20
+to 0. The registered bound was "at most 30% of the distance to parity". The moves were 0.24–0.62 of that distance,
+and above 0.30 in 17 of the 20 seed-years from 2016 to 2020. The bound came from the ±5% table. At +18% to +45% on
+£600 bills, the felt gap falls by about two thirds, so the move is larger. My prediction was wrong, and this is
+the reason.
+
+**P5: the direction holds, the size is refuted.** In the dearer years the winners are smaller homes on every seed,
+which is the predicted direction. The registered size was 1–5% of the mean bill. The pooled 2016–21 move was −3%
+to −9%, outside that range on 3 of 4 seeds. The dual-fuel share falls on 3 of 4 seeds (+0.004 on 20260725). The
+wrong-if for the cheaper-quoted years cannot be tested: no year quotes mostly cheaper with any priced movement.
+This is the director's P5 point read in reverse. On this campaign's prices, the switch does not make a large home
+cheaper to win. It makes a dearer quote cost a small home fewer pounds, so the campaign wins more small homes.
+
+**The original predictions 3 and 4 (2022–25) were not borne out.** The quotes sit at the market there, so the
+threshold barely moves. Wins per year 2022–25 change by at most 4 on any seed. They are not refuted either. The
+positions they needed did not occur.
+
+**What this does not decide.** Every seed wins about 60–75% more priced resi homes from 2016 to 2021 (winner sets
+differ by 139–183 ids). That is what the switch does to the book, and under R13 it takes no part in the flip.
+It does mean S8's standing book will move every acquisition-side reading, so S8 needs its one-variable pair.

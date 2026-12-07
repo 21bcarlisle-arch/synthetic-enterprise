@@ -99,6 +99,11 @@ read.
   Its pre-registration amendment of 7 Dec (`SEAT_PREREG_THE_WIN_LEG_IN_THE_PROSPECTS_OWN_POUNDS_2026-12-02.md`)
   grades that off against on, at four seeds, in minutes. It flips only if C0–C1, P1 and P2 hold. Its book is then a
   one-variable pair at the flip commit and its parent, like S6's. PB5's L2 waits on that flip. C29 waits on PB5.
+  *7 Dec, later: graded and licensed.* C0–C1 and P1 hold on 4 of 4 seeds (439 one-way flips, 0 wrong-way). P2
+  holds on 3 of 4. **S8 does not wait on S7.** S7's continuation expired untaken, so it has no live entry and its
+  flip commit is not built. Waiting on it would stall PB5 and C29 behind a queue entry that no longer exists. What
+  the order protects is attribution, and S8's pair (flip commit against its parent) is one variable whatever else is on origin. S6
+  §6 drew the same line: timing is not attribution. If S7 flips first, S8's pair simply carries it in both arms.
 
 **Arms (supplier levers, ordered by the gap; they can run in the box between standing books).** No arm
 touches the standing book, so none of them waits on S0–S5. They do compete with S0–S5 for one box.
