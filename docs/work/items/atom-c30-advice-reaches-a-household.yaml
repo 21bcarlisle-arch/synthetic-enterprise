@@ -22,11 +22,15 @@ closed_at: null
 chosen_by: null
 done_evidence: null
 parked:
-  reason: 'L1. The uplift pair on the refit world is graded (994a09674e): the rule does not select
-    (M4 +0.035 on 42 woken leavers). The next run, pooled twin evidence, waits for the 7 Dec usage reset. It
-    must use six half-holdout twins on disjoint seeds, because the ALL books have no holdout arm and would
-    re-run send-to-all (correction, prereg record, 5 Dec).'
-  revisit: '2026-12-07'
+  reason: 'L1. Measured 7 Dec on the one twin already on disk (prereg record SEAT_PREREG_C30_UPLIFT_POOLED...,
+    the 7 Dec section): the uplift cells cannot select. 4 cells are occupied, 59%
+    of accounts carry no features (new accounts have no settled rows), the tenure
+    split never fires (every send is at a whole-year fix end, and >= median puts all
+    upper), and heterogeneity is chi2 1.5 on 3 df. The six-twin 15 h run is not launched.
+    Next: amend contact page s.7.5c for the features a supplier holds at a send (account
+    start, quote consumption, fix count) and a split rule for clustered features,
+    then rebuild contact_features, then the pooled run.'
+  revisit: '2026-12-21'
 obsolete: null
 finding_lane: C_customer_ops
 held: null

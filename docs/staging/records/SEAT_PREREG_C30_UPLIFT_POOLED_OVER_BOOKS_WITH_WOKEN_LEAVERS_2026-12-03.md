@@ -229,3 +229,30 @@ evidence pooled from the six ALL books (42 positives). It waits for the reset an
 > cell, the rule mostly falls back to the band and twin levels. A twin-level reading of −2.9 pp withholds
 > almost every letter. M3 rises toward 1 and M4 stays inside ±0.20, which still shows no selection. If that
 > holds, the binding limit is the cell design (§7.5c), not the amount of evidence.
+
+> **Measured 7 Dec (worker tick), before the 12-run job was launched: the cell design binds now, on the one twin
+> already on disk.** Probe: `UpliftEvidence(TWIN.json["svt_decisions"])`, with every account cut at the twin's own
+> medians (`/var/tmp/c30-uplift-out/TWIN.json`, 501 accounts). The probe script is `/tmp/claude-c30probe/cells.py`
+> and is not committed.
+> - **4 cells are occupied, not the ~12 assumed above.** No payment record / none / none: 147 treated and 149 held
+>   out, −2.1 pp. Pays, lower bill: 44/57, −2.3 pp. Pays, upper bill: 49/48, −6.1 pp. At risk: 3/3 and 0/1.
+>   Every cell's tenure side is `upper` or `none`, and none is `lower`.
+> - **296 of 501 (59%) carry no features at all.** These are accounts whose first default-tariff segment falls in
+>   the year they were acquired: OCC (moved-in occupiers), PROS-YYYY in year YYYY, and SYN-2016 in 2016.
+>   `contact_features` reads tenure and bill only off settled rows before the send, so a new account is "unknown"
+>   where a real supplier knows two things. Its tenure is about 0, from its own account start. Its expected bill is
+>   the quote's consumption (`how_a_supplier_shapes_an_estimate_for_an_unread_month.md` §10).
+> - **The tenure split cannot fire.** Every other account is first sent at a fix end, so its tenure is a whole
+>   number of years (0.999 ×173, 1.999 ×24, 2.998 ×7). The median is 0.999, and `_side` puts `>=` the cut upper,
+>   so no account is ever `lower`. Giving new accounts tenure 0 would not fix this: the median would become 0, and
+>   `>=` would again send everyone upper.
+> - **Heterogeneity across the 4 cells: χ² 1.5 on 3 df** (each cell's uplift against the twin's −2.9 pp, at pooled
+>   SEs). This is no evidence that the letter's effect differs between cells. Every point estimate is negative.
+>
+> **What this does to the run above.** Six pooled twins would shrink each SE by about √6. They cannot add cells the
+> rule does not form, so the filed prediction (the rule withholds almost every letter, and M4 stays inside ±0.20)
+> follows from the design, not from the amount of evidence. **The 12-run job is not launched.** The next step is the
+> cell design, knowledge page first (contact page §7.5c). It has to say which features a supplier holds at a send:
+> account start, quote consumption, and fix count or fix length rather than tenure in years. It also has to say how
+> a split is made on a feature that clusters, which means a stated threshold, not a median with `>=`. Only after
+> that is a run worth its 15 h.
