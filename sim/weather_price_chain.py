@@ -65,7 +65,9 @@ R10 SIMPLIFICATIONS (registered, not hidden):
     SAP, solar out, and each year's net-export level and demand year term in the demand the
     merit order serves (`_fit_price_leg_sap`, `demand_year_term_mw`). Monthly MAE on the
     record 4.21 / 16.82 / 6.17 by regime against a gas-only null's 4.97 / 17.44 / 9.84. A
-    forward year has no sourced level for either term, so the SAP form refuses one without them.
+    forward year's levels come from forward_years.json's transmission_demand_band and
+    interconnector_net_flow_band through `forward_year_levels(year, case)`. Without them the SAP form
+    refuses a forward year.
   * NEGATIVE/DISCRETE price structure is the engine's (smooth, can go negative in
     oversupply); no discrete stack is modelled (W1_6 FRAME 3.3).
 
@@ -427,7 +429,7 @@ def _fit_price_leg_sap() -> SapLegParams:
     The net-export level is each year's own mean, the only net-flow term a forward year can
     carry (a FES annual level, electricity page s.5a). A half-hour with no INT* row counts as
     zero flow, as in the graded probe. On the record this is each year's real level; a forward
-    year has no sourced level yet (GAP: no net-flow band in forward_years.json)."""
+    year's level is forward_years.json's interconnector_net_flow_band (`forward_year_levels`)."""
     import sim.price_engine as pe
     from sim.gas_prices_history import load_gas_baseline_spliced
     from sim.generation_demand_history import aggregate_wind_generation
@@ -470,13 +472,86 @@ def demand_year_term_mw(params: "ChainParams | None" = None) -> Dict[str, float]
     demand's mean over the same days. The degree-day fit is one level for 2016-2025, and real
     transmission demand fell by about 5 GW across the window, so without this term the chain
     is too tight early and too loose late. On the record it is each year's real level; a forward
-    year has no sourced level yet (GAP: electricity page s.8a, no ND band in forward_years.json)."""
+    year's level is forward_years.json's transmission_demand_band (`forward_year_levels`)."""
     p = params or fit_chain()
     rec = load_daily_record()
     years = np.array([d[:4] for d in rec["dates"]])
     dd = demand_from_weather(rec["temperature_c"], p)
     return {y: float(rec["demand_mw"][years == y].mean() - dd[years == y].mean())
             for y in sorted(set(years))}
+
+
+# Curriculum band interconnector_net_flow_band (docs/design/curriculum/forward_years.json v2, ruled
+# 25 Nov). Netflows TWh, + is import, all links, at transmission: NESO FES 2025 ES1
+# (fes2025_es1_v006.csv) and the Ten Year Outlook 2026 ES1 (10yo2026_es1_v001.csv), as read into
+# docs/market_research/how_the_gb_electricity_price_forms_2026-11-24.md s.5a. Only the columns that
+# page read are carried; years between them are interpolated, as the band says. ES1's 2024 column is
+# left out on purpose: it does not reconcile with DUKES (GAP 11a), and the band forbids it.
+FORWARD_NET_FLOW_TWH_IMPORT: Dict[str, Dict[int, float]] = {
+    "falling_behind":         {2025: 39.6, 2026: 35.6, 2028: 20.0, 2030: -5.9, 2032: -31.3, 2035: -40.6},
+    "electric_engagement":    {2025: 30.6, 2026: 28.6, 2028: 24.2, 2030: -3.1, 2032: -29.3, 2035: -47.8},
+    "holistic_transition":    {2025: 29.0, 2026: 26.9, 2028: 30.5, 2030: -3.2, 2032: -42.3, 2035: -81.2},
+    "hydrogen_evolution":     {2025: 32.7, 2026: 29.9, 2028: 24.5, 2030: 3.9, 2032: -24.7, 2035: -62.2},
+    "ten_year_forecast_2025": {2025: 32.7, 2026: 29.2, 2028: 11.9, 2030: -23.8, 2032: -50.4, 2035: -71.8},
+    "ten_year_outlook_2026":  {2025: 35.6, 2026: 23.0, 2028: 9.2, 2030: 8.1, 2032: -0.9, 2035: -34.0},
+}
+# transmission_demand_band: ND held at its 2023-25 record level.
+_ND_HELD_YEARS = ("2023", "2024", "2025")
+
+
+def forward_year_levels(year: int, net_flow_case: str,
+                        params: "ChainParams | None" = None) -> tuple[float, float]:
+    """A forward year's two SAP-form levels, read from the curriculum's bands:
+    (net_export_mw, demand_year_term_mw), ready for `derive_price`'s explicit arguments.
+
+    The case is an input, not drawn here. Which case a future lives through is the curriculum's
+    draw (uniform: NESO does not weight its pathways), and that draw also has to feed imported carbon
+    in sim/grid_carbon_intensity (the band's must_share), so it belongs to the forward-years
+    generator, which calls this.
+
+    Net export is the case's annual net flow, interpolated between the published columns and
+    converted to the leg's own quantity: mean MW, + is export. Each case is used as published from
+    its 2025 column on, not differenced against the record. The record's 2025 (33.9 TWh net import)
+    sits inside the cases' 2025 spread (29.0-39.6).
+
+    The demand year term is held at the record's 2023-25 mean. The term is INDO minus the
+    degree-day demand on the same days, so holding it keeps ND flat in weather-normal terms, and a
+    cold forward year still prices higher. Flat ND assumes demand growth is met by embedded
+    generation, as it was in 2023-26 (s.8a). That holds only while the solar-out SAP form is used
+    with the wind fleet from renewable_fleet_band.
+
+    THE WIND FLEET MUST COME FROM THE SAME PATH. FES turns GB into a net exporter by 2030 because its
+    renewable fleet outgrows demand. If the chain gets FES's export with the fleet that
+    sim/renewable_capacity_trend holds flat past 2025, demand rises and no wind is added to meet
+    it, so price rises through a definition mismatch alone. On a cold, windy day at gas £35/MWh and
+    carbon £70/t, 2030 prices £95-104 across the cases, against £86.6 for the same day in 2025. A
+    forward price is honest only when the wind fleet is taken from renewable_fleet_band on the case
+    the net flow comes from, and that fleet draw is not built.
+
+    Refuses a record year, because the record has its own levels. Refuses a year past 2035 because
+    s.5a read no later column, and refuses an unknown case."""
+    import calendar
+
+    y = int(year)
+    if y <= 2025:
+        raise YearLevelRequiredError(
+            f"year {y} is a record year; it takes its own levels (derive_price with year={y})")
+    if net_flow_case not in FORWARD_NET_FLOW_TWH_IMPORT:
+        raise YearLevelRequiredError(
+            f"unknown net-flow case {net_flow_case!r}; the band's cases are "
+            f"{sorted(FORWARD_NET_FLOW_TWH_IMPORT)}")
+    cols = FORWARD_NET_FLOW_TWH_IMPORT[net_flow_case]
+    if y > max(cols):
+        raise YearLevelRequiredError(
+            f"year {y} is past the last FES column read ({max(cols)}): electricity page s.5a "
+            "carries no later column, so this band has no net-flow level for that year")
+    ks = sorted(cols)
+    twh_import = float(np.interp(y, ks, [cols[k] for k in ks]))
+    hours = 8784 if calendar.isleap(y) else 8760
+    net_export_mw = -twh_import * 1e6 / hours
+    dy = demand_year_term_mw(params)
+    demand_term = float(np.mean([dy[k] for k in _ND_HELD_YEARS]))
+    return net_export_mw, demand_term
 
 
 class YearLevelRequiredError(ValueError):
@@ -612,7 +687,7 @@ def derive_price(temp_c, wind_speed_ms, cloud_pct, day_of_year, gas_price,
     SAP form (`sap_form()`): solar is out, there is no dispatchable re-stacking, and demand
     carries the year's net-export level and demand year term. A record `year` takes its own
     levels; any other call must pass `net_export_mw` and `demand_year_term_mw_`, or it is
-    refused: a forward year has no sourced level for either yet."""
+    refused. `forward_year_levels(year, case)` reads both from the curriculum's bands."""
     if carbon_price_gbp_per_tonne is None:
         raise CarbonRequiredError(
             "derive_price needs carbon: the price leg was refitted with CPS + the allowance price "
@@ -651,8 +726,9 @@ def _sap_year_levels(year, net_export_mw, dy_mw, p: ChainParams):
     if y is None or y not in ne_by_year or y not in dy_by_year:
         raise YearLevelRequiredError(
             f"the SAP form needs the year's net-export level and demand year term, and year={year} "
-            "is not a record year. A forward year has no sourced level for either (no net-flow or "
-            "ND band in forward_years.json; electricity page s.5a and s.8a): pass both explicitly")
+            "is not a record year. A forward year's levels are the curriculum's bands "
+            "(forward_years.json transmission_demand_band and interconnector_net_flow_band): "
+            "pass both explicitly, from forward_year_levels(year, net_flow_case)")
     return (ne_by_year[y] if net_export_mw is None else net_export_mw,
             dy_by_year[y] if dy_mw is None else dy_mw)
 

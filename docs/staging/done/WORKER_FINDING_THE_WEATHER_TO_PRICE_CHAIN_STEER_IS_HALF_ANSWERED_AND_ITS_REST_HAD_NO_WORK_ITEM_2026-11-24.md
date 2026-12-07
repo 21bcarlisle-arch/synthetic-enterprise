@@ -1005,3 +1005,27 @@ will re-fire the hold, so the next re-arm should move the file aside itself.
   need a forward net-flow level and an ND level. `forward_years.json` carries neither band (electricity page
   §5a and §8a source them), so a forward chain price is refused by name. Item 5's forward levy waits on that
   forward price.
+
+## Progress, 7 Dec (worker, the chain reads the forward bands)
+
+- **Correction, beside the claim.** The note above says `forward_years.json` "carries neither band" for net flow
+  or ND. That is wrong. Both landed on 27 Nov (`3eb010b424`), with carbon, and the 30 Nov note already says so.
+  The 7 Dec build notes repeated the 24 Nov wording without re-reading the file.
+- **Built.** `sim.weather_price_chain.forward_year_levels(year, net_flow_case)` returns a forward year's
+  `(net_export_mw, demand_year_term_mw)` from the two ruled bands. Net export is the case's FES / Ten Year
+  Outlook annual net flow, interpolated between the columns read in electricity page §5a and converted to the
+  leg's own units (mean MW, + is export). ES1's 2024 column is never used. The demand year term is held at the
+  record's 2023-25 mean (−1,983 MW): ND is flat in weather-normal terms, so a cold forward year still prices
+  higher. The case is an input. The draw belongs to the forward-years generator, because the band's
+  `must_share` also binds the case to imported carbon in `sim/grid_carbon_intensity`. The reader refuses a
+  record year, a year past 2035 (no later column read) and an unknown case, each by name. The control covers
+  the whole partition and reds under six mutations: sign, the record-year guard, the held years, leap hours,
+  interpolation, and a table value that drifts from the band's anchor.
+- **What it shows, at real inputs.** 2030 net export is −445 to +2,717 MW across the six cases, against
+  −3,863 MW on the 2025 record. On one cold, windy day (gas £35/MWh, carbon £70/t), 2030 prices at £95-104
+  against £86.6 for the same day in 2025. **That rise is not yet a forecast.** FES exports because its fleet
+  outgrows demand. The chain gets FES's export with the wind fleet `sim/renewable_capacity_trend` holds flat
+  past 2025, so demand rises with no wind added to meet it. The docstring says this. A forward price is honest
+  only when the fleet comes from `renewable_fleet_band` on the same case, and that draw is not built.
+- **Still owed:** the forward fleet draw on the same case (gated by the band's `must_share`), then item 5's
+  forward levy on the forward price. S7's one-variable book pair is still queued behind S8's.

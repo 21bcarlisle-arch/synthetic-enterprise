@@ -325,6 +325,54 @@ def test_the_sap_form_refuses_a_forward_year_without_its_levels(params, monkeypa
     assert tight > loose
 
 
+def test_a_forward_year_takes_its_levels_from_the_curriculums_bands(params, monkeypatch):
+    """One control over the whole partition: a forward year in every case prices, and the
+    record-year, past-2035 and unknown-case refusals each fire. Then the reader's property: each
+    published column comes back as the case's own TWh in the leg's units (mean MW, + is export),
+    and the demand term is the record's 2023-25 level."""
+    import calendar
+
+    import sim.gas_prices_history as g
+    monkeypatch.setattr(g, "WORLD_GAS_RECORD_IS_SPLICED_SAP", True)
+    draw = dict(temp_c=3.0, wind_speed_ms=4.0, cloud_pct=70.0, day_of_year=20, gas_price=30.0,
+                params=params, carbon_price_gbp_per_tonne=_CARBON)
+    cases = wpc.FORWARD_NET_FLOW_TWH_IMPORT
+    assert len(cases) == 6
+    for case in cases:
+        ne, dy = wpc.forward_year_levels(2029, case, params)
+        assert np.isfinite(wpc.derive_price(**draw, year=2029, net_export_mw=ne,
+                                            demand_year_term_mw_=dy))
+    for year, case in ((2025, "falling_behind"), (2036, "falling_behind"), (2030, "nope")):
+        with pytest.raises(wpc.YearLevelRequiredError):
+            wpc.forward_year_levels(year, case, params)
+
+    for case, cols in cases.items():
+        assert 2024 not in cols  # ES1's 2024 column does not reconcile with DUKES (GAP 11a)
+        for y in (k for k in cols if k > 2025):
+            hours = 8784 if calendar.isleap(y) else 8760
+            ne, _ = wpc.forward_year_levels(y, case, params)
+            assert ne * hours / 1e6 == pytest.approx(-cols[y], abs=1e-9)
+    lo, hi = sorted((cases["ten_year_forecast_2025"][2028], cases["ten_year_forecast_2025"][2030]))
+    mid = -wpc.forward_year_levels(2029, "ten_year_forecast_2025", params)[0] * 8760 / 1e6
+    assert lo < mid < hi
+    # The chain's table and the ruled band's anchor are two homes for one set of figures.
+    import json
+    import re
+    from pathlib import Path
+    band = json.loads((Path(__file__).resolve().parents[2] / "docs/design/curriculum/forward_years.json")
+                      .read_text())["interconnector_net_flow_band"]["anchor"]
+    names = {"Falling Behind": "falling_behind", "Electric Engagement": "electric_engagement",
+             "Holistic Transition": "holistic_transition", "Hydrogen Evolution": "hydrogen_evolution",
+             "Ten Year Forecast": "ten_year_forecast_2025", "Ten Year Outlook 2026": "ten_year_outlook_2026"}
+    for name, case in names.items():
+        m = re.search(re.escape(name) + r" ([+-]?\d+\.\d) / ([+-]?\d+\.\d) / ([+-]?\d+\.\d)", band)
+        assert m, name
+        assert [float(v) for v in m.groups()] == [cases[case][y] for y in (2025, 2030, 2035)]
+    rec = wpc.demand_year_term_mw(params)
+    assert wpc.forward_year_levels(2031, "falling_behind", params)[1] == pytest.approx(
+        np.mean([rec["2023"], rec["2024"], rec["2025"]]))
+
+
 def test_the_sap_leg_is_never_fitted_on_the_proxy(monkeypatch):
     import sim.gas_prices_history as g
     monkeypatch.setattr(g, "WORLD_GAS_RECORD_IS_SPLICED_SAP", False)
