@@ -91,3 +91,66 @@ as one more S-row.
   The legs agree with each other; together they lean conservative (F11).
 - **Nominal pounds** for 2016–25 against a curve calibrated in 2024 pounds. The renewal leg does the
   same.
+
+
+## Amendment, 7 Dec 2026: the smallest run, pre-registered before it ran
+
+*Seat, claim `seat-finding-pb5-holds-at-l1-because-no-book-has-run-the-win-leg-in-pounds`. Written before
+either arm ran. Nothing about the on arm had been read.*
+
+**The run is the campaign, not a book.** `_resolve_campaign` settles every quote and win before the term
+loop. The capital it plans on falls only by its own quote spend (`net_new_acquisition.py`, `net_assets -=
+spent_this_year`), so no settlement outcome reaches it. Every readout the question needs (who applies, who is
+won, and what the won homes look like) exists once the campaign returns. A full book adds lifetimes, which
+this switch's grade does not read (R13: no P&L, book or CLV figure takes part). So the probe calls
+`_resolve_campaign(book, seed, persist=False)` at the pinned origin `8cc9d31fd6`, in worktree
+`/var/tmp/pb5probe-wt`. The script is `/var/tmp/pb5probe/probe.py`. Off and on differ only in the module
+switch. A recorder wraps `first_term_offer_fn` to log each quoted prospect's differential and its own bill in
+both arms. The funnel sees the bill only when the switch puts it in the offer.
+
+**Seed.** 20260724, the run's default, is the one seed the direction asks for. Each arm takes minutes. So
+seeds 20260725–27 run in the same job, which makes the original rule of "3 of 4 roll seeds" checkable. The
+primary grade is on 20260724.
+
+**Universe.** Resi prospects quoted in both arms. The company's quote budget reads its own realised win rate,
+so the arms can quote different prospects in later years. The mechanism readouts use the common set. The
+campaign readouts (wins, quotes, mix) use each arm's whole campaign.
+
+### Controls (a failure here voids the run; it refutes nothing)
+
+- **C0.** The off arm with the recorder is identical to the off arm without it: `by_year`, winner ids and
+  every spend row.
+- **C1.** In the on arm, at least 95% of quoted resi prospects carry `annual_bill_gbp` into the offer.
+
+### Predictions
+
+- **P1, the paired direction (mechanism, 2016–25, common set).** The application roll is seeded on the
+  prospect's id, so between arms only the threshold moves. Take a prospect whose bill is under £1,700. Quoted
+  cheaper, it can flip only pass→fail. Quoted dearer, it can flip only fail→pass. Above £1,700 the reverse
+  holds. **Wrong if** any flip goes the other way, which would mean the bill reaches the funnel by some other
+  path.
+- **P2, the level (2016–21, pooled, common set).** In both signs, the application share in the on arm sits
+  closer to the 0.24 base than in the off arm. This is the original grade (2).
+- **P3, the gradient (2016–21, on arm).** Split quoted prospects into bill terciles. Quoted cheaper, the
+  application share rises from the bottom tercile to the top. Quoted dearer, it falls. The bottom-to-top gap
+  is 0.03–0.05 at a ±5% position (the table above). The off arm is flat within Wilson 95%. **Wrong if** the
+  on arm's gradient has the wrong sign with its interval clear of zero. On one seed the interval may span
+  zero. If so, that is "cannot tell" for the seed, and the 4-seed count decides.
+- **P4, the funded win rate.** Funnel wins per quote issued, by year, moves toward the rate at parity in every
+  2016–21 year. The rate rises where most quotes are dearer and falls where most are cheaper, and it moves by at
+  most 30% of its off-arm distance from parity. **I cannot yet say** which sign dominates in which year. I had
+  not read the sign mix when I wrote this.
+- **P5, the acquired mix.** In years where most quotes are cheaper, the on arm's winners have a higher mean
+  bill, a higher mean electricity EAC and a larger dual-fuel share than the off arm's. In years where most are
+  dearer, all three are lower. The size is 1–5% of the mean bill. This is the director's P5 point (a large home
+  is cheaper to win) in a form a run can refute. **Wrong if** the sign is reversed in the pooled cheaper-quoted
+  years.
+- **Not predicted:** the count of quotes issued in each arm. It moves through the company's own realised win
+  rate, and I cannot yet say in which direction. It is read and reported.
+
+### What flips the switch (replaces the rule above only in its count)
+
+Three things must hold: C0 and C1, P1 with no wrong-way flip, and P2 on at least 3 of the 4 seeds. P3 must
+not be wrong-signed with its interval clear of zero on any seed. P4 and P5 are graded and published either
+way. They decide nothing, because they are what the switch does, not whether it works. The flip is a world
+switch, so it takes a standing book of its own: it is **S8** in the order, after S7's pair has been graded.

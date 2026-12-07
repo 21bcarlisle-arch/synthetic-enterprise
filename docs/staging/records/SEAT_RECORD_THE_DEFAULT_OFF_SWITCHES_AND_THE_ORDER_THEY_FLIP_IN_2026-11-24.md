@@ -23,6 +23,7 @@ origin. "Acts on" comes from the code at origin, not from the record.
 | 9 | `SMART_METER_EXCHANGE` (`simulation/meter_reads.py:441`) | `SEAT_PREREG_THE_SMART_METER_EXCHANGE_SWITCH_FOR_D48_2026-11-15` | "Any result whose two arms, or whose result and baseline, straddle the flip cannot be attributed." Off until the per-customer, opex-credit, bad-debt and retention-netting arms are graded. | D48 and the value arms, re-taken | **The world.** It moves the digest. |
 | 10 | `A_WOKEN_SVT_STAYER_REFIXES` (`simulation/contact_response.py:220`) | C30 arms (`SEAT_PREREG_C30_*_2026-10-2{3,4}`) only | None found for the standing book | C30's arm C | World response. Out of this queue: no switch-on rule exists to order. |
 | 11 | `SMART_METER_TILTED_BY_TENURE` (`simulation/population_draw.py`, built 19c87f66a7; added 2 Dec) | `SEAT_PREREG_THE_SMART_METER_TENURE_TILT_ON_THE_BOOK_AFTER_S5_2026-12-02` | "Built default-off because world switches go on the standing book one at a time." | P1–P4 there: the hand-read share among private renters, and the estimated-bill and catch-up legs by tenure, on the first book carrying it | **The world.** It moves who is read by hand, not how many, so it re-bases D48 and the estimated-bill legs as #9 did. |
+| 13 | `WIN_A_PROSPECT_IN_ITS_OWN_POUNDS` (`simulation/live_population.py`, built 627a6d189f; added 7 Dec) | `SEAT_PREREG_THE_WIN_LEG_IN_THE_PROSPECTS_OWN_POUNDS_2026-12-02` and its 7 Dec amendment | "A baseline fidelity change, decided blind to company results; off so standing books reproduce." | C0–C1 and P1–P5 on the campaign alone, off against on, at 4 seeds | **The world.** It changes who passes the campaign's quote→application stage, on each prospect's own pounds, not the £1,700 market average. #12 (S7) has no census row: it was added to §3 directly. |
 
 The other `False` fields in `DecisionPolicy` (`retention_weighs_save_odds` and its dependants,
 `renewal_rate_bills_the_shared_rise`, `next_best_action_*`, `save_offer_decides_per_household`,
@@ -88,6 +89,16 @@ read.
   *7 Dec, later:* the chain's SAP form is built and keyed to the same flag (read at call time), so a flip now
   carries both by construction. On the record it reproduces C3 to £0.01; off, it matches the parent exactly.
   S7 waits only on its flip commit (the default plus `publish_market_feed`) and that pair.
+
+- **S8. #13, the win leg in the prospect's own pounds** (added 7 Dec). The switch is
+  `WIN_A_PROSPECT_IN_ITS_OWN_POUNDS` (`simulation/live_population.py`, built `627a6d189f`). It is a world switch,
+  so it gets a standing book of its own after S7. It moves a threshold and never the roll, so it changes who
+  applies at the margin, not what the world costs. That is why it sits behind S7, whose gas record re-bases every
+  cost line, and not ahead of it. It is graded before its book, on the campaign alone. `_resolve_campaign` settles
+  every quote and win before the term loop, and the capital it plans on moves only by its own quote spend.
+  Its pre-registration amendment of 7 Dec (`SEAT_PREREG_THE_WIN_LEG_IN_THE_PROSPECTS_OWN_POUNDS_2026-12-02.md`)
+  grades that off against on, at four seeds, in minutes. It flips only if C0–C1, P1 and P2 hold. Its book is then a
+  one-variable pair at the flip commit and its parent, like S6's. PB5's L2 waits on that flip. C29 waits on PB5.
 
 **Arms (supplier levers, ordered by the gap; they can run in the box between standing books).** No arm
 touches the standing book, so none of them waits on S0–S5. They do compete with S0–S5 for one box.
