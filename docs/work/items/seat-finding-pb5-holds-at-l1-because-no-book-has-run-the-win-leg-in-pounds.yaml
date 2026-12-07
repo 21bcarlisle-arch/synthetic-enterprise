@@ -1,0 +1,27 @@
+id: seat-finding-pb5-holds-at-l1-because-no-book-has-run-the-win-leg-in-pounds
+title: PB5 holds at L1 because no book has run the win leg in pounds, and that run had
+  no work item and no place in the switch order
+lane: world
+kind: correctness
+affects: null
+class: standard
+severity: LATENT
+source: finding
+evidence:
+- docs/staging/SEAT_FINDING_PB5_HOLDS_AT_L1_BECAUSE_NO_BOOK_HAS_RUN_THE_WIN_LEG_IN_POUNDS_2026-12-07.md
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: PB5_pounds_or_percent_resolved
+blocked_by: []
+occurrences: 1
+state: open
+opened_at: '2026-12-07T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked: null
+obsolete: null
+finding_lane: W2_customer_generator
