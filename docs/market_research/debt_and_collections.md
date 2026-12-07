@@ -1190,6 +1190,20 @@ as cash earmarked to the written-off bill. Cash dated after the run's end does n
 learner's in-run reading is pre-registered (I1 to I6 in the finding) and is not yet graded on a
 book. Agency commission is still not deducted.
 
+**The run publishes the company's debt-recovery record at its end (2026-11-20, `1624411d26`).** The run's
+output carries `company_debt_recovery` (`run_phase2b._company_debt_recovery`, reading
+`LivePaymentTriad.debt_recovery_record` off the company's own payment-seam ledger after
+`company_provision` has posted the write-offs). It holds each write-off with its GBP and invoice ref,
+each agency remittance as the row the company received (flagged where no write-off carries its ref),
+what the per-debt learner holds at the end, and the sale rule's decision per written-off debt at the
+published low, an interior probe and the published high (`debt_sale_price_range`). Nothing from the
+world's own record is in it. A failed read is recorded with its reason. This is what lets I1 to I5
+be graded on a book; it does not grade them, and this page does not claim they are graded. Tests:
+`tests/background/test_the_agencys_remittance_reaches_the_company_book.py`. *(Rewritten 2026-12-07
+from an unlanded 20 Nov draft, preserved at `refs/preserved/origin-reconcile-carried-live/
+origin-reconcile-4ce2e16f4c`, which named a `company_provision.debt_recovery` key, a
+`collections_journey.written_off_debt_record` function and a test that never existed on origin.)*
+
 ### 7.8 The 90-day rung waits for an answered plan offer, and is decided again once there is one (2026-12-04)
 
 **What the rules require.** SLC 27.6 and 27.8 order an ability-to-pay arrangement offer before any

@@ -4,7 +4,7 @@
 
 **Behind-count before:** 110 at 03:57Z and 112 at 04:07Z, by `git rev-list --count HEAD..origin/main`
 on `/home/rich/synthetic-enterprise`. The shared HEAD is `bd144a3723`, from 2 Dec 15:46Z.
-**After:** see the result section below.
+**After:** 0 at 04:47Z. The first reconcile-watch pass running the fix (04:46Z) fast-forwarded 114.
 
 ## Why reconcile-watch passes and never advances
 
@@ -71,3 +71,24 @@ pass), or a process holding one of the seven open.
   the tree lock, which it only reaches once nothing is held. The prediction held for the verdict
   stage. The fast-forward itself is predicted for the first pass after this lands on origin, and
   the behind-count after that is for the next orientation to read back.
+
+## Read-back on origin (04:46Z, first pass after `fed7b2e85f` reached origin at 04:43Z)
+
+The prediction held on the first pass. The line reads `FAST_FORWARDED [settled]`, from origin's reconciler
+`@fed7b2e85`: 114 commits fast-forwarded, 61 blockers cleared, and the behind-count was **0** at 04:47Z.
+Passes from 04:16Z to 04:41Z were `GATE_RUNNING`. The publish gate held its run lock, so they tested nothing.
+
+**One count was wrong, and I am correcting it here.** I predicted seven orphans on the abandoned ref. There
+were **six** (`refs/preserved/origin-reconcile-abandoned/origin-reconcile-bd144a3723` = `aba38326c`):
+debt_and_collections.md, `functions/_middleware.js`, `simulation/hedged_settlement.py`,
+`simulation/settlement.py`, the password-gate test and `tools/settlement_per_axis_gain.py`. The seventh
+was the steer's done file. A different class cleared it, and it now equals origin byte for byte. That is
+consistent with the fix: its index blob was origin's own, so the abandoned class never needed it. Its disk
+bytes are still on `salvage/detached-6be3a34c1a34`. One staging item was filed, as predicted:
+`WORKER_FINDING_REPEATING_ALARM_ORIGIN_RECONCILE_ABANDONED_2026-12-07.md`. Six live edits were carried
+onto origin's copy, and their bytes are at `refs/preserved/origin-reconcile-carried-live/origin-reconcile-bd144a3723`.
+
+**The 20 Nov debt-recovery paragraph** (`refs/preserved/origin-reconcile-carried-live/origin-reconcile-4ce2e16f4c`)
+**belongs on the page, but not as written.** The capability it describes did land, as `1624411d26`,
+but under other names. The draft named a key, a function and a test that do not exist on origin. I rewrote it
+against the landed names in `debt_and_collections.md` §7.7. It says I1 to I5 are gradable, not graded.
