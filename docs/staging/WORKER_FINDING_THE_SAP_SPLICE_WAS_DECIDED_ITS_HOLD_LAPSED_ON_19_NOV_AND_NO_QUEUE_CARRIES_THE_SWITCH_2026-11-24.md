@@ -59,3 +59,13 @@ The splice is placed in the switch order, with its own one-variable book named, 
 with a reason that answers the 18 Nov decision.
 
 Reverse: delete this file.
+
+## Progress, 7 Dec (worker)
+
+- **Placed:** S7 in the switch-order record, after S6, which was graded on its pair on `cc65ef7f39`. Its book is a
+  one-variable pair at the flip commit and its parent.
+- **Built default-off:** `WORLD_GAS_RECORD_IS_SPLICED_SAP` in `sim/gas_prices_history.py`. `load_nbp_history()` returns
+  the splice when it is on, so every reader, the seam and `run_scenario`'s forward patch move together. The proxy is
+  reachable only by name (`load_ttf_proxy_history`). A test covers both positions.
+- **Still owed before the flip:** the weather-to-price chain's SAP form, which is that item's item 4, and
+  `publish_market_feed`'s direct CSV read. Both go in the flipping change.

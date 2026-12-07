@@ -336,8 +336,17 @@ section covers the years after it.*
   in 29 hours of 2017-18 when the auction had none. So MID is not an unadjusted proxy: a forward levy
   must source the auction or carry that ratio as its error (result record
   `WORKER_RESULT_THE_TRADED_PRICE_GOES_NEGATIVE_IN_1_6_TO_2_3_TIMES_THE_DAY_AHEAD_AUCTIONS_HOURS_SO_IT_IS_NOT_AN_UNADJUSTED_PROXY_FOR_THE_CFD_RULE_2026-11-24.md`).
-  Still GAP 3: which hours match (the auction's hourly series is not held), and the six-hour-run count
-  the pre-AR4 rule needs.
+  **Measured 25 Nov hour by hour, GAP 3 closed.** The auction's own hourly series is LCCC's `imrp-actuals`
+  (OGL, the IMRP "by date and hourly period", 30 Jun 2016 onward, on UK local time with 23- and 25-hour
+  clock-change days). Its negative hours: none in 2017-18, 1 in 2019, 91 in 2020, 8 in 2021, 22 in 2022,
+  98 in 2023, 155 in 2024 and 168 in 2025. Hours inside six-hour runs, which the AR2-AR3 rule pays on
+  differently: 37 (3 runs) in 2020, 14 (2) in 2022, 69 (7) in 2023, 78 (9) in 2024 and 111 (10) in 2025.
+  **MID is not a superset of the auction's negatives.** Only 39-59% of the auction's negative hours are
+  MID-negative in 2022-25. Where the two disagree, the other price sits a median £6-18/MWh from zero, so
+  no threshold on MID fixes it. Hourly MAE between them is £5.5-6.3 in 2017-19 and £10-14 in 2023-25.
+  A forward levy must test its rules on an hourly price drawn to match the auction's own negative-hour
+  count and run structure, graded on this series (result record
+  `WORKER_RESULT_THE_DAY_AHEAD_AUCTION_AND_THE_TRADED_PRICE_DISAGREE_ON_MOST_NEGATIVE_HOURS_SO_MID_CANNOT_STAND_IN_FOR_THE_CFD_RULE_2026-11-25.md`).
 - **When reference is above strike, generators pay.** In late 2021 and 2022 the reference price was
   above most strikes, and CfD generators paid LCCC, which refunds suppliers (Ofgem, *Decision on the CfD
   allowance methodology*, June 2022). About £205m was paid back from September 2021 to March 2022, and

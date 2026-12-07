@@ -899,3 +899,58 @@ will re-fire the hold, so the next re-arm should move the file aside itself.
 - **What is left of 1-6:** item 4's build (carried by the SAP splice finding). For item 5: GAP 2b, the auction's
   hourly series, and the forward levy, which waits on the director's `the-forward-world-has-bands-for-gas` row and
   the forward price.
+
+## Progress, 25 Nov (worker, item 5: the auction's hourly series, held and matched hour by hour)
+
+- **The series is held.** It is LCCC's `imrp-actuals` (OGL): the CfD reference price by hour, from 30 Jun 2016
+  to 22 Nov 2026, 91,153 hours, on UK local time. Its predictions were hashed at 02:40Z before the run (not landed
+  first, and the record says so). Result:
+  `docs/staging/records/WORKER_RESULT_THE_DAY_AHEAD_AUCTION_AND_THE_TRADED_PRICE_DISAGREE_ON_MOST_NEGATIVE_HOURS_SO_MID_CANNOT_STAND_IN_FOR_THE_CFD_RULE_2026-11-25.md`.
+  Two of five predictions held.
+- **The auction's own negative hours** are 22, 98, 155 and 168 in 2022-25, with none in 2017-18. 50-70% of
+  them sit in six-hour runs in 2023-25. GAP 3 is closed.
+- **MID is not a superset.** It catches only 39-59% of the auction's negative hours. Where the two disagree,
+  the other price sits a median £6-18 from zero. Rule (b) fires: the forward levy's hourly price must be drawn to
+  match the auction's count and run structure, and graded on this series.
+- **What is left of 1-6:** item 4's build (carried by the SAP splice finding). For item 5: GAP 2b and the forward
+  levy, which waits on the director's `the-forward-world-has-bands-for-gas` row and the forward price.
+
+## Progress, 30 Nov (worker, re-read against the tree, and GAP 2b narrowed from primary text)
+
+- **Correction, beside the claim.** The last five progress notes say item 5's forward levy "waits on the
+  director's `the-forward-world-has-bands-for-gas` row". That row was answered "Yes" on 25 Nov
+  (`docs/staging/advisor/done/DIRECTOR_RULING_K8_FOR_WORLD_MODELS_FORWARD_BANDS_YES_AND_STEP_BACK_ON_THE_RETENTION_RESULT_2026-11-25.md` §2).
+  The three bands landed in `docs/design/curriculum/forward_years.json` on 27 Nov (`3eb010b424`). The
+  forward levy now waits only on the forward price, which is item 4's build. That build is carried by
+  `worker-finding-the-sap-splice-was-decided-its-hold-lapsed-on-19-nov-and-no-queue-carries-the-switch`,
+  which is open and unstarted.
+- **GAP 2b: the 25 Nov reading "nothing is shared" holds for the standard terms only.** The fleet page
+  §4c reads Standard Terms v4 and v6: each contract is paid on its own Facility's meters. Those terms
+  are not the only form. gov.uk also publishes a *CfD (Phase 1) Agreement (Apportioned Metering)*
+  (AR6 phased form, 43 pp, sha256 `f3b5ac22…`, read 30 Nov), and AR4 has the same variant. Its
+  amended Condition 18.1 pays "the Loss Adjusted Metered Output for such Settlement Unit … multiplied
+  by the Phase 1 Apportionment Percentage". That percentage is ∑TIC of the phase's active turbines
+  over ∑TIC of the phased project's active turbines, per Settlement Unit, capped at 100% in total.
+  So where one meter serves two contracts, the published rule is **pro rata to active turbine
+  capacity**.
+  - **Still a GAP:** whether Hornsea Three's AR4 and AR6 contracts are on separate Facility metering
+    (the standard form) or on the apportioned phased form. Neither text names the project, and
+    LCCC's register is still HTTP 403.
+  - **The levy's build rule is unchanged under either form:** paid MWh = min(MCC × h, the contract's
+    output), and the farm total is ≤ 2,955 MW. Under the apportioned form the turbine assignment is
+    measured per billing period rather than fixed, so the two-order bound still brackets it.
+  - Added to the fleet page beside the 25 Nov reading.
+- **What is left of 1-6:** item 4's build and, after it, item 5's forward levy, both on the SAP splice
+  item. Every other item has landed or is narrowed to a named GAP. The item is parked on that
+  dependency.
+
+## Progress, 7 Dec (worker, the park lapsed; the dependency is inverted)
+
+- **Correction, beside the claim.** The 30 Nov park said item 4's build waits on the SAP splice item. Read against
+  the tree on 7 Dec, it is the other way round. S6 was graded on its pair (`cc65ef7f39`), so the world-switch queue
+  is clear, and the splice is now placed as **S7** in the switch order and built default-off as
+  `WORLD_GAS_RECORD_IS_SPLICED_SAP` (`sim/gas_prices_history.py`, through `load_nbp_history()`, the name every world
+  reader binds). The chain reads the proxy by name (`load_ttf_proxy_history`) until its SAP form ships, because it
+  cannot switch alone. **So S7 cannot flip until item 4's build lands**, and this item is reopened, not re-parked.
+- **Next, item 4's build:** the chain on SAP, the annual net-export level and demand by year, solar out
+  (`d2a4630783`: monthly MAE 4.22 / 16.81 / 6.18), in the same change that flips S7. Item 5's forward levy follows it.

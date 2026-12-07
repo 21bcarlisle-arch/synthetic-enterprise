@@ -124,7 +124,9 @@ def load_daily_record() -> Dict[str, np.ndarray]:
     weather, Elexon demand/generation/price, NBP gas) -- the anti-marking-own-
     homework rule (generator anchors != validator anchors). Cached (parses the
     large AGWS/SSP caches once)."""
-    from sim.gas_prices_history import load_nbp_history
+    # The proxy by name: on SAP the chain needs its annual net-export and demand-by-year terms
+    # (d2a4630783), so it moves only in the change that flips WORLD_GAS_RECORD_IS_SPLICED_SAP.
+    from sim.gas_prices_history import load_ttf_proxy_history
     from sim.generation_demand_history import (
         aggregate_renewable_generation,
         aggregate_wind_generation,
@@ -148,7 +150,7 @@ def load_daily_record() -> Dict[str, np.ndarray]:
         ren_by_date[dt].append(mw)
     wind_gen = {d: float(np.mean(v)) for d, v in wind_by_date.items()}
     solar_gen = {d: float(np.mean(ren_by_date[d])) - wind_gen.get(d, 0.0) for d in ren_by_date}
-    gas = {r["settlementDate"]: float(r["systemSellPrice"]) for r in load_nbp_history()}
+    gas = {r["settlementDate"]: float(r["systemSellPrice"]) for r in load_ttf_proxy_history()}
 
     national, doy, dates = load_national_daily()
     ds = [d.strftime("%Y-%m-%d") for d in dates]

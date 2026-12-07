@@ -75,6 +75,17 @@ read.
 
 - **S6. #11, the smart-meter tenure tilt** (added 2 Dec). It is a world switch, so it goes on a standing book of its own after S5. On 2 Dec, S1 (a1eee4d921), S3 (802a18f42e), S4 (61c00eeb50) and S5 (41edb5fcd5) are taken, and the company's losses pricing (c08d6d5a57) is on by default. No book read since carries S5. S6 therefore waits on the default book at 9942fd3f73 (`/var/tmp/se-weights-book/run_output.json`), which carries both and is its baseline. On the old book it moves 13 drawn accounts' acquisition meter (its pre-registration §1), so it is near-null in £ and is flipped on fidelity (EHS 2022-23 AT3.7), not on the book's answer.
 
+- **S7. #12, the world's gas record on GB daily SAP from 2018** (added 7 Dec). Decided 18 Nov, blind to company
+  results (`SEAT_RESULT_SPLICING_DAILY_SAP_INTO_THE_WORLDS_GAS_BASELINE_FROM_2018_2026-11-18`); its `not_now` hold
+  lapsed on 19 Nov and nothing carried it until now. Built default-off as `WORLD_GAS_RECORD_IS_SPLICED_SAP`
+  (`sim/gas_prices_history.py`): `load_nbp_history()`, the one name every world reader and `run_scenario`'s forward
+  patch bind, returns the splice when on; the proxy stays reachable as `load_ttf_proxy_history`. S6 was graded on
+  its pair (`cc65ef7f39`), so S7 is next. **The flip is one change carrying two things:** the switch, and the
+  weather-to-price chain on its SAP form (annual net-export level, demand by year, solar out; `d2a4630783`), because
+  on SAP without those terms the chain is worse post-crisis (`8be76e9495`). Until that form is built, the chain reads
+  the proxy by name and the switch does not flip. `simulation/publish_market_feed.py` reads `nbp_sap.csv` directly
+  and moves in the same change. Its book: a one-variable pair at the flip commit and its parent, like S6's.
+
 **Arms (supplier levers, ordered by the gap; they can run in the box between standing books).** No arm
 touches the standing book, so none of them waits on S0–S5. They do compete with S0–S5 for one box.
 

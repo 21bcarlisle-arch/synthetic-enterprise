@@ -109,8 +109,12 @@ each factor needs a source:
    any hour the day-ahead reference is below £0 (AR4, AR5, AR6, AR7 and AR8 terms each read from text,
    25 Nov). In AR2-AR3, none only from six consecutive negative hours (AR2's and AR3's terms read). AR1 (Aug 2014) and the fourteen FID-enabling investment contracts (May 2014) have no rule and
    are paid in every hour (read 24 Nov, electricity page §3). The world has no hourly day-ahead price
-   to test the rule on (GAP 3). Its nearest series, MID, goes negative in 1.6-2.3 times the auction's
-   hours in 2022-24 (measured 24 Nov, electricity page §3), so it cannot stand in unadjusted.
+   to test the rule on. Its nearest series, MID, goes negative in 1.6-2.3 times the auction's
+   hours in 2022-24 (measured 24 Nov, electricity page §3), so it cannot stand in unadjusted. The
+   auction's own hourly series is now held (LCCC `imrp-actuals`, read 25 Nov, electricity page §3), and
+   hour by hour MID catches only 39-59% of its negative hours. The forward levy's hourly price must be
+   drawn to match the auction's count (22, 98, 155 and 168 hours in 2022-25) and its six-hour runs, and
+   graded on that series.
 
 **The interconnection that matters most.** `sim/renewable_capacity_trend` holds the world's fleet
 flat after 2025 by design: "the forward window is CURRICULUM (a director-authored buildout scenario)".
@@ -341,6 +345,16 @@ three clauses word for word in both.
   its Maximum Contract Capacity × hours, in every settlement unit. The build rule stands, with each
   contract as its own Facility: paid MWh = min(MCC × h, that Facility's output). The farm total is
   ≤ 2,955 MW, and the two-order bound above is the open turbine assignment (2a-ii).
+- **The standard terms are not the only form (worker, 30 Nov).** gov.uk also publishes phased
+  *CfD (Phase 1) Agreement (Apportioned Metering)* forms for AR4 and AR6 (AR6 Phase 1, 43 pp, sha256
+  `f3b5ac22…`). Its amended Condition 18.1 pays "the Loss Adjusted Metered Output for such Settlement
+  Unit … multiplied by the Phase 1 Apportionment Percentage". That percentage is the installed capacity
+  of the phase's active turbines over that of the phased project's active turbines, per Settlement Unit,
+  with the phases capped at 100% together. So "nothing is shared" holds for separately metered Facilities.
+  On the apportioned form one meter is shared **pro rata to active turbine capacity**, measured each
+  billing period. Which form Hornsea Three's AR4 and AR6 contracts are on is not published (LCCC's
+  register is HTTP 403), so GAP 2b stays open on that one question. The build rule is unchanged under
+  either form.
 
 ## 5. GAPs
 

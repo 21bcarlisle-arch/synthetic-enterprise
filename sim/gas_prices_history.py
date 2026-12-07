@@ -117,8 +117,27 @@ def write_csv(records: list[dict], path: str) -> None:
         writer.writerows(records)
 
 
-def load_nbp_history(path: str = OUTPUT_PATH) -> list[dict]:
-    """Load NBP SAP history from CSV. Returns list of {settlementDate, systemSellPrice}."""
+#: S7 in the switch order (SEAT_RECORD_THE_DEFAULT_OFF_SWITCHES_AND_THE_ORDER_THEY_FLIP_IN_2026-11-24 §3).
+#: On, `load_nbp_history()` -- the name every world gas reader and run_scenario's forward patch bind --
+#: returns the record with GB daily SAP from 2018-01-01 (decided 18 Nov, blind to company results:
+#: SEAT_RESULT_SPLICING_DAILY_SAP_INTO_THE_WORLDS_GAS_BASELINE_FROM_2018_2026-11-18). Off until its
+#: one-variable book: world switches go on the standing book one at a time. The flip must carry the
+#: weather-to-price chain's SAP form in the same change; the chain reads the proxy by name until then.
+WORLD_GAS_RECORD_IS_SPLICED_SAP = False
+
+
+def load_nbp_history(path: str | None = None) -> list[dict]:
+    """The world's gas record, {settlementDate, systemSellPrice} in £/MWh.
+
+    With no path, the spliced SAP record when WORLD_GAS_RECORD_IS_SPLICED_SAP is on, the TTF proxy
+    when it is off. An explicit path always reads that proxy file."""
+    if path is None and WORLD_GAS_RECORD_IS_SPLICED_SAP:
+        return load_gas_baseline_spliced()
+    return load_ttf_proxy_history(OUTPUT_PATH if path is None else path)
+
+
+def load_ttf_proxy_history(path: str = OUTPUT_PATH) -> list[dict]:
+    """The monthly TTF proxy (`nbp_sap.csv`) by name, whatever the switch says."""
     records = []
     with open(path, newline="") as f:
         for row in csv.DictReader(f):
@@ -223,12 +242,11 @@ def load_gas_baseline_spliced(proxy_path: str = OUTPUT_PATH, sap_path: str = SAP
     one for the other. The proxy is TTF in USD at a fixed 1.28 $/£ and runs 29% above GB in 2022 (the
     LNG-glut basis), so from 2018 SAP is the more faithful record. Clipped to `end` (default the proxy's
     own RECORD_END) so the splice changes the price source alone, not the world's length.
-    NOT YET THE WORLD'S BASELINE: no run reads this until the skip pair has read (DIRECTION.yaml
-    not_now). K8 page: docs/market_research/the_worlds_gas_price_record_splices_daily_sap_from_2018_2026-11-18.md
+    The world's baseline only when WORLD_GAS_RECORD_IS_SPLICED_SAP is on. K8 page: docs/market_research/the_worlds_gas_price_record_splices_daily_sap_from_2018_2026-11-18.md
     """
     seam = date.fromisoformat(SAP_DAILY_START)
     last = date.fromisoformat(end)
-    head = [r for r in load_nbp_history(proxy_path) if date.fromisoformat(r["settlementDate"]) < seam]
+    head = [r for r in load_ttf_proxy_history(proxy_path) if date.fromisoformat(r["settlementDate"]) < seam]
     sap = load_sap_daily(sap_path)
     tail = [{"settlementDate": d.isoformat(), "systemSellPrice": p}
             for d, p in sorted(sap.items()) if seam <= d <= last]

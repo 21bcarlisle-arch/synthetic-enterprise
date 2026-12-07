@@ -166,11 +166,11 @@ def test_the_spliced_gas_record_is_the_proxy_before_the_seam_and_sap_after_it(tm
         SAP_DAILY_PATH,
         SAP_DAILY_START,
         load_gas_baseline_spliced,
-        load_nbp_history,
         load_sap_daily,
+        load_ttf_proxy_history,
     )
 
-    proxy, sap = load_nbp_history(), load_sap_daily()
+    proxy, sap = load_ttf_proxy_history(), load_sap_daily()
     spliced = load_gas_baseline_spliced()
     assert [r["settlementDate"] for r in spliced] == [r["settlementDate"] for r in proxy]
     assert spliced[0]["settlementDate"] == RECORD_START and spliced[-1]["settlementDate"] == RECORD_END
@@ -185,3 +185,24 @@ def test_the_spliced_gas_record_is_the_proxy_before_the_seam_and_sap_after_it(tm
     holed.write_text("\n".join(rows[:100] + rows[101:]) + "\n")
     with pytest.raises(ValueError, match="gap"):
         load_gas_baseline_spliced(sap_path=str(holed))
+
+
+def test_the_world_gas_switch_moves_the_record_every_reader_binds_and_the_proxy_stays_by_name(monkeypatch):
+    """S7's switch is a reader repoint through one name. Defect it catches: the flag flips and
+    `load_nbp_history()` still returns the proxy (the switch reaches no reader), or the proxy is
+    no longer reachable by name once it does."""
+    import sim.gas_prices_history as g
+
+    proxy = g.load_ttf_proxy_history()
+    monkeypatch.setattr(g, "WORLD_GAS_RECORD_IS_SPLICED_SAP", False)
+    off = g.load_nbp_history()
+    monkeypatch.setattr(g, "WORLD_GAS_RECORD_IS_SPLICED_SAP", True)
+    on = g.load_nbp_history()
+    assert off == proxy and on == g.load_gas_baseline_spliced()
+    assert on != off, "both positions of the switch must be reachable and differ"
+    sap = g.load_sap_daily()
+    from datetime import date
+    assert all(r["systemSellPrice"] == sap[date.fromisoformat(r["settlementDate"])]
+               for r in on if r["settlementDate"] >= g.SAP_DAILY_START)
+    assert g.load_ttf_proxy_history() == proxy, "the proxy stays reachable by name when on"
+    assert g.load_nbp_history(g.OUTPUT_PATH) == proxy, "an explicit path reads that file"
