@@ -29,6 +29,13 @@ the whole advance for five days.
 byte changed, and the index blob is in HEAD. After that the read-only probe got past the refusal and
 reached the tree lock, and the next reconciler pass advanced the tree.
 
+**Correction (same day, after landing): I cannot attribute the advance to this act.** The 04:46 pass
+ran reconciler code at `fed7b2e85`, which another lane landed in the same window. That commit makes
+the abandoned-copy verdict apply the staged-blob rule its clearing act already uses, which fixes
+exactly this shape. Two things changed before that pass, so either one may have released the
+advance. The last section's "control-shaped fix" is therefore already built (`fed7b2e85`), and is not
+a candidate.
+
 ## Per-path list (the seven held, plus the untracked file)
 
 Every disk copy was first written to the object store and pinned under
