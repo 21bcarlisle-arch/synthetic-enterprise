@@ -120,6 +120,21 @@ def stayer_pays(offer: float | None, term_start_str: str, commodity: str,
     return _svt_ex_vat(default) if default else offer
 
 
+def applied_slope(commodity: str | None, renewal_year: int | None
+                  ) -> tuple[float, float | None]:
+    """(delta, mean exposure) of the learned slope THE PRICE APPLIED: pooled over every channel,
+    because the renewal price reads the channel-blind belief (`value_based_renewal`'s
+    `channel_blind=True` -> `EVERY_CHANNEL`). Read at the household's own payment method instead,
+    a leg whose own channel had no slope shows delta 0 although the arm moved its price by the
+    pooled one, and P3's -delta x x-bar reads a slope the arm never used. Call inside the learned
+    arm's `policy_scope`: outside it no slope applies and this returns (0.0, None)."""
+    from company.pricing.discovered_price_sensitivity import EVERY_CHANNEL, learned_reading
+    reading = learned_reading(EVERY_CHANNEL, commodity, renewal_year)
+    if reading is None:
+        return 0.0, None
+    return reading.delta, reading.mean_exposure
+
+
 def _believed(chain) -> float | None:
     """The company's own P(stay) at the offer a priced chain struck, or None where the arm did
     not price (declined, or no decision)."""
@@ -160,7 +175,6 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
         VALUE_ARM_POLICY,
         policy_scope,
     )
-    from company.pricing.discovered_price_sensitivity import learned_correction, learned_reading
     from company.pricing.value_based_renewal import FLAT_AT_LEVEL
     from saas.tariff_pricing import TARGET_MARGIN_GBP_PER_MWH
 
@@ -197,11 +211,8 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
             # B8: the value arm pricing with the price response it learned from its own renewals.
             with policy_scope(learned_policy):
                 learned = real_price(inputs)
-                learned_delta = learned_correction(
-                    inputs.payment_method, inputs.commodity, int(inputs.term_start[:4]))
-                reading = learned_reading(
-                    inputs.payment_method, inputs.commodity, int(inputs.term_start[:4]))
-                learned_mean_exposure = reading.mean_exposure if reading is not None else None
+                learned_delta, learned_mean_exposure = applied_slope(
+                    inputs.commodity, int(inputs.term_start[:4]))
             # The value arm that knows a stayer is billed at most the default.
             with policy_scope(capped_policy):
                 capped = real_price(inputs)
