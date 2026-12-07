@@ -954,3 +954,24 @@ will re-fire the hold, so the next re-arm should move the file aside itself.
   cannot switch alone. **So S7 cannot flip until item 4's build lands**, and this item is reopened, not re-parked.
 - **Next, item 4's build:** the chain on SAP, the annual net-export level and demand by year, solar out
   (`d2a4630783`: monthly MAE 4.22 / 16.81 / 6.18), in the same change that flips S7. Item 5's forward levy follows it.
+
+## Progress, 7 Dec (worker, item 4's build lands default-off on S7's switch)
+
+- **Built.** `sim/weather_price_chain.py` now has its SAP form, the one graded in `d2a4630783` (arm C3). It runs
+  on daily SAP, the annual net-export level, demand by year, and solar out. It is keyed to the same flag as the
+  world's gas record (`WORLD_GAS_RECORD_IS_SPLICED_SAP`), and the flag is read at call time. So the one switch moves
+  the world's gas readers and the chain together, and no flip can move one without the other. The price leg
+  (`_fit_price_leg_sap`) refuses to fit unless the switch is on. That closes a latent hole from `a43225c570`: the
+  old leg read the world's gas by its switched name, but the chain's daily gas was the proxy by name.
+- **At real inputs, the build reproduces the graded arm to £0.01.** Monthly MAE by regime is 4.21 / 16.82 / 6.17,
+  against C3's 4.22 / 16.81 / 6.18 and null_S's 4.97 / 17.44 / 9.84 (same figures). The small difference is the
+  row set: the build drops the FUELHH-wind filter, which only C4 needed. Leg A0/A1/A2 = 0.512 / 0.942 / 2.064, on
+  157,106 half-hours. Off position: the derived price matches HEAD on all 3,337 days (max |Δ| 0.0).
+- **Forward years refuse rather than guess.** In the SAP form, `derive_price` with a non-record year raises
+  `YearLevelRequiredError`, which names the gap. Neither term has a sourced forward level: there is no net-flow or ND
+  band in `forward_years.json` (electricity page §5a, §8a). Passing both levels explicitly prices.
+- **Controls.** There are four tests, and each reds under its own mutation: flag ignored, demand year term
+  dropped, refusal never fires, and proxy gas while on.
+- **What is left of 1-6:** the S7 flip itself, a one-line default plus `simulation/publish_market_feed.py`,
+  which reads `nbp_sap.csv` directly. Its book is a one-variable pair at the flip commit and its parent. After
+  that comes item 5's forward levy, on a forward price that needs the two missing forward levels above.

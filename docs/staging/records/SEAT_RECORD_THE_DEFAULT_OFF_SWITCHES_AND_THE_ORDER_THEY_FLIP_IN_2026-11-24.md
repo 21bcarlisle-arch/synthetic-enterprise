@@ -85,6 +85,9 @@ read.
   on SAP without those terms the chain is worse post-crisis (`8be76e9495`). Until that form is built, the chain reads
   the proxy by name and the switch does not flip. `simulation/publish_market_feed.py` reads `nbp_sap.csv` directly
   and moves in the same change. Its book: a one-variable pair at the flip commit and its parent, like S6's.
+  *7 Dec, later:* the chain's SAP form is built and keyed to the same flag (read at call time), so a flip now
+  carries both by construction. On the record it reproduces C3 to £0.01; off, it matches the parent exactly.
+  S7 waits only on its flip commit (the default plus `publish_market_feed`) and that pair.
 
 **Arms (supplier levers, ordered by the gap; they can run in the box between standing books).** No arm
 touches the standing book, so none of them waits on S0–S5. They do compete with S0–S5 for one box.

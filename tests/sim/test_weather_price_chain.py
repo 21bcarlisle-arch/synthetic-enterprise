@@ -251,3 +251,73 @@ def test_the_carbon_table_is_one_series_and_ends_where_its_record_does():
     with pytest.raises(ValueError, match="curriculum"):
         carbon_price_in_month_gbp_per_tonne("2027-01")
     assert wpc.carbon_on("2023-03-15") == carbon_price_in_month_gbp_per_tonne("2023-03")
+
+
+# ── S7: the chain's SAP form, on the same switch as the world's gas record ─────────────────
+@pytest.fixture(scope="module")
+def both_forms():
+    """The record priced in each position of WORLD_GAS_RECORD_IS_SPLICED_SAP."""
+    import sim.gas_prices_history as g
+    saved = g.WORLD_GAS_RECORD_IS_SPLICED_SAP
+    try:
+        g.WORLD_GAS_RECORD_IS_SPLICED_SAP = False
+        off = wpc.derive_price_on_record()
+        g.WORLD_GAS_RECORD_IS_SPLICED_SAP = True
+        on = wpc.derive_price_on_record()
+        dy = wpc.demand_year_term_mw()
+        ne = wpc._fit_price_leg_sap().net_export_mw_by_year
+    finally:
+        g.WORLD_GAS_RECORD_IS_SPLICED_SAP = saved
+    return off, on, dy, ne
+
+
+def test_the_one_switch_moves_the_chain_to_its_sap_form(both_forms):
+    """Both positions reachable and different. Off prices on the proxy with solar in; on prices on
+    SAP with solar out, so the defect "the flag moves the world but not the chain" reds here."""
+    import sim.gas_prices_history as g
+    off, on, _, _ = both_forms
+    assert not np.array_equal(off["derived_price"], on["derived_price"])
+    sap = {r["settlementDate"]: r["systemSellPrice"] for r in g.load_gas_baseline_spliced()}
+    assert np.array_equal(on["gas_price"], np.array([sap[d] for d in on["dates"]]))
+    assert not np.array_equal(off["gas_price"], on["gas_price"])
+    # Off carries solar on top of the same wind; on is wind alone.
+    assert (off["renewable_mw"] - on["renewable_mw"]).max() > 1000
+    assert (off["renewable_mw"] - on["renewable_mw"]).min() >= 0
+
+
+def test_the_sap_form_prices_on_each_years_own_levels(both_forms, params):
+    """The demand the merit order serves is degree-day demand + the year's net export + its demand
+    year term. Dropping either term (the C1 or C2 arm undone) breaks this identity."""
+    _, on, dy, ne = both_forms
+    base = wpc.demand_from_weather(on["temperature_c"], params)
+    years = [d[:4] for d in on["dates"]]
+    level = np.array([ne[y] + dy[y] for y in years])
+    assert np.allclose(on["demand_mw"] - base, level)
+    # Real levels, not zeros: transmission demand fell across the window, and GB was a net
+    # importer every year but 2022.
+    assert dy["2016"] > 0 > dy["2025"]
+    assert all(ne[y] < 0 for y in ne if y != "2022") and ne["2022"] > 0
+
+
+def test_the_sap_form_refuses_a_forward_year_without_its_levels(params, monkeypatch):
+    """The refusal can be taken, can be passed, and names its reason."""
+    import sim.gas_prices_history as g
+    monkeypatch.setattr(g, "WORLD_GAS_RECORD_IS_SPLICED_SAP", True)
+    draw = dict(temp_c=3.0, wind_speed_ms=4.0, cloud_pct=70.0, day_of_year=20, gas_price=30.0,
+                params=params, carbon_price_gbp_per_tonne=_CARBON)
+    assert np.isfinite(wpc.derive_price(**draw, year=2019))
+    with pytest.raises(wpc.YearLevelRequiredError, match="forward_years.json"):
+        wpc.derive_price(**draw, year=2031)
+    with pytest.raises(wpc.YearLevelRequiredError):
+        wpc.derive_price(**draw)
+    tight = wpc.derive_price(**draw, year=2031, net_export_mw=0.0, demand_year_term_mw_=3000.0)
+    loose = wpc.derive_price(**draw, year=2031, net_export_mw=0.0, demand_year_term_mw_=-3000.0)
+    assert tight > loose
+
+
+def test_the_sap_leg_is_never_fitted_on_the_proxy(monkeypatch):
+    import sim.gas_prices_history as g
+    monkeypatch.setattr(g, "WORLD_GAS_RECORD_IS_SPLICED_SAP", False)
+    wpc._fit_price_leg_sap.cache_clear()
+    with pytest.raises(ValueError, match="SAP form's leg"):
+        wpc._fit_price_leg_sap()

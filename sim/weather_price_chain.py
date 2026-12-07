@@ -60,8 +60,12 @@ R10 SIMPLIFICATIONS (registered, not hidden):
     carbon_price_in_month_gbp_per_tonne`) is passed, and the price leg's A0-A2 are
     refitted with it in the floor (`fit_price_leg`); the two ship together, since
     either alone double counts or drops carbon. Forward carbon is the curriculum's.
-  * GAS is the monthly TTF proxy (flat within a month); the daily SAP swap is its
-    own one-variable arm (area map C2), not bundled here.
+  * GAS follows the world's gas switch (S7, `WORLD_GAS_RECORD_IS_SPLICED_SAP`). Off: the
+    monthly TTF proxy, solar in, the leg above. On: the SAP form (d2a4630783, arm C3), daily
+    SAP, solar out, and each year's net-export level and demand year term in the demand the
+    merit order serves (`_fit_price_leg_sap`, `demand_year_term_mw`). Monthly MAE on the
+    record 4.21 / 16.82 / 6.17 by regime against a gas-only null's 4.97 / 17.44 / 9.84. A
+    forward year has no sourced level for either term, so the SAP form refuses one without them.
   * NEGATIVE/DISCRETE price structure is the engine's (smooth, can go negative in
     oversupply); no discrete stack is modelled (W1_6 FRAME 3.3).
 
@@ -116,17 +120,29 @@ def _daily_mean_from_periods(records, date_key: str, value_key: str) -> Dict[str
     return {d: float(np.mean(vs)) for d, vs in agg.items()}
 
 
-@lru_cache(maxsize=1)
+def sap_form() -> bool:
+    """True when the world's gas record is the spliced daily SAP (S7's switch). The chain then
+    prices in its SAP form: SAP gas, the annual net-export level, demand by year, solar out
+    (d2a4630783). Off, it is the proxy form, byte for byte. Read at call time, so the one flag
+    moves the world's gas readers and this chain together."""
+    import sim.gas_prices_history as g
+    return bool(g.WORLD_GAS_RECORD_IS_SPLICED_SAP)
+
+
 def load_daily_record() -> Dict[str, np.ndarray]:
     """The real aligned daily national record over the common window: temperature,
     wind speed, cloud, day-of-year, gas price, INDO demand, AGWS wind + solar
     generation, and published SSP. Independent published sources (Open-Meteo
     weather, Elexon demand/generation/price, NBP gas) -- the anti-marking-own-
-    homework rule (generator anchors != validator anchors). Cached (parses the
-    large AGWS/SSP caches once)."""
-    # The proxy by name: on SAP the chain needs its annual net-export and demand-by-year terms
-    # (d2a4630783), so it moves only in the change that flips WORLD_GAS_RECORD_IS_SPLICED_SAP.
-    from sim.gas_prices_history import load_ttf_proxy_history
+    homework rule (generator anchors != validator anchors). Cached per gas form
+    (parses the large AGWS/SSP caches once each). The two gas records cover the
+    same 3,538 days, so only `gas_price` differs between forms."""
+    return _load_daily_record(sap_form())
+
+
+@lru_cache(maxsize=2)
+def _load_daily_record(sap: bool) -> Dict[str, np.ndarray]:
+    from sim.gas_prices_history import load_gas_baseline_spliced, load_ttf_proxy_history
     from sim.generation_demand_history import (
         aggregate_renewable_generation,
         aggregate_wind_generation,
@@ -150,7 +166,8 @@ def load_daily_record() -> Dict[str, np.ndarray]:
         ren_by_date[dt].append(mw)
     wind_gen = {d: float(np.mean(v)) for d, v in wind_by_date.items()}
     solar_gen = {d: float(np.mean(ren_by_date[d])) - wind_gen.get(d, 0.0) for d in ren_by_date}
-    gas = {r["settlementDate"]: float(r["systemSellPrice"]) for r in load_ttf_proxy_history()}
+    gas_rows = load_gas_baseline_spliced() if sap else load_ttf_proxy_history()
+    gas = {r["settlementDate"]: float(r["systemSellPrice"]) for r in gas_rows}
 
     national, doy, dates = load_national_daily()
     ds = [d.strftime("%Y-%m-%d") for d in dates]
@@ -336,8 +353,13 @@ def carbon_on(date_str: str) -> float:
     return carbon_price_in_month_gbp_per_tonne(str(date_str)[:7])
 
 
-@lru_cache(maxsize=1)
 def fit_price_leg() -> PriceLegParams:
+    """The price leg for the chain's current gas form (`sap_form`)."""
+    return _fit_price_leg_sap() if sap_form() else _fit_price_leg_proxy()
+
+
+@lru_cache(maxsize=1)
+def _fit_price_leg_proxy() -> PriceLegParams:
     """Refit A0-A2 with carbon in the floor (closed-form least squares, deterministic)."""
     import sim.price_engine as pe
     from simulation.run_phase3b_recalibration import (
@@ -361,6 +383,104 @@ def fit_price_leg() -> PriceLegParams:
                   SELECTED_X_TIGHT, SELECTED_SCARCITY_EXPONENT)
     return PriceLegParams(a0=f["a0"], a1=f["a1"], a2=f["a2"], mae=f["mae"], r2=f["r2"],
                           n_half_hours=len(rows))
+
+
+def _net_import_by_half_hour() -> Dict[tuple, float]:
+    """GB net interconnector import (MW, + import) per settlement half-hour, summed over the
+    FUELHH INT* fuel types (Elexon). The last row read for a (half-hour, link) wins."""
+    from sim.elexon_fuel_outturn import load_cached, row_settlement_key
+    latest: Dict[tuple, float] = {}
+    for r in load_cached():
+        ft = r.get("fuelType")
+        if not str(ft).startswith("INT"):
+            continue
+        k = row_settlement_key(r)
+        v = r.get("generation")
+        if k is None or not isinstance(v, (int, float)):
+            continue
+        latest[(k, ft)] = float(v)
+    net: Dict[tuple, float] = defaultdict(float)
+    for (k, _ft), v in latest.items():
+        net[k] += v
+    return dict(net)
+
+
+@dataclass(frozen=True)
+class SapLegParams:
+    """The SAP form's price leg and the year levels it was fitted with."""
+    a0: float
+    a1: float
+    a2: float
+    mae: float
+    r2: float
+    n_half_hours: int
+    net_export_mw_by_year: Dict[str, float]   # mean over the leg's half-hours, + export
+
+
+@lru_cache(maxsize=1)
+def _fit_price_leg_sap() -> SapLegParams:
+    """The SAP form's leg (d2a4630783, arm C3): A0-A2 refitted on the half-hourly record with
+    gas on the spliced SAP, carbon in the floor, and residual = INDO + the year's mean net
+    export - AGWS wind. Solar is out of the residual: on the record it costs accuracy
+    (C2 -> C3), and INDO already nets most embedded solar.
+
+    The net-export level is each year's own mean, the only net-flow term a forward year can
+    carry (a FES annual level, electricity page s.5a). A half-hour with no INT* row counts as
+    zero flow, as in the graded probe. On the record this is each year's real level; a forward
+    year has no sourced level yet (GAP: no net-flow band in forward_years.json)."""
+    import sim.price_engine as pe
+    from sim.gas_prices_history import load_gas_baseline_spliced
+    from sim.generation_demand_history import aggregate_wind_generation
+    from simulation.run_phase3b_recalibration import (
+        SELECTED_SCARCITY_EXPONENT,
+        SELECTED_X_TIGHT,
+        _build_dataset,
+        _fit_form,
+    )
+
+    if not sap_form():
+        raise ValueError("the SAP form's leg is fitted only with WORLD_GAS_RECORD_IS_SPLICED_SAP on: "
+                         "_build_dataset reads the world's gas record by its switched name")
+    agws_wind = aggregate_wind_generation(json.loads((_CACHE / "elexon_agws_full.json").read_text()))
+    rows = [r for r in _build_dataset() if (r["settlementDate"], r["settlementPeriod"]) in agws_wind]
+    if len(rows) < 10_000:
+        raise DegenerateChainError(f"too few half-hours to refit the SAP price leg: {len(rows)}")
+    sap = {r["settlementDate"]: float(r["systemSellPrice"]) for r in load_gas_baseline_spliced()}
+    if any(r["gas_price"] != sap[r["settlementDate"]] for r in rows):
+        raise ValueError("the half-hourly dataset's gas is not the spliced SAP record")
+    net_imp = _net_import_by_half_hour()
+    ne = np.array([-net_imp.get((r["settlementDate"], r["settlementPeriod"]), 0.0) for r in rows])
+    yk = np.array([r["settlementDate"][:4] for r in rows])
+    ne_by_year = {y: float(ne[yk == y].mean()) for y in sorted(set(yk))}
+    gas = np.array([r["gas_price"] for r in rows])
+    resid = (np.array([r["demand_mw"] for r in rows]) + np.array([ne_by_year[y] for y in yk])
+             - np.array([agws_wind[(r["settlementDate"], r["settlementPeriod"])] for r in rows]))
+    by_month: Dict[str, float] = {}
+    carbon = np.array([by_month.setdefault(r["settlementDate"][:7], carbon_on(r["settlementDate"]))
+                       for r in rows])
+    floor = (gas + carbon * pe.EF_GAS_TCO2_PER_MWH_TH) / pe.THERMAL_EFFICIENCY
+    f = _fit_form(floor, resid / pe.DISPATCHABLE_CAPACITY_MW, np.array([r["ssp"] for r in rows]),
+                  SELECTED_X_TIGHT, SELECTED_SCARCITY_EXPONENT)
+    return SapLegParams(a0=f["a0"], a1=f["a1"], a2=f["a2"], mae=f["mae"], r2=f["r2"],
+                        n_half_hours=len(rows), net_export_mw_by_year=ne_by_year)
+
+
+def demand_year_term_mw(params: "ChainParams | None" = None) -> Dict[str, float]:
+    """Demand by year (the SAP form's term): each record year's mean INDO minus the degree-day
+    demand's mean over the same days. The degree-day fit is one level for 2016-2025, and real
+    transmission demand fell by about 5 GW across the window, so without this term the chain
+    is too tight early and too loose late. On the record it is each year's real level; a forward
+    year has no sourced level yet (GAP: electricity page s.8a, no ND band in forward_years.json)."""
+    p = params or fit_chain()
+    rec = load_daily_record()
+    years = np.array([d[:4] for d in rec["dates"]])
+    dd = demand_from_weather(rec["temperature_c"], p)
+    return {y: float(rec["demand_mw"][years == y].mean() - dd[years == y].mean())
+            for y in sorted(set(years))}
+
+
+class YearLevelRequiredError(ValueError):
+    """The SAP form prices on a year's net-export and demand levels, and none was given."""
 
 
 class CarbonRequiredError(ValueError):
@@ -472,7 +592,8 @@ def solar_output_from_weather(day_of_year, cloud_pct, params: ChainParams | None
 
 def derive_price(temp_c, wind_speed_ms, cloud_pct, day_of_year, gas_price,
                  params: ChainParams | None = None, year: int | None = None,
-                 carbon_price_gbp_per_tonne=None, wind_fleet_mw=None):
+                 carbon_price_gbp_per_tonne=None, wind_fleet_mw=None,
+                 net_export_mw=None, demand_year_term_mw_=None):
     """THE CHAIN, closed (W1_6 L3). One coherent weather draw -> demand +
     renewable output -> residual demand -> merit-order price. Price is DERIVED;
     it is never an independent draw. Vectorised over arrays or scalar.
@@ -486,13 +607,22 @@ def derive_price(temp_c, wind_speed_ms, cloud_pct, day_of_year, gas_price,
 
     `year` (W1_7): renewable output uses that year's fleet AND the merit order's
     dispatchable denominator uses that year's coal+gas+nuclear capacity
-    (`system_margin_price`'s `year=`). Default None keeps the flat dispatchable constant."""
+    (`system_margin_price`'s `year=`). Default None keeps the flat dispatchable constant.
+
+    SAP form (`sap_form()`): solar is out, there is no dispatchable re-stacking, and demand
+    carries the year's net-export level and demand year term. A record `year` takes its own
+    levels; any other call must pass `net_export_mw` and `demand_year_term_mw_`, or it is
+    refused: a forward year has no sourced level for either yet."""
     if carbon_price_gbp_per_tonne is None:
         raise CarbonRequiredError(
             "derive_price needs carbon: the price leg was refitted with CPS + the allowance price "
             "in its floor (d424b78095), so pricing without it under-prices by the carbon cost. "
             "Pass carbon_on(date) on the record; forward carbon is the curriculum's drawn input")
     p = params or fit_chain()
+    if sap_form():
+        return _derive_price_sap(temp_c, wind_speed_ms, gas_price, p, year,
+                                 carbon_price_gbp_per_tonne, wind_fleet_mw,
+                                 net_export_mw, demand_year_term_mw_)
     leg = fit_price_leg()
     coef = (leg.a0, leg.a1, leg.a2)
     demand = np.atleast_1d(demand_from_weather(temp_c, p))
@@ -508,6 +638,41 @@ def derive_price(temp_c, wind_speed_ms, cloud_pct, day_of_year, gas_price,
     price = np.array([synthetic_price(float(gas[i]), float(demand[i]), float(renewable[i]),
                                       carbon_price_gbp_per_tonne=float(carbon[i]),
                                       coefficients=coef, **kw)
+                      for i in range(n)])
+    return price if np.ndim(temp_c) else float(price[0])
+
+
+def _sap_year_levels(year, net_export_mw, dy_mw, p: ChainParams):
+    if net_export_mw is not None and dy_mw is not None:
+        return net_export_mw, dy_mw
+    ne_by_year = _fit_price_leg_sap().net_export_mw_by_year
+    dy_by_year = demand_year_term_mw(p)
+    y = None if year is None else str(int(year))
+    if y is None or y not in ne_by_year or y not in dy_by_year:
+        raise YearLevelRequiredError(
+            f"the SAP form needs the year's net-export level and demand year term, and year={year} "
+            "is not a record year. A forward year has no sourced level for either (no net-flow or "
+            "ND band in forward_years.json; electricity page s.5a and s.8a): pass both explicitly")
+    return (ne_by_year[y] if net_export_mw is None else net_export_mw,
+            dy_by_year[y] if dy_mw is None else dy_mw)
+
+
+def _derive_price_sap(temp_c, wind_speed_ms, gas_price, p: ChainParams, year,
+                      carbon, wind_fleet_mw, net_export_mw, dy_mw):
+    leg = _fit_price_leg_sap()
+    ne, dy = _sap_year_levels(year, net_export_mw, dy_mw, p)
+    demand = np.atleast_1d(demand_from_weather(temp_c, p))
+    n = len(demand)
+    fleet = (np.broadcast_to(np.asarray(wind_fleet_mw, float), (n,)) if wind_fleet_mw is not None
+             else np.full(n, _wind_fleet_mw(p, year)))
+    wind = fleet * fleet_wind_fraction(np.broadcast_to(np.asarray(wind_speed_ms, float), (n,)))
+    level = (np.broadcast_to(np.asarray(ne, float), (n,))
+             + np.broadcast_to(np.asarray(dy, float), (n,)))
+    gas = np.broadcast_to(np.atleast_1d(np.asarray(gas_price, float)), (n,))
+    c = np.broadcast_to(np.atleast_1d(np.asarray(carbon, float)), (n,))
+    price = np.array([synthetic_price(float(gas[i]), float(demand[i] + level[i]), float(wind[i]),
+                                      carbon_price_gbp_per_tonne=float(c[i]),
+                                      coefficients=(leg.a0, leg.a1, leg.a2))
                       for i in range(n)])
     return price if np.ndim(temp_c) else float(price[0])
 
@@ -553,7 +718,27 @@ def derive_price_on_record(params: ChainParams | None = None,
     by_year = {y: capacity_wind(y) * scale for y in set(years)}
     fleet = np.array([by_year[y] for y in years])
     wind = fleet * fleet_wind_fraction(rec["wind_speed_ms"])
-    if year_aware:
+    if sap_form():
+        if year_aware:
+            raise ValueError("year_aware is the proxy form's arm (solar in, dispatchable re-stacked); "
+                             "the SAP form drops both and was graded without them (d2a4630783)")
+        # The year's levels go into demand, so `demand_mw` here is what the merit order serves.
+        ne_by_year = _fit_price_leg_sap().net_export_mw_by_year
+        dy_by_year = demand_year_term_mw(p)
+        ys = [str(y) for y in years]
+        missing = sorted(set(ys) - set(ne_by_year))
+        if missing:
+            raise YearLevelRequiredError(f"no net-export level for record years {missing}")
+        demand = np.asarray(demand) + np.array([ne_by_year[y] + dy_by_year[y] for y in ys])
+        renewable = np.asarray(wind)
+        leg = _fit_price_leg_sap()
+        price = np.array([
+            synthetic_price(float(rec["gas_price"][i]), float(demand[i]), float(renewable[i]),
+                            carbon_price_gbp_per_tonne=float(carbon[i]),
+                            coefficients=(leg.a0, leg.a1, leg.a2))
+            for i in range(len(demand))
+        ])
+    elif year_aware:
         solar = np.array([solar_output_from_weather(int(doy), float(c), p, year=y)
                           for doy, c, y in zip(rec["day_of_year"], rec["cloud_pct"], years)])
         renewable = np.asarray(wind) + np.asarray(solar)
