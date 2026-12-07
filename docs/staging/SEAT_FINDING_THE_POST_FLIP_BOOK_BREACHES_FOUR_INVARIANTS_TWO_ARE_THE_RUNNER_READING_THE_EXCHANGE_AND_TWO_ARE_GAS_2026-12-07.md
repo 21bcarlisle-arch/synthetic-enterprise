@@ -263,3 +263,67 @@ not move the distribution, since both are fair draws. It does break the coupling
 two bills should share, for example a long absence showing on one bill and not the other. About 34 gas
 accounts lack the `g` suffix (the ESTIMATED_RUN exception's own count), so the right key is the
 household, not a string strip. Handed on, not built.
+
+## Graded on the first book carrying ad3ce502aa (7 Dec, item `grade-post-flip-book-carbon-and-gas-estimated-runs`)
+
+**The grade.** The publisher's 11:49 UTC cycle ran at ad3ce502aa (the sim-runner worktree's reflog:
+checkout to ad3ce502aa at 11:34). It regraded the 49c49f49f1 run with panels rebuilt by the P2 code:
+**7 unexcepted breaches across 1 invariant** (`docs/reports/DOMAIN_INVARIANTS.md`, 11:49).
+- **CARBON: 0 of 6,219 account-years. P2's prediction held.**
+- METER_TYPE 0 of 1,021, and SMART_BILLED 0 breached. The 9d5c556d2b reading fix holds on the gate.
+- ESTIMATED_RUN: 7 of 2,336, against an exception that licenses 6. The publish is refused on this alone.
+
+**The seven runs, each read against its own bills** (`site/data/customers/<id>.json`; the probe below
+reproduces the gate's ratio to the third decimal on all four gas runs). "AQ in force" is the bill's
+estimate divided by the EUC01B month share, compared with the advance between actual reads over the
+nearest year. "Own Jun-Aug" is the home's measured use across the run, scaled to 92 days, as a share
+of that year. The class shape puts 7.2% of the year in Jun-Aug.
+
+| Run | r | AQ in force / measured year | Own Jun-Aug | Cause |
+|---|---|---|---|---|
+| OCC-984394008a4bg gas Jun-Aug 2023 | 0.312 | 4,073 / 4,208 = **0.97** | **24.9%** | shape: flat home (11.4 kWh/d in summer, 11.7 kWh/d Nov-Jan) |
+| PROS-2017-0297g gas Jun-Aug 2018 | 0.255 | 2,295 / 2,938 = 0.78 | **24.6%** | shape: flat home (about 8 kWh/d in every read month). Its AQ is 22% low in its first year |
+| PROS-2017-0297g gas Jun-Aug 2021 | 0.331 | 2,970 / 2,952 = **1.01** | **24.4%** | shape: the same flat home |
+| PROS-2016-0374g gas Jul-Aug 2023 | 3.146 | 14,490 / 14,056 = **1.03** | **2.6%** | shape: heavy-heating home, cause (b)'s own side |
+| PROS-2017-0396g gas Feb-Sep 2019 (8 bills) | 7.144 | about 20,700 / about 2,150 = **9.6** | flat, 6-8 kWh/d | **AQ level**: a heat-pump home on the 0.12 gas residual, still estimated on its pre-pump AQ after the Jan 2019 actual read (the 27 Nov heat-pump finding's P3 leg). It breached before the flip too |
+| PROS-2016-0203 elec, SYN-2016-565 elec | excepted (a) | | | electrically heated homes, the exception's own cause |
+
+**Corrected beside the claim.** The 'Top end: graded' section said "Only PROS-2016-0374g (r 3.146) fits
+the level". **That was wrong.** Its AQ in force is 1.03 times its measured year. It over-bills summer because
+it is a heavy-heating home (2.6% of its year in Jun-Aug, against the class's 7.2%). That is exception
+cause (b), as with SYN-2016-396g. None of the four new gas runs is the level. Each is the EUC01B shape
+applied to a home at one end of the heating-share range. A flat home is billed at about 7.2/24.7 = 0.29
+of its summer by construction, which is the 0.255-0.331 read here. The one level breach is
+PROS-2017-0396g, and it predates the flip.
+
+**Why it is not fixed here.** The exception is not widened. Its reason licenses (a) only, and its
+`retired_by` already names the remedy for (b): British Gas's gas rule, "the same period the previous year"
+(`how_a_supplier_shapes_an_estimate_for_an_unread_month.md` s.5b and s.11). That rule is built as
+`DecisionPolicy.bill_estimate_reads_the_same_period_first` (11a4387c6f, default off). Its 25 Nov
+pre-registration (`docs/staging/records/SEAT_PREREG_D48_THE_ESTIMATE_READS_THE_SAME_PERIOD_FIRST_2026-11-25.md`)
+has never been graded on a book.
+
+**Prediction for the switch, by hand, filed before any book has it on** (each bill's own
+`same_period_advance` over the actual reads the page held before the bill began):
+
+| Run | r now | r with the switch | Advance it reads |
+|---|---|---|---|
+| PROS-2016-0374g Jul-Aug 2023 | 3.146 | **2.100 (leaves)** | 2022-04-01..07-31, 2022-08-01..09-30 |
+| PROS-2017-0297g Jun-Aug 2021 | 0.331 | **0.847 (leaves)** | 2020-06-01..07-31 (Aug: none) |
+| OCC-984394008a4bg Jun-Aug 2023 | 0.312 | 0.312 (stays) | none: its 2021 and 2022 summers were unread |
+| PROS-2017-0297g Jun-Aug 2018 | 0.255 | 0.255 (stays) | none: its first summer |
+| PROS-2017-0396g Feb-Sep 2019 | 7.144 | 7.144 (stays) | none |
+
+So the predicted count is **7 -> 5, range [4, 8]**. The electricity rows follow the 25 Nov prereg's own
+predictions, and up to 3 new breaches may appear. **Read this carefully: at 5 the gate passes on count,
+but 3 of the 5 are causes the exception's reason does not name** (two flat-home first or unread summers,
+and one AQ level). The ceiling is count-only. A pass at 5 would be the count, not the cause. The
+grader must re-base the exception's scope to name what it then covers, or refuse.
+
+**Not read here, handed on.** Why two of the three flat gas legs are flat from their first measured
+month (PROS-2017-0297g from Sep 2017). Neither has a drawn household (`live_drawn_households`), so
+neither is a mid-life heat-pump switch on the register. A flat gas leg with no space heating is a real
+population, but its share in GB is NOT ESTABLISHED here.
+
+Probes: `.probe_aq.py`, `.probe_sp.py` (worktree root, read-only over `site/data/customers`, at
+bcad9f59b6). Not committed.
