@@ -67,3 +67,11 @@ reads, from an event the supplier cannot observe"). The ceiling should not be ra
   the world side: when a heat pump displaces gas, and what a dual-fuel home's meters show across the install).
 - For the step-2 pair's grader: 0396g is predicted to stay in both arms at r 7.144. The same-period switch
   finds no earlier Feb-Sep advance for it.
+
+## Census and build (2026-12-07, the hand-off `w2-gas-multiplier-moves-at-the-event-not-the-term`)
+
+**Census, on the 49c49f49f1 pages (447 gas legs).** 26 events that can move the gas multiplier fall inside a gas leg's supply: 19 `Insulation upgraded`, 6 `Boiler replaced` and 1 `Heat pump installed` (0396g). That is 5.8% of gas legs. An insulation event moves the multiplier only where the band is above its cap, so 26 is an upper bound on the legs that moved. The **lag per event cannot be read from the pages**, because the term starts are not published there. I tried a proxy, a change in the invoice unit rate. It put 0396g's lag at 24 days against the known 269, because the rate also moves inside a term, so it was dropped. The build makes the lag zero for every event, so no per-event figure is needed to judge it.
+
+**Build.** `run_gas_term` takes `aq_on(day)` and `heating_fraction_on(aq)`. The run loop passes the drawn level × `gas_eac_multiplier_for_date(cid, day)`, and re-reads the heating share from that day's AQ. Knowledge note: `docs/market_research/heat_pumps_and_fabric_measures_2026-10-25.md`, "When a measure reaches the meter". Control: `tests/simulation/test_a_gas_meter_moves_on_the_install_day_not_the_next_term.py`, which goes red on the per-term read at either the settlement or the run-loop wiring.
+
+**The prediction above stands untested.** It needs a book on this code: 0396g still breaches ESTIMATED_RUN, on a 2018 run, with r in [5, 12]. The other 25 events also move, and in the direction their sign says (a −45% insulation step lands earlier, so that home's carbon saving appears from the install). Nothing about the book's totals is predicted here.

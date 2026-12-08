@@ -6195,9 +6195,19 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
             # demand. `hedge_aq_kwh` is what the COMPANY believes it uses, from its own reads and
             # the registered AQ (`_company_eac_estimate`), and is all the desk and the risk see.
             aq_kwh = _world_gas_aq(gas_customer)
+            # THE MULTIPLIER BY GAS DAY, NOT BY TERM (2026-12-07). Read once at term start, a heat
+            # pump fitted mid-term reached the meter only at the next term (PROS-2017-0396g: 269
+            # days late, while its electricity rose on the install day). Settlement reads
+            # `_gas_aq_on` day by day; `aq_kwh` is the term-start figure only.
+            _gas_aq_on = None
             if household_demand_register is not None:
+                _gas_base_aq = aq_kwh
                 _gas_mult = household_demand_register.gas_eac_multiplier_for_date(cid, term_start_str)
-                aq_kwh = max(1, round(aq_kwh * _gas_mult))
+                aq_kwh = max(1, round(_gas_base_aq * _gas_mult))
+
+                def _gas_aq_on(day, _cid=cid, _base=_gas_base_aq):
+                    return max(1, round(
+                        _base * household_demand_register.gas_eac_multiplier_for_date(_cid, day)))
             hedge_aq_kwh = _company_eac_estimate(cid, term_start_str, settled_fold, commodity="gas")
 
             # Phase 44b: VaR-constrained hedge decision for gas fixed terms (mirrors electricity 43b).
@@ -6265,6 +6275,8 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
                 segment=cust_segment,
                 pass_through=(term_tariff_type == "pass_through"),
                 heating_fraction=_gas_split.heating_fraction_for(aq_kwh) if _gas_split else None,
+                aq_on=_gas_aq_on,
+                heating_fraction_on=_gas_split.heating_fraction_for if _gas_split else None,
                 # Known only where the default tariff was priced by method; elsewhere the
                 # credit row, which in 2022-23 undercharges a prepayment leg's UIG.
                 prepayment=(_svt_priced_method == "prepayment"),

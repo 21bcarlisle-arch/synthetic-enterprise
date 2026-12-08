@@ -24,10 +24,10 @@ capital_cost_gbp and net_margin_gbp per record.
 This module is called by run_phase2b.py for each gas customer term.
 """
 
-from collections import defaultdict
-from datetime import date, timedelta
-
 from calendar import monthrange
+from collections import defaultdict
+from collections.abc import Callable
+from datetime import date, timedelta
 
 from sim.risk_engine import compute_net_margin
 from sim.weather_hdd import REFERENCE_MONTHLY_HDD, get_hdd
@@ -123,6 +123,8 @@ def run_gas_term(
     weather_factor: float = 1.0,
     heating_fraction: float | None = None,
     prepayment: bool = False,
+    aq_on: Callable[[str], float] | None = None,
+    heating_fraction_on: Callable[[float], float] | None = None,
 ) -> list[dict]:
     """Settle one gas contract term, returning one record per gas day.
 
@@ -146,9 +148,16 @@ def run_gas_term(
     prepayment : the leg is known to be on prepayment, so its Unidentified Gas uplift is the
         cap's PPM row (`simulation.policy_costs.get_gas_uig_uplift`). False where the caller
         does not know, which takes the credit row.
+    aq_on : the household's AQ on each gas day (YYYY-MM-DD), where the world can say. A heat
+        pump or insulation fitted mid-term moves the meter on the day it is fitted, not at the
+        next term (PROS-2017-0396g: installed 2018-04-07, reached its meter 2019-01-01 when
+        this was read once per term). None settles every day on `aq_kwh`.
+    heating_fraction_on : the heating share for a given AQ, re-read from each day's AQ when
+        `aq_on` is given, so a home left with cooking load settles it flat. None keeps
+        `heating_fraction` for every day.
     """
     spot_index = {r["settlementDate"]: r["systemSellPrice"] for r in gas_price_records}
-    base_daily_kwh = _daily_consumption_kwh(aq_kwh)
+    term_aq_kwh = aq_kwh
 
     records = []
     current = date.fromisoformat(term_start)
@@ -158,6 +167,10 @@ def run_gas_term(
         d = current.isoformat()
         spot_price = spot_index.get(d)
         if spot_price is not None:
+            aq_kwh = term_aq_kwh if aq_on is None else aq_on(d)
+            base_daily_kwh = _daily_consumption_kwh(aq_kwh)
+            day_fraction = (heating_fraction if heating_fraction_on is None
+                            else heating_fraction_on(aq_kwh))
             # Phase W: resi/SME gas uses daily HDD-weighted shape.
             # 70% space heating (scales with today's HDD vs annual reference), 30% DHW/cooking flat.
             # Mirrors Phase I for ASHP electricity. I&C keeps static monthly profile (Phase 60).
@@ -167,7 +180,7 @@ def run_gas_term(
             else:
                 hdd_today = get_hdd(str(current), customer_id)
                 daily_kwh = resi_daily_gas_kwh(
-                    aq_kwh, hdd_today, heating_fraction=heating_fraction
+                    aq_kwh, hdd_today, heating_fraction=day_fraction
                 )
                 seasonal = daily_kwh / base_daily_kwh if base_daily_kwh > 0 else 1.0
             daily_mwh = daily_kwh / 1000.0

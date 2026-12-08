@@ -495,3 +495,18 @@ The advisor read the same tags independently (`docs/staging/advisor/DIRECTOR_EVI
 The EoH detail in item 1 (SPFH2 2.94, IQRs, refrigerant splits) stays still open. Named gaps 4, 10 and 11 in (e) are now closed or narrowed by the rows above.
 
 **Counts: confirmed 10 · partly confirmed 1 · corrected 3 · still open 1 · still unpublished 1.**
+
+## When a measure reaches the meter (2026-12-07)
+
+**What the rules and evidence say.** The change shows on the meters on the day the work finishes. A tariff term has nothing to do with it.
+- The heat-pump signature above says gas reads drop "to zero, or to cooking load only, from the switch date", and electricity rises from the same day.
+- NEED measures a saving by fitting gas before and after the measure's **install date**. That method assumes the step falls on the install, not on a later billing or contract date.
+- An air-source install takes about 1–3 days on site (row 12 above). Once the boiler is decommissioned it burns nothing, so a dual-fuel home's two meters move together, within days.
+
+**What the world did, until this date.** Electricity already moved on the day (`simulation/run_phase2b.py`, the half-hourly shape function reads `dynamic_assets` and `epc_multiplier` by date). Gas did not. The gas term loop read `gas_eac_multiplier_for_date` once, at **term start**, so a heat pump (0.12 residual) or an insulation or boiler change made mid-term reached the gas meter only at the next term. PROS-2017-0396g's heat pump was installed on 2018-04-07 and its gas meter dropped on 2019-01-01, 269 days late. For those 269 days its two meters disagreed about whether it had a heat pump.
+
+**The design choice.** Gas now reads the multiplier on each gas day, as electricity does: the day's AQ is the drawn level × the multiplier on that day. Where the home has a fitted seasonal split that carries a base load in kWh, the heating share is re-read from that day's AQ, so the cooking load left after the install settles flat. Where it has no such split, the population heating share (about 0.85) still applies to the 0.12 residual, so a cooking-only home's gas still follows degree-days (for a 12 MWh home: 215 kWh in December against 30 in July). Every term after an install already settled this way, so this change does not cause it. It is open, and it is not fixed here.
+
+**GAP.** A hybrid (heat pump plus a kept boiler) would not drop to cooking-only load. The world models only full decommissioning at the 0.12 residual. Hybrids are not BUS-eligible (above), but none of the sources read here gives the share of installs that keep the boiler as a backup.
+
+**What a supplier can see.** None of this. No supply or settlement flow tells the supplier that a heat pump or insulation was fitted, so the supplier learns of the step from its next actual reads (`a_gas_meter_points_aq_is_made_from_its_own_reads.md` s1).
