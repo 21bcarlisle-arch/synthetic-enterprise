@@ -1492,3 +1492,35 @@ not create value the company did not earn. That is the safe direction (F11). The
 write-off barely moves the charge: closed debt over 90 days is already provisioned at 87.8%
 (`bad_debt_provisioning.md`). **What changes this:** the GAP closing with a published or
 practitioner order. Then `dca_placement_date` would key to the final bill, not to the write-off.
+
+## A leaver's debt leaves the on-supply ladder (2026-12-08, EH-M5)
+
+*Raised by the 2026-12-08 HARDEN Expert Hour on EP4 (EH-M5): a closed account still climbed to the
+final notice and the prepayment-or-agency rung after its last day supplied. Since 2026-11-23 the
+Consent gate has refused the meter itself (`account_still_supplied`). The rungs were still issued.*
+
+### What is established
+- **A meter is fitted, and a supply cut, at a supplied premise.** SLC 27.6(a)(iii) and 28.22
+  presuppose one. This is logic, already registered as `NO_PREMISE_STEP_AFTER_SUPPLY_ENDED`
+  (`company/compliance/domain_invariants.py`).
+- **A leaver's debt goes to final-account recovery.** A final bill, then collection, then
+  placement with an agency and write-off, in an order no source settles (GAP EH-M4 above;
+  Centrica AR 2025 note 17; British Gas: "if you don't pay your final bill, we may pass your debt to
+  an external debt collection agency").
+- **The ability-to-pay duties do not end with supply.** Ofgem's 2022 expectations bind third-party
+  agencies to "the same regulatory obligations". Nothing published releases a former customer's debt
+  from SLC 27.8's offer of an arrangement.
+- **NOT ESTABLISHED:** what letters a GB supplier sends a leaver between the final bill and
+  placement, and on what days. No supplier publishes a final-account letter cadence.
+
+### Design choice (`collections_journey.HELD_SUPPLY_ENDED`)
+From the day after the last day supplied (the company's own record, `note_supply_ended`), the two
+escalation rungs (`final_notice`, `prepayment_or_debt_agency`) are withheld on the ground
+`supply_ended`, by the same hold the small-balance and PSR grounds use. Each withheld rung is
+recorded in `escalations_held`. Reminders and the SLC 27.8 offer still run, because they are letters
+and the duty to offer stands. The debt then leaves by the closed-account write-off and placement
+(EH-M4). A rung issued on or before the last day supplied stands, because it was a supplied step.
+**Direction of the error:** a real supplier probably sends a leaver a final demand before placing
+the debt. This desk sends none, so the journey reads quieter than practice. It does not threaten
+action at a premise the company has left. Control:
+`tests/company/billing/test_a_closed_account_leaves_the_on_supply_ladder.py`.

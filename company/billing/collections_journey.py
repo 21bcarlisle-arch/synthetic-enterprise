@@ -167,6 +167,13 @@ SMALL_BALANCE_LEVEL_GAP = (
 #: The grounds an escalation is withheld on, recorded in `CollectionsJourneyDesk.escalations_held`.
 HELD_SMALL_BALANCE = "small_balance"
 HELD_PSR = "priority_services_register"
+#: A closed account (the company's own record, `note_supply_ended`) leaves the on-supply ladder the
+#: day after its last day supplied: the final notice and the prepayment-or-agency rung are steps
+#: towards action at a premise it no longer supplies (EH-M5). Its debt goes the leaver's way --
+#: letters and the SLC 27.8 offer still run, then the closed-account write-off and placement
+#: (`_write_off_if_closed`, `dca_placement_date`, EH-M4). `company_debt_management.md`, "A leaver's
+#: debt leaves the on-supply ladder".
+HELD_SUPPLY_ENDED = "supply_ended"
 #: The ladder step on which SLC 27.8 has the company offer an affordable arrangement.
 PLAN_OFFER_STEP = "repayment_plan_offer"
 #: The residential rung on which the company asks for a prepayment meter by Consent (W2_42), the offer
@@ -946,6 +953,9 @@ class CollectionsJourneyDesk:
     def _escalation_grounds(self, account_id: str, on: dt.date, view: dict) -> List[str]:
         """Why this account may not escalate on `on`, or [] where nothing holds it."""
         grounds = []
+        ended = self._supply_ended.get(account_id)
+        if ended is not None and on > ended:
+            grounds.append(HELD_SUPPLY_ENDED)
         level = self.small_balance_level_gbp
         if level is not None and (view.get("undisputed_overdue_gbp") or 0.0) < level:
             grounds.append(HELD_SMALL_BALANCE)
