@@ -894,3 +894,10 @@ items:
     fate: fold
     owner: "the open fix a-handoff-named-in-a-finding-or-next-line-is-not-checked-against-the-queue (background/seat_continuation.py)"
     reason: "Triaged 2026-12-07 by the delivery seat. Same shape as that open row: a finished long job with no reader because the queue's view of its hand-off is wrong. Both instances were recovered (c29c1e006, ca76ecc46). One owner, one listing. Reopen separately if live() hides a held row whose artefact exists again."
+  # 2026-12-08 09:2xZ orientation: the queued-waiter deadlock row given its one fate ahead of its 9 Dec line.
+  - id: a-queued-job-waits-forever-on-a-dead-writers-artefact
+    problem: "A queued long job waits on another job's SUCCESS artefact, so it deadlocks when that job dies."
+    match: ["A queued long job waits on another job's SUCCESS artefact"]
+    first_seen: "2026-12-02"
+    fate: accept
+    reason: "Triaged 2026-12-08 by the delivery seat. In six days of orientations it never deadlocked. The risk is a waiter that nobody sees, and the brief now prints a dead writer's edge as DIED, or as WAITING when its unit or -queued twin is active (6394032dc), so a dead writer surfaces at the next orientation and costs hours, not work. A death-aware wait would mean a change to launch_long_job's queue for a case that has not happened. Reopen as a fix if a queued waiter sits behind a DIED writer through one whole stretch."

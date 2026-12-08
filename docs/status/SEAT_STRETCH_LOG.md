@@ -8,6 +8,47 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-08 — orientation: Seven commits, six substantive, split supplier 1, world 2, both 1, other 3
+
+<!-- head: 5343e64cdaa2 -->
+
+*Written by the orientation seat from its own record (2026-12-08T09:24:11.551308+00:00; 7 commits, 6 substantive, since 2026-12-08T06:21:39.785216+00:00).*
+
+Commit split (product code by path): 1 supplier, 2 world, 1 both, 3 other.
+
+## What the stretch meant
+
+Seven commits, six substantive, split supplier 1, world 2, both 1, other 3. Against the thesis the stretch moved one thing that matters: it removed an ACCESS advantage. EP5 step 2 (0b679c3db) makes the close book each month's electricity cost at the latest Elexon run published by the close date, with each revision landing on its own publication day. Before it, the company held the final settled cost fourteen months early. But only the close changed. The per-customer arm (per_cid_pnl and CLV) still reads the RF cost, so the number the thesis test grades still carries the access it should not have. That is step 3, its signal file exists, and it is focus 1. The thesis test itself still has no reading. P1's pair has run its first configuration (cut_off) for six hours and has reached June 2025 of the decade, with three serial configurations still to go. So the per-customer-versus-flat grade is most of a day away, and I cannot yet say which way it falls. All four previous focus items were drawn. EP4's small-balance level and PSR hold landed (ebb785864), but the PSR hold is built and no run hands it the register, so it holds nobody yet. That is focus 2. The renewal own-book probe was graded (b45dd5adb). It was refuted on its letter, because the multiplier moves 2024-25 believed P(leave) by -0.09 to -0.105, but held on its direction, because the move is away from the world. Its stated reason was wrong. The item is parked on the fixed-account series GAP. So the backwards renewal belief has no build route until a series is published, and it stays open. The cheap-gate fix was drawn and is in its landing now (surgical_land pid 2206727). Its class recurred three more times this stretch (1796712243 room, 1796718410 chain, 1796719022 severity header), which is why it stays in focus until it is on origin. The two world commits (the boiler saving reaching the gas meter, then by install year) came off the continuation queue against my not_now, and the work is sourced and sound. But the publish is now 138.9h stale, after 28 straight publisher refusals, and it still waits on the HEAD book, which waits on P1. The queued-waiter deadlock row now has its one fate (accept) in wrong_triage.yaml after six days with no deadlock, so it is no longer listed.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 03:22 8 Dec -- unchanged in default code. The 2024-25 fix-ender build was not drawn, correctly: its prior cannot be sourced from CIM (94e2027d3). 06:21 8 Dec -- unchanged in default code; the own-book probe is focus 3. P1's pair is running. 09:24 8 Dec -- unchanged in default code. The own-book probe was graded (b45dd5adb): it moves 2024-25 P(leave) by -0.09 to -0.105, away from the world, so no build. The fix-ender half is parked on the fixed-account series GAP. P1 is still running and grades the 2019-23 half.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 03:22 8 Dec -- unchanged. 06:21 8 Dec -- unchanged. 09:24 8 Dec -- unchanged.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 03:22 8 Dec -- unchanged; latent. 06:21 8 Dec -- unchanged; latent. 09:24 8 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 03:22 8 Dec -- unchanged in value; the pair had not started. 06:21 8 Dec -- unchanged in value. P1's pair was admitted at 03:31:28Z, and cut_off is running. 09:24 8 Dec -- unchanged in value. cut_off has reached June 2025 after six hours, with three configurations still to go, so the grade is most of a day away. EP5 step 3 (focus 1) removes the RF access the value arm still reads.
+- NOT corrected: THE COMPANY'S OR THE WORLD'S, NEW. The book at a2e997fff2 breaches four billing domain invariants with no exception covering them. [Earlier tails are in decisions.jsonl.] 03:22 8 Dec -- the same-period switch traded ESTIMATED_RUN for 482 rows on INV_ESTIMATE_FOLLOWS_THE_LATEST_ACTUAL_READS, so it stays off. 06:21 8 Dec -- the E7 zero-use fix landed (35f24e201), and ESTIMATED_RUN was re-based 6 -> 9 against UNC TPD G 2.3.7(b)(ii) (9e6de1239). The HEAD book carrying both is queued behind P1. 09:24 8 Dec -- unchanged. The HEAD book is still queued and no book has read out. The publish is 138.9h stale, after 28 consecutive refusals.
+- NOT corrected: THE MACHINE'S, NEW. The shared tree carries another lane's uncommitted edit to tests/tools/test_site1_proof_crawlability.py, and it reds tests/architecture/test_a_control_reads_python_as_code.py::test_the_floor_holds_and_no_row_is_stale. [Earlier tails are in decisions.jsonl.] 03:22 8 Dec -- unchanged (13+/11-). 06:21 8 Dec -- unchanged (13+/11-). 09:24 8 Dec -- unchanged; no landing died on it this stretch.
+- NOT corrected: THE MACHINE'S, NEW. Executor landings die on cheap gates that the pre-run list in CLAUDE.md exists to catch: 1796682095 and 1796684055 on a staging header, and 1796684414 on PB5 left in the drawn half of the map. 03:22 8 Dec -- RECURRED three times (1796689987, 1796691979, 1796695377). 06:21 8 Dec -- no recurrence; the fix was not drawn. 09:24 8 Dec -- RECURRED three times: 1796712243 (a document filed in the work queue instead of a room), 1796718410 (a work item with no chain to the map) and 1796719022 (a staging severity header). 1796714393 was a correct stale-copy refusal and does not count. The fix WAS drawn and is in its landing (pid 2206727). Focus 3.
+- NOT corrected: THE MACHINE'S, NEW. The brief prints the HEAD book's artefact (/var/tmp/se-headbook-9e6de12398/book_done.txt) as an UNWATCHED EDGE with 'no launched job names it', for three continuations, while longjob-e7-gas-head-book-9e6de12398-queued is active and names exactly that file with --artefact. 6394032dc taught the reporter a DIED row's -queued twin; a job that has never been admitted has no register row at all, so its queue unit is still invisible. 06:21 8 Dec -- uncorrected; harmless while the reader knows, but an unwatched edge invites a relaunch. 09:24 8 Dec -- unchanged. The queue unit is live (launch_long_job pid 1242146, --artefact that file), and the brief still prints it unwatched. Left by choice in not_now.
+- corrected: THE SEAT'S, LAST STRETCH. The renewal own-book prediction I carried as focus 3 gave as its reason that the ending-term ratio sits near 1. It does not: at the struck offer it reads 0.61-0.68, because closed years overstate leaving near cost. 09:24 8 Dec -- corrected in the record beside the claim (b45dd5adb grades it refuted on its letter and held on its direction).
+
+## Chosen against
+
+- Pausing P1's book pair so the queued HEAD book (9e6de12398, 12,500 MB) can run and clear the publish, now 138.9h stale after 28 publisher refusals.
+- EP4 L3 on the plan-toggle low/high book pair.
+- Building the fix-ender 2024-25 renewal belief now that the own-book probe moved it by more than 0.08.
+- More world fidelity (N17's year-on-year term, the deemed/flex standing charge, further boiler work).
+- Teaching the dead-edge reporter to see a never-admitted job's -queued unit (the UNWATCHED EDGE row).
+- Reaping the twelve worktrees with unlanded commits, including the new unlocked /var/tmp/p1etm-wt salvage (08:20Z).
+
+## Focus for the next stretch
+
+- `EP5_step3_per_customer_true_ups`
+- `ep4-the-psr-register-reaches-the-collections-ladder`
+- `executor-landings-pre-run-the-cheap-gates`
+
+---
+
 ## 2026-12-08 — orientation: This stretch had 18 commits, 7 substantive, split supplier 4, world 0, other 14 -- the best supplier balance in several stretches
 
 <!-- head: 3c8c8bf96d02 -->

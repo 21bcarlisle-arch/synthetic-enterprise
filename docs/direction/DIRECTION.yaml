@@ -1,224 +1,134 @@
 version: 1
-oriented_at: '2026-12-08T06:21:39.785216+00:00'
-thesis_read: 'This stretch had 18 commits, 7 substantive, split supplier 4, world 0, other 14 -- the best supplier
-  balance in several stretches. Against the thesis, the project MOVED, but by unblocking rather than by result.
-  The thesis test is finally running: P1''s book pair (per-customer arm against the flat-rules twin on book 61118)
-  was admitted at 03:31:28Z, once 21d7f7c50 made the long-job queue serve in order, and its first of four serial
-  configurations has run for 2h50m. That corrects the queue-order row. There is still no book-scale reading that
-  per-customer beats flat, now five days on, and I cannot yet say which way it will fall. The supplier work was
-  real. EP5 step 1 (5fd42e15c) stamps each month''s cost with the Elexon run it stood on, so 14 months now read
-  provisional (GBP 158,544 of 1,110,085). But the close still BOOKS the true RF cost under that label, which is
-  a supplier knowing something early -- an access advantage, not an inference -- and step 2 is focus 2. EP4''s blind
-  collections pass failed at L3 (fb6f55825): across 557 journeys no account reaches a plan, a meter or an agency.
-  That became the director''s one open row, and it left two undeclared MAJORs, a GBP 1.20 balance climbing the whole
-  ladder and no PSR hold, which need no ruling and are focus 1. EP3 was re-graded and parked. Billing: the E7 zero-use
-  fix landed (35f24e201) and ESTIMATED_RUN was re-based 6 -> 9 with every run''s cause read against the UNC (9e6de1239).
-  The HEAD book carrying both is queued, but at a 12,500 MB peak it cannot fit beside P1''s 6.9 GB child, so the
-  publish (135.8h stale) waits for the thesis test. I chose that order and record it in not_now. The previous focus
-  reached the draw for items 1 and 2, both retired. Items 3 (the own-book probe) and 4 (cheap gates) were never
-  drawn. The steer drifted on them. The probe is carried as focus 3. The cheap-gate class did not recur this stretch:
-  the one DIED landing lost a merge race, and its successor landed. A new machine row: the brief calls the queued
-  HEAD book''s artefact an UNWATCHED EDGE while its queue unit names that file.'
+oriented_at: "2026-12-08T09:24:11.551308+00:00"
+thesis_read: >-
+  Seven commits, six substantive, split supplier 1, world 2, both 1, other 3. Against the thesis the
+  stretch moved one thing that matters: it removed an ACCESS advantage. EP5 step 2 (0b679c3db) makes
+  the close book each month's electricity cost at the latest Elexon run published by the close date,
+  with each revision landing on its own publication day. Before it, the company held the final settled
+  cost fourteen months early. But only the close changed. The per-customer arm (per_cid_pnl and CLV) still
+  reads the RF cost, so the number the thesis test grades still carries the access it should not have.
+  That is step 3, its signal file exists, and it is focus 1. The thesis test itself still has no reading. P1's
+  pair has run its first configuration (cut_off) for six hours and has reached June 2025 of the decade, with
+  three serial configurations still to go. So the per-customer-versus-flat grade is most of a day away, and I
+  cannot yet say which way it falls. All four previous focus items were drawn. EP4's small-balance level and PSR hold
+  landed (ebb785864), but the PSR hold is built and no run hands it the register, so it holds nobody yet.
+  That is focus 2. The renewal own-book probe was graded (b45dd5adb). It was refuted on its letter, because
+  the multiplier moves 2024-25 believed P(leave) by -0.09 to -0.105, but held on its direction, because the
+  move is away from the world. Its stated reason was wrong. The item is parked on the fixed-account series GAP.
+  So the backwards renewal belief has no build route until a series is published, and it stays open. The
+  cheap-gate fix was drawn and is in its landing now (surgical_land pid 2206727). Its class recurred three
+  more times this stretch (1796712243 room, 1796718410 chain, 1796719022 severity header), which is why it
+  stays in focus until it is on origin. The two world commits (the boiler saving reaching the gas meter, then
+  by install year) came off the continuation queue against my not_now, and the work is sourced and sound. But
+  the publish is now 138.9h stale, after 28 straight publisher refusals, and it still waits on the HEAD book,
+  which waits on P1. The queued-waiter deadlock row now has its one fate (accept) in wrong_triage.yaml after
+  six days with no deadlock, so it is no longer listed.
 stretch_reviewed:
-  since: '2026-12-08T03:22:13.784888+00:00'
-  commits: 18
-  substantive: 7
+  since: "2026-12-08T06:21:39.785216+00:00"
+  commits: 7
+  substantive: 6
 focus:
-- id: ep4-small-balance-level-and-psr-hold
+- id: EP5_step3_per_customer_true_ups
+  lane: E_finance_treasury
+  side: supplier
+  what: 'EP5 step 3, per docs/staging/SEAT_FINDING_EP5_THE_CLOSE_BOOKS_THE_PUBLISHED_SETTLEMENT_RUN_AND_THE_PER_CUSTOMER_ARM_STILL_READS_RF_2026-12-08.md
+    and the continuation of the same id (its signal /var/tmp/se-landed-EP5_settlement_true_ups.sha exists).
+    Make the per-customer surfaces (per_cid_pnl, the CLV inputs, and anything else the value arm reads
+    for cost) take each month''s electricity cost from the run the close booked as of that date, through
+    the SettlementRunFeed that 0b679c3db added. They must not take the world''s RF figure. First print
+    a table, for one account across 2022, of per-customer cost at RF against cost at the booked run. Controls:
+    a per-customer read for an unpublished run fails, and a month''s per-customer cost changes on the
+    publication day of a later run. Write /var/tmp/se-landed-EP5_step3_per_customer_true_ups.sha on landing.'
+  why: The thesis says the advantage must come from inference and never from access. The value arm is
+    what the thesis test grades, and it still reads settled cost months before any real supplier could.
+    Done means both controls are on origin, the signal file is written so EP5_step3_grade_the_booked_run_predictions
+    can draw, and EP5's level is re-graded on the map.
+  written_at: 1796722084.333
+- id: ep4-the-psr-register-reaches-the-collections-ladder
   lane: C_customer_ops
   side: supplier
-  what: 'Close EP4''s two undeclared MAJORs from fb6f55825, which need no director ruling (docs/design/simplifications/EP4_collections_journey.yaml
-    EH-M1 and EH-M2; findings SEAT_FINDING_A_FEW_POUNDS_OVERDUE_CLIMBS_THE_WHOLE_DUNNING_LADDER_NO_SMALL_BALANCE_LEVEL_2026-12-08.md).
-    K8 first: write the collections knowledge page section on (a) what Ofgem''s licence conditions (SLC
-    27 ability to pay, SLC 26/PSR, the 2023-24 debt-and-arrears decisions) and published supplier practice
-    say about pursuing small balances and about holding the ladder for PSR or vulnerable households, and
-    (b) any published small-balance threshold -- if none is published, say GAP and carry None. Then build:
-    a small-balance level in company/billing/collections_journey.py that stops the final-notice and prepayment-or-agency
-    rungs below a threshold that is either sourced or None-with-reason (default-off if None), and a PSR/vulnerability
-    hold read from what the company holds (its own PSR register), never from the world''s truth. Controls:
-    OCC-86ff01fa0246''s GBP 1.20 does not reach the agency rung when the level is on; a PSR account is
-    held; and one control that the ladder CAN still reach every rung for a large non-PSR balance.'
-  why: A collections head failed the journey blind, and these two defects would fail it again whatever
-    the director rules on take-up; they are supplier billing work with no book and no box memory, which
-    matters while P1 holds the room. Done means the K8 section is published, both MAJORs are closed or
-    carry a declared None with its reason in EP4's simplifications file, and the controls are on origin.
-  written_at: 1796711153.65
-- id: EP5_settlement_true_ups
-  side: supplier
-  what: 'EP5 step 2, as cb602db28 names it: make the close book the INITIAL-run electricity cost and land
-    each R1/R2/R3/RF revision in the period its run is published, instead of booking the world''s true
-    RF cost under a provisional label. K8 first (W7 world first): amend docs/market_research/elexon_settlement_run_timetable_verified.md
-    with whether the initial run''s NHH volume is the data aggregator''s EAC and how far that is from
-    the supplier''s billed estimate -- sourced, or a stated simplification with a GAP. Then wire simulation/settlement_run_series.build_settlement_revision_log
-    into the run, and replace the get_settlement_data stub in company/interfaces/sim_interface.py with
-    a read that returns only the runs published by the as-of date (update the two tests that pin _stub).
-    Print the monthly initial-vs-RF table on the 856758c1e9 book before writing the test.'
-  why: Today the supplier's close knows the final settled cost months before any real supplier could --
-    that is advantage by ACCESS, which the thesis forbids, and it flatters every margin the per-customer
-    arm is graded on. Done means the close's booked cost for a month changes when, and only when, a run
-    is published by the as-of date, under a seam control that a read of an unpublished run fails; EP5's
-    level is then re-graded.
-  written_at: 1796711153.65
-- id: renewal-belief-2024-25-own-book-probe
-  lane: B_commercial
-  side: supplier
-  what: 'CARRIED, never drawn last stretch. Run the own-book route that 94e2027d3 pre-registered: the
-    prediction is that ending_term_multiplier (which churn_desk reads and the pricing belief does not)
-    will NOT move 2024-25 believed P(leave) at the value offer by 0.08 or more. Use tools/decision_probe.py
-    as a one-variable probe, no book -- and check background.resource_headroom first, because P1''s child
-    holds 6.9 GB until its pair is done. Grade the prediction in docs/staging/SEAT_FINDING_THE_RENEWAL_BELIEF_SCALES_A_FIX_ENDER_BY_ALL_HOUSEHOLD_SWITCHING_2026-12-07.md.
-    Refuted: file the default-off build as the item''s next step. Held: park the item with blocked_on
-    naming the fixed-account series GAP in the K8 page''s section 4c. Change nothing in company/ by default.
-    The landing is the graded finding, so this is not ''nothing to land''.'
-  why: The renewal belief still ranks leavers backwards by default, the longest-open company error, and
-    P1 grades only its 2019-23 half; this probe decides whether the 2024-25 half can be carried by the
-    own book or must wait on published data. Done means the prediction is graded on the finding and the
-    item carries either a build step or a park with its GAP named.
-  written_at: 1796711153.65
+  what: 'Take the next step in docs/staging/SEAT_FINDING_THE_PSR_HOLD_ON_THE_COLLECTIONS_LADDER_IS_BUILT_AND_NO_RUN_HANDS_IT_THE_REGISTER_2026-12-08.md.
+    Give the collections consumer in company/billing/collections_journey.py a psr_register argument. Have
+    the run pass psr_record=register.get_record from the one company-owned register it already builds
+    from framed registration wires. Never read it from the world''s truth. Controls: in a run, a registered
+    household is held below the final notice and agency rung, and in the same run an unregistered large
+    balance still reaches every rung. Print the held count by rung on a small probe before you write the
+    test.'
+  why: ebb785864 built the hold, but no run hands it the register, so the collections desk still escalates
+    PSR households in every book. A collections head would fail that blind, whatever the director rules
+    on take-up. It is supplier billing work, needs no book room, and so can be done while P1 holds the
+    box. Done means the wiring and both controls are on origin, the finding is closed with work_items
+    --done, and the EH-M2 line in EP4's simplifications file reads BUILT AND WIRED.
+  written_at: 1796722084.333
 - id: executor-landings-pre-run-the-cheap-gates
   lane: H_harness
   side: other
-  what: 'CARRIED, never drawn. Six seat-executor landings died on cheap gates in about five hours on 7-8
-    Dec (1796682095, 1796684055, 1796691979 headers; 1796684414 PB5 in the drawn half; 1796689987 work
-    item with no map chain; 1796695377 ruff on a changed file). In background/bounded_landing.py (where
-    the executor arms surgical_land), run the CLAUDE.md pre-run list against the change set before arming
-    -- finding_classes --check, finding_severity, write_time_gate --explain on new modules, ruff on changed
-    files, the work-item chain check -- and refuse to arm with the failing gate named. Controls: a staged
-    ruff violation is refused before arming; a clean change set IS armed.'
-  why: None recurred this stretch, but the executor landed fewer things; each death holds a gate slot
-    and costs a full cycle. Done means both controls are on origin and the executor cannot arm a change
-    set that fails a cheap gate.
-  written_at: 1796711153.65
+  what: 'IN FLIGHT: surgical_land pid 2206727 carries "A landing''s cheap gates are asked before its unit
+    is armed". Do not rebuild it. If it lands, bind it with work_items --landed and confirm on origin
+    that two controls fire: a change set with an unparseable staging severity header, or a work item with
+    no chain to the map, is refused before the unit is armed, with the gate named; and a clean change
+    set IS armed. If it dies, read its log, fix the named cause, and re-land the same change. Do not start
+    over.'
+  why: The class recurred three times this stretch (room, chain, severity header). Each death holds the
+    landing-gate lock for a full cycle while supplier work waits behind it. Done means the change is on
+    origin with both controls, and the next orientation counts no DIED landing on a cheap gate.
+  written_at: 1796722084.333
 not_now:
-- what: Holding or pausing P1's book pair so the queued HEAD book (9e6de12398, 12,500 MB) can run and unwedge the
-    publish, 135.8h stale.
-  why: Billing is first in his order, but the HEAD book only tells us whether a refusal remains -- the rows are
-    already caused and re-based -- while P1 is the only book-scale test of the thesis, and it lost its room once
-    already. The queue now serves in order, so the HEAD book is next; the three grading continuations are already
-    held on its artefact.
-- what: EP4 L3 on the plan-toggle low/high book pair.
-  why: That is the director's open row; it waits for his word and needs ~2 books of room. The MAJORs (focus 1) carry
-    on without it.
-- what: Re-enabling the same-period estimate switch to clear ESTIMATED_RUN.
-  why: 'b48dac1b1: 7 -> 3 on one row for 482 on INV_ESTIMATE_FOLLOWS_THE_LATEST_ACTUAL_READS. Worse billing.'
-- what: Making the publisher name its refusal cause (its citation reads not_established over 22 attempts).
-  why: We know the cause from the invariant reads; no book carrying both fixes has run, so a better message changes
-    nothing until it has.
-- what: The boiler-replacement gas step (w2-boiler-replacement-reaches-the-gas-meter), N17 and the deemed/flex standing
-    charge.
-  why: World fidelity with no supplier result blocked on it this stretch; 0396g's rule 3 is held by its unit control
-    and the boiler continuation is already queued for the lane to draw when its signal lands.
-- what: Reaping the eleven worktrees with unlanded commits, and a heartbeat for the mute worker-seat-manager.
-  why: Locked October salvages holding no current result; the daemon's cause is on file and its wait channel reads
-    hrtimer_nanosleep.
+  - what: Pausing P1's book pair so the queued HEAD book (9e6de12398, 12,500 MB) can run and clear the publish, now 138.9h stale after 28 publisher refusals.
+    why: >-
+      Unchanged from last stretch, by choice. The HEAD book only tells us whether a refusal remains, and every
+      row's cause is already read. P1 is the only book-scale test of the thesis. The queue now serves in order,
+      so the HEAD book runs next and its three graders are already held on its artefact. I accept a publish
+      about a day staler in exchange.
+  - what: EP4 L3 on the plan-toggle low/high book pair.
+    why: That is the director's open row, and it needs two books of room. The PSR wiring (focus 2) carries on without it.
+  - what: Building the fix-ender 2024-25 renewal belief now that the own-book probe moved it by more than 0.08.
+    why: >-
+      The move was AWAY from the world's 0.92-0.94, so building it would make the belief worse. It stays parked on
+      the published fixed-account series GAP, as b45dd5adb recorded.
+  - what: More world fidelity (N17's year-on-year term, the deemed/flex standing charge, further boiler work).
+    why: >-
+      No supplier result is blocked on any of them this stretch. The boiler pair took two commits off the continuation
+      queue, against last stretch's not_now. It was sound but cost supplier share. The split is supplier 1 against
+      world 2, and focus stays supplier-first.
+  - what: Teaching the dead-edge reporter to see a never-admitted job's -queued unit (the UNWATCHED EDGE row).
+    why: >-
+      It does no harm while the reader knows, and only the HEAD book is affected, which runs next anyway. A
+      harness item would compete with focus 3 for the same landing slot.
+  - what: Reaping the twelve worktrees with unlanded commits, including the new unlocked /var/tmp/p1etm-wt salvage (08:20Z).
+    why: >-
+      The October ones hold no current result. p1etm-wt is a fork salvage from the P1/EP5 window and might hold
+      unlanded EP5 work, so it should be read before anything is reaped. That is not worth a slot ahead of the
+      supplier items.
 wrong:
-- what: 'THE COMPANY''S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC
-    0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 00:21 8 Dec -- unchanged in default
-    code. P2 graded (8e0ec65f3): not refuted, centring takes about 0.05 off every band''s learned-minus-value gap,
-    but high is still +0.120, and R13 credits nothing. 03:22 8 Dec -- unchanged in default code. The 2024-25 fix-ender
-    build was not drawn, correctly: its prior cannot be sourced from CIM (94e2027d3). The own-book route has a prediction
-    filed, and focus 3 runs it. P1''s book pair is still queued. 06:21 8 Dec -- unchanged in default code. The own-book
-    probe (focus 3 last stretch) was NOT drawn; it is focus 3 again. P1''s pair is now running (cut_off since 03:31Z).'
-  corrected: false
-- what: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median
-    same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 00:21 8 Dec -- unchanged;
-    excepted on the 856758c1e9 book. 03:22 8 Dec -- unchanged. 06:21 8 Dec -- unchanged.
-  corrected: false
-- what: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges
-    one. [Earlier tails are in decisions.jsonl.] 00:21 8 Dec -- unchanged; latent. 03:22 8 Dec -- unchanged; latent.
-    06:21 8 Dec -- unchanged; latent.
-  corrected: false
-- what: 'THE COMPANY''S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules
-    twin. [Earlier tails are in decisions.jsonl.] 00:21 8 Dec -- unchanged in value. P1''s pair was relaunched on
-    a git-locked tree at fefd760fc7 (4111fc047) and waits in longjob-renewal-belief-p1-book-pair-queued, so no grade
-    yet. 03:22 8 Dec -- unchanged in value. The pair has still not started: it was held 13 times behind landings,
-    then lost the room to a book launched after it (new row below). Focus 2. 06:21 8 Dec -- unchanged in value,
-    but no longer stalled: P1''s pair was admitted at 03:31:28Z and its first of four serial configurations (cut_off)
-    is running, so the grade is hours away, not days.'
-  corrected: false
-- what: THE MACHINE'S, NEW. A queued long job waits on another job's SUCCESS artefact, so it deadlocks when that
-    job dies. [Earlier tails are in decisions.jsonl.] 00:21 8 Dec -- no deadlock this stretch. The class is unchanged
-    in code. 03:22 8 Dec -- no deadlock this stretch. The reporter now names a queued writer correctly (6394032dc),
-    but a waiter can still wait forever on a dead writer's artefact. The class is unchanged in code. 06:21 8 Dec
-    -- no deadlock this stretch. The class is unchanged in code.
-  corrected: false
-- what: 'THE MACHINE''S, NEW. The dead-edge reporter and the launch register''s live list do not see a job waiting
-    in a queue unit. [Earlier tails are in decisions.jsonl.] 00:21 8 Dec -- RECURRED, worse: the brief called the
-    queued P1 pair a DEAD EDGE. 03:22 8 Dec -- CORRECTED in code by 6394032dc: a DIED row whose unit or -queued
-    twin is active prints as a WAITING EDGE. This brief prints P1''s edge that way, with ''do not relaunch''.'
-  corrected: true
-- what: THE COMPANY'S OR THE WORLD'S, NEW. The book at a2e997fff2 breaches four billing domain invariants with no
-    exception covering them. [Earlier tails are in decisions.jsonl.] 00:21 8 Dec -- the 856758c1e9 book refuses
-    on ESTIMATED_RUN 7 > 6 and on INV_E7_METER_BILLED_ON_TWO_REGISTERS 1. 03:22 8 Dec -- the same-period switch
-    took ESTIMATED_RUN 7 -> 3 but put 482 rows on INV_ESTIMATE_FOLLOWS_THE_LATEST_ACTUAL_READS (b48dac1b1), so it
-    stays off. The E7 zero-use fix is in its commit gate (pid 1027339). The gas-step book is mid-run. No book carries
-    both, and the publish is 132.8h stale. Focus 1. 06:21 8 Dec -- the E7 zero-use fix landed (35f24e201), and ESTIMATED_RUN
-    was re-based 6 -> 9 with every run's cause read against UNC TPD G 2.3.7(b)(ii) (9e6de1239). The HEAD book carrying
-    both (9e6de12398) is queued at a 12,500 MB peak behind P1's pair, so no book has yet read out. The publish is
-    135.8h stale.
-  corrected: false
-- what: THE MACHINE'S, NEW. The shared tree carries another lane's uncommitted edit to tests/tools/test_site1_proof_crawlability.py,
-    and it reds tests/architecture/test_a_control_reads_python_as_code.py::test_the_floor_holds_and_no_row_is_stale.
-    [Earlier tails are in decisions.jsonl.] 00:21 8 Dec -- unchanged; the edit is still there (13+/11-). 03:22 8
-    Dec -- unchanged (13+/11-). No landing died on it this stretch. 06:21 8 Dec -- unchanged (13+/11-).
-  corrected: false
-- what: 'THE MACHINE''S, NEW. A ripe continuation expires 6h after it ripens, whether or not the machine was up
-    to draw it. [Earlier tails are in decisions.jsonl.] 00:21 8 Dec -- unchanged in code. 03:22 8 Dec -- CORRECTED
-    in code by e7ef098c3: _running_age subtracts the gaps between boots read from journalctl --list-boots, with
-    its control in tests/background/test_seat_continuation.py.'
-  corrected: true
-- what: 'THE MACHINE''S, NEW. Executor landings die on cheap gates that the pre-run list in CLAUDE.md exists to
-    catch: 1796682095 and 1796684055 on a staging header, and 1796684414 on PB5 left in the drawn half of the map.
-    03:22 8 Dec -- RECURRED three times: 1796689987 (a work item with no chain to the map), 1796691979 (a staging
-    severity header) and 1796695377 (a ruff violation on a changed file). That makes six in about five hours. Each
-    successor landed. Focus 4. 06:21 8 Dec -- NO recurrence this stretch: the one DIED landing (1796703110) lost
-    a merge race on the 0396g finding, not a cheap gate, and its successor landed as 655669d93. The fix was not
-    drawn, so the class is unchanged in code. Focus 4.'
-  corrected: false
-- what: 'THE SEAT''S, THIS STRETCH. My last record predicted the 856758c1e9 book would refuse ONLY on ESTIMATED_RUN
-    7 > 6, and it refuses on INV_E7_METER_BILLED_ON_TWO_REGISTERS 1 too. The open E7/PC2 item was on the map, and
-    I did not read it before predicting. 03:22 8 Dec -- corrected in the record: the E7 row was read and its zero-use
-    cause named, and the fix is in its gate. This record writes focus 1''s prediction before the gas-step book reads
-    out, not after.'
-  corrected: true
-- what: 'THE MACHINE''S, NEW. The long-job queue does not serve in order. P1''s book pair, the thesis test, queued
-    at 23:33Z 7 Dec. It was held 13 times by ''landings come before experiments'' and then by memory, and the w2-gas-step
-    book, launched at 01:53Z, took the room. ep1-whole-book-first-year-fix (queued 02:37Z, 10,500 MB) now competes
-    for the same room on a 60-second retry, first to fit wins. Focus 2. 06:21 8 Dec -- CORRECTED in code by 21d7f7c50:
-    an earlier room-waiter counts at its declared peak, so a later job cannot take its room. P1''s pair was admitted
-    at 03:31:28Z, ahead of the EP1 whole-book job, and is running now.'
-  corrected: true
-- what: THE MACHINE'S, NEW. The brief prints the HEAD book's artefact (/var/tmp/se-headbook-9e6de12398/book_done.txt)
-    as an UNWATCHED EDGE with 'no launched job names it', for three continuations, while longjob-e7-gas-head-book-9e6de12398-queued
-    is active and names exactly that file with --artefact. 6394032dc taught the reporter a DIED row's -queued twin;
-    a job that has never been admitted has no register row at all, so its queue unit is still invisible. 06:21 8
-    Dec -- uncorrected; harmless while the reader knows, but an unwatched edge invites a relaunch.
-  corrected: false
+  - what: "THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 03:22 8 Dec -- unchanged in default code. The 2024-25 fix-ender build was not drawn, correctly: its prior cannot be sourced from CIM (94e2027d3). 06:21 8 Dec -- unchanged in default code; the own-book probe is focus 3. P1's pair is running. 09:24 8 Dec -- unchanged in default code. The own-book probe was graded (b45dd5adb): it moves 2024-25 P(leave) by -0.09 to -0.105, away from the world, so no build. The fix-ender half is parked on the fixed-account series GAP. P1 is still running and grades the 2019-23 half."
+    corrected: false
+  - what: "THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 03:22 8 Dec -- unchanged. 06:21 8 Dec -- unchanged. 09:24 8 Dec -- unchanged."
+    corrected: false
+  - what: "THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 03:22 8 Dec -- unchanged; latent. 06:21 8 Dec -- unchanged; latent. 09:24 8 Dec -- unchanged; latent."
+    corrected: false
+  - what: "THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 03:22 8 Dec -- unchanged in value; the pair had not started. 06:21 8 Dec -- unchanged in value. P1's pair was admitted at 03:31:28Z, and cut_off is running. 09:24 8 Dec -- unchanged in value. cut_off has reached June 2025 after six hours, with three configurations still to go, so the grade is most of a day away. EP5 step 3 (focus 1) removes the RF access the value arm still reads."
+    corrected: false
+  - what: "THE COMPANY'S OR THE WORLD'S, NEW. The book at a2e997fff2 breaches four billing domain invariants with no exception covering them. [Earlier tails are in decisions.jsonl.] 03:22 8 Dec -- the same-period switch traded ESTIMATED_RUN for 482 rows on INV_ESTIMATE_FOLLOWS_THE_LATEST_ACTUAL_READS, so it stays off. 06:21 8 Dec -- the E7 zero-use fix landed (35f24e201), and ESTIMATED_RUN was re-based 6 -> 9 against UNC TPD G 2.3.7(b)(ii) (9e6de1239). The HEAD book carrying both is queued behind P1. 09:24 8 Dec -- unchanged. The HEAD book is still queued and no book has read out. The publish is 138.9h stale, after 28 consecutive refusals."
+    corrected: false
+  - what: "THE MACHINE'S, NEW. The shared tree carries another lane's uncommitted edit to tests/tools/test_site1_proof_crawlability.py, and it reds tests/architecture/test_a_control_reads_python_as_code.py::test_the_floor_holds_and_no_row_is_stale. [Earlier tails are in decisions.jsonl.] 03:22 8 Dec -- unchanged (13+/11-). 06:21 8 Dec -- unchanged (13+/11-). 09:24 8 Dec -- unchanged; no landing died on it this stretch."
+    corrected: false
+  - what: "THE MACHINE'S, NEW. Executor landings die on cheap gates that the pre-run list in CLAUDE.md exists to catch: 1796682095 and 1796684055 on a staging header, and 1796684414 on PB5 left in the drawn half of the map. 03:22 8 Dec -- RECURRED three times (1796689987, 1796691979, 1796695377). 06:21 8 Dec -- no recurrence; the fix was not drawn. 09:24 8 Dec -- RECURRED three times: 1796712243 (a document filed in the work queue instead of a room), 1796718410 (a work item with no chain to the map) and 1796719022 (a staging severity header). 1796714393 was a correct stale-copy refusal and does not count. The fix WAS drawn and is in its landing (pid 2206727). Focus 3."
+    corrected: false
+  - what: "THE MACHINE'S, NEW. The brief prints the HEAD book's artefact (/var/tmp/se-headbook-9e6de12398/book_done.txt) as an UNWATCHED EDGE with 'no launched job names it', for three continuations, while longjob-e7-gas-head-book-9e6de12398-queued is active and names exactly that file with --artefact. 6394032dc taught the reporter a DIED row's -queued twin; a job that has never been admitted has no register row at all, so its queue unit is still invisible. 06:21 8 Dec -- uncorrected; harmless while the reader knows, but an unwatched edge invites a relaunch. 09:24 8 Dec -- unchanged. The queue unit is live (launch_long_job pid 1242146, --artefact that file), and the brief still prints it unwatched. Left by choice in not_now."
+    corrected: false
+  - what: "THE SEAT'S, LAST STRETCH. The renewal own-book prediction I carried as focus 3 gave as its reason that the ending-term ratio sits near 1. It does not: at the struck offer it reads 0.61-0.68, because closed years overstate leaving near cost. 09:24 8 Dec -- corrected in the record beside the claim (b45dd5adb grades it refuted on its letter and held on its direction)."
+    corrected: true
 for_the_director:
-- id: outside-the-23-oct-ruling-this-does
-  raised: '2026-12-08'
-  kind: strategy
-  decision_kind: curriculum
-  what: 'Outside the 23 Oct ruling: this does not ask to turn the plan-offer switch on in the shipped world -- it
-    asks whether a level may be earned on sensitivity books, which your 2026-10-11 ruling (household-chosen levers
-    with no published take-up run only as sensitivities across a range, never as findings) governs, and the switch''s
-    world was last looked at after supplier results were seen. EP4 collections journey cannot reach L3 on the shipped
-    world: across 557 live journeys no account on supply reaches a plan, a prepayment meter or an agency, because
-    the world answers every repayment-plan offer None (no published GB take-up or keep rate). The world mechanism
-    is already built, frozen and graded at its low and high ends (take-up 0.32-0.53, break 0.45-0.65; WORLD_FREEZE_HOUSEHOLD_PAYMENT_BEHAVIOUR_2026-10-12).'
-  proposal: 'Grade EP4''s L3 on a pair of books at the plan toggles'' low and high ends: the journey must be recognisable
-    to a collections head at both (plans agreed, kept and broken; the road past day 28 reached), and the published
-    site keeps the shipped world''s None with its reason, labelled as such. The level would claim the desk works
-    across the take-up range, not any rate.'
-  recommendation: 'I recommend the low/high pair: it is your own sensitivity rule applied to a level, it needs no
-    invented rate, and the shipped world stays honest. Trade-off: L3 then rests on books the public site does not
-    show. Holding position: EP4 stays at 2; the undeclared MAJORs (small-balance level, PSR hold, the closed account''s
-    two books, write-off before agency) carry on now, and the pair is queued only after the publish wedge''s HEAD
-    book has run, so it never competes for the box. A ''no'' would leave EP4 at 2 until a curriculum world with
-    a named take-up exists; say which you prefer.'
-  holding: proceed
-  based_on: fb6f558251
-  status: open
-  resolution: ''
-  evidence: fb6f558251 (Expert Hour FAIL, EH-B1); docs/market_research/domestic_repayment_plan_take_up_and_keep_rates.md;
-    docs/direction/decisions.jsonl row c34-s-debt-decision-cannot-be-graded
+  - id: outside-the-23-oct-ruling-this-does
+    raised: "2026-12-08"
+    kind: strategy
+    decision_kind: curriculum
+    what: 'Outside the 23 Oct ruling: this does not ask to turn the plan-offer switch on in the shipped world -- it asks whether a level may be earned on sensitivity books, which your 2026-10-11 ruling (household-chosen levers with no published take-up run only as sensitivities across a range, never as findings) governs, and the switch''s world was last looked at after supplier results were seen. EP4 collections journey cannot reach L3 on the shipped world: across 557 live journeys no account on supply reaches a plan, a prepayment meter or an agency, because the world answers every repayment-plan offer None (no published GB take-up or keep rate). The world mechanism is already built, frozen and graded at its low and high ends (take-up 0.32-0.53, break 0.45-0.65; WORLD_FREEZE_HOUSEHOLD_PAYMENT_BEHAVIOUR_2026-10-12).'
+    proposal: 'Grade EP4''s L3 on a pair of books at the plan toggles'' low and high ends: the journey must be recognisable to a collections head at both (plans agreed, kept and broken; the road past day 28 reached), and the published site keeps the shipped world''s None with its reason, labelled as such. The level would claim the desk works across the take-up range, not any rate.'
+    recommendation: 'I recommend the low/high pair: it is your own sensitivity rule applied to a level, it needs no invented rate, and the shipped world stays honest. Trade-off: L3 then rests on books the public site does not show. Holding position: EP4 stays at 2; the undeclared MAJORs (small-balance level, PSR hold, the closed account''s two books, write-off before agency) carry on now, and the pair is queued only after the publish wedge''s HEAD book has run, so it never competes for the box. A ''no'' would leave EP4 at 2 until a curriculum world with a named take-up exists; say which you prefer.'
+    holding: proceed
+    based_on: fb6f558251
+    status: open
+    resolution: ''
+    evidence: fb6f558251 (Expert Hour FAIL, EH-B1); docs/market_research/domestic_repayment_plan_take_up_and_keep_rates.md; docs/direction/decisions.jsonl row c34-s-debt-decision-cannot-be-graded
