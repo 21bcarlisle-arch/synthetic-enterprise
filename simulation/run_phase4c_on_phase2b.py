@@ -909,8 +909,19 @@ def main(report_end: str | None = None, policy=None, instructed_read_arm: str = 
     #
     # `PRICE_DIFFERENTIAL_PCT` is PASSED, never read across the wall, so no world
     # constant sets the supplier's market position.
+    # EP5 step 3: built here, before the view, so the per-customer arm reads each month's
+    # electricity cost at the run the close books (the true-up spread pro rata to cost), not the
+    # records' true (RF) cost. The close below still posts `all_records` and adds the book-level
+    # true-ups itself; the view copies the records it re-prices, so nothing is booked twice.
+    _, settlement_runs_by_month, _ = build_settlement_revision_log(
+        [r for r in all_records if r.get("commodity", "electricity") != "gas"],
+        meter_read_log,
+        value_field="wholesale_cost_gbp",
+        meter_type="non_HH",
+    )
+    settlement_runs = SettlementRunFeed(settlement_runs_by_month)
     customer_value = build_customer_value_view(
-        all_records, all_customers, PRICE_DIFFERENTIAL_PCT
+        all_records, all_customers, PRICE_DIFFERENTIAL_PCT, settlement_runs=settlement_runs,
     )
     cost_to_serve = customer_value.cost_to_serve
     churn_risk = customer_value.churn_risk
@@ -994,12 +1005,6 @@ def main(report_end: str | None = None, policy=None, instructed_read_arm: str = 
     # aggregator's EAC, a GAP), and R1..RF true it up on Elexon's timetable. The company reads them
     # only through the feed, which answers for runs published by the date asked
     # (`docs/market_research/elexon_settlement_run_timetable_verified.md`).
-    _, settlement_runs_by_month, _ = build_settlement_revision_log(
-        [r for r in all_records if r.get("commodity", "electricity") != "gas"],
-        meter_read_log,
-        value_field="wholesale_cost_gbp",
-        meter_type="non_HH",
-    )
     books = close_the_books(
         all_records,
         bills,
@@ -1021,7 +1026,7 @@ def main(report_end: str | None = None, policy=None, instructed_read_arm: str = 
         back_billing_bars=[b for b in dd_balance_book.bar_actions
                            if b["customer_id"] in level_dd_schedule],
         level_dd_collections=level_dd_schedule,
-        settlement_runs=SettlementRunFeed(settlement_runs_by_month),
+        settlement_runs=settlement_runs,
     )
     ledger_events = books.events
     ledger_pnl = books.pnl
@@ -1041,6 +1046,9 @@ def main(report_end: str | None = None, policy=None, instructed_read_arm: str = 
     return {
         "phase2b": phase2b_result,
         "policy_cost_coverage": policy_cost_coverage,
+        # EP5 step 3: each account's share of the electricity true-ups the close booked, GBP
+        # (positive = cost above the records'). The report's per-customer P&L subtracts it.
+        "settlement_true_up_by_customer": customer_value.settlement_true_up_by_customer,
         "bills": bills,
         "dd_collection_book": _serialize_dd_collection_book(dd_collection_book),
         "annual_dd_review": annual_dd_review,

@@ -65,7 +65,7 @@ this output, that caller needs the bound; this module does not.
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from company.analytics.clv_three_horizon import (
     AccountObservables,
@@ -78,6 +78,7 @@ from company.analytics.clv_three_horizon import (
     discount_rate_at,
     estimate_book,
 )
+from company.regulatory.settlement_reconciliation import records_at_booked_cost
 from saas.churn_model import (
     CONTRACT_LENGTH_DAYS,
     _renewal_periods,
@@ -161,12 +162,16 @@ class CustomerValueView:
     #: `outside_shock` (R1, absent where the account settled no month outside the window), with
     #: `in_use` naming the one `three_horizon_clv` was valued on.
     settled_year_margin_rates: dict
+    #: EP5 step 3: each account's share of the electricity true-ups the close books, GBP, positive
+    #: where the booked run costs more than the records. Empty without a settlement feed.
+    settlement_true_up_by_customer: dict[str, float] = field(default_factory=dict)
 
 
 def build_customer_value_view(
     settlement_records: list[dict],
     customers: list[dict],
     price_differential_pct: float,
+    settlement_runs=None,
 ) -> CustomerValueView:
     """Build the supplier's customer-value view over its own settled records.
 
@@ -178,7 +183,21 @@ def build_customer_value_view(
     supplier's price sits against the market it competes in), which both the
     home-move and enterprise-value models need. It is passed rather than read so
     that no world constant crosses the wall to set it.
+
+    `settlement_runs` (`sim_interface.SettlementRunFeed`, EP5 step 3): with it, every builder here
+    reads each month's electricity cost at the run the close books, spread pro rata to cost
+    (`settlement_reconciliation.records_at_booked_cost`), so the view does not hold the final (RF)
+    cost before Elexon publishes it. Without it, the records' own cost.
     """
+    true_up_by_customer: dict[str, float] = {}
+    if settlement_runs is not None:
+        booked = records_at_booked_cost(settlement_records, settlement_runs)
+        for record, at_booked in zip(settlement_records, booked):
+            if at_booked is not record:
+                cid = record["customer_id"]
+                true_up_by_customer[cid] = true_up_by_customer.get(cid, 0.0) + (
+                    at_booked["wholesale_cost_gbp"] - float(record.get("wholesale_cost_gbp") or 0.0))
+        settlement_records = booked
     cost_to_serve = build_cost_to_serve(settlement_records, customers)
     churn_risk = build_churn_risk(settlement_records, customers)
     home_move_win_rates = build_home_move_win_rates(
@@ -234,6 +253,7 @@ def build_customer_value_view(
             ),
             "window": list(EP1_SHOCK_MONTHS),
         },
+        settlement_true_up_by_customer=true_up_by_customer,
     )
 
 

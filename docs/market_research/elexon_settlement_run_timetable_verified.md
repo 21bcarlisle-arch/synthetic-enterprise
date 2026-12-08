@@ -156,6 +156,32 @@ read this pass). So the world hands the company a
 book-level feed per delivery month, and `sim_interface` returns only the runs published by the
 as-of date. A read of a run not yet published is refused by name.
 
+## How a book-level true-up reaches each account (added 2026-12-08, EP5 step 3)
+
+**What the rules and the record say.** Elexon settles a supplier per BM unit and GSP group, so a
+run's figure, and each true-up between runs, is a book-level amount. Nothing in the BSC splits it
+by customer. How a supplier spreads it over accounts in its own management accounts is its own
+choice. **GAP:** no published source describes how GB suppliers do this. A supplier with each
+meter point's own settled volumes per run (the D0030/D0314 aggregation flows, not read this pass)
+could re-price each MPAN. A supplier without them would spread the amount.
+
+**What the design chooses (stated simplification).** A month's true-up is allocated across accounts
+**pro rata to each account's electricity records' cost in that month**. That is the same as scaling
+every electricity record in the month by (booked run's cost / records' cost). The per-customer arm
+(per-customer P&L, cost to serve, CLV) reads those booked-cost records, and so it holds the run the
+close holds, not RF. Two consequences, both named:
+- **An account's share of a revision is not its own meter's revision.** The world's initial-run
+  error is book-level (the book-month's billed-estimate ratio), so pro rata is faithful to how the
+  world built it. It would not be faithful to a per-MPAN EAC error, which the world does not model.
+- **RF months are untouched.** At RF the booked cost is the records' cost, so the factor is 1.
+  A month whose records cost nothing has nothing to scale. Its runs scale the same true cost, so
+  they are zero too.
+
+In-loop decisions (renewal pricing, the term-margin logs) are taken inside the run against the
+records as they settle. Moving them onto the run published at the decision date is a separate step.
+It needs the feed read at each decision, which `SettlementRunFeed.published(month, as_of)` already
+supports. Not done here.
+
 ## Sources
 
 - Elexon, *Settlement Timetable — Electricity settlement expert group*, Jonathan Priestley,

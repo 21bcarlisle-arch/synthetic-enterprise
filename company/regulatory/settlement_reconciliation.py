@@ -396,3 +396,47 @@ def settlement_true_ups(
             before = run["cost"]
     return out
 
+
+def records_at_booked_cost(
+    settled_records: list[dict], settlement_runs, as_at: date | None = None
+) -> list[dict]:
+    """The records with each month's electricity cost at the run the close books, for the per-customer arm.
+
+    EP5 step 3. `settlement_true_ups` is book-level: Elexon settles per BM unit, not per account.
+    The per-customer P&L, cost to serve and CLV read records, which carry the world's true (RF)
+    cost, so without this they hold the final cost fourteen months early. The true-up is spread
+    pro rata to each record's electricity cost in its month (a stated simplification,
+    `docs/market_research/elexon_settlement_run_timetable_verified.md`, "How a book-level true-up
+    reaches each account"). Each affected record's `wholesale_cost_gbp` rises by its share, and
+    `margin_gbp` and `net_margin_gbp` fall by it.
+
+    Returns a new list. Records in a month with no true-up are the SAME objects, and an affected
+    record is a copy: the close posts the originals and adds the true-ups itself, so changing them
+    would book the revision twice.
+    """
+    cost_by_month, last_text = _electricity_cost_by_month(settled_records)
+    if not last_text:
+        return list(settled_records)
+    true_up: dict[str, float] = {}
+    for t in settlement_true_ups(settled_records, settlement_runs, as_at):
+        true_up[t["month"]] = true_up.get(t["month"], 0.0) + t["amount_gbp"]
+    # A month whose records cost nothing has runs that scale the same zero, so nothing is lost.
+    factor = {m: a / cost_by_month[m] for m, a in true_up.items() if a and cost_by_month[m]}
+    if not factor:
+        return list(settled_records)
+    out = []
+    for record in settled_records:
+        raw = record["settlement_date"]
+        month = (raw.isoformat() if isinstance(raw, date) else str(raw))[:7]
+        share = factor.get(month)
+        if share is None or record.get("commodity", "electricity") == "gas":
+            out.append(record)
+            continue
+        delta = float(record.get("wholesale_cost_gbp") or 0.0) * share
+        booked = dict(record)
+        booked["wholesale_cost_gbp"] = float(record.get("wholesale_cost_gbp") or 0.0) + delta
+        for field in ("margin_gbp", "net_margin_gbp"):
+            if field in record:
+                booked[field] = record[field] - delta
+        out.append(booked)
+    return out

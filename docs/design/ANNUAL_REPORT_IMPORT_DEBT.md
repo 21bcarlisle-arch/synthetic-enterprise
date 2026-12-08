@@ -15,9 +15,13 @@ deliberately later rather than drifting into it."*
 |---|---|
 | Production importers reading a COMPUTATION | **0** (was 1, moved out) |
 | Production importers frozen with a stated reason | **2** (the renderer's own runner; a publisher importing two path constants) |
-| Test files importing the report | **98** |
+| Test files importing the report | **99** |
 | ...of which reach into private `_section_*` functions | **83** |
 | `saas/reporting/annual_report.py` | **11079 lines** |
+
+Importer count re-measured 2026-12-08: **99**. The new one is
+`tests/company/finance/test_the_per_customer_arm_reads_the_booked_run.py` (EP5 step 3), which calls
+only the public `extract_report_data` and `apply_settlement_true_ups`.
 
 Importer count re-measured 2026-12-02 (`--write`'s count, the file restored by hand): **98**. One is
 new, `tests/tools/test_a_run_output_publishes_the_book_its_settled_sample_represents.py`. It reaches

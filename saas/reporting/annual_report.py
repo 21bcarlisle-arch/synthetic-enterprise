@@ -411,6 +411,15 @@ def _without_rows(record: "dict | None") -> "dict | None":
                               "examples": steps.get("rows", [])[:20]}}
 
 
+def apply_settlement_true_ups(per_cid_pnl: dict, per_cid_comm_pnl: dict, true_ups: dict) -> None:
+    """Take each account's share of the electricity true-ups off its gross and net margin (EP5 step 3)."""
+    for cid, true_up in true_ups.items():
+        for row in (per_cid_pnl.get(cid), (per_cid_comm_pnl.get(cid) or {}).get("electricity")):
+            if row is not None:
+                row["gross"] -= true_up
+                row["net"] -= true_up
+
+
 def extract_report_data(run_output: dict) -> dict:
     """Reduce `run_phase4c_on_phase2b.main()`'s output to a small,
     JSON-serialisable dict of everything `generate_annual_report()` needs --
@@ -1007,6 +1016,11 @@ def extract_report_data(run_output: dict) -> dict:
         per_cid_comm_pnl[_cid][_comm]["capital"] += _r.get("capital_cost_gbp", 0.0)
         per_cid_comm_pnl[_cid][_comm]["net"] += _r.get("net_margin_gbp", 0.0)
         per_cid_comm_pnl[_cid][_comm]["revenue"] += _r.get("revenue_gbp", 0.0)
+    # EP5 step 3: the records carry the true (RF) electricity cost; the close books the run Elexon
+    # had published, so each account carries its pro rata share of those true-ups (the run's
+    # `settlement_true_up_by_customer`, `settlement_reconciliation.records_at_booked_cost`).
+    apply_settlement_true_ups(per_cid_pnl, per_cid_comm_pnl,
+                              run_output.get("settlement_true_up_by_customer") or {})
 
     return {
         "starting_treasury_gbp": phase2b["starting_treasury"],

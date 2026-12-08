@@ -33,11 +33,25 @@ direction and size, not an exact figure.
 
 ## What is still open
 
-1. **The per-customer arm still reads RF.** `per_cid_pnl`, CLV and the term-margin logs are built
-   from settled records at true cost, so the margins the per-customer arm is graded on still have
-   the final cost at the close. The close's P&L no longer does. A book-level true-up has no
-   customer split. The simplest correct allocation is pro rata to each account's records' cost
-   in the month, which would be stated as a simplification. Not built here.
+1. **The per-customer arm still reads RF.** *Built in EP5 step 3 (2026-12-08).*
+   `settlement_reconciliation.records_at_booked_cost` spreads each month's true-up pro rata to
+   each record's electricity cost in that month, which is a stated simplification on the
+   knowledge page ("How a book-level true-up reaches each account"). `build_customer_value_view(settlement_runs=)`
+   builds cost to serve, churn, enterprise value and EP1's CLV from those records. The run hands
+   over `settlement_true_up_by_customer`, and `annual_report.apply_settlement_true_ups` takes each
+   account's share off `per_cid_pnl` and `per_cid_comm_pnl` (electricity). The close still posts the
+   unchanged records, and the copies are separate objects, so nothing is booked twice. **Still
+   reading RF:** the in-loop term-margin logs and renewal decisions in `run_phase2b`, which are
+   taken mid-run (item 3).
+
+   **Pre-registration for the per-customer arm, written before any book carries it.** On the first
+   book at or after the step-3 landing: (a) `sum(settlement_true_up_by_customer)` equals
+   `settlement_position.booked_cost_gbp` minus the electricity records' cost, to within £1
+   (rounding). That is an identity, so a miss is a defect, not a refutation. (b) Its sign and size
+   follow the +0.7% close-level prediction above. (c) `cost_to_serve.portfolio.margin_gbp` falls by
+   the same GBP. (d) EP1's book value moves by less than 1%, in the same direction as (b), because
+   only the last 15 months' margins move and the valuation reads per-year rates over the whole tenure.
+   What would refute (d): a move of 1% or more, or a move against (b)'s sign.
 2. **Initial run = the supplier's billed estimate, not the EAC** (GAP, named on the knowledge
    page). **RF = true cost** (group correction is not modelled).
 3. **Mid-run decisions.** The close is a single end-of-run read. A monthly management account in
