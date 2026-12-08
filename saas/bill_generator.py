@@ -74,6 +74,15 @@ def tou_registers(settlement_records, total_consumption_kwh, unit_charge_gbp,
         charge = sum(r.get("tou_%s_unit_charge_gbp" % stem, 0.0) for r in settlement_records)
         bands.append((stem, label, kwh, charge))
     if not any(kwh or charge for _, _, kwh, charge in bands):
+        # A period that used nothing on a two-rate meter (a void stub read at 0) still identifies
+        # each rate (SLC 22A.3): the records carry the meter's band keys at 0, so each is printed at
+        # 0 kWh. Printed as one Anytime register it breached INV_E7_METER_BILLED_ON_TWO_REGISTERS
+        # (OCC-574d893fd92d, 2025-02-11, book at 856758c1e9). No band key: single-rate, as before.
+        present = [(stem, label) for stem, label in TOU_BANDS
+                   if any("tou_%s_kwh" % stem in r for r in settlement_records)]
+        if present and not total_consumption_kwh:
+            return [{"band": stem, "label": label, "consumption_kwh": 0.0,
+                     "commodity_amount_gbp": 0.0} for stem, label in present], None
         return None, None
     band_kwh = sum(b[2] for b in bands)
     band_charge = sum(b[3] for b in bands)
@@ -413,8 +422,9 @@ def generate_bill(
     )
     registers, registers_withheld = (
         tou_registers(settlement_records, total_consumption_kwh, unit_charge_gbp,
-                      non_commodity_amount_gbp / total_consumption_kwh, hmt_epg_receipt_gbp)
-        if records_carry_sc and total_consumption_kwh > 0 else (None, None)
+                      (non_commodity_amount_gbp / total_consumption_kwh
+                       if total_consumption_kwh > 0 else 0.0), hmt_epg_receipt_gbp)
+        if records_carry_sc and total_consumption_kwh >= 0 else (None, None)
     )
 
     clarity_score = BASE_CLARITY_BY_CONTRACT_TYPE.get(contract_type, DEFAULT_BASE_CLARITY)

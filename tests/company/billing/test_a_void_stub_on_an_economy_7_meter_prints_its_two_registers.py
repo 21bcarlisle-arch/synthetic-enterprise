@@ -99,3 +99,29 @@ def test_a_single_rate_void_stub_still_prints_no_registers():
 
     assert bill.get("registers") is None
     assert bill["total_consumption_kwh"] == pytest.approx(95.5)
+
+
+@pytest.mark.parametrize("daily", [False, True])
+def test_a_stub_that_used_nothing_still_prints_day_and_night(daily):
+    """The 856758c1e9 book: OCC-574d893fd92d's 2025-02-11 stub was read at 0 on a PC2 meter, and
+    `generate_bill` skipped the registers because the total was 0, so the ledger printed Anytime
+    (INV_E7_METER_BILLED_ON_TWO_REGISTERS 1, the publish refused). Mutation: restore the `> 0`
+    guard, or drop the all-zero branch in `tou_registers` or `_printed_registers`, and this reds."""
+    from tools.generate_billing_ledger import _printed_registers
+
+    bill = generate_bill("OCC-E7", _e7_void_week("2025-02-11", daily=daily), "svt")
+
+    assert bill["total_consumption_kwh"] == 0.0
+    assert [(r["label"], r["consumption_kwh"]) for r in bill.get("registers") or []] == [
+        ("Day", 0.0), ("Night", 0.0)]
+    printed = _printed_registers(bill["registers"], 0.0, 0.0)
+    assert [(r["label"], r["consumption_kwh"], r["amount_gbp"]) for r in printed or []] == [
+        ("Day", 0.0, 0.0), ("Night", 0.0, 0.0)]
+
+
+def test_a_single_rate_stub_that_used_nothing_prints_no_registers():
+    """The other side of the partition: no band key on the records, no register invented."""
+    bill = generate_bill("OCC-E7", _e7_void_week("2025-02-11", two_rate=False), "svt")
+
+    assert bill["total_consumption_kwh"] == 0.0
+    assert bill.get("registers") is None
