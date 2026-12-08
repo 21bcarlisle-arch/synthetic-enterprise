@@ -113,3 +113,33 @@ The book finished at 03:26 (`/var/tmp/se-w2gas-book`). Its `inv.json` reads ESTI
 **The exception is re-based 6 -> 9** on the ae4fe0cd92 book, with every run read. The two runs new since bd0437e564 are PROS-2019-0302, cause (a): an electrically heated home on PC1 whose gas is cooking only. The other is 0302g, cause (b): a flat gas load under-billed in summer on EUC01B. Graded with the re-based file on this book's printed pages, ESTIMATED_RUN reads excepted. **Prediction for the first book at HEAD, filed before it runs:** ESTIMATED_RUN 9, the same nine runs, and E7 0 (35f24e2010). The domain-invariant gate passes on those two rows. A tenth run, or any of the nine with a changed r that crosses back inside, refutes the count. A breach on a new account refutes the cause claim.
 
 **2026-12-08, the HEAD book is queued (draw `e7-and-gas-step-plain-book-to-the-publisher`).** Both fixes are ancestors of origin/main: 35f24e2010 (E7 zero-use) and ae4fe0cd92 (gas step). The raw-ledger result and the step-2 grade above were already appended by the previous draw, so that part of the ask was spent. One plain book is queued at **9e6de12398**, the first origin commit that also carries the 6 -> 9 re-base. It runs as long job `e7-gas-head-book-9e6de12398` under `/var/tmp/se-headbook-9e6de12398/`, and the same-period switch is off as committed. The driver grades the raw ledger (`inv.json`) and then the **publisher path**: `generate_customer_data` + `generate_invoice_data` from the book's own run, graded with `--printed` (`inv_printed.json`). This time ESTIMATED_RUN is scored in the driver, not afterwards. The prediction is the one filed above, unchanged: ESTIMATED_RUN 9, the same nine runs, excepted; E7 0. The job is waiting for room behind the P1 book pair and EP1's whole-book job. Its artefact is `/var/tmp/se-headbook-9e6de12398/book_done.txt`.
+
+## Rule 3 pre-registered (2026-12-08, draw `w2-gas-step-graded-on-the-ae4fe0cd92-book`, written before any of the 25 events' gas was read)
+
+An earlier tick holding this item wrote a successor, `w2-boiler-replacement-reaches-the-gas-meter`, that cites `SEAT_FINDING_A_REPLACED_BOILER_NEVER_REACHES_THE_GAS_METER_2026-12-08.md`. That file was never landed and exists nowhere on this machine, so its claim is re-derived here from the code. `HouseholdDemandRegister.gas_eac_multiplier_for_date` (`simulation/household_demand.py:179`) returns the heat-pump residual, 1.0, or `epc_consumption_multiplier()`. The last of these reads `epc_rating` and `insulation` only. No branch reads `boiler_age`. The world code under these paths is unchanged between ae4fe0cd92 and this draw's HEAD, so households rebuilt here (`live_drawn_households`) are the book's.
+
+**Measure.** For each mid-supply event on a gas leg, take the ratio of gas kWh after the event to gas kWh in the same calendar days a year earlier, using monthly bills that are actual reads (`read_type` A) on both sides. Do the same for the pre-event months. The step is the ratio of those two (after/before). If the event did nothing, weather alone puts this at about 1.0 ± 0.15.
+
+**Prediction:**
+- `boiler_replaced`: **no step** (within 1.0 ± 0.15) for every event. The code omits the effect, so this is a K2 omission and not a world response.
+- `insulation_upgraded` where the band is above its cap at the event (E/F/G to PARTIAL, D or worse to FULL): a step to **cap/base ± 0.15**, in the event's month.
+- `insulation_upgraded` already at or below its cap: no step. These are counted apart and not scored as misses.
+- An event that cannot be graded (no actual-read months on one side, or the leg is not on supply for a full year either side) is counted as **ungradeable** and not forced in either direction.
+
+## Rule 3 graded on the ae4fe0cd92 book (same draw; script `/var/tmp/se-rule3/grade.py`, placebo `/var/tmp/se-rule3/placebo.py`)
+
+**Census on this book: 20 events, not 26.** These are mid-supply `insulation_upgraded` / `boiler_replaced` / `heat_pump_installed` events on a leg with gas bills: 12 insulation, 7 boiler and 1 heat pump (0396g). The 26 came from the 49c49f49f1 pages, a different book, so the two counts do not contradict each other.
+
+**What the world's multiplier does at the install day** (household rebuilt at HEAD; world code unchanged since ae4fe0cd92):
+- Boiler: **7 of 7 flat** (m before = m after). The omission is confirmed in the world, not on the meter.
+- Insulation, above its cap: **6 move** (023g, 506g, 0191g, 483g D→FULL 1.25→1.0; 031g, 306g E→PARTIAL 1.55→1.25).
+- Insulation, already at its cap: **6 flat** (0359g, 433g, 0357g, 0287g at C; 0283g, 0218g D POOR→PARTIAL, which caps at 1.25). Counted apart, as pre-registered.
+
+**The pre-registered meter measure: CANNOT TELL. The prediction's noise model is refuted.** I assumed weather alone gives 1.0 ± 0.15. A placebo of the same statistic on gas legs with no event (958 windows) reads p10 0.745, p50 1.008, p90 1.311, and **40.5% fall outside ± 0.15**. Every predicted step (0.80 for D→FULL, 0.81 for E→PARTIAL) is inside the placebo's p10–p90 band, so this measure cannot resolve one event. Only 8 of the 20 had actual-read months on both sides. Point values, for the record:
+- Moving insulation: 483g **0.813** (predicted 0.80); 031g **0.928** (predicted 0.81).
+- Capped insulation: 433g 0.805; 0287g 1.039.
+- Boiler: 0.71, 0.913, 1.015, 1.169.
+
+433g reads 0.805 with no multiplier change, and that is the placebo's spread showing. Year-on-year gas on one leg moves by about ±25% without any event. That is the scale the ESTIMATED_RUN invariant's r has to clear, and it is worth knowing before any future rule is written against a single leg's year-on-year ratio.
+
+**Disposition.** The step-on-the-install-day wiring is held by `tests/simulation/test_a_gas_meter_moves_on_the_install_day_not_the_next_term.py`, not by this book. The meter cannot grade single events at this noise. A population grade would need about 25+ moving events per arm. The boiler omission is carried by `w2-boiler-replacement-reaches-the-gas-meter` (K8 first, then the build). Its cited finding was never landed by the tick that wrote it, so it is recreated as `SEAT_FINDING_A_REPLACED_BOILER_NEVER_REACHES_THE_GAS_METER_2026-12-08.md`. The cooking-only residual at the population 0.85 HDD share remains open and is not graded here.
