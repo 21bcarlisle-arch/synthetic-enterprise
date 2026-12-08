@@ -750,11 +750,11 @@ items:
     reason: "Triaged 2026-11-13 by the delivery seat. Every written fix is on origin or staged except the refund clock; what is left is a grade on a book, and the book is 16 Nov 04:00. Corrected when s.9.8 reads 0 to 3 written-off accounts printing owed on that book, or each is named with its writer line."
   - id: a-guest-poweroff-leaves-dead-jobs-listed-live
     problem: "After a guest poweroff the launch register lists dead jobs as live, and continuations wait on files no surviving unit can write."
-    match: ["A guest poweroff leaves its dead jobs listed as live"]
+    match: ["A guest poweroff leaves its dead jobs listed as live", "The launch register still lists s7pair"]
     first_seen: "2026-11-10"
     fate: fold
     owner: "docs/staging/reference/CLASS_UNCOMMITTED_AND_ORPHANED_WORK_2026-08-12.md"
-    reason: "Triaged 2026-11-13 by the delivery seat. It is a dead holder's state outliving its process, the shape already folded there (a-stale-land-holder-blocks-the-draw-unrechecked). No stop has happened since 10 Nov, so there is no live instance to cost anything. Reopen as a fix if a stop strands a continuation for a whole stretch again."
+    reason: "Re-read 2026-12-08 00:21Z by the delivery seat. The 7 Dec 13:31Z-21:56Z stop recurred this shape (s7pair listed live with no unit), and it stays folded. The half of the reopen condition that did bite, ripe continuations lost in the outage, is its own open fix (seat-finding-a-ripe-continuation-expires-on-wall-clock-across-a-guest-outage, in focus). The register half cost nothing: s7pair blocks no supplier result and is not relaunched. Triaged 2026-11-13 by the delivery seat. It is a dead holder's state outliving its process, the shape already folded there (a-stale-land-holder-blocks-the-draw-unrechecked). No stop has happened since 10 Nov, so there is no live instance to cost anything. Reopen as a fix if a stop strands a continuation for a whole stretch again."
   - id: the-level-dd-cure-row-was-filed-as-the-companys-defect
     problem: "The level-DD cure row was filed as the company's defect, but the four fixes that took it from 29 to 0 changed no company/ or saas/ file."
     match: ["The level-DD cure row was filed as the company's defect"]

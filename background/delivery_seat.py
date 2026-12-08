@@ -1776,7 +1776,7 @@ def _drawn_never_landed(now: datetime) -> list[dict]:
     return delivery_lane.drawn_without_landing(now=now.timestamp())
 
 
-def dead_edges(waits_for: list, register: list, verdict: str) -> list[dict]:
+def dead_edges(waits_for: list, register: list, verdict: str, unit_active=None) -> list[dict]:
     """The awaited files no live writer will ever produce: the dead edges of the continuation queue.
 
     A continuation held on a file waits for ever when the job meant to write it has died, and every
@@ -1785,9 +1785,15 @@ def dead_edges(waits_for: list, register: list, verdict: str) -> list[dict]:
     latest such row speaks for it. DIED is a dead edge; no row at all is an unwatched one. "No
     row" is said only of a READABLE register: an absent or unreadable one cannot tell us nothing
     was launched, so it reports nothing rather than a false alarm on every held row.
+
+    A DIED row whose job unit or `-queued` twin is active (`declared_wait.writer_live`) is a
+    relaunch waiting for room, not a dead writer: it is returned with `waiting` set to the unit
+    so the brief says "do not relaunch" instead of inviting a second launch on top of the queue.
     """
-    from background import launch_liveness
+    from background import declared_wait, launch_liveness
     from background.episode_prior import READABLE
+
+    unit_active = unit_active or declared_wait.unit_is_active
 
     if verdict != READABLE:
         return []
@@ -1798,7 +1804,10 @@ def dead_edges(waits_for: list, register: list, verdict: str) -> list[dict]:
         if not writers:
             out.append({"file": path, "job": None, "log": None})
         elif writers[-1].get("claim") == launch_liveness.DIED:
-            out.append({"file": path, "job": writers[-1].get("job"), "log": writers[-1].get("log")})
+            unit = writers[-1].get("unit") or ""
+            waiting = unit if unit and declared_wait.writer_live(unit, unit_active) else None
+            out.append({"file": path, "job": writers[-1].get("job"), "log": writers[-1].get("log"),
+                        "waiting": waiting})
     return out
 
 
@@ -1808,6 +1817,10 @@ def _dead_edge_line(cid: str, edge: dict) -> str:
     if edge["job"] is None:
         return ("UNWATCHED EDGE: {} waits on {}; no launched job names it as its artefact, so "
                 "nothing can say whether it is coming").format(cid, edge["file"])
+    if edge.get("waiting"):
+        return ("WAITING EDGE: {} waits on {}; writer {}'s last run died, but {} or its -queued "
+                "twin is active, so a relaunch is in hand -- do not relaunch").format(
+                    cid, edge["file"], edge["job"], edge["waiting"])
     return "DEAD EDGE: {} waits on {}; writer {} died (log {})".format(
         cid, edge["file"], edge["job"], edge["log"])
 
