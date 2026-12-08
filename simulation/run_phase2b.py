@@ -3072,7 +3072,12 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
     # coherent reality per customer/period), while emit_wall_responses ->
     # consumer.observe forms the company's observable-only belief and the gap is
     # measured + written at run end (background.live_payment_triad).
-    _payment_triad = LivePaymentTriad()
+    # THE COMPANY'S PRIORITY SERVICES REGISTER for the run (EP4 EH-M2): one register, filled in the
+    # loop by each disclosing household's framed notice on its point's first supplied day, and read
+    # by the collections desk before it takes the final-notice or agency rung. Never the latent state.
+    _run_psr_register = open_priority_services_register() if hidden_state_active() else None
+    _psr_disclosure_asked: set = set()
+    _payment_triad = LivePaymentTriad(psr_register=_run_psr_register)
     # A dual household's journey waits for its slower leg: whole terms post in turn.
     _payment_triad.legs_still_posting = lambda household: {
         leg for leg in (household, household + GAS_LEG_ID_SUFFIX)
@@ -6381,6 +6386,14 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
             rec["bad_debt_gbp"] = _bad_debt
             # The month's pounds are not summed here: the desk is posted the month's issued bill,
             # whose window shares the bill assembly takes from the two branches above.
+            if (_run_psr_register is not None and cid not in _psr_disclosure_asked
+                    and not is_business(cust_segment)):
+                # The point's first supplied day: the world's disclosure moment.
+                _psr_disclosure_asked.add(cid)
+                for _wire in wire_registrations(registration_notices(
+                        [(cid, date.fromisoformat(rec["settlement_date"][:10]))],
+                        run_base_seed())):
+                    _run_psr_register.receive_registration_wire(_wire)
             _held = _payment_month_open.get(cid)
             if _held is not None and _held["month"] != rec_month:
                 _months_closed_this_term.append((cid, _payment_month_open.pop(cid)))
@@ -7142,6 +7155,9 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
         # a missed payment to an exit, or `exit: None` while still open at the run's end.
         "collections_journeys": _payment_triad.collections_journeys(
             date.fromisoformat(effective_end)),
+        # ...and each final-notice or agency rung the desk withheld, and on what ground: the
+        # company's own PSR register, or a balance below the small-balance level (EP4 EH-M1/M2).
+        "collections_escalations_held": _payment_triad.escalations_held(),
         # ...and what became of the world's later lump settlements: crossed, replaced by an agreed
         # plan, or crossed for a bill a plan covers (the arrears paid twice). AFTER the journeys,
         # whose end-of-run forced crossing is the last that can move these counts.

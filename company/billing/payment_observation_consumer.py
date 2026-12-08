@@ -930,6 +930,7 @@ class PaymentObservationConsumer:
         supplied_accounts: Optional[Iterable[str]] = None,
         breathing_space: Optional[BreathingSpaceRegister] = None,
         plan_offers: Any = None,
+        psr_register: Any = None,
     ) -> None:
         # THE STARTUP ASSERTION (atom EP6, pass 40 -- the blind review's Q14).
         # This constructor is the startup of the only framed crossing the
@@ -982,9 +983,14 @@ class PaymentObservationConsumer:
             # SLC 27.6(a)(iii): the company's S&RP finding, from the dated suitability conversation
             # it holds, asked through the seam at the Consent rung when none is current (W2_43;
             # commons s.5, "The S&RP conversation").
-            # GAP: the PSR register is not handed to this consumer, so held needs are not read here.
             prepayment_suitability=self._prepayment_suitability,
+            # EP4 EH-M2: the company's OWN Priority Services Register, filled only by the
+            # households' framed disclosures. None as a whole holds no PSR account.
+            psr_record=None if psr_register is None else self._psr_record_of_account,
         )
+        #: The company's Priority Services Register (`company.regulatory.priority_services_register`),
+        #: or None where the run hands none. Keyed by supply point, read here by billing account.
+        self.psr_register = psr_register
         #: account -> the household's answers on its latest S&RP conversation (`SuitabilityAnswers`).
         self.suitability_answers: Dict[str, Any] = {}
         self._dd_failures: Dict[str, List[DDFailureObservation]] = {}
@@ -1798,6 +1804,17 @@ class PaymentObservationConsumer:
         self._post_cash(account_id=account_id, amount_gbp=amount_gbp, value_date=value_date,
                         observed_at=dt.datetime.combine(value_date, dt.time(0, 0)),
                         correlation_id=reference, remittance_ref=None)
+
+    def _psr_record_of_account(self, account_id: str) -> Optional[Any]:
+        """The register's record for a billing account: the earliest active registration on any
+        of its supply points. The register holds disclosures by point and the desk walks billing
+        accounts, and one household's need covers both its fuels."""
+        from company.billing.dd_review import billing_account_of
+
+        household = account_id.removeprefix("ACC-")
+        held = [r for r in self.psr_register.active_records
+                if billing_account_of(r.account_id) == household]
+        return min(held, key=lambda r: r.registration_date, default=None)
 
     def _post_desk_write_off(self, account_id: str, amount_gbp: float, on: dt.date,
                              rule: str, invoice_ref: Optional[str] = None) -> None:

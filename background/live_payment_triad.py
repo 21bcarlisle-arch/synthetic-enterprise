@@ -728,7 +728,8 @@ class LivePaymentTriad:
         triad.measure_and_write(run_git_commit=head_sha)
     """
 
-    def __init__(self, dd_failure_window_days: Optional[int] = None) -> None:
+    def __init__(self, dd_failure_window_days: Optional[int] = None,
+                 psr_register=None) -> None:
         if dd_failure_window_days is None:
             dd_failure_window_days = organ_default_failure_window_days()
         self._ledger_book = LedgerBook()
@@ -748,6 +749,7 @@ class LivePaymentTriad:
             ledger_book=self._ledger_book,
             dd_failure_window_days=dd_failure_window_days,
             plan_offers=plan_offers,
+            psr_register=psr_register,
         )
         # THE D8 SHADOW COMPANY: identical construction, fed the identical
         # observations with the invoice remittance reference restored. Never
@@ -758,6 +760,7 @@ class LivePaymentTriad:
             ledger_book=self._cf_ledger_book,
             dd_failure_window_days=dd_failure_window_days,
             plan_offers=plan_offers,
+            psr_register=psr_register,
         )
         # THE COUNTERPARTY'S UNSOLICITED FEED (atom EP6 -- the blind review's
         # Q2). ONE stream for the run, because the sequence numbering is the
@@ -2160,6 +2163,11 @@ class LivePaymentTriad:
         for account_id, segment in self._journey_segments.items():
             self._walk(account_id, through, segment, "run_end")
         return self._consumer.collections_journeys.journeys()
+
+    def escalations_held(self) -> List[dict]:
+        """Each escalation rung the company's desk withheld, with its ground (EP4 EH-M1/EH-M2):
+        one row per account, journey, rung and ground. Read after `collections_journeys`."""
+        return [dict(r) for r in self._consumer.collections_journeys.escalations_held]
 
     def measure(self, as_of: Optional[date] = None) -> Optional[dict]:
         """Score the accumulated triad (detection / belief / ageing). Returns
