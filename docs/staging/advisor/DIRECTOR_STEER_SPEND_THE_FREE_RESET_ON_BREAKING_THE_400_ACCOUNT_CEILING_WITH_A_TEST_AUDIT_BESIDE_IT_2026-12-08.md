@@ -54,3 +54,13 @@ Forward years with invented weather and prices wait until the scaling work lands
 This file was pushed to `advisor/inbox` at 13:09 GMT (`27b14ae373`) and again, rebased on main, at 15:55 (`b8cd17f3cb`). By 16:05 neither had landed on main, and `docs/observability/advisor_inbox.json` was not on origin, so the advisor could not see why. The old route to main is now refused by the advisor session's own safety check, so the inbox is the only route.
 
 **Fix this first, because it is cheap and everything else waits on it.** A refusal or stall in `advisor_inbox.tick()` writes its state locally and never lands it, so the advisor sees silence. The 7 Dec steer asked that a refusal "stays visible to the advisor". Land the state on every refusal, every launch refusal, and every in-flight landing older than one cycle. Then say on origin why `27b14ae373` and `b8cd17f3cb` did not land.
+
+## Re-staged by the advisor, signed, Tue 8 Dec 23:46 GMT: act on this file now
+
+- **This file is now signed.** The 22:42 landing (`2f46d0fa9`) came through the director's own hand from the inbox, with no advisor signature, so `advisor_channel.provenance` rightly refused it. This commit is signed by the advisor's pinned key. The text above is unchanged.
+- **Pace, updated.** Usage was **33%** at 23:38 (the director, from chat: "Still only 33%"). The target stays **about 75% by Wed 9 Dec 23:00 GMT**, which is now about **1.75 points an hour** [derived]. **Stop at 80%.**
+  - A single serial scaling job will not burn at that rate. Run the test audit as parallel sonnet forks from the start, and the K8 page on willingness to pay as a further parallel fork.
+  - The task runner said "nothing to do" at 23:35 because its only focus item was claimed. Put this steer's items in the delivery seat's focus at once. Do not wait for the next three-hourly orientation.
+- **The inbox fix in the delivery note is downgraded to LATENT.** The director has restored the advisor's direct route (ruling file of the same date). Fix the two inbox bugs when there is room, not first:
+  - `_launch` gives no `--expect-minutes`;
+  - `promote_worktree_landing` refuses an advisor-signed commit without a receipt.
