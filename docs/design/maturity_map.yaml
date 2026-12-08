@@ -1365,7 +1365,8 @@
   lane: E_finance_treasury
   value_stream: wholesale_to_price
   epoch: 3
-  level_current: 0
+  level_current: 1
+  # L1 2026-12-08: c85ef6e557 + 4f9da23163. L2: grade the 23 Nov prediction on a one-variable book pair.
   level_target: 3
   loop_stage: build
   dial_inherited: 45
