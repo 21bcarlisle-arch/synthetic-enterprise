@@ -3,6 +3,7 @@
 HES (Intertek R66141, 2012) Table 14: 167 kWh/yr per owning household, n=243. Fig 450: 65% of boils
 use under 0.1 kWh, 98% under 0.2. Until 2026-10-08 the boil was 0.14 kWh and the world gave 223.
 Until 2026-10-09 the kettle scaled (n/2.4)^0.6 with headcount; HES Table 23 says its year does not.
+Until 2026-12-08 it was flat; both HES cuts put a one-person home's year below the rest's (0.61-0.84).
 """
 
 import datetime as dt
@@ -50,10 +51,9 @@ def _kettle_years(n: int = 200) -> list[tuple[str, float]]:
         if not hh.is_residential:
             continue
         p = pt.behaviour_profile_for(pid, hh, seed=17)
-        intensity = p.appliance_intensity if k.scales_with_people else 1.0
         out.append((
             _hes_household_type(p),
-            k.power_kw * k.duration_hours * k.events_per_day * intensity
+            k.power_kw * k.duration_hours * pt.daily_event_rate(k, p)
             * (5 / 7 + 2 / 7 * 1.15) * (365 - p.away_days_per_year),
         ))
     return out
@@ -71,18 +71,38 @@ def test_a_kettle_owners_year_is_hes_167_kwh():
 def test_the_boil_sits_where_hes_measured_boils():
     # Defect it catches: hitting 167 by cutting the count and keeping a boil HES saw in under 1
     # in 3 cycles (Fig 450: 65% under 0.1 kWh, 98% under 0.2).
+    # The one-person step (2026-12-08) rides on the count, so the count of a two-or-more home was
+    # refitted upward to 4.40; it may not fall below four, which would be the defect above.
     k = _kettle()
     assert 0.08 <= k.power_kw * k.duration_hours <= 0.12
-    assert k.events_per_day == 4.0
+    assert 4.0 <= k.events_per_day <= 5.0
 
 
-def test_every_hes_household_type_boils_inside_hes_own_spread():
-    # Defect it catches: the kettle scaling with headcount again. (n/2.4)^0.6 gave a one-person home
-    # 91 kWh and a home with children 200 against HES's 141-185 (2026-10-09, 3,000 homes).
+def _means_by_type(n: int = 1000) -> dict[str, float]:
     by_type: dict[str, list[float]] = {}
-    for t, kwh in _kettle_years(1000):
+    for t, kwh in _kettle_years(n):
         by_type.setdefault(t, []).append(kwh)
     assert set(by_type) == set(HES_KETTLE_BY_HOUSEHOLD_TYPE), "every HES type must be drawn"
-    lo, hi = min(HES_KETTLE_BY_HOUSEHOLD_TYPE.values()), max(HES_KETTLE_BY_HOUSEHOLD_TYPE.values())
-    means = {t: statistics.mean(v) for t, v in by_type.items()}
-    assert all(lo <= m <= hi for m in means.values()), means
+    return {t: statistics.mean(v) for t, v in by_type.items()}
+
+
+SINGLE_TYPES = ("single pensioner", "single non-pensioner")
+
+
+def test_above_one_person_no_hes_household_type_boils_more_than_another():
+    # Defect it catches: the kettle scaling with headcount again. (n/2.4)^0.6 gave a home with children
+    # (3.8 people) 200 kWh against a multiple-pensioner home's (2.45) 155 (2026-10-09, 3,000 homes).
+    # Neither HES cut shows a headcount effect above two people (CAR p.87: 3 persons t 1.4, 4+ t 1.5).
+    multi = [m for t, m in _means_by_type().items() if t not in SINGLE_TYPES]
+    assert max(multi) / min(multi) <= 1.05, multi
+
+
+def test_a_one_person_home_boils_inside_the_two_hes_cuts_of_the_rest():
+    # Defect it catches: the one-person step lost (FLAT reads 1.0, above both cuts) or applied to the
+    # wrong homes. HES's two cuts of the same 234 owners: CAR (2013) p.87 0.61, Table 23 0.84.
+    means = _means_by_type()
+    one = statistics.mean(means[t] for t in SINGLE_TYPES)
+    rest = statistics.mean(m for t, m in means.items() if t not in SINGLE_TYPES)
+    lo, hi = pt._KETTLE_ONE_PERSON_RATIO_RANGE
+    assert lo <= pt._KETTLE_ONE_PERSON_RATIO <= hi
+    assert lo <= one / rest <= hi, (one, rest)

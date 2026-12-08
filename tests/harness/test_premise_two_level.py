@@ -721,7 +721,8 @@ def test_MEASURED_population_values(population, population_result):
     # The p10 leg lands on expected (6). At n 240 the same build reads [25, 76, 129, 182] (seed 17,
     # PASS) and [25, 79, 137, 179] (18, FAIL on the calm side), so the p75 leg sits on expected
     # there: this red is the 60's draw. Pre-registered for L2.4, not for this cell.
-    assert [legs[q].below for q in (0.10, 0.25, 0.50, 0.75)] == [6, 13, 27, 35], texture.note
+    # [6, 13, 27, 35] -> [6, 12, 27, 35] on 2026-12-08: the one-person kettle step (0.725 of a two-or-more home's boils, which refit from 4.0 to 4.40 a day). Calmest now P0033. Still red on p75.
+    assert [legs[q].below for q in (0.10, 0.25, 0.50, 0.75)] == [6, 12, 27, 35], texture.note
     # THIS PASS IS ONE 60-HOME DRAW, NOT THE WORLD'S (2026-10-13, W1_29). The same cell over 240
     # homes at origin e4595810a: seed 17 [17, 73, 134, 197], 18 [17, 81, 142, 196], 19 [16, 74,
     # 133, 196], 23 [16, 79, 141, 194] against expected [24, 60, 120, 180]. Red on seeds 17, 18
@@ -756,8 +757,9 @@ def test_MEASURED_population_values(population, population_result):
     # P0018 0.0647 -> P0033 0.0556 on 2026-10-15: active use rides with the always-on load. P0033
     # (electric storage, 331 W, active use x2.49) is calmer net of its water heater than with it, so
     # the H38 legs it breaks are strict xfails: see `_P0033_NETTING_REASON`.
+    # P0033 0.0556 -> 0.0594 on 2026-12-08: the one-person kettle step (0.725 of a two-or-more home's boils, which refit from 4.0 to 4.40 a day). P0033 holds 5 people, so its kettle rose 10%.
     assert texture.worst_home == "P0033", texture.note
-    assert texture.worst_value == pytest.approx(0.0556, abs=5e-4), texture.note
+    assert texture.worst_value == pytest.approx(0.0594, abs=5e-4), texture.note
     # NOBODY WAS EXCLUDED TO GET HERE. All 60 homes are judged on every anchored
     # cell — the electrically heated ones included — which is the difference
     # between netting a component out of a statistic and dropping the homes that
@@ -943,8 +945,9 @@ def test_P0000_the_calmest_home_is_ORDINARY_against_real_homes_and_the_red_is_th
     # 15 -> 13 on 2026-10-09 (headcount given the dwelling's bedrooms); the property still holds.
     # 13 -> 14 the same day (oven and hob on HES's hours; P0054 joins, from the hob's move alone).
     # 14 -> 13 on 2026-10-15 (active use riding with the always-on load); the property still holds.
+    # 13 -> 12 on 2026-12-08 (the one-person kettle step (0.725 of a two-or-more home's boils, which refit from 4.0 to 4.40 a day)).
     calm = {pid for pid, r in readings.items() if r[0] < REAL_P25}
-    assert len(calm) == 13, sorted(calm)
+    assert len(calm) == 12, sorted(calm)
     with_freezer = {pid for pid in calm if "freezer" in stock[pid]}
     assert with_freezer, "no calm home owns a freezer, so the property below is vacuous"
     assert all(pt.always_on_kw(seeds[pid]) > pt._ALWAYS_ON_MEDIAN_KW for pid in with_freezer)
@@ -965,7 +968,8 @@ def test_P0000_the_calmest_home_is_ORDINARY_against_real_homes_and_the_red_is_th
     # daylight at CAR's share (0.1996 alone).
     # 0.1998 -> 0.2127 on 2026-10-15: P0000's 57 W always-on gives it x0.73 active use, and a
     # smaller active load over the same base steps more for its mean.
-    assert live == pytest.approx(0.2127, abs=5e-4)
+    # 0.2127 -> 0.2150 on 2026-12-08: the one-person kettle step (0.725 of a two-or-more home's boils, which refit from 4.0 to 4.40 a day).
+    assert live == pytest.approx(0.2150, abs=5e-4)
     assert net_of_pump > live
     # ORDINARY: inside the real middle half, with or without its pump. Keyed to REAL_MEDIAN as
     # the upper edge until 2026-10-08, when electronics at its 2022 level took P0000 to 0.1589,
@@ -2081,8 +2085,13 @@ def test_L1_4_separation_FIRES_when_day_types_are_shuffled(generated):
     grid = _grids(generated)[0]
     real = list(generated.is_weekend)
     before = fgl.weekday_weekend_separation(grid, real)
-    # Shuffle deterministically, keeping the same counts of each day type.
-    shuffled = [real[(i * 7) % len(real)] for i in range(len(real))]
+    # Shuffle deterministically, keeping the same counts of each day type. Until 2026-12-08 this was
+    # real[(7 * i) % 365], which is not a shuffle: it labels one solid block (days 53-156, Feb-June)
+    # as weekend, so it measured a SEASON contrast. A larger seasonal kettle (the one-person step's
+    # refit to 4.40 boils) raised that block's separation above the real day types' and the leg
+    # flipped. A seeded permutation asks the property the leg names.
+    shuffled = list(real)
+    random.Random(20261208).shuffle(shuffled)
     after = fgl.weekday_weekend_separation(grid, shuffled)
     assert after < before, f"shuffling day types must reduce separation: {before} -> {after}"
 
@@ -2921,7 +2930,8 @@ def test_L1_1n_CAN_PASS_and_is_not_a_control_that_can_only_fail(population_resul
     # the tail home changes. 0 of 60 violate.
     # 1.337 -> 1.103 on 2026-10-15, worst now P0049: active use rides with the always-on load, so a
     # small-base home does less above its flat day. 0 of 60 violate.
-    assert cell.worst_value == pytest.approx(1.103, abs=0.005), cell.note
+    # 1.103 -> 1.369 on 2026-12-08, worst now P0005: the one-person kettle step (0.725 of a two-or-more home's boils, which refit from 4.0 to 4.40 a day). Not predicted.
+    assert cell.worst_value == pytest.approx(1.369, abs=0.005), cell.note
     assert cell.homes_violating / cell.homes_judged <= fgl.RATE_BANDS[
         fgl.TEXTURE_NULL_RATIO_STATISTIC].threshold, cell.note
 
@@ -3153,7 +3163,8 @@ def test_the_MINTS_INFERRED_MECHANISM_was_REFUTED_by_measurement(population):
     # lower peakiness. Lighting in daylight alone stays inside +/-0.03.
     # +0.623 -> +0.461 the same day: oven and hob on HES's hours (oven alone +0.552, hob alone +0.539).
     # A third of each cook moves out of the evening, into the day. Not predicted.
-    assert r == pytest.approx(0.461, abs=0.03)
+    # +0.461 -> +0.542 on 2026-12-08: the one-person kettle step (0.725 of a two-or-more home's boils, which refit from 4.0 to 4.40 a day). Not predicted.
+    assert r == pytest.approx(0.542, abs=0.03)
     share = [min(min(d) for d in h) / (sum(map(sum, h)) / (48 * len(h))) for h in behavioural]
 
     def _residual(y, x):
@@ -4419,14 +4430,38 @@ def test_the_floor_is_NOT_LOOSER_for_an_ELECTRIC_home_against_the_same_defect(
     # 0.326 -> 0.349 the same day: oven and hob at their 2022 energy, the same mechanism.
     # 0.349 -> 0.324 on 2026-10-09: the kettle off headcount. The pair is held at three people,
     # whose kettle fell about 5% ((3/2.4)^0.6 = 1.14 against 0.114/0.105 = 1.09).
-    assert hp_critical == pytest.approx(0.324, abs=0.02)
+    # 0.324 -> 0.359 on 2026-12-08: the one-person kettle step (0.725 of a two-or-more home's boils, which refit from 4.0 to 4.40 a day). Three people boil 10% more, the reverse of 10-09's move.
+    assert hp_critical == pytest.approx(0.359, abs=0.02)
     # 0.385 -> 0.362 on 2026-10-06: HES's cooking and laundry season redrew the gas
     # home's event stream. The ordering below is the property.
     # 0.362 -> 0.401 on 2026-10-08, electronics at its 2022 level, the same direction as the
     # heat-pump home's (0.235 -> 0.326 above); the ordering below still holds.
     # 0.401 -> 0.358 on 2026-10-09: the pair is held at its documented three people. G1 had
     # drawn two under the deleted bedrooms fallback (and eight under the census draw).
+    # 0.358 -> 0.351 on 2026-12-08 (the one-person kettle step's refit), inside the tolerance.
     assert gas_critical == pytest.approx(0.358, abs=0.02)
+
+
+_PAIR_ORDERING_REASON = (
+    "2026-12-08: the ordering is a coin flip across seeds, so seed 7's pass was the draw, not the "
+    "property. HP1 and G1 draw different behaviour profiles from their premise ids, so the pair is "
+    "matched in its house but not in its household. Over seeds 1-12 the heat-pump home is judged at "
+    "least as harshly in 4 of 12 at base (cf1c866c38's tree, mean margin -0.006) and 6 of 12 after the "
+    "one-person kettle step (-0.005). Seed 7 went +0.012 -> -0.008 (0.359 vs 0.351). "
+    "docs/staging/SEAT_FINDING_THE_MATCHED_PAIR_IS_NOT_MATCHED_IN_ITS_HOUSEHOLD_2026-12-08.md"
+)
+
+
+@pytest.mark.xfail(strict=True, reason=_PAIR_ORDERING_REASON)
+def test_the_floor_ORDERING_holds_on_the_matched_pair(matched_pair):
+    # Defect it catches: the netting making the cell EASIER on the electric home than on the gas
+    # reference (see the test above). Strict: it reds when seed 7 orders the pair again, which is
+    # the moment to read the 12-seed table again rather than to celebrate.
+    heat_pump, gas = matched_pair
+    hp_critical = _critical_behaviour_weight(
+        [list(day) for day in heat_pump.half_hourly("electricity")], _machines_of_trace(heat_pump), 0.15)
+    gas_critical = _critical_behaviour_weight(
+        [list(day) for day in gas.half_hourly("electricity")], None, 0.15)
     assert hp_critical <= gas_critical, (
         f"the electrically heated home tolerates more damage than the gas home "
         f"before the shared floor fires ({hp_critical:.3f} vs {gas_critical:.3f})"

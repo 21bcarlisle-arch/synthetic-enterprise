@@ -180,3 +180,14 @@ stated belief with a range: **one-person ÷ two-or-more = 0.61–0.84**. Today's
 its 33-page summary, and it carries none of them. That page is corrected beside the claim.
 Read from `assets.publishing.service.gov.uk/media/5a7c2e05ed915d7d70d1d17a/electricity_survey_2_tuning_in_to_energy_saving.pdf`
 and `.../5a7ebc67e5274a2e87db192b/Powering_the_Nation_2_260614.pdf`, 2026-12-08.
+
+**Built, 2026-12-08: the world's kettle takes the one-person step at the midpoint, 0.725.** The design choices,
+and why. (1) The point is the midpoint of 0.61–0.84, because the GAP above gives no reason to prefer either cut.
+Against Table 23's five type means the RMS miss is 7.0 at 0.84, 12.3 at 0.725 and 23.2 at 0.61, which only
+restates that Table 23 is one of the two cuts. (2) The step rides on the count, not the boil. Fig 450 bounds the
+boil (0.08–0.12) and nothing publishes the count. Carrying the step in the boil would have pushed it to
+0.114 ÷ 0.912 = 0.125, outside that band. (3) The count of a two-or-more home is refitted from 4.0 to 4.40, so
+the all-owner year stays at 167. Pre-registered and graded over 3,000 drawn homes (seeds 17/29/41, C1 2022):
+33.0% are one-person; with the step at four a day the mean is 151.7; after the refit, singles read 133 and the
+rest 184 (ratio 0.726), and all homes read 167.0. Code: `_KETTLE_ONE_PERSON_RATIO` and `daily_event_rate` in
+`simulation/premise_trace.py`. Still to build, as a separate change: a per-home kettle factor at CV 0.55.

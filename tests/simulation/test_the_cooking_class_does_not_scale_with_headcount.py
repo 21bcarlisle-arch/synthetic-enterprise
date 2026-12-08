@@ -52,9 +52,8 @@ def _years_by_type(n: int = 1000) -> dict[str, dict[str, list[float]]]:
         p = pt.behaviour_profile_for(pid, hh, seed=17)
         days = (5 / 7 + 2 / 7 * 1.15) * (365 - p.away_days_per_year)
         for s in _cooking():
-            intensity = p.appliance_intensity if s.scales_with_people else 1.0
             out[s.name].setdefault(_hes_household_type(p), []).append(
-                s.power_kw * s.duration_hours * s.events_per_day * intensity * days
+                s.power_kw * s.duration_hours * pt.daily_event_rate(s, p) * days
             )
     return out
 
@@ -81,11 +80,15 @@ def test_the_cooking_total_by_household_type_sits_inside_hes_own_spread():
 def test_no_cooking_appliance_spreads_by_household_type_wider_than_hes_cooking_total():
     # Defect it catches: ONE appliance put back on headcount, which the total above dilutes (the
     # toaster or microwave alone moves it under 2%). Scaled, any appliance spreads about 2.2x
-    # across types; HES's cooking total spreads 505/422 = 1.20x.
+    # across types; HES's cooking total spreads 505/422 = 1.20x. Read net of an appliance's own
+    # one-person step (the kettle's, 2026-12-08), which is a size step, not a headcount slope; its
+    # size is held by test_a_kettle_boils_at_hes_energy.py.
     bound = max(HES_COOKING_TOTAL_BY_HOUSEHOLD_TYPE.values()) / min(
         HES_COOKING_TOTAL_BY_HOUSEHOLD_TYPE.values())
+    step = {s.name: s.one_person_rate_ratio for s in _cooking()}
     spreads = {}
     for name, by_type in _years_by_type().items():
-        means = [statistics.mean(v) for v in by_type.values()]
+        means = [statistics.mean(v) / (step[name] if t.startswith("single") else 1.0)
+                 for t, v in by_type.items()]
         spreads[name] = max(means) / min(means)
     assert all(v <= bound for v in spreads.values()), spreads

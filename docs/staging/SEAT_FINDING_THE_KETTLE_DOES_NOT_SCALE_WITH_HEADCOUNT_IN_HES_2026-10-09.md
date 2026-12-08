@@ -154,3 +154,21 @@ redraws the world.
 is a stated belief across 0.61–0.84, and the boil is refitted so the all-owner mean stays at 167. Pre-register
 the type table against both cuts first. (b) After that, as a separate change, a per-home kettle factor at
 CV 0.55. Re-take the value arms after both.
+
+## Result 2026-12-08 (worker): build (a), the one-person step, is in; (b) the per-home factor is handed on
+
+**Pre-registered before the run** (`/tmp/kettle_step/PREREG.md`, kept here). The ratio is 0.725, the midpoint.
+The step rides on the COUNT, because a boil refitted to 0.125 would leave Fig 450's band. P1: one-person share
+30–34%. P2: step at four a day, all homes 149–156. P3: refit count 4.28–4.48. P4: after the refit, all homes
+165–169, the rest 179–187, singles 130–136, ratio 0.725 ± 0.01. P5: RMS against Table 23 10–14 (FLAT 16.4).
+**All five held:** 33.0%; 151.7; 4.404; 167.0 / 183.6 / 133.2 / 0.726; 12.3. The addendum's line "the boil is
+refitted" was a prediction about the tree. It was wrong for the reason above, and the count carries the refit.
+
+**Shipped.** `one_person_rate_ratio` on `ApplianceSpec`; the kettle at 0.725 with 4.40 boils a day; and
+`daily_event_rate`, which the draw and both cooking tests now share, so a test estimator cannot drift from the
+draw. The Table 23 band leg (141–185) is replaced by two legs: above one person no type boils more than 5% above
+another, and singles ÷ rest sits inside 0.61–0.84. The cooking-class spread leg reads net of an appliance's own
+one-person step. Mutation-proven: the ratio set to 1.0 reds 2 legs, and scaling turned back on reds 4.
+
+**Handed on:** (b) the per-home kettle factor at CV 0.55, a separate digest-moving change. Then re-take the value
+arms after both.

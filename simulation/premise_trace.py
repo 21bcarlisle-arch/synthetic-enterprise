@@ -644,6 +644,8 @@ class ApplianceSpec:
     """Share of the electricity that ends up as useful internal gain. Cooking
     extract and a vented dryer put much of it outside."""
     scales_with_people: bool = True
+    one_person_rate_ratio: float = 1.0
+    """The event rate in a one-person home as a share of the rate in a home of two or more."""
     load_by_hour: tuple[float, ...] | None = None
     """A measured 24-hour load curve. When set, the start is drawn across the window in
     proportion to it (`start_weights`), not uniformly."""
@@ -662,6 +664,21 @@ class ApplianceSpec:
 # docs/staging/SEAT_FINDING_THE_KETTLE_DOES_NOT_SCALE_WITH_HEADCOUNT_IN_HES_2026-10-09.md.
 _KETTLE_KWH_PER_BOIL = 0.114
 _KETTLE_KW = 2.8
+
+# `domain-knowledge`, a stated belief with a range: a one-person home boils 0.61-0.84 as much as a
+# home of two or more. Both ends come from the same 234 HES owners: the CAR report (DECC/DEFRA 2013,
+# p.87) gives 116 against 189 (t -5.6), and Table 23's single types give 0.84. Why the cuts differ is
+# a GAP only the microdata can settle; the world takes the midpoint. Above two people neither shows a
+# headcount effect. The step rides on the count, not the boil: Fig 450 bounds the boil and nothing
+# publishes the count, so the count of two-or-more homes is refitted (4.0 x 167/151.7 = 4.40) to keep
+# the all-owner year at 167 (3,000 homes, seeds 17/29/41).
+# docs/market_research/what_a_cooking_appliance_uses_in_a_year_hes_2012.md (2026-12-08 section).
+_KETTLE_ONE_PERSON_RATIO_RANGE = (0.61, 0.84)
+# The midpoint of the range above. docs/market_research/what_a_cooking_appliance_uses_in_a_year_hes_2012.md.
+_KETTLE_ONE_PERSON_RATIO = 0.725
+# 4.0 x 167 / 151.7: the count that holds HES Table 14's 167 under the step.
+# docs/market_research/what_a_cooking_appliance_uses_in_a_year_hes_2012.md, 2026-12-08 section.
+_KETTLE_BOILS_PER_DAY = 4.40
 
 # `domain-knowledge`, dated to 2022 on 2026-10-08. An electric oven's and hob's energy per use is
 # HES's 2010-11 use carried to 2022 by DESNZ ECUK 2023 Electrical Products tables (A1/A2, per
@@ -716,6 +733,13 @@ _HES_HOB_W_BY_HOUR: tuple[float, ...] = (
 )
 
 
+def daily_event_rate(spec: ApplianceSpec, profile: BehaviourProfile) -> float:
+    """This home's events a day before the season and the weekend: the catalogue rate, scaled by the
+    home's intensity if the appliance scales with people, and by the one-person step if it has one."""
+    rate = spec.events_per_day * (profile.appliance_intensity if spec.scales_with_people else 1.0)
+    return rate * spec.one_person_rate_ratio if profile.people_count == 1 else rate
+
+
 def start_weights(spec: ApplianceSpec, lo: int, hi: int, offset: float) -> list[float]:
     """Weights over start periods `lo..hi` from `spec.load_by_hour`, on a clock moved by `offset`
     periods (the weekend shift plus the routine, as the window is moved).
@@ -741,8 +765,8 @@ def start_weights(spec: ApplianceSpec, lo: int, hi: int, offset: float) -> list[
 # docs/staging/SEAT_FINDING_THE_COOKING_CLASS_DOES_NOT_SCALE_WITH_HEADCOUNT_IN_HES_2026-10-09.md.
 APPLIANCE_CATALOGUE: tuple[ApplianceSpec, ...] = (
     ApplianceSpec(
-        "kettle", _KETTLE_KW, _KETTLE_KWH_PER_BOIL / _KETTLE_KW, 4.0, (12, 45), heat_fraction=0.95,
-        scales_with_people=False,
+        "kettle", _KETTLE_KW, _KETTLE_KWH_PER_BOIL / _KETTLE_KW, _KETTLE_BOILS_PER_DAY, (12, 45),
+        heat_fraction=0.95, scales_with_people=False, one_person_rate_ratio=_KETTLE_ONE_PERSON_RATIO,
     ),
     ApplianceSpec(
         "toaster", 1.1, 0.05, 0.8, (12, 20), heat_fraction=0.95, scales_with_people=False,
@@ -1234,7 +1258,7 @@ def draw_appliance_events(
     shift = profile.weekend_shift_periods if is_weekend else 0
     events: list[ApplianceEvent] = []
     for spec in APPLIANCE_CATALOGUE:
-        rate = spec.events_per_day * (profile.appliance_intensity if spec.scales_with_people else 1.0)
+        rate = daily_event_rate(spec, profile)
         rate *= appliance_season_factor(spec.name, month)
         if is_weekend:
             rate *= 1.15  # more at home, more cooking and washing
