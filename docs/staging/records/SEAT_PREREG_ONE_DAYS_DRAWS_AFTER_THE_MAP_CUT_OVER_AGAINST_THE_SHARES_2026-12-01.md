@@ -158,3 +158,42 @@ The bound is not widened.
 *Footnote, raw draws, never the measure:* 3,983 draws in the week. By row: supplier_feature 2,844,
 correctness 367, world_feature 135, none 637. Top picks: ep1-clv 1,792, c30 969, the
 weather-to-price finding 367, c32 155, b3 135, b12 131, g15 127, d27 124, c4 37, ep5 29, ep4 28.
+
+#### The re-read with level moves counted (prediction written 8 Dec, before the fix ran)
+
+The fix: a rise in a live atom's `level_current` that was below its target, read from the map's
+git history, is a landed step with `closed_at` at that commit's time; an atom that leaves the live
+map while it still had a gap is a landed step dated the same way; a stored step closed by either
+takes that date instead of none. Predicted for the same 1-8 Dec window, before running it:
+
+1. Supplier_feature lands at least 1 (EP5 1 -> 2 at `81dca03e97`), probably 2 (b12 leaving the map
+   on 2 Dec, if that commit is inside the window).
+2. Correctness is no longer outside: 9 of about 15 landings has a Wilson interval holding 42%.
+3. The verdict moves from fail to **cannot tell yet**, never to pass, because world_feature and
+   knowledge still land 0 and a zero row's lower bound cannot sit above the 5% floor.
+
+**The re-read (8 Dec, after the fix, same command, this branch's `work_items.py` over the shared
+tree's store, shadow log and map history):**
+
+| row | share | distinct picked | picked 95% | landed | landed 95% | target in? |
+|---|---:|---:|---:|---:|---:|---|
+| correctness | 42% | 2 | 3%-33% | 9 | 26%-66% | yes |
+| supplier_feature | 18% | 15 | 61%-94% | 5 | 11%-47% | yes |
+| harness | 15% | 0 | 0%-18% | 4 | 8%-42% | yes |
+| world_feature | 15% | 1 | 1%-26% | 2 | 3%-30% | yes |
+| knowledge | 10% | 0 | 0%-18% | 0 | 0%-16% | yes |
+
+n: 18 distinct picked, 20 landed. **Verdict: cannot tell yet.** No undated close remains. The seven
+landed steps, each a commit to the map: C30 0->1 (`d7bfbf6d1a`), D27 0->1 (`d5cf606525`), B12
+closed at L2 (`7cb816c69e`, the 2 Dec finding's step, now dated), PB5 0->1 (`bb67501026`) and closed at
+L2 (`8e0ec65f30`), G15 0->1 (`b8e7760f1b`), EP5 to 2 (`81dca03e97`).
+
+Graded: (1) **held, and my count was low**: 5 supplier steps landed, not 1-2. I had looked only
+at EP5 and B12; C30, D27 and G15 also moved and nothing counted them. (2) **held**: correctness
+9 of 20, interval 26%-66% holds 42%. (3) **held**: cannot tell yet, not pass; knowledge lands 0,
+and world_feature's lower bound (3%) is under the floor.
+
+What it does NOT settle: the week's picks still went 15 of 18 to supplier, because the draw ran
+all week on the old count. Whether the pick now spreads across rows is next week's reading
+(8-15 Dec), the first window the draw itself sees level moves. Correctness still lands off the draw
+(9 landed, 2 picked); that is the definition question the finding names, not this fix.

@@ -393,6 +393,101 @@ def _live_atoms() -> list[dict]:
     return maturity_map_store.load_live_atoms()
 
 
+#: How far back the pick reads the map's history: step 3 counts landings since Monday 00:00, so
+#: never more than seven days; one more covers a clock read just after midnight.
+LEVEL_MOVE_LOOKBACK = timedelta(days=8)
+_LEVEL_LINE_RE = re.compile(r"(?m)^  (level_current|level_target|lane):[ \t]*([^\s#]*)")
+
+
+def _map_rows(text: str) -> dict[str, dict]:
+    """Each live atom's level_current, level_target and lane, read by regex from its block: the
+    whole map parsed per commit costs seconds a draw, and these three are plain scalars."""
+    from tools.maturity_map_store import _atom_blocks
+    lines, blocks = _atom_blocks(text)
+    rows: dict[str, dict] = {}
+    for aid, start, end in blocks:
+        fields = dict(_LEVEL_LINE_RE.findall("".join(lines[start:end])))
+        cur, tgt = fields.get("level_current", ""), fields.get("level_target", "")
+        rows[aid] = {"cur": int(cur) if cur.isdigit() else None,
+                     "tgt": int(tgt) if tgt.isdigit() else None,
+                     "lane": fields.get("lane") or None}
+    return rows
+
+
+_SHOW_CACHE: dict[str, dict[str, dict] | None] = {}
+
+
+def _map_at(rev: str, repo: Path, half: str = "docs/design/maturity_map.yaml"
+            ) -> dict[str, dict] | None:
+    import subprocess
+    key = f"{repo}:{rev}:{half}"
+    if key not in _SHOW_CACHE:
+        out = subprocess.run(["git", "-C", str(repo), "show", f"{rev}:{half}"],
+                             capture_output=True, text=True)
+        _SHOW_CACHE[key] = _map_rows(out.stdout) if out.returncode == 0 else None
+    return _SHOW_CACHE[key]
+
+
+def level_move_events(since: datetime, repo: Path = PROJECT_DIR) -> list[dict]:
+    """Every step an atom LANDED on the map since `since`, from the map's git history.
+
+    A step lands when a commit raises a live atom's `level_current` while it was below its target,
+    or takes an atom that still had a gap off the live map (closed or refiled). Each is dated at
+    that commit's committer time, so a window can place it. Read per commit against its first
+    parent, merges skipped, so a move counts once whichever way it reached the branch. Neither
+    was a landing before 8 Dec: a level move left the step open at the next level, and a derived
+    close wrote no time (SEAT_FINDING_THE_FIRST_FULL_CUT_OVER_WEEK_FAILS_..._2026-12-08.md).
+    An atom renamed in one commit reads as a leave; no such rename is known.
+    """
+    import subprocess
+    log = subprocess.run(["git", "-C", str(repo), "log", "--no-merges", "--format=%H %cI",
+                          f"--since={since.isoformat()}", "HEAD", "--",
+                          "docs/design/maturity_map.yaml"], capture_output=True, text=True)
+    if log.returncode != 0:
+        raise RuntimeError(f"map history unreadable: {log.stderr.strip()[:200]}")
+    events: list[dict] = []
+    for line in reversed(log.stdout.splitlines()):
+        sha, at = line.split(" ", 1)
+        before, after = _map_at(f"{sha}^", repo), _map_at(sha, repo)
+        if before is None or after is None:
+            continue
+        for aid, b in before.items():
+            if b["cur"] is None or b["tgt"] is None or b["cur"] >= b["tgt"]:
+                continue
+            a = after.get(aid)
+            if a is not None and (a["cur"] is None or a["cur"] <= b["cur"]):
+                continue
+            if a is None:
+                c = (_map_at(sha, repo, "docs/design/maturity_map_closed.yaml") or {}).get(aid) or {}
+                moved = (f"closed off the live map at level {c.get('cur')} (was {b['cur']} "
+                         f"of {b['tgt']})")
+            else:
+                moved = f"level_current {b['cur']} -> {a['cur']}"
+            events.append({"atom": aid, "sha": sha, "at": _parse_ts(at).isoformat(),
+                           "lane": (a or b)["lane"], "what": moved,
+                           "to": None if a is None else a["cur"], "from": b["cur"]})
+    return events
+
+
+def items_from_level_moves(events: list[dict]) -> list[dict]:
+    """One done `atom_step` item per landed step, in the atom's own share row."""
+    items = []
+    for e in events:
+        side = FINDING_LANE_TO_SIDE.get(e["lane"] or "")
+        if side is None:
+            continue
+        tail = "left" if e["to"] is None else f"l{e['to']}"
+        items.append({**_gap_item(f"{atom_item_id(e['atom'])}-{tail}-{e['sha'][:7]}",
+                                  f"{e['atom']}: {e['what']} (landed)", side,
+                                  f"docs/design/maturity_map.yaml#{e['atom']}", None),
+                      "kind": "harness" if side == "building" else "feature",
+                      "source": "atom_step", "knowledge_gap": None, "atom": e["atom"],
+                      "opened_at": ATOM_STEP_OPENED_AT, "state": "done", "closed_at": e["at"],
+                      "done_evidence": f"{e['what']} at {e['sha'][:10]}",
+                      "finding_lane": e["lane"]})
+    return items
+
+
 KNOWLEDGE_GAP_LOG = PROJECT_DIR / "docs" / "institutional" / "reading_log_against_the_gaps.md"
 #: The log was set up on the director's two steers of 11 Nov; every gap in it dates from then or later.
 KNOWLEDGE_GAP_OPENED_AT = "2026-11-11T00:00:00+00:00"
@@ -473,9 +568,12 @@ def cutover_mode(path: Path = CUTOVER_FILE, source: str = "staging_findings") ->
 
 
 def all_items(staging_root: Path = STAGING_ROOT, items_dir: Path = ITEMS_DIR,
-              atoms: list[dict] | None = None, gaps: list[dict] | None = None) -> list[dict]:
+              atoms: list[dict] | None = None, gaps: list[dict] | None = None,
+              level_moves: list[dict] | None = None) -> list[dict]:
     """The store as the pick reads it: written items, plus derived ones not yet written. `atoms`
     is the map's live atoms when its flag is on in shadow, else None and no atom step is read.
+    `level_moves` are the steps the map's history shows landed (`level_move_events`); with atoms
+    and the live store and none given, the pick's own lookback is read, so every draw counts them.
 
     A written finding item takes its CONTENT (title, severity, lane, where the document now is)
     from its document on every read, and keeps its STATE in the store. That is the cut-over's one
@@ -503,11 +601,28 @@ def all_items(staging_root: Path = STAGING_ROOT, items_dir: Path = ITEMS_DIR,
         fresh.append(i)
         seen.add(i["id"])
     if atoms is not None:
+        if level_moves is None and items_dir == ITEMS_DIR:
+            level_moves = level_move_events(datetime.now(timezone.utc) - LEVEL_MOVE_LOOKBACK)
+        landed = items_from_level_moves(level_moves or [])
         steps = {i["id"]: i for i in items_from_maturity_map(atoms, atom_holds(atoms))[0]}
-        stored = [_refresh_derived(i, steps, "atom_step", "the map shows no level gap")
-                  for i in stored]
+        # A written step the map closed takes the date of the atom's last landed step, and that
+        # step is then not counted a second time beside it.
+        last = {i["atom"]: i for i in landed}
+        refreshed = [_refresh_derived(i, steps, "atom_step", "the map shows no level gap")
+                     for i in stored]
+        used = set()
+        for n, (was, now_) in enumerate(zip(stored, refreshed)):
+            hit = last.get(now_.get("atom"))
+            if (was.get("state") != "done" and now_["state"] == "done" and hit
+                    and now_.get("source") == "atom_step"):
+                refreshed[n] = {**now_, "closed_at": hit["closed_at"],
+                                "done_evidence": f"{now_['done_evidence']}; {hit['done_evidence']}"}
+                used.add(hit["id"])
+        stored = refreshed
         fresh += [i for i in steps.values() if i["id"] not in seen]
         seen |= set(steps)
+        fresh += [i for i in landed if i["id"] not in used and i["id"] not in seen]
+        seen |= {i["id"] for i in landed}
     if gaps is not None:
         live = {i["id"]: i for i in gaps}
         stored = [_refresh_derived(i, live, "knowledge_gap", "the gap has left the reading log")
@@ -1111,7 +1226,9 @@ def main(argv: list[str] | None = None) -> int:
         records = ([json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines() if ln]
                    if path.exists() else [])
         floor = _load_floor()
-        items = all_items(atoms=map_atoms(), gaps=knowledge_gap_items())
+        atoms = map_atoms()
+        items = all_items(atoms=atoms, gaps=knowledge_gap_items(),
+                          level_moves=level_move_events(start) if atoms is not None else None)
         print(format_window(window_reading(start, end, records, items, load_shares(), floor),
                             floor))
         return 0

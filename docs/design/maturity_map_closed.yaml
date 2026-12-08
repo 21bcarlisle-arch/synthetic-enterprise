@@ -5229,3 +5229,20 @@
   file_scope: ['simulation/customer_events.py', 'company/pricing/', 'docs/design/WHAT_A_HOUSEHOLD_DECIDES_ON.md', 'tests/simulation/test_the_decision_scale_is_pounds_on_both_sides.py']
   expert_hour: {status: not_attempted, last: null, findings: []}
   real_world_twin: "every GB price comparison site and the Ofgem cap headline itself, all of which present an annual GBP figure -- a household is told 'save £312 a year', never 'save 11%', so a supplier modelling the decision in percent is modelling a number the customer is never shown"
+
+- id: G3_method_ip_worktree_retro
+  notes_rehomed: [name]
+  lane: G_data_learning
+  value_stream: close_to_learn
+  epoch: 2
+  level_current: 0
+  level_target: 0
+  loop_stage: idle
+  dial_inherited: 2
+  provenance: proposal
+  records_rehomed: [evidence]
+  file_scope: []
+  simplifications_count: 3
+  expert_hour: {status: not_attempted, last: null, findings: []}
+  real_world_twin: "a firm capturing post-incident method lessons as reusable institutional playbook, not one-off notes"
+  depends_on: []

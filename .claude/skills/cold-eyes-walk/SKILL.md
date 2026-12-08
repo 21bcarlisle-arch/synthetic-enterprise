@@ -75,6 +75,13 @@ rather than eliminating it. Every recorded review carries `independence: false` 
    tension, on one page — independent of any automated data-layer consistency gate.
 5. Findings land in the adjudication ledger (`docs/observability/sanity_adjudication_ledger.json`)
    like any other; builder context is only consulted AFTER findings are filed, never before.
+6. **What this review did NOT ask, and why.** Every walk ends with this paragraph, and it gets
+   written most of all when the walk comes back clean. Name the questions the walk was not
+   scoped to answer (another page, another persona, the mechanism behind the figure, a question
+   nobody posed), each with the reason it was left out. A clean review answers only the question
+   it was asked: the June 2026 harness review was correct and still missed parallel worktrees for
+   six weeks, because nobody asked it how to run several builders at once
+   (`docs/retrospectives/2026-07-13-why-we-missed-worktrees-six-method-laws.md`, F2).
 
 ## Plausibility anchors (standing, complements the protocol)
 
