@@ -663,3 +663,81 @@ def test_the_window_counts_distinct_picks_not_draws_and_shows_undated_closes():
     assert picked["correctness"] == 1 and picked["world_feature"] == 2
     assert w["undated_done"] == {"supplier_feature": 1}
     assert "NO close time" in wi.format_window(w, 0.05)
+
+
+def _map_repo(tmp_path, versions):
+    """A git repo whose map takes each `(live, closed, iso_time)` in turn, one commit apiece."""
+    import os
+    import subprocess
+    repo = tmp_path / "repo"
+    (repo / "docs" / "design").mkdir(parents=True)
+
+    def block(aid, lane, cur, tgt):
+        return f"- id: {aid}\n  lane: {lane}\n  level_current: {cur}   # a note\n  level_target: {tgt}\n"
+
+    def git(*args, when=None):
+        env = {**os.environ, "GIT_AUTHOR_DATE": when or "", "GIT_COMMITTER_DATE": when or "",
+               "GIT_CONFIG_GLOBAL": "/dev/null"}
+        subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, env=env)
+    git("init", "-q")
+    for live, closed, when in versions:
+        (repo / "docs/design/maturity_map.yaml").write_text("".join(block(*b) for b in live))
+        (repo / "docs/design/maturity_map_closed.yaml").write_text("".join(block(*b) for b in closed))
+        git("add", "-A")
+        git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty",
+            "-m", when, when=when)
+    return repo
+
+
+def test_a_level_move_and_a_close_off_the_map_are_dated_landings_and_nothing_else_is(tmp_path):
+    """Defect named (8 Dec): a level move was never a landing, so EP5 moving to 2 left supplier at
+    0 landed and every draw went to supplier; and a close off the map carried no date. Over the
+    whole partition: a rise below target lands, a close with a gap lands, an unchanged level, a
+    rise past an already-met target and an unassessed atom do not."""
+    sup, world = "E_finance_treasury", "W2_customer_generator"
+    repo = _map_repo(tmp_path, [
+        ([("EP5", sup, 0, 3), ("B12", sup, 1, 2), ("W_met", world, 2, 2), ("W_null", world, "null", 3)],
+         [], "2026-11-30T10:00:00+00:00"),
+        ([("EP5", sup, 2, 3), ("B12", sup, 1, 2), ("W_met", world, 3, 2), ("W_null", world, 1, 3)],
+         [], "2026-12-03T10:00:00+00:00"),
+        ([("EP5", sup, 2, 3), ("W_met", world, 3, 2), ("W_null", world, 1, 3)],
+         [("B12", sup, 2, 2)], "2026-12-04T10:00:00+00:00"),
+        ([("EP5", sup, 2, 3), ("W_met", world, 3, 2), ("W_null", world, 1, 3)],
+         [("B12", sup, 2, 2)], "2026-12-05T10:00:00+00:00"),
+    ])
+    events = wi.level_move_events(datetime(2026, 12, 1, tzinfo=timezone.utc), repo)
+    assert [(e["atom"], e["at"][:10]) for e in events] == [("EP5", "2026-12-03"),
+                                                            ("B12", "2026-12-04")]
+    assert "closed off the live map at level 2" in events[1]["what"]
+    landed = wi.items_from_level_moves(events)
+    assert all(wi.validate(i) == [] for i in landed)
+    w = wi.window_reading(datetime(2026, 12, 1, tzinfo=timezone.utc),
+                          datetime(2026, 12, 8, tzinfo=timezone.utc), [], landed, SHARES, 0.05)
+    assert {r["row"]: r["landed"] for r in w["rows"]}["supplier_feature"] == 2
+    assert w["undated_done"] == {}
+    # The pick sees them too: supplier is no longer the row furthest below its share.
+    open_s = item("s", kind="feature", source="atom_step")
+    open_w = item("w", lane="world", kind="feature", source="atom_step")
+    now = datetime(2026, 12, 5, 12, tzinfo=timezone.utc)
+    assert wi.next_item([open_s, open_w], SHARES, now=now).item["id"] == "s"
+    assert wi.next_item([open_s, open_w, *landed], SHARES, now=now).item["id"] == "w"
+
+
+def test_a_written_step_the_map_closes_takes_the_moves_date_and_counts_once(tmp_path):
+    """Defect named (2 Dec): a written step closed by the map read done with no closed_at, so no
+    window could place it; and, once dated, counting it beside its own level move would land it
+    twice."""
+    root, items_dir = _staging(tmp_path, {}), tmp_path / "items"
+    gapped = [_atom("B12", "B_commercial", cur=1, tgt=2)]
+    wi.transition("atom-b12", "parked", revisit="2027-01-11", reason="r",
+                  items_dir=items_dir, staging_root=root, now=NOW, atoms=gapped)
+    moves = [{"atom": "B12", "sha": "7cb816c69e00", "at": "2026-12-02T00:26:00+00:00",
+              "lane": "B_commercial", "what": "closed off the live map at level 2", "to": None,
+              "from": 1}]
+    items = wi.all_items(root, items_dir, [], level_moves=moves)
+    b12 = [i for i in items if i.get("atom") == "B12"]
+    assert len(b12) == 1 and b12[0]["id"] == "atom-b12"
+    assert b12[0]["state"] == "done" and b12[0]["closed_at"] == "2026-12-02T00:26:00+00:00"
+    # Without the move it is still done, and still undated: nothing is guessed.
+    alone = {i["id"]: i for i in wi.all_items(root, items_dir, [], level_moves=[])}["atom-b12"]
+    assert alone["state"] == "done" and alone["closed_at"] is None

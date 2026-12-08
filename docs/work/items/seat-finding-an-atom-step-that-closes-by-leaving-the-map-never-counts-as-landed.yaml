@@ -1,0 +1,31 @@
+id: seat-finding-an-atom-step-that-closes-by-leaving-the-map-never-counts-as-landed
+title: An atom step that closes by leaving the map never counts as landed, so the
+  share pick cannot leave the supplier row
+lane: building
+kind: harness
+affects: null
+class: standard
+severity: LATENT
+source: finding
+evidence:
+- docs/staging/SEAT_FINDING_AN_ATOM_STEP_THAT_CLOSES_BY_LEAVING_THE_MAP_NEVER_COUNTS_AS_LANDED_2026-12-02.md
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: null
+blocked_by: []
+occurrences: 1
+state: done
+opened_at: '2026-12-02T00:00:00+00:00'
+chosen_at: null
+closed_at: '2026-12-08T12:19:25+00:00'
+chosen_by: null
+done_evidence: 'background/work_items.py level_move_events: a level rise below target
+  and a close off the map with a gap are dated landed steps; a written step the map
+  closes takes that date and counts once. Tests test_a_level_move_and_a_close_off_the_map_*
+  and test_a_written_step_the_map_closes_*; 1-8 Dec re-read in SEAT_PREREG_ONE_DAYS_DRAWS_AFTER_THE_MAP_CUT_OVER_AGAINST_THE_SHARES_2026-12-01.md
+  (fail -> cannot tell yet, supplier 0 -> 5 landed)'
+parked: null
+obsolete: null
+finding_lane: A_strategy_governance
