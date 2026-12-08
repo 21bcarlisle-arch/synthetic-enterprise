@@ -786,3 +786,87 @@ def test_a_declared_unit_with_no_process_stops_counting_after_the_grace(tmp_path
         records, now=at + timedelta(seconds=llj.STARTING_GRACE_SECONDS + 1))
     assert inside == {"longjob-seeds-a.service": 1000.0}, inside
     assert past == {}, past
+
+
+class _QueueRunner(_Runner):
+    """`_Runner`, plus a box with queue units waiting: {queue unit: (entered at, ExecStart argv)}."""
+
+    def __init__(self, queues: dict, **kw):
+        super().__init__(**kw)
+        self.queues = queues
+
+    def __call__(self, argv, **kw):
+        if argv[:3] == ["systemctl", "--user", "list-units"]:
+            self.calls.append(list(argv))
+            out = "".join(f"{u}.service loaded active running queued launch\n" for u in self.queues)
+            return subprocess.CompletedProcess(argv, 0, out, "")
+        if argv[:3] == ["systemctl", "--user", "show"] and argv[3].removesuffix(".service") in self.queues:
+            self.calls.append(list(argv))
+            at, exec_argv = self.queues[argv[3].removesuffix(".service")]
+            if self._requested(argv, "ActiveEnterTimestampMonotonic"):
+                return subprocess.CompletedProcess(argv, 0, f"ActiveEnterTimestampMonotonic={at}\n", "")
+            if self._requested(argv, "ExecStart"):
+                return subprocess.CompletedProcess(
+                    argv, 0, "ExecStart={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 "
+                    + " ".join(exec_argv) + " ; ignore_errors=no }\n", "")
+        return super().__call__(argv, **kw)
+
+
+def _queued(job, peak, *extra):
+    return ["-m", "background.launch_long_job", "--in-queue-unit", "--detach", "--job", job,
+            "--peak-mb", str(peak), *extra]
+
+
+def test_a_later_queued_job_cannot_take_the_room_an_earlier_one_waits_for(tmp_path, faked_path):
+    """THE DEFECT (7-8 Dec): every queue unit re-asked every 60 s and the first to fit won, so a
+    book queued at 02:37Z could take the room the P1 thesis pair had waited in since 23:33Z.
+
+    The partition first, over one box with room for either job but not both: the EARLIER waiter
+    is admitted (so the order is not a refusal of everything); the LATER one is refused naming the
+    earlier unit; and once the earlier queue has gone, the later one is admitted in its turn.
+
+    Fires on: the earlier waiters not counted at admission (the later job is admitted); the order
+    reversed (the earlier job is refused). A job's own queue needs no clause of its own: it entered
+    when the job did, so the strict "before" already leaves it out (mutated, 8 Dec: equivalent).
+    """
+    from background.resource_headroom import RESERVE_FOR_UNDECLARED_MB
+    guest = RESERVE_FOR_UNDECLARED_MB + 15000           # room for 12000 OR 10000, not both
+    queues = {"longjob-p1-pair-queued": (100, _queued("p1-pair", 12000)),
+              "longjob-ep1-book-queued": (200, _queued("ep1-book", 10000))}
+
+    def ask(job, peak, runner):
+        return llj.launch(job, ["python3", "-m", "tools.nothing"],
+                          artefact=str(tmp_path / f"{job}.json"), workdir=str(tmp_path),
+                          log=str(tmp_path / f"{job}.log"), records_path=tmp_path / f"{job}.rec",
+                          runner=runner, peak_mb=peak, residents=lambda: [],
+                          guest_total_mb=guest, expect_minutes=30)
+
+    earlier = _QueueRunner(queues)
+    assert ask("p1-pair", 12000, earlier)["unit"] == llj.unit_name("p1-pair")
+    assert _started(earlier), "the earlier waiter was not admitted: the order refuses everything"
+
+    later = _QueueRunner(queues)
+    with pytest.raises(llj.NoRoom) as refused:
+        ask("ep1-book", 10000, later)
+    assert "longjob-p1-pair.service" in str(refused.value)
+    assert not _started(later)
+
+    in_turn = _QueueRunner({"longjob-ep1-book-queued": queues["longjob-ep1-book-queued"]})
+    assert ask("ep1-book", 10000, in_turn)["unit"] == llj.unit_name("ep1-book")
+
+
+def test_a_direct_launch_queues_behind_every_waiter_and_an_artefact_wait_holds_no_room(tmp_path):
+    """A launch with no queue unit of its own entered now, so every room-waiter is ahead of it; a
+    queue still awaiting a file is not waiting for room (24 Nov, A4) and holds none.
+
+    Fires on: a direct launch treated as ahead of the queue; an unmet await counted as room held.
+    """
+    absent = str(tmp_path / "not-yet.txt")
+    queues = {"longjob-a-queued": (100, _queued("a", 7000)),
+              "longjob-b-queued": (200, _queued("b", 5000, "--awaits", absent))}
+    assert llj.queued_ahead("fresh", runner=_QueueRunner(queues)) == {"longjob-a.service": 7000.0}
+    (tmp_path / "not-yet.txt").write_text("")
+    assert llj.queued_ahead("fresh", runner=_QueueRunner(queues)) == {
+        "longjob-a.service": 7000.0, "longjob-b.service": 5000.0}
+    assert llj.queued_ahead("b", runner=_QueueRunner(queues)) == {"longjob-a.service": 7000.0}
+    assert llj.queued_ahead("a", runner=_QueueRunner(queues)) == {}

@@ -803,7 +803,8 @@ def launch(job: str, command: list, *, artefact: str, workdir: str | None = None
         verdict = co_residence(
             peak_mb, [r for r in residents() if r["pid"] != me], guest_total_mb,
             declared=declared_peaks(records_path), wait_for_pid=wait_for_pid,
-            reserved=_live_reserved_by_pid(), starting=declared_starting(records_path))
+            reserved=_live_reserved_by_pid(),
+            starting={**queued_ahead(job, runner=runner), **declared_starting(records_path)})
         if not verdict["admitted"]:
             raise NoRoom(verdict["reason"])
         say(f"  . {verdict['reason']}")
@@ -947,16 +948,82 @@ def unmet_awaits(unit: str, *, runner=subprocess.run) -> list[str] | None:
     ARTEFACT, not on room, and a reader that yields to queued jobs must not yield to it -- on
     24 Nov the A4 queue waited for a file the owed book's readers make, and sim-runner deferred
     that book for it."""
+    tokens = _exec_tokens(unit, runner)
+    if tokens is None:
+        return None
+    return [a for a in _awaited(tokens) if not Path(a).exists()]
+
+
+def _exec_tokens(unit: str, runner) -> list[str] | None:
+    """A unit's ExecStart argv, read off systemd; None when it cannot say."""
     try:
         res = runner(["systemctl", "--user", "show", unit, "-p", "ExecStart"],
                      capture_output=True, text=True, timeout=30)
     except Exception:  # noqa: BLE001 -- cannot tell is its own answer
         return None
-    if res.returncode != 0 or "argv[]=" not in res.stdout:
+    if res.returncode != 0 or "argv[]=" not in (res.stdout or ""):
         return None
-    tokens = res.stdout.split("argv[]=", 1)[1].split(" ; ", 1)[0].split()
-    awaited = [tokens[i + 1] for i, t in enumerate(tokens[:-1]) if t == "--awaits"]
-    return [a for a in awaited if not Path(a).exists()]
+    return res.stdout.split("argv[]=", 1)[1].split(" ; ", 1)[0].split()
+
+
+def _awaited(tokens: list[str]) -> list[str]:
+    return [tokens[i + 1] for i, t in enumerate(tokens[:-1]) if t == "--awaits"]
+
+
+def queued_ahead(job: str, *, runner=subprocess.run) -> dict:
+    """{job unit leaf: declared peak MB} for every queue unit that began waiting BEFORE `job`'s own.
+
+    THE DEFECT (7-8 Dec). Every queue unit re-asked for room every 60 s and the first to fit won,
+    so a book queued at 02:37Z could take the room a thesis pair had waited in since 23:33Z -- and
+    the pair had already lost it once, to a book launched two hours after it. Counting each
+    earlier waiter at its declared peak, as `co_residence` counts a job just starting, makes the
+    room an earlier waiter needs unavailable to a later one, and leaves a later job free to start
+    in whatever room is left over. A launch with no queue unit of its own entered NOW, so every
+    live queue is ahead of it. A queue still awaiting an artefact is not waiting for room and is
+    skipped (24 Nov, A4); one that declared no peak cannot be admitted and holds nothing. Cannot
+    tell is no queue: the order this restores is lost, the room is not invented.
+    """
+    try:
+        res = runner(["systemctl", "--user", "list-units", "--plain", "--no-legend",
+                      "--state=active,activating", "longjob-*-queued*"],
+                     capture_output=True, text=True, timeout=30)
+    except Exception:  # noqa: BLE001 -- cannot tell is its own answer
+        return {}
+    if res.returncode != 0:
+        return {}
+    units = [line.split()[0] for line in (res.stdout or "").splitlines() if line.strip()]
+    mine = queue_unit_name(job)
+
+    def entered(unit):
+        try:
+            out = runner(["systemctl", "--user", "show", unit, "-p",
+                          "ActiveEnterTimestampMonotonic"], capture_output=True, text=True,
+                         timeout=30).stdout or ""
+            value = int(out.strip().split("=", 1)[1])
+        except Exception:  # noqa: BLE001
+            return None
+        return value or None
+
+    own = next((entered(u) for u in units if u.removesuffix(".service") == mine), None)
+    ahead = {}
+    for unit in units:
+        name = unit.removesuffix(".service")
+        if not name.endswith("-queued"):
+            continue
+        at = entered(unit)   # its own queue unit entered when it did, so `>=` skips it too
+        if own is not None and (at is None or at >= own):
+            continue
+        tokens = _exec_tokens(unit, runner)
+        if not tokens or [a for a in _awaited(tokens) if not Path(a).exists()]:
+            continue
+        flat = [x for t in tokens for x in (t.split("=", 1) if t.startswith("--peak-mb=") else [t])]
+        try:
+            peak = float(flat[flat.index("--peak-mb") + 1])
+        except (ValueError, IndexError):
+            continue
+        if peak > 0:
+            ahead[_as_cgroup_leaf(name.removesuffix("-queued"))] = peak
+    return ahead
 
 
 def hand_off_queue(argv: list, job: str, *, cwd: str | None = None, runner=subprocess.run,
