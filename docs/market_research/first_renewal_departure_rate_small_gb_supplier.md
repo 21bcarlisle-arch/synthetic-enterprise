@@ -91,3 +91,14 @@ departures (`observed_book_renewals`, from the company's own settled records). I
 `no_book_renewal_decisions` until the book has decided a renewal, and nothing is shrunk toward a
 picked number. Once a prior is sourced, `BookRenewalRecord.hazard` returns it for an undecided book.
 Shrinking toward it then needs a sourced strength as well.
+
+**Correction, 2026-12-08.** The paragraph above describes H2 as it stood on 2026-10-01. H2 now values
+on the book's all-cause exit life table by tenure year (`BookExitRecord`), not on renewal departures,
+and is blank under `no_book_exits` only while the book has had no exit. That table's year-1 row is
+the book's own observed first-year hazard, so an account that has not yet renewed needs no prior. It
+is valued on that row from its own margin per settled year. Until 2026-12-08 such accounts were still
+blanked: `_clv_observables` took "who is valued" from the enterprise value, which drops accounts with
+no renewal point. At the 2020 snapshot of run `856758c1e9`, that blanked 41 of 190 supplied accounts as
+`no_margin_observed`. The gap this page names is unchanged. It is the *per-renewal external* rate for a
+small supplier, and it still has no reader. H1 still blanks a first-year account under
+`no_renewal_observed`.

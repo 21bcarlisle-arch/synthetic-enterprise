@@ -250,3 +250,47 @@ def test_each_snapshot_publishes_the_position_it_read_the_table_from():
         assert got == {a: want.get(a) for a in got}
     assert years["2024"]["accounts"]["S"]["next_tenure_year"] == 6
     assert years["2020"]["accounts"]["S"]["next_tenure_year"] == 2
+
+
+# 7. ---------------------------------------------------------------------------
+
+
+def test_a_supplied_account_with_no_renewal_yet_is_valued_on_the_tables_first_year():
+    """The life table's year-1 row exists for the accounts that have not renewed yet, so
+    they are valued; the enterprise value's renewal-point gate no longer decides who is.
+
+    One control over the whole partition: a first-year supplied account is valued on H2 and
+    blank on H1 under `no_renewal_observed`, a renewed account is valued on both, and a
+    ceased account stays unvalued. Under the old gate (margin only for accounts in
+    `enterprise_value["by_customer"]`) the first-year account arrived with no margin and
+    every H2 here read `no_margin_observed`, which is how 41 of 190 supplied accounts at the
+    2020 snapshot were blanked with their margin sitting beside them.
+    """
+    from company.analytics.customer_value_view import _clv_observables
+
+    churn_risk = {
+        "NEW": [],
+        "OLD": [{"renewal_period": "2020-03", "churn_probability": 0.2}],
+        "GONE": [],
+    }
+    # The enterprise value drops accounts with no renewal point and ceased accounts.
+    ev = {"by_customer": {"OLD": {"avg_annual_net_margin_gbp": 999.0}}}
+    margins = {"NEW": 100.0, "OLD": 80.0, "GONE": 50.0}
+    obs = {o.account_id: o for o in _clv_observables(
+        churn_risk, ev, [], {"GONE"}, {"NEW": 1, "OLD": 2, "GONE": 1}, margins)}
+    assert obs["NEW"].annual_margin_gbp == pytest.approx(100.0)
+    assert obs["OLD"].annual_margin_gbp == pytest.approx(80.0)
+    assert obs["GONE"].annual_margin_gbp is None
+
+    table = (_year(1, 0.22), _year(2, 0.25))
+    book = BookExitRecord(account_years=50.0, exits=2, tenure_years=table)
+    out = {a: estimate_account(o, book_exits=book) for a, o in obs.items()}
+    new_h1 = out["NEW"].horizon(Horizon.CONTRACT_TERM)
+    new_h2 = out["NEW"].horizon(Horizon.TENURE_EXPECTED)
+    assert new_h2.value_gbp == pytest.approx(survival_discounted_value_by_year_gbp(
+        100.0, book.forward_hazards(1), DISCOUNT_RATE))
+    assert new_h1.value_gbp is None
+    assert Exclusion.NO_RENEWAL_OBSERVED.value in str(new_h1.population.as_published_dict())
+    assert out["OLD"].horizon(Horizon.TENURE_EXPECTED).value_gbp is not None
+    assert out["OLD"].horizon(Horizon.CONTRACT_TERM).value_gbp is not None
+    assert out["GONE"].horizon(Horizon.TENURE_EXPECTED).value_gbp is None

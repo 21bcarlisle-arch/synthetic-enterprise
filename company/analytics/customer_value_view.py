@@ -506,9 +506,15 @@ def _clv_observables(
         # than raising inside a run.
         row = roster.get(account_id, {})
         margin = by_account.get(account_id, {}).get("avg_annual_net_margin_gbp")
-        if margin is not None and margins_per_settled_year is not None:
-            # Who is valued stays the enterprise value's call (supplied, with a renewal
-            # point); what one year of them is worth is `settled_year_margins`.
+        if margins_per_settled_year is not None and account_id not in ceased:
+            # Every SUPPLIED account with a settled month is valued, renewal point or not.
+            # The enterprise value drops accounts with no renewal point, a gate EP1 kept
+            # from when H2 needed the account's own latest renewal. H2 now reads the
+            # book's life table, whose tenure-year-1 row covers exactly these accounts, so
+            # the gate blanked 41 of 190 supplied accounts at the 2020 snapshot as
+            # `no_margin_observed` while their margin sat beside them (and they realise
+            # less than the ones scored: 1bc7e11650). H1 still blanks them, under its own
+            # reason, `no_renewal_observed`.
             margin = margins_per_settled_year.get(account_id)
         acquisition_date = str(row.get("acquisition_date", ""))
         observables.append(
