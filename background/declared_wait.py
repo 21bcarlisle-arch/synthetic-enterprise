@@ -76,6 +76,19 @@ def watcher_armed(unit: str, unit_active=unit_is_active) -> bool:
     return False
 
 
+def writer_live(unit: str, unit_active=unit_is_active) -> bool:
+    """A long job's writer is live while `<job unit>` OR its `<job unit>-queued` twin is active.
+
+    The other direction from `watcher_armed`: a register row names the JOB unit, and a relaunch
+    that has to wait sits in the queue twin with no new row until it is admitted -- so a row
+    settled DIED by the previous run reads dead while its relaunch is queued (P1's book pair, 7-8
+    Dec, reported as a dead edge with `-queued` active)."""
+    base = unit[:-len(".service")] if unit.endswith(".service") else unit
+    if base.endswith(_QUEUE_SUFFIX):
+        base = base[:-len(_QUEUE_SUFFIX)]
+    return unit_active(base + ".service") or unit_active(base + _QUEUE_SUFFIX + ".service")
+
+
 def _file_mtime(path: str) -> float | None:
     try:
         return os.stat(path).st_mtime
