@@ -182,6 +182,13 @@ def _printed_registers(bill_registers, printed_consumption_kwh, printed_commodit
         return None
     kwh_total = sum(r["consumption_kwh"] for r in bill_registers)
     gbp_total = sum(r["commodity_amount_gbp"] for r in bill_registers)
+    if (not printed_consumption_kwh and not printed_commodity_amount_gbp
+            and all(not r["consumption_kwh"] and not r["commodity_amount_gbp"]
+                    for r in bill_registers)):
+        # A two-rate meter that used nothing still prints each rate, at 0 (SLC 22A.3).
+        return [{"register_id": REGISTER_ID[r["label"]], "label": r["label"],
+                 "consumption_kwh": 0.0, "amount_gbp": 0.0, "unit_rate_p_per_kwh": None}
+                for r in bill_registers]
     if kwh_total <= 0 or gbp_total <= 0:
         return None
     printed = []
