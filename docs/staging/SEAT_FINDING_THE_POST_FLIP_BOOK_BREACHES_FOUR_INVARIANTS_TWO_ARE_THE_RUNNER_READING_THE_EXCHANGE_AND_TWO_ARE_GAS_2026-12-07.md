@@ -334,3 +334,68 @@ the grade above had already landed on origin in `bd0437e564`. Re-read at draw: b
 the asks, CARBON on the first ad3ce502aa book and each gas ESTIMATED_RUN read against its AQ in force and
 shape, are answered above. Nothing was re-run or re-graded. The remainder, running the same-period switch
 pair, is carried by `grade-same-period-switch-pair-on-the-post-flip-book`.
+
+## The same-period switch graded on a pair (8 Dec, item `grade-same-period-switch-pair-on-the-post-flip-book`)
+
+**The pair.** This is one commit, 856758c1e9 (it carries ad3ce502aa and 151e44f943; it predates ae4fe0cd92), one
+seed and one world, with only `DecisionPolicy.bill_estimate_reads_the_same_period_first` differing. The pair
+was launched by another lane at 23:17 on 7 Dec as `d48-same-period-pair-856758c1e9`, and both arms finished
+at 01:53. It was not re-run here. Its driver graded the ledger alone, where ESTIMATED_RUN reads NOT_IN_EXPORT
+(`printed_invoices`). So each arm's printed pages were built here from that arm's own run output and ledger,
+by `generate_customer_data` then `generate_invoice_data` (the publisher's order) into a directory of the
+arm's own. The runner was then run with `--printed`. Scripts and outputs are in `/var/tmp/se-sp-grade/` and
+`/var/tmp/se-sp-pair/` (`inv_printed_{off,on}.json`, `estrun_{off,on}.json`). The payment-ledger,
+consumption and carbon steps were not built, so the rows that need them are not graded here.
+
+**The off twin is not the 7 Dec book.** It also reads 7, but they are a different seven.
+PROS-2017-0297g has no page on this book. PROS-2019-0302 electricity (3.103) and PROS-2019-0302g gas
+(0.322) are new. So the 7 Dec hand predictions for 0297g cannot be graded, and per the 25 Nov
+pre-registration the arm is graded against its own flag-off twin.
+
+**ESTIMATED_RUN: 7 -> 3 (predicted 5, range [4, 8]). The range is refuted on the low side, and no new
+breach appears.**
+
+| Run | off | on | Predicted |
+|---|---|---|---|
+| PROS-2016-0374g gas Jul-Aug 2023 | 3.146 | leaves | leaves (2.10). Held |
+| PROS-2019-0302 elec Jun-Jul 2021 | 3.103 | leaves | not on the 7 Dec book |
+| PROS-2019-0302g gas May-Jul 2024 | 0.322 | leaves | not on the 7 Dec book |
+| SYN-2016-565 elec Jun-Jul 2019 | 3.06 | leaves | excepted (a), not predicted to leave |
+| OCC-984394008a4bg gas Jun-Aug 2023 | 0.312 | 0.312 | stays. Held |
+| PROS-2016-0203 elec May-Aug 2022 | 3.126 | **3.016** | stays. Held, 0.016 over the line |
+| PROS-2017-0396g gas Feb-Sep 2019 | 7.144 | **8.272** | stays. Held, and worse: on the pre-pump same season |
+
+**Electricity (25 Nov pre-registration).**
+- Breaches go 3 -> 1. Prediction 3 said (a) would not be cleared as a class, and it holds by one row,
+  PROS-2016-0203, at 3.016.
+- The coupled electricity gap (`tools.couple_w2_36_d48 --book`) goes 0.4306 -> 0.3378. The prediction was a
+  small move, -0.005 to 0.39 [0.37, 0.405] from 0.3955. That is refuted: the move is about 18 times the
+  prediction, and below its range. (The stated refutation, above 0.405, is not met.)
+- Read this with care: the gap's no-skill reference is built from each book's own estimates, so it moved too
+  (206 -> 228 kWh). The like-for-like figure is the company's own MAE: electricity 88.85 -> 76.88 kWh (-13.5%),
+  gas 280.08 -> 277.40 (-1.0%).
+- The 25 Nov rows 1-7 are a different book's accounts, so they are not graded here.
+
+**The switch breaks another row: INV_ESTIMATE_FOLLOWS_THE_LATEST_ACTUAL_READS goes 0 -> 482 breached (90 ->
+1,256 flagged), on 132 accounts (187 electricity bills, 295 gas).**
+- All 482 are bills the switch moved: their kWh differs from the off twin's same bill. In all, the switch
+  moved 7,383 of the book's 18,219 estimated bills.
+- The row grades an estimate against the policy the supplier *declares* (`declared_policy`), and that policy
+  has no same-period rung. On the reads rung, an estimate must sit within the references ending at the last
+  actual read. A same-season advance from a year earlier is not one of those.
+- Part of this is the declaration lagging the build, which is how `quote_figure_moves_at_each_read` was added
+  on 26 Nov. But not all of it can be. The row's statement also requires that after a read confirms a step
+  change, the next estimate lies between the latest and the longer advance. A same-season figure from before
+  the change ignores it. PROS-2017-0396g's 7.1 -> 8.3 is that case on the other row.
+
+**Disposition.**
+- The switch stays off. On the pair it removes four ESTIMATED_RUN breaches and adds 482 elsewhere, so the
+  publish would be refused harder, not released.
+- The exception is not widened, and it is not re-based. The live book is flag-off and still reads 7 > 6.
+  With the switch on, the count passes (3 ≤ 6), but two of the three (OCC-984394008a4bg flat home, 0396g AQ
+  level) are causes its reason does not name. That would be a count pass, not a cause pass.
+- What the switch needs before it can be turned on is a design step, K8 first, and it is not built here:
+  1. `declared_policy` gains a same-period rung.
+  2. The same-period route yields to a read-confirmed step change (no same-season advance from before the
+     latest change in level).
+  3. The pair is then re-run at a commit carrying ae4fe0cd92, which moves 0396g's case on its own.

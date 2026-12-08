@@ -48,3 +48,21 @@ Rows 1, 2 and 5 leave the exception's licensed set. The exception is re-based do
 reason still covers, and its reason is amended. The cause becomes "no same-season advance held within
 two years", which is true of rows 3, 4 and 6. Turning the switch on is a separate decision, made on
 the graded book and recorded beside this file.
+
+## Graded 8 Dec on a pair at 856758c1e9, not f2c6979d01
+
+The pair is at 856758c1e9, not f2c6979d01, so this is the "graded against a flag-off twin built at the same
+commit" case. Full grade:
+`docs/staging/SEAT_FINDING_THE_POST_FLIP_BOOK_BREACHES_FOUR_INVARIANTS_TWO_ARE_THE_RUNNER_READING_THE_EXCHANGE_AND_TWO_ARE_GAS_2026-12-07.md`,
+section "The same-period switch graded on a pair".
+
+1. E1 goes 7 -> 3 on the twin. None of the stated refutations fires (E1 is not above 7). The rows named
+   above are another book's accounts, so they are not graded one by one.
+2. The coupled electricity gap goes 0.4306 -> 0.3378. **The "small effect" claim was wrong**: the move is
+   about 18 times the prediction. The no-skill reference moved with the book, and the company's own
+   electricity MAE fell 13.5%.
+3. Holds by one row: PROS-2016-0203 (a) still breaches, at 3.016.
+
+**Not in the predictions:** INV_ESTIMATE_FOLLOWS_THE_LATEST_ACTUAL_READS goes 0 -> 482, every one a bill the
+switch moved. **The switch stays off.** Turning it on waits on a same-period rung in that row's declared policy,
+and on the route yielding to a read-confirmed step change.
