@@ -327,3 +327,53 @@ def test_a_dry_run_that_cannot_run_still_arms_and_says_so():
                      message_gate=lambda argv, cwd: (None, "no repo here"))
     assert rc == 0 and armed
     assert "MESSAGE DRY RUN NOT RUN (no repo here)" in out.getvalue()
+
+
+def _arm_content(tmp_path, repo_path: str, text: str):
+    src = tmp_path / Path(repo_path).name
+    src.write_text(text, encoding="utf-8")
+    armed = []
+    out = io.StringIO()
+    rc = bl.hand_off(["-m", "m", "--content", f"{repo_path}={src}", repo_path], cwd=str(ROOT),
+                     env=TURN, out=out, running=lambda unit: False, follow=lambda *a, **k: 0,
+                     launch=lambda argv, cwd, env: armed.append(argv) or ("longjob-land-x", "/x"),
+                     message_gate=lambda argv, cwd: (0, ""))
+    return rc, armed, out.getvalue()
+
+
+def test_a_change_set_a_cheap_gate_reds_is_never_armed_and_a_clean_one_is(tmp_path):
+    """Six executor landings died on cheap gates on 7-8 Dec, each after holding the landing-gate
+    lock: three on a work item with no chain to the map (1796682095, 1796684055, 1796689987), one
+    on a staging document with no severity header (1796691979), one at the level gate (1796684414)
+    and one on the ruff ratchet (1796695377). Over the partition, against the tree each landing
+    would create: a file gaining a ruff violation and an unheadered staging document are refused
+    before arming, naming the gate; the same file with a harmless comment IS armed.
+
+    MUTATION (must fire): delete the `dry_run_cheap_gates` call in `hand_off` (both reds arm), have
+    `cheap_gates_in_index` return 0 always (both reds arm), or 1 always (the clean set refuses)."""
+    head = subprocess.run(["git", "show", "HEAD:background/bounded_landing.py"], cwd=str(ROOT),
+                          capture_output=True, text=True, check=True).stdout
+    clean = _arm_content(tmp_path, "background/bounded_landing.py", head + "# a harmless note\n")
+    ruff = _arm_content(tmp_path, "background/bounded_landing.py",
+                        head + "import os as _never_used\n")
+    doc = _arm_content(tmp_path, "docs/staging/CHEAP_GATE_PROBE_2026-12-08.md",
+                       "# A probe\n\nNo header.\n")
+
+    assert clean[0] == 0 and clean[1], clean[2]
+    assert ruff[0] == bl.CHEAP_GATE_RED_RC and ruff[1] == [], ruff[2]
+    assert "test_no_changed_file_gains_a_ruff_violation" in ruff[2] and "F401 0->1" in ruff[2]
+    assert doc[0] == bl.CHEAP_GATE_RED_RC and doc[1] == [], doc[2]
+    assert "_staging_severity_check" in doc[2] and "_staging_chain_check" in doc[2]
+
+
+def test_a_cheap_gate_dry_run_that_cannot_run_still_arms_and_says_so():
+    """MUTATION (must fire): treat `None` as a refusal (nothing arms), or drop the NOT RUN line."""
+    out = io.StringIO()
+    armed = []
+    rc = bl.hand_off(["-m", "m", "a.py"], cwd="/tmp", env=TURN, out=out,
+                     launch=lambda argv, cwd, env: armed.append(argv) or ("u", "/x"),
+                     follow=lambda *a, **k: 0, running=lambda unit: False,
+                     message_gate=lambda argv, cwd: (0, ""),
+                     cheap_gates=lambda argv, cwd: (None, "no repo here"))
+    assert rc == 0 and armed
+    assert "CHEAP-GATE DRY RUN NOT RUN (no repo here)" in out.getvalue()

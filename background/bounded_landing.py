@@ -292,6 +292,18 @@ MSG_HOOK_REL = "tools/git-hooks/commit-msg"
 DRY_RUN_TIMEOUT_SECONDS = 300
 
 
+def _landing_tree(args, root: Path) -> tuple[str, str]:
+    """(HEAD, the tree this landing would create), built the way the unit's extract builds it."""
+    from tools import surgical_land as sl
+
+    content: dict = {k: None for k in args.content_remove}
+    for spec in args.content:
+        repo_path, _, src = spec.partition("=")
+        content[repo_path] = Path(src).read_bytes()
+    parent = sl._git_text(root, "rev-parse", "HEAD")
+    return parent, sl.build_resulting_tree(root, list(args.paths), parent, content)
+
+
 def dry_run_message_gate(argv: list, cwd: str, *, runner=subprocess.run) -> tuple[int | None, str]:
     """Run HEAD's `commit-msg` chain on this landing's message, with a throwaway index holding the
     tree the landing would create, so the level-move and REUSE legs read the same staged change
@@ -314,12 +326,7 @@ def dry_run_message_gate(argv: list, cwd: str, *, runner=subprocess.run) -> tupl
         return None, "a --merge landing's REUSE leg needs MERGE_HEAD, which only the extract has"
     root = Path(cwd)
     try:
-        content: dict = {k: None for k in args.content_remove}
-        for spec in args.content:
-            repo_path, _, src = spec.partition("=")
-            content[repo_path] = Path(src).read_bytes()
-        parent = sl._git_text(root, "rev-parse", "HEAD")
-        tree = sl.build_resulting_tree(root, list(args.paths), parent, content)
+        parent, tree = _landing_tree(args, root)
         hook = runner(["git", "show", f"{parent}:{MSG_HOOK_REL}"], cwd=cwd, capture_output=True,
                       timeout=60)
         if hook.returncode != 0:
@@ -339,9 +346,105 @@ def dry_run_message_gate(argv: list, cwd: str, *, runner=subprocess.run) -> tupl
     return r.returncode, (r.stdout or "") + (r.stderr or "")
 
 
+#: `hand_off`'s exit status when a cheap pre-commit gate is red on the tree the landing would create.
+CHEAP_GATE_RED_RC = 6
+
+
+def cheap_gates_in_index() -> tuple[int, str]:
+    """The pre-commit gates that refused six executor landings on 7-8 Dec, run against the index in
+    `GIT_INDEX_FILE` (the tree a landing would create) with HEAD as its parent: the staging branch of
+    `pre_commit_test_gate.main` (landed claims, severity header, room, chain to the map), the
+    store-record check, `level_promotion_gate`, and the ruff shrink-only ratchet
+    (`test_no_changed_file_gains_a_ruff_violation`) on each staged Python file. Each red is named by
+    its gate. These are the gates' own functions, not copies; the unit still runs the whole chain.
+
+    NOT `_class_consolidation_check` (`finding_classes --check`): it reads the WORKING tree, so in a
+    shared tree it reds on other lanes' unlanded documents -- measured on its first probe, 8 Dec:
+    three TWO ROOMS lines this landing did not write. A false refusal here costs more than the
+    death it saves, because nothing is armed at all."""
+    from tools import pre_commit_test_gate as g
+
+    staged = g.staged_files()
+    checks = [("_record_landing_claim_check", g._record_landing_claim_check)]
+    if any(p.startswith(g.STAGING_ROOM_PREFIX) for p in staged):
+        checks = [("_landed_manifest_check", g._landed_manifest_check),
+                  ("_staging_severity_check", g._staging_severity_check),
+                  ("_staging_room_check", g._staging_room_check),
+                  ("_staging_chain_check", g._staging_chain_check)] + checks
+    reds = []
+    for name, check in checks:
+        ok, detail = check(staged)
+        if not ok:
+            reds.append(f"pre_commit_test_gate.{name}: {detail}")
+    level = subprocess.run([sys.executable, "tools/level_promotion_gate.py"], capture_output=True,
+                           text=True, timeout=DRY_RUN_TIMEOUT_SECONDS)
+    if level.returncode != 0:
+        reds.append(f"tools/level_promotion_gate.py (rc={level.returncode}): "
+                    + (level.stderr or level.stdout).strip())
+    for rel in (p for p in staged if p.endswith(".py")):
+        before = _ruff_counts(f"HEAD:{rel}", rel)
+        after = _ruff_counts(f":{rel}", rel)
+        rose = {k: (before.get(k, 0), v) for k, v in after.items() if v > before.get(k, 0)}
+        if rose:
+            reds.append("tests/architecture/test_static_quality_ratchet.py::test_no_changed_file_"
+                        f"gains_a_ruff_violation: {rel} gained "
+                        + ", ".join(f"{k} {b}->{a}" for k, (b, a) in sorted(rose.items())))
+    return (1 if reds else 0), "\n".join(reds)
+
+
+def _ruff_counts(spec: str, rel: str) -> dict:
+    """Ruff violation counts by code for the blob `spec`, linted as if it lived at `rel`; a blob
+    that does not exist (a new file's HEAD side) counts nothing."""
+    blob = subprocess.run(["git", "show", spec], capture_output=True, text=True, timeout=60)
+    if blob.returncode != 0:
+        return {}
+    r = subprocess.run([sys.executable, "-m", "ruff", "check", "--output-format=json",
+                        "--stdin-filename", rel, "-"], input=blob.stdout, capture_output=True,
+                       text=True, timeout=120)
+    if r.returncode not in (0, 1):
+        raise RuntimeError(f"ruff exit {r.returncode}: {r.stderr.strip()[-200:]}")
+    counts: dict = {}
+    for item in json.loads(r.stdout or "[]"):
+        code = item.get("code") or "invalid-syntax"
+        counts[code] = counts.get(code, 0) + 1
+    return counts
+
+
+def dry_run_cheap_gates(argv: list, cwd: str, *, runner=subprocess.run) -> tuple[int | None, str]:
+    """`cheap_gates_in_index` on the tree this landing would create, in a child process holding a
+    throwaway index of that tree. `(rc, what was red)`, or `(None, why)` when it did not run --
+    which, as for the message dry run, arms the landing: the unit still runs every gate."""
+    from tools import surgical_land as sl
+
+    try:
+        args, _ = sl.build_parser().parse_known_args(list(argv))
+    except SystemExit:
+        return None, "its argv did not parse; surgical_land will say why"
+    if args.verify or not args.message:
+        return None, "it is not a landing"
+    if args.merge:
+        return None, "a --merge landing's change set is the other parent's, which only the extract has"
+    try:
+        _, tree = _landing_tree(args, Path(cwd))
+        with tempfile.TemporaryDirectory(prefix="se-cheap-gates-") as tmp:
+            env = dict(os.environ, GIT_INDEX_FILE=str(Path(tmp, "index")))
+            if runner(["git", "read-tree", tree], cwd=cwd, env=env, capture_output=True,
+                      timeout=60).returncode != 0:
+                return None, f"the landing's tree {tree[:9]} could not be read into an index"
+            r = runner([sys.executable, "-c", "import sys; from background.bounded_landing import "
+                        "cheap_gates_in_index as c; rc, said = c(); print(said); sys.exit(rc)"],
+                       cwd=cwd, env=env, capture_output=True, text=True,
+                       timeout=DRY_RUN_TIMEOUT_SECONDS)
+    except Exception as exc:  # noqa: BLE001 - named in the output; the unit still gates
+        return None, f"{type(exc).__name__}: {exc}"
+    if r.returncode not in (0, 1):
+        return None, f"the dry run itself failed (rc={r.returncode}): {r.stderr.strip()[-400:]}"
+    return r.returncode, (r.stdout or "").strip()
+
+
 def hand_off(argv: list, *, cwd: str | None = None, env=None, launch=None, follow=None,
              salvage=None, now: float | None = None, out=None, running=None,
-             message_gate=None) -> int | None:
+             message_gate=None, cheap_gates=None) -> int | None:
     """None: land in place. An int: the landing was handled here, and this is its exit status --
     `DETACHED_RC` when it is still running in its own unit and the turn should end, 4 when its
     landed signal is one a running unit already holds (`signal_holder`).
@@ -356,7 +459,9 @@ def hand_off(argv: list, *, cwd: str | None = None, env=None, launch=None, follo
     followed, which then returns at once with its real status.
 
     `MESSAGE_RED_RC` when the landing's message is refused by `dry_run_message_gate`: nothing is
-    armed, and the gate's own words are printed while the turn can still fix the message."""
+    armed, and the gate's own words are printed while the turn can still fix the message.
+    `CHEAP_GATE_RED_RC` when `dry_run_cheap_gates` finds a cheap pre-commit gate red: likewise.
+    Message first: it is the cheaper question."""
     env = os.environ if env is None else env
     out = out or sys.stdout
     if not in_bounded_turn(env):
@@ -386,6 +491,15 @@ def hand_off(argv: list, *, cwd: str | None = None, env=None, launch=None, follo
               "nobody left to fix it. Fix the message and re-run; nothing was armed or changed. "
               f"The gate said:\n{said.rstrip()}", file=out)
         return MESSAGE_RED_RC
+    grc, said = (cheap_gates or dry_run_cheap_gates)(list(argv), cwd)
+    if grc is None:
+        print(f"CHEAP-GATE DRY RUN NOT RUN ({said}); the unit still runs every gate.", file=out)
+    elif grc != 0:
+        print("REFUSED BEFORE ARMING: a cheap pre-commit gate is RED on the tree this landing "
+              "would create. A unit armed with it holds the landing-gate lock, then dies at that "
+              "gate after the turn has ended. Fix it and re-run; nothing was armed or changed. "
+              f"Red:\n{said.rstrip()}", file=out)
+        return CHEAP_GATE_RED_RC
     try:
         unit, log = launch(list(argv), cwd, env)
     except Exception as exc:  # noqa: BLE001 - every refusal is named below
