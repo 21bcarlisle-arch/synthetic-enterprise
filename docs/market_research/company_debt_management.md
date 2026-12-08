@@ -1319,3 +1319,85 @@ first offer to the cure, or to the run's end for an open journey.
   The climb now treats no rung as a fall too. Control:
   `test_a_bill_missed_on_the_day_the_old_arrears_clear_is_still_re_offered`; it goes red on the
   code without the fix.
+
+## Small balances and households on the PSR: when the ladder stops short of the top (2026-12-08)
+
+**Why this section exists.** The EP4 Expert Hour of 2026-12-08 found two defects that a head of
+collections flags on sight (`docs/design/simplifications/EP4_collections_journey.yaml`, EH-M1 and
+EH-M2). A balance of GBP 1.20 climbed to the final notice and the prepayment-or-agency rung
+(OCC-86ff01fa0246). A household on the Priority Services Register walked the same ladder as anyone
+else. K8: this section records what is published before the desk changes.
+
+**Sources read 2026-12-08, from the PDFs (pdftotext), not recalled:**
+- R1: Ofgem, *Regulatory expectations on supporting customers in payment difficulty*, open letter,
+  27 Sep 2022 (ofgem.gov.uk/sites/default/files/2022-09/Regulatory_expectations_letter_payment_difficulty_220927.pdf).
+- R2: Ofgem, *Good practice for supporting customers in payment difficulty*, Sep 2022
+  (ofgem.gov.uk/sites/default/files/2022-09/Good%20practice%20for%20supporting%20customers.pdf), pp. 9-10.
+- R3: Ofgem, *Improving debt standards in the domestic retail market*, consultation, 12 Dec 2024
+  (ofgem.gov.uk/sites/default/files/2024-12/Improving_debt_standards_in_the_domestic_retail_market%282%29%20%281%29.pdf).
+- R4: Ofgem, *Domestic debt blocking*, decision on the review of domestic objections, Jul 2016
+  (ofgem.gov.uk/sites/default/files/docs/2016/07/decision_on_review_of_domestic_objections.pdf), via search snippet only.
+- R5: MoneySavingExpert news, Mar 2018: a customer referred to debt collectors over 3p
+  (blog.moneysavingexpert.com/news/2018/03/...owed-3p). Anecdote, not a policy.
+
+### What is published (ESTABLISHED unless marked)
+- **Proportionality, with no number.** R1: "Debt recovery actions are always fair and proportionate.
+  Do not escalate debt recovery actions too quickly and ensure third party representatives, such as
+  debt collection agencies, abide by the same regulatory obligations and treat customers fairly." The
+  only proportionality tied to the size of the debt in the licence is SLC 28.14/28.15: warrant use
+  and its costs must be proportionate to the debt (above, "Involuntary prepayment since 2023").
+- **DCA timing, as practice.** R2 p. 10: "Some suppliers do not escalate debt recovery to debt
+  collection agencies until at least 60 days after the date of non-payment." This is a reported
+  practice that Ofgem commends, not a rule. Our 90-day top rung is already later than it.
+- **Pausing recovery for a household in a vulnerable situation, as good practice.** R2 p. 9: "If a
+  consumer is in a vulnerable situation, suppliers could consider the full range of debt forbearance
+  options, including pausing or deferring debt recovery actions until there is a material change in a
+  consumer's circumstance. We consider it good practice to pause debt recovery actions for consumers
+  in a negative income who have an inability to pay their arrears." "Could" and "good practice":
+  no licence condition requires a hold for a PSR household.
+- **What the licence does require for these households is elsewhere and already built.** SLC 27.10
+  and 27.11 (winter disconnection protection, the commons
+  `psr_eligibility_and_disconnection_protection.md` §2), and the involuntary-PPM do-not-install list
+  (guidance 3.7, above). The Consent prepayment offer already waits on a positive
+  safe-and-reasonably-practicable finding (amendment 2026-11-15). None of these stops a final notice
+  or an agency referral.
+- **Thresholds that exist are for other acts.** The Debt Assignment Protocol lets a prepayment
+  customer switch with up to GBP 500 per fuel (R3 §4.6, citing SLC 14.4-14.10; raised from GBP 200 in 2015). Suppliers'
+  informal debt-objection limits ranged up to GBP 200 per fuel in 2016 (R4). R3 §3.13 counts failed
+  repayment arrangements in a GBP 0.01-2.99 band (around 26,000 in Q3 2024). Social-obligations
+  reporting counts any debt of 1p or more (Ofgem SOR guidance, via search snippet only). None of these is a level below which collections stop,
+  and none may be borrowed as one: each counts or permits a different act.
+- **Real practice has pursued pennies.** R5: a supplier referred a 3p balance to a debt collector
+  (2018). That is anecdote. It shows that no industry-wide floor can be read from practice either.
+
+### GAP: no published small-balance level
+No licence condition, Ofgem guidance, Energy UK commitment or published supplier policy read here
+gives an amount below which a GB domestic supplier stops short of a final notice or an agency
+referral, or what it does with the balance instead (carry it to the next bill, suppress the step,
+write it off). **The level is therefore carried as `None` with this reason**
+(`collections_journey.SMALL_BALANCE_LEVEL_GBP`). This is K2's hard case: `None` leaves today's
+behaviour, which is a level of zero, and zero is the value a practitioner calls wrong. The page
+does not pick a number to fill it. A practitioner's figure (K4) is the next source, and it becomes
+the starting point, not the answer.
+
+### Design choices (`company/billing/collections_journey.py`, 2026-12-08)
+1. **What a hold withholds: the two escalation rungs.** For each segment these are the last two
+   rungs of its path. For a residential account that is `final_notice` and
+   `prepayment_or_debt_agency`. Reminders, the SLC 27.8 plan offer and every re-offer still run,
+   because the licence requires them (27.5B proactive contact, 27.6/27.8 offer). A hold is
+   forbearance on escalation, never silence. A held journey stays on the plan-offer rung, so each
+   bill it misses still earns a re-offer.
+2. **The small-balance level.** When a level is set, a journey whose undisputed overdue balance is
+   below it does not escalate. The default is `None`: off, with the GAP above as its reason.
+3. **The PSR hold.** A household the company's own Priority Services Register holds as active,
+   registered on or before the step's date, does not escalate. It reads only the company's register,
+   which is what the household told it or what data-sharing brought. It never reads the world's
+   vulnerability state. The hold covers every active registration, not only financial need. This
+   errs toward protection: R2 names pausing for "a vulnerable situation", and the PSR is the only
+   vulnerability record the company holds (financial vulnerability has no needs code, commons §1a).
+   The cost is stated: around a quarter of households were on a PSR in 2018
+   (`debt_and_collections.md` §10.2). A held PSR household's escalation waits for the register to
+   change, which is R2's "material change in a consumer's circumstance".
+4. **Every withheld escalation is recorded**, with its ground and the balance it was withheld on,
+   once per journey, rung and ground (`CollectionsJourneyDesk.escalations_held`). A hold that is
+   never counted cannot be shown to be too wide.

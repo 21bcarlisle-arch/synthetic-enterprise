@@ -64,6 +64,10 @@ NAMED SIMPLIFICATIONS.
   (4) The plan's debt is fixed at the overdue sum on the offer date and is not re-stated when
       other payments land meanwhile. A household that also pays down the same arrears by its
       ordinary payments ends its plan with the ledger in credit; a real desk would re-state the plan.
+  (5) The PSR hold reads the register the desk is handed (`psr_record`). The live consumer hands
+      none yet (`payment_observation_consumer`: "the PSR register is not handed to this consumer"),
+      so in a run no PSR household is held; the hold is reachable through an injected register only.
+      The small-balance level is None, so it is off everywhere (`SMALL_BALANCE_LEVEL_GAP`).
 """
 from __future__ import annotations
 
@@ -150,6 +154,18 @@ def bill_paid_in_its_window(payments: List[tuple], issued: dt.date, amount_gbp: 
 
 
 CURED = "cured"
+#: THE SMALL-BALANCE LEVEL (EP4 EH-M1, 2026-12-08). Below it a journey does not escalate. No
+#: published level exists: `company_debt_management.md`, "Small balances and households on the PSR".
+#: None is off, and leaves the level at zero -- the value a practitioner calls wrong (K2), held open
+#: rather than filled with a number that would read as established.
+SMALL_BALANCE_LEVEL_GBP: Optional[float] = None
+SMALL_BALANCE_LEVEL_GAP = (
+    "GAP: no licence condition, Ofgem guidance or published supplier policy gives a balance below "
+    "which a GB domestic supplier stops short of a final notice or an agency referral "
+    "(company_debt_management.md, 'Small balances and households on the PSR')")
+#: The grounds an escalation is withheld on, recorded in `CollectionsJourneyDesk.escalations_held`.
+HELD_SMALL_BALANCE = "small_balance"
+HELD_PSR = "priority_services_register"
 #: The ladder step on which SLC 27.8 has the company offer an affordable arrangement.
 PLAN_OFFER_STEP = "repayment_plan_offer"
 #: The residential rung on which the company asks for a prepayment meter by Consent (W2_42), the offer
@@ -412,6 +428,13 @@ def ladder_actions(segment: Segment) -> tuple:
     return tuple(s.action for s in dunning_path(segment))
 
 
+def escalation_rungs(segment: Segment) -> tuple:
+    """The rungs a hold withholds: the last two of the segment's path, its final demand and its
+    enforcement (residential: `final_notice`, `prepayment_or_debt_agency`). Reminders and the
+    SLC 27.8 offer below them still run -- the licence requires them (27.5B, 27.6, 27.8)."""
+    return ladder_actions(segment)[-2:]
+
+
 def lawful_successors(segment: Segment) -> Dict[Optional[str], frozenset]:
     """Which stage may follow which, for one segment. `None` is the journey's start.
 
@@ -605,6 +628,8 @@ class CollectionsJourneyDesk:
                  level_of: Optional[Callable[[str], Optional[tuple]]] = None,
                  prepayment_suitability: Optional[
                      Callable[[str, dt.date], Optional[Any]]] = None,
+                 psr_record: Optional[Callable[[str], Optional[Any]]] = None,
+                 small_balance_level_gbp: Optional[float] = SMALL_BALANCE_LEVEL_GBP,
                  ) -> None:
         if plan_offers is not None and post_cash is None:
             raise ValueError(
@@ -676,6 +701,16 @@ class CollectionsJourneyDesk:
         #: account -> the last day this company supplied it, told when its own record closes the
         #: account (`note_supply_ended`). Never the world's `churned_billing_accounts`.
         self._supply_ended: Dict[str, dt.date] = {}
+        #: `psr_record(account_id)`: the company's OWN Priority Services Register record for the
+        #: account (`PriorityServicesRegister.get_record`), or None. Never the world's vulnerability
+        #: state. None as a whole: no register is handed to the desk, so no PSR hold can be placed.
+        self._psr_record = psr_record
+        #: Below this undisputed overdue balance no escalation rung is entered. None: off (GAP).
+        self.small_balance_level_gbp = small_balance_level_gbp
+        #: Every escalation withheld: `{account_id, on, rung, ground, overdue_gbp}`, once per
+        #: journey, rung and ground, so the hold's reach can be counted (design choice 4 of
+        #: `company_debt_management.md`, "Small balances and households on the PSR").
+        self.escalations_held: List[dict] = []
 
     def _refuse_issued(self, journey: "_Journey", judged: int, account_id: str,
                        ledger: Optional[AccountLedger]) -> None:
@@ -875,6 +910,7 @@ class CollectionsJourneyDesk:
                 and (action is None or (action in ladder
                                         and ladder.index(action) < ladder.index(highest)))):
             action = highest
+        action = self._hold_escalation(journey, segment, on, action, view)
         if action is not None and action != journey.current_step:
             journey.enter(action, on, f"{action} by {view.get('dunning_channel')}", view)
             if action == PLAN_OFFER_STEP:
@@ -896,6 +932,46 @@ class CollectionsJourneyDesk:
         self._refuse_issued(journey, judged, account_id, ledger)
         if journey.exit in (ARRANGEMENT, PREPAYMENT):
             self._closed.append(self._open.pop(account_id))
+
+    def _escalation_grounds(self, account_id: str, on: dt.date, view: dict) -> List[str]:
+        """Why this account may not escalate on `on`, or [] where nothing holds it."""
+        grounds = []
+        level = self.small_balance_level_gbp
+        if level is not None and (view.get("undisputed_overdue_gbp") or 0.0) < level:
+            grounds.append(HELD_SMALL_BALANCE)
+        record = None if self._psr_record is None else self._psr_record(account_id)
+        if (record is not None and getattr(record, "is_active", False)
+                and record.registration_date <= on):
+            grounds.append(HELD_PSR)
+        return grounds
+
+    def _hold_escalation(self, journey: "_Journey", segment: Segment, on: dt.date,
+                         action: Optional[str], view: dict) -> Optional[str]:
+        """The rung to act on once the holds are read: `action`, unless it is an escalation rung and
+        a ground holds the account, in which case the journey stays where it stands, or climbs only
+        to the rung below the escalation rungs (the plan offer, on a residential path). It never
+        walks a journey down."""
+        held = escalation_rungs(segment)
+        if action not in held or action == journey.current_step:
+            return action
+        grounds = self._escalation_grounds(journey.account_id, on, view)
+        if not grounds:
+            return action
+        ladder = ladder_actions(segment)
+        cap = ladder[ladder.index(held[0]) - 1] if ladder.index(held[0]) > 0 else None
+        current = journey.current_step
+        stay = current if current in ladder and (
+            cap is None or ladder.index(current) >= ladder.index(cap)) else cap
+        opened = journey.stages[0]["on"]
+        seen = {(r["rung"], r["ground"]) for r in self.escalations_held
+                if r["account_id"] == journey.account_id and r["journey_opened"] == opened}
+        for ground in grounds:
+            if (action, ground) not in seen:
+                self.escalations_held.append({
+                    "account_id": journey.account_id, "journey_opened": opened,
+                    "on": on.isoformat(), "rung": action, "ground": ground,
+                    "overdue_gbp": view.get("undisputed_overdue_gbp")})
+        return stay
 
     def _write_off_if_closed(self, account_id: str, segment: Segment, ledger: AccountLedger,
                              on: dt.date) -> bool:
