@@ -368,6 +368,71 @@ by tariff can read it. Until that is in the commons, the build carries `None` wi
 filled with 2019's multiplier. The next item is that knowledge read, then the build:
 `docs/staging/SEAT_FINDING_THE_RENEWAL_BELIEF_SCALES_A_FIX_ENDER_BY_ALL_HOUSEHOLD_SWITCHING_2026-12-07.md`.
 
+## 4c. The gating read: CIM waves 1–6 crossed by tariff cannot supply a fixed-account prior (8 Dec 2026, before any build)
+
+*Autonomous worker, item `seat-finding-the-renewal-belief-scales-a-fix-ender-by-all-household-switching`. This is
+the knowledge read §4b names as the gate. Nothing in `company/` moved.*
+
+**The quantity wanted.** `H_fixed(y)`: external departures per **fixed** account-year, for 2022–25, so that a
+fix-ender's prior counts fix-enders. §4b's identity `R = s·H_svt + (1−s)·H_fixed` gives it if `H_svt` is read.
+
+**Source.** Ofgem, *Consumer impacts of market conditions survey*, wave 6 data tables (XLSX, 27.4 MB, the URL in
+`gb_domestic_switcher_split_cim_2022_2025.md` §7, fetched again 8 Dec 2026). Sheet `W2W Tables`, **Table 109**, C4
+"I/we have switched to a new supplier", banner *Tariff type*, columns W1–W6 Fixed and W1–W6 Variable. The numbers are
+weighted, six-month, self-reported, and cover either fuel. Only the internal row of this table had been read before
+(switcher-split §4b). Its external row is below.
+
+| Wave | Fieldwork (six months back from) | Fixed: switched supplier | Variable: switched supplier | Fixed ÷ Variable | **Self-reported fixed share of base** | Published fixed share (1 − s) |
+|---|---|---|---|---|---|---|
+| W1 | Mar 2022 | 205.0 / 1825.1 = 11.23% | 62.9 / 1048.6 = 6.00% | 1.87 | 0.635 | not established (2021) |
+| W2 | Jul 2022 | 182.0 / 1697.6 = 10.72% | 63.1 / 1256.9 = 5.02% | 2.14 | 0.575 | 0.10–0.20 |
+| W3 | Nov–Dec 2022 | 147.3 / 1778.7 = 8.28% | 105.1 / 1678.3 = 6.26% | 1.32 | 0.515 | 0.10–0.20 |
+| W4 | Jul 2023 | 93.6 / 1673.9 = 5.59% | 64.2 / 1760.1 = 3.65% | 1.53 | 0.487 | 0.10–0.20 |
+| W5 | Jan 2024 | 111.6 / 1724.1 = 6.47% | 80.4 / 1714.9 = 4.69% | 1.38 | 0.501 | 0.14–0.20 |
+| W6 | Jan–Feb 2025 | 149.9 / 2141.3 = 7.00% | 33.0 / 1300.8 = 2.54% | 2.76 | 0.622 | 0.30–0.36 |
+
+The published share comes from `tools/published_tariff_mix.default_tariff_share`, all-domestic basis.
+
+**What the table cannot do, and why.** The banner does not count fixed contracts. In W4, fieldwork July 2023, 48.7%
+of households call themselves fixed. The published record puts about 90% of households on the default tariff at
+April 2023, and fixes did not come back onto the market until the second half of 2023. The self-reported share stays
+between 0.49 and 0.64 in every wave, while the published share moves by about 25 points. So "Fixed" in this banner is
+a household's own description, probably including the capped default felt as fixed. It is not the contract state
+the identity needs. Switcher-split §4b recorded this conflict at W6 only and said that any use of the banner as a
+population share must settle it first. Settled: it is not admissible here. Solving the identity with these columns
+as `H_fixed` and `H_svt` would divide two correct figures whose ratio is not a quantity. That solve is not done.
+
+**What it says if read at face value. Recorded because it runs against this page's thesis (F11).** From W1 to W6,
+households calling themselves fixed fell to **0.62×** in external switching. Households calling themselves variable
+fell to **0.42×**, and all households to **0.57×**. The all-household multiplier fell to 0.58× from 2021 to 2024
+(15.57% to 9.03%). If the banner meant contract state, the per-fixed-household fall over 2021→24 would be about the
+all-household fall, and composition would explain almost none of the 2021→24 leg. §4b's thesis rests on the
+2019→24 leg (0.43×), which CIM does not reach, because wave 1 is already inside the crisis. So the reading neither
+supports nor refutes §4b, and it weakens the thesis's reach into 2021.
+
+**Effect on §4b's predictions.** None is graded, because no build ran. Prediction 1's band (0.45–0.70) assumed a
+fixed-account prior read from published series. **No such series is established**, so the band has no build to
+grade yet. This is written before any build, and it is not moved to fit anything.
+
+**Design consequence (K2, K8).** A default-off switch whose fixed-account prior is `None` in every year cannot
+change a single belief. It would be a guard that refuses everything, and building it now would pass every test while
+proving nothing. **The switch is not built until a fixed-account series exists for at least one year in 2022–25.**
+The open item stays open with this as its blocker.
+
+**GAP. Where the series could still come from:**
+1. A published survey that asks contract state at the move with a contract-end date, not a self-description. None
+   was found in the switcher-split search (§6 there).
+2. **The company's own book.** `CompetitivePressureLedger.ending_term_multiplier` already learns observed over
+   expected losses by ending-term type, and `churn_desk` reads it. The renewal belief that prices does not read it.
+   Applying it to the pricing belief is observable and needs no published series. *Prediction, before any probe:* it
+   does not lift 2024–25. Its expected counts already carry the year prior, and it pools closed years, so a book whose
+   2019–21 fix-end losses matched the belief (§4b table: 0.64 / 0.58 / 0.66 believed against 0.58 / 0.68 / 0.68 in
+   the world) reads a ratio near 1. *Wrong if* it moves 2024–25 believed P(leave) at the value offer by 0.08 or more.
+   If that prediction holds, the book route also cannot carry a level change that arrives in a year with no closed
+   renewals, and the fix needs a year-specific observable.
+3. The pre-2022 per-tariff readings (Ofgem consumer engagement surveys 2017–2019) for a 2019 `H_fixed` on the same
+   kind of instrument. They are not read here, and they would carry the same self-report caveat.
+
 ## 5. What is not established
 
 - A small supplier's fix-end leave rate in any regime (GAP, §1). It is the number that would settle

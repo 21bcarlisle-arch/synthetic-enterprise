@@ -33,6 +33,15 @@ effect a second time, because the cheapest-fix reference already carries it.
 3. **Grade on P1's probe pair** against §4b's three predictions: 2024–25 belief rises to 0.45–0.70, P3 alone
    moves it by under 0.05, and neither build closes the gap below 0.15.
 
+**8 Dec 2026, the gate read and it did not open.** The CIM read in step 1 is done: K8 page §4c. CIM's tariff banner
+is self-reported. It puts 49–64% of households on a fix in every wave, including July 2023, when about 90% were on
+the default. So it does not count contract state, and it cannot be `H_fixed`. No fixed-account series is
+established for any year, so step 2 is **not built**: a switch whose prior is `None` everywhere could not change a
+belief. Read at face value, the banner says self-described fixed households fell 0.62× from W1 to W6, against the
+market's 0.58× over 2021→24. That weakens this finding's thesis for the 2021→24 leg. The 2019→24 leg is untouched.
+The remaining routes, and a pre-registered prediction for the own-book route (`ending_term_multiplier` applied to
+the pricing belief), are in §4c's GAP list.
+
 ## What it blocks
 
 The per-customer renewal arm's result in the fix-end years after the 2022 shock. Those are the years where
