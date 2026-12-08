@@ -1,0 +1,33 @@
+id: atom-g15-forward-curve-series-to-backtest-hedging-by-physics
+title: 'G15_forward_curve_series_to_backtest_hedging_by_physics: level 1 -> 3 (build)'
+lane: supplier
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#G15_forward_curve_series_to_backtest_hedging_by_physics
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: G15_forward_curve_series_to_backtest_hedging_by_physics
+blocked_by: []
+occurrences: 1
+state: parked
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked:
+  reason: 'L2 grade in flight: longjob-g15-hedge-price-pair (queued behind e7-gas-head-book
+    and the P1 pair) runs the on/off hedge-execution pair on pinned a5ac5b702d, cut
+    at 2024-06-30; artefact /var/tmp/g15pair-out/pair_done.txt; graded by /var/tmp/g15pair-driver/grade.py,
+    written before either arm ran (P1 no move before 2021-02-08 to the penny, P2-P4
+    the 23 Nov signs)'
+  revisit: '2026-12-10'
+obsolete: null
+finding_lane: E_finance_treasury
+held: null
