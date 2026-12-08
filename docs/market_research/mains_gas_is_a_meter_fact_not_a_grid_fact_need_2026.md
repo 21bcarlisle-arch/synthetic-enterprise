@@ -181,3 +181,21 @@ world's 0.86 constant agrees with it before renormalisation.
 **Lineage:** independent of NEED and of DESNZ's subnational meter counts. EHS is a physical survey
 of the dwelling, and those two come from meter registers. This is the different-lineage check the
 section above asked for, applied to the supply-by-fuel joint rather than to consumption.
+
+## The book's own homes now draw the meter given the dwelling (2026-12-08)
+
+"What to draw" above said *conditional on property type*. The stock path did that through NEED's
+joint. The book's own homes did not: `draw_premise(meter_first=True)` drew the meter at EHS's 86.0%
+for every dwelling. So in the published book the electric-heated homes had the gas homes' dwelling
+mix, which is detached-heavy with 3–5 bedrooms. Their storage homes ran at about twice SERL's level.
+The flats among them already sat at SERL's 9–11 kWh/day.
+
+The draw now takes NEED's "not gas" share by type from the table above (bungalow pooled into
+detached, and end and mid terrace pooled into terraced, by NEED's counts). One factor scales it so
+that, over the world's published type mix, the marginal stays EHS's 14.0%. The no-meter share
+becomes: flat 39.3%, detached 12.0%, semi 5.2%, terraced 5.2%. Held by
+`tests/simulation/test_the_book_draws_its_gas_meter_given_the_dwelling.py`.
+
+**GAP, not taken here.** P(heating | no meter) is still one table for every dwelling. A detached
+home with no meter is more likely oil than electric, and a flat with no meter is more likely
+electric or communal. EHS AT3.5 is not split by type, so no table for that is held yet.

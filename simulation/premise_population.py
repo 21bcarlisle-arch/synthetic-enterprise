@@ -379,6 +379,31 @@ HEATING_GIVEN_SUPPLY_SOURCE = "EHS 2017-18 Energy Report, Annex Table 3.5 (main 
 EHS_AT3_5_GAS_METER_SHARE = sum(EHS_AT3_5_FUEL_BY_GAS_METER[True].values()) / (
     sum(EHS_AT3_5_FUEL_BY_GAS_METER[True].values()) + sum(EHS_AT3_5_FUEL_BY_GAS_METER[False].values()))
 
+# THE METER GIVEN THE DWELLING (2026-12-08). The book's own homes (`draw_premise(meter_first=True)`)
+# drew the meter at 86.0% whatever the dwelling, so electric heating landed on 4-bed detached houses
+# as often as on flats and SERL's 12.5 kWh/day storage home ran at 25. NEED's "not gas" share by
+# type (anon2026_50k, n 50,000; the table in the knowledge page below) carries the STRUCTURE; it is
+# scaled by one factor so the marginal stays EHS's 14.0%, because NEED's 19.1% is a ceiling (low
+# users and unmatched meters), not the level. Before this the marginal was already 14.0%, so the
+# one variable that moves is which dwellings have no meter. Bungalow pools into detached, end and mid terrace into
+# terraced, by NEED's own counts. Page: docs/market_research/mains_gas_is_a_meter_fact_not_a_grid_fact_need_2026.md
+NEED_NOT_GAS_BY_TYPE: dict[PropertyType, tuple[float, int]] = {
+    PropertyType.FLAT: (0.503, 11910),
+    PropertyType.DETACHED: ((0.155 * 7777 + 0.150 * 3968) / (7777 + 3968), 7777 + 3968),
+    PropertyType.SEMI_DETACHED: (0.066, 12592),
+    PropertyType.TERRACED: ((0.072 * 4309 + 0.065 * 9444) / (4309 + 9444), 4309 + 9444),
+}
+
+
+def gas_meter_share_given_type(ptype: PropertyType) -> float:
+    """P(gas meter | dwelling type): NEED's relative structure at EHS AT3.5's level, the one factor
+    solved over `PUBLISHED_PROPERTY_TYPE_SHARE` so the drawn marginal is EHS's and only the split
+    between dwellings moves."""
+    need_marginal = sum(PUBLISHED_PROPERTY_TYPE_SHARE[t] * NEED_NOT_GAS_BY_TYPE[t][0]
+                        for t in PUBLISHED_PROPERTY_TYPE_SHARE)
+    scale = (1.0 - EHS_AT3_5_GAS_METER_SHARE) / need_marginal
+    return 1.0 - NEED_NOT_GAS_BY_TYPE[ptype][0] * scale
+
 
 def heating_weights_given_supply(has_mains_gas_supply: bool) -> dict[HeatingSystem, float]:
     """P(heating system | gas meter), from AT3.5's counts.
@@ -1033,7 +1058,8 @@ def draw_premise(
     heating_weights = published_heating_weights()
     if meter_first:
         has_supply = (
-            _substream(base_seed, f"{premise_id}:gas_meter").random() < EHS_AT3_5_GAS_METER_SHARE
+            _substream(base_seed, f"{premise_id}:gas_meter").random()
+            < gas_meter_share_given_type(ptype)
         )
         heating_weights = heating_weights_given_supply(has_supply)
     heating = _weighted_choice(_substream(base_seed, f"{premise_id}:heating"), heating_weights)

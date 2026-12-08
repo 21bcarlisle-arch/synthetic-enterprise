@@ -157,3 +157,52 @@ those years falls further below its own trailing reads. If so, the false positiv
 from the level. That is a hypothesis drawn from the direction of one pair. Nobody has measured it, and
 any fix for the level should be expected to move P4 the same way until the screen's expectation is
 read. I have not changed the 0.35 response, the £1,200 reference or the screen.
+
+## The next lead, measured: who the electric homes are (worker, 2026-12-08)
+
+The 1 Dec grade named "the fabric heat demand of electric-heated dwellings" as the next lead.
+First I measured which dwellings they are. I read the 1 Dec post book
+(`/var/tmp/se-elecprebound/run_output_post.json`): fabric homes with at least a year of resi
+electricity bills, and their household at 2020-01-01. Script: `/var/tmp/se-elecheat/mix.py`.
+
+| Class (n) | Flats | Detached | Median kWh/day | Flats' kWh/day | Houses' kWh/day |
+|---|---|---|---|---|---|
+| Storage (12) | 3 | 4 | 37.7 | 9.2, 10.1, 10.8 | 19–56 |
+| Direct (9) | 4 | 4 | 26.7 | 8.4, 10.0, 15.6, 19.0 | 26.7–62.4 |
+| Gas (253) | 59 (23%) | 68 (27%) | 7.2 (electricity only) | — | — |
+
+The electric homes have the gas homes' dwelling mix. Their flats already sit at SERL's level. The
+excess comes from 3–5-bed houses. **The cause is the draw, not the fabric.**
+`draw_premise(meter_first=True)` drew the gas meter at 86.0% for every dwelling. NEED shows 50.3% of
+flats with no gas meter, against 6.6% of semis. The knowledge page always said "conditional on
+property type". The stock path does this; the book's own path never did.
+
+**The one-variable arm (built in this commit).** The meter is drawn given the dwelling type, using
+NEED's structure scaled to EHS's 14.0% marginal. The no-meter share is now flat 39.3%, detached
+12.0%, semi and terraced 5.2%. Nothing else changes. The same uniform decides the meter and the
+heating table is unchanged, so only homes near the threshold flip. Houses in that band gain a
+meter, and flats lose one. In a 6,000-home draw, 51% of the electric-heated homes are flats.
+
+### Pre-registration (written before either book exists)
+
+The grade uses a one-variable pair: the default book and seed at this commit's parent and at this
+commit. Each arm is graded from its own worktree by `/var/tmp/se-elecheat/grade.py`. That script is
+the 1 Dec `grade.py` plus a flat share per class.
+
+- **Q1.** Among fabric electric-heated homes (storage and direct) with a full year, the share that
+  are flats rises from the pre arm's share to at least 50%.
+- **Q2.** The fabric storage 2022 median kWh/day falls (post < pre) and lands between 10 and 18
+  (SERL 12.5, p75 17.5). n is about 10, so a single home can move the median. Direct electric is
+  read for direction only.
+- **Q3.** The gas fabric homes' 2022 median electricity kWh/day rises by 0–5%. Flats are leaving
+  the gas class, so this is a composition effect and not a level change.
+- **Q4.** Occupied own-reads flags under 0.65 per 10k premise-years fall. My confidence is low,
+  about 55%: on 1 Dec, lower consumption raised the flags, against my prediction. The empty-period
+  row stays at 0.
+
+*Refutation.* If Q1 passes and Q2 fails high, the per-dwelling level of electric houses is the
+cause after all: the fabric and comfort of a resistively heated house, not the mix. If Q1 fails,
+the book's homes do not reach `draw_premise(meter_first=True)`, and the path must be re-read.
+
+**GAP, not taken.** P(heating | no meter) is still one table for every dwelling. A detached home with
+no meter is more often oil, and EHS AT3.5 is not split by type.
