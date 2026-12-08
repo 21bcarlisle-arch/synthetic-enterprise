@@ -1,0 +1,33 @@
+id: atom-ep1-clv-three-horizon
+title: 'EP1_clv_three_horizon: level 2 -> 3 (build)'
+lane: supplier
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#EP1_clv_three_horizon
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: EP1_clv_three_horizon
+blocked_by: []
+occurrences: 1
+state: parked
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked:
+  reason: L3 step (2) waits on queued job ep1-whole-book-first-year-fix (admitted-on-queue
+    02:37 8 Dec, ~90 min once running; artefact /var/tmp/se-ep1whole/readout.json,
+    grade script /var/tmp/se-ep1whole/grade.py, pre-registered in 60e13e0298). Nothing
+    on the row can move until it lands; revisit reads the artefact with the filed
+    script.
+  revisit: '2026-12-09'
+obsolete: null
+finding_lane: B_commercial
+held: null
