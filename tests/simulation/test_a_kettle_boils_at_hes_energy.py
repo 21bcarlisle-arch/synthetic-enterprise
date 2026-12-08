@@ -4,6 +4,7 @@ HES (Intertek R66141, 2012) Table 14: 167 kWh/yr per owning household, n=243. Fi
 use under 0.1 kWh, 98% under 0.2. Until 2026-10-08 the boil was 0.14 kWh and the world gave 223.
 Until 2026-10-09 the kettle scaled (n/2.4)^0.6 with headcount; HES Table 23 says its year does not.
 Until 2026-12-08 it was flat; both HES cuts put a one-person home's year below the rest's (0.61-0.84).
+Until 2026-12-08 every home of one size boiled alike (CV 0.06); HES owners spread at CV 0.55.
 """
 
 import datetime as dt
@@ -39,10 +40,12 @@ def _hes_household_type(p: pt.BehaviourProfile) -> str:
     return "multiple pensioner" if p.pensioner_present else "multiple no-dependent"
 
 
-def _kettle_years(n: int = 200) -> list[tuple[str, float]]:
+def _kettle_years(n: int = 200, *, net_of_home: bool = False) -> list[tuple[str, float]]:
     """The catalogue's expected kettle year per home over the first `n` drawn residential premises,
     with its HES household type: boil x rate x the home's intensity (if the kettle scales) x the
-    weekend uplift x days at home. The season factor averages to 1 over a year by construction."""
+    weekend uplift x days at home. The season factor averages to 1 over a year by construction.
+    `net_of_home` divides out the home's own factor, so a by-type leg reads the SHAPE and not the
+    sampling noise of a CV 0.55 spread over a few hundred homes."""
     k = _kettle()
     out = []
     for i in range(n):
@@ -54,7 +57,8 @@ def _kettle_years(n: int = 200) -> list[tuple[str, float]]:
         out.append((
             _hes_household_type(p),
             k.power_kw * k.duration_hours * pt.daily_event_rate(k, p)
-            * (5 / 7 + 2 / 7 * 1.15) * (365 - p.away_days_per_year),
+            * (5 / 7 + 2 / 7 * 1.15) * (365 - p.away_days_per_year)
+            / (p.home_rate_factor("kettle") if net_of_home else 1.0),
         ))
     return out
 
@@ -80,7 +84,7 @@ def test_the_boil_sits_where_hes_measured_boils():
 
 def _means_by_type(n: int = 1000) -> dict[str, float]:
     by_type: dict[str, list[float]] = {}
-    for t, kwh in _kettle_years(n):
+    for t, kwh in _kettle_years(n, net_of_home=True):
         by_type.setdefault(t, []).append(kwh)
     assert set(by_type) == set(HES_KETTLE_BY_HOUSEHOLD_TYPE), "every HES type must be drawn"
     return {t: statistics.mean(v) for t, v in by_type.items()}
@@ -106,3 +110,39 @@ def test_a_one_person_home_boils_inside_the_two_hes_cuts_of_the_rest():
     lo, hi = pt._KETTLE_ONE_PERSON_RATIO_RANGE
     assert lo <= pt._KETTLE_ONE_PERSON_RATIO <= hi
     assert lo <= one / rest <= hi, (one, rest)
+
+
+def _years_by_size(n: int = 1000) -> dict[str, list[float]]:
+    out: dict[str, list[float]] = {}
+    for i in range(n):
+        pid = f"SYN-S{i:04d}"
+        hh = draw_premise_from_joint(pid, base_seed=17, as_of=dt.date(2022, 1, 1)).household
+        if not hh.is_residential:
+            continue
+        p = pt.behaviour_profile_for(pid, hh, seed=17)
+        k = _kettle()
+        size = "1" if p.people_count == 1 else "2" if p.people_count == 2 else "3+"
+        out.setdefault(size, []).append(
+            k.power_kw * k.duration_hours * pt.daily_event_rate(k, p)
+            * (5 / 7 + 2 / 7 * 1.15) * (365 - p.away_days_per_year)
+        )
+    return out
+
+
+def test_owners_of_one_size_spread_as_hes_owners_do():
+    # Defect it catches: every home of one size boiling alike. Before 2026-12-08 the only spread was
+    # day-to-day noise, CV 0.06 (seed 17, n 240). The SD behind CAR (2013) p.87's t-tests is 90-95
+    # kWh/yr on every size row, a CV of 0.55 against HES's 167. Read within a size so the one-person
+    # step does not pass as spread.
+    for size, years in _years_by_size().items():
+        cv = statistics.stdev(years) / statistics.mean(years)
+        assert 0.45 <= cv <= 0.65, (size, cv)
+
+
+def test_the_home_factor_keeps_hes_167():
+    # Defect it catches: a spread drawn at mean exp(mu) rather than 1, which lifts every owner's year
+    # by 1 + CV^2 / 2 (about 14% at 0.55) where the level test's 5% can only just see it.
+    factors = [pt._home_rate_factor(pt._substream(i, "probe"), pt._KETTLE_BETWEEN_HOME_CV)
+               for i in range(20000)]
+    assert statistics.mean(factors) == pytest.approx(1.0, abs=0.015)
+    assert statistics.stdev(factors) == pytest.approx(pt._KETTLE_BETWEEN_HOME_CV, abs=0.03)

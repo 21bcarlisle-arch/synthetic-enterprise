@@ -42,7 +42,8 @@ def _hes_household_type(p: pt.BehaviourProfile) -> str:
 def _years_by_type(n: int = 1000) -> dict[str, dict[str, list[float]]]:
     """appliance -> HES type -> each drawn home's expected year: energy per use x rate x intensity (if
     the appliance scales) x the weekend uplift x days at home. Ownership and cooking fuel are left
-    out: this asks the SHAPE of the term by type, not an owner's level."""
+    out, and so is a home's own factor (the kettle's CV 0.55, 2026-12-08): this asks the SHAPE of
+    the term by type, not an owner's level or the sampling noise of the spread."""
     out: dict[str, dict[str, list[float]]] = {s.name: {} for s in _cooking()}
     for i in range(n):
         pid = f"SYN-S{i:04d}"
@@ -54,6 +55,7 @@ def _years_by_type(n: int = 1000) -> dict[str, dict[str, list[float]]]:
         for s in _cooking():
             out[s.name].setdefault(_hes_household_type(p), []).append(
                 s.power_kw * s.duration_hours * pt.daily_event_rate(s, p) * days
+                / p.home_rate_factor(s.name)
             )
     return out
 

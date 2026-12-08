@@ -172,3 +172,20 @@ one-person step. Mutation-proven: the ratio set to 1.0 reds 2 legs, and scaling 
 
 **Handed on:** (b) the per-home kettle factor at CV 0.55, a separate digest-moving change. Then re-take the value
 arms after both.
+
+## Result 2026-12-08 (worker): build (b), the per-home kettle factor, is in
+
+**Shipped.** `ApplianceSpec.between_home_cv` (kettle 0.55), drawn once per home as a lognormal at mean 1 on its own
+substream (`home_rate::kettle`), so no other draw moves; `BehaviourProfile.home_rate_factors` carries it, and
+`daily_event_rate` reads it. Over 3,000 homes (seeds 17/29/41, C1 2022): factor mean 0.999, CV 0.566; the kettle year
+166.5 overall (HES 167); CV within each size 0.56–0.58 (was 0.06); singles ÷ rest 0.736; pooled SD 95 kWh against
+CAR's 90–95. The lognormal shape and a CV that is the same at every size are stated beliefs; the tail (p95 360,
+max 1,101) is a GAP. K8: `what_a_cooking_appliance_uses_in_a_year_hes_2012.md`, the second 2026-12-08 section.
+
+**Tests.** The by-type shape legs (kettle and cooking class) now read net of a home's own factor. Otherwise they read
+the sampling noise of a CV 0.55 spread over a few hundred homes: the multi-person leg read 1.055 against its 1.05
+bound, as predicted before it ran. New legs: owners of one size spread at CV 0.45–0.65, and the factor keeps mean 1.
+Mutation-proven: CV 0 reds the spread leg; the factor left unread reds the spread leg and the cooking total; a mean of
+exp(mu) reds the 167 level and the mean leg.
+
+**Handed on:** re-take the value arms now that both the step and the spread are in. This finding closes.

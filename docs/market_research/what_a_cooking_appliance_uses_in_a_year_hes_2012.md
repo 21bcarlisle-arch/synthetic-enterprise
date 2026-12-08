@@ -191,3 +191,17 @@ the all-owner year stays at 167. Pre-registered and graded over 3,000 drawn home
 33.0% are one-person; with the step at four a day the mean is 151.7; after the refit, singles read 133 and the
 rest 184 (ratio 0.726), and all homes read 167.0. Code: `_KETTLE_ONE_PERSON_RATIO` and `daily_event_rate` in
 `simulation/premise_trace.py`. Still to build, as a separate change: a per-home kettle factor at CV 0.55.
+
+**Built, 2026-12-08: homes of one size boil differently, at CV 0.55.** The CAR report's p.87 t-tests on kettle
+owners by size imply an SD of 90–95 kWh/yr on every row, a CV of about 0.55 against HES's 167. The world's only
+spread was day-to-day noise, so owners of one size sat at CV 0.06. Design choices: (1) the factor is drawn once
+per home and kept, at mean 1, so the 167 level is unchanged. (2) **SIMPLIFICATION, a stated belief: the shape is
+lognormal.** HES publishes an SD, not a shape, and a rate is positive and right-skewed. (3) The CV is the same at
+every size. A t-test SD is pooled across the two groups it compares, so it cannot tell a constant CV from a
+constant SD. The world's pooled SD of singles (75) and the rest (103) is 95, at the top of CAR's 90–95. Over
+3,000 drawn homes (seeds 17/29/41, C1 2022): the factor reads mean 0.999 and CV 0.566. The kettle year reads 166.5
+overall, CV 0.56–0.58 within each size, ratio of singles to the rest 0.736, p5/p50/p95 58/144/360 kWh, maximum 1,101.
+**GAP: the tail.** HES publishes no maximum or percentile for a kettle year, so a heavy home at 6× is a
+consequence of the shape and has no evidence behind it. Code: `_KETTLE_BETWEEN_HOME_CV`, `_home_rate_factor` and
+`BehaviourProfile.home_rate_factors` in `simulation/premise_trace.py`. Still to do: re-take the value arms after
+both changes.

@@ -330,10 +330,16 @@ class BehaviourProfile:
     intact. It drives both fuels — a household that eats at 20:30 also heats at
     20:30 — so it is read by `draw_appliance_events`, `draw_dhw_events` and
     `daily_schedule` alike, and never re-drawn in any of them."""
+    home_rate_factors: tuple[tuple[str, float], ...] = ()
+    """This home's own use of an appliance against the average home of its size, drawn once
+    (`ApplianceSpec.between_home_cv`). An appliance not named here is at 1.0."""
 
     @property
     def adult_count(self) -> int:
         return max(1, self.people_count - self.children_count)
+
+    def home_rate_factor(self, appliance: str) -> float:
+        return dict(self.home_rate_factors).get(appliance, 1.0)
 
 
 def behaviour_profile_for(
@@ -435,6 +441,14 @@ def behaviour_profile_for(
         -_MAX_ROUTINE_OFFSET_PERIODS, min(_MAX_ROUTINE_OFFSET_PERIODS, routine_offset)
     )
 
+    # Each appliance with a between-home spread draws its factor on its own substream, so adding one
+    # moves no other draw.
+    home_rate_factors = tuple(
+        (spec.name, _home_rate_factor(_substream(base, f"home_rate::{spec.name}"), spec.between_home_cv))
+        for spec in APPLIANCE_CATALOGUE
+        if spec.between_home_cv > 0
+    )
+
     return BehaviourProfile(
         people_count=people_count,
         children_count=children_count,
@@ -448,7 +462,18 @@ def behaviour_profile_for(
         # Sublinear in headcount, as EFUS/NEED volume scaling is.
         appliance_intensity=(people_count / 2.4) ** 0.6,
         routine_offset_periods=routine_offset,
+        home_rate_factors=home_rate_factors,
     )
+
+
+def _home_rate_factor(rng: random.Random, cv: float) -> float:
+    """One home's factor at mean 1 and coefficient of variation `cv`.
+
+    SIMPLIFICATION, a stated belief: the shape is lognormal. HES publishes the spread (an SD), not
+    its shape; a rate is positive and right-skewed, and lognormal is the plainest law with both.
+    """
+    sigma = math.sqrt(math.log(1.0 + cv * cv))
+    return math.exp(rng.gauss(-sigma * sigma / 2.0, sigma))
 
 
 def away_day_calendar(
@@ -646,6 +671,9 @@ class ApplianceSpec:
     scales_with_people: bool = True
     one_person_rate_ratio: float = 1.0
     """The event rate in a one-person home as a share of the rate in a home of two or more."""
+    between_home_cv: float = 0.0
+    """The spread of a home's own rate around the average for its size, as a coefficient of
+    variation. Drawn once per home (`BehaviourProfile.home_rate_factors`)."""
     load_by_hour: tuple[float, ...] | None = None
     """A measured 24-hour load curve. When set, the start is drawn across the window in
     proportion to it (`start_weights`), not uniformly."""
@@ -679,6 +707,13 @@ _KETTLE_ONE_PERSON_RATIO = 0.725
 # 4.0 x 167 / 151.7: the count that holds HES Table 14's 167 under the step.
 # docs/market_research/what_a_cooking_appliance_uses_in_a_year_hes_2012.md, 2026-12-08 section.
 _KETTLE_BOILS_PER_DAY = 4.40
+
+# `domain-knowledge` — homes differ in how much they boil, at a CV of 0.55 among owners of one size.
+# The CAR report (DECC/DEFRA 2013, p.87) gives t-tests on HES kettle owners by household size; the SD
+# they imply is 90-95 kWh/yr on all four rows, against a mean of 167. The world's only spread was
+# day-to-day noise, 0.06. Drawn once per home at mean 1, so HES's 167 is kept.
+# docs/market_research/what_a_cooking_appliance_uses_in_a_year_hes_2012.md (2026-12-08 sections).
+_KETTLE_BETWEEN_HOME_CV = 0.55
 
 # `domain-knowledge`, dated to 2022 on 2026-10-08. An electric oven's and hob's energy per use is
 # HES's 2010-11 use carried to 2022 by DESNZ ECUK 2023 Electrical Products tables (A1/A2, per
@@ -735,8 +770,10 @@ _HES_HOB_W_BY_HOUR: tuple[float, ...] = (
 
 def daily_event_rate(spec: ApplianceSpec, profile: BehaviourProfile) -> float:
     """This home's events a day before the season and the weekend: the catalogue rate, scaled by the
-    home's intensity if the appliance scales with people, and by the one-person step if it has one."""
+    home's intensity if the appliance scales with people, by the one-person step if it has one, and by
+    the home's own factor."""
     rate = spec.events_per_day * (profile.appliance_intensity if spec.scales_with_people else 1.0)
+    rate *= profile.home_rate_factor(spec.name)
     return rate * spec.one_person_rate_ratio if profile.people_count == 1 else rate
 
 
@@ -767,6 +804,7 @@ APPLIANCE_CATALOGUE: tuple[ApplianceSpec, ...] = (
     ApplianceSpec(
         "kettle", _KETTLE_KW, _KETTLE_KWH_PER_BOIL / _KETTLE_KW, _KETTLE_BOILS_PER_DAY, (12, 45),
         heat_fraction=0.95, scales_with_people=False, one_person_rate_ratio=_KETTLE_ONE_PERSON_RATIO,
+        between_home_cv=_KETTLE_BETWEEN_HOME_CV,
     ),
     ApplianceSpec(
         "toaster", 1.1, 0.05, 0.8, (12, 20), heat_fraction=0.95, scales_with_people=False,

@@ -457,7 +457,10 @@ def test_the_money_consequence_is_AFFINE_in_the_unit_rate_for_a_fixed_decision(m
     # 16/17/18 -> 17/18/19 ON 2026-10-09, BY THE SAME GUARD. The microwave's use count (0.8 -> 1.70
     # a day) moved D7's chosen measure insulate -> heat_pump to between 16.0 and 16.5, and its best
     # measure to heat_pump at 22.0. Swept at 0.5p, the vector is constant from 16.5 to 21.5.
-    rates = (17.0, 18.0, 19.0)
+    # 17/18/19 -> 16/17/18 ON 2026-12-08, BY THE SAME GUARD. The per-home kettle factor (CV 0.55)
+    # moved E15's best measure insulate -> heat_pump from 19.0-19.5 to 18.5-19.0. Swept at 0.5p, the
+    # vector is constant from 16.0 to 18.5.
+    rates = (16.0, 17.0, 18.0)
     vectors = [
         tuple(
             (row.premise_id, row.chosen_measure, row.best_measure)
@@ -530,7 +533,10 @@ def test_the_two_level_result_rides_along_with_the_gap(panel, weather):
     # appliance stock put 4 of 15 under the real median (expected 7.5). At this size no leg
     # is decisive (adjusted p 0.107). The drawn 60 is where it is judged, and there it is
     # still red on the p10 leg.
-    assert {c.statistic for c in result.failed} == {"L2.4_scale_spread_p90_p10"}, result.summary()
+    # 2026-12-08: L2.4 PASSES on this panel, 4.72 -> 5.03 against 4.88, with the per-home kettle factor
+    # (CV 0.55). Fifteen authored homes: the drawn 60 reads 4.24 and is still red there
+    # (test_premise_two_level.py), so this pass is the panel's, not the world's.
+    assert {c.statistic for c in result.failed} == set(), result.summary()
     assert fgl.TEXTURE_STATISTIC in {c.statistic for c in result.inconclusive}, result.summary()
     assert result.inconclusive, (
         "fifteen homes cannot clear a control that claims to see a 5% violation rate"
@@ -830,7 +836,10 @@ def test_the_CELL_INVENTORY_is_EXACT_so_a_cell_cannot_arrive_or_leave_unnoticed(
     assert result.cell("L2.3n_timing_diversity_null_ratio").verdict in (
         fgl.Verdict.PASS, fgl.Verdict.FAIL
     ), "L2.3 became unjudged only because L2.3n judges it — that must stay true here"
-    assert result.cell("L2.4_scale_spread_p90_p10").verdict is fgl.Verdict.FAIL
+    # 2026-12-08: L2.4 PASSES on this panel, 4.72 -> 5.03 against 4.88, with the per-home kettle factor
+    # (CV 0.55). Fifteen authored homes: the drawn 60 reads 4.24 and is still red there
+    # (test_premise_two_level.py), so this pass is the panel's, not the world's.
+    assert result.cell("L2.4_scale_spread_p90_p10").verdict is fgl.Verdict.PASS
     # ...and L1.2h is not vacuous on this panel: it measures every home whose heat
     # lands on the judged meter, which the H35 widening took from one to six. A
     # reported-not-judged cell measuring NOTHING would be the fail-open shape, so

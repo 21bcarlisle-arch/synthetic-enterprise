@@ -655,7 +655,7 @@ def test_MEASURED_population_values(population, population_result):
     # 5-6 kW from one plug-in heater on a cold day. P0023 0.1056 -> 0.1347
     # (pre-registered 0.12-0.16, held). It is still the calmest home.
     texture = population_result.cell(fgl.TEXTURE_STATISTIC)
-    assert texture.verdict is fgl.Verdict.FAIL, texture.note  # PASS 2026-10-08 to 10-15, see below
+    assert texture.verdict is fgl.Verdict.PASS, texture.note  # PASS 10-08 to 10-15 and from 12-08, see below
     assert texture.homes_judged == 60 and texture.homes_unjudged == 0, texture.note
     legs = {leg.q: leg for leg in texture.quantiles}
     #
@@ -722,7 +722,10 @@ def test_MEASURED_population_values(population, population_result):
     # PASS) and [25, 79, 137, 179] (18, FAIL on the calm side), so the p75 leg sits on expected
     # there: this red is the 60's draw. Pre-registered for L2.4, not for this cell.
     # [6, 13, 27, 35] -> [6, 12, 27, 35] on 2026-12-08: the one-person kettle step (0.725 of a two-or-more home's boils, which refit from 4.0 to 4.40 a day). Calmest now P0033. Still red on p75.
-    assert [legs[q].below for q in (0.10, 0.25, 0.50, 0.75)] == [6, 12, 27, 35], texture.note
+    # [6, 12, 27, 35] -> [5, 13, 28, 36] on 2026-12-08: the per-home kettle factor (CV 0.55, drawn once per home at mean 1). The cell PASSES at
+    # adjusted p 0.06 against alpha 0.05, so ONE home under p75 decides it: this is the 60's margin,
+    # not progress. p25-p75 each moved one home toward expected and p10 one away. Not predicted.
+    assert [legs[q].below for q in (0.10, 0.25, 0.50, 0.75)] == [5, 13, 28, 36], texture.note
     # THIS PASS IS ONE 60-HOME DRAW, NOT THE WORLD'S (2026-10-13, W1_29). The same cell over 240
     # homes at origin e4595810a: seed 17 [17, 73, 134, 197], 18 [17, 81, 142, 196], 19 [16, 74,
     # 133, 196], 23 [16, 79, 141, 194] against expected [24, 60, 120, 180]. Red on seeds 17, 18
@@ -734,9 +737,10 @@ def test_MEASURED_population_values(population, population_result):
     # 0.153 -> 0.168 on 2026-10-09, the census headcount (above).
     # 0.168 -> 0.159 the same day, the headcount given the dwelling's bedrooms (real 0.158).
     # 0.159 -> 0.171 on 2026-10-15, active use riding with the always-on load (above).
-    assert legs[0.50].world == pytest.approx(0.171, abs=0.005), texture.note
+    # 0.171 -> 0.168 on 2026-12-08, the per-home kettle factor (CV 0.55, drawn once per home at mean 1).
+    assert legs[0.50].world == pytest.approx(0.168, abs=0.005), texture.note
     red = [q for q, leg in legs.items() if leg.p * len(legs) < fgl.TEXTURE_DISTRIBUTION_ALPHA]
-    assert red == [0.75], texture.note
+    assert red == [], texture.note
     # The calmest home was a gas home with a 364 W always-on load and no heater, no longer the
     # heater owner P0023.
     # 0.0611 -> 0.0621 with electronics at its 2022 level (2026-10-08); still P0018.
@@ -758,8 +762,9 @@ def test_MEASURED_population_values(population, population_result):
     # (electric storage, 331 W, active use x2.49) is calmer net of its water heater than with it, so
     # the H38 legs it breaks are strict xfails: see `_P0033_NETTING_REASON`.
     # P0033 0.0556 -> 0.0594 on 2026-12-08: the one-person kettle step (0.725 of a two-or-more home's boils, which refit from 4.0 to 4.40 a day). P0033 holds 5 people, so its kettle rose 10%.
+    # P0033 0.0594 -> 0.0570 on 2026-12-08, the per-home kettle factor (CV 0.55, drawn once per home at mean 1).
     assert texture.worst_home == "P0033", texture.note
-    assert texture.worst_value == pytest.approx(0.0594, abs=5e-4), texture.note
+    assert texture.worst_value == pytest.approx(0.0570, abs=5e-4), texture.note
     # NOBODY WAS EXCLUDED TO GET HERE. All 60 homes are judged on every anchored
     # cell — the electrically heated ones included — which is the difference
     # between netting a component out of a statistic and dropping the homes that
@@ -779,8 +784,9 @@ def test_MEASURED_population_values(population, population_result):
     # spread, which says the missing 2.5x is not in who lives there.
     # L1.1 left this set on 2026-10-08 (the cooking-fuel draw) and rejoined it on 2026-10-15; see
     # the texture block above.
+    # And left it again on 2026-12-08 (the per-home kettle factor (CV 0.55, drawn once per home at mean 1)), by one home at the p75 margin.
     assert {c.statistic for c in population_result.failed} == {
-        "L1.1_half_hourly_texture", "L2.4_scale_spread_p90_p10",
+        "L2.4_scale_spread_p90_p10",
     }, population_result.summary()
     #
     # 1.96 -> 1.93 on 2026-10-06: the heater's anchor 1,505 -> 656 kWh/yr took about
@@ -811,7 +817,9 @@ def test_MEASURED_population_values(population, population_result):
     # 2.88 -> 4.12 on 2026-10-15: a home's active use rides with its always-on load, at the slope
     # Low Carbon London's homes show (`pt.active_use_multiplier`). Still red against 4.88: beta was
     # measured, not raised to clear the floor. Two seeds of 240 read 4.57 and 5.05.
-    assert spread.value == pytest.approx(4.12, abs=0.05), spread.note
+    # 4.12 -> 4.24 on 2026-12-08, the per-home kettle factor (CV 0.55, drawn once per home at mean 1): homes of one size now differ in
+    # their kettle years, so the year spread widens toward real. Still red against 4.88.
+    assert spread.value == pytest.approx(4.24, abs=0.05), spread.note
     assert not population_result.inconclusive, population_result.summary()
     # 0.4386 -> 0.4511 on 2026-10-06: the boiler pump repeats with the heating, so
     # it raises a gas home's day-to-day shape correlation a little. Still a GAS home.
@@ -880,8 +888,9 @@ def test_P0000_the_calmest_home_is_ORDINARY_against_real_homes_and_the_red_is_th
     cell = population_result.cell(fgl.TEXTURE_STATISTIC)
     # The cell PASSED from 2026-10-08 (the cooking-fuel draw) to 2026-10-15, when it went red on
     # the ROUGH side of the real p75 (active use riding with the always-on load). The red is still
-    # the population's shape, not the calmest home.
-    assert cell.verdict is fgl.Verdict.FAIL, cell.note
+    # the population's shape, not the calmest home. PASS again from 2026-12-08 (the per-home kettle factor (CV 0.55, drawn once per home at mean 1)),
+    # by one home at the p75 margin; the calmest home is still not what decides the cell.
+    assert cell.verdict is fgl.Verdict.PASS, cell.note
 
     readings = {}
     for trace in drawn_traces:
@@ -947,7 +956,8 @@ def test_P0000_the_calmest_home_is_ORDINARY_against_real_homes_and_the_red_is_th
     # 14 -> 13 on 2026-10-15 (active use riding with the always-on load); the property still holds.
     # 13 -> 12 on 2026-12-08 (the one-person kettle step (0.725 of a two-or-more home's boils, which refit from 4.0 to 4.40 a day)).
     calm = {pid for pid, r in readings.items() if r[0] < REAL_P25}
-    assert len(calm) == 12, sorted(calm)
+    # 12 -> 13 on 2026-12-08 (the per-home kettle factor (CV 0.55, drawn once per home at mean 1)); the 13 under p25 in the L1.1 legs.
+    assert len(calm) == 13, sorted(calm)
     with_freezer = {pid for pid in calm if "freezer" in stock[pid]}
     assert with_freezer, "no calm home owns a freezer, so the property below is vacuous"
     assert all(pt.always_on_kw(seeds[pid]) > pt._ALWAYS_ON_MEDIAN_KW for pid in with_freezer)
@@ -969,7 +979,8 @@ def test_P0000_the_calmest_home_is_ORDINARY_against_real_homes_and_the_red_is_th
     # 0.1998 -> 0.2127 on 2026-10-15: P0000's 57 W always-on gives it x0.73 active use, and a
     # smaller active load over the same base steps more for its mean.
     # 0.2127 -> 0.2150 on 2026-12-08: the one-person kettle step (0.725 of a two-or-more home's boils, which refit from 4.0 to 4.40 a day).
-    assert live == pytest.approx(0.2150, abs=5e-4)
+    # 0.2150 -> 0.2157 on 2026-12-08: the per-home kettle factor (CV 0.55, drawn once per home at mean 1).
+    assert live == pytest.approx(0.2157, abs=5e-4)
     assert net_of_pump > live
     # ORDINARY: inside the real middle half, with or without its pump. Keyed to REAL_MEDIAN as
     # the upper edge until 2026-10-08, when electronics at its 2022 level took P0000 to 0.1589,
@@ -989,7 +1000,12 @@ def test_P0000_the_calmest_home_is_ORDINARY_against_real_homes_and_the_red_is_th
     assert [leg.q for leg in legs] == [0.10, 0.25, 0.50, 0.75]
     red_net = [leg.q for leg in legs if leg.p * len(legs) < fgl.TEXTURE_DISTRIBUTION_ALPHA]
     red_live = [leg.q for leg in cell.quantiles if leg.p * len(legs) < fgl.TEXTURE_DISTRIBUTION_ALPHA]
-    assert red_net == red_live, (red_net, red_live)
+    # 2026-12-08, the per-home kettle factor: the live cell PASSES by one home at the p75 line, and
+    # net of the heater p75 is still red. So this pass is made by a heater home whose block is flat
+    # because its duty is not established. It is the 60's margin plus an unsourced shape, not the
+    # world's: at n 240 seed 17 passes and seed 18 fails, before and after. If the two agree again,
+    # restore `red_net == red_live`.
+    assert (red_net, red_live) == ([0.75], []), (red_net, red_live)
 
 
 #: Why three H38 legs are strict xfails since 2026-10-15. A home's active use now rides with its
@@ -2931,7 +2947,8 @@ def test_L1_1n_CAN_PASS_and_is_not_a_control_that_can_only_fail(population_resul
     # 1.337 -> 1.103 on 2026-10-15, worst now P0049: active use rides with the always-on load, so a
     # small-base home does less above its flat day. 0 of 60 violate.
     # 1.103 -> 1.369 on 2026-12-08, worst now P0005: the one-person kettle step (0.725 of a two-or-more home's boils, which refit from 4.0 to 4.40 a day). Not predicted.
-    assert cell.worst_value == pytest.approx(1.369, abs=0.005), cell.note
+    # 1.369 -> 1.095 on 2026-12-08, worst P0049 again: the per-home kettle factor (CV 0.55, drawn once per home at mean 1). Not predicted.
+    assert cell.worst_value == pytest.approx(1.095, abs=0.005), cell.note
     assert cell.homes_violating / cell.homes_judged <= fgl.RATE_BANDS[
         fgl.TEXTURE_NULL_RATIO_STATISTIC].threshold, cell.note
 
@@ -3126,15 +3143,7 @@ def test_the_MINTS_INFERRED_MECHANISM_was_REFUTED_by_measurement(population):
     repair is unchanged; the stated cause was wrong, and a wrong cause left in
     place is how the next repair gets aimed at the wrong thing.
     """
-    behavioural = _behavioural_streams(population)
-    flat = [fgl.flatten_to_mean_profile(h) for h in behavioural]
-    nulls = [fgl.half_hourly_texture(h) for h in flat]
-    peakiness = [
-        fgl.peak_to_mean([
-            sum(day[p] for day in home) / len(home) for p in range(fgl.PERIODS_PER_DAY)
-        ])
-        for home in flat
-    ]
+    nulls, peakiness, _share = _null_peakiness_share(population)
     n = len(nulls)
     mn, mp = sum(nulls) / n, sum(peakiness) / n
     cov = sum((a - mn) * (b - mp) for a, b in zip(nulls, peakiness))
@@ -3164,8 +3173,36 @@ def test_the_MINTS_INFERRED_MECHANISM_was_REFUTED_by_measurement(population):
     # +0.623 -> +0.461 the same day: oven and hob on HES's hours (oven alone +0.552, hob alone +0.539).
     # A third of each cook moves out of the evening, into the day. Not predicted.
     # +0.461 -> +0.542 on 2026-12-08: the one-person kettle step (0.725 of a two-or-more home's boils, which refit from 4.0 to 4.40 a day). Not predicted.
-    assert r == pytest.approx(0.542, abs=0.03)
+    # +0.542 -> +0.608 on 2026-12-08: the per-home kettle factor (CV 0.55, drawn once per home at mean 1). Not predicted.
+    assert r == pytest.approx(0.608, abs=0.03)
+
+
+def _null_peakiness_share(population):
+    behavioural = _behavioural_streams(population)
+    flat = [fgl.flatten_to_mean_profile(h) for h in behavioural]
+    nulls = [fgl.half_hourly_texture(h) for h in flat]
+    peakiness = [
+        fgl.peak_to_mean([
+            sum(day[p] for day in home) / len(home) for p in range(fgl.PERIODS_PER_DAY)
+        ])
+        for home in flat
+    ]
     share = [min(min(d) for d in h) / (sum(map(sum, h)) / (48 * len(h))) for h in behavioural]
+    return nulls, peakiness, share
+
+
+_PEAKINESS_REOPENED_REASON = (
+    "2026-12-08: with homes boiling at HES's between-home spread (CV 0.55), the partial r rose on "
+    "every seed read (17: 0.346 -> 0.440; 18: 0.399 -> 0.518; 19: 0.360 -> 0.414; 23: 0.362 -> "
+    "0.478). The kettle factor itself is not the common cause. Whether real homes show it is not read: "
+    "docs/staging/SEAT_FINDING_PEAKINESS_EXPLAINS_THE_NULL_AGAIN_UNDER_THE_PER_HOME_KETTLE_FACTOR_2026-12-08.md"
+)
+
+
+@pytest.mark.xfail(strict=True, reason=_PEAKINESS_REOPENED_REASON)
+def test_net_of_base_share_peakiness_does_not_explain_the_null(population):
+    """H39's mint's mechanism, read net of the base share that drives both (W1_29, 2026-10-06)."""
+    nulls, peakiness, share = _null_peakiness_share(population)
 
     def _residual(y, x):
         fit = statistics.linear_regression(x, y)
@@ -4439,7 +4476,8 @@ def test_the_floor_is_NOT_LOOSER_for_an_ELECTRIC_home_against_the_same_defect(
     # 0.401 -> 0.358 on 2026-10-09: the pair is held at its documented three people. G1 had
     # drawn two under the deleted bedrooms fallback (and eight under the census draw).
     # 0.358 -> 0.351 on 2026-12-08 (the one-person kettle step's refit), inside the tolerance.
-    assert gas_critical == pytest.approx(0.358, abs=0.02)
+    # 0.351 -> 0.335 on 2026-12-08: the per-home kettle factor (CV 0.55, drawn once per home at mean 1); the gas home drew a lighter kettle.
+    assert gas_critical == pytest.approx(0.335, abs=0.02)
 
 
 _PAIR_ORDERING_REASON = (
@@ -4927,7 +4965,10 @@ def test_the_goal_seek_warning_needs_a_PREVALENCE_not_a_single_home(population_r
     # RED AGAIN 2026-10-15 on the 60 (active use riding with the always-on load, rough side of p75).
     # The arms below set texture to PASS explicitly, so the warning is exercised on a synthetic
     # texture arm, and the live cell is asserted RED so this note cannot outlive the breach unread.
-    assert population_result.cell(fgl.TEXTURE_STATISTIC).verdict is fgl.Verdict.FAIL
+    #
+    # GREEN AGAIN 2026-12-08 (the per-home kettle factor (CV 0.55, drawn once per home at mean 1)), by one home at the p75 margin. The arms below
+    # set texture to PASS explicitly, which now matches the live cell.
+    assert population_result.cell(fgl.TEXTURE_STATISTIC).verdict is fgl.Verdict.PASS
 
     def with_structural(value: float, verdict: fgl.Verdict) -> fgl.TwoLevelResult:
         def rewrite(c):

@@ -33,8 +33,8 @@ def test_drawn_homes_land_on_both_sides_of_the_median():
     assert min(multipliers) < 0.7 and max(multipliers) > 1.4
 
 
-def _meter(**kw):
-    weather = pt.load_trace_weather("C1", start=dt.date(2022, 1, 1), end=dt.date(2022, 1, 14))
+def _meter(end: dt.date = dt.date(2022, 1, 14), **kw):
+    weather = pt.load_trace_weather("C1", start=dt.date(2022, 1, 1), end=end)
     trace = pt.generate_premise_trace(
         premise_id="P-active", household=make_household(), weather=weather, seed=3,
         latitude_deg=fp.latitude_for_weather_site("C1"), **kw,
@@ -43,9 +43,14 @@ def _meter(**kw):
 
 
 def test_active_use_moves_the_meter_at_a_held_always_on_load():
-    """One variable: same home, same standby, active use doubled. The meter must rise."""
-    held = pt.UNIFORM_STANDBY_KW
-    assert _meter(standby_kw=held, active_use=2.0) > _meter(standby_kw=held, active_use=1.0) * 1.2
+    """One variable: same home, same standby, active use doubled. The meter must rise.
+
+    Read over a quarter, not a fortnight (2026-12-08). Over 14 days one home's rise is mostly the
+    day's substream: when the per-home kettle factor (1.26 here) added boils, every later
+    appliance's draws reshuffled and the fortnight's ratio fell 1.279 -> 1.192. Over Jan-Mar it
+    reads 1.318 before and 1.289 after, which is the larger fixed kettle load and nothing else."""
+    held, end = pt.UNIFORM_STANDBY_KW, dt.date(2022, 3, 31)
+    assert _meter(end, standby_kw=held, active_use=2.0) > _meter(end, standby_kw=held, active_use=1.0) * 1.2
 
 
 def test_by_default_the_active_use_is_the_multiplier_of_the_standby_in_force():
