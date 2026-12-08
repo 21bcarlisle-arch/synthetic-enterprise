@@ -24,8 +24,8 @@
     "run_retained": true,
     "verified_at": "2026-12-01T01:49:49Z"
   },
-  "paused_gate": "Refused by the domain-invariant check: 1 of its rules is broken and no dated exception covers it. An estimated run is judged afterwards against what the meter later showed [INV_ESTIMATED_RUN_CONSISTENT_WITH_THE_METER]: broken on 7 of 2,336 checked (unit: run of estimated bills bounded by actual reads).",
-  "paused_reason": "domain-invariant breaches at git=49c49f49f1 that no exception covers: INV_ESTIMATED_RUN_CONSISTENT_WITH_THE_METER 7 (7 breaches exceed the exception's max_breached 6)",
+  "paused_gate": "Refused by the domain-invariant check: 2 of its rules are broken and no dated exception covers them. A domestic electricity supply point registered on Profile Class 2 (\"Domestic Economy 7\") has a two-rate, switched meter, and its bill identifies a Day rate and a Night rate separately [INV_E7_METER_BILLED_ON_TWO_REGISTERS]: broken on 1 of 20,304 checked (unit: electricity period on profile class 1 or 2); An estimated run is judged afterwards against what the meter later showed [INV_ESTIMATED_RUN_CONSISTENT_WITH_THE_METER]: broken on 7 of 2,418 checked (unit: run of estimated bills bounded by actual reads).",
+  "paused_reason": "domain-invariant breaches at git=856758c1e9 that no exception covers: INV_E7_METER_BILLED_ON_TWO_REGISTERS 1 (no exception); INV_ESTIMATED_RUN_CONSISTENT_WITH_THE_METER 7 (7 breaches exceed the exception's max_breached 6)",
   "paused_since": "2026-12-07T04:29:29Z",
   "schema": 1,
   "showing_run": {
@@ -41,5 +41,5 @@
     "verified_at": "2026-12-01T01:49:49Z"
   },
   "verification_state": "paused",
-  "written_at": "2026-12-07T11:49:37Z"
+  "written_at": "2026-12-08T02:45:19Z"
 }
