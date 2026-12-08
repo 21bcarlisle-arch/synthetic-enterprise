@@ -9,6 +9,8 @@ Five ways it can go wrong, one control each:
 """
 from __future__ import annotations
 
+import datetime as dt
+
 import pytest
 
 from company.crm.competitive_pressure import CompetitivePressureLedger, pressure_ledger_scope
@@ -379,19 +381,40 @@ def test_a_holdout_rows_outcome_is_read_at_its_window_from_the_companys_own_loss
     assert days == {"L": None, "A": 61, "B": 122, "C": None, "D": None, "E": 70}, days
 
 
-def test_with_no_outcome_window_established_no_row_closes_and_the_published_prior_decides_alone():
-    """The window is a named gap (`RETENTION_OUTCOME_WINDOW_DAYS`), not a picked number. Under it the
-    company's own holdout learns nothing, so a book that would cut at window 0 decides as an empty
-    one does: on the published prior alone."""
-    assert dps.RETENTION_OUTCOME_WINDOW_DAYS is None
+def test_an_offer_outcome_can_be_scored_inside_the_established_window_and_not_before_it_closes():
+    """The defect: a window that never closes (the old `None`) or closes at once. Under the sourced
+    window (SLC 14A, 35 days) a quiet stay is NOT scored the day before its window ends and IS scored
+    the day after, a loss inside the window is scored as soon as its notice has reached the company,
+    and a book planted long enough ago moves the decision off the published prior."""
+    window = dps.RETENTION_OUTCOME_WINDOW_DAYS
+    assert window is not None and 0 < window < 365
+    book = dps.RetentionHoldout()
+    assert book.outcome_window_days == window
+    renewal = dt.date(2019, 6, 1)
+    for acct in ("Q", "A"):
+        book.record(account_id=acct, event_date=renewal.isoformat(), arm="treated", stayed=True,
+                    payment_method="direct_debit", supply_points=(f"{acct}-e",))
+    inside = (renewal + dt.timedelta(days=window - 5)).isoformat()
+    losses = [_loss("A-e", inside, (renewal + dt.timedelta(days=window - 12)).isoformat())]
+
+    def scored(day):
+        return {r["account_id"]: r["stayed"] for r in book.closed_before(day.isoformat(), losses)}
+
+    # Before the loss notice has arrived, nothing is scored; once it has, the loss is, inside the window.
+    assert scored(renewal + dt.timedelta(days=window - 13)) == {}
+    assert scored(renewal + dt.timedelta(days=window - 11)) == {"A": False}
+    # The quiet stay is scored only once its whole window has passed: both sides reachable.
+    assert "Q" not in scored(renewal + dt.timedelta(days=window))
+    assert scored(renewal + dt.timedelta(days=window + 1)) == {"A": False, "Q": True}
+
     day = "2019-06-01"
-    gap, at_decision = dps.RetentionHoldout(), _holdout_book()
-    _planted(gap, "2018-06-01", n=4000)
-    _planted(at_decision, "2018-06-01", n=4000)
+    live, fresh = dps.RetentionHoldout(), dps.RetentionHoldout()
+    _planted(live, "2018-06-01", n=4000)
+    _planted(fresh, (dt.date(2019, 6, 1) - dt.timedelta(days=window - 1)).isoformat(), n=4000)
     treated = _account_on("treated", day)
-    assert gap.closed_before(day) == []
-    assert _run_decide(gap, treated, day, 1000.0) == _run_decide(_holdout_book(), treated, day, 1000.0)
-    assert _run_decide(at_decision, treated, day, 1000.0)[1].offer_cut
+    assert fresh.closed_before(day) == [r for r in fresh.closed_before(day) if not r["stayed"]]
+    assert _run_decide(live, treated, day, 1000.0)[1].offer_cut
+    assert not _run_decide(dps.RetentionHoldout(), treated, day, 1000.0)[1].offer_cut
 
 
 def test_a_rollover_onto_the_default_is_carried_apart_from_a_re_fix():

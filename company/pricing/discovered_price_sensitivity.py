@@ -563,16 +563,18 @@ def holdout_arm(account_id: str, event_date: str) -> str:
     return "holdout" if int.from_bytes(digest[:8], "big") / 2 ** 64 < HOLDOUT_SHARE else "treated"
 
 
-#: HOW LONG AFTER A RENEWAL A LOSS IS STILL THAT RENEWAL'S (blind Expert Hour, 2026-10-11, Q10). None
-#: on purpose: no published source establishes a retention-measurement window for a GB domestic
-#: renewal. SLC 22C fixes the notice (42-49 days before term end) and the fee-free exit window
-#: before it, not how long after the decision a loss is attributed; a practitioner case study's
-#: "six or twelve months" is advice, not evidence. While it is None no holdout row closes, so the
-#: company learns nothing from its own holdout and the published prior decides alone. 0 is the old definition (stayed
-#: at the decision itself), kept nameable so the bias it carries can be measured against a window.
+#: HOW LONG AFTER A RENEWAL ITS OWN DECISION CAN BE SCORED (blind Expert Hour, 2026-10-11, Q10).
+#: A household that had already signed with a rival when it answered the renewal is lost only at the
+#: switch's effective date. Unless it asks for a later start, SLC 14A puts that date within 35 days:
+#: a Relevant Date at most 14 days (cooling-off) after the contract, then 21 days before July 2022 and
+#: five working days after. So 35 is the first day on which every departure the decision already held
+#: has reached the company's loss notices. It scores the DECISION, not the year: a later departure is
+#: a new decision, and how long a retention team attributes losses to a renewal is still a GAP. Source
+#: and GAPs: docs/market_research/how_long_after_a_renewal_offer_a_supplier_can_score_whether_the_household_stayed_2026-12-08.md.
+#: 0 is the old definition (stayed at the decision itself), kept nameable so its bias can be measured.
 #: Keep a window inside the term it attributes: at or past a re-fix's own term end it counts the
 #: household's NEXT renewal departure against this one (2026-10-11: nine of ten later losses sat there).
-RETENTION_OUTCOME_WINDOW_DAYS: int | None = None
+RETENTION_OUTCOME_WINDOW_DAYS: int | None = 35
 
 #: The three ways a renewal decision ends, as the supplier holds them: the household left on the
 #: decision, took the new fixed term, or stayed and refused it and sits on the default tariff. A
@@ -695,9 +697,9 @@ class RetentionHoldout:
     @staticmethod
     def holdout_rows_by_year(outcomes) -> dict[str, dict]:
         """`outcomes()` tallied per renewal year into the two arms' counts, for the book. Retained
-        means STAYED AT THE DECISION: with no outcome window established
-        (`RETENTION_OUTCOME_WINDOW_DAYS` is None) that is the only retention the rows can claim, and
-        `days_to_later_loss` stays on the rows for any window a reader brings."""
+        means STAYED AT THE DECISION, as the book has always published it; `days_to_later_loss`
+        stays on the rows so the outcome at `RETENTION_OUTCOME_WINDOW_DAYS`, or any window a reader
+        brings, can be read off them."""
         counts: dict[str, list[int]] = {}
         for row in outcomes or ():
             year = str(row["event_date"])[:4]
