@@ -280,7 +280,7 @@ NEED uses a weather-corrected comparison group, excludes flats and is weighted t
 | Solid wall | 18.9% (2017); 10% (2021); 16% (2022); 17% (2023 installs) | NEED [2020](https://assets.publishing.service.gov.uk/media/5ef3ac02e90e075c5674daca/National_Energy_Efficiency_Data_Framework_NEED_report_summary_of_analysis_2020.pdf), [2024](https://assets.publishing.service.gov.uk/media/667c2ca85b0d63b556a4b3ca/NEED-report-june-2024.pdf), [2025](https://assets.publishing.service.gov.uk/media/685bf0d30433072fce0e1000/need-report-june-2025.pdf), [2026](https://assets.publishing.service.gov.uk/media/6a2925376d178a6fb7e31fe8/NEED-report-june-2026.pdf) |
 | Cavity + loft | 9% | [NEED 2025](https://assets.publishing.service.gov.uk/media/685bf0d30433072fce0e1000/need-report-june-2025.pdf) |
 | Solid wall + loft | 14% | [NEED 2026](https://assets.publishing.service.gov.uk/media/6a2925376d178a6fb7e31fe8/NEED-report-june-2026.pdf) |
-| Condensing boiler | 7.4% (~1,000 kWh) in 2015 (E&W); Scotland 3% for 2022 installs, 2% for 2023 installs; the E&W series is "a relatively smooth trend" downward (read 8 Dec, see "A replaced boiler's measured saving") | NEED 2018, [2025](https://assets.publishing.service.gov.uk/media/685bf0d30433072fce0e1000/need-report-june-2025.pdf), [2026](https://assets.publishing.service.gov.uk/media/6a2925376d178a6fb7e31fe8/NEED-report-june-2026.pdf) |
+| Condensing boiler | E&W median by install year 5.6% (2016) falling to 2.3% (2023); 7.4% (~1,000 kWh) for 2015 in the 2018 edition, 6.8% in the current tables; Scotland 3% for 2022 installs, 2% for 2023 installs; the E&W series is "a relatively smooth trend" downward (read 8 Dec, see "A replaced boiler's measured saving") | NEED 2018, [2025](https://assets.publishing.service.gov.uk/media/685bf0d30433072fce0e1000/need-report-june-2025.pdf), [2026](https://assets.publishing.service.gov.uk/media/6a2925376d178a6fb7e31fe8/NEED-report-june-2026.pdf) |
 
 **How savings decay**
 - **Cavity and solid wall:** savings are sustained over 5 years, and may even rise.
@@ -516,7 +516,8 @@ The EoH detail in item 1 (SPFH2 2.94, IQRs, refrigerant splits) stays still open
 **What the evidence says.** These are the June 2024, 2025 and 2026 NEED reports, read at primary on 8 Dec (pdftotext).
 - **E&W trend.** Condensing boilers show "a relatively smooth trend" because the samples are large ("hundreds of thousands"). The trend is downward. NEED reads it like this: "Each year's installations of a new condensing boilers do result in savings (relative to the old boilers replaced)… the gains in efficiency of the replacement boilers relative to those being replaced have narrowed over time." Our reading of why: since 2005 a replaced boiler is increasingly already condensing.
 - **Scotland.** Median gas saving of 3% for 2022 installs (NEED 2025) and 2% for 2023 installs (NEED 2026).
-- **E&W 2015.** 7.4% (~1,000 kWh) (NEED 2018).
+- **E&W 2015.** 7.4% (~1,000 kWh) (NEED 2018). *Corrected beside the claim, 8 Dec:* the current tables re-estimate 2015 installs at 6.8% (NEED 2025 and 2026 editions); 7.4% is the 2018 edition's.
+- **E&W by install year (read 8 Dec, at primary).** Median gas saving, "Impact of measures by year of installation: England and Wales", NEED 2026 tables ([gov.uk](https://www.gov.uk/government/statistics/national-energy-efficiency-data-framework-need-impact-of-measures-data-tables-2026)): 2016 5.62%, 2017 5.67%, 2018 5.23%, 2019 4.34%, 2020 3.74%, 2021 2.94%, 2022 3.48%, 2023 2.28%. Samples 188k–523k a year. The 2025 edition gives the same to within 0.05 points for 2016–2022. Means run 1–1.5 points lower (2016 4.18%, 2020 2.44%, 2023 0.94%).
 - **Fade.** A saving is "around a tenth lower in the fifth year after installation, than in the first" (NEED 2024–2026), and just over a fifth lower by year 7 (NEED 2020).
 - **What the percentage is of.** NEED's figure is a share of the household's **whole** gas use, against a weather-corrected comparison group.
 
@@ -529,23 +530,24 @@ The EoH detail in item 1 (SPFH2 2.94, IQRs, refrigerant splits) stays still open
 
 | Install year | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024–25 |
 |---|---|---|---|---|---|---|---|---|---|
-| Centre | 6.8% | 6.1% | 5.5% | 4.9% | 4.3% | 3.6% | 3.0% | 2.0% | 2.0% (held) |
+| Centre | 5.6% | 5.7% | 5.2% | 4.3% | 3.7% | 2.9% | 3.5% | 2.3% | 2.3% (held) |
 
-- **Centre.** A linear line from 7.4% (2015) to 3.0% (2022), then 2.0% from 2023 [derived].
-- **Range, for every year: 2.0%–7.4%.** These are the lowest and highest published medians, and NEED calls the series monotonic.
+- **Centre.** NEED's E&W median for each install year, as published (8 Dec). Until 8 Dec it was a line from 7.4% (2015) to Scotland's 3%/2% (2022/2023), which ran 0.3–1.2 points high for 2016–2021 and 0.5 low for 2022.
+- **Range, for every year: 2.0%–5.7%.** The lowest and highest published medians for 2016–2023 installs (Scotland 2023, E&W 2017).
+- **Median, not mean.** NEED's headline statistic is the median. The world applies one step to every home, so the mean is the figure that would reproduce the aggregate; the median is 1–1.5 points above it. A named choice, leaning toward a larger saving.
 - **Fade.** A saving fades linearly: by a tenth at year 5 and a fifth at year 7, then holds.
 - **Repeat replacements.** A second replacement compounds, because each saving is measured against the boiler it replaced.
 - **When the step lands.** On the install day, through the gas-day multiplier ("When a measure reaches the meter" above). It does not wait for the next term.
-- **Which way the error runs.** Holding 2.0% for 2024–25 and taking Scotland's values as the late endpoint both lean toward a **larger** saving than the falling E&W trend would give. That flatters the advice thesis slightly.
+- **Which way the error runs.** Holding 2.3% for 2024–25 and using the median rather than the mean both lean toward a **larger** saving. That flatters the advice thesis slightly.
 
 **A world defect fixed with it.** In `simulation/life_events.py` the boiler-replacement draw was an `elif` of the heat-pump branch. So a gas home eligible for a heat pump **never** replaced its boiler in a year it did not fit one.
 - On 1,807 drawn gas homes (seed 42, 2016–2025), replacements rose from **148 to 698**: 0.8% to 3.9% of gas homes a year.
-- With the step, mean domestic gas in 2025 falls by 1.4% [derived, `/tmp/boiler_census.py`].
+- With the step, mean domestic gas at the end of 2025 falls by 1.3% on NEED's E&W values (1.4% on the stand-ins they replaced) [derived, `/tmp/boiler_census.py`, 8 Dec].
 - For scale, HHIC counts 1.67 million boilers sold in 2019 against about 22 million gas-heated homes (`gas_boilers_and_heating_controls_2026-10-25.md`), so 7.6% a year [derived]. That figure includes new-build and non-domestic sales. The world's 3.9% is still about half of it, but 0.8% was a tenth. The gap leans toward fewer savings, so against the thesis. Its source is GAP 2.
 
 **GAPs.**
-1. NEED's E&W per-year values for 2016–2023 are in the Figure 3.2 data tables. These are images in the PDF and were not read. Carried by `w2-need-boiler-saving-by-year-england-and-wales`.
-2. The `_BOILER_REPLACE_PROB_*` failure rates cite "Valiant / Worcester Bosch", and that source is not on file. They now carry real weight. Same successor.
+1. ~~NEED's E&W per-year values for 2016–2023.~~ **Closed 8 Dec:** read from the published tables (above) and now the centre.
+2. The `_BOILER_REPLACE_PROB_*` failure rates cite "Valiant / Worcester Bosch", and that source is not on file. They now carry real weight. This is the boiler-lifetime GAP on `gas_boilers_and_heating_controls` (no authoritative GB distribution). NEED's per-year install counts (188k–523k) cannot stand in for a rate: they are the matched analysis sample, not all installs, and the table gives no denominator.
 3. A non-residential gas boiler replaced mid-supply still moves no gas: `gas_eac_multiplier_for_date` returns 1.0 for every non-residential premise. Not addressed here.
 
 **What a supplier can see.** None of this. No industry flow reports a boiler replacement. Gas Safe registration does not reach the supplier. The supplier sees the saving only in its own reads, where one home's year-on-year noise (±25%) is far wider than a 2–7% step. It can be found only across a portfolio, as the "proved" section above says for loft savings.

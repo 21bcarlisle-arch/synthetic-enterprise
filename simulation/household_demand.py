@@ -43,21 +43,22 @@ SIM_END_YEAR = 2025
 GAS_HEAT_PUMP_RESIDUAL_FRACTION = 0.12
 
 # A REPLACED BOILER'S MEASURED GAS SAVING, as a fraction of the household's whole gas use, by
-# install year (heat_pumps_and_fabric_measures, "A replaced boiler's measured saving"). A stated
-# belief, not a fit: NEED measured 7.4% for 2015 installs (England and Wales, NEED 2018); for
-# Scotland, 3% for 2022 installs (NEED 2025) and 2% for 2023 (NEED 2026); and it calls the E&W
-# series in between "a relatively smooth trend" downward. The centre interpolates those endpoints linearly; every year's
-# range is the envelope of the published medians, [0.02, 0.074]. 2024-2025 hold 2023's value
-# (unmeasured). GAP: the E&W values for 2016-2023 are in NEED's Figure 3.2 data tables, unread.
+# install year (heat_pumps_and_fabric_measures, "A replaced boiler's measured saving"). NEED's
+# England and Wales MEDIAN condensing-boiler saving for each install year, read 8 Dec from the
+# "Impact of measures by year of installation: England and Wales" table of NEED 2026 (the 2025
+# edition agrees within 0.05 points for 2016-2022). 2024-2025 hold 2023's value (unmeasured).
 # NEED's percentage is of whole-household gas, so it is applied to the whole multiplier, not to a
-# heating share.
+# heating share. The median, not the mean: NEED's means run 1-1.5 points lower (2023: 0.9%), and
+# the world applies one step to every home, so the aggregate leans toward a larger saving.
+# Source: https://www.gov.uk/government/statistics/national-energy-efficiency-data-framework-need-impact-of-measures-data-tables-2026
 CONDENSING_BOILER_GAS_SAVING_BY_INSTALL_YEAR: dict[int, float] = {
-    year: round(0.074 + (0.030 - 0.074) * (year - 2015) / (2022 - 2015), 4)
-    for year in range(2016, 2023)
-} | {2023: 0.020, 2024: 0.020, 2025: 0.020}
-# EVIDENCE RANGE: the lowest and highest NEED medians,
+    2016: 0.0562, 2017: 0.0567, 2018: 0.0523, 2019: 0.0434, 2020: 0.0374,
+    2021: 0.0294, 2022: 0.0348, 2023: 0.0228, 2024: 0.0228, 2025: 0.0228,
+}
+# EVIDENCE RANGE: the lowest and highest NEED medians for these install years, Scotland's 2% (2023
+# installs, NEED 2026) to E&W's 5.71% (2017 installs, NEED 2025 edition),
 # docs/market_research/heat_pumps_and_fabric_measures_2026-10-25.md
-CONDENSING_BOILER_GAS_SAVING_RANGE: tuple[float, float] = (0.020, 0.074)
+CONDENSING_BOILER_GAS_SAVING_RANGE: tuple[float, float] = (0.020, 0.0571)
 # The saving fades: "around a tenth lower in the fifth year after installation, than in the first"
 # (NEED 2024-2026) and "just over a fifth" lower by year 7 (NEED 2020). Linear between those points
 # from the first year, held after the seventh.
