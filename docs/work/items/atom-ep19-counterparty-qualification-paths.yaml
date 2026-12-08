@@ -1,0 +1,36 @@
+id: atom-ep19-counterparty-qualification-paths
+title: 'EP19_counterparty_qualification_paths: level 1 -> 2 (idle)'
+lane: supplier
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#EP19_counterparty_qualification_paths
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: EP19_counterparty_qualification_paths
+blocked_by: []
+occurrences: 1
+state: parked
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked:
+  reason: 'Epoch-5 atom, director-reserved curriculum sequencing (R13; pull-forward
+    is proposal-only per DIRECTOR_RULING_FUTURE_COMMITMENT_SETS_2026-08-08 s3). Its
+    L2 gain is ''named qualifications WITH OWNERS'', and naming an owner, cost or
+    lead time means contacting a real counterparty (DCC, RECCo, Xoserve, Bacs) and
+    spending real money: G5 reserved classes 1 and 2, so the register (L1, frame_saturated)
+    is the ceiling no tick can pass. The draw picked it only because the row carries
+    block_reason prose and no blocked_on/PARKED marker. Revisit at the epoch-5 opening
+    or a director pull-forward.'
+  revisit: '2027-01-08'
+obsolete: null
+finding_lane: F_risk_compliance
+held: null
