@@ -75,3 +75,12 @@ reads, from an event the supplier cannot observe"). The ceiling should not be ra
 **Build.** `run_gas_term` takes `aq_on(day)` and `heating_fraction_on(aq)`. The run loop passes the drawn level × `gas_eac_multiplier_for_date(cid, day)`, and re-reads the heating share from that day's AQ. Knowledge note: `docs/market_research/heat_pumps_and_fabric_measures_2026-10-25.md`, "When a measure reaches the meter". Control: `tests/simulation/test_a_gas_meter_moves_on_the_install_day_not_the_next_term.py`, which goes red on the per-term read at either the settlement or the run-loop wiring.
 
 **The prediction above stands untested.** It needs a book on this code: 0396g still breaches ESTIMATED_RUN, on a 2018 run, with r in [5, 12]. The other 25 events also move, and in the direction their sign says (a −45% insulation step lands earlier, so that home's carbon saving appears from the install). Nothing about the book's totals is predicted here.
+
+## The grading book (2026-12-08, `w2-gas-step-on-the-install-day-graded-on-a-book`)
+
+No book existed on or after ae4fe0cd92. Both running books are older: the d48 same-period pair is at 856758c1e9 and P1's pair is at fefd760fc7. Neither can grade this, because each one bills 0396g on the per-term multiplier. One plain book is queued at ae4fe0cd92 with the policy as committed (job `w2-gas-step-book-ae4fe0cd92`, worktree `/var/tmp/se-w2gas-book/wt`, git-locked). It writes `run_output.json`, `ledger.json` and `inv.json` there, and `book_done.txt` when all three exist. It waits for memory behind the d48 pair.
+
+The grade is fixed now, before the run:
+1. **Breach.** `inv.json`'s INV_ESTIMATED_RUN_CONSISTENT_WITH_THE_METER examples name PROS-2017-0396g on a run that starts in 2018, with r in [5, 12]. Any other outcome refutes the prediction. That covers no breach, a 2019 run, or r outside the range.
+2. **Step month.** In the ledger, 0396g's true (metered) gas kWh per month drops from the heating level to the residual between Apr and May 2018, not in Jan 2019.
+3. **The 25 other events.** For each mid-supply `Insulation upgraded` / `Boiler replaced`, the month-on-month ratio of true gas kWh to the same month a year earlier should step in the event's month. An insulation event whose band was already at its cap is expected not to step. Count those apart and do not score them as misses.
