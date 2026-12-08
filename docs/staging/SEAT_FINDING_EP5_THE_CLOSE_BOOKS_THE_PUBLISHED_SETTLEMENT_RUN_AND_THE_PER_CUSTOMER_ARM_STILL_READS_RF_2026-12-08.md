@@ -57,3 +57,28 @@ direction and size, not an exact figure.
 3. **Mid-run decisions.** The close is a single end-of-run read. A monthly management account in
    the loop would read the feed at each month end, and `SettlementRunFeed.published` supports that
    as is.
+
+## Step 3 controls, and what step 3 did not finish (2026-12-08, second turn)
+
+A later draw found bbd08da3f had landed the arm without the two controls the direction named.
+They are now in `tests/company/finance/test_the_per_customer_arm_reads_the_booked_run.py`:
+- `test_a_per_customer_read_past_its_close_is_refused`: a feed that raises on any request dated
+  after the close. A read made at the close is answered. With no `as_at` the read reaches past
+  the close and is refused, so the refusal can fire.
+- `test_an_accounts_month_moves_on_the_publication_day_of_a_later_run`: account A's March 2023
+  is 61.8 on the day before RF is published and 60.0 on the day itself.
+Both fail on the mutant that drops `as_at` from `records_at_booked_cost` (checked, 2 failed / 4 passed).
+EP5 is recorded at level 2 (self-certified, gate_authorizations.jsonl). Level 3 waits on
+`EP5_step3_grade_the_booked_run_predictions` grading the pre-registrations above.
+
+**Still owed: the one-account 2022 table at real inputs (RF cost against booked-run cost).** It
+needs a book's records and meter-read log, which exist only inside a run, so it goes to the grading
+continuation, which reads that book anyway.
+
+**New, LATENT: before a month's first run is published, the arm carries the records' cost, which
+is the true (RF) figure.** `published()` is empty, so there is no true-up, and the month stays at
+truth for the ~16 working days until SF. A real supplier would accrue on its own estimate in that
+window. The effect is small: at the close it covers only the last month. The same applies at book
+level (`settlement_position` books `wholesale_cost_gbp` when nothing is published). Fix shape:
+accrue an unrun month at the supplier's billed estimate. This is the same GAP as item 2, and it
+needs the estimate to cross the seam, which it does not yet do.

@@ -609,7 +609,7 @@
   lane: E_finance_treasury
   value_stream: wholesale_to_price
   epoch: 2
-  level_current: 0
+  level_current: 2
   level_target: 3
   loop_stage: idle
   frame_saturated: true   # 2026-10-03: four passes; pass 3 (09-21) re-verified at 4e6ba2c74, nothing moved. Owed: BUILD (provisional run-stamped close), epoch-gated.

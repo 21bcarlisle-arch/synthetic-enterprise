@@ -9,7 +9,9 @@ from __future__ import annotations
 import datetime as dt
 from types import SimpleNamespace
 
-from company.interfaces.sim_interface import SettlementRunFeed
+import pytest
+
+from company.interfaces.sim_interface import SettlementRunFeed, UnpublishedSettlementRun
 from company.regulatory.settlement_reconciliation import (
     records_at_booked_cost,
     settlement_true_ups,
@@ -86,3 +88,42 @@ def test_the_report_per_customer_pnl_subtracts_the_account_share():
     assert round(comm["B"]["electricity"]["gross"], 9) == 37.2 and comm["B"]["gas"]["gross"] == 9.0
     # The extractor is what builds the published per-customer P&L; it must apply the shares.
     assert "apply_settlement_true_ups(" in inspect.getsource(extract_report_data)
+
+
+class _TripwireFeed(SettlementRunFeed):
+    """A feed that refuses any ask dated after the close, as a supplier's inbox would."""
+
+    def __init__(self, events_by_month, close):
+        super().__init__(events_by_month)
+        self._close = close
+
+    def published(self, month, as_of):
+        if as_of > self._close:
+            raise UnpublishedSettlementRun(f"asked for {month} as of {as_of}, after the close {self._close}")
+        return super().published(month, as_of)
+
+
+def test_a_per_customer_read_past_its_close_is_refused():
+    # The records run to 2024-05-31, so with no as_at the arm closes on 2024-06-01. A close
+    # on 2024-05-30 must read only what was published by then: an arm that ignored as_at
+    # (and so reached the RF for March 2023 and May's initial run) trips the wire.
+    close = dt.date(2024, 5, 30)
+    wire = _TripwireFeed({
+        "2023-03": [_ev("initial", "2023-03-31", 103.0), _ev("RF", "2024-05-31", 100.0)],
+        "2024-05": [_ev("initial", "2024-05-31", 104.0)],
+    }, close)
+    records_at_booked_cost(RECORDS, wire, as_at=close)  # within the close: answered
+    with pytest.raises(UnpublishedSettlementRun):  # the refusal can fire
+        records_at_booked_cost(RECORDS, wire)
+
+
+def test_an_accounts_month_moves_on_the_publication_day_of_a_later_run():
+    # March 2023: initial (+3%) published 2023-03-31, RF (back to the records) on 2024-05-31.
+    day_before = records_at_booked_cost(RECORDS, FEED, as_at=dt.date(2024, 5, 30))
+    on_the_day = records_at_booked_cost(RECORDS, FEED, as_at=dt.date(2024, 5, 31))
+    assert round(day_before[0]["wholesale_cost_gbp"], 9) == 61.8  # A's 60 at the initial run
+    assert round(day_before[0]["margin_gbp"], 9) == 20.0 - 1.8
+    assert on_the_day[0]["wholesale_cost_gbp"] == 60.0  # RF published: the records' own cost
+    # Before its first run a month carries the records' cost (no run to book; see the finding).
+    assert day_before[2] is RECORDS[2]
+    assert round(on_the_day[2]["wholesale_cost_gbp"], 9) == 31.2
