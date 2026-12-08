@@ -42,6 +42,62 @@ SIM_END_YEAR = 2025
 # 0.12 * declared AQ gives 1,440 kWh for a 12,000 kWh home.
 GAS_HEAT_PUMP_RESIDUAL_FRACTION = 0.12
 
+# A REPLACED BOILER'S MEASURED GAS SAVING, as a fraction of the household's whole gas use, by
+# install year (heat_pumps_and_fabric_measures, "A replaced boiler's measured saving"). A stated
+# belief, not a fit: NEED measured 7.4% for 2015 installs (England and Wales, NEED 2018); for
+# Scotland, 3% for 2022 installs (NEED 2025) and 2% for 2023 (NEED 2026); and it calls the E&W
+# series in between "a relatively smooth trend" downward. The centre interpolates those endpoints linearly; every year's
+# range is the envelope of the published medians, [0.02, 0.074]. 2024-2025 hold 2023's value
+# (unmeasured). GAP: the E&W values for 2016-2023 are in NEED's Figure 3.2 data tables, unread.
+# NEED's percentage is of whole-household gas, so it is applied to the whole multiplier, not to a
+# heating share.
+CONDENSING_BOILER_GAS_SAVING_BY_INSTALL_YEAR: dict[int, float] = {
+    year: round(0.074 + (0.030 - 0.074) * (year - 2015) / (2022 - 2015), 4)
+    for year in range(2016, 2023)
+} | {2023: 0.020, 2024: 0.020, 2025: 0.020}
+# EVIDENCE RANGE: the lowest and highest NEED medians,
+# docs/market_research/heat_pumps_and_fabric_measures_2026-10-25.md
+CONDENSING_BOILER_GAS_SAVING_RANGE: tuple[float, float] = (0.020, 0.074)
+# The saving fades: "around a tenth lower in the fifth year after installation, than in the first"
+# (NEED 2024-2026) and "just over a fifth" lower by year 7 (NEED 2020). Linear between those points
+# from the first year, held after the seventh.
+# Source: docs/market_research/heat_pumps_and_fabric_measures_2026-10-25.md
+_BOILER_SAVING_FADE_POINTS: tuple[tuple[float, float], ...] = ((1.0, 0.0), (5.0, 0.10), (7.0, 0.20))
+
+
+def boiler_saving_fade(years_since_install: float) -> float:
+    """Fraction of a replaced boiler's first-year saving lost by `years_since_install`."""
+    pts = _BOILER_SAVING_FADE_POINTS
+    if years_since_install <= pts[0][0]:
+        return 0.0
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if years_since_install <= x1:
+            return y0 + (y1 - y0) * (years_since_install - x0) / (x1 - x0)
+    return pts[-1][1]
+
+
+def boiler_replacement_gas_factor(install_dates: list[str], date_str: str) -> float:
+    """Multiplier on gas use on `date_str` from every boiler replaced on or before it.
+
+    Each replacement saves against the boiler it replaced, so the steps compound. The step falls on
+    the install day, as NEED fits it (heat_pumps_and_fabric_measures, "When a measure reaches the
+    meter").
+    """
+    from datetime import date as _date
+
+    factor = 1.0
+    on = _date.fromisoformat(date_str[:10])
+    for installed in install_dates:
+        if installed[:10] > date_str[:10]:
+            continue
+        year = int(installed[:4])
+        saving = CONDENSING_BOILER_GAS_SAVING_BY_INSTALL_YEAR.get(
+            min(max(year, 2016), 2025))
+        years = (on - _date.fromisoformat(installed[:10])).days / 365.25
+        factor *= 1.0 - saving * (1.0 - boiler_saving_fade(years))
+    return factor
+
+
 RESI_BASE_EAC_KWH = 3_100.0
 SME_BASE_EAC_KWH = 25_000.0
 IC_BASE_EAC_KWH = 100_000.0
@@ -109,6 +165,14 @@ class HouseholdDemandRegister:
             )
         for cid in legs:
             self._events[cid] = self._events[household_of(cid)]
+
+    def _events_in_force(self, customer_id: str, date_str: str) -> list:
+        """The life events that shape this account's dwelling on `date_str`: after a move, only
+        those from the move on, as `household_at_date` reads them."""
+        for moved_on, _home in reversed(self._relocated.get(customer_id, ())):
+            if date_str >= moved_on:
+                return [e for e in self._events.get(customer_id, []) if e.event_date >= moved_on]
+        return self._events.get(customer_id, [])
 
     def household_at_date(self, customer_id: str, date_str: str):
         for moved_on, at_new_home in reversed(self._relocated.get(customer_id, ())):
@@ -187,7 +251,12 @@ class HouseholdDemandRegister:
             return GAS_HEAT_PUMP_RESIDUAL_FRACTION
         if not hh.is_gas_heated:
             return 1.0
-        return hh.epc_consumption_multiplier()
+        # A boiler replaced mid-supply burns less gas from its install day (K2: leaving it out
+        # asserts a zero saving NEED measured at 2-7%).
+        replaced_on = [e.event_date for e in self._events_in_force(customer_id, date_str)
+                       if e.event_type == "boiler_replaced" and e.event_date <= date_str]
+        boiler = boiler_replacement_gas_factor(replaced_on, date_str)
+        return hh.epc_consumption_multiplier() * boiler
 
     def event_count(self, customer_id: str) -> int:
         return len(self._events.get(customer_id, []))

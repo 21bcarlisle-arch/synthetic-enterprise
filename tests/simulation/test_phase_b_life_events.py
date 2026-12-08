@@ -843,9 +843,16 @@ def test_multiplier_leaves_non_adoption_events_untouched():
     for seed in range(60):
         default_events = generate_life_events(h, 2016, 2025, seed=seed)
         gated_events = generate_life_events(h, 2016, 2025, seed=seed, adoption_eligibility_multiplier=0.17)
-        non_adoption_default = [e for e in default_events if e.event_type not in _ADOPTION_EVENT_TYPES]
-        non_adoption_gated = [e for e in gated_events if e.event_type not in _ADOPTION_EVENT_TYPES]
-        assert non_adoption_default == non_adoption_gated
+        # A home that fitted a heat pump has no boiler left to replace, so boiler_replaced is
+        # compared only before either stream's first heat pump (the gate decides that one).
+        fitted = [e.event_date for e in default_events + gated_events
+                  if e.event_type == "heat_pump_installed"]
+        cutoff = min(fitted) if fitted else "9999"
+
+        def kept(events, cutoff=cutoff):
+            return [e for e in events if e.event_type not in _ADOPTION_EVENT_TYPES
+                    and not (e.event_type == "boiler_replaced" and e.event_date >= cutoff)]
+        assert kept(default_events) == kept(gated_events)
 
 
 def test_multiplier_zero_eliminates_adoption_events():

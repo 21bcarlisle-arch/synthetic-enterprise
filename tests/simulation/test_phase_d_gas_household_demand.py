@@ -25,7 +25,8 @@ class TestGasEACMultiplierValues:
 
     def test_c2g_epc_d_returns_1_25(self, register):
         # C2g: suburban_semi, EPC-D, gas_boiler_combi
-        mult = register.gas_eac_multiplier_for_date("C2g", "2020-06-01")
+        # Before its boiler is replaced on 2017-10-15, which lowers gas from that day.
+        mult = register.gas_eac_multiplier_for_date("C2g", "2017-06-01")
         assert mult == pytest.approx(1.25, abs=1e-6)
 
     def test_c3g_epc_e_returns_1_55(self, register):

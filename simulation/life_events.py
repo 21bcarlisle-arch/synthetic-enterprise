@@ -578,7 +578,9 @@ def generate_life_events(
                 boiler_age = BoilerAge.NA
 
         # -- Boiler replacement (gas-heated only, no heat pump installed yet) --
-        elif heating in (HeatingSystem.GAS_BOILER_COMBI, HeatingSystem.GAS_BOILER_SYSTEM):
+        # `if`, not `elif` (2026-12-08): as an `elif` of the heat-pump branch, a home eligible for a
+        # heat pump never replaced its boiler in any year it did not fit one.
+        if heating in (HeatingSystem.GAS_BOILER_COMBI, HeatingSystem.GAS_BOILER_SYSTEM):
             prob = {
                 BoilerAge.OLD: _BOILER_REPLACE_PROB_OLD,
                 BoilerAge.MID: _BOILER_REPLACE_PROB_MID,
