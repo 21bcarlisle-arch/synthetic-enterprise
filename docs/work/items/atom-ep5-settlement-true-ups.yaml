@@ -1,0 +1,36 @@
+id: atom-ep5-settlement-true-ups
+title: 'EP5_settlement_true_ups: level 2 -> 3 (idle)'
+lane: supplier
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#EP5_settlement_true_ups
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: EP5_settlement_true_ups
+blocked_by: []
+occurrences: 1
+state: parked
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked:
+  reason: 'Level 2 recorded at 81dca03e97; level 3 waits only on grading the pre-registered
+    predictions in SEAT_FINDING_EP5_THE_CLOSE_BOOKS_..._2026-12-08.md against the
+    first book carrying bbd08da3f5+81dca03e97. No such book exists: the latest is
+    856758c1e9, the queued long job (e7-gas head book) is pinned at 9e6de12398 which
+    carries neither 0b679c3db nor bbd08da3f5, and sim_runner defers its weekly book
+    behind that job. Its book worktree already sits at 81dca03e97, so the first sim_runner
+    book after the queue clears carries step 3; grade then (identity (a) within GBP1,
+    sign/size +0.2..+1.5%, EP1 move <1%), plus the owed one-account 2022 table.'
+  revisit: '2026-12-10'
+obsolete: null
+finding_lane: E_finance_treasury
+held: null
