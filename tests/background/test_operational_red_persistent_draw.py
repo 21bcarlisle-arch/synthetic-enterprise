@@ -72,8 +72,8 @@ def test_self_refill_returns_it_above_product_lanes(tmp_path, monkeypatch):
                   {"consecutive_red": 13, "consecutive_green": 0, "last_result": "red"})
     # Neutralise the higher wedge rung and prove the product lanes would otherwise fire.
     monkeypatch.setattr(supervisor, "_publish_gate_wedge_active", lambda *a, **k: None)
-    monkeypatch.setattr(supervisor, "_maturity_map_draw_concurrent",
-                        lambda *a, **k: [{"id": "SOME_BUILD_ATOM"}])
+    monkeypatch.setattr(supervisor, "_site_lane_draw_concurrent",
+                        lambda *a, **k: [{"id": "SOME_SITE_ATOM"}])
     monkeypatch.setattr(supervisor, "log", lambda *a, **k: None)
     out = supervisor._self_refill_draw()
     assert out is not None
@@ -87,7 +87,6 @@ def test_is_drained_and_gated_refuses_rest_while_persistent_red(tmp_path, monkey
     monkeypatch.setattr(supervisor, "_publish_gate_wedge_active", lambda *a, **k: None)
     # All the lower lanes empty -> without the rung, this would return True (drained). The rung must
     # flip it to False.
-    monkeypatch.setattr(supervisor, "_maturity_map_draw_concurrent", lambda *a, **k: [])
     monkeypatch.setattr(supervisor, "_site_lane_draw_concurrent", lambda *a, **k: [])
     monkeypatch.setattr(supervisor, "_idle_discover_frame_draw_concurrent", lambda *a, **k: [])
     assert supervisor._is_drained_and_gated() is False

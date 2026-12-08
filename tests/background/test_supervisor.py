@@ -343,8 +343,10 @@ _ONE_GAP_ATOM_YAML = """\
   dial_inherited: 3
   level_current: 0
   level_target: 2
-  loop_stage: discover
+  loop_stage: idle
 """
+# `idle`, not `discover`: a fixture map's surviving lanes are SITE and DISCOVER/FRAME (the BUILD
+# lane was deleted after the 1 Dec cut-over), and DISCOVER/FRAME draws idle atoms.
 
 _NO_GAP_ATOM_YAML = """\
 - id: X2_done_atom
@@ -458,115 +460,6 @@ _MIXED_MALFORMED_AND_VALID_YAML = """\
 """
 
 
-def test_maturity_map_draw_none_when_file_missing():
-    assert not supervisor.MATURITY_MAP_PATH.exists()
-    assert supervisor._maturity_map_draw() is None
-
-
-def test_maturity_map_draw_finds_atom_with_real_gap():
-    supervisor.MATURITY_MAP_PATH.write_text(_ONE_GAP_ATOM_YAML)
-    result = supervisor._maturity_map_draw()
-    assert result is not None
-    assert "X1_test_atom" in result
-    assert "lane=X_test_lane" in result
-    assert "level 0->2" in result
-
-
-def test_maturity_map_draw_excludes_atoms_already_at_target():
-    supervisor.MATURITY_MAP_PATH.write_text(_NO_GAP_ATOM_YAML)
-    assert supervisor._maturity_map_draw() is None
-
-
-def test_maturity_map_draw_excludes_unassessed_atoms():
-    supervisor.MATURITY_MAP_PATH.write_text(_UNASSESSED_ATOM_YAML)
-    assert supervisor._maturity_map_draw() is None
-
-
-def test_maturity_map_draw_excludes_atom_with_unmet_dependency():
-    """2026-07-10 real observed gap: the first live draw surfaced
-    W1_2_generate_futures (level 0->2) whose own depends_on
-    (W1_reveal_over_time) was itself at level 0/3 -- premature, unbuildable
-    "work". A dependency not yet at its own target level must exclude the
-    dependent atom entirely -- but the prerequisite atom itself (which has
-    no unmet dependencies of its own) remains a legitimately drawable
-    candidate on its own merits, e.g. the fixture's own X5_prerequisite_atom."""
-    supervisor.MATURITY_MAP_PATH.write_text(_UNMET_DEPENDENCY_YAML)
-    results = [supervisor._maturity_map_draw() for _ in range(20)]
-    assert all(r is not None and "X4_dependent_atom" not in r for r in results)
-    assert any("X5_prerequisite_atom" in r for r in results)
-
-
-def test_maturity_map_draw_includes_atom_once_dependency_met():
-    supervisor.MATURITY_MAP_PATH.write_text(_MET_DEPENDENCY_YAML)
-    result = supervisor._maturity_map_draw()
-    assert result is not None
-    assert "X4_dependent_atom" in result
-
-
-def test_maturity_map_draw_excludes_atom_depending_on_nonexistent_id():
-    """A depends_on id absent from the map entirely fails closed (treated as
-    unmet), not silently assumed satisfied."""
-    supervisor.MATURITY_MAP_PATH.write_text(_MISSING_DEPENDENCY_YAML)
-    assert supervisor._maturity_map_draw() is None
-
-
-def test_maturity_map_draw_excludes_idle_loop_stage():
-    """2026-07-10 real observed gap: the third live draw surfaced
-    W3_1_price_cap_binding (loop_stage=idle) -- per MATURITY_MAP.md's own
-    schema, "idle" means explicitly parked/not in the active Hardening Loop
-    (this atom is also Step 5 of MARGIN_REALISM, sequenced after Steps 3-4),
-    so it must never be surfaced as active self-refill work even though it
-    has a real level gap and no unmet dependency."""
-    supervisor.MATURITY_MAP_PATH.write_text(_IDLE_ATOM_YAML)
-    assert supervisor._maturity_map_draw() is None
-
-
-def test_maturity_map_draw_skips_atom_with_string_level_instead_of_crashing():
-    """2026-07-10, HARDEN-stage adversarial review of this exact function
-    (H1_supervisor_turn_granting's own Expert Hour): a malformed atom (e.g.
-    a quoted "2" instead of an int, an easy hand-editing typo) must not
-    raise -- comparing str < int raises TypeError, which would previously
-    propagate uncaught out of _maturity_map_draw(), aborting find_work()
-    before it ever reaches the backlog-prose fallback -- silently
-    reintroducing the exact idle-hole class of bug this whole mechanism
-    was built to eliminate, specifically during agenda+staging-empty
-    periods (self-refill's own use case)."""
-    supervisor.MATURITY_MAP_PATH.write_text(_MALFORMED_LEVEL_TYPE_YAML)
-    assert supervisor._maturity_map_draw() is None  # degrades gracefully, does not raise
-
-
-def test_maturity_map_draw_skips_atom_with_null_dial_instead_of_crashing():
-    """dial_inherited: null (explicit YAML null, distinct from the key being
-    absent entirely) previously reached max(1, None), raising TypeError."""
-    supervisor.MATURITY_MAP_PATH.write_text(_NULL_DIAL_YAML)
-    assert supervisor._maturity_map_draw() is None
-
-
-def test_maturity_map_draw_skips_malformed_atom_but_still_draws_a_valid_one():
-    """The real robustness property: ONE malformed atom degrades to
-    "excluded from this draw", not "the whole draw stops working" -- a
-    valid atom elsewhere in the same file must still be drawable."""
-    supervisor.MATURITY_MAP_PATH.write_text(_MIXED_MALFORMED_AND_VALID_YAML)
-    result = supervisor._maturity_map_draw()
-    assert result is not None
-    assert "X1_test_atom" in result
-    assert "X9_malformed_atom" not in result
-
-
-def test_maturity_map_draw_weights_by_dial():
-    """A weighted-random draw is inherently probabilistic -- a fixed seed
-    makes this deterministic rather than a real (if small) flake risk on
-    an unweighted `random` draw across CI runs."""
-    import random as random_module
-    supervisor.MATURITY_MAP_PATH.write_text(
-        "- id: LOW_DIAL\n  lane: L\n  dial_inherited: 1\n  level_current: 0\n  level_target: 1\n"
-        "- id: HIGH_DIAL\n  lane: H\n  dial_inherited: 100\n  level_current: 0\n  level_target: 1\n"
-    )
-    rng = random_module.Random(42)
-    results = [supervisor._maturity_map_draw(rng=rng) for _ in range(20)]
-    assert sum("HIGH_DIAL" in r for r in results) >= 18  # overwhelmingly the high-dial atom
-
-
 # EPOCH_GATING_AND_ATOM_AUTHORSHIP.md (P0, 2026-07-12, director-prompted "why
 # can't it think of its own work for future epochs"): Rule 1 -- epoch gating
 # (loop_stage: idle) gates BUILD only, never DISCOVER/FRAME. A second draw
@@ -579,12 +472,11 @@ def test_idle_discover_frame_draw_none_when_file_missing():
 
 
 def test_idle_discover_frame_draw_finds_idle_atom_with_real_gap():
-    """The exact fixture test_maturity_map_draw_excludes_idle_loop_stage
+    """The fixture the deleted BUILD-draw test (test_maturity_map_draw_excludes_idle_loop_stage)
     uses to prove the BUILD draw correctly EXCLUDES this atom -- here proving
     the new idle-tier draw correctly INCLUDES it. Both must be true at once:
     gating applies to BUILD, never to DISCOVER/FRAME."""
     supervisor.MATURITY_MAP_PATH.write_text(_IDLE_ATOM_YAML)
-    assert supervisor._maturity_map_draw() is None  # still gated from BUILD
     result = supervisor._idle_discover_frame_draw()
     assert result is not None
     assert result["id"] == "X8_idle_atom"
@@ -599,7 +491,7 @@ def test_idle_discover_frame_draw_excludes_idle_atom_already_at_target():
 
 
 def test_idle_discover_frame_draw_excludes_non_idle_atom():
-    supervisor.MATURITY_MAP_PATH.write_text(_ONE_GAP_ATOM_YAML)  # loop_stage != idle
+    supervisor.MATURITY_MAP_PATH.write_text(_ONE_GAP_ATOM_YAML.replace("loop_stage: idle", "loop_stage: discover"))
     assert supervisor._idle_discover_frame_draw() is None
 
 
@@ -655,7 +547,7 @@ def test_idle_discover_frame_draw_concurrent_respects_width_cap():
 
 
 def test_idle_discover_frame_draw_concurrent_returns_empty_list_when_no_candidates():
-    supervisor.MATURITY_MAP_PATH.write_text(_ONE_GAP_ATOM_YAML)  # loop_stage != idle
+    supervisor.MATURITY_MAP_PATH.write_text(_ONE_GAP_ATOM_YAML.replace("loop_stage: idle", "loop_stage: discover"))
     assert supervisor._idle_discover_frame_draw_concurrent() == []
 
 
@@ -675,9 +567,7 @@ def test_idle_discover_frame_draw_concurrent_default_excludes_nothing_stalled():
 _ALL12 = ["B0", "B1", "B2", "S0", "S1", "S2", "D0", "D1", "D2", "D3", "D4", "D5"]
 
 
-def _stub_lanes(monkeypatch, n_build, n_site, n_disc):
-    monkeypatch.setattr(supervisor, "_maturity_map_draw_concurrent",
-                        lambda **k: [{"id": f"B{i}"} for i in range(n_build)])
+def _stub_lanes(monkeypatch, n_site, n_disc):
     monkeypatch.setattr(supervisor, "_site_lane_draw_concurrent",
                         lambda **k: [{"id": f"S{i}"} for i in range(n_site)])
     monkeypatch.setattr(supervisor, "_idle_discover_frame_draw_concurrent",
@@ -690,22 +580,22 @@ def _forks_in(draw):
 
 
 def test_self_refill_draw_bounds_fan_out_to_the_ceiling_not_twelve(monkeypatch):
-    """A cycle that could raw-draw 12 forks (3 BUILD + 3 SITE + 6 DISCOVERY) is CAPPED to
-    MAX_CONCURRENT_FORKS, BUILD-priority -- no 12-fork blooms. The ceiling is a BUDGET DIAL (narrowed
+    """A cycle that could raw-draw 9 forks (3 SITE + 6 DISCOVERY) is CAPPED to
+    MAX_CONCURRENT_FORKS, SITE-priority -- no blooms. The ceiling is a BUDGET DIAL (narrowed
     3 -> 1 on 2026-08-03); this test owns the capping MECHANISM, so it PINS the dial at 3 rather than
     reading it, and stays meaningful wherever the live dial sits. MUTATION: lift the ceiling and the
     same cycle blooms back to 12, proving the cap is what bounds it (not the draw itself)."""
     monkeypatch.setattr(supervisor, "MAX_CONCURRENT_FORKS", 3)
-    _stub_lanes(monkeypatch, 3, 3, 6)
+    _stub_lanes(monkeypatch, 3, 6)
     draw = supervisor._self_refill_draw()
     forks = _forks_in(draw)
     assert len(forks) == 3, f"expected <=3, got {len(forks)}: {forks}"
-    assert set(forks) == {"B0", "B1", "B2"}                  # BUILD fills the whole budget (priority)
+    assert set(forks) == {"S0", "S1", "S2"}                  # SITE fills the whole budget (priority)
     assert "<=3 concurrent Agent forks" in draw              # doorbell STATES the live ceiling
     assert "merge its branch to main" in draw                # ...and the merge-or-reap lifecycle
 
     monkeypatch.setattr(supervisor, "MAX_CONCURRENT_FORKS", 99)   # mutation: neuter the ceiling
-    assert len(_forks_in(supervisor._self_refill_draw())) == 12   # -> the 12-fork bloom returns
+    assert len(_forks_in(supervisor._self_refill_draw())) == 9    # -> the 9-fork bloom returns
 
 
 def test_live_fork_ceiling_matches_its_dated_fence_and_expires_with_it(monkeypatch):
@@ -748,7 +638,7 @@ def test_live_fork_ceiling_matches_its_dated_fence_and_expires_with_it(monkeypat
            "-- the 2026-09-06 window has EXPIRED and the dial was not restored. "
            "`tick-cadence-restore.timer` did not run; this is a defect, not a decision.")
     )
-    _stub_lanes(monkeypatch, 3, 3, 6)
+    _stub_lanes(monkeypatch, 3, 6)
     draw = supervisor._self_refill_draw()
 
     # The ceiling SENTENCE belongs to the THREE-LANE section path, NOT to every width. At width 1 a
@@ -757,15 +647,10 @@ def test_live_fork_ceiling_matches_its_dated_fence_and_expires_with_it(monkeypat
     # draft of this fence hoisted the sentence above the branch: true at 2, and unreachable-false at
     # 1, so the post-expiry leg had never been run when it was written and it red on the restore
     # rather than on the defect it fences. What each width actually STATES is asserted below.
-    if widened:
-        assert "<=2 concurrent Agent forks" in draw             # doorbell STATES the live ceiling
-        assert "2 CONCURRENT disjoint atoms" in draw, draw[-300:]
-        assert draw.rstrip().endswith("B0; B1"), draw[-120:]    # BUILD priority fills the budget
-    else:
-        assert draw.startswith("self-refill from maturity map (dial-weighted): ")  # the fast path
-        assert "CONCURRENT" not in draw and "THREE-LANE" not in draw
-        assert "one Agent fork per atom" not in draw
-        assert draw.rstrip().endswith("B0"), draw[-120:]        # 12 eligible -> exactly ONE
+    # (The BUILD lane and its byte-preserved single-atom fast path were deleted after the 1 Dec
+    # cut-over; every width now states its budget, and SITE has first claim on it.)
+    assert f"<={expected} concurrent Agent forks" in draw       # doorbell STATES the live ceiling
+    assert draw.rstrip().endswith("S0; S1" if widened else "S0"), draw[-120:]
 
     monkeypatch.setattr(supervisor, "MAX_CONCURRENT_FORKS", 99)   # mutation: neuter the ceiling
     bloom = supervisor._self_refill_draw()
@@ -777,24 +662,15 @@ def test_live_fork_ceiling_matches_its_dated_fence_and_expires_with_it(monkeypat
 
 
 def test_self_refill_draw_cap_fills_across_lanes_by_priority(monkeypatch):
-    """With a small BUILD lane the budget fills SITE then DISCOVERY -- still <=cap total, and the
+    """With a small SITE lane the budget fills SITE then DISCOVERY -- still <=cap total, and the
     lowest-priority lane (DISCOVERY) is trimmed first. Pins the dial at 3 (see the mechanism note
     above): lane PRIORITY ORDER is only observable when the budget spans more than one lane."""
     monkeypatch.setattr(supervisor, "MAX_CONCURRENT_FORKS", 3)
-    _stub_lanes(monkeypatch, 1, 3, 6)
+    _stub_lanes(monkeypatch, 1, 6)
     draw = supervisor._self_refill_draw()
     forks = _forks_in(draw)
-    assert len(forks) == 3
-    assert "B0" in forks and "S0" in forks and "S1" in forks   # BUILD(1) + SITE(2)
-    assert "S2" not in forks and "D0" not in draw               # SITE overflow + all DISCOVERY trimmed
-
-
-def test_self_refill_draw_single_atom_fast_path_unaffected_by_cap(monkeypatch):
-    """The byte-for-byte single-atom BUILD message (1 <= ceiling) is untouched by the cap."""
-    _stub_lanes(monkeypatch, 1, 0, 0)
-    draw = supervisor._self_refill_draw()
-    assert draw.startswith("self-refill from maturity map (dial-weighted):")  # the preserved fast path
-    assert "THREE-LANE" not in draw
+    assert forks == ["S0", "D0", "D1"]                          # SITE(1) + DISCOVERY(2)
+    assert "D2" not in draw                                     # DISCOVERY overflow trimmed
 
 
 # ── Anti-livelock stall tracker ──
@@ -834,82 +710,10 @@ def test_is_atom_stalled_reads_persisted_flag():
     assert supervisor._is_atom_stalled("Y")
 
 
-def test_maturity_map_draw_concurrent_exclude_stalled_prefers_other_candidate():
-    """The actual DoD property (item 1): after 2 consecutive unchanged
-    draws of the same atom, a genuinely different candidate is preferred."""
-    supervisor.MATURITY_MAP_PATH.write_text(
-        "- id: SPINNING\n  lane: L\n  dial_inherited: 100\n"
-        "  level_current: 1\n  level_target: 2\n"
-        "- id: ALTERNATIVE\n  lane: L\n  dial_inherited: 1\n"
-        "  level_current: 1\n  level_target: 2\n"
-    )
-    import random as random_module
-    rng = random_module.Random(1)
-    # Draw twice with the identical fixture (identical fingerprint each time) --
-    # the high-dial atom wins both, the second one crosses ATOM_STALL_THRESHOLD.
-    first = supervisor._maturity_map_draw_concurrent(rng=rng, exclude_stalled=True)[0]
-    second = supervisor._maturity_map_draw_concurrent(rng=rng, exclude_stalled=True)[0]
-    assert first["id"] == "SPINNING"
-    assert second["id"] == "SPINNING"
-    assert supervisor._is_atom_stalled("SPINNING")
-    third = supervisor._maturity_map_draw_concurrent(rng=rng, exclude_stalled=True)[0]
-    assert third["id"] == "ALTERNATIVE"  # deprioritised, not re-selected a third time
-
-
-def test_maturity_map_draw_concurrent_exclude_stalled_falls_back_when_all_stalled():
-    """Soft deprioritisation, never a hard exclusion: if literally every
-    candidate is already flagged stalled, still return something rather
-    than reporting false exhaustion."""
-    supervisor.MATURITY_MAP_PATH.write_text(
-        "- id: ONLY_ONE\n  lane: L\n  dial_inherited: 1\n"
-        "  level_current: 1\n  level_target: 2\n"
-    )
-    supervisor._record_atom_draw_and_check_stall("ONLY_ONE", "fp")
-    supervisor._record_atom_draw_and_check_stall("ONLY_ONE", "fp")
-    assert supervisor._is_atom_stalled("ONLY_ONE")
-    selected = supervisor._maturity_map_draw_concurrent(exclude_stalled=True)
-    assert len(selected) == 1
-    assert selected[0]["id"] == "ONLY_ONE"
-
-
 def _stall(atom_id: str, streak: int) -> None:
     """Put an atom in the tracker at a chosen streak, through the real recorder."""
     for _ in range(streak):
         supervisor._record_atom_draw_and_check_stall(atom_id, "unchanging-fingerprint")
-
-
-def test_MUTATION_an_all_stalled_set_draws_the_LEAST_stalled_not_the_whole_set():
-    """The defect this tier exists for, driven through the real draw.
-
-    MEASURED, not hypothesised: on 2026-08-19 at 16:25 UTC the live BUILD lane's pool at the
-    picker was seven atoms and every one was flagged, so the old `if non_stalled:` fallback
-    returned the set unranked and weighted `KNIFE3_wall_crossing_paydown` (1307 consecutive
-    unchanged draws) exactly like `EP6_wall_protocol_typing` (6). The tick that measured it was
-    itself the 44th draw of `H27_payment_belief_gap`, 43 recorded passes since its level moved.
-
-    The mutation is the pre-fix behaviour: revert to returning `candidates` whole and STUCK,
-    with dial 100 against the least-stalled atom's dial 1, wins the weighted pick on every seed.
-    """
-    supervisor.MATURITY_MAP_PATH.write_text(
-        "- id: STUCK\n  lane: L\n  dial_inherited: 100\n"
-        "  level_current: 1\n  level_target: 2\n"
-        "- id: MOVING\n  lane: L\n  dial_inherited: 1\n"
-        "  level_current: 1\n  level_target: 2\n"
-    )
-    _stall("STUCK", 40)
-    _stall("MOVING", 2)
-    assert supervisor._is_atom_stalled("STUCK") and supervisor._is_atom_stalled("MOVING")
-
-    import random as random_module
-
-    for seed in range(8):
-        drawn = supervisor._maturity_map_draw_concurrent(
-            rng=random_module.Random(seed), exclude_stalled=True
-        )
-        assert drawn[0]["id"] == "MOVING", (
-            f"seed {seed} drew {drawn[0]['id']} -- a 40-streak atom must lose the primary pick "
-            "to a 2-streak one however heavily it is dialled"
-        )
 
 
 def test_the_least_stalled_tier_keeps_ties_whole_and_never_zeroes_the_set():
@@ -946,19 +750,6 @@ def test_tier_1_is_unchanged_whenever_any_unflagged_candidate_exists():
     cands = [{"id": "FLAGGED"}, {"id": "FRESH"}]
     assert [a["id"] for a in supervisor._prefer_least_stalled(cands, state)] == ["FRESH"]
     assert supervisor._prefer_least_stalled(cands, {}) == cands
-
-
-def test_maturity_map_draw_concurrent_default_ignores_stall_state():
-    """exclude_stalled defaults False -- byte-for-byte preserves every
-    pre-existing test/caller of this function."""
-    supervisor.MATURITY_MAP_PATH.write_text(
-        "- id: ONLY_ONE\n  lane: L\n  dial_inherited: 1\n"
-        "  level_current: 1\n  level_target: 2\n"
-    )
-    supervisor._record_atom_draw_and_check_stall("ONLY_ONE", "fp")
-    supervisor._record_atom_draw_and_check_stall("ONLY_ONE", "fp")
-    selected = supervisor._maturity_map_draw_concurrent()  # no exclude_stalled kwarg
-    assert selected[0]["id"] == "ONLY_ONE"
 
 
 def test_self_refill_draw_falls_to_idle_discover_frame_when_no_build_candidate():
@@ -1001,36 +792,6 @@ def test_atom_file_scope_empty_list_returns_empty_frozenset():
 def test_atom_file_scope_populated_list_returns_frozenset():
     scope = supervisor._atom_file_scope({"id": "A", "file_scope": ["x.py", "y.py"]})
     assert scope == frozenset({"x.py", "y.py"})
-
-
-def test_atoms_file_disjoint_true_for_non_overlapping_scopes():
-    a = {"id": "A", "file_scope": ["x.py"]}
-    b = {"id": "B", "file_scope": ["y.py"]}
-    assert supervisor._atoms_file_disjoint(a, b) is True
-
-
-def test_atoms_file_disjoint_false_for_overlapping_scopes():
-    a = {"id": "A", "file_scope": ["shared.py", "x.py"]}
-    b = {"id": "B", "file_scope": ["shared.py", "y.py"]}
-    assert supervisor._atoms_file_disjoint(a, b) is False
-
-
-def test_atoms_file_disjoint_true_for_both_empty_scopes():
-    """A genuinely code-free atom (e.g. read-only research/charter work)
-    never conflicts with anything, including another code-free atom."""
-    a = {"id": "A", "file_scope": []}
-    b = {"id": "B", "file_scope": []}
-    assert supervisor._atoms_file_disjoint(a, b) is True
-
-
-def test_atoms_file_disjoint_false_when_scope_undeclared():
-    """Constraint 3 of MULTI_ATOM_DRAW.md: 'do not pretend disjointness
-    that does not hold' -- an atom with NO file_scope key at all must fail
-    CLOSED (never eligible for a concurrent grant), not be assumed safe."""
-    a = {"id": "A", "file_scope": ["x.py"]}
-    b = {"id": "B"}  # no file_scope key
-    assert supervisor._atoms_file_disjoint(a, b) is False
-    assert supervisor._atoms_file_disjoint(b, a) is False
 
 
 _TWO_DISJOINT_ATOMS_YAML = """\
@@ -1098,54 +859,6 @@ _THREE_ATOMS_ONE_UNDECLARED_YAML = """\
 """
 
 
-def test_maturity_map_draw_concurrent_grants_two_disjoint_atoms():
-    supervisor.MATURITY_MAP_PATH.write_text(_TWO_DISJOINT_ATOMS_YAML)
-    selected = supervisor._maturity_map_draw_concurrent()
-    ids = {a["id"] for a in selected}
-    assert ids == {"X1_disjoint_a", "X2_disjoint_b"}
-
-
-def test_maturity_map_draw_concurrent_does_not_grant_two_overlapping_atoms():
-    supervisor.MATURITY_MAP_PATH.write_text(_TWO_OVERLAPPING_ATOMS_YAML)
-    selected = supervisor._maturity_map_draw_concurrent()
-    assert len(selected) == 1
-
-
-def test_maturity_map_draw_concurrent_excludes_undeclared_scope_atom():
-    """2026-07-12 fixed a real flake: the unweighted `random` primary draw
-    (dial weights 3/2/1) had a genuine ~1-in-6 chance of picking
-    X3_undeclared as primary, at which point it WOULD legitimately appear in
-    `selected` (it's the primary pick itself) -- the assertion's own claim
-    ("regardless of draw order") was false. A fixed seed makes the primary
-    pick deterministic; the actual property under test (an undeclared-scope
-    atom can never join as an ADDITIONAL concurrent pick alongside a
-    declared one) is unaffected by which atom is drawn as primary first."""
-    supervisor.MATURITY_MAP_PATH.write_text(_THREE_ATOMS_ONE_UNDECLARED_YAML)
-    import random as random_module
-    rng = random_module.Random(7)  # picks a declared atom as primary
-    selected = supervisor._maturity_map_draw_concurrent(rng=rng)
-    ids = {a["id"] for a in selected}
-    assert "X3_undeclared" not in ids
-    assert ids == {"X1_declared_a", "X2_declared_b"}
-
-
-def test_maturity_map_draw_concurrent_returns_single_atom_list_when_no_others_exist():
-    supervisor.MATURITY_MAP_PATH.write_text(_ONE_GAP_ATOM_YAML)
-    selected = supervisor._maturity_map_draw_concurrent()
-    assert len(selected) == 1
-    assert selected[0]["id"] == "X1_test_atom"
-
-
-def test_maturity_map_draw_concurrent_returns_empty_list_when_no_candidates():
-    supervisor.MATURITY_MAP_PATH.write_text(_NO_GAP_ATOM_YAML)
-    assert supervisor._maturity_map_draw_concurrent() == []
-
-
-def test_maturity_map_draw_concurrent_returns_empty_list_when_file_missing():
-    assert not supervisor.MATURITY_MAP_PATH.exists()
-    assert supervisor._maturity_map_draw_concurrent() == []
-
-
 # ── COMPOUNDING tie-break (ONE_FRAMEWORK §7 sub-step 2, C1/C7) ──
 # Mechanises COMPOUNDING_WORK_FIRST ("work that shortens the feedback loop
 # goes first") as a draw TIE-BREAK, never a gate (LAW A). R15: the control
@@ -1162,59 +875,6 @@ _EQUAL_DIAL_COMPOUNDING_PAIR_YAML = (
     "- id: COMPOUND_ATOM\n  lane: L\n  dial_inherited: 3\n  compounding: true\n"
     "  level_current: 0\n  level_target: 1\n  file_scope: [company]\n"
 )
-
-
-def test_compounding_tiebreak_prefers_compounding_among_equal_dial():
-    """(a) An equal-dial pair, one compounding, one not -> the compounding
-    atom is drawn FIRST (primary) on EVERY seed. With the tie-break in place
-    this is deterministic; the mutation (remove the compounding swap) makes
-    the primary a ~50/50 weighted-random pick, so at least one of these seeds
-    lands PLAIN_ATOM first and this assertion goes RED. Both atoms share
-    file_scope, so only ONE is ever granted -- the primary IS the whole draw."""
-    supervisor.MATURITY_MAP_PATH.write_text(_EQUAL_DIAL_COMPOUNDING_PAIR_YAML)
-    import random as random_module
-    for seed in range(30):
-        rng = random_module.Random(seed)
-        selected = supervisor._maturity_map_draw_concurrent(rng=rng)
-        assert selected[0]["id"] == "COMPOUND_ATOM", (
-            f"seed {seed}: expected the compounding atom drawn first, "
-            f"got {selected[0]['id']}"
-        )
-
-
-def test_compounding_tiebreak_is_not_a_gate_sole_noncompounding_still_drawn():
-    """(b) A sole non-compounding candidate is STILL drawn -- proving the flag
-    is a TIE-BREAK on ordering, never a gate/filter that could zero the draw
-    (LAW A / Rule 0). No compounding atom exists anywhere in the map here."""
-    supervisor.MATURITY_MAP_PATH.write_text(
-        "- id: LONELY_PLAIN\n  lane: L\n  dial_inherited: 3\n"
-        "  level_current: 0\n  level_target: 1\n"
-    )
-    import random as random_module
-    selected = supervisor._maturity_map_draw_concurrent(rng=random_module.Random(0))
-    assert len(selected) == 1
-    assert selected[0]["id"] == "LONELY_PLAIN"
-
-
-def test_compounding_tiebreak_never_overrides_a_higher_dial():
-    """LAW A guard: compounding is ONLY a tie-break among EQUAL dials -- it must
-    never displace a higher-dial non-compounding atom (dial still dominates,
-    the flag is a diagnostic never a target). A dial-100 plain atom beats a
-    dial-1 compounding atom on every seed."""
-    supervisor.MATURITY_MAP_PATH.write_text(
-        "- id: HIGH_DIAL_PLAIN\n  lane: L\n  dial_inherited: 100\n"
-        "  level_current: 0\n  level_target: 1\n  file_scope: [company]\n"
-        "- id: LOW_DIAL_COMPOUND\n  lane: L\n  dial_inherited: 1\n  compounding: true\n"
-        "  level_current: 0\n  level_target: 1\n  file_scope: [company]\n"
-    )
-    import random as random_module
-    for seed in range(30):
-        rng = random_module.Random(seed)
-        selected = supervisor._maturity_map_draw_concurrent(rng=rng)
-        assert selected[0]["id"] == "HIGH_DIAL_PLAIN", (
-            f"seed {seed}: a lower-dial compounding atom must never displace a "
-            f"higher-dial one, got {selected[0]['id']}"
-        )
 
 
 def test_format_atom_draw_matches_prior_single_atom_message_format():
@@ -1292,34 +952,6 @@ def test_an_unreadable_note_store_still_hands_out_the_work(monkeypatch):
     line = supervisor._format_atom_draw(_held_atom())
     assert line.startswith("X2_held_atom -- Held atom (")
     assert "LEVEL HELD" not in line
-
-
-def test_self_refill_draw_single_atom_message_unchanged():
-    """The exact pre-MULTI_ATOM_DRAW message format, preserved when only
-    one atom is drawn -- existing callers/NTFY parsing must not break."""
-    supervisor.MATURITY_MAP_PATH.write_text(_ONE_GAP_ATOM_YAML)
-    reason = supervisor._self_refill_draw()
-    assert reason == (
-        "self-refill from maturity map (dial-weighted): X1_test_atom -- "
-        "Test atom with a real gap (lane=X_test_lane, dial=3, level 0->2, loop_stage=discover)"
-    )
-
-
-def test_self_refill_draw_reports_concurrent_grant_and_logs_it(monkeypatch):
-    # Owns the CONCURRENT-GRANT MESSAGE SHAPE, which only exists above a serial ceiling, so it pins
-    # the budget dial at 3 (live value is 1 since 2026-08-03 -- see the fan-out ceiling tests).
-    monkeypatch.setattr(supervisor, "MAX_CONCURRENT_FORKS", 3)
-    logged = []
-    monkeypatch.setattr(supervisor, "log", lambda msg: logged.append(msg))
-    supervisor.MATURITY_MAP_PATH.write_text(_TWO_DISJOINT_ATOMS_YAML)
-    reason = supervisor._self_refill_draw()
-    assert "2 CONCURRENT disjoint atoms" in reason
-    assert "X1_disjoint_a" in reason
-    assert "X2_disjoint_b" in reason
-    assert "one Agent fork per atom" in reason
-    # THREE_LANES.md: per-lane atoms-drawn-per-cycle logged every cycle.
-    assert any("atoms-drawn-per-cycle" in m for m in logged)
-    assert any("BUILD=2" in m for m in logged)
 
 
 # THREE_LANES.md (2026-07-13, director-decided, in-console: "mechanise the
@@ -1449,24 +1081,24 @@ def test_site_lane_excludes_build_in_progress_atom(tmp_path, monkeypatch):
     assert "SITE_FREE" in ids         # QUIET: an un-owned site atom is still drawn
 
 
-def test_self_refill_draws_all_three_lanes_even_when_build_is_non_empty(monkeypatch):
-    """THE regression: with a non-empty BUILD lane, SITE and DISCOVERY MUST
-    still draw in the same cycle -- the old cascade returned on BUILD and left
-    both idle. One grant message carries all three clearly-labelled sections.
-    Pins the budget dial at 3 -- a three-lane message needs a budget of at least three."""
+def test_self_refill_draws_both_lanes_in_one_cycle(monkeypatch):
+    """THE regression: with a non-empty SITE lane, DISCOVERY MUST still draw in
+    the same cycle -- the old cascade returned on its first lane and left the
+    rest idle. One grant message carries both clearly-labelled sections (the
+    BUILD lane was deleted after the 1 Dec cut-over, so its BUILD_ATOM is not
+    drawn at all). Pins the budget dial at 3."""
     monkeypatch.setattr(supervisor, "MAX_CONCURRENT_FORKS", 3)
     logged = []
     monkeypatch.setattr(supervisor, "log", lambda msg: logged.append(msg))
     supervisor.MATURITY_MAP_PATH.write_text(_THREE_LANE_ALL_POPULATED_YAML)
     reason = supervisor._self_refill_draw()
     assert reason is not None
-    # All three lanes present in the single grant message.
-    assert "LANE 1 BUILD" in reason and "BUILD_ATOM" in reason
+    assert "LANE 1 BUILD" not in reason and "BUILD_ATOM" not in reason
     assert "LANE 2 SITE" in reason and "SITE_ATOM_IDLE" in reason
     assert "LANE 3 DISCOVER/FRAME only" in reason and "DISCOVERY_ATOM" in reason
     assert "pixel-verify" in reason  # SITE lane R11 instruction
     # Per-lane counts logged every cycle, each lane drew exactly one here.
-    assert any("BUILD=1, SITE=1, DISCOVERY=1" in m for m in logged)
+    assert any("SITE=1, DISCOVERY=1" in m for m in logged)
 
 
 def test_self_refill_dedups_site_atom_out_of_discovery_lane(monkeypatch):
@@ -1479,20 +1111,6 @@ def test_self_refill_dedups_site_atom_out_of_discovery_lane(monkeypatch):
     reason = supervisor._self_refill_draw()
     # SITE_ATOM_IDLE appears exactly once (in the SITE section).
     assert reason.count("SITE_ATOM_IDLE") == 1
-
-
-def test_self_refill_dedups_site_scoped_build_atom_into_build_lane():
-    """A site-scoped atom that is itself an active BUILD candidate
-    (loop_stage=build) is granted once, in the BUILD lane -- BUILD wins over
-    SITE -- never duplicated into the SITE section."""
-    supervisor.MATURITY_MAP_PATH.write_text(
-        "- id: SITE_BUILD\n  lane: L\n  dial_inherited: 3\n  loop_stage: build\n"
-        "  level_current: 0\n  level_target: 2\n  file_scope: [\"site\"]\n"
-    )
-    reason = supervisor._self_refill_draw()
-    # Drawn once via the BUILD lane; never duplicated into a SITE section.
-    assert "LANE 2 SITE" not in reason
-    assert reason.count("SITE_BUILD") == 1
 
 
 def test_self_refill_site_and_discovery_draw_when_build_is_empty(monkeypatch):
@@ -1539,17 +1157,38 @@ _PARKED_DEPENDENCY_CASCADE_YAML = """\
 """
 
 
-def test_maturity_map_draw_dependency_on_parked_idle_atom_does_not_block(monkeypatch):
+def test_maturity_map_draw_dependency_on_parked_idle_atom_does_not_block():
     """ADVISOR_ANSWER_CANNOT_DRAW.md (P0, 2026-07-12): a dependency that is
     deliberately PARKED (loop_stage: idle -- a documented epoch-deferral,
     not an active gap) must not cascade into blocking a non-idle dependent,
     even transitively through another idle atom. Mirrors the real
     W1_reveal_over_time (parked) -> D2_three_clocks (idle) ->
-    E2_revenue_reconciliation (NOT idle, was wrongly blocked) cascade."""
-    supervisor.MATURITY_MAP_PATH.write_text(_PARKED_DEPENDENCY_CASCADE_YAML)
-    result = supervisor._maturity_map_draw()
-    assert result is not None
-    assert "E2_should_be_drawable" in result
+    E2_revenue_reconciliation (NOT idle, was wrongly blocked) cascade.
+    Held by the item store since the map's BUILD draw was deleted (1 Dec cut-over), whose own
+    dependency rule the store dropped until 2 Dec."""
+    import yaml
+
+    from background import work_items
+    atoms = [dict(a, lane="H_harness") for a in yaml.safe_load(_PARKED_DEPENDENCY_CASCADE_YAML)]
+    steps = {i["atom"]: i for i in work_items.items_from_maturity_map(atoms)[0]}
+    assert steps["E2_should_be_drawable"]["blocked_by"] == []
+
+
+def test_a_dependency_already_at_the_level_the_dependent_reaches_is_met_and_one_below_is_not():
+    """DIRECTOR_DIRECTIVE_KEEP_BUILDING (2026-07-21), as the store now carries it: a dependency at
+    L2 serves a dependent stepping L1 -> L2 although the dependency's own target is L3. Both sides:
+    the same dependency one level lower makes the dependent wait.
+    MUTATION (must fire): drop the `level_current + 1` branch of `_dependency_waits`."""
+    from background import work_items
+
+    def waits(dep_level: int) -> list:
+        atoms = [{"id": "DEP", "lane": "H_harness", "level_current": dep_level, "level_target": 3,
+                  "loop_stage": "build"},
+                 {"id": "ME", "lane": "H_harness", "level_current": 1, "level_target": 3,
+                  "loop_stage": "build", "depends_on": ["DEP"]}]
+        return {i["atom"]: i for i in work_items.items_from_maturity_map(atoms)[0]}["ME"]["blocked_by"]
+
+    assert waits(2) == [] and waits(1) == ["atom-dep"]
 
 
 def test_maturity_map_self_refill_real_map_never_cannot_draw():
@@ -2925,24 +2564,6 @@ def test_build_in_progress_ids_fresh_stale_missing_malformed(tmp_path, monkeypat
     assert supervisor._build_in_progress_ids() == set()                       # malformed -> fail-open
 
 
-def test_build_draw_excludes_in_progress_atom_R15(tmp_path, monkeypatch):
-    """R15: a marked (fork-owned) atom is dropped from the BUILD draw; unmarked, it is drawn.
-    MUTATION: remove the marker and the same atom reappears -- proving the guard, not the draw, excludes it."""
-    import time, json
-    mp = tmp_path / "map.yaml"
-    mp.write_text(
-        "- id: BIP_TEST_ATOM\n  name: x\n  lane: G_data_learning\n  value_stream: close_to_learn\n"
-        "  epoch: 2\n  level_current: 1\n  level_target: 3\n  loop_stage: build\n  dial_inherited: 3\n"
-        "  depends_on: []\n")
-    monkeypatch.setattr(supervisor, "MATURITY_MAP_PATH", mp)
-    bip = tmp_path / ".bip.json"
-    monkeypatch.setattr(supervisor, "BUILD_IN_PROGRESS_FILE", bip)
-    bip.write_text("{}")
-    assert "BIP_TEST_ATOM" in [a.get("id") for a in supervisor._maturity_map_draw_concurrent()]
-    bip.write_text(json.dumps({"BIP_TEST_ATOM": time.time()}))                 # mutation: mark in-progress
-    assert "BIP_TEST_ATOM" not in [a.get("id") for a in supervisor._maturity_map_draw_concurrent()]
-
-
 # ── RC3 (2026-07-19): a rested loop must WAKE on an origin-[ADVISOR-STAGED] doc, not only console ──
 def _rc3_runner(mapping):
     import types
@@ -3052,46 +2673,22 @@ def _global_gated_draw():
     the SAME answer under a held lead lane, the isolation assertion would be a tautology; proving
     THIS returns None (a false global rest) while the real draw returns sibling work is the R15
     discriminator that makes the guard real."""
-    if not supervisor._maturity_map_draw_concurrent(exclude_stalled=True):
+    if not supervisor._site_lane_draw_concurrent(exclude_stalled=True, exclude_ids=frozenset()):
         return None
     return supervisor._self_refill_draw()
 
 
-def test_lawb_held_build_lane_leaves_siblings_drawable(monkeypatch):
-    """Hold the BUILD cluster (all-blocked -> the lane draws empty) but leave SITE+DISCOVERY work:
-    the real draw returns the sibling work, NOT rest -- a block in one lane never suppresses the
-    others. R15 MUTATION (failure #2): the global-gate variant that reads the lead lane to decide
-    the whole draw returns None (the false global rest the ruling forbids), proving the isolation
-    the real draw provides is genuine and not incidental.
-
-    LAW B is about ISOLATION (a held lane must not zero the draw), NOT about width -- so the
-    invariant is asserted at the LIVE ceiling, where the budget admits only the highest-priority
-    surviving sibling. The separate width case is pinned at 3 below."""
-    _stub_lanes(monkeypatch, 0, 2, 3)               # BUILD held empty; siblings have work
+def test_lawb_held_site_lane_leaves_siblings_drawable(monkeypatch):
+    """Hold the SITE cluster (the lead lane since the BUILD lane was deleted after the 1 Dec
+    cut-over) but leave DISCOVERY work: the real draw returns the sibling work, NOT rest -- a block
+    in one lane never suppresses the others. R15 MUTATION (failure #2): the global-gate variant
+    that reads the lead lane to decide the whole draw returns None (the false global rest the
+    ruling forbids), proving the isolation the real draw provides is genuine."""
+    _stub_lanes(monkeypatch, 0, 3)               # SITE held empty; DISCOVERY has work
     draw = supervisor._self_refill_draw()
     assert draw is not None                          # a held lead lane does NOT zero the draw
-    assert _forks_in(draw)                           # ...and real sibling work is actually granted
-    assert "S0" in draw                              # SITE (next by priority) draws despite the block
+    assert "D0" in draw                              # DISCOVERY draws despite the block
     assert _global_gated_draw() is None              # ...but the GLOBAL-gate mutation falsely rests
-
-    # WIDTH case: given budget for more than one, the held lane's siblings BOTH draw in one cycle.
-    monkeypatch.setattr(supervisor, "MAX_CONCURRENT_FORKS", 3)
-    wide = supervisor._self_refill_draw()
-    assert "S0" in wide and "D0" in wide              # SITE + DISCOVERY together despite BUILD held
-
-
-def test_lawb_held_site_lane_leaves_siblings_drawable(monkeypatch):
-    """Symmetric direction: a held SITE cluster leaves BUILD+DISCOVERY fully drawable -- isolation
-    holds whichever single lane is the one blocked, not just the lead lane. Same split as above:
-    isolation at the live ceiling, simultaneity pinned at a widened one."""
-    _stub_lanes(monkeypatch, 2, 0, 3)               # SITE held empty; siblings have work
-    draw = supervisor._self_refill_draw()
-    assert draw is not None
-    assert "B0" in draw                              # BUILD (top priority) draws despite the block
-
-    monkeypatch.setattr(supervisor, "MAX_CONCURRENT_FORKS", 3)
-    wide = supervisor._self_refill_draw()
-    assert "B0" in wide and "D0" in wide              # BUILD + DISCOVERY together despite SITE held
 
 
 def test_lawb_held_lane_does_not_ground_rest(monkeypatch):
@@ -3099,9 +2696,9 @@ def test_lawb_held_lane_does_not_ground_rest(monkeypatch):
     sibling lane has work, so a single held cluster can never make the WHOLE set read drained (the
     false-rest a global gate would produce). Mutation: with EVERY lane empty it returns to a rest
     verdict -- proving the predicate reads the real per-lane emptiness, not a constant."""
-    _stub_lanes(monkeypatch, 0, 2, 0)               # BUILD held; SITE has work
+    _stub_lanes(monkeypatch, 2, 0)               # DISCOVERY held; SITE has work
     assert supervisor._is_drained_and_gated() is False
-    _stub_lanes(monkeypatch, 0, 0, 0)               # now truly drain every lane (mutation)
+    _stub_lanes(monkeypatch, 0, 0)               # now truly drain every lane (mutation)
     monkeypatch.setattr(supervisor, "_actionable_backlog_item", lambda *a, **k: None)
     monkeypatch.setattr(supervisor, "_open_campaign_draw", lambda *a, **k: None)
     monkeypatch.setattr(supervisor, "_declared_defect_backlog_draw", lambda *a, **k: None)
@@ -3119,7 +2716,7 @@ def test_lawb_blocked_cluster_does_not_suppress_planner_mint(tmp_path, monkeypat
     ratified axes present + no pending batch + no fresh rest-proof -> the planner MINTS, never a
     global rest. R15 MUTATION (independence): empty the ratified axes and the planner returns None
     -- proving the mint fires on real ratified content across clusters, not unconditionally."""
-    _stub_lanes(monkeypatch, 0, 0, 0)               # the held cluster: nothing to build/site/discover
+    _stub_lanes(monkeypatch, 0, 0)               # the held cluster: nothing to build/site/discover
     monkeypatch.setattr(supervisor, "_actionable_backlog_item", lambda *a, **k: None)
     monkeypatch.setattr(supervisor, "_open_campaign_draw", lambda *a, **k: None)
     monkeypatch.setattr(supervisor, "_declared_defect_backlog_draw", lambda *a, **k: None)

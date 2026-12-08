@@ -67,7 +67,7 @@ REAL_DETAIL = "KeyError: 'net_margin_gbp'"
 _EVERY_OTHER_REST_RUNG = (
     "_publish_gate_wedge_active",
     "_operational_red_persistent_draw",
-    "_maturity_map_draw_concurrent",
+    "_the_store_would_pick",
     "_site_lane_draw_concurrent",
     "_idle_discover_frame_draw_concurrent",
     "_actionable_backlog_item",
@@ -205,7 +205,7 @@ class TestItFiresOnTheRealOutage:
                 "is not above them"
             )
 
-        monkeypatch.setattr(sv, "_maturity_map_draw_concurrent", _no_product_lane_should_be_reached)
+        monkeypatch.setattr(sv, "_site_lane_draw_concurrent", _no_product_lane_should_be_reached)
         assert sv._self_refill_draw() == drawn
 
     def test_rest_is_refused_while_the_producer_is_down(self, env, monkeypatch):

@@ -262,7 +262,7 @@ def _probe_only(fn):
 
 
 # ANTI_LIVELOCK_AND_WIDTH.md item 2 ("use the width you built"):
-# _maturity_map_draw_concurrent() already grants multiple disjoint BUILD
+# the BUILD draw (deleted after the 1 Dec cut-over) granted multiple disjoint BUILD
 # atoms per cycle (MULTI_ATOM_DRAW.md); the idle-tier DISCOVER/FRAME draw
 # never had the equivalent, so overnight width defaulted to 1 even with 24
 # eligible atoms in the pool. DISCOVER/FRAME work writes no production
@@ -348,7 +348,7 @@ BUILD_IN_PROGRESS_TTL_SECONDS = 3600
 
 # THE DIRECTOR'S PRIORITY ORDER (DIRECTOR_CANON_THE_PRIORITY_ORDER_2026-10-05), as the map expresses
 # it: step number per atom. The BUILD draw takes its primary from the earliest step that has a
-# candidate; dials sequence within that step. See `_follow_the_priority_order` for why a weight
+# candidate; dials sequence within that step. The draw that applied it (`_follow_the_priority_order`) went with the BUILD lane after the 1 Dec cut-over; for why a weight
 # could not do this.
 PRIORITY_ORDER_PATH = PROJECT_DIR / "docs" / "direction" / "priority_order.yaml"
 
@@ -635,6 +635,19 @@ def _the_map_is_in_the_store() -> bool:
         return False
 
 
+def _the_store_would_pick() -> bool:
+    """True when `next_item()` would pick something now. The map's BUILD lane was deleted after the
+    cut-over (the atom steps are items), so this is the whole-set proof's BUILD level and the rest
+    check's: an item the store would pick is the work that lane used to draw. A fixture map is not
+    the store's, so it reads False there, as the deleted lane did once retired."""
+    if not _the_map_is_in_the_store():
+        return False
+    from background import work_items
+    return work_items.next_item(work_items.all_items(atoms=work_items.map_atoms(),
+                                                     gaps=work_items.knowledge_gap_items()),
+                                work_items.load_shares()).item is not None
+
+
 def _staging_documents_that_are_items() -> set[str]:
     """Root documents the item store now holds as findings (`staging_findings: on`), which the
     root listing therefore drops: their queue is `work_items`, named by `_work_items_clause`.
@@ -850,8 +863,8 @@ MATURITY_MAP_PATH = PROJECT_DIR / "docs" / "design" / "maturity_map.yaml"
 
 
 def _actionable_backlog_item() -> str | None:
-    """FALLBACK ONLY as of 2026-07-10 -- see `_maturity_map_draw()`, now the
-    primary self-refill source. Kept only for the case maturity_map.yaml is
+    """FALLBACK ONLY as of 2026-07-10 -- the map was then the primary self-refill source (its
+    BUILD draw was deleted after the 1 Dec cut-over; the atom steps are items). Kept only for the case maturity_map.yaml is
     ever missing/unreadable (graceful degradation, same style as the rest of
     this module), so self-refill never regresses to nothing.
 
@@ -1027,38 +1040,6 @@ def _delivery_lane_draw() -> str | None:
     return delivery_lane.draw(claim=False)
 
 
-def _maturity_map_draw(rng: Any = None) -> str | None:
-    """Primary self-refill source (2026-07-10, MATURITY_MAP.md Section 6/8:
-    "Supervisor self-refill draws work from lanes proportional to dials").
-    Reads docs/design/maturity_map.yaml, keeps atoms with a real gap
-    (level_current is not None and level_current < level_target -- an
-    atom with level_current: null is an honestly-unassessed atom, never
-    self-refillable), and makes ONE weighted-random draw where each atom's
-    weight is its own `dial_inherited` (the director-ratified per-lane dial
-    from MATURITY_MAP.md Section 8) -- lanes with a higher dial are more
-    likely to be drawn, matching the equaliser's intent, without the
-    supervisor needing to understand what "DISCOVER" vs "BUILD" means (R7:
-    the granted session reads the atom's own loop_stage/evidence itself and
-    decides what kind of turn that implies).
-
-    Still a cheap, blocking-call-free, no-comprehension read (module
-    docstring's own constraint) -- one file read + one weighted choice, no
-    network, no git. Returns None (graceful degradation) if the YAML is
-    missing, unreadable, malformed, or has no atom with a real gap.
-
-    2026-07-12 (MULTI_ATOM_DRAW.md, P0): now a thin wrapper over
-    `_maturity_map_draw_concurrent()` -- that function's own primary-pick
-    step is this exact same read+filter+weighted-choice logic (previously
-    duplicated here; refactored out once, not re-duplicated, per R3's
-    "eliminate the mechanism, not patch it again"). Returns only the
-    primary pick's formatted string, so every existing caller/test of this
-    function keeps its exact prior behaviour -- byte-for-byte, including
-    RNG consumption (the concurrent function's own additional-candidate
-    scan is deterministic dial-order sorting, never touches `rng`)."""
-    atoms_drawn = _maturity_map_draw_concurrent(rng=rng)
-    return _format_atom_draw(atoms_drawn[0]) if atoms_drawn else None
-
-
 def _atom_level_hold_note(atom: dict) -> str:
     """One atom's `level_hold_note`, wherever it now lives -- the record of what
     PRIOR passes already built on this atom and why the level did not move.
@@ -1082,9 +1063,7 @@ def _atom_level_hold_note(atom: dict) -> str:
 
 def _format_atom_draw(atom: dict) -> str:
     """Shared formatting for one drawn atom's summary line -- factored out
-    so both the single-atom message (_maturity_map_draw's own return, kept
-    unchanged above) and the new multi-atom concurrent message below use
-    the identical format.
+    so every lane's message uses the identical format.
 
     The `[LEVEL HELD BEFORE]` suffix is the SAME defect `_atom_name` exists to
     prevent, one field over, and it was live: on 2026-09-03 this line handed a
@@ -1136,30 +1115,6 @@ def _atom_file_scope(atom: dict) -> frozenset | None:
     return frozenset(atom.get("file_scope") or [])
 
 
-def _atoms_file_disjoint(a: dict, b: dict) -> bool:
-    """True only if BOTH atoms have a declared file_scope and those scopes
-    share no path. Two atoms with both-empty scope are trivially disjoint
-    (neither touches any file, per _atom_file_scope's own convention)."""
-    scope_a = _atom_file_scope(a)
-    scope_b = _atom_file_scope(b)
-    if scope_a is None or scope_b is None:
-        return False
-    return not (scope_a & scope_b)
-
-
-def _is_compounding(a: dict) -> bool:
-    """ONE_FRAMEWORK §7 sub-step 2 (C1/C7): the family-③ tie-break facet that
-    MECHANISES COMPOUNDING_WORK_FIRST -- "work that shortens the feedback loop
-    goes first" -- which was otherwise prose-only and unread by the draw (a
-    decayed rule, MAKE_IT_STICK). A VIEW/DIAL facet exactly like value_stream:
-    absent = not-compounding (the default), and its ONLY effect is to ORDER
-    otherwise-equal (same-dial) candidates. LAW A: strictly a diagnostic/
-    tie-break, NEVER a target or a gate -- the flag never makes an atom
-    eligible, never displaces a higher dial, and a sole non-compounding
-    candidate is still drawn. Pure/deterministic (reads one boolean field)."""
-    return isinstance(a, dict) and a.get("compounding") is True
-
-
 def _build_in_progress_ids() -> set:
     """Atom ids with a FRESH in-flight-fork marker -- excluded from the BUILD draw so the self-drawing
     loop never re-offers work a LIVE fork already owns. FAIL-OPEN: a missing/unreadable/malformed
@@ -1174,18 +1129,6 @@ def _build_in_progress_ids() -> set:
                 if isinstance(ts, (int, float)) and (now - ts) < BUILD_IN_PROGRESS_TTL_SECONDS}
     except Exception:
         return set()
-
-
-def _priority_steps(path: Path | None = None) -> dict:
-    """{atom_id: canon step} from `docs/direction/priority_order.yaml`. FAIL-OPEN to {} -- a
-    missing or malformed order leaves the draw exactly as the dials alone would make it."""
-    try:
-        import yaml
-        data = yaml.safe_load(Path(path or PRIORITY_ORDER_PATH).read_text(encoding="utf-8")) or {}
-        return {aid: int(k) for k, v in (data.get("steps") or {}).items()
-                for aid in ((v or {}).get("atoms") or [])}
-    except Exception:
-        return {}
 
 
 def correctness_stretch_refusals(path: Path | None = None) -> dict:
@@ -1235,47 +1178,6 @@ def correctness_stretch_feature_share(path: Path | None = None) -> float:
         return min(max(share, 0.0), 1.0)
     except Exception:
         return 0.0
-
-
-def _in_flight_ids(stall_state: dict, now: float | None = None) -> set:
-    """Atoms the draw handed out within the last BUILD_IN_PROGRESS_TTL_SECONDS and that are still
-    moving (not flagged stalled). The canon: "In-flight work finishes first. The new order applies
-    to what is drawn next, not to work already under way." An atom that stops moving is flagged
-    stalled after ATOM_STALL_THRESHOLD unchanged draws and stops being in flight."""
-    import time as _time
-    now = _time.time() if now is None else now
-    out = set()
-    for aid, row in (stall_state or {}).items():
-        if not isinstance(row, dict) or row.get("stalled"):
-            continue
-        try:
-            if now - float(row.get("last_drawn_at") or 0.0) < BUILD_IN_PROGRESS_TTL_SECONDS:
-                out.add(aid)
-        except (TypeError, ValueError):
-            continue
-    return out
-
-
-def _follow_the_priority_order(candidates: list, steps: dict, in_flight: set) -> list:
-    """The candidates the PRIMARY pick may come from: the earliest canon step present, plus any
-    in-flight atom whatever its step. With no ordered candidate the set is returned unchanged.
-
-    WHY A TIER AND NOT A BIGGER DIAL. On 2026-09-04 a re-ranking moved the dials and the work did
-    not move, and the 7 days to 2026-10-05 measured why: 81% of the atom draws in the supervisor
-    log went to atoms in no step of the order, because a dial is a weight in a proportional draw
-    over every survivor, so raising one atom's dial buys it a share, never a turn. A step is an
-    ORDER, so it is applied as one: within the earliest step the dials still choose (the canon
-    gives within-step sequencing to the seat), and outside it they do not compete for the primary.
-
-    NOT A GATE (Rule 0): it never removes the last candidate -- the earliest present step always
-    has at least one -- and unordered atoms still join as file-disjoint concurrent picks."""
-    if not steps:
-        return candidates
-    ranked = [steps[a.get("id")] for a in candidates if a.get("id") in steps]
-    if not ranked:
-        return candidates
-    first = min(ranked)
-    return [a for a in candidates if steps.get(a.get("id")) == first or a.get("id") in in_flight]
 
 
 def _unmerged_work_paths(root: Path | None = None) -> frozenset:
@@ -1469,351 +1371,6 @@ def _prefer_unmerged_free(candidates: list, lane: str = "BUILD") -> list:
     except Exception as err:  # pragma: no cover - fail-open safety
         log(f"UNMERGED-WORK guard ({lane}) skipped (fail-open, never stalls the draw): {err}")
         return candidates
-
-
-def _exclude_saturated_from_core_draw(candidates: list[dict]) -> list[dict]:
-    """THE PASS CEILING, APPLIED TO THE CORE DRAW (director ruling 2026-08-19: "make it
-    impossible for the system to run indefinitely on work that cannot change its own
-    state"), at the ceiling appropriate to each candidate's own stage.
-
-    EXTENDED TO `build` ON 2026-08-24, which reverses this function's original central
-    decision. Everything below the next paragraph is the 2026-08-19 record and is kept
-    because the asymmetry it argues is still live — only the conclusion "and therefore build
-    is exempt" is dead. The premise was *"for a saturated build atom, drawing it again IS the
-    promote path the ceiling demands"*: a claim about what a build pass does, asserted and
-    never measured. Measured on 2026-08-24, `EP6_wall_protocol_typing` had taken **55 build
-    passes since its level last moved** and `SITE2_two_sided_wall_exhibit` 18. Fifty-five
-    passes is not a promote path being attempted; it is the unbounded run the ruling outlawed
-    wearing the one stage label this gate was told to trust, and over the fortnight to that
-    date EP6 alone consumed more passes than the whole map recorded level moves. The
-    asymmetry survives as a DIAL rather than an exemption: `build` is gated at
-    `discovery_pass_ceiling.BUILD_CEILING` (10) against `harden`'s 5, because a build pass
-    can move a level and a harden pass cannot. The stage policy lives in the ceiling module;
-    this function applies whatever it returns.
-
-    The ceiling landed on 2026-08-19 and reached exactly ONE consumer --
-    `_idle_discover_frame_draw`, which feeds only on `idle` atoms. This lane is the other
-    place the ceiling has to bite, and it is the place the worst case actually lives:
-    `_is_valid_candidate` above excludes only `loop_stage == "idle"`, so this "BUILD lane"
-    in fact hands out every non-idle below-target atom -- `harden` included. That is the
-    rung that drew `H27_payment_belief_gap` for its FORTY-EIGHTH pass, its forty-third since
-    the atom last moved a level, with the ceiling shipped and watching a different lane.
-
-    WHY `harden` AND `build` DIFFER BY 2x rather than being equal (the 2026-08-19 argument,
-    which survives its own conclusion). A `build` draw at least ATTEMPTS the level move the
-    ceiling is asking for, and the core BUILD rung has nothing beneath it -- narrowing it is
-    a Rule-0 hazard in a way closing the discovery tier was not (discovery could close safely
-    precisely because BUILD and HARDEN stayed open below it). An atom sitting at `harden` on
-    level 2 of 3 for its eighth, thirteenth, forty-third pass is the opposite shape:
-    hardening is not a level move and cannot become one, so the passes cannot terminate on
-    their own. That asymmetry is this control's subject and it is what sets 10 against 5. Its
-    null control is now `test_a_saturated_BUILD_atom_UNDER_the_build_ceiling_survives` --
-    without that pin the two ceilings collapse into one and the asymmetry dies silently.
-
-    FAILS OPEN, DELIBERATELY THE OPPOSITE DIRECTION TO `_idle_discover_frame_draw`. That tier
-    fails toward an empty lane because its risk is the unbounded run. This one fails toward
-    OFFERING, because it is a NARROWING of the primary state-moving lane and its risk is a
-    broken ceiling silently starving the core draw. Nothing is lost by failing open here: the
-    ruling's teeth are already in the discovery tier, and the unbounded-harden case is a
-    quality defect, not a wall. RULE 0 backstop on top: if the exclusion would empty the
-    candidate set, the full set is kept -- an empty feasible set is a defect in the dials.
-
-    WHAT THIS DOES NOT COVER, named rather than left for the next reader to discover. LANE 2
-    (SITE, `_site_lane_draw_concurrent`) selects below-target atoms REGARDLESS of loop_stage,
-    so a `site/**`-scoped atom over its ceiling is still drawable there. This was structural
-    rather than live on 2026-08-19 and is LIVE as of the build extension:
-    `SITE1_expert_doors` and `SITE2_two_sided_wall_exhibit` are both `site/`-scoped and both
-    over a ceiling. Left open deliberately and with a reason that is now stronger, not
-    weaker -- SITE is the lane whose output a reader actually sees, it is the one place the
-    fortnight's measurement says the project was UNDER-spending, and narrowing it would cut
-    exactly the wrong thing. The ceiling's job here is to stop unbounded investigation, not
-    to stop pages being finished."""
-    if not candidates:
-        return candidates
-    try:
-        from tools.discovery_pass_ceiling import core_draw_exclusions
-
-        over_ceiling = core_draw_exclusions()
-    except Exception as exc:  # noqa: BLE001 - see the fail-open paragraph above
-        log(
-            "CORE pass-ceiling gate skipped (fail-open, never narrows the core draw on a "
-            f"broken ceiling): {exc}"
-        )
-        return candidates
-    kept = [a for a in candidates if a.get("id") not in over_ceiling]
-    if not kept:
-        log(
-            f"CORE pass-ceiling gate: all {len(candidates)} core candidate(s) are over their "
-            "stage's pass ceiling -- keeping the full set (Rule 0: a guard never zeroes the "
-            "feasible set). Every one of them is now a decision: land the level, retarget "
-            "it, or close it."
-        )
-        return candidates
-    if len(kept) != len(candidates):
-        dropped = [a.get("id") for a in candidates if a not in kept]
-        log(
-            f"CORE pass-ceiling gate: excluding {dropped} from the core draw -- each has run "
-            "past its stage's ceiling of passes since its level last moved (5 harden, 10 "
-            "build; director ruling 2026-08-19, extended to build 2026-08-24 on the measured "
-            "55-pass EP6 case). `python3 -m tools.discovery_pass_ceiling` lists the decision "
-            "each one now is."
-        )
-    return kept
-
-
-def _maturity_map_draw_concurrent(rng: Any = None, exclude_stalled: bool = False) -> list[dict]:
-    """MULTI_ATOM_DRAW.md (P0, 2026-07-12, director-prompted, completes R3
-    "be wider" as a property of the granting model, not a standing
-    exhortation): "The supervisor draws ONE atom per turn. One atom = one
-    lane = serial BY CONSTRUCTION... width must be a property of the
-    granting model." Extends _maturity_map_draw's own dial-weighted primary
-    pick with as many ADDITIONAL candidates as are PROVABLY file-scope-
-    disjoint from every atom already selected -- checked via each atom's own
-    declared file_scope, never assumed (constraint 1/3 of the staged
-    instruction). Greedy in dial-weight order among the remainder, so the
-    next most important disjoint atom is preferred when several exist.
-
-    Deliberately duplicates (rather than refactors out of)
-    _maturity_map_draw's own candidate-filtering logic
-    (_dependencies_met/_is_valid_candidate) -- that function's 12+ existing
-    tests directly verify its exact behaviour byte-for-byte; this keeps that
-    guarantee intact rather than risking a regression from a shared-helper
-    refactor. Returns a list of chosen atom dicts (possibly just one, when
-    no disjoint additional candidate exists -- the old one-atom-per-cycle
-    behaviour, preserved as the natural special case of this one), or an
-    empty list if the map has no candidate at all.
-
-    ANTI_LIVELOCK_AND_WIDTH.md (P0, 2026-07-13): `exclude_stalled` defaults
-    to False so every pre-existing caller/test keeps this function's exact
-    prior behaviour byte-for-byte. When True (the real production path,
-    via `_self_refill_draw()`), soft-deprioritises any candidate the
-    ATOM_STALL_STATE_FILE tracker already flagged stalled -- preferring a
-    genuinely different atom when one exists, falling back to the full
-    (including stalled) candidate set only when NO non-stalled candidate
-    remains (a real hard block should still surface via STUCK_THRESHOLD_
-    SECONDS's own hourly escalation, not silently report false exhaustion
-    here). Records this cycle's primary pick into the tracker afterward,
-    so the NEXT cycle's check reflects this draw."""
-    if _the_map_is_in_the_store():
-        return []  # retired at cut-over: the atom steps are items, picked by next_item()
-    try:
-        import yaml
-    except ImportError:
-        return []
-    try:
-        atoms = map_store.load_atoms(MATURITY_MAP_PATH)
-    except (OSError, yaml.YAMLError):
-        return []
-    if not isinstance(atoms, list):
-        return []
-    by_id = {a["id"]: a for a in atoms if isinstance(a, dict) and "id" in a}
-
-    def _dependencies_met(atom: dict) -> bool:
-        # Level-MATCHED dependency gate (DIRECTOR_DIRECTIVE_KEEP_BUILDING, 2026-07-21).
-        # A dependency is satisfied when it is EITHER at its own target (the original
-        # rule, preserved -- a "done" primitive) OR already at least as advanced as the
-        # level THIS atom is trying to reach (level_current + 1). The old rule required
-        # every dependency to sit at ITS OWN target, which serialised the whole chain on
-        # the last atom's target and propagated any wall on an upstream TARGET (e.g.
-        # W1_4's coupled-triad L3 wall) down every descendant: W1_5, which only wants
-        # L1->L2 and is fully served by W1_4-at-L2, read as blocked and the loop rested
-        # with genuinely-drawable work present. This OR form is strictly more permissive
-        # than the old rule (it only ADDS a met-condition -- every dep the old rule
-        # counted met, dep_level>=dep_target, is still met), so it can never newly block
-        # a currently-drawable atom. It also mirrors the coupled-triad gate, which is
-        # itself next-step-matched (level_current + 1 -- background/coupled_triad.py).
-        my_level = atom.get("level_current")
-        required = (my_level + 1) if isinstance(my_level, int) else None
-        for dep_id in atom.get("depends_on") or []:
-            dep = by_id.get(dep_id)
-            if dep is None:
-                return False
-            if dep.get("loop_stage") == "idle":
-                continue
-            dep_level = dep.get("level_current")
-            dep_target = dep.get("level_target")
-            at_own_target = (
-                isinstance(dep_level, int)
-                and isinstance(dep_target, int)
-                and dep_level >= dep_target
-            )
-            advanced_enough = (
-                isinstance(dep_level, int) and required is not None and dep_level >= required
-            )
-            if not (at_own_target or advanced_enough):
-                return False
-        return True
-
-    def _is_valid_candidate(a: dict) -> bool:
-        if not isinstance(a, dict):
-            return False
-        level_current, level_target = a.get("level_current"), a.get("level_target")
-        if level_current is None or level_target is None:
-            return False
-        dial = a.get("dial_inherited", 1)
-        try:
-            has_gap = level_current < level_target
-            _ = max(1, dial)
-        except TypeError:
-            return False
-        if not has_gap:
-            return False
-        if a.get("loop_stage") == "idle":
-            return False
-        return _dependencies_met(a)
-
-    candidates = [a for a in atoms if _is_valid_candidate(a)]
-    # Externally-blocked atoms (blocked_on a director act) are never drawable work -- drop them
-    # before any fallback, so the only-blocked case returns empty rather than re-handing done work.
-    candidates = [a for a in candidates if not _is_externally_blocked(a)]
-    # BUILD-IN-PROGRESS guard (2026-07-19): drop atoms a LIVE fork already owns, so the self-drawing
-    # loop doesn't re-offer in-flight work (the re-offer thrash the RC1 self-drawing fix introduced).
-    # Fail-open (_build_in_progress_ids returns {} on any error/staleness -- never stalls the loop).
-    _bip = _build_in_progress_ids()
-    if _bip:
-        candidates = [a for a in candidates if a.get("id") not in _bip]
-    # DELETED 2026-08-03 (director console, finishing DIRECTOR_RULING_RIP_OUT_PERMISSION_MACHINERY
-    # item 3): the SELF-GOVERNANCE SCOPE MODEL draw filter intersected BUILD candidates with
-    # `authorized_build` (an OPEN front, or a per-atom BUILD_OPEN in the ledger). It existed SOLELY to
-    # decide whether the director had permitted a BUILD, which is the exact thing item 3 abolishes --
-    # "if a code path exists solely to decide whether the director has permitted something, delete it".
-    # The 2026-07-29 sweep only deleted its enable-flag (`.fronts_enforcement_enabled`), leaving the
-    # path dormant-but-armed: any recreation of that file would have silently re-gated the BUILD draw.
-    # Dormant permission machinery is still permission machinery, so the call site is now GONE, not
-    # flagged off -- and with its last caller removed, `background/fronts_reconciler.py` and
-    # `background/fronts.yaml` (the declaration of "which regions the loop may BUILD in without
-    # asking") were deleted outright rather than left as dead scaffolding for the convention to
-    # regrow on. There is no front to be on, and no BUILD to be opened.
-    # COUPLED_TRIAD binding rule 1 (director P1, COUPLED_TRIAD_DESIGN.md 4.1):
-    # a WORLD atom stepping toward L3 is excluded from the BUILD draw until its
-    # coupled company twin exists (>=L1) AND the pair's belief-vs-truth gap is
-    # measured in the gap ledger. BUILD-lane only -- LANE 2 (SITE) and LANE 3
-    # (DISCOVER/FRAME) are untouched, so a capped world atom still draws
-    # thinking work elsewhere. Fails closed (missing/empty ledger -> blocked).
-    if candidates:
-        _gap_ledger = _coupled_load_gap_ledger()
-        _kept = []
-        for _a in candidates:
-            _blocked, _reason = _coupled_world_l3_blocked(_a, atoms, _gap_ledger)
-            if _blocked:
-                log(f"COUPLED_TRIAD gate: excluding {_a.get('id')} from BUILD draw -- {_reason}")
-            else:
-                _kept.append(_a)
-        candidates = _kept
-    # PASS CEILING on the core draw (director ruling 2026-08-19; extended from harden-only to
-    # build 2026-08-24, at a 2x ceiling -- see the helper). Placed HERE, with the hard
-    # exclusions (coupled-triad above) rather than with the soft preferences below, on the lesson
-    # commit d7d36b46a records: two SOFT guards composed into a no-op and the atom with 1,307
-    # unchanged draws was weighted like the one promoted that morning. A prefer-then-fall-back
-    # shape would have done nothing here for the same reason. Its own Rule-0 backstop lives
-    # inside the helper, so a hard exclusion still cannot zero the lane.
-    # COST, measured rather than assumed: `saturated_ids()` reads the ledger and every atom's
-    # store, 2.1s per call on the live tree, and the discovery tier already pays it once per
-    # cycle -- so this roughly doubles that to ~4s. Left UNCACHED deliberately: a cache keyed
-    # on anything but the current stores is how a record starts outrunning the code it
-    # describes, and 2s against a draw that already shells out to git for the unmerged-work
-    # guard below is not where this loop's time goes.
-    candidates = _exclude_saturated_from_core_draw(candidates)
-    # UNMERGED-WORK guard (2026-07-30, H10 -- the fix the `.forks_in_flight.json` record itself
-    # named after predicting its own decay). Prefer candidates whose file_scope does NOT overlap
-    # work already sitting unmerged in a branch/worktree, so the draw cannot hand out an atom a
-    # prior fork already built and thereby mint a RIVAL implementation (it did exactly that twice
-    # for SITE_EH1 inside one hour). Backstops `_build_in_progress_ids` above, which fail-opens
-    # whenever the dispatcher never wrote its marker -- the exact state that let this happen.
-    # SOFT, per Rule 0: if EVERY candidate collides the full set is kept rather than reporting
-    # false exhaustion. Mirrors `exclude_stalled`'s own prefer-then-fall-back shape.
-    candidates = _prefer_unmerged_free(candidates, lane="BUILD")
-    # ANTI-LIVELOCK, tiered since 2026-08-19: prefer un-flagged candidates, and when EVERY
-    # candidate is flagged draw from the least-stalled rather than from the whole set. On this
-    # lane the all-flagged case was not a fallback, it was the standing state -- see
-    # `_prefer_least_stalled` for the measurement.
-    if exclude_stalled and candidates:
-        candidates = _prefer_least_stalled(candidates, _load_atom_stall_state(), lane="BUILD")
-    if not candidates:
-        return []
-    # THE PRIORITY ORDER picks the primary's pool; the dials pick within it (see the helper).
-    # `survivors` keeps every candidate, because the concurrent picks below come from all of them.
-    # THE CORRECTNESS STRETCH refuses its held steps before `survivors` is taken, so a held atom
-    # cannot come back as a concurrent pick either. An atom already in flight keeps its turn.
-    _refused = correctness_stretch_refusals()
-    if _refused:
-        _moving = _in_flight_ids(_load_atom_stall_state())
-        _out = [a.get("id") for a in candidates
-                if a.get("id") in _refused and a.get("id") not in _moving]
-        # THE FEATURE SHARE (director, 11 Nov: "about a third" to features, correctness first).
-        # On a share-sized fraction of draws the held atoms ARE the pool, so features get a turn
-        # rather than a weight the earlier steps always outrank; on the rest they are refused.
-        if _out and (rng or random).random() < correctness_stretch_feature_share():
-            log(f"CORRECTNESS STRETCH: feature turn -- the BUILD draw is taken from {len(_out)} "
-                f"held atom(s) ({', '.join(_out[:5])}{'...' if len(_out) > 5 else ''})")
-            candidates = [a for a in candidates if a.get("id") in _refused]
-            _out = []
-        if _out:
-            log(f"CORRECTNESS STRETCH: {len(_out)} atom(s) refused from the BUILD draw -- "
-                f"{_refused[_out[0]]} ({', '.join(_out[:5])}{'...' if len(_out) > 5 else ''})")
-            candidates = [a for a in candidates if a.get("id") not in _out]
-        if not candidates:
-            return []
-    _steps = _priority_steps()
-    survivors = candidates
-    candidates = _follow_the_priority_order(
-        survivors, _steps, _in_flight_ids(_load_atom_stall_state()) if _steps else set())
-    weights = [max(1, a.get("dial_inherited", 1)) for a in candidates]
-    # THE DELIVERY SEAT STEERS HERE, and only here (docs/design/THE_DELIVERY_SEAT.md §5).
-    # A WEIGHT, NEVER A GATE: `focus_weights` multiplies these dials and can never return
-    # zero or change who is a candidate, so a wrong or stale direction record makes this
-    # loop slower to reach something and never unable to. That is Rule 0 in one line -- an
-    # empty feasible set is a defect in the dials, and a filter is a dial that can empty it.
-    # Missing/malformed/expired direction returns these weights untouched, byte-for-byte.
-    weights = _direction.focus_weights(candidates, weights)
-    picker = rng or random
-    primary = picker.choices(candidates, weights=weights, k=1)[0]
-    # COMPOUNDING tie-break (ONE_FRAMEWORK §7 sub-step 2, C1/C7): AFTER the
-    # dial-weighting has picked the primary, break a TIE among same-dial
-    # candidates toward a compounding:true atom -- work that shortens the
-    # feedback loop goes first (COMPOUNDING_WORK_FIRST). This is a TIE-BREAK,
-    # never a gate (LAW A / R15): only candidates whose dial EQUALS the drawn
-    # primary's are considered, so a higher-dial non-compounding atom is never
-    # displaced (dial still dominates); the candidate set is untouched, so a
-    # sole non-compounding candidate is STILL drawn. Deterministic: among
-    # same-dial compounding equals it keeps the existing critical-path/order
-    # tie-break (map order -- `candidates` preserves the yaml order the draw
-    # already reads). Runs before the stall record so the tracker sees the
-    # atom actually drawn.
-    if not _is_compounding(primary):
-        _primary_dial = primary.get("dial_inherited", 1)
-        _same_dial_compounding = [
-            c for c in candidates
-            if c is not primary
-            and c.get("dial_inherited", 1) == _primary_dial
-            and _is_compounding(c)
-        ]
-        if _same_dial_compounding:
-            primary = _same_dial_compounding[0]
-    if exclude_stalled:
-        stalled_now, count = _record_atom_draw_and_check_stall(
-            primary["id"], _atom_fingerprint(primary), atom=primary)
-        if count == ATOM_STALL_THRESHOLD:
-            log(
-                f"ANTI-LIVELOCK: {primary['id']} deprioritised after {count} "
-                "consecutive draws with no state change -- a future draw "
-                "prefers a different candidate until this atom's own state changes."
-            )
-
-    selected = [primary]
-    remaining = [c for c in survivors if c is not primary]
-    # Dial dominates (primary key, unchanged); COMPOUNDING is the secondary
-    # tie-break among equal-dial additional picks (0 = compounding first, 1 =
-    # not), then map order via the stable sort -- so ordering is identical to
-    # before whenever no candidate is compounding (all rank 1). ONE_FRAMEWORK
-    # §7 sub-step 2 (C1/C7): a tie-break on ORDER only, never a filter.
-    # The priority order ranks the concurrent picks too, ahead of the dial (no step sorts last).
-    remaining.sort(key=lambda a: (_steps.get(a.get("id"), float("inf")),
-                                  -(a.get("dial_inherited") or 1), 0 if _is_compounding(a) else 1))
-    for atom in remaining:
-        if all(_atoms_file_disjoint(atom, s) for s in selected):
-            selected.append(atom)
-    return selected
 
 
 def _normalize_evidence_list(value: Any) -> list:
@@ -2165,19 +1722,14 @@ def _idle_discover_frame_draw(rng: Any = None) -> dict | None:
     """EPOCH_GATING_AND_ATOM_AUTHORSHIP.md (P0, 2026-07-12, director-prompted
     "why can't it think of its own work for future epochs"): Rule 1 --
     epoch gating (`loop_stage: idle`) gates BUILD only, never DISCOVER/
-    FRAME/research/red-team/charter/design work. `_maturity_map_draw_
-    concurrent()` correctly excludes every idle atom from BUILD candidacy
-    (that exclusion is untouched, and its own 12+ tests keep passing
-    unmodified) -- but until this function, an idle atom was excluded from
+    FRAME/research/red-team/charter/design work. The BUILD draw (deleted
+    after the 1 Dec cut-over) excluded every idle atom from BUILD candidacy
+    -- but until this function, an idle atom was excluded from
     EVERY draw, so a map with a real BUILD gap always found one, while a
     map with only idle atoms left silently reported "map_exhausted" even
     though all 31 parked atoms had real DISCOVER/FRAME work available. This
     is the second, separate tier `_self_refill_draw()` falls to: same
-    dial-weighted-random convention as the BUILD draw (deliberately
-    duplicated rather than shared, matching `_maturity_map_draw_
-    concurrent()`'s own stated preference for keeping existing tested
-    behaviour byte-for-byte rather than risking a shared-helper regression),
-    but selecting only from `loop_stage == "idle"` atoms with a real gap
+    dial-weighted-random convention as the BUILD draw had, but selecting only from `loop_stage == "idle"` atoms with a real gap
     (level_current < level_target) -- an idle atom already at/above target
     has no work left, discover/frame or otherwise. Returns None (graceful
     degradation) if the YAML is missing, unreadable, malformed, or has no
@@ -2256,7 +1808,7 @@ def _idle_discover_frame_draw_concurrent(
     exclude_ids: frozenset[str] | set[str] = frozenset(),
 ) -> list[dict]:
     """ANTI_LIVELOCK_AND_WIDTH.md item 2 (P0, 2026-07-13, director-prompted,
-    "use the width you built"): `_maturity_map_draw_concurrent()` already
+    "use the width you built"): the BUILD draw (deleted after the 1 Dec cut-over)
     grants multiple disjoint BUILD atoms per cycle; `_idle_discover_frame_
     draw()` above never had the equivalent, so overnight the idle/DISCOVER-
     FRAME tier defaulted to width=1 even with 24 eligible atoms sitting in
@@ -2278,7 +1830,7 @@ def _idle_discover_frame_draw_concurrent(
     idle/DISCOVER-FRAME candidates need no such check between each other.
     Returns a list of 0..width chosen atom dicts, never duplicating the
     primary pick (dispatching the identical atom to two forks would be
-    pure waste). `exclude_stalled` mirrors `_maturity_map_draw_concurrent`'s
+    pure waste). `exclude_stalled` mirrors the deleted BUILD draw's
     own opt-in parameter exactly (default False preserves every other
     caller's behaviour; `_self_refill_draw()` opts in)."""
     if _the_map_is_in_the_store():
@@ -2549,7 +2101,7 @@ def diagnose_map_blocked_set(atoms: list | None = None) -> str:
     ALL atoms with a real gap -- not just "no candidate" -- so the next
     escalation diagnoses itself instead of requiring a human to re-derive
     this by hand from the raw YAML (exactly what happened this time).
-    Read-only, reuses the same YAML `_maturity_map_draw()` reads; safe to
+    Read-only, reuses the same YAML the map lanes read; safe to
     call whenever map_exhausted is True (rare by construction -- only fires
     on the transition, see check_map_exhausted_escalation)."""
     if atoms is None:
@@ -2667,7 +2219,7 @@ def build_atom_hold_reasons(atoms: list | None = None) -> dict:
         return {}
     by_id = {a["id"]: a for a in atoms if isinstance(a, dict) and "id" in a}
 
-    # Mirrors _maturity_map_draw_concurrent's own _dependencies_met exactly
+    # Mirrors the deleted BUILD draw's _dependencies_met (work_items._dependency_waits carries it)
     # (deliberately duplicated, same rationale as that function's inline copy:
     # keep this classifier in lockstep with the draw's real filter order) --
     # including the 2026-07-21 level-MATCHED rule: a dependency is met when it is
@@ -3793,7 +3345,7 @@ def authorized_set_enumeration() -> dict:
             return True  # unsure -> assume work exists -> forbid rest (Rule 0 wins any tie)
 
     levels = [
-        ("build", lambda: _maturity_map_draw_concurrent(exclude_stalled=True)),
+        ("build", _the_store_would_pick),
         ("site", lambda: _site_lane_draw_concurrent(exclude_stalled=True, exclude_ids=none_drawn)),
         ("discover_frame", lambda: _idle_discover_frame_draw_concurrent(exclude_stalled=True, exclude_ids=none_drawn)),
         # SEVENTH CLASS (director ruling 2026-07-23): an open campaign with unfinished items forbids
@@ -5835,7 +5387,6 @@ def _product_side_draw(exclude_ids, blocked_lanes=frozenset(), rng=None) -> tupl
 
     picker = _LanePreferringPicker(_wanted, rng=rng)
     for kind, draw in (
-        ("BUILD", lambda: _maturity_map_draw_concurrent(rng=picker, exclude_stalled=True)),
         ("DISCOVERY", lambda: _idle_discover_frame_draw_concurrent(
             rng=picker, exclude_stalled=True, exclude_ids=frozenset(exclude))),
     ):
@@ -5848,16 +5399,16 @@ def _product_side_draw(exclude_ids, blocked_lanes=frozenset(), rng=None) -> tupl
     return None, ""
 
 
-def _apply_product_interleave(build_atoms, site_atoms, discovery_atoms,
+def _apply_product_interleave(site_atoms, discovery_atoms,
                               blocked_lanes=frozenset(), rng=None) -> dict:
     """Arm the interleave for THIS grant, and return the record the digest line renders.
 
-    MUTATES `build_atoms` / `site_atoms` / `discovery_atoms` in place when it draws the
-    product side -- appending when the fork budget has room, otherwise displacing the
-    lowest-precedence harness atom (DISCOVERY, then SITE, then BUILD) so the grant's WIDTH
+    MUTATES `site_atoms` / `discovery_atoms` in place when it draws the product side --
+    appending when the fork budget has room, otherwise displacing the lowest-precedence
+    harness atom (DISCOVERY, then SITE) so the grant's WIDTH
     is unchanged. Never raises: the pairing rule must not be able to break the draw."""
     owed_in, state_error = _load_interleave_state()
-    granted = list(build_atoms) + list(site_atoms) + list(discovery_atoms)
+    granted = list(site_atoms) + list(discovery_atoms)
     harness = [a.get("id") for a in granted if _is_harness_atom(a)]
     product = [a.get("id") for a in granted if _is_product_atom(a)]
 
@@ -5902,13 +5453,13 @@ def _apply_product_interleave(build_atoms, site_atoms, discovery_atoms,
             record["arm_result"] = "no drawable product-lane atom in the map this cycle"
         else:
             room = _room
-            target = build_atoms if kind == "BUILD" else discovery_atoms
+            target = discovery_atoms
             if room > 0:
                 target.append(atom)
                 record["arm_result"] = f"ADDED to LANE {kind} (fork budget had room)"
             else:
                 displaced = None
-                for lane_list in (discovery_atoms, site_atoms, build_atoms):
+                for lane_list in (discovery_atoms, site_atoms):
                     for i in range(len(lane_list) - 1, -1, -1):
                         if _is_harness_atom(lane_list[i]):
                             displaced = lane_list.pop(i)
@@ -5924,7 +5475,7 @@ def _apply_product_interleave(build_atoms, site_atoms, discovery_atoms,
                 )
             # Recompute from the mutated lists -- the record must state what was ACTUALLY
             # granted, never what the arm intended to grant.
-            granted = list(build_atoms) + list(site_atoms) + list(discovery_atoms)
+            granted = list(site_atoms) + list(discovery_atoms)
             harness = [a.get("id") for a in granted if _is_harness_atom(a)]
             product = [a.get("id") for a in granted if _is_product_atom(a)]
             record["harness"], record["product"] = list(harness), list(product)
@@ -6007,7 +5558,7 @@ def _self_refill_draw_ladder() -> str | None:
 
     MULTI_ATOM_DRAW.md (P0, 2026-07-12): the draw can now grant MORE THAN
     ONE atom per cycle when additional candidates are provably file-scope-
-    disjoint from the primary pick (_maturity_map_draw_concurrent). The
+    disjoint from the primary pick (the BUILD draw, since deleted). The
     single-atom message format is preserved byte-for-byte when only one
     atom is drawn (the common case today, and the exact string this
     function's own existing tests assert on) -- the multi-atom message only
@@ -6041,8 +5592,8 @@ def _self_refill_draw_ladder() -> str | None:
     tier while BUILD had work and had NO SITE lane at all. A gated/empty
     BUILD lane is NEVER a reason for SITE/DISCOVERY to idle. All THREE lanes
     now draw EVERY cycle and combine into ONE grant message:
-      * Lane 1 BUILD -- `_maturity_map_draw_concurrent` (loop_stage=build,
-        below target, disjoint scopes; 1-3 concurrent).
+      * Lane 1 BUILD -- deleted after the 1 Dec cut-over: the atom steps are
+        items, picked by `work_items.next_item` through `_work_items_clause`.
       * Lane 2 SITE  -- `_site_lane_draw_concurrent` (site/**-scoped, below
         target, REGARDLESS of loop_stage -- an ungated parallel lane).
       * Lane 3 DISCOVERY -- `_idle_discover_frame_draw_concurrent` (idle
@@ -6130,43 +5681,33 @@ def _self_refill_draw_ladder() -> str | None:
             f"Product-priority atoms are exempt from the blocking-finding lane exclusion this cycle "
             f"(director, 2026-09-05: R1/R2 must be able to win against machinery work).")
 
-    build_atoms = _maturity_map_draw_concurrent(exclude_stalled=True)
-    build_atoms = _drop_lane_blocked(build_atoms, blocked_lanes)
-    drawn_ids: set[str] = {a["id"] for a in build_atoms if "id" in a}
-
-    site_atoms = _site_lane_draw_concurrent(exclude_stalled=True, exclude_ids=frozenset(drawn_ids))
+    # The dial-weighted BUILD lane was deleted after the map cut-over (1 Dec ruling, item c): the
+    # atom steps are items and next_item() picks them through `_work_items_clause`.
+    site_atoms = _site_lane_draw_concurrent(exclude_stalled=True, exclude_ids=frozenset())
     site_atoms = _drop_lane_blocked(site_atoms, blocked_lanes)
-    drawn_ids |= {a["id"] for a in site_atoms if "id" in a}
+    drawn_ids: set[str] = {a["id"] for a in site_atoms if "id" in a}
 
     discovery_atoms = _idle_discover_frame_draw_concurrent(exclude_stalled=True, exclude_ids=frozenset(drawn_ids))
     discovery_atoms = _drop_lane_blocked(discovery_atoms, blocked_lanes)
 
     # BOUNDED FAN-OUT (director P0, 2026-07-17): cap the COMBINED fork count at MAX_CONCURRENT_FORKS
-    # BEFORE assembly -- no 12-fork blooms. Priority BUILD > SITE > DISCOVERY (matches the cross-lane
-    # de-dup precedence at line ~1113). Scopes are already disjoint by the de-dup above; the ceiling
-    # only trims how MANY of those disjoint atoms one doorbell fans out to at once.
-    _raw = (len(build_atoms), len(site_atoms), len(discovery_atoms))
-    _budget = MAX_CONCURRENT_FORKS
-    build_atoms = build_atoms[:_budget]
-    _budget -= len(build_atoms)
-    site_atoms = site_atoms[:max(0, _budget)]
-    _budget -= len(site_atoms)
-    discovery_atoms = discovery_atoms[:max(0, _budget)]
+    # BEFORE assembly -- no 12-fork blooms. Priority SITE > DISCOVERY. Scopes are already disjoint
+    # by the de-dup above; the ceiling only trims how MANY atoms one doorbell fans out to at once.
+    _raw = (len(site_atoms), len(discovery_atoms))
+    site_atoms = site_atoms[:MAX_CONCURRENT_FORKS]
+    discovery_atoms = discovery_atoms[:max(0, MAX_CONCURRENT_FORKS - len(site_atoms))]
 
     # OPS13 -- THE PRODUCT INTERLEAVE (clause 4), applied AFTER the fork-budget cap so the arm
     # sees the grant that is actually going out, and BEFORE the per-lane counts are logged so
-    # those counts report the post-interleave truth. Mutates the three lane lists in place; the
-    # record it returns is what the digest line renders in `find_work`.
-    if build_atoms or site_atoms or discovery_atoms:
+    # those counts report the post-interleave truth. Mutates the lane lists in place; the record
+    # it returns is what the digest line renders in `find_work`.
+    if site_atoms or discovery_atoms:
         _LAST_INTERLEAVE_RECORD = _apply_product_interleave(
-            build_atoms, site_atoms, discovery_atoms, blocked_lanes=blocked_lanes)
+            site_atoms, discovery_atoms, blocked_lanes=blocked_lanes)
 
     # DoD: per-lane atoms-drawn-per-cycle logged EVERY cycle (not only on a
     # concurrent grant) so a starved lane is visible as a zero, not a silence.
-    log(
-        "THREE-LANE self-refill (atoms-drawn-per-cycle): "
-        f"BUILD={len(build_atoms)}, SITE={len(site_atoms)}, DISCOVERY={len(discovery_atoms)}"
-    )
+    log(f"TWO-LANE self-refill (atoms-drawn-per-cycle): SITE={len(site_atoms)}, DISCOVERY={len(discovery_atoms)}")
     # Live per-cycle status of the always-drawable HARD RULE (until SM1's daily self-note
     # renders it every morning). Makes 'is the anti-rest lane actually wired' visible EVERY
     # cycle -- the consumed-vs-absorbed check the 2026-07-22 stall was about.
@@ -6178,29 +5719,10 @@ def _self_refill_draw_ladder() -> str | None:
     if sum(_raw) > MAX_CONCURRENT_FORKS:
         log(
             f"BOUNDED FAN-OUT: capped {sum(_raw)} available atoms -> {MAX_CONCURRENT_FORKS} concurrent "
-            f"forks (BUILD>SITE>DISCOVERY); raw lanes were BUILD={_raw[0]} SITE={_raw[1]} DISCOVERY={_raw[2]}"
+            f"forks (SITE>DISCOVERY); raw lanes were SITE={_raw[0]} DISCOVERY={_raw[1]}"
         )
 
-    # Preserve the exact pre-existing single-atom BUILD message byte-for-byte
-    # -- but ONLY when a lone BUILD atom is genuinely all there is this cycle
-    # (existing callers/NTFY parsing depend on this exact string), and ONLY when no
-    # RUNG 1c blocker fired (OPS12 exit criterion 3: a blocker's draw must always name
-    # itself in the returned reason, so it can never be silently dropped from this
-    # byte-preserved short path).
-    if (blocker_reason is None and len(build_atoms) == 1
-            and not site_atoms and not discovery_atoms):
-        return f"self-refill from maturity map (dial-weighted): {_format_atom_draw(build_atoms[0])}"
-
     sections: list[str] = []
-    if build_atoms:
-        lines = "; ".join(_format_atom_draw(a) for a in build_atoms)
-        if len(build_atoms) == 1:
-            sections.append(f"LANE 1 BUILD (1 atom, dispatch one Agent fork): {lines}")
-        else:
-            sections.append(
-                f"LANE 1 BUILD ({len(build_atoms)} CONCURRENT disjoint atoms -- dispatch one "
-                f"Agent fork per atom, per MULTI_ATOM_DRAW.md): {lines}"
-            )
     if site_atoms:
         lines = "; ".join(_format_atom_draw(a) for a in site_atoms)
         sections.append(
@@ -6647,16 +6169,8 @@ def _is_drained_and_gated() -> bool:
         _blocker_reason, _blocked = _blocking_lane_draw()
         if _blocker_reason and _blocked:
             return False
-        if _maturity_map_draw_concurrent(exclude_stalled=True):
+        if _the_store_would_pick():
             return False
-        if _the_map_is_in_the_store():
-            # The map lanes are retired into the store at cut-over; an item next_item() would
-            # pick is the work they used to draw, so rest is not legitimate beside one.
-            from background import work_items
-            if work_items.next_item(work_items.all_items(atoms=work_items.map_atoms(),
-                                                         gaps=work_items.knowledge_gap_items()),
-                                    work_items.load_shares()).item is not None:
-                return False
         # BUILD empty (returned above if not) -> nothing was drawn, so exclude_ids is empty; an
         # emptiness check is RNG-independent (a lane is empty or not regardless of which atom it
         # would pick), so re-running the same draws the refill uses cannot flap.

@@ -62,9 +62,9 @@ PERIODS = 48
 # ══════════════════════════════════════════════════════════════════════════════
 
 #: An unfinished atom: a real level gap, drawable stage, no unmet dependency.
-#: `id`s are deliberately unmistakable so a LIVE fork's in-progress set (which
-#: `_maturity_map_draw_concurrent` reads from real state, fail-open) can never
-#: collide with the fixture and silently empty the candidate list.
+#: `id`s are deliberately unmistakable so a live store's holds (the pass ceilings
+#: read real state, fail-open) can never collide with the fixture and silently
+#: hold the only step.
 UNFINISHED_ATOM = {
     "id": "JOIN_TIER_UNFINISHED_ATOM",
     "title": "an atom with a real gap",
@@ -92,30 +92,28 @@ FINISHED_ATOM = {
 
 
 def draw_from_map(tmp_path, atoms: list[dict]) -> list[dict]:
-    """Run the REAL supervisor draw against an injected map and nothing else.
+    """Run the REAL draw against an injected map and nothing else: the map's atom steps, with the
+    old draw's rules as `held`, picked by `work_items.next_item` -- the draw since the 1 Dec
+    cut-over deleted the supervisor's dial-weighted one. Returns the picked step's atom, or [].
 
     Factored out so the opposite-direction control (an all-finished map must draw
     NOTHING) can exercise the same production draw without going through
-    `run_work_loop_chain`'s premise guard — that guard exists precisely to stop
+    `run_work_loop_chain`'s premise guard -- that guard exists precisely to stop
     the main comparison being run on a map with no unfinished work, so the
     control cannot be allowed to disable it.
 
-    `MATURITY_MAP_PATH` is restored in a `finally` even on failure: leaking a tmp
-    path into a module constant would silently starve every later draw in the
-    session.
+    `next_item` is resolved as a module attribute at call time so an R15 cut applied to
+    `work_items` is seen here. `tmp_path` is kept for the callers' signature; nothing is written.
     """
-    import yaml
+    from background import work_items
 
-    from background import supervisor
-
-    map_path = tmp_path / "maturity_map.yaml"
-    map_path.write_text(yaml.safe_dump(atoms), encoding="utf-8")
-    original = supervisor.MATURITY_MAP_PATH
-    try:
-        supervisor.MATURITY_MAP_PATH = map_path
-        return supervisor._maturity_map_draw_concurrent()
-    finally:
-        supervisor.MATURITY_MAP_PATH = original
+    steps, _ = work_items.items_from_maturity_map(atoms, work_items.atom_holds(atoms))
+    shares = {work_items.share_row(i): 1.0 for i in steps}
+    pick = work_items.next_item(steps, shares).item
+    by_id = {a["id"]: a for a in atoms}
+    if pick is None:
+        return []
+    return [by_id.get(pick.get("atom"), {"id": pick.get("atom") or pick.get("id")})]
 
 
 def run_work_loop_chain(
@@ -129,9 +127,8 @@ def run_work_loop_chain(
     publish gate and once with a wedged one, over the SAME unfinished work.
 
     Every path is injected (`tmp_path`), so the chain reads no production state
-    and writes none. The draw itself is the real
-    `supervisor._maturity_map_draw_concurrent`, resolved as a module attribute at
-    call time so an R15 cut applied to the supervisor module is seen here.
+    and writes none. The draw itself is the real `work_items.next_item` over the
+    map's atom steps (`draw_from_map`), resolved at call time so an R15 cut is seen.
     """
     import json
 

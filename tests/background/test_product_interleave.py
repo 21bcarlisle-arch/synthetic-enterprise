@@ -50,6 +50,8 @@ from background import supervisor
 
 # ── fixtures ────────────────────────────────────────────────────────────────────
 
+# `idle`: the map lanes a fixture still reaches are SITE and DISCOVER/FRAME (the BUILD lane was
+# deleted after the 1 Dec cut-over), and DISCOVER/FRAME draws idle atoms.
 _HARNESS_ONLY_MAP = """\
 - id: H1_harness_atom
   name: "A harness atom, the only candidate"
@@ -57,7 +59,7 @@ _HARNESS_ONLY_MAP = """\
   dial_inherited: 1
   level_current: 0
   level_target: 2
-  loop_stage: build
+  loop_stage: idle
   file_scope: []
 """
 
@@ -68,7 +70,7 @@ _HARNESS_AND_PRODUCT_MAP = """\
   dial_inherited: 9
   level_current: 0
   level_target: 2
-  loop_stage: build
+  loop_stage: idle
   file_scope: [background/harness_only.py]
 - id: B1_product_atom
   name: "A product-lane atom"
@@ -76,7 +78,7 @@ _HARNESS_AND_PRODUCT_MAP = """\
   dial_inherited: 1
   level_current: 0
   level_target: 2
-  loop_stage: build
+  loop_stage: idle
   file_scope: [company/product_only.py]
 """
 
@@ -98,7 +100,7 @@ def _atom(atom_id: str, lane: str) -> dict:
 @pytest.fixture(autouse=True)
 def _isolated_interleave_state(tmp_path, monkeypatch):
     """No test in this file may read or write the live owed ledger -- OR the live anti-livelock
-    stall tracker, which `_product_side_draw` exercises through the real BUILD draw
+    stall tracker, which `_product_side_draw` exercises through the real DISCOVER/FRAME draw
     (`exclude_stalled=True`). Without the second redirect these tests write synthetic atom ids
     into `docs/observability/.atom_stall_tracker.json` and then read each other's writes: the
     first test's two draws of the same product atom flag it stalled, and the NEXT test's arm
@@ -152,12 +154,11 @@ def test_r15_the_arm_does_not_move_with_staging_depth(tmp_path, monkeypatch):
         state.write_text(json.dumps({"owed": ["H0_earlier_harness_atom"]}), encoding="utf-8")
         monkeypatch.setattr(supervisor, "PRODUCT_INTERLEAVE_STATE_FILE", state)
         _quiet_map(monkeypatch, tmp_path, _HARNESS_AND_PRODUCT_MAP, staging)
-        build = [_atom("H1_harness_atom", "H_harness")]
+        discovery = [_atom("H1_harness_atom", "H_harness")]
         site: list = []
-        discovery: list = []
-        record = supervisor._apply_product_interleave(build, site, discovery)
+        record = supervisor._apply_product_interleave(site, discovery)
         records.append((record, supervisor.product_interleave_digest_line(record),
-                        [a["id"] for a in build + site + discovery]))
+                        [a["id"] for a in site + discovery]))
 
     (rec_empty, line_empty, grant_empty), (rec_full, line_full, grant_full) = records
     assert rec_empty["armed"] is rec_full["armed"] is True
@@ -178,7 +179,7 @@ def test_the_arm_takes_the_slot_rather_than_widening_the_grant(tmp_path, monkeyp
     _quiet_map(monkeypatch, tmp_path, _HARNESS_AND_PRODUCT_MAP, staging)
 
     build = [_atom("H1_harness_atom", "H_harness")]
-    record = supervisor._apply_product_interleave(build, [], [])
+    record = supervisor._apply_product_interleave([], build)
 
     assert len(build) == 1, "the arm widened the grant instead of taking the slot"
     assert build[0]["id"] == "B1_product_atom"
@@ -200,7 +201,7 @@ def test_an_undebted_harness_grant_is_not_displaced_it_accrues_the_debt(tmp_path
     _quiet_map(monkeypatch, tmp_path, _HARNESS_AND_PRODUCT_MAP, staging)
 
     build = [_atom("H1_harness_atom", "H_harness")]
-    rec1 = supervisor._apply_product_interleave(build, [], [])
+    rec1 = supervisor._apply_product_interleave([], build)
     assert [a["id"] for a in build] == ["H1_harness_atom"], "the harness side was starved"
     assert rec1["armed"] is False
     assert rec1["violation"] is True
@@ -208,7 +209,7 @@ def test_an_undebted_harness_grant_is_not_displaced_it_accrues_the_debt(tmp_path
 
     # ...and the very next grant is forced to the product side, which is the 1:1 ratio.
     build2 = [_atom("H1_harness_atom", "H_harness")]
-    rec2 = supervisor._apply_product_interleave(build2, [], [])
+    rec2 = supervisor._apply_product_interleave([], build2)
     assert [a["id"] for a in build2] == ["B1_product_atom"]
     assert rec2["owed"] == []
 
@@ -222,7 +223,7 @@ def test_the_arm_adds_rather_than_displaces_when_the_fork_budget_has_room(tmp_pa
     _quiet_map(monkeypatch, tmp_path, _HARNESS_AND_PRODUCT_MAP, staging)
 
     build = [_atom("H1_harness_atom", "H_harness")]
-    record = supervisor._apply_product_interleave(build, [], [])
+    record = supervisor._apply_product_interleave([], build)
 
     assert [a["id"] for a in build] == ["H1_harness_atom", "B1_product_atom"]
     assert record["harness"] == ["H1_harness_atom"]
@@ -242,7 +243,7 @@ def test_two_harness_atoms_and_no_product_atom_is_named_a_violation(tmp_path, mo
     _quiet_map(monkeypatch, tmp_path, _HARNESS_ONLY_MAP, staging)
 
     build = [_atom("H1_harness_atom", "H_harness"), _atom("H2_harness_atom", "H_harness")]
-    record = supervisor._apply_product_interleave(build, [], [])
+    record = supervisor._apply_product_interleave([], build)
     line = supervisor.product_interleave_digest_line(record)
 
     assert record["violation"] is True
@@ -261,7 +262,7 @@ def test_the_owed_harness_atom_forces_the_next_grants_product_side(tmp_path, mon
 
     _quiet_map(monkeypatch, tmp_path, _HARNESS_ONLY_MAP, staging)
     build1 = [_atom("H1_harness_atom", "H_harness")]
-    rec1 = supervisor._apply_product_interleave(build1, [], [])
+    rec1 = supervisor._apply_product_interleave([], build1)
     assert rec1["owed"] == ["H1_harness_atom"]
     assert [a["id"] for a in build1] == ["H1_harness_atom"]
     assert rec1["violation"] is True, "an unpaired harness grant must be named, not quiet"
@@ -269,7 +270,7 @@ def test_the_owed_harness_atom_forces_the_next_grants_product_side(tmp_path, mon
     # A product atom appears in the map; the debt is now payable.
     _quiet_map(monkeypatch, tmp_path, _HARNESS_AND_PRODUCT_MAP, staging)
     build2 = [_atom("H1_harness_atom", "H_harness")]
-    rec2 = supervisor._apply_product_interleave(build2, [], [])
+    rec2 = supervisor._apply_product_interleave([], build2)
 
     assert [a["id"] for a in build2] == ["B1_product_atom"], "the owed product side was not forced"
     assert rec2["owed"] == [], "the debt was not paid by the product draw"
@@ -283,7 +284,7 @@ def test_a_product_only_grant_is_not_a_violation_and_owes_nothing(tmp_path, monk
     _quiet_map(monkeypatch, tmp_path, _HARNESS_AND_PRODUCT_MAP, staging)
 
     build = [_atom("B1_product_atom", "B_commercial")]
-    record = supervisor._apply_product_interleave(build, [], [])
+    record = supervisor._apply_product_interleave([], build)
     line = supervisor.product_interleave_digest_line(record)
 
     assert record["violation"] is False
@@ -303,7 +304,7 @@ def test_the_digest_names_the_pair_actually_drawn(tmp_path, monkeypatch):
     _quiet_map(monkeypatch, tmp_path, _HARNESS_AND_PRODUCT_MAP, staging)
 
     build = [_atom("H1_harness_atom", "H_harness")]
-    record = supervisor._apply_product_interleave(build, [], [])
+    record = supervisor._apply_product_interleave([], build)
     line = supervisor.product_interleave_digest_line(record)
 
     granted = {a["id"] for a in build}
@@ -324,7 +325,7 @@ def test_a_clause_2_blocker_takes_the_product_side_slot_and_is_named(tmp_path, m
 
     build = [_atom("H1_harness_atom", "H_harness")]
     record = supervisor._apply_product_interleave(
-        build, [], [], blocked_lanes=frozenset({"B_commercial"}))
+        [], build, blocked_lanes=frozenset({"B_commercial"}))
     line = supervisor.product_interleave_digest_line(record)
 
     assert record["violation"] is False
@@ -343,7 +344,7 @@ def test_a_harness_lane_blocker_is_not_a_clause_2_product_substitution(tmp_path,
 
     build = [_atom("H1_harness_atom", "H_harness")]
     record = supervisor._apply_product_interleave(
-        build, [], [], blocked_lanes=frozenset({"H_harness"}))
+        [], build, blocked_lanes=frozenset({"H_harness"}))
     line = supervisor.product_interleave_digest_line(record)
 
     assert record["clause2_lanes"] == []
@@ -362,10 +363,10 @@ def test_the_digest_line_is_never_empty_on_any_path(tmp_path, monkeypatch):
 
     build = [_atom("H1_harness_atom", "H_harness")]
     paired = supervisor.product_interleave_digest_line(
-        supervisor._apply_product_interleave(build, [], []))
+        supervisor._apply_product_interleave([], build))
     _quiet_map(monkeypatch, tmp_path, _HARNESS_ONLY_MAP, staging)
     violated = supervisor.product_interleave_digest_line(
-        supervisor._apply_product_interleave([_atom("H1_harness_atom", "H_harness")], [], []))
+        supervisor._apply_product_interleave([], [_atom("H1_harness_atom", "H_harness")]))
     no_atoms = supervisor.product_interleave_digest_line(None)
 
     for line in (paired, violated, no_atoms):
@@ -393,7 +394,8 @@ def test_r15_the_digest_line_can_never_be_suppressed(tmp_path, monkeypatch):
     # 1. A real three-lane draw that grants an unpaired harness atom.
     staging = _staging_with_depth(tmp_path, 0, "staging")
     _quiet_map(monkeypatch, tmp_path, _HARNESS_ONLY_MAP, staging)
-    monkeypatch.setattr(supervisor, "_idle_discover_frame_draw_concurrent", lambda *a, **k: [])
+    monkeypatch.setattr(supervisor, "_idle_discover_frame_draw_concurrent",
+                        lambda *a, **k: [_atom("H1_harness_atom", "H_harness")])
     supervisor.find_work(resumed_from_pause=False)
     assert len(_lines()) == 1, "find_work drew a grant and logged no interleave line"
     assert "H1_harness_atom" in _lines()[0]
@@ -424,7 +426,8 @@ def test_the_stale_record_of_a_previous_grant_cannot_be_reported_as_this_cycles_
     monkeypatch.setattr(supervisor, "log", lambda *a, **k: None)
     staging = _staging_with_depth(tmp_path, 0, "staging")
     _quiet_map(monkeypatch, tmp_path, _HARNESS_AND_PRODUCT_MAP, staging)
-    monkeypatch.setattr(supervisor, "_idle_discover_frame_draw_concurrent", lambda *a, **k: [])
+    monkeypatch.setattr(supervisor, "_idle_discover_frame_draw_concurrent",
+                        lambda *a, **k: [_atom("H1_harness_atom", "H_harness")])
 
     supervisor._self_refill_draw()
     assert supervisor._LAST_INTERLEAVE_RECORD is not None
@@ -449,7 +452,7 @@ def test_an_unreadable_owed_ledger_is_named_in_the_line_not_silently_reset(tmp_p
     staging = _staging_with_depth(tmp_path, 0, "staging")
     _quiet_map(monkeypatch, tmp_path, _HARNESS_ONLY_MAP, staging)
 
-    record = supervisor._apply_product_interleave([_atom("H1_harness_atom", "H_harness")], [], [])
+    record = supervisor._apply_product_interleave([], [_atom("H1_harness_atom", "H_harness")])
     line = supervisor.product_interleave_digest_line(record)
 
     assert "UNREADABLE" in line
@@ -464,7 +467,7 @@ def test_the_owed_ledger_is_bounded(tmp_path, monkeypatch):
     _quiet_map(monkeypatch, tmp_path, _HARNESS_ONLY_MAP, staging)
 
     for i in range(8):
-        supervisor._apply_product_interleave([_atom(f"H{i}_harness_atom", "H_harness")], [], [])
+        supervisor._apply_product_interleave([], [_atom(f"H{i}_harness_atom", "H_harness")])
 
     owed = json.loads(supervisor.PRODUCT_INTERLEAVE_STATE_FILE.read_text())["owed"]
     assert len(owed) == supervisor._INTERLEAVE_OWED_CAP

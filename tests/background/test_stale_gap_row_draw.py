@@ -38,7 +38,6 @@ def _lanes_above_are_empty(monkeypatch):
     """Neutralise every rung ABOVE 4b so a draw/rest decision is attributable to THIS rung."""
     monkeypatch.setattr(supervisor, "_publish_gate_wedge_active", lambda *a, **k: None)
     monkeypatch.setattr(supervisor, "_operational_red_persistent_draw", lambda *a, **k: None)
-    monkeypatch.setattr(supervisor, "_maturity_map_draw_concurrent", lambda *a, **k: [])
     monkeypatch.setattr(supervisor, "_site_lane_draw_concurrent", lambda *a, **k: [])
     monkeypatch.setattr(supervisor, "_idle_discover_frame_draw_concurrent", lambda *a, **k: [])
     monkeypatch.setattr(supervisor, "_open_campaign_draw", lambda *a, **k: None)

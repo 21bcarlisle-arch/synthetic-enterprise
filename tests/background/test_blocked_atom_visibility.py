@@ -5,9 +5,7 @@ property, so most of what follows is proof that it can FAIL: each of its finding
 a mutation, and each refusal test is preceded by an assertion that the honest path is green
 (otherwise a permanently-red control would look like a working one).
 
-The tautology killer is `test_the_draw_verdict_follows_the_draw`: the draw itself is mutated and
-the module's verdict must move with it. A module that re-read `loop_stage` for itself would keep
-reporting EXCLUDED while the draw handed the atom out.
+The draw property's tests went with the map's BUILD draw, deleted after the 1 Dec cut-over.
 """
 from __future__ import annotations
 
@@ -20,7 +18,6 @@ import pytest
 import yaml
 
 from background import blocked_atom_visibility as bav
-from background import supervisor
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -86,95 +83,6 @@ def test_the_park_is_loop_stage_not_block_reason():
 
 
 # ---------------------------------------------------------------------------
-# Property 1 -- the draw, proven BOTH ways
-# ---------------------------------------------------------------------------
-
-def test_the_park_is_what_excludes_the_atom_from_the_draw():
-    atoms = _map(_atom("PARKED", loop_stage="idle"))
-    assert bav.park_exclusion_status(atoms) == {"PARKED": bav.EXCLUDED_BY_PARK}
-
-
-def test_the_vacuity_control_lifting_the_park_makes_the_same_atom_drawable():
-    """The other half of the same claim: without this, "not drawn" could mean the fixture was
-    never drawable in the first place."""
-    atoms = _map(_atom("PARKED", loop_stage="idle"))
-    control = [bav._unparked(atoms[0])] + atoms[1:]
-    assert "PARKED" in bav.draw_offers(control)
-
-
-def test_an_atom_excluded_for_another_reason_is_not_counted_as_proof_the_park_works():
-    """An atom at its own target is undrawable regardless of the park. Reporting it as
-    EXCLUDED_BY_PARK would inflate the proof count with atoms that prove nothing."""
-    atoms = _map(_atom("AT_TARGET", loop_stage="idle", level_current=2, level_target=2))
-    assert bav.park_exclusion_status(atoms) == {"AT_TARGET": bav.EXCLUDED_OTHERWISE}
-
-
-def test_a_probe_where_nothing_is_attributable_to_the_park_reports_itself_vacuous():
-    atoms = _map(_atom("AT_TARGET", loop_stage="idle", level_current=2, level_target=2))
-    report = bav.build_report(atoms, probe_clocks=False)
-    assert any("VACUOUS DRAW PROBE" in f for f in report.integrity_findings)
-
-
-def test_the_dependencies_travel_with_the_probed_atom():
-    """The draw's dependency gate returns False for a dependency it cannot find, so a lone atom
-    with `depends_on` would be excluded by the FIXTURE rather than by the park -- and would then be
-    silently misfiled as EXCLUDED_OTHERWISE."""
-    dep = _atom("DEP", level_current=2, level_target=2)
-    child = _atom("CHILD", loop_stage="idle", depends_on=["DEP"])
-    atoms = _map(child, dep)
-    assert bav.park_exclusion_status(atoms)["CHILD"] == bav.EXCLUDED_BY_PARK
-
-
-def test_the_draw_verdict_follows_the_draw(monkeypatch):
-    """TAUTOLOGY KILLER. Mutate the draw so it hands back everything it is given; the module's
-    verdict must flip to DRAWN. A module that decided drawability from `loop_stage` itself would
-    still report the atom excluded while the real draw was offering it."""
-    atoms = _map(_atom("PARKED", loop_stage="idle"))
-    assert bav.park_exclusion_status(atoms) == {"PARKED": bav.EXCLUDED_BY_PARK}
-
-    def _draw_everything(rng=None, exclude_stalled=False):
-        return yaml.safe_load(supervisor.MATURITY_MAP_PATH.read_text(encoding="utf-8"))
-
-    monkeypatch.setattr(supervisor, "_maturity_map_draw_concurrent", _draw_everything)
-    assert bav.park_exclusion_status(atoms) == {"PARKED": bav.DRAWN}
-
-
-def test_a_parked_but_drawable_atom_is_a_finding(monkeypatch):
-    atoms = _map(_atom("PARKED", loop_stage="idle"))
-    monkeypatch.setattr(
-        supervisor, "_maturity_map_draw_concurrent",
-        lambda rng=None, exclude_stalled=False: yaml.safe_load(
-            supervisor.MATURITY_MAP_PATH.read_text(encoding="utf-8")),
-    )
-    report = bav.build_report(atoms, probe_clocks=False)
-    assert any("PARKED-BUT-DRAWABLE" in f for f in report.integrity_findings)
-
-
-def test_the_probe_restores_the_supervisor_it_borrowed():
-    """The probe repoints a production module's map path and stubs two of its live-state readers.
-    Leaving any of that in place would corrupt the real draw for the rest of the process."""
-    before = (supervisor.MATURITY_MAP_PATH,
-              supervisor._build_in_progress_ids,
-              supervisor._prefer_unmerged_free)
-    bav.draw_offers(_map(_atom("PARKED", loop_stage="idle")))
-    assert (supervisor.MATURITY_MAP_PATH,
-            supervisor._build_in_progress_ids,
-            supervisor._prefer_unmerged_free) == before
-
-
-def test_the_probe_restores_the_supervisor_even_when_the_draw_raises(monkeypatch):
-    before = supervisor.MATURITY_MAP_PATH
-
-    def _boom(rng=None, exclude_stalled=False):
-        raise RuntimeError("draw exploded")
-
-    monkeypatch.setattr(supervisor, "_maturity_map_draw_concurrent", _boom)
-    with pytest.raises(RuntimeError):
-        bav.draw_offers(_map(_atom("PARKED", loop_stage="idle")))
-    assert supervisor.MATURITY_MAP_PATH == before
-
-
-# ---------------------------------------------------------------------------
 # Property 2 -- the staleness clocks
 # ---------------------------------------------------------------------------
 
@@ -196,7 +104,7 @@ def test_a_clock_reader_that_filtered_parked_atoms_would_be_caught(monkeypatch):
         bav, "clock_visible_ids",
         lambda atoms=None: {a["id"] for a in atoms if not bav.is_parked(a)},
     )
-    report = bav.build_report(atoms, probe_draw=False)
+    report = bav.build_report(atoms)
     assert any("PARKED-AND-UNCLOCKED" in f for f in report.integrity_findings)
 
 
@@ -223,8 +131,7 @@ def test_an_unavailable_clock_reader_is_a_failed_check_not_a_pass(monkeypatch):
 
 def test_a_skipped_probe_is_a_finding_not_a_silent_pass():
     atoms = _map(_atom("PARKED", loop_stage="idle"))
-    report = bav.build_report(atoms, probe_draw=False, probe_clocks=False)
-    assert any("DRAW PROBE NOT RUN" in f for f in report.integrity_findings)
+    report = bav.build_report(atoms, probe_clocks=False)
     assert any("CLOCK PROBE NOT RUN" in f for f in report.integrity_findings)
 
 
@@ -234,7 +141,7 @@ def test_a_skipped_probe_is_a_finding_not_a_silent_pass():
 
 def test_the_dial_counts_parked_atoms_and_a_park_filtering_reader_would_not():
     atoms = _map(_atom("PARKED", loop_stage="idle"), _atom("BUILDING"))
-    report = bav.build_report(atoms, probe_draw=False, probe_clocks=False)
+    report = bav.build_report(atoms, probe_clocks=False)
     assert report.lane_weights_all["H_harness"] == 2
     assert report.lane_weights_excluding_parked["H_harness"] == 1
 
@@ -307,7 +214,7 @@ def test_on_the_live_map_the_rulings_named_subjects_are_covered_and_their_unpark
     feed. Every such subject must still be COVERED, and the subset a park-filtering reader can
     actually see must match `UNPARKED_SUBJECT_COVERAGE` exactly -- see that constant for why the
     parked-only half is a dated census rather than a bare zero."""
-    report = bav.build_report(bav.load_atoms(), probe_draw=False, probe_clocks=False)
+    report = bav.build_report(bav.load_atoms(), probe_clocks=False)
     for subject, expected in UNPARKED_SUBJECT_COVERAGE.items():
         assert report.subject_coverage_all[subject], subject
         assert sorted(report.subject_coverage_excluding_parked[subject]) == sorted(expected), (
@@ -403,53 +310,6 @@ class TestDeterminism:
         return bav.build_report(_map(_atom("PARKED", loop_stage="idle"),
                                      _atom("BUILDABLE")),
                                 probe_clocks=False)
-
-    def test_the_draw_probe_ignores_the_pass_ceiling_store(self, monkeypatch):
-        """MUTATION. Saturate every atom -- the live store does exactly this, one pass at a time.
-        Before the repair this emptied the candidate set and the parked atom's verdict fell to
-        EXCLUDED_OTHERWISE, changing a published number with no atom edited."""
-        atoms = _map(_atom("PARKED", loop_stage="idle"))
-        baseline = bav.park_exclusion_status(atoms)
-        assert baseline == {"PARKED": bav.EXCLUDED_BY_PARK}, "fixture must be green before mutating"
-
-        monkeypatch.setattr(supervisor, "_exclude_saturated_from_core_draw",
-                            lambda candidates: [])
-        assert bav.park_exclusion_status(atoms) == baseline
-
-    def test_the_draw_probe_ignores_the_coupled_gap_ledger(self, monkeypatch):
-        """MUTATION on the one coupled-triad input that is not on the map."""
-        atoms = _map(_atom("PARKED", loop_stage="idle"))
-        baseline = bav.park_exclusion_status(atoms)
-        monkeypatch.setattr(supervisor, "_coupled_load_gap_ledger",
-                            lambda: {"anything": ["moved"]})
-        assert bav.park_exclusion_status(atoms) == baseline
-
-    def test_the_draw_probe_ignores_the_direction_record(self, monkeypatch):
-        """MUTATION. `focus_weights` carries an expiry, so a record ageing out re-weights the
-        draw with nothing else changed."""
-        atoms = _map(_atom("PARKED", loop_stage="idle"))
-        baseline = bav.park_exclusion_status(atoms)
-
-        class _Steered:
-            @staticmethod
-            def focus_weights(candidates, weights):
-                return [w * 1000 for w in weights]
-
-        monkeypatch.setattr(supervisor, "_direction", _Steered)
-        assert bav.park_exclusion_status(atoms) == baseline
-
-    def test_a_drawable_dependency_cannot_flip_the_verdict_by_winning_the_coin(self):
-        """The rng half. DEP is below target and shares CHILD's file_scope, so before the repair
-        the draw picked one of the two at random and CHILD was excluded for scope overlap on the
-        rolls DEP won -- EXCLUDED_BY_PARK or EXCLUDED_OTHERWISE by coin flip. Repeated because a
-        single call cannot distinguish a fixed answer from a lucky one."""
-        dep = _atom("DEP", level_current=0, level_target=2, file_scope=["shared/thing.py"])
-        child = _atom("CHILD", loop_stage="idle", depends_on=["DEP"],
-                      file_scope=["shared/thing.py"])
-        atoms = _map(child, dep)
-        verdicts = {bav.park_exclusion_status(atoms)["CHILD"] for _ in range(12)}
-        assert verdicts == {bav.EXCLUDED_BY_PARK}, (
-            "the probed atom's verdict must not depend on the draw's rng: saw %s" % verdicts)
 
     def test_the_rendering_is_byte_identical_across_repeated_derivations(self):
         """The property the derived-artefact register actually needs. Renders the LIVE map twice

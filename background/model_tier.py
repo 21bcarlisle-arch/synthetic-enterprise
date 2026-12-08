@@ -136,12 +136,10 @@ RESERVED: tuple[tuple[str, str, str], ...] = (
     ("OPERATIONAL-LAYER PERSISTENT-RED self-refill", "diagnosis",
      "a daemon-lifecycle red that survived paging is the overnight-stall class"),
     # ── LEVEL MOVES (director-reserved) ──────────────────────────────────────
-    # Every BUILD-lane draw carries `level N->M` and ends in a self-certified promotion, so the
-    # BUILD lane IS the level-move lane. Both message shapes are matched: the byte-for-byte
-    # single-atom string that other callers parse, and the three-lane assembly.
-    ("self-refill from maturity map (dial-weighted)", "level_move",
-     "a BUILD atom draw ends in a level move recorded to gate_authorizations.jsonl"),
-    ("LANE 1 BUILD", "level_move", "the BUILD lane of a three-lane draw"),
+    # Since the 1 Dec cut-over the map's steps are drawn by `work_items.next_item()`, and every
+    # picked step names its map row as evidence. The dial draw's two markers went with it.
+    ("docs/design/maturity_map.yaml#", "level_move",
+     "a picked atom step is a level move, recorded to gate_authorizations.jsonl when it lands"),
     ("RULE 0 self-refill", "level_move",
      "the HARDEN floor red-teams invariants and mutation-re-tests controls — findings-quality "
      "work, excluded from the pilot deliberately (see module docstring)"),

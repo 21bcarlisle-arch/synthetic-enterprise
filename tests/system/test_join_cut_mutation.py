@@ -52,12 +52,12 @@ def test_every_chain_passes_uncut(tmp_path):
 # ── CHAIN 1 — the work loop ──────────────────────────────────────────────────
 
 def test_work_loop_fires_when_the_draw_stops_returning_work(tmp_path, monkeypatch):
-    """CUT: `supervisor._maturity_map_draw_concurrent` returns nothing while
+    """CUT: the draw (`work_items.next_item`) picks nothing while
     unfinished work is present — the exact Rule-0 defect (an empty feasible set
     with real work in the map) that read as a legitimate rest."""
-    from background import supervisor
+    from background import work_items
 
-    monkeypatch.setattr(supervisor, "_maturity_map_draw_concurrent", lambda *a, **k: [])
+    monkeypatch.setattr(work_items, "next_item", lambda *a, **k: work_items.Pick(None, "cut"))
     chain = chains.run_work_loop_chain(tmp_path)
     with pytest.raises(AssertionError, match="JOIN CUT \\(work → draw\\)"):
         chains.assert_work_loop_join(chain)
@@ -66,11 +66,11 @@ def test_work_loop_fires_when_the_draw_stops_returning_work(tmp_path, monkeypatc
 def test_work_loop_fires_when_the_draw_re_offers_finished_work(tmp_path, monkeypatch):
     """CUT: the draw offers an atom already at target. 'Something was drawn' is
     not the property — the property is that what was drawn is real work."""
-    from background import supervisor
+    from background import work_items
 
     monkeypatch.setattr(
-        supervisor, "_maturity_map_draw_concurrent",
-        lambda *a, **k: [dict(chains.FINISHED_ATOM)],
+        work_items, "next_item",
+        lambda *a, **k: work_items.Pick({"atom": chains.FINISHED_ATOM["id"]}, "cut"),
     )
     chain = chains.run_work_loop_chain(tmp_path)
     with pytest.raises(AssertionError, match="JOIN CUT \\(work → draw\\)"):

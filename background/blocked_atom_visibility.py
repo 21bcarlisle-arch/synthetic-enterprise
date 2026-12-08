@@ -25,9 +25,8 @@ and `block_reason` is reported as the gate-named subset of it.
 
 THE THREE PROPERTIES, EACH FROM AN INDEPENDENT SOURCE
 ------------------------------------------------------
-  DRAW      Invisible. Measured by running `supervisor._maturity_map_draw_concurrent` -- the REAL
-            production draw, not a re-reading of its conditions -- against a synthetic map holding
-            one parked atom and its declared dependencies.
+  DRAW      No longer measured. The probe ran the map's BUILD draw, deleted after the 1 Dec
+            cut-over; see the Property 1 note below.
   CLOCKS    Visible. Measured by calling AO11's own `map_assertion_provenance.build_rows` and
             asking whether every parked id has a row. Not re-derived here; if AO11 ever grows a
             drawability filter this goes red.
@@ -38,21 +37,15 @@ THE THREE PROPERTIES, EACH FROM AN INDEPENDENT SOURCE
 
 R15 -- THE THREE KILLER PATTERNS, ANSWERED
 -------------------------------------------
-TAUTOLOGY   The draw verdict comes from the draw, and the clock verdict from the clock tool. This
-            module re-implements neither predicate. And the draw probe is proven BOTH WAYS per
-            atom: the same synthetic map with only the park lifted must hand the atom back. An
-            atom excluded for some other reason (an unmet dependency, the coupled-triad L3 gate)
-            is reported EXCLUDED_OTHERWISE, never counted as proof that parking works.
+TAUTOLOGY   The clock verdict comes from the clock tool; this module does not re-implement it.
 FAIL-OPEN   "No parked atoms" and "the park filter is broken" are the same empty list and opposite
-            facts, so an empty parked set RAISES, as does a map under `ATOM_FLOOR`, as does a run
-            in which not one atom reached EXCLUDED_BY_PARK (a probe that proved nothing must never
-            read like a probe that passed).
-FAIL-SILENT Supervisor or AO11 being unimportable/unrunnable RAISES. An unavailable check is a
+            facts, so an empty parked set RAISES, as does a map under `ATOM_FLOOR`.
+FAIL-SILENT AO11 being unimportable/unrunnable RAISES. An unavailable check is a
             FAILED check; nothing here degrades to "assume visible".
 
 R12 -- WE GATE ON MEASURABILITY, NEVER ON THE NUMBER
 -----------------------------------------------------
-`--check` returns 2 for a parked atom that IS drawable, a parked atom the clocks cannot see, a
+`--check` returns 2 for a parked atom the clocks cannot see, a
 vacuous population, an unavailable probe, or a rendered document that disagrees with the
 derivation. It returns 0 for a harness share of 37% and 0 for a harness share of 90%. The dial is
 a diagnostic. If the number could fail the build, the cheapest available move would be minting
@@ -81,29 +74,18 @@ unreachable -- R15's fourth shape, on a control whose subject was a design docum
 The rule this establishes, and the thing to check before adding any input here: **a derived
 design document may report only STATE the committed sources determine.** A number this file
 prints must not be able to change because the loop took a pass, a ledger gained a line, or a
-draw rolled a die. `_draw_reading` neutralises every non-map draw input and `_probe_set` parks
-the dependencies so the probed atom is the sole candidate; both carry the reasoning inline.
+draw rolled a die. (The draw inputs that broke it went with the draw probe, 2 Dec.)
 `tests/background/test_blocked_atom_visibility.py::TestDeterminism` holds it, and holds the other
 half too -- a rendering that stopped moving when the MAP moves would be a frozen document, which
 is the same defect wearing the opposite sign.
 
-NOT SAFE TO RUN INSIDE A LIVE SUPERVISOR PROCESS
--------------------------------------------------
-The draw probe repoints `supervisor.MATURITY_MAP_PATH` and stubs six of that module's live-state
-readers for the duration of each measurement (restored in a `finally`, with two tests holding it).
-Using the real draw is the whole point -- a re-implementation would be the tautology -- but it
-means a concurrent draw in the SAME process would briefly see the synthetic map. This is a CLI and
-a test, and that is why it stops at L2: wiring it into the digest or a pre-commit hook is L3 work
-that must run it out-of-process (a subprocess, as `--check`'s own test already does).
 """
 from __future__ import annotations
 
 import argparse
 import json
 import sys
-import tempfile
 from collections import Counter
-from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -143,11 +125,6 @@ SUBJECTS: dict[str, tuple[str, ...]] = {
     "forecast_feed": ("forecast_feed",),
     "tournament": ("tournament",),
 }
-
-DRAWN = "DRAWN"                              # parked, yet the BUILD draw offers it -- a DEFECT
-EXCLUDED_BY_PARK = "EXCLUDED_BY_PARK"        # not offered; lifting the park alone makes it offered
-EXCLUDED_OTHERWISE = "EXCLUDED_OTHERWISE"    # not offered, and not offered with the park lifted
-
 
 class ProbeUnavailable(RuntimeError):
     """A probe could not measure. Always a failed check, never a pass."""
@@ -215,146 +192,12 @@ def subject_coverage(atoms: list[dict]) -> dict[str, list[str]]:
 
 
 # ---------------------------------------------------------------------------
-# Property 1 -- the DRAW, measured with the real draw
+# Property 1 -- the DRAW: no longer measured here
 # ---------------------------------------------------------------------------
-
-class _FixedDirection:
-    """`supervisor._direction` with the live direction record removed. `focus_weights` is a
-    WEIGHT and can never change who is a candidate, so this shim only removes a needless read."""
-
-    @staticmethod
-    def focus_weights(candidates, weights):
-        return weights
-
-
-@contextmanager
-def _draw_reading(atoms: list[dict]):
-    """Point the real supervisor draw at a synthetic map for the duration of the block.
-
-    EVERY DRAW INPUT THAT IS NOT THE MAP IS NEUTRALISED HERE, and that is the whole of the
-    2026-08-28 repair. See `park_exclusion_status` for the defect; the rule it establishes is
-    that this module's rendering must be a PURE FUNCTION OF THE COMMITTED MAP. A draw input read
-    from a live store makes the rendering a moving target, and a derived-artefact freshness check
-    over a moving target has an unreachable PASS branch (R15's fourth shape).
-
-    Each of the six reads below confounds the measurement in BOTH directions and none of them
-    has anything to do with the park:
-
-      `_build_in_progress_ids`             drops atoms a live fork happens to own.
-      `_prefer_unmerged_free`              deprioritises atoms colliding with an unmerged branch.
-      `_exclude_saturated_from_core_draw`  drops atoms over the pass ceiling. Its inputs are the
-                                           simplifications store (one note appended per pass the
-                                           loop makes) and `gate_authorizations.jsonl` (appended
-                                           per level move) -- so it changes between two runs
-                                           minutes apart with the map untouched. THIS is what
-                                           moved the committed split from 40/38 to 41/37 on an
-                                           unchanged map, and it is self-referential: the commit
-                                           that lands a re-rendered document can itself change
-                                           the next rendering.
-      `_direction.focus_weights`           multiplies dials from a record carrying an expiry.
-      `_coupled_load_gap_ledger`           the coupled-triad L3 gate's third input. The other two
-                                           (the atom's own level_target, whether a twin is
-                                           registered) are on the map; the ledger is not. Fixed
-                                           to empty, which is the gate's own FAIL-CLOSED reading
-                                           -- an unmeasured gap blocks -- so the rendered verdict
-                                           is the conservative one and is stable.
-      `correctness_stretch_refusals`       the director's correctness stretch, read from
-                                           `priority_order.yaml`, not the map. Fixed to none
-                                           held: it refuses by canon step, never by the park.
-
-    A parked atom that a fork happened to own, or that crossed the pass ceiling this morning,
-    would otherwise read as "correctly excluded" for a reason that is not the park.
-    """
-    try:
-        import yaml
-
-        from background import supervisor
-    except ImportError as exc:
-        raise ProbeUnavailable("supervisor unavailable: the draw cannot be measured") from exc
-    original_path = supervisor.MATURITY_MAP_PATH
-    original_bip = supervisor._build_in_progress_ids
-    original_unmerged = supervisor._prefer_unmerged_free
-    original_saturated = supervisor._exclude_saturated_from_core_draw
-    original_direction = supervisor._direction
-    original_gap_ledger = supervisor._coupled_load_gap_ledger
-    original_stretch = supervisor.correctness_stretch_refusals
-    with tempfile.TemporaryDirectory() as tmp:
-        probe_map = Path(tmp) / "probe_map.yaml"
-        probe_map.write_text(yaml.safe_dump(atoms, sort_keys=False), encoding="utf-8")
-        supervisor.MATURITY_MAP_PATH = probe_map
-        supervisor._build_in_progress_ids = lambda: set()
-        supervisor._prefer_unmerged_free = lambda candidates, lane="BUILD": candidates
-        supervisor._exclude_saturated_from_core_draw = lambda candidates: candidates
-        supervisor._direction = _FixedDirection
-        supervisor._coupled_load_gap_ledger = lambda: {}
-        supervisor.correctness_stretch_refusals = lambda path=None: {}
-        try:
-            yield supervisor
-        finally:
-            supervisor.MATURITY_MAP_PATH = original_path
-            supervisor._build_in_progress_ids = original_bip
-            supervisor._prefer_unmerged_free = original_unmerged
-            supervisor._exclude_saturated_from_core_draw = original_saturated
-            supervisor._direction = original_direction
-            supervisor._coupled_load_gap_ledger = original_gap_ledger
-            supervisor.correctness_stretch_refusals = original_stretch
-
-
-def draw_offers(atoms: list[dict]) -> set[str]:
-    """The ids the REAL BUILD draw would offer from this atom set."""
-    with _draw_reading(atoms) as supervisor:
-        drawn = supervisor._maturity_map_draw_concurrent()
-    if not isinstance(drawn, list):
-        raise ProbeUnavailable("the draw returned %r, not a list" % type(drawn))
-    return {a.get("id") for a in drawn if isinstance(a, dict)}
-
-
-def _probe_set(atom: dict, by_id: dict[str, dict]) -> list[dict]:
-    """The atom plus its declared dependencies -- the draw's dependency gate returns False for a
-    dependency it cannot find, so a lone atom with `depends_on` would be excluded by the fixture
-    rather than by the park.
-
-    THE DEPENDENCIES TRAVEL PARKED (2026-08-28, the second half of the determinism repair). They
-    are here to SATISFY the dependency gate, which reads only their levels, and parking them
-    keeps that intact. What it removes is their candidacy: `_is_valid_candidate` drops
-    `loop_stage: idle`, so the probed atom is the draw's ONLY candidate and
-    `random.choices(candidates, ...)` has one thing to choose. Left drawable, a dependency could
-    win the primary pick and then exclude the probed atom for file-scope overlap -- a COIN FLIP
-    reported as EXCLUDED_OTHERWISE, i.e. a rendered number that changes with nothing but the
-    draw's own rng. Passing a seeded rng would have frozen the coin rather than removed it, and
-    would have made the reported verdict an artefact of the seed.
-    """
-    probe = [atom]
-    for dep_id in atom.get("depends_on") or []:
-        dep = by_id.get(dep_id)
-        if dep is not None:
-            probe.append(dict(dep, loop_stage="idle"))
-    return probe
-
-
-def _unparked(atom: dict) -> dict:
-    """The same atom with ONLY the park lifted -- the control that isolates the park as the cause."""
-    control = dict(atom)
-    control["loop_stage"] = "build"
-    control.pop("block_reason", None)
-    return control
-
-
-def park_exclusion_status(atoms: list[dict]) -> dict[str, str]:
-    """parked atom id -> DRAWN | EXCLUDED_BY_PARK | EXCLUDED_OTHERWISE, proven both ways."""
-    by_id = {a["id"]: a for a in atoms}
-    status: dict[str, str] = {}
-    for atom in parked_atoms(atoms):
-        probe = _probe_set(atom, by_id)
-        if atom["id"] in draw_offers(probe):
-            status[atom["id"]] = DRAWN
-            continue
-        control = [_unparked(atom)] + probe[1:]
-        status[atom["id"]] = (
-            EXCLUDED_BY_PARK if atom["id"] in draw_offers(control) else EXCLUDED_OTHERWISE
-        )
-    return status
-
+# The probe ran the map's BUILD draw (`supervisor._maturity_map_draw_concurrent`) against a
+# synthetic map. That draw was deleted after the 1 Dec cut-over. The atom steps are items, and the
+# store reads `loop_stage: idle` as "DISCOVER/FRAME only" rather than as "never offered":
+# docs/staging/SEAT_FINDING_THE_OLD_DRAWS_RULES_THAT_DID_NOT_TRAVEL_TO_THE_ITEM_STORE_AT_THE_MAP_CUT_OVER_2026-12-02.md
 
 # ---------------------------------------------------------------------------
 # Property 2 -- the CLOCKS, measured with AO11's own reader
@@ -385,7 +228,6 @@ class VisibilityReport:
     total_atoms: int
     parked_ids: list[str]
     gate_named_ids: list[str]
-    draw_status: dict[str, str]
     clock_invisible_ids: list[str]
     lane_weights_all: dict[str, int]
     lane_weights_excluding_parked: dict[str, int]
@@ -398,37 +240,18 @@ class VisibilityReport:
         return round(100.0 * self.lane_weights_all.get(HARNESS_LANE, 0) / self.total_atoms, 1)
 
 
-def build_report(atoms: list[dict] | None = None, *, probe_draw: bool = True,
-                 probe_clocks: bool = True) -> VisibilityReport:
-    """The full three-property report.
+def build_report(atoms: list[dict] | None = None, *, probe_clocks: bool = True) -> VisibilityReport:
+    """The report: the clocks and the dial.
 
-    `probe_draw` / `probe_clocks` exist because both probes are slow (the draw runs twice per
-    parked atom, AO11 walks git history) and the dial alone is worth printing quickly. They are
-    NOT a fail-open: a skipped probe is recorded as an integrity finding, so a `--check` run
-    cannot pass by declining to look.
+    `probe_clocks` exists because AO11 walks git history and the dial alone is worth printing
+    quickly. It is NOT a fail-open: a skipped probe is recorded as an integrity finding, so a
+    `--check` run cannot pass by declining to look.
     """
     atoms = atoms if atoms is not None else load_atoms()
     parked = parked_atoms(atoms)
     parked_ids = [a["id"] for a in parked]
     unparked = [a for a in atoms if not is_parked(a)]
     findings: list[str] = []
-
-    if probe_draw:
-        status = park_exclusion_status(atoms)
-        drawn = sorted(i for i, s in status.items() if s == DRAWN)
-        if drawn:
-            findings.append(
-                "PARKED-BUT-DRAWABLE (%d): %s -- the park does not hide these from the BUILD draw"
-                % (len(drawn), ", ".join(drawn))
-            )
-        if not any(s == EXCLUDED_BY_PARK for s in status.values()):
-            findings.append(
-                "VACUOUS DRAW PROBE: not one parked atom became drawable when its park was lifted, "
-                "so the exclusion is not attributable to the park at all"
-            )
-    else:
-        status = {}
-        findings.append("DRAW PROBE NOT RUN -- an unrun probe is a failed check, never a pass")
 
     if probe_clocks:
         visible = clock_visible_ids(atoms)
@@ -446,7 +269,6 @@ def build_report(atoms: list[dict] | None = None, *, probe_draw: bool = True,
         total_atoms=len(atoms),
         parked_ids=parked_ids,
         gate_named_ids=[a["id"] for a in parked if a.get("block_reason")],
-        draw_status=status,
         clock_invisible_ids=clock_invisible,
         lane_weights_all=lane_weights(atoms),
         lane_weights_excluding_parked=lane_weights(unparked),
@@ -463,13 +285,10 @@ def _render_properties(report: VisibilityReport) -> list[str]:
         "| Property | Source | Result |",
         "|---|---|---|",
     ]
-    by_status = Counter(report.draw_status.values())
     lines.append(
-        "| Invisible to the BUILD draw | `supervisor._maturity_map_draw_concurrent` (the real draw) "
-        "| %d/%d parked atoms not offered — %d proven excluded BY THE PARK (lifting the park alone "
-        "makes them drawable), %d excluded for another reason |"
-        % (by_status[EXCLUDED_BY_PARK] + by_status[EXCLUDED_OTHERWISE], len(report.parked_ids),
-           by_status[EXCLUDED_BY_PARK], by_status[EXCLUDED_OTHERWISE])
+        "| Invisible to the BUILD draw | not measured: the map's BUILD draw was deleted after the "
+        "1 Dec cut-over; the item store offers an idle atom's step as DISCOVER/FRAME only "
+        "| see `SEAT_FINDING_THE_OLD_DRAWS_RULES_THAT_DID_NOT_TRAVEL_TO_THE_ITEM_STORE_AT_THE_MAP_CUT_OVER_2026-12-02` |"
     )
     lines.append(
         "| Visible to the staleness clocks | `tools/map_assertion_provenance.build_rows` (AO11) "
@@ -563,15 +382,12 @@ def main(argv: list[str] | None = None) -> int:
                         help="rc 2 on any integrity finding or doc drift; never on a number")
     parser.add_argument("--write", action="store_true",
                         help="regenerate docs/design/BLOCKED_ATOM_VISIBILITY.md")
-    parser.add_argument("--no-draw-probe", action="store_true",
-                        help="skip the draw probe (recorded as a finding, never a pass)")
     parser.add_argument("--no-clock-probe", action="store_true",
                         help="skip the clock probe (recorded as a finding, never a pass)")
     args = parser.parse_args(argv)
 
     try:
-        report = build_report(probe_draw=not args.no_draw_probe,
-                             probe_clocks=not args.no_clock_probe)
+        report = build_report(probe_clocks=not args.no_clock_probe)
     except ProbeUnavailable as exc:
         print("PROBE UNAVAILABLE: %s" % exc, file=sys.stderr)
         return 2

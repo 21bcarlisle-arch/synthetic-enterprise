@@ -1,5 +1,6 @@
 """H_draw_excludes_external_blocked_atoms: an atom `blocked_on` an external/director act is never
-drawn (BUILD or idle-DISCOVER), and clearing the field re-admits it.
+drawn (an atom step in the store, or idle-DISCOVER), and clearing the field re-admits it. The map's
+BUILD draw was deleted after the 1 Dec cut-over; its rule travels as the step's `held`.
 
 R15 mutation coverage: the exclusion must FIRE (a blocked atom, even at max dial, is not drawn) and
 must be REVERSIBLE (clearing blocked_on re-admits). Without the exclusion the draws would keep
@@ -35,10 +36,34 @@ _BLOCKED_IDLE = (
 )
 
 
-def test_build_draw_excludes_a_blocked_atom_even_at_max_dial():
-    supervisor.MATURITY_MAP_PATH.write_text(_BLOCKED_BUILD)
-    assert supervisor._maturity_map_draw() is None           # single BUILD draw: nothing
-    assert supervisor._maturity_map_draw_concurrent() == []  # concurrent BUILD: nothing
+def _steps(text: str) -> dict[str, dict]:
+    """The store's atom steps for a fixture map, with the old draw's rules as `held`."""
+    import yaml
+
+    from background import work_items
+    atoms = [{**a, "lane": "H_harness"} for a in yaml.safe_load(text)]  # a lane with a share side
+    steps, _ = work_items.items_from_maturity_map(atoms, work_items.atom_holds(atoms))
+    return {i["atom"]: i for i in steps}
+
+
+def test_a_step_blocked_on_an_external_act_is_held_and_its_open_twin_is_not():
+    """Defect it names: the store kept a `blocked_on` only when it named another atom, so an atom
+    held on a director act became pickable work at cut-over. Both legs: the hold fires on the
+    external block, and does not fire on the open twin."""
+    steps = _steps(_BLOCKED_BUILD + (
+        "- id: OPEN_BUILD\n  lane: H\n  dial_inherited: 1\n"
+        "  level_current: 0\n  level_target: 3\n  loop_stage: build\n"
+    ))
+    assert steps["BLOCKED_ATOM"]["held"] and "director_deploy" in steps["BLOCKED_ATOM"]["held"]
+    assert not steps["OPEN_BUILD"]["held"]
+
+
+def test_a_blocked_on_naming_an_atom_is_a_wait_not_a_hold():
+    steps = _steps(
+        "- id: A\n  lane: H\n  level_current: 0\n  level_target: 3\n  loop_stage: build\n"
+        "  blocked_on: [B]\n"
+        "- id: B\n  lane: H\n  level_current: 0\n  level_target: 3\n  loop_stage: build\n")
+    assert not steps["A"]["held"] and steps["A"]["blocked_by"] == ["atom-b"]
 
 
 def test_idle_draw_excludes_a_blocked_atom():
@@ -50,25 +75,12 @@ def test_idle_draw_excludes_a_blocked_atom():
 def test_only_blocked_candidates_returns_empty_not_a_fallback_redraw():
     # THE treadmill case: the only below-target candidates are blocked -> empty, NOT re-handed.
     supervisor.MATURITY_MAP_PATH.write_text(_BLOCKED_BUILD + _BLOCKED_IDLE)
-    assert supervisor._maturity_map_draw_concurrent() == []
     assert supervisor._idle_discover_frame_draw_concurrent(exclude_stalled=True) == []
-
-
-def test_blocked_atom_excluded_but_open_atom_still_drawn():
-    two = _BLOCKED_BUILD + (
-        "- id: OPEN_BUILD\n  lane: H\n  dial_inherited: 1\n"
-        "  level_current: 0\n  level_target: 3\n  loop_stage: build\n"
-    )
-    supervisor.MATURITY_MAP_PATH.write_text(two)
-    ids = [a["id"] for a in supervisor._maturity_map_draw_concurrent()]
-    assert "BLOCKED_ATOM" not in ids       # blocked excluded even at dial 100...
-    assert "OPEN_BUILD" in ids               # ...while the open one still draws (selective)
+    assert all(s["held"] for s in _steps(_BLOCKED_BUILD + _BLOCKED_IDLE).values())
 
 
 def test_clearing_blocked_on_readmits_the_atom():
-    supervisor.MATURITY_MAP_PATH.write_text(_BLOCKED_BUILD.replace("  blocked_on: director_deploy\n", ""))
-    result = supervisor._maturity_map_draw()
-    assert result is not None and "BLOCKED_ATOM" in result   # re-admitted once unblocked
+    assert not _steps(_BLOCKED_BUILD.replace("  blocked_on: director_deploy\n", ""))["BLOCKED_ATOM"]["held"]
 
 
 def test_helper_predicate():

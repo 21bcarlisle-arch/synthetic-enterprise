@@ -25,12 +25,13 @@ What this increment is and is not:
   into an `atom_step` item, behind its own flag (`maturity_map:` in the cut-over file). The atom's
   `dial_inherited` is deliberately NOT carried: the director retired the dials on 21 Nov, so a
   map atom reaches the pick only through its share row, like any other item. In shadow this is
-  the side-by-side of the dial-weighted self-refill against the share table; at cut-over the
-  supervisor's `_maturity_map_draw` is deleted in the same commit (D9 step 3).
+  the side-by-side of the dial-weighted self-refill against the share table; after cut-over the
+  supervisor's `_maturity_map_draw` and `_maturity_map_draw_concurrent` were deleted (D9 step 3).
   The old draw's RULES travel with the atoms as `held` (not its dials, which are retired):
-  coupled-triad binding rule 1 and the pass ceilings. A held step is visible in the store and
-  never picked. Atom steps are derived from the map on every read and written only when their
-  state first changes: the map's level, not a copy of it, says whether the gap is still open.
+  coupled-triad binding rule 1, a park, an external `blocked_on`, and the pass ceilings. A held
+  step is visible in the store and never picked. Atom steps are derived from the map on every
+  read and written only when their state first changes: the map's level, not a copy of it, says
+  whether the gap is still open.
 
 * **The third source: the knowledge gaps.** `items_from_knowledge_gaps()` reads the one place the
   gaps are listed as work, `docs/institutional/reading_log_against_the_gaps.md`: each `### G<n>.`
@@ -246,6 +247,14 @@ def atom_item_id(atom_id: str) -> str:
     return "atom-" + re.sub(r"[^a-z0-9]+", "-", str(atom_id).lower()).strip("-")
 
 
+def _named(field: Any) -> list:
+    """A map row's `depends_on`/`blocked_on` as a list: the map writes both a list and one bare
+    string, and a bare string added to a list raised and took the whole map's steps down."""
+    if not field:
+        return []
+    return [field] if isinstance(field, str) else list(field)
+
+
 def atom_holds(atoms: list[dict]) -> dict[str, str]:
     """The old map draw's hard exclusions, carried into the store as each atom's `held` reason.
 
@@ -267,6 +276,17 @@ def atom_holds(atoms: list[dict]) -> dict[str, str]:
     for a in atoms:
         if a["id"] not in holds and supervisor._is_parked(a):
             holds[a["id"]] = f"map row parked: {str(a['block_reason']).strip()[:200]}"
+    # A `blocked_on` naming another atom travels as `blocked_by` (items_from_maturity_map). One
+    # naming anything else is an external act, and the old draw excluded the atom until it was
+    # cleared; the store dropped it, so it travels here, through the old draw's own predicate (an
+    # abolished permission convention does not block; a reserved real-world consequence does).
+    known = {x.get("id") for x in atoms}
+    for a in atoms:
+        if a["id"] in holds:
+            continue
+        external = [d for d in _named(a.get("blocked_on")) if d not in known]
+        if external and supervisor._is_externally_blocked({**a, "blocked_on": "; ".join(map(str, external))}):
+            holds[a["id"]] = f"blocked on an external act: {'; '.join(map(str, external))[:200]}"
     try:
         from tools.discovery_pass_ceiling import core_draw_exclusions, saturated_ids
         over = core_draw_exclusions()
@@ -285,6 +305,29 @@ def atom_holds(atoms: list[dict]) -> dict[str, str]:
     return holds
 
 
+def _dependency_waits(atom: dict, dep: dict | None) -> bool:
+    """Whether `atom`'s step waits on `dep`'s, by the old draw's own dependency rule, which the
+    store dropped at cut-over (21 of 94 live steps waited that the draw would have offered, 2 Dec):
+    a dependency at its own target, or already at the level this atom is stepping to
+    (`level_current + 1`, DIRECTOR_DIRECTIVE_KEEP_BUILDING 2026-07-21), is met; and a parked
+    (`loop_stage: idle`) dependency never blocks its dependent (ADVISOR_ANSWER_CANNOT_DRAW, 12 Jul).
+    A dependency missing from the map does not wait: the map contract refuses one."""
+    if dep is None or dep is atom or dep.get("loop_stage") == "idle":
+        return False
+    level, target = dep.get("level_current"), dep.get("level_target")
+    if not (isinstance(level, int) and isinstance(target, int)) or level >= target:
+        return False
+    mine = atom.get("level_current")
+    return not (isinstance(mine, int) and level >= mine + 1)
+
+
+#: Epoch gating, Rule 1 (docs/staging/done/EPOCH_GATING_AND_ATOM_AUTHORSHIP.md): an atom at
+#: `loop_stage: idle` is parked for BUILD and open for DISCOVER/FRAME. The old draw offered such an
+#: atom only on its DISCOVER/FRAME lane with this instruction; the step carries it in its title and
+#: the doorbell renders a step's title, so the rule reaches the worker that takes the step.
+IDLE_STEP_GATE = " -- DISCOVER/FRAME only: BUILD is epoch-gated, do NOT write BUILD code"
+
+
 def items_from_maturity_map(atoms: list[dict],
                             holds: dict[str, str] | None = None) -> tuple[list[dict], list[str]]:
     """One `atom_step` item per live atom whose level is below its target, and the atoms refused.
@@ -292,12 +335,14 @@ def items_from_maturity_map(atoms: list[dict],
     The rule is the old draw's own candidacy (a real gap; `level_current: null` is unassessed and
     never drawn) with the dial removed. `kind` is `harness` on the building side and `feature`
     elsewhere, so the atom lands in the share row the 16 Nov review sized for it. `severity` is
-    RECORDED because a planned level step reports nothing wrong. A dependency or `blocked_on` that
-    names another live gapped atom becomes `blocked_by`, so the step waits until that one is done.
+    RECORDED because a planned level step reports nothing wrong. A dependency the old draw's rule
+    says is unmet (`_dependency_waits`), or a `blocked_on` naming another live gapped atom, becomes
+    `blocked_by`, so the step waits until that one is done.
     """
     gapped = {a.get("id") for a in atoms
               if a.get("level_current") is not None and a.get("level_target") is not None
               and a["level_current"] < a["level_target"]}
+    by_id = {a.get("id"): a for a in atoms}
     items: list[dict] = []
     refused: list[str] = []
     for a in atoms:
@@ -308,12 +353,13 @@ def items_from_maturity_map(atoms: list[dict],
         if side is None:
             refused.append(f"{aid}: lane {a.get('lane')!r} has no side")
             continue
-        waits = [d for d in (a.get("depends_on") or []) + (a.get("blocked_on") or [])
-                 if d in gapped and d != aid]
+        waits = [d for d in _named(a.get("depends_on")) if _dependency_waits(a, by_id.get(d))]
+        waits += [d for d in _named(a.get("blocked_on")) if d in gapped and d != aid]
         items.append({
             "id": atom_item_id(aid),
             "title": f"{aid}: level {a['level_current']} -> {a['level_target']} "
-                     f"({a.get('loop_stage') or '?'})",
+                     f"({a.get('loop_stage') or '?'})"
+                     + (IDLE_STEP_GATE if a.get("loop_stage") == "idle" else ""),
             "lane": side,
             "kind": "harness" if side == "building" else "feature",
             "affects": None,
@@ -576,6 +622,27 @@ def finding_documents_in_store(items: list[dict]) -> set[str]:
             for e in i.get("evidence") or []}
 
 
+def _level_hold_suffix(step: dict) -> str:
+    """The `[LEVEL HELD BEFORE]` warning the deleted draw put on a drawn atom (3 Sep: a fork handed
+    EP13 under its mint-time brief rebuilt an adapter ten passes deep). The note lives in the
+    simplifications store, so a picked step's title alone never shows it. Fails open to "": a
+    pick without its warning beats no pick."""
+    aid = step.get("atom")
+    if not aid:
+        return ""
+    try:
+        from tools import simplifications_store
+        hold = str(simplifications_store.notes_for_atom(str(aid)).get("level_hold_note") or "")
+    except Exception:  # noqa: BLE001
+        return ""
+    if not hold:
+        return ""
+    return (f" [LEVEL HELD BEFORE -- {len(hold):,} B of recorded reason why this step did not "
+            f"follow last time. READ IT BEFORE BUILDING: simplifications_store.notes_for_atom"
+            f"({str(aid)!r})['level_hold_note']. The atom's brief is the MINT-TIME one and may "
+            f"name as missing work that is already built.]")
+
+
 def doorbell_clause(items: list[dict], shares: dict[str, float],
                     now: datetime | None = None) -> str:
     """The draw's line once findings are `on`: how many are open, by severity, and the one
@@ -596,14 +663,16 @@ def doorbell_clause(items: list[dict], shares: dict[str, float],
     if map_on:
         held = sum(bool(i.get("held")) for i in live_steps)
         head += (f"; map atom steps -- {len(live_steps)} open, {held} held by the old draw's "
-                 "rules (coupled triad, pass ceiling)")
+                 "rules (coupled triad, a park, an external block, pass ceiling)")
     if gaps_on:
         live_gaps = [i for i in gaps if i["state"] in ("open", "chosen")]
         head += (f"; knowledge gaps -- {len(live_gaps)} open, "
                  f"{sum(bool(i.get('held')) for i in live_gaps)} held until their build")
     if pick.item is None:
         return f"{head}; next_item(): {pick.reason}"
-    return (f"{head}; next_item() picks {pick.item['id']} -- {pick.item['evidence'][0]} "
+    step = (f" [{pick.item['title']}]{_level_hold_suffix(pick.item)}"
+            if pick.item.get("source") == "atom_step" else "")
+    return (f"{head}; next_item() picks {pick.item['id']} -- {pick.item['evidence'][0]}{step} "
             f"({pick.reason}). Moving the document does not close it: "
             f"`python3 -m background.work_items --done {pick.item['id']} <commit>`, or "
             f"--obsolete <id> <reason>, or --park <id> <YYYY-MM-DD> <reason>")

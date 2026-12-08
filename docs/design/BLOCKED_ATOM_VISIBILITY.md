@@ -8,7 +8,7 @@
 
 | Property | Source | Result |
 |---|---|---|
-| Invisible to the BUILD draw | `supervisor._maturity_map_draw_concurrent` (the real draw) | 95/95 parked atoms not offered — 54 proven excluded BY THE PARK (lifting the park alone makes them drawable), 41 excluded for another reason |
+| Invisible to the BUILD draw | not measured: the map's BUILD draw was deleted after the 1 Dec cut-over; the item store offers an idle atom's step as DISCOVER/FRAME only | see `SEAT_FINDING_THE_OLD_DRAWS_RULES_THAT_DID_NOT_TRAVEL_TO_THE_ITEM_STORE_AT_THE_MAP_CUT_OVER_2026-12-02` |
 | Visible to the staleness clocks | `tools/map_assertion_provenance.build_rows` (AO11) | 95/95 parked atoms carry a row |
 | Visible to the composition dial | this module, over all 375 atoms | 95 parked (25 with a gate stated in `block_reason`) |
 

@@ -509,20 +509,36 @@ def test_the_draw_clause_picks_atom_steps_only_when_the_map_is_on(tmp_path, monk
         assert ("map atom steps -- 1 open" in line) is (mode == "on")
 
 
+def test_a_picked_step_carries_its_atoms_level_hold_note(monkeypatch):
+    """Defect named: the store's pick drops the deleted draw's `[LEVEL HELD BEFORE]` warning, so a
+    fork builds from the mint-time brief work ten passes already built (EP13, 3 Sep). Both arms:
+    the warning appears for a held atom and not for one with no note."""
+    from tools import simplifications_store
+    step = wi.items_from_maturity_map([_atom("W2_a", "W2_customer_generator")])[0][0]
+    monkeypatch.setattr(wi, "cutover_mode", lambda path=None, source="staging_findings": "on")
+    lines = {}
+    for note in ("x" * 1234, ""):
+        monkeypatch.setattr(simplifications_store, "notes_for_atom",
+                            lambda aid, store_dir=None, n=note: {"level_hold_note": n})
+        lines[bool(note)] = wi.doorbell_clause([step], {"world_feature": 1.0}, now=NOW)
+    assert "next_item() picks atom-w2-a" in lines[True] and "next_item() picks atom-w2-a" in lines[False]
+    assert "[LEVEL HELD BEFORE -- 1,234 B" in lines[True]
+    assert "LEVEL HELD BEFORE" not in lines[False]
+
+
 def test_the_ladders_map_lanes_draw_nothing_once_the_store_governs_and_draw_while_it_does_not(
         monkeypatch):
     """Defect named: both systems drawing map atoms after cut-over (the self-refill was to be
     retired in the same commit), or the guard firing always and the lanes never drawing again
     when the flag is set back. Partition control on the real map: with the store not governing,
-    at least one of the three lanes draws."""
+    at least one of the lanes draws. (The BUILD lane itself was deleted after the cut-over.)"""
     from background import supervisor as sup
     monkeypatch.setattr(sup, "log", lambda *a, **k: None)
-    lanes = (sup._maturity_map_draw_concurrent, sup._site_lane_draw_concurrent,
-             sup._idle_discover_frame_draw_concurrent)
+    lanes = (sup._site_lane_draw_concurrent, sup._idle_discover_frame_draw_concurrent)
     monkeypatch.setattr(sup, "_the_map_is_in_the_store", lambda: False)
     assert any(lane() for lane in lanes)
     monkeypatch.setattr(sup, "_the_map_is_in_the_store", lambda: True)
-    assert [lane() for lane in lanes] == [[], [], []]
+    assert [lane() for lane in lanes] == [[], []]
 
 
 # ---------------------------------------------------------------------------------------------

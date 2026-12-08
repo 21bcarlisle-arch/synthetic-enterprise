@@ -268,13 +268,12 @@ def product_draw() -> str | None:
 
     ANYTHING THAT BLOCKS A LANDING GOES THROUGH WHOLE: the supervisor's priority-zero rungs (a wedged
     publish gate, a dead producer, a persistent operational red) return the ordinary draw. Then the
-    director's own staged words. Then ONE maturity-map atom from a product lane, drawn by the
-    supervisor's own weighted pick over a view of the map in which every harness atom is blocked --
-    a block, not a removal, so a product atom's dependency on a harness atom is judged exactly as
-    before. The reactive reasons (findings, the HEAD-red register) are not offered at all.
+    director's own staged words. Then ONE product-lane atom step, picked by `next_item()` over a
+    view of the store in which every other item is held -- a hold, not a removal, so a step's
+    `blocked_by` on a harness step is judged exactly as before. (The map's dial-weighted draw this
+    used to call was deleted after the 1 Dec cut-over.) The reactive reasons (findings, the
+    HEAD-red register) are not offered at all.
     """
-    import types
-
     from background import supervisor as s
     if s._priority_zero_active():
         return s._self_refill_draw()
@@ -282,24 +281,17 @@ def product_draw() -> str | None:
                 if Path(str(d)).name.startswith(("DIRECTOR_", "from_rich"))]
     if director:
         return "TICK MODE product-only -- the director's staged words: " + s._differentiated_staging(director)
-    real = s.map_store
-
-    def load_atoms(*a, **k):
-        out = []
-        for atom in real.load_atoms(*a, **k):
-            if isinstance(atom, dict) and not s._is_product_atom(atom):
-                atom = {**atom, "blocked_on": _PRODUCT_ONLY_BLOCK}
-            out.append(atom)
-        return out
-
-    view = types.SimpleNamespace(**{k: getattr(real, k) for k in dir(real) if not k.startswith("__")})
-    view.load_atoms = load_atoms
-    s.map_store = view
-    try:
-        pick = s._maturity_map_draw()
-    finally:
-        s.map_store = real
-    return f"TICK MODE product-only -- one product-lane atom from the maturity map: {pick}" if pick else None
+    from background import work_items
+    atoms = work_items.map_atoms()
+    if atoms is None:
+        return None
+    product = {a["id"] for a in atoms if isinstance(a, dict) and s._is_product_atom(a)}
+    items = [i if (i.get("source") == "atom_step" and i.get("atom") in product) or i.get("held")
+             else {**i, "held": _PRODUCT_ONLY_BLOCK}
+             for i in work_items.all_items(atoms=atoms, gaps=work_items.knowledge_gap_items())]
+    pick = work_items.next_item(items, work_items.load_shares()).item
+    return (f"TICK MODE product-only -- one product-lane atom step from the item store: "
+            f"{pick['id']} -- {pick['title']}") if pick else None
 
 
 _ATOM_PREFIX = re.compile(r"\b([A-Z][A-Z0-9]{0,4}_\d+[a-z]?)(?:_|\b)")

@@ -205,9 +205,12 @@ def test_quiet_build_gate_open_atom_re_enters_build_draw(_isolate_map_and_root):
     _write_map(root, [reopened])
     # Not in the idle FRAME pool any more...
     assert supervisor._idle_discover_frame_draw(rng=random.Random(0)) is None
-    # ...but the BUILD draw now selects it (the actual re-entry path).
-    build = supervisor._maturity_map_draw_concurrent(rng=random.Random(0))
-    assert {a["id"] for a in build} == {"REOPENED"}
+    # ...but it is an open, unheld atom step in the item store (the re-entry path since the map's
+    # BUILD draw was deleted after the 1 Dec cut-over).
+    from background import work_items
+    steps, _ = work_items.items_from_maturity_map(
+        [dict(reopened, lane="H_harness")], work_items.atom_holds([dict(reopened, lane="H_harness")]))
+    assert [(i["atom"], i["state"], i["held"]) for i in steps] == [("REOPENED", "open", None)]
 
 
 def test_quiet_explicit_false_marker_re_offers_saturated_atom(_isolate_map_and_root):

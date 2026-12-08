@@ -14,26 +14,27 @@ ATOMS = {
 }
 
 
-def test_both_kinds_of_violation_are_reachable_and_a_held_order_reads_clean():
-    """The partition first, so a grader that never fires cannot pass: an inverted draw and an
-    undrawable step are each named, and an order that holds has no violation at all.
+def test_an_undrawable_step_is_named_and_a_drawable_order_reads_clean():
+    """Both sides first, so a grader that never fires cannot pass: a step with no drawable atom is
+    named with why, and an order whose every step can be drawn has no violation at all.
 
-    MUTATION (must fire): compare shares with `<` instead of `>`, or skip the drawable check."""
-    steps = d.step_of(ORDER)
-    held = d.live_shares([{"id": "a2"}, {"id": "a3"}], [3.0, 1.0], steps)
-    inverted = d.live_shares([{"id": "a2"}, {"id": "a3"}], [1.0, 3.0], steps)
-
-    assert d.violations(held, ORDER, ATOMS, {"a2", "a3", "a5"}) == []
-    assert d.violations(inverted, ORDER, ATOMS, {"a2", "a3", "a5"}) == [
-        "step 3 holds 75% of the draw, more than step 2's 25%"]
-    [undrawable] = d.violations(held, ORDER, ATOMS, {"a2", "a3"})
+    MUTATION (must fire): skip the drawable check."""
+    assert d.violations(ORDER, ATOMS, {"a2", "a3", "a5"}) == []
+    [undrawable] = d.violations(ORDER, ATOMS, {"a2", "a3"})
     assert undrawable.startswith("step 5 has no drawable atom")
-    assert "a5 is idle (sequencing)" in undrawable and "a5b is at target" in undrawable
+    assert "a5 is held or not open" in undrawable and "a5b is at target" in undrawable
 
 
-def test_work_outside_every_step_is_counted_as_step_zero_not_dropped():
-    shares = d.live_shares([{"id": "a2"}, {"id": "harness"}], [1.0, 1.0], d.step_of(ORDER))
-    assert shares == {2: 0.5, 0: 0.5}
+def test_the_live_leg_reads_the_store_not_the_deleted_dial_draw(monkeypatch):
+    """The defect: after the 1 Dec cut-over the dial draw returned nothing for the real map, so
+    every step read undrawable. MUTATION (must fire): drop the eligibility rule (a held step counts)."""
+    from background import work_items as wi
+    atoms = [dict(a, lane="H_harness") for a in ATOMS.values()]
+    steps, _ = wi.items_from_maturity_map(atoms, {"a3": "held for the test"})
+    monkeypatch.setattr(wi, "map_atoms", lambda *a, **k: atoms)
+    monkeypatch.setattr(wi, "knowledge_gap_items", lambda *a, **k: [])
+    monkeypatch.setattr(wi, "all_items", lambda *a, **k: steps)
+    assert d.live_drawable() == {"a2", "a5"}
 
 
 def test_the_weekly_step_carries_the_order_check(monkeypatch):
@@ -45,30 +46,6 @@ def test_the_weekly_step_carries_the_order_check(monkeypatch):
     monkeypatch.setattr(d, "render", lambda: "ORDER-CHECKED-HERE")
     body = weekly_rhythm._step_body(weekly_rhythm.MONDAY_STEP, date(2026, 10, 12), [])
     assert "## Does the work follow the priority order" in body and "ORDER-CHECKED-HERE" in body
-
-
-def test_the_supervisors_own_log_lines_never_reach_this_tools_output(monkeypatch, capsys):
-    """`--json` is read by machines; one stray gate line ahead of it made the first live run
-    unparseable. MUTATION (must fire): drop the stdout redirect around the supervisor call."""
-    import sys
-    import types
-
-    def _draw(rng=None, exclude_stalled=False):
-        print("- [gate] COUPLED_TRIAD gate: excluding X from BUILD draw")
-        rng.choices([{"id": "a2"}], weights=[1.0], k=1)
-        return []
-
-    import background
-
-    fake = types.SimpleNamespace(_maturity_map_draw_concurrent=_draw)
-    # BOTH HOMES OF THE NAME: `from background import supervisor` reads the package attribute
-    # when an earlier test already imported it, and sys.modules only otherwise. Patching one
-    # made this test order-dependent (green alone, red in the gate's run).
-    monkeypatch.setitem(sys.modules, "background.supervisor", fake)
-    monkeypatch.setattr(background, "supervisor", fake, raising=False)
-    cands, pool, weights = d.live_draw()
-    assert [c["id"] for c in cands] == [c["id"] for c in pool] == ["a2"] and weights == [1.0]
-    assert capsys.readouterr().out == ""
 
 
 def test_a_whole_tree_in_a_file_scope_cannot_claim_a_commit_for_a_step():

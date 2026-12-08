@@ -168,17 +168,27 @@ def test_fold_only_admits_an_item_naming_a_registered_long_job():
     assert not tm.item_is_fold({"what": "build a thing"}, recs)[0]
 
 
-def test_product_draw_blocks_harness_atoms_in_a_view_and_restores_the_map(monkeypatch):
+def test_product_draw_holds_every_non_product_item_and_picks_a_product_step(monkeypatch):
+    """The defect: with the map in the store, the dial draw product-only called returned nothing
+    for the real map, so the mode offered no map work at all. Both sides of the partition: the
+    harness step is held (never picked), the product step can be picked, and a product step
+    blocked by the harness step still waits for it, because the hold is not a removal."""
     from background import supervisor as s
-    real = types.SimpleNamespace(load_atoms=lambda *a, **k: [dict(x) for x in ATOMS])
-    monkeypatch.setattr(s, "map_store", real)
+    from background import work_items as wi
+    atoms = [{**a, "level_current": 0, "level_target": 1, "loop_stage": "build"} for a in ATOMS]
+    monkeypatch.setattr(wi, "map_atoms", lambda *a, **k: atoms)
+    monkeypatch.setattr(wi, "knowledge_gap_items", lambda *a, **k: [])
+    steps, _ = wi.items_from_maturity_map(atoms)
+    shares = {wi.share_row(i): 0.5 for i in steps}
+    monkeypatch.setattr(wi, "load_shares", lambda *a, **k: shares)
+    monkeypatch.setattr(wi, "all_items", lambda *a, **k: [dict(i) for i in steps])
     monkeypatch.setattr(s, "_priority_zero_active", lambda: False)
     monkeypatch.setattr(s, "_real_staged_instructions", lambda: ["SEAT_FINDING_X.md"])
-    monkeypatch.setattr(s, "_maturity_map_draw", lambda rng=None: ",".join(
-        a["id"] for a in s.map_store.load_atoms() if not s._is_externally_blocked(a)))
     out = tm.product_draw()
-    assert "W2_19_who_lives_where" in out and "H_draw" not in out and "SEAT_FINDING" not in out
-    assert s.map_store is real
+    assert out and "W2_19_who_lives_where" in out and "H_draw" not in out and "SEAT_FINDING" not in out
+    # the hold is not a removal: a product step waiting on the harness step still waits
+    steps[0]["blocked_by"] = [wi.atom_item_id("H_draw_excludes_things")]
+    assert tm.product_draw() is None
     # a landing blocker goes through whole
     monkeypatch.setattr(s, "_priority_zero_active", lambda: True)
     monkeypatch.setattr(s, "_self_refill_draw", lambda: "PUBLISH GATE WEDGED")

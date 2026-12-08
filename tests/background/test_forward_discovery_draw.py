@@ -70,7 +70,6 @@ def _gate_core_and_idle_lanes(monkeypatch):
     lanes into the authority-gated/drained state: every one returns empty. This
     is exactly the state the seat was in for 95 minutes awaiting the R13 number."""
     monkeypatch.setattr(sup, "log", lambda *a, **k: None)
-    monkeypatch.setattr(sup, "_maturity_map_draw_concurrent", lambda *a, **k: [])
     monkeypatch.setattr(sup, "_site_lane_draw_concurrent", lambda *a, **k: [])
     monkeypatch.setattr(sup, "_idle_discover_frame_draw_concurrent", lambda *a, **k: [])
     monkeypatch.setattr(sup, "_actionable_backlog_item", lambda *a, **k: None)

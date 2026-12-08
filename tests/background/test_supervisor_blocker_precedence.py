@@ -35,6 +35,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+import yaml
 
 from background import finding_severity as fs
 from background import supervisor
@@ -55,6 +56,8 @@ LATENT_DOC = """# [WORKER-FINDING] A cosmetic defect
 Body text.
 """
 
+# `idle`: the map lanes a fixture still reaches are SITE and DISCOVER/FRAME (the BUILD lane was
+# deleted after the 1 Dec cut-over), and DISCOVER/FRAME draws idle atoms.
 _TWO_LANE_MAP_YAML = """\
 - id: H1_test_atom
   name: "Test atom in the blocked lane"
@@ -62,7 +65,7 @@ _TWO_LANE_MAP_YAML = """\
   dial_inherited: 1
   level_current: 0
   level_target: 2
-  loop_stage: build
+  loop_stage: idle
   file_scope: []
 - id: B1_test_atom
   name: "Test atom in an unaffected lane"
@@ -70,7 +73,7 @@ _TWO_LANE_MAP_YAML = """\
   dial_inherited: 1
   level_current: 0
   level_target: 2
-  loop_stage: build
+  loop_stage: idle
   file_scope: []
 """
 
@@ -81,7 +84,7 @@ _ONE_LANE_MAP_YAML = """\
   dial_inherited: 1
   level_current: 0
   level_target: 2
-  loop_stage: build
+  loop_stage: idle
 """
 
 
@@ -165,7 +168,7 @@ def test_an_unblocked_lane_atom_still_draws_the_same_cycle(tmp_path, monkeypatch
     still draws B1 (a different lane) -- 'the drain proceeds around it'. A mutation that turns
     the per-lane filter into a global one (blocking ALL lanes, not just H_harness) drops B1 from
     this message too and kills this test."""
-    _neutralise_rungs_above_and_below(monkeypatch)
+    _neutralise_rungs_above_and_below(monkeypatch, discovery=yaml.safe_load(_TWO_LANE_MAP_YAML))
     staging = _staging_with(tmp_path, ("WORKER_FINDING_THE_THING.md", BLOCKING_DOC))
     monkeypatch.setattr(supervisor, "STAGING_DIR", staging)
     monkeypatch.setattr(supervisor, "MATURITY_MAP_PATH", tmp_path / "maturity_map.yaml")
@@ -177,10 +180,10 @@ def test_an_unblocked_lane_atom_still_draws_the_same_cycle(tmp_path, monkeypatch
     assert "B1_test_atom" in msg
 
 
-def test_no_blocker_message_is_byte_identical_to_the_pre_ops12_format(tmp_path, monkeypatch):
-    """Backward-compat: when nothing is blocking, the lone-BUILD-atom short message is untouched
-    -- existing NTFY/log parsing depends on this exact string."""
-    _neutralise_rungs_above_and_below(monkeypatch)
+def test_no_blocker_message_names_no_blocker(tmp_path, monkeypatch):
+    """When nothing is blocking, the ordinary draw goes out without a blocker clause. (The
+    byte-preserved lone-BUILD-atom message it once pinned went with the BUILD lane, 1 Dec cut-over.)"""
+    _neutralise_rungs_above_and_below(monkeypatch, discovery=yaml.safe_load(_ONE_LANE_MAP_YAML))
     monkeypatch.setattr(supervisor, "STAGING_DIR", tmp_path / "staging_empty")
     monkeypatch.setattr(supervisor, "MATURITY_MAP_PATH", tmp_path / "maturity_map.yaml")
     supervisor.MATURITY_MAP_PATH.write_text(_ONE_LANE_MAP_YAML)
@@ -188,7 +191,7 @@ def test_no_blocker_message_is_byte_identical_to_the_pre_ops12_format(tmp_path, 
     msg = supervisor._self_refill_draw()
 
     assert msg is not None
-    assert msg.startswith("self-refill from maturity map (dial-weighted): H1_test_atom")
+    assert msg.startswith("self-refill from maturity map") and "H1_test_atom" in msg
     assert "BLOCKING FINDING" not in msg
 
 
@@ -221,7 +224,7 @@ def test_fail_open_does_not_suppress_the_ordinary_draw(tmp_path, monkeypatch):
     coin flip about which of two atoms survives the fork-budget truncation -- the only question
     this test asks is "does H1 (in the lane a real blocker WOULD have named) still draw when the
     index can't be read", and a real filter-on-empty-blocked_lanes bug would make it disappear."""
-    _neutralise_rungs_above_and_below(monkeypatch)
+    _neutralise_rungs_above_and_below(monkeypatch, discovery=yaml.safe_load(_ONE_LANE_MAP_YAML))
     monkeypatch.setattr(supervisor, "STAGING_DIR", tmp_path / "staging_absent")
     monkeypatch.setattr(supervisor, "MATURITY_MAP_PATH", tmp_path / "maturity_map.yaml")
     supervisor.MATURITY_MAP_PATH.write_text(_ONE_LANE_MAP_YAML)

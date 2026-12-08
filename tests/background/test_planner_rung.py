@@ -73,7 +73,6 @@ def _gate_rungs_1_to_6(monkeypatch, tmp_path):
     """Every rung 1-6 empty/gated -- the exact drained state that must reach the planner."""
     monkeypatch.setattr(sup, "log", lambda *a, **k: None)
     _empty_staging(tmp_path, monkeypatch)
-    monkeypatch.setattr(sup, "_maturity_map_draw_concurrent", lambda *a, **k: [])
     monkeypatch.setattr(sup, "_site_lane_draw_concurrent", lambda *a, **k: [])
     monkeypatch.setattr(sup, "_idle_discover_frame_draw_concurrent", lambda *a, **k: [])
     monkeypatch.setattr(sup, "_actionable_backlog_item", lambda *a, **k: None)

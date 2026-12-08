@@ -419,8 +419,8 @@ def test_the_delivery_item_stands_alone_when_the_ladder_is_empty(quiet_superviso
 
 
 def test_the_ladder_itself_is_UNTOUCHED_by_this_change():
-    """The ladder keeps its own name, its own body and its own byte-preserved single-BUILD-atom
-    message. The wrapper is the only thing that knows about delivery, so a reader auditing the
+    """The ladder keeps its own name, its own body and its own map-lane message (the byte-preserved
+    single-BUILD-atom message went with the BUILD lane after the 1 Dec cut-over). The wrapper is the only thing that knows about delivery, so a reader auditing the
     ladder reads what was there before.
 
     MUTATION (must fire): reach back into the ladder and special-case delivery inside it, which is
@@ -436,8 +436,8 @@ def test_the_ladder_itself_is_UNTOUCHED_by_this_change():
         "the ladder knows about the delivery lane; the whole point of the wrapper is that it "
         "does not"
     )
-    assert 'return f"self-refill from maturity map (dial-weighted): ' in ladder, (
-        "the byte-preserved single-BUILD-atom message is gone from the ladder"
+    assert "self-refill from maturity map" in ladder, (
+        "the ladder's own map-lane message is gone from the ladder"
     )
 
 

@@ -13,8 +13,8 @@ a diagnostic/tie-breaker, never a target; exit tests remain the only gate):
 2. Critical path: longest depends_on chain of atoms-with-a-real-gap, per
    epoch (mirrors background/supervisor.py's own dependency-walk logic).
 3. Max useful concurrency width per epoch, via file_scope disjointness
-   (the exact same mechanism as background/supervisor.py::
-   _maturity_map_draw_concurrent -- reused, not reinvented).
+   (the mechanism of the supervisor's BUILD draw, deleted after the 1 Dec
+   cut-over).
 4. Director-hours: counts real director-touch artefacts (from_rich_*.md
    messages, non-routine staged docs closed) over the last 3 days from git
    history, times an effort-per-touch anchored to the ALREADY-REGISTERED

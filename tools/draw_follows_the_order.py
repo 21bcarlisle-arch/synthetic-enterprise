@@ -4,10 +4,11 @@ DIRECTOR, 2026-10-05: "Verify the draw follows this order, not just the dials. O
 re-ranking changed the weights and the work did not move, because the dials were not what was
 choosing." So this asks two different questions, and they must be read apart:
 
-  LIVE      the share of the BUILD draw each step holds NOW, from the supervisor's own selection
-            (`_maturity_map_draw_concurrent`, its candidate filter and its weights, captured, not
-            re-implemented). A later step holding more of the draw than an earlier one is a
-            violation; a step whose atoms are not drawable at all is named with what blocks it.
+  LIVE      whether each step has an atom the draw can pick NOW: an atom step in the item store
+            that `work_items` reads as eligible (open, not held, its waits done). A step with none
+            is named with what blocks it. The share of the pick each step held went with the map's
+            dial-weighted draw, deleted after the 1 Dec cut-over: the store picks by share ROW, and
+            `python3 -m background.work_items --window` grades that.
   OUTCOME   where the LANDED work went since the order took effect: each non-merge commit on
             origin/main is attributed to the steps whose atoms' `file_scope` covers a path it
             touched. This is the leg that catches the 4 September failure, because most work does
@@ -22,10 +23,7 @@ the order, and how much of it there is is the number the director needs to see.
 from __future__ import annotations
 
 import argparse
-import contextlib
-import io
 import json
-import os
 import subprocess
 import sys
 from collections import Counter
@@ -48,50 +46,21 @@ def step_of(order: dict) -> dict[str, int]:
     return {a: k for k, v in order["steps"].items() for a in (v.get("atoms") or [])}
 
 
-def live_draw() -> tuple[list[dict], list[dict], list[float]]:
-    """What the supervisor's BUILD draw would use now, captured from it: every surviving candidate,
-    the pool the priority order lets the primary come from, and that pool's weights. Since the draw
-    began reading the order (2026-10-05) these differ: a later step's atom can be a candidate and
-    still be outside the pool, and only the candidates say whether a step is drawable at all."""
-    os.environ.setdefault("SE_NTFY_TOPIC", "draw-follows-the-order-dry-run")
-    from background import supervisor
+def live_drawable() -> set[str]:
+    """The atom ids whose step the store would let the draw pick now: open (or a parked step past
+    its revisit), not held, every wait done. The store's own eligibility rule, not a re-reading."""
+    from datetime import datetime, timezone
 
-    captured: dict = {}
-    tier = getattr(supervisor, "_follow_the_priority_order", None)
-
-    def _seen(cands, steps, in_flight):
-        captured["all"] = list(cands)
-        return tier(cands, steps, in_flight)
-
-    class _Capture:
-        def choices(self, cands, weights=None, k=1):
-            captured["c"], captured["w"] = list(cands), list(weights)
-            return [cands[0]]
-
-    if tier is not None:
-        supervisor._follow_the_priority_order = _seen
-    try:
-        # THE SUPERVISOR LOGS TO STDOUT, so its gate lines would precede this tool's JSON and make
-        # `--json` unparseable; measured on the first live run. Swallowed here, never re-printed.
-        with contextlib.redirect_stdout(io.StringIO()):
-            supervisor._maturity_map_draw_concurrent(rng=_Capture(), exclude_stalled=False)
-    finally:
-        if tier is not None:
-            supervisor._follow_the_priority_order = tier
-    pool = captured.get("c", [])
-    return captured.get("all", pool), pool, [float(w) for w in captured.get("w", [])]
+    from background import work_items
+    items = work_items.all_items(atoms=work_items.map_atoms(), gaps=work_items.knowledge_gap_items())
+    done = {i["id"] for i in items if i["state"] == "done"}
+    today = datetime.now(timezone.utc).date()
+    return {i["atom"] for i in items
+            if i.get("source") == "atom_step" and work_items._eligible(i, done, today)}
 
 
-def live_shares(cands: list[dict], weights: list[float], steps: dict[str, int]) -> dict:
-    total = sum(weights) or 1.0
-    share = Counter()
-    for a, w in zip(cands, weights):
-        share[steps.get(a.get("id"), 0)] += w / total
-    return dict(share)
-
-
-def violations(shares: dict, order: dict, atoms_by_id: dict, drawable: set[str]) -> list[str]:
-    """A later step outweighing an earlier one, or a step with no drawable atom (named, with why)."""
+def violations(order: dict, atoms_by_id: dict, drawable: set[str]) -> list[str]:
+    """A step with no drawable atom, named with why."""
     out = []
     ranked = [k for k in sorted(order["steps"]) if order["steps"][k].get("atoms")]
     for k in ranked:
@@ -104,19 +73,12 @@ def violations(shares: dict, order: dict, atoms_by_id: dict, drawable: set[str])
                     why.append(f"{i} is not on the map")
                 elif (a.get("level_current") or 0) >= (a.get("level_target") or 0):
                     why.append(f"{i} is at target")
-                elif a.get("loop_stage") == "idle":
-                    why.append(f"{i} is idle ({str(a.get('block_reason') or '')[:60]})")
                 elif a.get("depends_on") or a.get("blocked_on"):
                     why.append(f"{i} waits on {a.get('depends_on') or a.get('blocked_on')}")
                 else:
-                    why.append(f"{i} is filtered out by the supervisor's guards this cycle "
-                               "(coupled-triad, pass ceiling, stall, or unmerged-work overlap)")
+                    why.append(f"{i} is held or not open in the item store (coupled-triad, a park, "
+                               "an external block, a pass ceiling, or already chosen)")
             out.append(f"step {k} has no drawable atom: " + "; ".join(why))
-    for i, k in enumerate(ranked):
-        for later in ranked[i + 1:]:
-            if shares.get(later, 0.0) > shares.get(k, 0.0) and shares.get(k, 0.0) > 0:
-                out.append(f"step {later} holds {shares[later]:.0%} of the draw, more than step "
-                           f"{k}'s {shares[k]:.0%}")
     return out
 
 
@@ -165,11 +127,12 @@ def report() -> dict:
     atoms = yaml.safe_load(MAP.read_text(encoding="utf-8"))
     atoms = atoms.get("atoms", atoms) if isinstance(atoms, dict) else atoms
     atoms_by_id = {x["id"]: x for x in atoms if isinstance(x, dict) and x.get("id")}
-    cands, pool, weights = live_draw()
-    shares = live_shares(pool, weights, step_of(order))
+    drawable = live_drawable()
+    steps = step_of(order)
     return {
-        "live_share_by_step": {str(k): round(v, 3) for k, v in sorted(shares.items())},
-        "violations": violations(shares, order, atoms_by_id, {c.get("id") for c in cands}),
+        "live_drawable_by_step": {str(k): sorted(a for a in drawable if steps.get(a) == k)
+                                  for k in sorted(order["steps"]) if order["steps"][k].get("atoms")},
+        "violations": violations(order, atoms_by_id, drawable),
         "landed_commits_by_step_since": {"since": order["since"],
                                          **{str(k): v for k, v in sorted(
                                              outcome(order, atoms_by_id, order["since"]).items())}},
@@ -180,10 +143,11 @@ def report() -> dict:
 def render() -> str:
     """The check as the Monday step reads it."""
     r = report()
-    live = ", ".join(f"step {k} {float(v):.0%}" for k, v in r["live_share_by_step"].items())
+    live = ", ".join(f"step {k} {len(v)}" for k, v in r["live_drawable_by_step"].items())
     landed = r["landed_commits_by_step_since"]
     done = ", ".join(f"step {k}: {v}" for k, v in landed.items() if k != "since")
-    lines = [f"- **Live BUILD draw:** {live or 'no candidates'}.",
+    lines = [f"- **Drawable atom steps per step of the order:** {live or 'no step names an atom'} "
+             "(the share per row is `python3 -m background.work_items --window`).",
              f"- **Landed commits since {landed['since']}:** {done or 'none'} (step 0 is work in "
              "no step).",
              "- **Measured by** `python3 -m tools.draw_follows_the_order`."]

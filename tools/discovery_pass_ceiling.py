@@ -271,9 +271,9 @@ def core_draw_exclusions() -> set[str]:
     """Atoms the CORE draw must skip, at the ceiling appropriate to each atom's own stage.
 
     Split out of the supervisor so the ceiling POLICY lives with the ceiling. `idle` is
-    absent on purpose: the core draw does not hand out idle atoms at all
-    (`supervisor._maturity_map_draw_concurrent._is_valid_candidate` excludes them), and the
-    discovery tier gates them at `DEFAULT_CEILING` through `saturated_ids`.
+    absent on purpose: idle atoms are gated at `DEFAULT_CEILING` through `saturated_ids`
+    (`work_items.atom_holds` reads both; the core draw that excluded idle atoms outright was
+    deleted after the 1 Dec cut-over).
     """
     per_stage = {"harden": DEFAULT_CEILING, "build": BUILD_CEILING}
     return {

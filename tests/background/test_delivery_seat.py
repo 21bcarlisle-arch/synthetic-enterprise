@@ -406,18 +406,18 @@ def test_the_supervisor_reads_DIRECTION_and_never_the_SEAT():
 
 
 def test_EVERY_weighted_draw_reads_direction_not_just_the_build_lane():
-    """R10: a class fix, not an instance fix. There are four dial-weighted draws -- BUILD, the two
-    idle DISCOVER/FRAME lanes and SITE -- and direction that steered only one of them would be a
-    steering wheel connected to one wheel.
+    """R10: a class fix, not an instance fix. There are three dial-weighted draws -- the two idle
+    DISCOVER/FRAME lanes and SITE (the BUILD draw was deleted after the 1 Dec cut-over) -- and
+    direction that steered only one of them would be a steering wheel connected to one wheel.
 
-    MUTATION (must fire): wire only the BUILD draw.
+    MUTATION (must fire): wire only one draw.
     """
     from pathlib import Path
 
     source = Path(seat.PROJECT_DIR / "background" / "supervisor.py").read_text(encoding="utf-8")
 
-    assert source.count("_direction.focus_weights(candidates, weights)") == 4
-    assert source.count('weights = [max(1, a.get("dial_inherited", 1)) for a in candidates]') == 4
+    assert source.count("_direction.focus_weights(candidates, weights)") == 3
+    assert source.count('weights = [max(1, a.get("dial_inherited", 1)) for a in candidates]') == 3
 
 
 # --------------------------------------------------------------------------- #

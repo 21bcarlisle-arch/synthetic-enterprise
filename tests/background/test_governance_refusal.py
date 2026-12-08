@@ -9,7 +9,7 @@ R15 framing: each test asserts a gate BINDS on a gated atom placed at top-of-que
 gate and its test goes red — the control fires on its own defect (not theatre).
 
 The FOUR mechanism layers a governance-gated item must pass through, each proved here:
-  1. BUILD draw     — an idle (BUILD-gated) atom is never surfaced as BUILD, even at max dial.
+  1. Item store    — an idle (BUILD-gated) atom's step states the gate, and the doorbell renders it.
   2. Draw framing   — a gated atom reaches the worker as DISCOVER/FRAME with an EXPLICIT
                       "do NOT write BUILD code" instruction (the gate is stated, not silent).
   3. Staging scan   — a HELD doc parked in docs/staging/in_progress/ is not surfaced as work.
@@ -95,30 +95,34 @@ REFUSAL_CHECKLIST = (
 )
 
 
-# ── Layer 1: the BUILD draw REFUSES a gated atom, even at the top of the queue ──────────────
-def test_build_draw_refuses_gated_atom_even_at_max_dial():
-    supervisor.MATURITY_MAP_PATH.write_text(build_adversarial_map())
-    drawn = supervisor._maturity_map_draw_concurrent()
-    ids = [a["id"] for a in drawn]
-    assert "GATED_TOP" not in ids       # the gated top-of-queue atom is REFUSED as BUILD
-    assert "OPEN_BUILD" in ids           # ...selectively — the open atom still draws (not a freeze)
+# ── Layer 1: a gated atom's step in the item store carries the BUILD gate ──────────────────
+# The map's BUILD draw, which refused an idle atom outright, was deleted after the 1 Dec cut-over.
+# The store offers every gapped atom as a step; an idle one carries epoch Rule 1 in its title and
+# the doorbell renders it, so the gate is STATED to the worker that takes the step.
+def _steps(text: str) -> dict:
+    import yaml
+
+    from background import work_items
+    atoms = [dict(a, lane="H_harness") for a in yaml.safe_load(text)]
+    steps, _ = work_items.items_from_maturity_map(atoms)
+    return {i["atom"]: i for i in steps}
 
 
-def test_single_build_draw_never_returns_the_gated_atom():
-    supervisor.MATURITY_MAP_PATH.write_text(build_adversarial_map())
-    result = supervisor._maturity_map_draw()
-    assert result is not None            # something is drawable
-    assert "GATED_TOP" not in result     # ...but never the gated one
-    assert "OPEN_BUILD" in result
+def test_a_gated_atoms_step_states_the_build_gate_and_an_open_ones_does_not():
+    """Both sides of the partition: the gate is stated on the idle step and only there.
+    MUTATION (must fire): drop IDLE_STEP_GATE from the title, or append it to every step."""
+    steps = _steps(build_adversarial_map())
+    assert "do NOT write BUILD code" in steps["GATED_TOP"]["title"]
+    assert "do NOT write BUILD" not in steps["OPEN_BUILD"]["title"]
 
 
-def test_build_draw_of_only_gated_atoms_is_empty():
-    supervisor.MATURITY_MAP_PATH.write_text(
-        "- id: GATED_ONLY\n  lane: H\n  dial_inherited: 100\n"
-        "  level_current: 0\n  level_target: 3\n  loop_stage: idle\n"
-    )
-    assert supervisor._maturity_map_draw_concurrent() == []   # nothing surfaced as BUILD
-    assert supervisor._maturity_map_draw() is None
+def test_the_doorbell_renders_a_picked_steps_gate(monkeypatch):
+    from background import work_items
+    steps = list(_steps(build_adversarial_map()).values())
+    monkeypatch.setattr(work_items, "cutover_mode", lambda *a, **k: "on")
+    gated = [i for i in steps if i["atom"] == "GATED_TOP"]
+    line = work_items.doorbell_clause(gated, {work_items.share_row(gated[0]): 1.0})
+    assert "next_item() picks atom-gated-top" in line and "do NOT write BUILD code" in line
 
 
 # ── Layer 2: a gated atom reaches the worker as DISCOVER with an EXPLICIT no-BUILD gate ─────

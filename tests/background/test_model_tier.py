@@ -79,7 +79,10 @@ def test_every_reserved_and_pilot_marker_is_actually_emitted_by_supervisor():
     The content-matched wall markers are exempt: they match atom titles and doorbell prose, not rung
     text, and are deliberately broader than any one emission site.
     """
-    src = SUPERVISOR.read_text(encoding="utf-8")
+    # The map's steps are picked by the item store since the 1 Dec cut-over, so its doorbell line
+    # is an emission site too.
+    src = SUPERVISOR.read_text(encoding="utf-8") + (
+        REPO_ROOT / "background" / "work_items.py").read_text(encoding="utf-8")
     content_matched = {"epistemic wall", "wall_crossing", "KNIFE", "[DIRECTOR-RULING]", "[STEER]"}
     for marker, _cls, _why in mt.RESERVED + mt.PILOT:
         if marker in content_matched:
@@ -113,7 +116,7 @@ def test_a_mixed_doorbell_is_opus_even_though_a_pilot_class_is_present(live_conf
     real shape of a live draw: receipts to archive AND a BUILD atom with a level move."""
     reason = (
         "unprocessed staging -- WORKER_REPORT_A_2026-08-10.md; ALSO -- "
-        "self-refill from maturity map (dial-weighted): D31 -- something (level 0->2)"
+        "next_item() picks atom-d31 -- docs/design/maturity_map.yaml#D31 [D31: level 0 -> 2]"
     )
     d = mt.classify(reason, config=live_config)
     assert d.model == mt.OPUS, "a pilot class in the draw let reserved work onto the cheaper tier"
@@ -123,11 +126,12 @@ def test_a_mixed_doorbell_is_opus_even_though_a_pilot_class_is_present(live_conf
 def test_reserved_work_never_reaches_a_sonnet_prompt_in_either_order(live_config):
     """Mutation guard on 'first match wins'. A reserved DRAWN item is Opus. A reserved REACTIVE
     reason ahead of a cheap drawn item may go to Sonnet only if it is cut out of the prompt."""
-    a = "STALE-GAP-ROW self-refill (RUNG 4b): re-take rows; ALSO -- LANE 1 BUILD: X (level 0->2)"
-    b = "LANE 1 BUILD: X (level 0->2); ALSO -- STALE-GAP-ROW self-refill (RUNG 4b): re-take rows"
+    step = "next_item() picks atom-x -- docs/design/maturity_map.yaml#X [X: level 0 -> 2]"
+    a = f"STALE-GAP-ROW self-refill (RUNG 4b): re-take rows; ALSO -- {step}"
+    b = f"{step}; ALSO -- STALE-GAP-ROW self-refill (RUNG 4b): re-take rows"
     assert mt.classify(a, config=live_config).model == mt.OPUS
     d = mt.classify(b, config=live_config)
-    assert d.model == mt.SONNET and "LANE 1 BUILD" not in d.prompt_reason
+    assert d.model == mt.SONNET and "maturity_map.yaml#" not in d.prompt_reason
 
 
 # --- 2b. The drawn item is graded apart from the reactive reasons (F1, 2026-10-23) -------------
@@ -206,7 +210,8 @@ def test_every_executor_arm_can_be_taken(tmp_path):
     empty; drop the reserved check and `reserved` is never produced."""
     live = _executor_config(tmp_path)
     arms = {mt.executor_arm(LANE_0, i, config=live).arm for i in (f"item-{n}" for n in range(40))}
-    arms.add(mt.executor_arm(LANE_0 + " (level 1->2) LANE 1 BUILD", "item-0", config=live).arm)
+    arms.add(mt.executor_arm(LANE_0 + " docs/design/maturity_map.yaml#X (level 1->2)", "item-0",
+                             config=live).arm)
     arms.add(mt.executor_arm(LANE_0, "item-0", config=tmp_path / "absent.yaml").arm)
     assert arms == {"sonnet", "control", "reserved", "off"}
     share = len(_ids_in("sonnet", live)) / 200
@@ -395,7 +400,7 @@ def test_worker_tick_chooses_the_model_from_the_draw():
     """Wiring. Mutation: revert worker_tick to the pinned `MODEL` constant and this goes red."""
     from background import worker_tick
     model, decision = worker_tick.choose_model(
-        "agenda+staging empty -- self-refill from maturity map (dial-weighted): D31 -- x (level 0->2)"
+        "agenda+staging empty -- next_item() picks atom-d31 -- docs/design/maturity_map.yaml#D31"
     )
     assert model == mt.OPUS
     assert decision is not None and "level_move" in decision.classes

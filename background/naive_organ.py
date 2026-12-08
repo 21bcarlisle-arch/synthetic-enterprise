@@ -240,7 +240,7 @@ class Trigger:
 
 
 # ── open-atom predicate (independent recomputation; matches supervisor.py's
-# _maturity_map_draw_concurrent open-atom predicate, computed here from the raw
+# deleted BUILD draw's open-atom predicate (now work_items.items_from_maturity_map), from the raw
 # YAML so a bug in the draw cannot silence the organ — design T2) ──
 def open_atoms(atoms: list) -> list[dict]:
     out = []

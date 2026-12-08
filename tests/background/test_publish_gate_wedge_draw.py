@@ -114,12 +114,12 @@ def test_self_refill_draw_returns_wedge_above_product_lanes(tmp_path, monkeypatc
     now = 1_800_000_000.0
     _write(tmp_path, monkeypatch, _wedged_state(now))
     monkeypatch.setattr(supervisor.time, "time", lambda: now)
-    # Even with a live BUILD atom available, the wedge rung MUST win (it is checked first).
-    monkeypatch.setattr(supervisor, "_maturity_map_draw_concurrent",
-                        lambda *a, **k: [{"id": "SOME_BUILD_ATOM"}])
+    # Even with a live SITE atom available, the wedge rung MUST win (it is checked first).
+    monkeypatch.setattr(supervisor, "_site_lane_draw_concurrent",
+                        lambda *a, **k: [{"id": "SOME_SITE_ATOM"}])
     monkeypatch.setattr(supervisor, "log", lambda *a, **k: None)
     out = supervisor._self_refill_draw()
-    assert out is not None and "PUBLISH-GATE WEDGE" in out and "SOME_BUILD_ATOM" not in out
+    assert out is not None and "PUBLISH-GATE WEDGE" in out and "SOME_SITE_ATOM" not in out
 
 
 def test_is_drained_and_gated_refuses_rest_while_wedged(tmp_path, monkeypatch):
@@ -127,7 +127,6 @@ def test_is_drained_and_gated_refuses_rest_while_wedged(tmp_path, monkeypatch):
     _write(tmp_path, monkeypatch, _wedged_state(now))
     monkeypatch.setattr(supervisor.time, "time", lambda: now)
     # Every OTHER lane empty -> the ONLY thing keeping the tick awake is the wedge rung.
-    monkeypatch.setattr(supervisor, "_maturity_map_draw_concurrent", lambda *a, **k: [])
     monkeypatch.setattr(supervisor, "_site_lane_draw_concurrent", lambda *a, **k: [])
     monkeypatch.setattr(supervisor, "_idle_discover_frame_draw_concurrent", lambda *a, **k: [])
     monkeypatch.setattr(supervisor, "_actionable_backlog_item", lambda *a, **k: None)
