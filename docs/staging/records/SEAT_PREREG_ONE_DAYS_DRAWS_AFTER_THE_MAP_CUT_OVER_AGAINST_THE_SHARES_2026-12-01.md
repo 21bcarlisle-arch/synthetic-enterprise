@@ -109,3 +109,52 @@ comes before that reading.
 *Footnote, raw draws, never the measure:* 601 draws in the day, about one every 2.4 minutes, not the
 48 the "say what is counted" section expected. Top picks: c32 155, b12 131, d27 124, ep1-clv 114, c4 37,
 c34 19, c30 8, the retention-guard finding 7, c-supply-start 6.
+
+### The first full window, 1 Dec 11:59Z to 8 Dec 11:59Z (graded 8 Dec, 12:10Z)
+
+The done test proper (director's ruling of 2 Dec: distinct picks and landings per row, rolling
+week, Wilson 95%). Run on the shared tree, as the one-day reading was, because its item store holds
+closes not yet on origin:
+`python3 -m background.work_items --window 2026-12-08T11:59:00Z --from 2026-12-01T11:59:00Z`
+
+| row | share | distinct picked | picked 95% | landed | landed 95% | target in? |
+|---|---:|---:|---:|---:|---:|---|
+| correctness | 42% | 2 | 3%-33% | 9 | 42%-87% | NO |
+| supplier_feature | 18% | 15 | 61%-94% | 0 | 0%-23% | yes |
+| harness | 15% | 0 | 0%-18% | 4 | 13%-58% | yes |
+| world_feature | 15% | 1 | 1%-26% | 0 | 0%-23% | yes |
+| knowledge | 10% | 0 | 0%-18% | 0 | 0%-23% | yes |
+
+n: 18 distinct items picked, 13 landed. Floor 5%. **Verdict: fail.** Correctness is OUTSIDE: 9 of
+13 landings (69%) against a 42% share, and only 2 of 18 distinct picks (11%). Supplier_feature landed
+0 for the second reading running. Zero distinct picks: harness, knowledge. One supplier atom step
+(b12) is again done with no close time, so it is in no window. The same command on this worktree's
+HEAD store reads 11 landed (correctness 8, harness 3) and the same verdict; the two extra closes
+are in the shared tree's uncommitted item store.
+
+**Why, read from the evidence, not assumed:**
+
+1. *Supplier lands nothing because nothing can count as a supplier landing.* The 2 Dec finding was
+   never fixed: no commit to `background/work_items.py` since `f1b536462f`, and a derived close
+   still writes no `closed_at`. Its document was moved to `docs/staging/done/` in the shared tree
+   at 13:19Z on 2 Dec, the same minute it was filed, as part of an uncommitted bulk staging sweep,
+   and no work item was ever written for it. So the finding was closed by moving, not by work.
+   Worse, its proposed fix would not have counted this week's one supplier step either: EP5 moved
+   to level 2 on origin (`81dca03e97`) and its atom step still reads `parked`, because the step is
+   the gap to level 3 and a derived close fires only when the atom leaves the map. A level move is
+   not a landing under any version of the counter.
+2. *Correctness is outside because what lands is not what is picked.* 2,844 of 3,983 draws (71%)
+   went to supplier and 367 to correctness, all in the first hours of the week when the week's
+   correctness landings read "0 of 0". Correctness then landed 9 items that the draw never handed
+   out: findings closed by the lanes that file and fix them. The pick and the landings are two
+   different processes and the shares govern only the first.
+
+Both causes are one defect seen from two ends: the share row furthest below target is chosen on a
+landing count that cannot move for the atom-step rows, so the draw parks within supplier forever
+(15 distinct supplier picks, rotated by parks), while correctness lands outside the draw. Filed as
+`docs/staging/SEAT_FINDING_THE_FIRST_FULL_CUT_OVER_WEEK_FAILS_BECAUSE_A_LEVEL_MOVE_IS_NOT_A_LANDING_2026-12-08.md`.
+The bound is not widened.
+
+*Footnote, raw draws, never the measure:* 3,983 draws in the week. By row: supplier_feature 2,844,
+correctness 367, world_feature 135, none 637. Top picks: ep1-clv 1,792, c30 969, the
+weather-to-price finding 367, c32 155, b3 135, b12 131, g15 127, d27 124, c4 37, ep5 29, ep4 28.
