@@ -61,3 +61,8 @@ book, and it is not graded here.
 The prediction above stands as filed. It is also the PSR reading's prediction for this book: the held
 rows on ground `priority_services_register` are read off the same run (the 2017-H1 probe pre-registered 2;
 no full-book figure was filed, so the full-book count is a reading, not a grade).
+
+**Redrawn 2026-12-08 ~19:30 and not re-run.** The continuation `ep4-read-the-leaver-hold-on-a-book` was
+drawn again while the job above is still queued (no `book_done.txt` yet). The grading it asks for is the
+successor `ep4-grade-the-leaver-hold-book`, held on that artefact; a second book over the same seeds
+would add nothing. This id is released and retired in favour of the successor.
