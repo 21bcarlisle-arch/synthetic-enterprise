@@ -63,3 +63,13 @@ Grading rule:
 Prediction (I have not checked whether the 84 commits touch the cure route): the 2023 point stays above x3. With the
 pair, the lower bound stays above 1.87 (NOT MET holds), and 2024 retreats. Confidence is low: the
 interval's lower bound was 1.91, a hair over the line.
+
+**Deviation (2026-12-08), written before any capture ran.** The 84d1ffc73 pair never ran. Both
+queued launches reached the 43,200 s queue deadline on 1 Dec at 15:07 while waiting for
+`/var/tmp/se-d48-flip/run_output_on.json`. That file arrived later. Nothing was captured, so
+nothing has been read. The pair is relaunched at origin/main f9fd26c18, 36 `simulation/` commits
+after the pin, as ONE unit (`longjob-w238-head-shape-f9fd26c18`) that runs the default dice, then
+dice seed 2, then the shape grade. Outputs go to `/var/tmp/w238-head-f9fd26c18-out/` (`shape.txt`,
+`shape_seed2.txt`, `shape_pooled.txt`). The grading rule and the prediction above stand unchanged.
+"HEAD" now means f9fd26c18, not 84d1ffc73. On 8 Dec it is queued behind two 12.5 GB books
+(50.8 GB resident against a 23 GB guest).

@@ -8,7 +8,7 @@ class: standard
 severity: LATENT
 source: finding
 evidence:
-- docs/staging/WORKER_FINDING_THE_WORLDS_2021_23_ARREARS_STEP_UP_IN_WINTER_POUNDS_NOT_IN_HEADS_AND_CLEAR_WITHIN_THREE_QUARTERS_2026-10-15.md
+- docs/staging/done/WORKER_FINDING_THE_WORLDS_2021_23_ARREARS_STEP_UP_IN_WINTER_POUNDS_NOT_IN_HEADS_AND_CLEAR_WITHIN_THREE_QUARTERS_2026-10-15.md
 knowledge_gap: null
 insight: null
 decider: machine
@@ -16,12 +16,16 @@ director_rank: null
 atom: W2_38_the_worlds_debt_is_graded_against_ofgems_quarterly_series
 blocked_by: []
 occurrences: 1
-state: open
+state: parked
 opened_at: '2026-10-15T00:00:00+00:00'
 chosen_at: null
 closed_at: null
 chosen_by: null
 done_evidence: null
-parked: null
+parked:
+  reason: The HEAD shape pair is queued as longjob-w238-head-shape-f9fd26c18; the
+    84d1ffc73 pair hit the 12h queue deadline on 1 Dec without running. Read /var/tmp/w238-head-f9fd26c18-out/shape_pooled.txt
+    by the pre-registration (continuation w2-38-read-head-shape-pooled-f9fd26c18).
+  revisit: '2026-12-10'
 obsolete: null
 finding_lane: W2_customer_generator
