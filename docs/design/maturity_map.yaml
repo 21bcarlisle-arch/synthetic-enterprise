@@ -600,8 +600,9 @@
   provenance: director_ruling
   depends_on: []
   couples_with: []
-  records_rehomed: [evidence]
+  records_rehomed: [expert_hour_findings, evidence]
   file_scope: [company/billing/collections_journey.py, company/billing/payment_observation_consumer.py, company/compliance/domain_invariants.py, tests/company/billing/test_collections_journey.py]
+  expert_hour: {status: attempted_finding_open, last: '2026-12-08 blind pass (collections head, independence false): FAIL, held at 2. No supplied account reaches a plan, meter or agency live. 1 BLOCKER 5 MAJOR. Simplification record.', findings: []}
 - id: EP5_settlement_true_ups
   title: "Cost truth arriving fourteen months late, and landing properly"
   notes_rehomed: [gain, name, origin_note]

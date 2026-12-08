@@ -52,7 +52,8 @@ class PaymentPlan:
 
 @dataclass
 class PaymentPlanBook:
-    """Manages structured repayment plans for customers in arrears (Ofgem SLC 27A)."""
+    """Manages structured repayment plans for customers in arrears (Ofgem SLC 27.8; 27A, which this
+    cited until 2026-12-08, is prepayment self-disconnection)."""
 
     _plans: List[PaymentPlan] = field(default_factory=list)
     _next_id: int = field(default=1)

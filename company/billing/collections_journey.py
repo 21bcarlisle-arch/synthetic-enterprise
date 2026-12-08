@@ -55,9 +55,10 @@ NAMED SIMPLIFICATIONS.
   (1) Value time, not knowledge time: the ledger's existing reads filter on `valid_time` only, so a
       payment the bank reported late is known on its value date. That is `collections_snapshot`'s
       reading and this desk inherits it rather than forking a second one.
-  (2) A moratorium starting between two evaluation dates is seen at the next one. No Secretary of
-      State notification crosses the seam yet (`PaymentObservationConsumer.__init__`), so no live
-      account can enter `moratorium_hold`; the stage is reachable at unit level only.
+  (2) A moratorium starting between two evaluation dates is seen at the next one. The register's
+      start and end notices cross the seam (`live_payment_triad`, W2_44/W2_45, since 4d2da3fb8c), so a
+      live account can enter `moratorium_hold`; the 2026-12-08 Expert Hour read none in the published
+      book, which is a count to explain, not a wiring gap.
   (3) A plan instalment is read at the next evaluation date on or after it falls due, not on the
       day, so a default is seen up to one ladder-trigger later than a daily batch would see it.
   (4) The plan's debt is fixed at the overdue sum on the offer date and is not re-stated when
