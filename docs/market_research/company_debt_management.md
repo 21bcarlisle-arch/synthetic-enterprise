@@ -1401,3 +1401,34 @@ the starting point, not the answer.
 4. **Every withheld escalation is recorded**, with its ground and the balance it was withheld on,
    once per journey, rung and ground (`CollectionsJourneyDesk.escalations_held`). A hold that is
    never counted cannot be shown to be too wide.
+
+## A closed account's debt is one debt: what is written off is what is placed (2026-12-08, EH-M3)
+
+### The rules (ESTABLISHED)
+- **The account has one balance.** A credit is payments in excess of the charges (SLC 27.16), and the
+  final bill states the balance of the account (SLC 27.17). What a leaver owes is that balance, not a
+  list of bills: on a level direct debit, the months the collection fell short of the bill leave a
+  debit that sits on no single invoice and is still owed (`home_moves.md` s.8.8b).
+- **DERIVED:** a supplier writing off a closed account writes off its balance, and a debt it places
+  with an agency is the balance it wrote off. Two different amounts for one debt is two ledgers, not
+  two decisions.
+
+### What was measured
+On the published book (974 accounts), 34 closed accounts had their written-off debt placed with an
+agency. On 11 of them, the company wrote off more than the world placed. In each case the gap was
+exactly the part of the write-off that sits on no invoice, the level shortfall: 1,038.92 GBP in all,
+434.66 GBP of it on OCC-00909e50a521. The other 23 agreed to within the penny rounding of the
+published recovery share. The trace: the company wrote off the ledger's balance, which is right
+(billed less collected less deemed: 1,270.36 - 657.96 - 94.38 = 518.02 on OCC-00909e50a521). The
+world's close leg capped each piece at what one bill still owed, so the level shortfall reached
+neither its bad debt nor the agency.
+
+### Design choice (`collections_journey.closing_write_off_by_bill`)
+On a level schedule, what the open bills cannot hold of the one balance is written off as one piece
+with no bill, as the desk's own `arrears_engine.owed_by_invoice` already posts it. The world places
+that piece with the final bill, and the account page prints it as a case on no invoice: its write-off
+and what the agency brought in. **Named limits:** the piece reads the final bill's age at close (0
+days), though the shortfall built up over months, so its recovery cell is the younger one. The
+company's cash-forecast provision still drops a write-off with no invoice reference
+(`cash_forecast_provision._written_off`), so the company does not learn recovery from these pieces.
+That is the next step.

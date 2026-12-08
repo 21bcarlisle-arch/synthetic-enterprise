@@ -64,9 +64,10 @@ NAMED SIMPLIFICATIONS.
   (4) The plan's debt is fixed at the overdue sum on the offer date and is not re-stated when
       other payments land meanwhile. A household that also pays down the same arrears by its
       ordinary payments ends its plan with the ledger in credit; a real desk would re-state the plan.
-  (5) The PSR hold reads the register the desk is handed (`psr_record`). The live consumer hands
-      none yet (`payment_observation_consumer`: "the PSR register is not handed to this consumer"),
-      so in a run no PSR household is held; the hold is reachable through an injected register only.
+  (5) The PSR hold reads the register the desk is handed (`psr_record`). A run hands the company's
+      own register, filled only by framed disclosures on each point's first supplied day, and reads
+      it per billing account (`PaymentObservationConsumer._psr_record_of_account`). A run with the
+      hidden vulnerability state off hands none, and then no PSR household is held.
       The small-balance level is None, so it is off everywhere (`SMALL_BALANCE_LEVEL_GAP`).
 """
 from __future__ import annotations
@@ -285,18 +286,24 @@ def closing_write_off_by_bill(outstanding_gbp: List[float],
     the order it writes them, `index` into `outstanding_gbp` (what each bill still owes, oldest
     first). Its own accounting act on its own ledger (home_moves.md s.8.8b choice 4,
     LEVEL_DD_AREA_MAP S10). Off a level schedule every outstanding bill is written off whole. On one,
-    `one_balance_gbp` is the account's one closing balance, and no more is written off than it owes:
-    newest bill first, because an over-collection discharges the oldest first. The settlement walk
+    `one_balance_gbp` is the account's one closing balance, and exactly that is written off: newest
+    bill first, because an over-collection discharges the oldest first, and what the open bills
+    cannot hold (a level shortfall, which sits on no bill) as one last piece with index None, as
+    `arrears_engine.owed_by_invoice` posts it on the desk's ledger. Capping at the open bills dropped
+    that piece from the debt placed with the agency while the desk wrote it off: 434.66 of 518.02 on
+    OCC-00909e50a521 (EH-M3, company_debt_management.md "one debt"). The settlement walk
     (`simulation/arrears_engine.py`) keeps the bills and the date (KNIFE3, 2026-11-19)."""
     if one_balance_gbp is None:
         return list(enumerate(outstanding_gbp))
     owed = max(0.0, one_balance_gbp)
-    out = []
+    out: List[tuple] = []
     for i in reversed(range(len(outstanding_gbp))):
         take = round(min(outstanding_gbp[i], owed), 2)
         owed = round(owed - take, 2)
         if take > 0.005:
             out.append((i, take))
+    if owed > 0.005:
+        out.append((None, owed))
     return out
 
 

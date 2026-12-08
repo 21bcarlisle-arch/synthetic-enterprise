@@ -37,8 +37,10 @@ def test_both_fates_are_reached_the_debit_collected_and_the_debit_still_standing
 
 
 def test_a_failed_final_bill_leaves_its_face_and_the_debit_owed():
+    """...and the close writes the debit off with the face, since the desk writes off the one
+    balance (EH-M3: a shortfall left standing was written off by the desk and never placed)."""
     closing, written = _close("failed", 0.0)
-    assert closing == 70.0 and written == 50.0
+    assert closing == 70.0 and written == 70.0
 
 
 def test_the_payment_truth_carries_the_debit_onto_the_final_month():

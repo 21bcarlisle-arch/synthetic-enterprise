@@ -1053,6 +1053,9 @@ BAD_DEBT_BASIS = (
 
 #: The two ways a balance reaches write-off.
 LEG_CLOSE = "close"
+#: Suffix on the period_end of the close-leg write-off of a level leaver's shortfall, which sits on
+#: no bill: a key no bill can match, so a per-bill reader never mistakes it for a bill's write-off.
+LEVEL_SHORTFALL_KEY = "#level_shortfall"
 LEG_STATUTE_BAR = "statute_bar"
 
 
@@ -1283,8 +1286,11 @@ def balance_settlement_from_outcomes(resolved: list[dict], churned_ids: set[str]
     run output). A leaver on it closes on its one balance, the walk's plus
     `level_collection_difference` (home_moves.md s.8.8b, choice 1): a credit goes to the refund
     and nothing is written off; a debt is written off up to that balance, newest bill first, since
-    an over-collection discharges the oldest first. A shortfall the bills do not hold stays a
-    standing debt: the last collection that would take it is not built (s.8.8b choice 3).
+    an over-collection discharges the oldest first. A shortfall the bills do not hold is not
+    collected, since the last collection that would take it is not built (s.8.8b choice 3), and is
+    written off with the rest at close, under its own `LEVEL_SHORTFALL_KEY`: the desk writes off the
+    one balance, so the debt placed with the agency is that balance (EH-M3, 2026-12-08;
+    company_debt_management.md "one debt"). It stood here as debt nobody wrote off or placed.
     ``last_collection_out`` takes each such leaver's last level collection date, which the refund
     clock runs from (s.8.8b choice 2).
 
@@ -1697,6 +1703,17 @@ def balance_settlement_from_outcomes(resolved: list[dict], churned_ids: set[str]
             for i, amount in closing_write_off_by_bill(
                     [item["remaining"] for item in outstanding],
                     closing if cid in level else None):
+                if i is None:
+                    # The level shortfall no open bill holds: written off and placed with the final
+                    # bill, under a key no bill has (EH-M3: 434.66 of OCC-00909e50a521's 518.02 had
+                    # been written off by the desk and never placed). Named limit: it reads the
+                    # final bill's age at close, 0 days, though the shortfall built up over months.
+                    final_row = max(rows, key=lambda r: r["period_end"])
+                    key = (cid, final_row["period_end"] + LEVEL_SHORTFALL_KEY, final_row["commodity"])
+                    out[key] = {"date": closed_on, "amount_gbp": amount, "leg": LEG_CLOSE,
+                                "outcome": final_row["outcome"], "method": final_row["method"],
+                                "due_date": final_row["due_date"], "final_bill_on": final_bill}
+                    continue
                 outstanding[i]["remaining"] = amount
                 _write_off(outstanding[i], closed_on, LEG_CLOSE, final_bill)
     return out, credited
