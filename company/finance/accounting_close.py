@@ -69,6 +69,7 @@ import saas.payment_behaviour as _default_payment_model
 from company.billing.pre_bill_validation import validate_bills
 from company.billing.read_duty_register import read_visit_cost_schedule
 from company.compliance.domain_invariants import check_billed_clock_reconciles
+from company.regulatory.settlement_reconciliation import settlement_position
 from saas.ledger import (
     build_ledger,
     derive_pnl,
@@ -218,6 +219,9 @@ def close_the_books(
             "(company/compliance/domain_invariants.py)."
         )
     meta["billed_clock_reconciles_with_issued_bills"] = reconciles
+    # The close's energy cost is not final: no month younger than RF (14 months) has settled, so
+    # each month carries the run it stood on and whether a true-up is still owed (EP5).
+    meta["settlement_position"] = settlement_position(settled_records)
 
     return AccountingClose(
         issued_bills=issued_bills,

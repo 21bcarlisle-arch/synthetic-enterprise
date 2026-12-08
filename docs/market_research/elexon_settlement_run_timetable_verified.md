@@ -87,6 +87,32 @@ something to be measured.
 Worth noting how narrow that is: the same question asked in July would have had the opposite
 answer, and asking it again is only safe while `REPORT_END` stays put.
 
+## What a close can say about a month short of RF (added 2026-12-08, EP5)
+
+**What the rules and practice establish.** Every ordinary settlement day passes SF, R1, R2, R3 and
+RF on the timetable above, so at any close the last 14 months of electricity deliveries have NOT
+reached their last scheduled run. Practice ([M], `settlement_rebilling_best_practice.md`,
+benchmark): a supplier accrues wholesale cost on the interim figure, and each later run's revision
+lands in its own books as a true-up in the period the run arrives (a credit or a charge). It does
+not rebill customers.
+
+**What the design chooses, and why.** The live close (`company/finance/accounting_close.py`)
+stamps each delivery month's electricity cost with the run its LAST day had reached at the close
+(`settlement_reconciliation.settlement_position`). A month part-way through a run counts as the
+earlier run, so the stamp never overstates finality. The close is taken on the day after the last
+settlement date. DF is not a stage: a month past RF is final. Reading the timetable needs no
+foresight, because a real supplier reads the same published schedule.
+
+At the 856758c1e9 book (close 2025-06-08) this gives 15 provisional months: GBP 158,544 of the
+decade's GBP 1,110,085 wholesale cost, or 14.3%. That figure is measured on all fuels, before gas
+was split out.
+
+**GAP: gas.** Gas reconciles under the UNC (Xoserve), not on Elexon's runs. Its cost is counted
+apart and named as a gap. It is never stamped with an electricity run.
+**GAP: the amount.** The stamp says which cost is provisional, not by how much it will move. The
+world sends no run-by-run revision (`get_settlement_data` is still a stub), so no true-up amount
+is posted yet.
+
 ## Sources
 
 - Elexon, *Settlement Timetable — Electricity settlement expert group*, Jonathan Priestley,

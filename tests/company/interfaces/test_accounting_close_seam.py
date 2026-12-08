@@ -320,7 +320,13 @@ def test_the_close_is_identical_to_the_sequence_it_replaced():
     got = _close()
     assert got.events == want_events
     assert got.pnl == want_pnl
-    assert got.meta == want_meta
+    # One key was added after the lift, on purpose (EP5): the run each month's cost stood on.
+    # It adds to the books and changes nothing in them, so every other key still matches.
+    from company.regulatory.settlement_reconciliation import settlement_position
+
+    meta = dict(got.meta)
+    assert meta.pop("settlement_position") == settlement_position(records)
+    assert meta == want_meta
 
 
 def test_mutation_dropping_the_issuance_gate_is_caught():

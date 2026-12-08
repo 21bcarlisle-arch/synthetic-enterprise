@@ -19,7 +19,9 @@ Source: Elexon Settlement Performance Reports; Ofgem supplier review data.
 """
 from __future__ import annotations
 
+from calendar import monthrange
 from dataclasses import dataclass
+from datetime import date
 from typing import List, Literal, Optional
 
 # Reconciliation variance bands (fraction of billed kWh potentially adjusted)
@@ -252,3 +254,94 @@ def largest_exposure_year(
     if not series:
         return None
     return max(series, key=lambda r: r.max_adverse_gbp)
+
+
+# THE SCHEDULED STAGES IN ORDER. DF is left out on purpose: only a disputed settlement date reaches
+# it, so a month that has passed RF is final for every ordinary day.
+_SCHEDULED_RUNS: tuple[str, ...] = ("SF", "R1", "R2", "R3", "RF")
+
+
+def _add_months(day: date, months: int) -> date:
+    month_index = day.month - 1 + months
+    year, month = day.year + month_index // 12, month_index % 12 + 1
+    return date(year, month, min(day.day, monthrange(year, month)[1]))
+
+
+def run_reached(settlement_day: date, as_at: date) -> str | None:
+    """The latest scheduled Elexon run `settlement_day` had reached by `as_at`, or None before SF.
+
+    A day reaches run X on the day X's months have elapsed (`ELEXON_RUN_MONTHS`). None is not
+    "no cost": before SF the supplier holds only the Interim Information run's figure, which this
+    whole-month mapping does not carry (see the II note above the mapping).
+    """
+    reached = None
+    for run in _SCHEDULED_RUNS:
+        if _add_months(settlement_day, ELEXON_RUN_MONTHS[run]) <= as_at:
+            reached = run
+    return reached
+
+
+def settlement_position(
+    settled_records: list[dict], as_at: date | None = None
+) -> dict:
+    """Which run each month's ELECTRICITY energy cost stood on at the close, and how much is provisional.
+
+    EP5's first step (`docs/design/EP5_SETTLEMENT_TRUE_UPS_DISCOVER_PASS3_2026-09-21.md`): the close
+    emitted its energy cost as FINAL, but at a close no month younger than 14 months has reached RF,
+    so its cost is the supplier's provisional figure and later runs true it up in the period they
+    land (`docs/market_research/settlement_rebilling_best_practice.md`, benchmark).
+    This reads the cost per month; it does not yet carry the provisional-to-final AMOUNT, which the
+    world does not send (`get_settlement_data` is still a stub).
+
+    A month is stamped with the run its LAST day had reached, so a month that is part-way through
+    a run counts as the earlier run. `as_at` defaults to the day after the last settlement date,
+    the earliest a close over these records can happen. Knowing the timetable needs no foresight:
+    it is published law, and every supplier reads it.
+    """
+    # Keyed on the ISO text, parsed once per month: the close passes every half-hourly record.
+    cost_by_month: dict[str, float] = {}
+    gas_cost = 0.0
+    last_text = ""
+    for record in settled_records:
+        raw = record["settlement_date"]
+        text = raw.isoformat() if isinstance(raw, date) else str(raw)[:10]
+        if text > last_text:
+            last_text = text
+        # Elexon's runs settle ELECTRICITY. Gas reconciles under the UNC (Xoserve), on its own
+        # clock, which this does not model: its cost is counted apart and named, never stamped
+        # with an electricity run.
+        if record.get("commodity", "electricity") == "gas":
+            gas_cost += float(record.get("wholesale_cost_gbp") or 0.0)
+            continue
+        cost_by_month[text[:7]] = cost_by_month.get(text[:7], 0.0) + float(
+            record.get("wholesale_cost_gbp") or 0.0
+        )
+    last_day = date.fromisoformat(last_text) if last_text else None
+    if last_day is None:
+        return {"as_at": None, "months": [], "provisional_cost_gbp": 0.0, "total_cost_gbp": 0.0,
+                "provisional_share": None, "gas_cost_gbp": 0.0, "reason": "no settled records"}
+    close_day = as_at or date.fromordinal(last_day.toordinal() + 1)
+
+    months = []
+    for key in sorted(cost_by_month):
+        year, month = int(key[:4]), int(key[5:7])
+        run = run_reached(date(year, month, monthrange(year, month)[1]), close_day)
+        months.append({
+            "month": key,
+            "run": run,
+            "provisional": run != "RF",
+            "wholesale_cost_gbp": round(cost_by_month[key], 2),
+        })
+    total = sum(cost_by_month.values())
+    provisional = sum(m["wholesale_cost_gbp"] for m in months if m["provisional"])
+    return {
+        "as_at": close_day.isoformat(),
+        "months": months,
+        "provisional_months": sum(1 for m in months if m["provisional"]),
+        "provisional_cost_gbp": round(provisional, 2),
+        "total_cost_gbp": round(total, 2),
+        # A share of cost, not of months: both counts are of the same GBP over the same records.
+        "provisional_share": (provisional / total) if total else None,
+        "gas_cost_gbp": round(gas_cost, 2),
+        "gas_position": "GAP: gas reconciles under the UNC on its own timetable, not modelled here",
+    }
