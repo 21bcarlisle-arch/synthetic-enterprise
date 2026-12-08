@@ -430,6 +430,11 @@ The open item stays open with this as its blocker.
    the world) reads a ratio near 1. *Wrong if* it moves 2024–25 believed P(leave) at the value offer by 0.08 or more.
    If that prediction holds, the book route also cannot carry a level change that arrives in a year with no closed
    renewals, and the fix needs a year-specific observable.
+   **Graded 8 Dec 2026, offline on P1's probe pair. Refuted on its letter, held on its direction.** At the struck
+   offer, which is what the ledger books, the multiplier reads 0.61–0.68, not near 1. It moves 2024–25 belief by
+   −0.09 to −0.105, away from the world's 0.92–0.94. At the value offer it moves by −0.07 to +0.01. The closed years'
+   belief overstates leaving near cost and understates it far above the cap. That is §4b's slope remainder, and a
+   level multiplier cannot separate it. This route is closed for the level. The table is in the finding.
 3. The pre-2022 per-tariff readings (Ofgem consumer engagement surveys 2017–2019) for a 2019 `H_fixed` on the same
    kind of instrument. They are not read here, and they would carry the same self-report caveat.
 

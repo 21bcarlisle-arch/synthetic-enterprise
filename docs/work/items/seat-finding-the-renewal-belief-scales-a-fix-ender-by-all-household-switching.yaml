@@ -17,12 +17,16 @@ director_rank: null
 atom: B8_discovered_price_sensitivity_holdout
 blocked_by: []
 occurrences: 1
-state: open
+state: parked
 opened_at: '2026-12-07T00:00:00+00:00'
 chosen_at: null
 closed_at: null
 chosen_by: null
 done_evidence: null
-parked: null
+parked:
+  reason: 'blocked_on: the fixed-account switching series GAP (K8 page what_a_household_compares_a_fix_renewal_against...
+    s4c, GAP 1/3). The own-book route (GAP 2) is graded closed 8 Dec: ending_term_multiplier
+    reads 0.61-0.68 and pulls 2024-25 belief away from the world, so no build is filed'
+  revisit: '2027-01-08'
 obsolete: null
 finding_lane: B_commercial
