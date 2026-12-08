@@ -182,6 +182,57 @@ records as they settle. Moving them onto the run published at the decision date 
 It needs the feed read at each decision, which `SettlementRunFeed.published(month, as_of)` already
 supports. Not done here.
 
+## What a supplier holds at a renewal, and where the run reads RF in-loop (added 2026-12-08, EP5 item 3)
+
+**What a supplier holds.** A renewal is decided at or shortly before the end of a 12-month term.
+None of the term's months has reached RF, which comes about 14 months after a month. On the timetable above, a
+month is at SF (or the initial figure) for its first 2 months, at R1 from 2 to 4 months, at R2 from 4 to 7 months and at R3 from 7 to 14 months.
+So the last two months of the ended term carry the whole initial-run error, the
+oldest five carry 17.5% of it, and none is final. Unweighted over the twelve months, the share of the
+initial-to-RF gap still open at renewal is (2 x 1 + 2 x 0.691 + 3 x 0.382 + 5 x 0.175) / 12 = **0.45**.
+
+**How big the gap is, computed from the ratios printed above, not yet measured on an account.** The booked
+prior-term cost minus the RF cost is about 0.45 x sum over months of cost x (ratio - 1). At the decade-mean ratio
+of 1.0085, that is +0.38% of the term's electricity cost. On an account with about GBP 800 of
+electricity cost, that is about GBP 3 off a term margin. The month-level range of 0.927 to 1.110 falls with full
+weight on the last two months, so a single account-term can move by about GBP 10 to 15 either way. **Owed:**
+the one-account 2022 table at real inputs (RF against the booked run). The in-loop feed below has to exist first, because the
+book-month ratio exists only after a run's bills are assembled.
+
+**Census of the in-loop reads of RF cost, at eb1e07bd37.** The value arm's own decision does not read cost:
+`company/pricing/value_based_renewal.observed_account_state` reads `revenue_gbp` and
+`consumption_kwh` only. Cost reaches the renewal chain by four routes, and every one of them is shared by the value arm and the
+flat-rules arm:
+1. `simulation/run_phase2b.py:6555` `prev_term_margin[cid] = actual_net`, which is passed as `prior_term_margin` (line 4067) to
+   `company/pricing/margin_feedback.compute_margin_surcharge`. The surcharge applies only above
+   `FEEDBACK_LOSS_THRESHOLD`, so a shift under 1% of cost changes the decision only near that threshold.
+2. `_portfolio_margins.term_ended(net_margin=actual_net)` (line ~6566), which is passed as `portfolio_margin_rates` to the
+   portfolio premium.
+3. Writer 3, `company/crm/customer_profitability.compute_profitability_uplift` via
+   `estimate_prior_term_net_margin`, which sums the records' `net_margin_gbp` from `settled_records=all_records`.
+4. The crisis-hangover trigger (`actual_net / term_revenue`, line ~6560). The comment says it is read off the company's own P&L, but
+   it drives world churn.
+**Consequence for the EP5 pair:** because every route is shared by both arms, moving them onto the booked run changes
+member minus control only through interactions. The after leg's prediction should be a small move,
+not a sign change.
+
+**Why the in-loop build is not a one-line read: GAP in the world, not in the record.** In this world the initial
+run's figure for a book-month is the true cost times that month's billed-estimate-to-true ratio (above). Those
+billed estimates are made after the loop, in `simulation/run_phase4c_on_phase2b.py`'s bill assembly, from the read
+events. `run_phase2b` has no meter-read log while the loop runs, so it has no `SettlementRunFeed` to read. There are
+three ways to build one, and two of them are refused:
+- *Re-estimate unread months inside the loop with a copy of the billing rule.* Refused: it is a second implementation of
+  the bill estimate, and it would disagree with the close whenever a billing policy arm differs.
+- *Two passes: build the feed from a first run, then re-run with it.* Refused: the feed would carry the first pass's
+  book, not this run's.
+- **Chosen design (proposed, not built):** a world-side in-loop feed, built month by month as the
+  loop closes each month (`_months_closed_this_term`), from the book's records so far and the per-month read events
+  that `SimulatedReadFeed.read_for` already decides in-loop (`_company_held_register_reads`). The estimate for an unread month is
+  taken from the same company estimator the post-run bills call, called once per month and kept, so the
+  close and the in-loop read share one implementation. Then `records_at_booked_cost(all_records, feed, as_at=decision_date)`
+  reprices the four routes above. It is book-level and pro rata, as in the step above, so
+  `all_records` is already the denominator it needs.
+
 ## Sources
 
 - Elexon, *Settlement Timetable — Electricity settlement expert group*, Jonathan Priestley,

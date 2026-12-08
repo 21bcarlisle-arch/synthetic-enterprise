@@ -82,3 +82,18 @@ window. The effect is small: at the close it covers only the last month. The sam
 level (`settlement_position` books `wholesale_cost_gbp` when nothing is published). Fix shape:
 accrue an unrun month at the supplier's billed estimate. This is the same GAP as item 2, and it
 needs the estimate to cross the seam, which it does not yet do.
+
+## Item 3 census and the build's blocker (2026-12-08, lane 0 `ep5-in-loop-prior-term-margin-reads-the-booked-run`)
+
+The knowledge page now has the census, the size of the gap and the design:
+`docs/market_research/elexon_settlement_run_timetable_verified.md`, "What a supplier holds at a renewal". In short:
+- **The value arm's own decision reads no cost.** RF reaches the renewal chain by four shared routes: the margin
+  surcharge (`prev_term_margin`, which applies only above a 5% loss), the portfolio premium, writer 3, and the hangover
+  trigger. Member minus control therefore moves only through interactions. Prediction for the after leg, filed before any build:
+  |member minus control after - before| < GBP 1 per household-year.
+- **Expected size:** about 45% of a term's initial-run error is still open at renewal. That is about +0.4% of the term's cost on average, and
+  GBP 10 to 15 at most on one account-term.
+- **Not built this turn, because there is no in-loop feed.** The initial-run ratio comes from the bills `run_phase4c` assembles after
+  the loop. The chosen design is an in-loop world-side feed built month by month from the read events plus the same estimator
+  the bills call, so the bill estimate has one implementation. It is on the page. The after leg cannot be queued until
+  that feed exists.
