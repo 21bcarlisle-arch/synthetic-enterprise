@@ -262,3 +262,9 @@ comparable with one taken after, and a series that spans the flip has to say so.
 **What it decides.** The switch stays on (decided above, blind to these numbers). S8's book is the standing
 book for PB5's L2. The like-for-like won-id comparison is owed and needs the campaign's winner ids in the run
 output. Without them, any book-pair grade on acquisition can only compare counts.
+
+**Redrawn 8 Dec, premise spent.** `s8-win-leg-pair-grade` was drawn again after the grade above had already
+landed on origin in `8e0ec65f30`. Re-read at draw: `/var/tmp/s8pair/pair_done.json` names off `067eaaed6f` and on
+`9f9aa3330b` at seed 20260724, and its outputs are the ones graded above. All three asks, stamps, won-id band and
+re-based readings, are answered in the section above. Nothing was re-run or re-graded. The one open item is still
+the like-for-like won-id comparison, which needs the campaign's winner ids in the run output.
