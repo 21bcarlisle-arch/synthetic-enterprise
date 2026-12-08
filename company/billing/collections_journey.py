@@ -323,10 +323,13 @@ def bill_issued_for(due: dt.date) -> dt.date:
 
 #: Days from a closed account's write-off to its placement with a debt collection agency. The
 #: company's own collections timing (KNIFE3, 2026-11-19: the world held it as its own until then).
-#: SIMPLIFICATION, not a benchmark: docs/market_research/ASSUMPTIONS.md row "DCA placement window"
-#: is a named GAP -- no published post-write-off placement timing was found; the nearest published
-#: figure (60-90 days) is for the earlier internal-fail -> referral step. Doing it properly needs a
-#: supplier's own referral-policy disclosure; the error direction is unknown.
+#: SIMPLIFICATION, not a benchmark, and the ORDER is a GAP too (EH-M4, company_debt_management.md
+#: "A leaver's debt: placed with an agency before or after it is written off?"). No licence condition
+#: or published GB source sets when a closed account's debt is placed, or whether before or after
+#: write-off: Ofgem describes recovery before write-off (App. 2, Dec 2024, s.2.6), Centrica enforcement
+#: after it (AR 2025 note 17). The "60-90 days" practitioner figure has no published source. Kept
+#: after write-off because, if the practitioner is right, recovery lands about a year late, which
+#: understates CLV rather than flattering it (F11). The GAP closing moves the clock to the final bill.
 DCA_PLACEMENT_DAYS = 30
 
 

@@ -12,7 +12,7 @@ Sources: Ofgem debt/arrears indicators, Citizens Advice, Watt-Logic, Ofgem PPM r
 | Repayment plan offer | Before further action | SLC 27.8: must be based on ability to pay; must be offered before escalating |
 | Disconnection notice (7 days) | 28 days after written demand | Earliest possible: demand + 28d + notice + 7d = ~5 weeks minimum |
 | PPM warrant / disconnection | After 7-day notice | PPM now requires court warrant + vulnerability check; disconnection extremely rare |
-| External DCA referral | ~60–90 days internal fail | If internal collections exhausted |
+| External DCA referral | ~60–90 days internal fail (UNSOURCED, practitioner prior; see EH-M4 section) | If internal collections exhausted |
 | County Court Judgement | 3–6 months+ | CCJs rising: 179 (2022) → 349 (2023) |
 | Statute of limitations | 6 years from last payment | After 6 years, debt cannot be pursued through courts |
 
@@ -1432,3 +1432,63 @@ days), though the shortfall built up over months, so its recovery cell is the yo
 company's cash-forecast provision still drops a write-off with no invoice reference
 (`cash_forecast_provision._written_off`), so the company does not learn recovery from these pieces.
 That is the next step.
+
+## A leaver's debt: placed with an agency before or after it is written off? (2026-12-08, EH-M4)
+
+*Raised by the 2026-12-08 HARDEN Expert Hour on EP4 (EH-M4). The reviewer, a practitioner persona,
+knows the order as placement first, "at roughly 60-90 days", then write-off. The desk does the
+reverse: a closed account's balance is written off 365 days after its final bill
+(`company/billing/arrears_engine.CLOSED_ACCOUNT_WRITE_OFF_AFTER_FINAL_BILL_DAYS`) and placed 30 days
+after that (`collections_journey.DCA_PLACEMENT_DAYS`). The question is which order, and which day
+counts, a published source sets.*
+
+### What is published (ESTABLISHED unless marked)
+- **No licence condition sets either the order or a day count.** SLC 27 governs how a supplier
+  treats a customer in payment difficulty, and that covers an agency too: "ensure third party
+  representatives, such as debt collection agencies, abide by the same regulatory obligations and
+  treat customers fairly", and "do not escalate debt recovery actions too quickly" (Ofgem,
+  *Regulatory expectations on supporting customers in payment difficulty*, 27 Sep 2022: the expectations list, and
+  the section "Debt recovery actions"). The 2020 open letter on charge recovery says the same of a DCA: it must
+  "abide by the same regulatory requirements and contractual duties, including the Backbilling
+  Requirement" (Ofgem, open letter on SLC 21BA, May 2020). Neither letter dates anything.
+- **Ofgem's own description puts recovery effort before the write-off.** Suppliers "make estimates
+  (known as provisions) for the amount which will never be paid. They then adjust these estimates
+  over time and eventually finalise them through write-offs. Write-offs can take some time to
+  crystalise as suppliers attempt to recover the debt" (Ofgem, *Appendix 2: Debt-related costs*,
+  Dec 2024, §2.6). That is general. It does not name an agency or a clock.
+- **One supplier publishes collection after write-off.** "Enforcement activity continues in respect
+  of balances that have been written off", and receivables "are generally written off only once a
+  period of time has elapsed since the final bill" (Centrica plc, *Annual Report and Accounts
+  2025*, note 17, p.173; `final_account_debt_recovery_primary_check_2026-11-07.md`). Centrica
+  recovered £3m (2025) and £10m (2024) of previously written-off receivables.
+- **Suppliers differ, and Ofgem says so.** Suppliers differ in "how long they chase up bad debt
+  before writing it off" (Appendix 2, Dec 2024, §2.22). Citizens Advice reports that "some
+  suppliers are using Debt Collection Agencies (DCAs) while consumers are still trying to agree a
+  repayment plan", and asks Ofgem to "issue guidance on the appropriate situations in which
+  suppliers should use Debt Collection Agencies" (*The debt protection gap*, Apr 2024). So no such
+  guidance existed then.
+- **Consumer-facing pages give no day count.** British Gas: "if you don't pay your final bill, we
+  may pass your debt to an external debt collection agency". It gives no interval. The "60+ days"
+  figures on consumer-advice sites are unsourced and are not used here.
+- **NOT ESTABLISHED:** the "60-90 days internal fail" row in §1 above. It has no source on this
+  page, `debt_and_collections.md` does not carry it (checked 2026-12-08), and it is the reviewer's
+  practitioner prior. K4 makes it the practitioner's starting point, not the answer.
+
+### GAP (named)
+**GAP EH-M4: the order of placement and write-off on a closed account, and the placement lag, are
+not published.** The order is not settled either way: Ofgem describes recovery before write-off, and
+Centrica describes enforcement after it. They are compatible, since a supplier can place first and
+keep the agency working after write-off. No GB supplier publishes its placement day. What would
+close it: a supplier's collections-policy or DCA-panel disclosure, an Ofgem RFI summary, or a
+practitioner's figure (K4) taken as the starting point.
+
+### Design choice (unchanged, and why)
+The ladder's order is kept: write-off at 365 days after the final bill (a labelled convention, the
+far end of Centrica's published default range), then placement at +30 days (a SIMPLIFICATION). The
+drawn direction said to change the order only if a published source sets it, and none does.
+**Direction of the error, if the practitioner is right:** recovery reaches the books about a year
+later than it would at 60-90 days. Discounted, that understates CLV's recovery tail, and it does
+not create value the company did not earn. That is the safe direction (F11). The day count on the
+write-off barely moves the charge: closed debt over 90 days is already provisioned at 87.8%
+(`bad_debt_provisioning.md`). **What changes this:** the GAP closing with a published or
+practitioner order. Then `dca_placement_date` would key to the final bill, not to the write-off.
