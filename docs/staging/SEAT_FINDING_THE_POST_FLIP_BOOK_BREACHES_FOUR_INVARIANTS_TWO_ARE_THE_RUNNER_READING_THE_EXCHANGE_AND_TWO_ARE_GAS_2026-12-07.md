@@ -399,3 +399,9 @@ breach appears.**
   2. The same-period route yields to a read-confirmed step change (no same-season advance from before the
      latest change in level).
   3. The pair is then re-run at a commit carrying ae4fe0cd92, which moves 0396g's case on its own.
+
+**Redrawn 8 Dec after its landing (delivery item `d48-same-period-pair-grade-856758c1e9`).** All three asks
+are spent at b48dac1b12: (1) the HEAD book at 856758c1e9 reads ESTIMATED_RUN 7 > 6 (DOMAIN_INVARIANTS.md
+git= line confirmed); (2) the pair is graded above, against its own off twin; (3) the re-base was
+deliberately declined, for the reason above. Disposition: premise-spent. The remainder is the three-step
+design under the switch, which needs its own K8 page before any build.
