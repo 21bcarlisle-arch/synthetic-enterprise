@@ -16,16 +16,16 @@ director_rank: null
 atom: W2_30_per_household_half_hourly_electricity_and_seasonal_gas_shape
 blocked_by: []
 occurrences: 1
-state: open
+state: parked
 opened_at: '2026-10-17T00:00:00+00:00'
 chosen_at: null
 closed_at: null
 chosen_by: null
 done_evidence: null
 parked:
-  reason: build landed 89b48166d (electric prior bill at the cap model's 17.72p);
-    P1-P4 grade needs a book run, carried by continuation electric-prebound-p1-p4-graded-on-a-book,
-    which closes this item
-  revisit: '2026-12-08'
+  reason: build landed 857de9a4e (gas meter drawn given the dwelling, the cause the
+    8 Dec mix read named); Q1-Q4 pre-registered in the finding doc; grade is longjob-elec-meter-given-dwelling-pair-857de9a4e,
+    readout /var/tmp/se-elecheat/readout.json
+  revisit: '2026-12-10'
 obsolete: null
 finding_lane: W2_customer_generator
