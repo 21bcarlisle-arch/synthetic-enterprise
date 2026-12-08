@@ -22,4 +22,4 @@ Feed it the same wires the run already frames, and never the latent vulnerabilit
 2018 national registration share is about 24% (`debt_and_collections.md` §10.2). The book's
 registered share comes from the world's disclosure rate, not from that figure.
 
-**Disposition:** open.
+**Disposition:** done at `1adcbe0590` (wiring: consumer `psr_register`, triad `escalations_held`, run register fed only by framed wires, control `tests/background/test_the_run_hands_the_psr_register_to_the_collections_desk.py`). The book reading of `escalations_held`, with its prediction filed first, is not done here; it is handed on as `ep4-read-the-psr-hold-on-a-book`.
