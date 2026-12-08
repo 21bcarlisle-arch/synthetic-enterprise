@@ -53,14 +53,14 @@ def _close():
     return closing, by_leg, last
 
 
-def test_every_fate_of_a_level_leaver_is_reached_refund_partial_write_off_and_standing_debt():
+def test_every_fate_of_a_level_leaver_is_reached_refund_partial_write_off_and_shortfall_write_off():
     """One control over the partition: a close that refunds nothing, or writes everything off,
     fails here before any leg's value is read."""
     closing, written, _ = _close()
     fates = {
         "refund": closing["OVER"] < 0 and "OVER" not in written,
         "trimmed_write_off": 0 < written.get("PART", 0) < 50,
-        "standing_debt": closing["SHORT"] > written.get("SHORT", 0) > 0,
+        "shortfall_written_off": closing["SHORT"] == written.get("SHORT", 0) > 50,
         "plain_unchanged": written.get("PLAIN") == 50.0,
     }
     assert all(fates.values()), fates
@@ -70,7 +70,7 @@ def test_the_closing_balance_is_what_was_billed_less_what_the_bank_paid():
     closing, written, last = _close()
     assert closing["OVER"] == -30.0
     assert closing["PART"] == 10.0 and written["PART"] == 10.0
-    assert closing["SHORT"] == 70.0 and written["SHORT"] == 50.0
+    assert closing["SHORT"] == 70.0 and written["SHORT"] == 70.0
     assert closing["PLAIN"] == 50.0
     assert last["OVER"] == date(2020, 3, 19)
     assert "PLAIN" not in last

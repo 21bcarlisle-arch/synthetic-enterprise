@@ -1087,6 +1087,10 @@ def extract_report_data(run_output: dict) -> dict:
         # so the published per-household record could show only the ledger's per-bill notices and
         # never the desk's rungs, re-offers or statute-bar write-off. `None` for a run without one.
         "collections_journeys": phase2b.get("collections_journeys"),
+        # EP4 EH-M1/M2: each final-notice or agency rung the desk withheld, with its ground (the
+        # company's own PSR register, or a small balance). Forwarded so a book can be read for who
+        # was held; `None` for a run that predates it.
+        "collections_escalations_held": phase2b.get("collections_escalations_held"),
         # Every credit that posted valued on or before a day the desk had already walked, by route,
         # over all credits posted, and the dunning steps such credits cleared after issue over the
         # dunning steps issued. Counts and twenty examples here; every row is in the world-truth

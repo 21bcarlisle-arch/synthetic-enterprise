@@ -195,6 +195,29 @@ def build_account_ledger(cust, as_of, *, desk_in_book=False):
                     "description": stage["note"],
                 })
 
+    # A case on no bill (invoice 0): a level leaver's shortfall, written off and placed at close
+    # (EH-M3). The per-invoice loop above never reaches it, so its write-off and what the agency
+    # brought in are posted here, and the desk's posting below nets it as the same closing event.
+    for arr in cust.get("arrears_history", []):
+        if arr["invoice_number"] != 0:
+            continue
+        for stage in arr["stages"]:
+            if stage["date"] > as_of:
+                break
+            if stage["stage"] == "WRITTEN_OFF":
+                entries.append({
+                    "date": stage["date"], "type": "write_off", "invoice_number": 0,
+                    "amount_gbp": round(-stage["amount_gbp"], 2), "info_amount_gbp": None,
+                    "method": None, "description": stage["note"],
+                })
+            elif stage["stage"] in ("RECOVERED", "SOLD"):
+                entries.append({
+                    "date": stage["date"], "type": "recovery_note", "invoice_number": 0,
+                    "amount_gbp": 0.0, "info_amount_gbp": round(stage.get("amount_gbp", 0.0), 2),
+                    "method": "dca" if stage["stage"] == "RECOVERED" else "debt_sale",
+                    "description": stage["note"],
+                })
+
     # The desk's write-off of the closed account, this leg's share of what the page had not already
     # written off that day (`desk_write_off_postings`). Without it 121 accounts the company wrote off
     # printed GBP 17,782.71 the page never wrote off (4dee9854a4 book).

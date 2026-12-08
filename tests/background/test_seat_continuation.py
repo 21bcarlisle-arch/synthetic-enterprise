@@ -123,6 +123,9 @@ def test_an_embargo_the_draw_CANNOT_READ_is_refused_at_hand_off_and_one_it_can_i
     assert "{A,B}" in str(exc.value), "the refusal must quote the phrase it could not read"
     with pytest.raises(ValueError):
         _hand(store, "until", what="DO NOT DRAW until origin/main carries the landing of x. Grade.")
+    with pytest.raises(ValueError):  # MUTATION: drop `_EMBARGO_TAIL` and this is stored
+        _hand(store, "tail", what="DO NOT DRAW BEFORE /var/tmp/o/A_1.json EXISTS, "
+                                  "and not before 2026-12-15T12:00Z. Grade.")
     for i, readable in enumerate((
         "DO NOT DRAW BEFORE /var/tmp/o/A_1.json EXISTS. DO NOT DRAW BEFORE /var/tmp/o/B_1.json EXISTS.",
         "DO NOT DRAW BEFORE 10:45 on 2026-09-18, then grade.",

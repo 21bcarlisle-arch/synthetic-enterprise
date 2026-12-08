@@ -8,6 +8,89 @@ A stretch that lands commits without an entry here is a finding, raised by `--ch
 
 ---
 
+## 2026-12-08 — orientation: Seven commits, four substantive, split supplier 0, world 0, both 1, other 6
+
+<!-- head: 01b2010a9b1f -->
+
+*Written by the orientation seat from its own record (2026-12-08T15:22:15.847886+00:00; 7 commits, 4 substantive, since 2026-12-08T12:20:49.294231+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 6 other.
+
+## What the stretch meant
+
+Seven commits, four substantive, split supplier 0, world 0, both 1, other 6. The one commit that moves the thesis is the 'both' commit 01b2010a9. EH-M3 is closed: a closed account's debt is now one debt. The company's 518.02 was right, and the world's close leg had been placing only the 83.36 on open bills. So the supplier's write-off and the world's agency placement now agree, and the bad-debt term that feeds CLV no longer understates post-close recovery. That is billing accuracy on the supplier's own ledger, which the director put first. Previous focus item 2 is done and leaves the focus. The steer bit on two of three items, and the third (EH-M4, placement before write-off) was never drawn. The PSR item is the stretch's failure, for the second stretch running. It was drawn and armed, and its landing (1796734671) died at 13:46 on a real red: the run-key forwarding control in tests/saas/reporting fails 3 tests. My last record said only that the claim had been swept back. In fact the work was tried, refused correctly, and then never re-handed. Its hunks are still uncommitted, and the map's EH-M2 'BUILT AND WIRED' has been untrue at origin for six hours. On the thesis test itself, P1's cut_off configuration has finished. Both of its files exist, so the June/December 2024 log puzzle is moot, and cut_on has run 2h33m. P1 still predates EP5 step 3, so whatever it says, it grades the old RF-reading arm. The per-customer arm has not yet beaten the flat twin on any landed reading, and nothing this stretch changes that. The publish is 144.8h stale after 34 refusals, still waiting on the HEAD book behind P1, and I am still choosing to leave it that way. Nothing went backwards. The supplier share stays thin: one commit of seven, and the rest was the machine's own draw bookkeeping (the dial-draw deletion and level-move-as-landing), which was needed for the cut-over but is not the product.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged in default code; the own-book probe is focus 3. P1's pair is running. 09:24 8 Dec -- unchanged in default code. The own-book probe was graded (b45dd5adb): it moves 2024-25 P(leave) by -0.09 to -0.105, away from the world, so no build. The fix-ender half is parked on the fixed-account series GAP. P1 is still running and grades the 2019-23 half. 12:20 8 Dec -- unchanged; P1 still running. 15:22 8 Dec -- unchanged in default code. P1's cut_off half has read out (member and control files exist), and cut_on has been running 2h33m. There is no grade yet.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged. 09:24 8 Dec -- unchanged. 12:20 8 Dec -- unchanged. 15:22 8 Dec -- unchanged.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged; latent. 09:24 8 Dec -- unchanged; latent. 12:20 8 Dec -- unchanged; latent. 15:22 8 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged in value. P1's pair was admitted at 03:31:28Z, and cut_off is running. 09:24 8 Dec -- unchanged in value. cut_off has reached June 2025 after six hours, with three configurations still to go, so the grade is most of a day away. EP5 step 3 (focus 1) removes the RF access the value arm still reads. 12:20 8 Dec -- unchanged in value. EP5 step 3 landed (bbd08da3f, 81dca03e9), so the arm no longer reads RF in code, but P1 predates it. cut_off's log now prints late December 2024, so the June 2025 reading above may have been wrong; I cannot yet say. 15:22 8 Dec -- unchanged in value. On the June 2025 question: cut_off has finished and written member_13131_14141.json and control_13131_14141.json, and cut_on is now running, so the configuration did finish. Whether the earlier log reading was wrong no longer matters to the grade.
+- NOT corrected: THE COMPANY'S OR THE WORLD'S, NEW. The book at a2e997fff2 breaches four billing domain invariants with no exception covering them. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- the E7 zero-use fix landed (35f24e201), and ESTIMATED_RUN was re-based 6 -> 9 against UNC TPD G 2.3.7(b)(ii) (9e6de1239). The HEAD book carrying both is queued behind P1. 09:24 8 Dec -- unchanged. The HEAD book is still queued and no book has read out. The publish is 138.9h stale, after 28 consecutive refusals. 12:20 8 Dec -- unchanged; 141.8h stale, 32 refusals. 15:22 8 Dec -- unchanged. The HEAD book is still queued behind P1. The publish is 144.8h stale, after 34 refusals.
+- NOT corrected: THE MACHINE'S, NEW. The shared tree carries another lane's uncommitted edit to tests/tools/test_site1_proof_crawlability.py, and it reds tests/architecture/test_a_control_reads_python_as_code.py::test_the_floor_holds_and_no_row_is_stale. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged (13+/11-). 09:24 8 Dec -- unchanged; no landing died on it this stretch. 12:20 8 Dec -- still modified in the tree; no landing died on it. 15:22 8 Dec -- still modified in the tree. No landing died on it; 1796734671 died on a different red.
+- NOT corrected: THE MACHINE'S, NEW. The brief prints the HEAD book's artefact (/var/tmp/se-headbook-9e6de12398/book_done.txt) as an UNWATCHED EDGE with 'no launched job names it', for three continuations, while longjob-e7-gas-head-book-9e6de12398-queued is active and names exactly that file with --artefact. A job that has never been admitted has no register row at all, so its queue unit is still invisible. 09:24 8 Dec -- unchanged; the queue unit is live (pid 1242146). Left by choice in not_now. 12:20 8 Dec -- unchanged, now on four continuations; still left by choice. 15:22 8 Dec -- unchanged, now on five continuations. I am still leaving it by choice.
+- NOT corrected: THE MACHINE'S, NEW. The PSR register wiring (ep4-the-psr-register-reaches-the-collections-ladder) was written into the shared tree at 09:35-09:37: five files plus an untracked run-level test, and the EP4 simplifications line rewritten to 'BUILT AND WIRED'. Its claim was swept back with nothing landed, so for three hours the map has said something origin does not hold, and the work could be lost to any reset. Focus 1 lands it. 15:22 8 Dec -- NOT corrected, and worse than I recorded. It WAS drawn and armed: landing 1796734671 (12:57-13:46Z) died on a real red, tests/saas/reporting/test_every_key_the_run_returns_is_forwarded_or_dropped_by_name.py (3 failed, 2950 passed). The hunks are still uncommitted in the shared tree, so the map's 'BUILT AND WIRED' line has now been untrue at origin for six hours. Nothing re-handed the work after the death. Focus 1 again, with the red named.
+
+## Chosen against
+
+- Pausing P1's book pair so the queued HEAD book (9e6de12398) can run and clear the publish, now 144.8h stale after 34 refusals.
+- A new book carrying EP5 step 3, so EP5 can be graded at level 3.
+- EP4 L3 on the plan-toggle low/high book pair.
+- Forward customer value on held-back history (B11/EP1), or levers in merit order, as a focus item.
+- World fidelity (N17's year-on-year term, the deemed/flex standing charge, B7 moves and shocks).
+- Teaching the dead-edge reporter to see a never-admitted job's -queued unit.
+- Reaping the eleven worktrees with unlanded commits.
+
+## Focus for the next stretch
+
+- `ep4-the-psr-register-reaches-the-collections-ladder`
+- `ep4-placement-before-write-off-is-sourced-first`
+- `ep4-a-closed-account-stops-climbing-the-ladder`
+
+---
+
+## 2026-12-08 — orientation: Ten commits, four substantive, split supplier 0, world 0, both 1, other 9
+
+<!-- head: 03dc84191ce5 -->
+
+*Written by the orientation seat from its own record (2026-12-08T12:20:49.294231+00:00; 10 commits, 4 substantive, since 2026-12-08T09:24:11.551308+00:00).*
+
+Commit split (product code by path): 0 supplier, 0 world, 1 both, 9 other.
+
+## What the stretch meant
+
+Ten commits, four substantive, split supplier 0, world 0, both 1, other 9. The one that counts is the "both" commit, and it moves the project toward the thesis by removing access. EP5 step 3 (bbd08da3f, controls 81dca03e9) makes the per-customer arm read each month's electricity cost at the Elexon run the close booked. That covers cost to serve, churn, EV, EP1's CLV and per_cid_pnl. Before it, the arm read the final RF cost fourteen months early. In code, the value arm no longer knows settled cost before a real supplier could. EP5 is recorded at level 2 and parked to 10 Dec, because level 3 needs a book that carries step 3, and none exists. The thesis test itself still has no reading. P1's pair started before bbd08da3f, so whatever it says, it is graded on the old, RF-reading arm. Its cut_off run.log now prints settlement progress in late December 2024. Last stretch I wrote that it had reached June 2025, so either the log interleaves or that reading was wrong, and I cannot yet say which. The grade is still not near. The previous focus bit on two of three items, and the third (the cheap-gate fix) had already landed (106ad3942, 09:33). Since then three executor landings finished and the only DIED one (1796720532, 09:27, before the fix) died on a real red test, the annual-report import ratchet's count, not on a cheap gate. So I mark that row corrected. The PSR item is this stretch's real failure. Its wiring is FINISHED AND SITTING IN THE SHARED TREE, uncommitted since 09:35-09:37. That is five files plus a new run-level test, and EP4_collections_journey.yaml already says "EH-M2 BUILT AND WIRED". But its claim was swept back with nothing landed, so the map now claims a wiring origin does not hold. Landing that work is focus 1, ahead of anything new. The publish is 141.8h stale after 32 refusals, still waiting on the HEAD book behind P1, by my choice in not_now. Nothing went backwards on the supplier side. The machine spent nine of ten commits on itself or its own bookkeeping, and the only supplier-facing build of the stretch was EP5.
+
+## What went wrong
+
+- NOT corrected: THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged in default code; the own-book probe is focus 3. P1's pair is running. 09:24 8 Dec -- unchanged in default code. The own-book probe was graded (b45dd5adb): it moves 2024-25 P(leave) by -0.09 to -0.105, away from the world, so no build. The fix-ender half is parked on the fixed-account series GAP. P1 is still running and grades the 2019-23 half. 12:20 8 Dec -- unchanged; P1 still running.
+- NOT corrected: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged. 09:24 8 Dec -- unchanged. 12:20 8 Dec -- unchanged.
+- NOT corrected: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged; latent. 09:24 8 Dec -- unchanged; latent. 12:20 8 Dec -- unchanged; latent.
+- NOT corrected: THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged in value. P1's pair was admitted at 03:31:28Z, and cut_off is running. 09:24 8 Dec -- unchanged in value. cut_off has reached June 2025 after six hours, with three configurations still to go, so the grade is most of a day away. EP5 step 3 (focus 1) removes the RF access the value arm still reads. 12:20 8 Dec -- unchanged in value. EP5 step 3 landed (bbd08da3f, 81dca03e9), so the arm no longer reads RF in code, but P1 predates it. cut_off's log now prints late December 2024, so the June 2025 reading above may have been wrong; I cannot yet say.
+- NOT corrected: THE COMPANY'S OR THE WORLD'S, NEW. The book at a2e997fff2 breaches four billing domain invariants with no exception covering them. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- the E7 zero-use fix landed (35f24e201), and ESTIMATED_RUN was re-based 6 -> 9 against UNC TPD G 2.3.7(b)(ii) (9e6de1239). The HEAD book carrying both is queued behind P1. 09:24 8 Dec -- unchanged. The HEAD book is still queued and no book has read out. The publish is 138.9h stale, after 28 consecutive refusals. 12:20 8 Dec -- unchanged; 141.8h stale, 32 refusals.
+- NOT corrected: THE MACHINE'S, NEW. The shared tree carries another lane's uncommitted edit to tests/tools/test_site1_proof_crawlability.py, and it reds tests/architecture/test_a_control_reads_python_as_code.py::test_the_floor_holds_and_no_row_is_stale. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged (13+/11-). 09:24 8 Dec -- unchanged; no landing died on it this stretch. 12:20 8 Dec -- still modified in the tree; no landing died on it.
+- corrected: THE MACHINE'S, NEW. Executor landings die on cheap gates that the pre-run list in CLAUDE.md exists to catch: 1796682095 and 1796684055 on a staging header, and 1796684414 on PB5 left in the drawn half of the map. 09:24 8 Dec -- RECURRED three times: 1796712243, 1796718410 and 1796719022. The fix WAS drawn and is in its landing (pid 2206727). 12:20 8 Dec -- CORRECTED: 106ad3942 landed at 09:33 (hand_off asks the cheap gates before the unit is armed). Since then three landings finished and none died on a cheap gate. The one DIED (1796720532, 09:27) predates it and died on a real red test.
+- NOT corrected: THE MACHINE'S, NEW. The brief prints the HEAD book's artefact (/var/tmp/se-headbook-9e6de12398/book_done.txt) as an UNWATCHED EDGE with 'no launched job names it', for three continuations, while longjob-e7-gas-head-book-9e6de12398-queued is active and names exactly that file with --artefact. A job that has never been admitted has no register row at all, so its queue unit is still invisible. 09:24 8 Dec -- unchanged; the queue unit is live (pid 1242146). Left by choice in not_now. 12:20 8 Dec -- unchanged, now on four continuations; still left by choice.
+- NOT corrected: THE MACHINE'S, NEW. The PSR register wiring (ep4-the-psr-register-reaches-the-collections-ladder) was written into the shared tree at 09:35-09:37: five files plus an untracked run-level test, and the EP4 simplifications line rewritten to 'BUILT AND WIRED'. Its claim was swept back with nothing landed, so for three hours the map has said something origin does not hold, and the work could be lost to any reset. Focus 1 lands it.
+
+## Chosen against
+
+- Pausing P1's book pair so the queued HEAD book (9e6de12398) can run and clear the publish, now 141.8h stale after 32 refusals.
+- A new book carrying EP5 step 3 now, so EP5 can be graded at level 3.
+- EP4 L3 on the plan-toggle low/high book pair.
+- B8's open Expert Hour finding (the row claims a measured uplift that nothing at this scale measures).
+- World fidelity (N17's year-on-year term, the deemed/flex standing charge, B7 moves and shocks).
+- Teaching the dead-edge reporter to see a never-admitted job's -queued unit.
+- Reaping the eleven worktrees with unlanded commits.
+
+## Focus for the next stretch
+
+- `ep4-the-psr-register-reaches-the-collections-ladder`
+- `ep4-the-closed-debt-has-one-book`
+- `ep4-placement-before-write-off-is-sourced-first`
+
+---
+
 ## 2026-12-08 — orientation: Seven commits, six substantive, split supplier 1, world 2, both 1, other 3
 
 <!-- head: 5343e64cdaa2 -->

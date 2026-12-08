@@ -151,3 +151,32 @@ home a microwave, where EFUS 2017 has 89.7%. See
 characteristics". The 2011 Table 14 row by persons (80-87%) is inside its own sampling error, so it
 is not used. The world's mean falls from 56 to 50.5 kWh/yr, and an owner's year stays at 56. See
 `docs/staging/SEAT_FINDING_A_HOME_OWNS_A_MICROWAVE_AT_EFUS_2017_NOT_ALWAYS_2026-10-09.md`.
+
+**The one-person kettle step, two HES cuts reconciled into a range, 2026-12-08.** The step that the
+2026-10-15 addendum to the kettle finding asked for had two published sizes. Both come from the same 234 kettle
+owners in the same five household types (Intertek Table 8: 34/35/29/78/74 homes):
+
+| Source | One person | Rest | One ÷ rest |
+|---|---|---|---|
+| CAR/Loughborough/Element, *Electrical appliances at home: tuning in to energy saving* (DECC/DEFRA, Nov 2013), p.87, by size | 116 (n 67) | 189 (n 167) | **0.61** (t −5.6) |
+| Same report, p.87, by type: single pensioner 124 (33), single non-pensioner 105 (33) | 114.5 | 189 | 0.61 |
+| Intertek R66141 Table 23 (above), single types 141/153, weighted by the CAR type n's | 147 | 174.5 | **0.84** |
+
+Each source is internally consistent. CAR's type rows re-add to 168 and Table 23's re-add to 167, so neither
+row is a typo. The CAR report says it seasonally adjusted each one-month home with a fitted "electric
+cooking" curve built from the 26 year-long homes (pp.8–9). Table 23's annualisation is not described in
+the pages read, and Intertek warns (p.326) that type × appliance cells "can vary considerably". Season
+cannot close the gap by sampling alone. The kettle's seasonal range is 32% of its mean (CAR p.146), so a home's
+month factor has an SD of about 0.11, and over 33 homes that is a standard error of about 2%, not 25%.
+**GAP: why the two cuts differ.** It can only be settled from the HES microdata (UK Data Service, read
+off-repo under W11).
+
+**What is established, and what the world should carry.** The sign is established: one-person homes boil less
+in both cuts. Above two people neither shows a significant headcount effect (CAR: 3 persons t 1.4, 4+ t 1.5).
+Two persons run high in CAR (190 against 156, t 2.7), and Table 23 does not cut by size. The size is a
+stated belief with a range: **one-person ÷ two-or-more = 0.61–0.84**. Today's FLAT world gives 1.0
+(singles 166–168), so it sits above both cuts. The source note: the t-test tables that the texture page's
+2026-10-15 section credits to "Powering the Nation 2 (2014), pp. 79–87" are in the 2013 CAR report. PtN2 is
+its 33-page summary, and it carries none of them. That page is corrected beside the claim.
+Read from `assets.publishing.service.gov.uk/media/5a7c2e05ed915d7d70d1d17a/electricity_survey_2_tuning_in_to_energy_saving.pdf`
+and `.../5a7ebc67e5274a2e87db192b/Powering_the_Nation_2_260614.pdf`, 2026-12-08.

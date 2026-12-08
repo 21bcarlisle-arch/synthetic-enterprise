@@ -720,8 +720,9 @@ no world draw changed.
 **What is published, per home and per category.** No source in reach publishes a per-home split of active use into
 short bursts and long draws. HES 2012's final report (Intertek R66141 §7.5, Figs 289–324) gives the split as averages
 by household type only. Its early findings and its consumer-archetypes report (Element Energy, seven clusters) add no
-per-home composition either. The HES microdata (UK Data Service) were not read. **But Powering the Nation 2 (DECC/DEFRA
-2014, pp. 79–87, "Assess electricity demand for products with high agency") publishes Student t-tests per appliance
+per-home composition either. The HES microdata (UK Data Service) were not read. **But the HES further-analysis report *Electrical appliances at home: tuning in to energy saving* (CAR for DECC/DEFRA,
+Nov 2013, pp. 79–87, "Assess electricity demand for products with high agency"; corrected 2026-12-08 -- first cited
+here as Powering the Nation 2, which is its 33-page summary and carries no t-tests) publishes Student t-tests per appliance
 category**, giving group sizes, means and t. The within-group SD can be backed out as s = |m1 − m2| ÷ (|t| √(1/n1 + 1/n2)),
 assuming the pooled-variance test. Over the household-size rows (|t| ≥ 1):
 
@@ -783,7 +784,7 @@ predicted 0.4–0.7). The prediction assumed the long draws were narrow, and the
    (median step ÷ (mean − p5)), and the same to the world. That says whether the gap lives in the base share or in the
    steps per unit of active use. The LCL raw partitions are no longer cached, so it was not run here.
 3. **A fidelity defect independent of texture:** the cooking class does not scale with headcount and has no
-   between-home spread, which contradicts PtN2's owner-only kettle rows (one-person homes 116 kWh/yr against 189,
+   between-home spread, which contradicts the 2013 CAR report's owner-only kettle rows (cited here first as PtN2) (one-person homes 116 kWh/yr against 189,
    t −5.6). It is appended to `SEAT_FINDING_THE_KETTLE_DOES_NOT_SCALE_WITH_HEADCOUNT_IN_HES_2026-10-09.md`
    (atom W2_30), which fitted the kettle flat. It is not built here, because it moves the world digest and the
    value arms, and the arm above shows it buys W1_29 nothing.

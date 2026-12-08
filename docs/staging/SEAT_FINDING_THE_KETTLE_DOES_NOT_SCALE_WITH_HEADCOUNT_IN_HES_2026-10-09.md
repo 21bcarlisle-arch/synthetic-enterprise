@@ -139,3 +139,18 @@ Two HES-derived facts that this finding's FLAT fit does not carry. They are read
 Neither moves W1_29's texture. A per-home cooking factor at HES's spread moved r(texture, size) by under 0.01 on four
 seeds. Both belong to this finding's W2_30 refit. Build them with the next digest-moving change, since either one
 redraws the world.
+
+## Addendum 2026-12-08 (worker): the park's two blockers are gone, and the build is defined
+
+1. **The publish wedge is closed.** Both findings behind the 001e4f680a refusal were closed done on 2026-11-26.
+2. **The two cuts are reconciled into a range, but their disagreement is not explained.** The "PtN2" rows are
+   in the 2013 CAR report (*tuning in to energy saving*, p.87). Its by-type rows give singles 124/105,
+   which agree with its own 1-person 116. Table 23 gives 141/153. Both use the same 234 owners and add back to
+   167–168. The one-person ÷ rest ratio is **0.61 (CAR) to 0.84 (Intertek)**. Why they differ is a GAP that
+   only the microdata can settle. Written up in `what_a_cooking_appliance_uses_in_a_year_hes_2012.md`
+   (2026-12-08 section), which is the K8 page for the build.
+
+**The build (W2_30, digest-moving, one variable at a time).** (a) The kettle takes a one-person step. The ratio
+is a stated belief across 0.61–0.84, and the boil is refitted so the all-owner mean stays at 167. Pre-register
+the type table against both cuts first. (b) After that, as a separate change, a per-home kettle factor at
+CV 0.55. Re-take the value arms after both.

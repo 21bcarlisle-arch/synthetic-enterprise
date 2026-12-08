@@ -63,10 +63,14 @@ from simulation.arrears_engine import (
     _DD_FAILURE_PROB,
     _LATE_DAYS,
     _ON_TIME_PROB,
+    _post_writeoff_stages,
     _tone_for_bill,
     bill_due_date,
     bill_issue_date,
     paid_on,
+)
+from simulation.arrears_engine import (
+    LEVEL_SHORTFALL_KEY as _LEVEL_SHORTFALL_KEY,
 )
 from simulation.arrears_engine import (
     age_at_close_days as _age_at_close_days,
@@ -1326,6 +1330,25 @@ def generate(run_json_path=None, out_path=None):
                 inv["payment_status"] = "paid_late" if repaid else "settled_by_credit"
 
         invoice_number += 1
+
+    # A level leaver's shortfall, which sits on no bill, is written off and placed at close under its
+    # own key (`LEVEL_SHORTFALL_KEY`). It is a case with no invoice (number 0), so the page writes off
+    # and places what the P&L does: without it the desk's 434.66 of OCC-00909e50a521's 518.02 printed
+    # with no placement (EH-M3, company_debt_management.md "one debt").
+    for (cid, period_end, _commodity), wo in sorted(write_offs.items()):
+        if not period_end.endswith(_LEVEL_SHORTFALL_KEY) or cid not in invoices_by_cid:
+            continue
+        # No collection was returned and no notice went on it, so the case is the write-off and
+        # what the agency did, nothing before (`arrears_stages` would print a DD return).
+        gbp = round(wo["amount_gbp"], 2)
+        arrears_by_cid.setdefault(cid, []).append({
+            "case_id": "ARR-%s-%s" % (cid, period_end), "invoice_number": 0, "arrears_gbp": gbp,
+            "opened_date": wo["date"].isoformat(),
+            "stages": [{"stage": "WRITTEN_OFF", "date": wo["date"].isoformat(), "amount_gbp": gbp,
+                        "note": "Level direct debit shortfall written off at close"},
+                       *_post_writeoff_stages(gbp, wo["date"],
+                                              age_at_close_days=_age_at_close_days(wo))],
+        })
 
     # ADVISOR_STEER_BILL_ARITHMETIC.md Defect 2 (2026-07-11): an invoice whose
     # arrears case reaches WRITTEN_OFF on or before the book's reference date

@@ -12,7 +12,7 @@ Sources: Ofgem debt/arrears indicators, Citizens Advice, Watt-Logic, Ofgem PPM r
 | Repayment plan offer | Before further action | SLC 27.8: must be based on ability to pay; must be offered before escalating |
 | Disconnection notice (7 days) | 28 days after written demand | Earliest possible: demand + 28d + notice + 7d = ~5 weeks minimum |
 | PPM warrant / disconnection | After 7-day notice | PPM now requires court warrant + vulnerability check; disconnection extremely rare |
-| External DCA referral | ~60–90 days internal fail | If internal collections exhausted |
+| External DCA referral | ~60–90 days internal fail (UNSOURCED, practitioner prior; see EH-M4 section) | If internal collections exhausted |
 | County Court Judgement | 3–6 months+ | CCJs rising: 179 (2022) → 349 (2023) |
 | Statute of limitations | 6 years from last payment | After 6 years, debt cannot be pursued through courts |
 
@@ -1401,3 +1401,126 @@ the starting point, not the answer.
 4. **Every withheld escalation is recorded**, with its ground and the balance it was withheld on,
    once per journey, rung and ground (`CollectionsJourneyDesk.escalations_held`). A hold that is
    never counted cannot be shown to be too wide.
+
+## A closed account's debt is one debt: what is written off is what is placed (2026-12-08, EH-M3)
+
+### The rules (ESTABLISHED)
+- **The account has one balance.** A credit is payments in excess of the charges (SLC 27.16), and the
+  final bill states the balance of the account (SLC 27.17). What a leaver owes is that balance, not a
+  list of bills: on a level direct debit, the months the collection fell short of the bill leave a
+  debit that sits on no single invoice and is still owed (`home_moves.md` s.8.8b).
+- **DERIVED:** a supplier writing off a closed account writes off its balance, and a debt it places
+  with an agency is the balance it wrote off. Two different amounts for one debt is two ledgers, not
+  two decisions.
+
+### What was measured
+On the published book (974 accounts), 34 closed accounts had their written-off debt placed with an
+agency. On 11 of them, the company wrote off more than the world placed. In each case the gap was
+exactly the part of the write-off that sits on no invoice, the level shortfall: 1,038.92 GBP in all,
+434.66 GBP of it on OCC-00909e50a521. The other 23 agreed to within the penny rounding of the
+published recovery share. The trace: the company wrote off the ledger's balance, which is right
+(billed less collected less deemed: 1,270.36 - 657.96 - 94.38 = 518.02 on OCC-00909e50a521). The
+world's close leg capped each piece at what one bill still owed, so the level shortfall reached
+neither its bad debt nor the agency.
+
+### Design choice (`collections_journey.closing_write_off_by_bill`)
+On a level schedule, what the open bills cannot hold of the one balance is written off as one piece
+with no bill, as the desk's own `arrears_engine.owed_by_invoice` already posts it. The world places
+that piece with the final bill, and the account page prints it as a case on no invoice: its write-off
+and what the agency brought in. **Named limits:** the piece reads the final bill's age at close (0
+days), though the shortfall built up over months, so its recovery cell is the younger one. The
+company's cash-forecast provision still drops a write-off with no invoice reference
+(`cash_forecast_provision._written_off`), so the company does not learn recovery from these pieces.
+That is the next step.
+
+## A leaver's debt: placed with an agency before or after it is written off? (2026-12-08, EH-M4)
+
+*Raised by the 2026-12-08 HARDEN Expert Hour on EP4 (EH-M4). The reviewer, a practitioner persona,
+knows the order as placement first, "at roughly 60-90 days", then write-off. The desk does the
+reverse: a closed account's balance is written off 365 days after its final bill
+(`company/billing/arrears_engine.CLOSED_ACCOUNT_WRITE_OFF_AFTER_FINAL_BILL_DAYS`) and placed 30 days
+after that (`collections_journey.DCA_PLACEMENT_DAYS`). The question is which order, and which day
+counts, a published source sets.*
+
+### What is published (ESTABLISHED unless marked)
+- **No licence condition sets either the order or a day count.** SLC 27 governs how a supplier
+  treats a customer in payment difficulty, and that covers an agency too: "ensure third party
+  representatives, such as debt collection agencies, abide by the same regulatory obligations and
+  treat customers fairly", and "do not escalate debt recovery actions too quickly" (Ofgem,
+  *Regulatory expectations on supporting customers in payment difficulty*, 27 Sep 2022: the expectations list, and
+  the section "Debt recovery actions"). The 2020 open letter on charge recovery says the same of a DCA: it must
+  "abide by the same regulatory requirements and contractual duties, including the Backbilling
+  Requirement" (Ofgem, open letter on SLC 21BA, May 2020). Neither letter dates anything.
+- **Ofgem's own description puts recovery effort before the write-off.** Suppliers "make estimates
+  (known as provisions) for the amount which will never be paid. They then adjust these estimates
+  over time and eventually finalise them through write-offs. Write-offs can take some time to
+  crystalise as suppliers attempt to recover the debt" (Ofgem, *Appendix 2: Debt-related costs*,
+  Dec 2024, §2.6). That is general. It does not name an agency or a clock.
+- **One supplier publishes collection after write-off.** "Enforcement activity continues in respect
+  of balances that have been written off", and receivables "are generally written off only once a
+  period of time has elapsed since the final bill" (Centrica plc, *Annual Report and Accounts
+  2025*, note 17, p.173; `final_account_debt_recovery_primary_check_2026-11-07.md`). Centrica
+  recovered £3m (2025) and £10m (2024) of previously written-off receivables.
+- **Suppliers differ, and Ofgem says so.** Suppliers differ in "how long they chase up bad debt
+  before writing it off" (Appendix 2, Dec 2024, §2.22). Citizens Advice reports that "some
+  suppliers are using Debt Collection Agencies (DCAs) while consumers are still trying to agree a
+  repayment plan", and asks Ofgem to "issue guidance on the appropriate situations in which
+  suppliers should use Debt Collection Agencies" (*The debt protection gap*, Apr 2024). So no such
+  guidance existed then.
+- **Consumer-facing pages give no day count.** British Gas: "if you don't pay your final bill, we
+  may pass your debt to an external debt collection agency". It gives no interval. The "60+ days"
+  figures on consumer-advice sites are unsourced and are not used here.
+- **NOT ESTABLISHED:** the "60-90 days internal fail" row in §1 above. It has no source on this
+  page, `debt_and_collections.md` does not carry it (checked 2026-12-08), and it is the reviewer's
+  practitioner prior. K4 makes it the practitioner's starting point, not the answer.
+
+### GAP (named)
+**GAP EH-M4: the order of placement and write-off on a closed account, and the placement lag, are
+not published.** The order is not settled either way: Ofgem describes recovery before write-off, and
+Centrica describes enforcement after it. They are compatible, since a supplier can place first and
+keep the agency working after write-off. No GB supplier publishes its placement day. What would
+close it: a supplier's collections-policy or DCA-panel disclosure, an Ofgem RFI summary, or a
+practitioner's figure (K4) taken as the starting point.
+
+### Design choice (unchanged, and why)
+The ladder's order is kept: write-off at 365 days after the final bill (a labelled convention, the
+far end of Centrica's published default range), then placement at +30 days (a SIMPLIFICATION). The
+drawn direction said to change the order only if a published source sets it, and none does.
+**Direction of the error, if the practitioner is right:** recovery reaches the books about a year
+later than it would at 60-90 days. Discounted, that understates CLV's recovery tail, and it does
+not create value the company did not earn. That is the safe direction (F11). The day count on the
+write-off barely moves the charge: closed debt over 90 days is already provisioned at 87.8%
+(`bad_debt_provisioning.md`). **What changes this:** the GAP closing with a published or
+practitioner order. Then `dca_placement_date` would key to the final bill, not to the write-off.
+
+## A leaver's debt leaves the on-supply ladder (2026-12-08, EH-M5)
+
+*Raised by the 2026-12-08 HARDEN Expert Hour on EP4 (EH-M5): a closed account still climbed to the
+final notice and the prepayment-or-agency rung after its last day supplied. Since 2026-11-23 the
+Consent gate has refused the meter itself (`account_still_supplied`). The rungs were still issued.*
+
+### What is established
+- **A meter is fitted, and a supply cut, at a supplied premise.** SLC 27.6(a)(iii) and 28.22
+  presuppose one. This is logic, already registered as `NO_PREMISE_STEP_AFTER_SUPPLY_ENDED`
+  (`company/compliance/domain_invariants.py`).
+- **A leaver's debt goes to final-account recovery.** A final bill, then collection, then
+  placement with an agency and write-off, in an order no source settles (GAP EH-M4 above;
+  Centrica AR 2025 note 17; British Gas: "if you don't pay your final bill, we may pass your debt to
+  an external debt collection agency").
+- **The ability-to-pay duties do not end with supply.** Ofgem's 2022 expectations bind third-party
+  agencies to "the same regulatory obligations". Nothing published releases a former customer's debt
+  from SLC 27.8's offer of an arrangement.
+- **NOT ESTABLISHED:** what letters a GB supplier sends a leaver between the final bill and
+  placement, and on what days. No supplier publishes a final-account letter cadence.
+
+### Design choice (`collections_journey.HELD_SUPPLY_ENDED`)
+From the day after the last day supplied (the company's own record, `note_supply_ended`), the two
+escalation rungs (`final_notice`, `prepayment_or_debt_agency`) are withheld on the ground
+`supply_ended`, by the same hold the small-balance and PSR grounds use. Each withheld rung is
+recorded in `escalations_held`. Reminders and the SLC 27.8 offer still run, because they are letters
+and the duty to offer stands. The debt then leaves by the closed-account write-off and placement
+(EH-M4). A rung issued on or before the last day supplied stands, because it was a supplied step.
+**Direction of the error:** a real supplier probably sends a leaver a final demand before placing
+the debt. This desk sends none, so the journey reads quieter than practice. It does not threaten
+action at a premise the company has left. Control:
+`tests/company/billing/test_a_closed_account_leaves_the_on_supply_ladder.py`.

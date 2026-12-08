@@ -64,9 +64,10 @@ NAMED SIMPLIFICATIONS.
   (4) The plan's debt is fixed at the overdue sum on the offer date and is not re-stated when
       other payments land meanwhile. A household that also pays down the same arrears by its
       ordinary payments ends its plan with the ledger in credit; a real desk would re-state the plan.
-  (5) The PSR hold reads the register the desk is handed (`psr_record`). The live consumer hands
-      none yet (`payment_observation_consumer`: "the PSR register is not handed to this consumer"),
-      so in a run no PSR household is held; the hold is reachable through an injected register only.
+  (5) The PSR hold reads the register the desk is handed (`psr_record`). A run hands the company's
+      own register, filled only by framed disclosures on each point's first supplied day, and reads
+      it per billing account (`PaymentObservationConsumer._psr_record_of_account`). A run with the
+      hidden vulnerability state off hands none, and then no PSR household is held.
       The small-balance level is None, so it is off everywhere (`SMALL_BALANCE_LEVEL_GAP`).
 """
 from __future__ import annotations
@@ -166,6 +167,13 @@ SMALL_BALANCE_LEVEL_GAP = (
 #: The grounds an escalation is withheld on, recorded in `CollectionsJourneyDesk.escalations_held`.
 HELD_SMALL_BALANCE = "small_balance"
 HELD_PSR = "priority_services_register"
+#: A closed account (the company's own record, `note_supply_ended`) leaves the on-supply ladder the
+#: day after its last day supplied: the final notice and the prepayment-or-agency rung are steps
+#: towards action at a premise it no longer supplies (EH-M5). Its debt goes the leaver's way --
+#: letters and the SLC 27.8 offer still run, then the closed-account write-off and placement
+#: (`_write_off_if_closed`, `dca_placement_date`, EH-M4). `company_debt_management.md`, "A leaver's
+#: debt leaves the on-supply ladder".
+HELD_SUPPLY_ENDED = "supply_ended"
 #: The ladder step on which SLC 27.8 has the company offer an affordable arrangement.
 PLAN_OFFER_STEP = "repayment_plan_offer"
 #: The residential rung on which the company asks for a prepayment meter by Consent (W2_42), the offer
@@ -285,18 +293,24 @@ def closing_write_off_by_bill(outstanding_gbp: List[float],
     the order it writes them, `index` into `outstanding_gbp` (what each bill still owes, oldest
     first). Its own accounting act on its own ledger (home_moves.md s.8.8b choice 4,
     LEVEL_DD_AREA_MAP S10). Off a level schedule every outstanding bill is written off whole. On one,
-    `one_balance_gbp` is the account's one closing balance, and no more is written off than it owes:
-    newest bill first, because an over-collection discharges the oldest first. The settlement walk
+    `one_balance_gbp` is the account's one closing balance, and exactly that is written off: newest
+    bill first, because an over-collection discharges the oldest first, and what the open bills
+    cannot hold (a level shortfall, which sits on no bill) as one last piece with index None, as
+    `arrears_engine.owed_by_invoice` posts it on the desk's ledger. Capping at the open bills dropped
+    that piece from the debt placed with the agency while the desk wrote it off: 434.66 of 518.02 on
+    OCC-00909e50a521 (EH-M3, company_debt_management.md "one debt"). The settlement walk
     (`simulation/arrears_engine.py`) keeps the bills and the date (KNIFE3, 2026-11-19)."""
     if one_balance_gbp is None:
         return list(enumerate(outstanding_gbp))
     owed = max(0.0, one_balance_gbp)
-    out = []
+    out: List[tuple] = []
     for i in reversed(range(len(outstanding_gbp))):
         take = round(min(outstanding_gbp[i], owed), 2)
         owed = round(owed - take, 2)
         if take > 0.005:
             out.append((i, take))
+    if owed > 0.005:
+        out.append((None, owed))
     return out
 
 
@@ -316,10 +330,13 @@ def bill_issued_for(due: dt.date) -> dt.date:
 
 #: Days from a closed account's write-off to its placement with a debt collection agency. The
 #: company's own collections timing (KNIFE3, 2026-11-19: the world held it as its own until then).
-#: SIMPLIFICATION, not a benchmark: docs/market_research/ASSUMPTIONS.md row "DCA placement window"
-#: is a named GAP -- no published post-write-off placement timing was found; the nearest published
-#: figure (60-90 days) is for the earlier internal-fail -> referral step. Doing it properly needs a
-#: supplier's own referral-policy disclosure; the error direction is unknown.
+#: SIMPLIFICATION, not a benchmark, and the ORDER is a GAP too (EH-M4, company_debt_management.md
+#: "A leaver's debt: placed with an agency before or after it is written off?"). No licence condition
+#: or published GB source sets when a closed account's debt is placed, or whether before or after
+#: write-off: Ofgem describes recovery before write-off (App. 2, Dec 2024, s.2.6), Centrica enforcement
+#: after it (AR 2025 note 17). The "60-90 days" practitioner figure has no published source. Kept
+#: after write-off because, if the practitioner is right, recovery lands about a year late, which
+#: understates CLV rather than flattering it (F11). The GAP closing moves the clock to the final bill.
 DCA_PLACEMENT_DAYS = 30
 
 
@@ -936,6 +953,9 @@ class CollectionsJourneyDesk:
     def _escalation_grounds(self, account_id: str, on: dt.date, view: dict) -> List[str]:
         """Why this account may not escalate on `on`, or [] where nothing holds it."""
         grounds = []
+        ended = self._supply_ended.get(account_id)
+        if ended is not None and on > ended:
+            grounds.append(HELD_SUPPLY_ENDED)
         level = self.small_balance_level_gbp
         if level is not None and (view.get("undisputed_overdue_gbp") or 0.0) < level:
             grounds.append(HELD_SMALL_BALANCE)
