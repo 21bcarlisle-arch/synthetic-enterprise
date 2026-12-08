@@ -708,3 +708,30 @@ def test_a_path_that_EXISTED_at_hand_off_does_not_hold_retirement_once_gone_but_
     item = json.loads(store.read_text())[0]
     hold = seat_continuation.retirement_hold(item, job_running=lambda job: False)
     assert hold is not None and str(out) in hold and str(salvage) not in hold
+
+
+def test_a_GUEST_OUTAGE_does_not_age_a_ripe_row_and_six_hours_of_uptime_still_expires_it(
+    store, monkeypatch
+):
+    """7 Dec: two grades with their held files on disk expired, undrawn, while the guest was down.
+
+    One row ripens 1 h before an 8 h outage. One hour after boot it has 2 h of uptime and must still
+    be live. With the same outage, 6 h of uptime after ripening must still expire it, and with no
+    outage at all it expires at its wall-clock window: the branch can still be taken.
+
+    MUTATION: drop the `guest_down_spans` loop from `_running_age` and the first leg fires;
+    subtract the outage twice and the second fires (both run 8 Dec).
+    """
+    t0 = 1_000_000.0
+    _hand(store, "ripe-before-the-outage", now=t0)
+    down = (t0 + 3600, t0 + 9 * 3600)
+    monkeypatch.setattr(seat_continuation, "guest_down_spans", lambda: [down])
+    after_boot = down[1] + 3600
+    assert [i["id"] for i in seat_continuation.live(now=after_boot, path=store)] == [
+        "ripe-before-the-outage"], "the outage hours aged the row out while nothing could draw it"
+    six_hours_up = down[1] + seat_continuation.STALE_AFTER_SECONDS - 3600 + 1
+    assert seat_continuation.live(now=six_hours_up, path=store) == [], (
+        "six hours of uptime did not expire the row: the outage discount swallowed the expiry")
+    monkeypatch.setattr(seat_continuation, "guest_down_spans", lambda: [])
+    assert seat_continuation.live(now=after_boot, path=store) == [], (
+        "with no outage the row survived 10 h of wall clock: expiry cannot fire")

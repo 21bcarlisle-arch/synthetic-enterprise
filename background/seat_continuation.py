@@ -483,9 +483,50 @@ def _running_age(since: float, at: float) -> float:
     six hours ran out while nothing could draw them, so Monday's restart found the thesis
     comparison's readers gone with every input on disk. Freshness is a measure of how far the tree
     has moved under a judgement, and a paused tree does not move.
+
+    A POWERED-OFF TREE DOES NOT MOVE EITHER (2026-12-07). The guest was down 13:31Z-21:56Z;
+    `renewal-belief-p2-probe-pair-grade` and `s8-win-leg-pair-grade` had their held files on disk
+    before it went down and expired during it, undrawn, and no brief named them. Outage spans come
+    from `guest_down_spans` and are subtracted like the off spans, without counting twice the
+    hours that were both.
     """
     from background import tick_mode
-    return (at - since) - tick_mode.off_seconds(since, at)
+    off = tick_mode.off_seconds(since, at)
+    down = both = 0.0
+    for lo, hi in guest_down_spans():
+        lo, hi = max(lo, since), min(hi, at)
+        if hi > lo:
+            down += hi - lo
+            both += tick_mode.off_seconds(lo, hi)
+    return (at - since) - off - down + both
+
+
+_DOWN_CACHE: tuple[float, list[tuple[float, float]]] = (0.0, [])
+
+
+def guest_down_spans() -> list[tuple[float, float]]:
+    """[(last journal entry of boot k, first entry of boot k+1)], in epoch seconds.
+
+    `journalctl --list-boots` is the record the machine already writes; on 7 Dec it bracketed the
+    outage to the second (13:31:27Z / 21:56:34Z). A gap between boots is time nothing could draw.
+    Never raises: no journal reads as no outage, which is the behaviour before this existed.
+    Cached for a minute because `live()` asks once per row.
+    """
+    global _DOWN_CACHE
+    now = time.time()
+    if now - _DOWN_CACHE[0] < 60:
+        return _DOWN_CACHE[1]
+    spans: list[tuple[float, float]] = []
+    try:
+        import subprocess
+        out = subprocess.run(["journalctl", "--list-boots", "-o", "json", "--no-pager"],
+                             capture_output=True, text=True, timeout=10).stdout
+        boots = sorted((b["first_entry"] / 1e6, b["last_entry"] / 1e6) for b in json.loads(out))
+        spans = [(a[1], b[0]) for a, b in zip(boots, boots[1:]) if b[0] > a[1]]
+    except Exception:
+        spans = []
+    _DOWN_CACHE = (now, spans)
+    return spans
 
 
 def _age(item: Mapping, at: float) -> float:

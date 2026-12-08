@@ -179,6 +179,10 @@ def _no_real_tick_mode(monkeypatch):
     monkeypatch.setattr(tick_mode, "MODE_FILE", scratch / "tick_mode.json")
     monkeypatch.setattr(tick_mode, "SPAWN_FILE", scratch / "spawns.json")
     monkeypatch.setattr(tick_mode, "HISTORY_FILE", scratch / "history.jsonl")
+    # The guest's boot record is the box's too: a real outage inside a test's real-clock window
+    # would otherwise keep a row live that the test expects expired (8 Dec, the 7 Dec outage).
+    from background import seat_continuation
+    monkeypatch.setattr(seat_continuation, "guest_down_spans", lambda: [])
 
 
 @pytest.fixture(autouse=True)
