@@ -192,3 +192,35 @@ which is the s5 formula with its parts mapped onto what the world holds:
 
 What this removes and what it keeps: the meter's local offset now stays in its AQ (s5 point 1). The
 basis's warm lean (s5 point 2) does not, and is GAP 5. No read or correction error is added (GAP 2).
+
+## 7. Which read opens the AQ (read 8 Dec 2026: closes GAP 3 and corrects GAP 1)
+
+UNC TPD Section G v6.27 (14 Sep 2026), para 2.3.7, read from the Joint Office's PDF. **[H]**
+
+- **Closing read.** "the Qualifying Meter Reading which was submitted in the AQ Read Submission
+  Period, or if more than one ... the Qualifying Meter Reading with the latest Read Date" (2.3.7(a)).
+- **Opening read, Class 3 or 4.** "the Valid Meter Reading for which the Read Date is nearest to the
+  target date", where the target date "is the date which is 365 Days before the Read Date of the AQ
+  Closing Reading". An equal-distance tie goes to "the Valid Meter Reading with the later Read Date".
+  Readings "less than 9 months or more than 36 months before the Read Date of the AQ Closing Read"
+  are excluded (2.3.7(b)(ii), (c)).
+- **No qualifying opening read.** No AQ is calculated, and the prevailing AQ stands (2.3.8).
+- **Cadence.** Xoserve recalculates monthly when a read is accepted by the 10th, and the AQ goes live on
+  the 1st of the next month (Xoserve help centre, *Annual Quantity (AQ)*, read 8 Dec 2026). **[H]**
+
+**What this settles.** The rolling AQ does **not** use the latest 9-month pair. It uses the read nearest
+a year back. So a heat pump fitted mid-supply reaches a real AQ only once the nearest-a-year opening
+read falls after the install: up to about a year, not "within months". GAP 1's sentence above
+overstated how fast a real AQ follows. The company's `annualised_advance_kwh` already takes the read
+nearest 365 days back. So on PROS-2017-0396g, at the Jan 2019 close, it opens on the change-of-supply
+opening read (27 Dec 2017, register 0, which `monthly_bill_assembly` seeds). That read is 400 days
+back (35 from the target), against 306 days for the Mar 2018 actual (59 from the target). Xoserve
+would take the same read if a CoS read counts as a Valid Meter Reading for the AQ; that point is [L],
+not re-read. Its 2019 over-estimate is therefore a real supplier's lag, not the company's defect.
+
+**Two differences in the company's code, both small, carried here and not yet built:**
+1. **Tie-break.** `min(spans)` orders by (distance, date), so an equal-distance tie goes to the
+   earlier read. The UNC sends it to the later one.
+2. **Upper limit.** `MAX_ADVANCE_DAYS` is 731 days, shared with electricity. Gas allows 36 months.
+   Under nearest-365 a 24-36 month read is chosen only when nothing inside 24 months qualifies, so the
+   difference bites only on a meter read rarely.

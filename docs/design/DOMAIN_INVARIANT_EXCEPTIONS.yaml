@@ -124,7 +124,7 @@ exceptions:
   # blind and graded on the 1a02c46116 book. Grade and causes beside the pre-registration,
   # docs/staging/records/SEAT_PREREGISTRATION_THE_SECOND_COLD_READS_CLASSES_GRADED_ON_THE_1A02C46116_BOOK_2026-10-28.md.
   - invariant: INV_ESTIMATED_RUN_CONSISTENT_WITH_THE_METER
-    scope: 6 of 4,258 runs of estimated bills on the 001e4f680a book (graded 26 Nov, the gate's own record; the same six on 3d3a8ee691, the first book after b3f3a23f6f), all electricity, all above 3 and all in summer, all cause (a). SYN-2016-215 Jun-Jul 2021 and Jul-Aug 2023, SYN-2016-221 Jun-Jul 2021, SYN-2016-565 Jun-Jul 2019, PROS-2017-0364 Jun-Jul 2022, PROS-2016-0203 May-Aug 2022
+    scope: 9 of 2,418 runs of estimated bills on the ae4fe0cd92 book (graded 8 Dec on its printed pages), each cause read. (a) PROS-2016-0203 May-Aug 2022, PROS-2019-0302 Jun-Jul 2021, SYN-2016-565 Jun-Jul 2019. (b) OCC-984394008a4bg gas Jun-Aug 2023, PROS-2016-0374g Jul-Aug 2023, PROS-2019-0302g May-Jul 2024. (c) PROS-2017-0396g Apr-Aug 2018, Oct-Dec 2018, Feb-Sep 2019
     reason: >-
       Traced 2026-10-29 (E2 in the printed-register finding). The estimator bills the annualised advance
       spread by the class-average shape, and the world's aggregate shape matches it (Jun to Aug: gas 7.8%
@@ -156,9 +156,18 @@ exceptions:
       premise on its own meter's AQ, and the row left on the next book. The six that remain are (a) and nothing else.
       PROS-2016-0203 is (a) by cause (two-rate electrically heated, Jun-Aug billed on the class shape). Grade in
       docs/staging/SEAT_FINDING_THE_GAS_AQ_FIX_CLEARS_ITS_ROW_AND_TIPS_NEW_GAS_ACCOUNTS_TO_OVER_BILLING_2026-11-26.md.
+      Re-based 2026-12-08 UP from 6 to 9 on the ae4fe0cd92 book, with every run read (the publish-wedge draw;
+      the grade is in SEAT_FINDING_PROS_2017_0396G_..._2026-12-07.md). Three things moved since 26 Nov. First, the
+      premise that (b) would leave under the same-period rule is spent: b48dac1b12 graded the switch, and it stays
+      off (INV_ESTIMATE_FOLLOWS_THE_LATEST_ACTUAL_READS 0 -> 482). Second, ae4fe0cd92 moved 0396g's heat pump onto
+      the meter at the install, and its runs went from 1 to 3. Third, UNC TPD G 2.3.7(b)(ii) opens a Class 3/4 AQ
+      on the read nearest 365 days back, here the change-of-supply read, so the 2019 run is a real AQ's lag (c),
+      not the company's defect. (a): PROS-2019-0302 is electrically heated (winter ~1,400 kWh/month against 233
+      in Jun-Aug, gas ~2,000 kWh/yr, cooking only) and is on a single-rate PC1 meter. (b): 0302g's gas is a flat
+      cooking/DHW load, under-billed in summer on EUC01B, as on OCC-984394008a4bg.
     filed: 2026-10-29
-    retired_by: none. All six on the 001e4f680a book are (a), the row's lawful tail under a published practice (section 11). A gas run like (b) would leave under British Gas's same-period-last-year rule, which is not built (section 11)
-    max_breached: 6
+    retired_by: none. All nine are (a), (b) or (c), each a lawful tail under a published practice (section 11; UNC TPD G 2.3.7). A cause outside these three, or a tenth run, re-opens the row
+    max_breached: 9
   # 2026-10-30: two rows that read UNCHECKABLE on the raw export are graded (leg one reads the five uncheckable
   # rows), on the 9553d403b7 book. Each breach count below is that book's, to be re-based on the next fresh run's
   # grade. Grade, causes and the three rows that stay ungraded on the runner, with why, in
