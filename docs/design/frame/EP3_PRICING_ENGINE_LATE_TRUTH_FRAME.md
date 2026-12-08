@@ -486,3 +486,31 @@ So **four of the ten are not EP3's subject at all**: they are named here only be
 3. **The deletes in the adjudication** are cheap and reversible. They can land in any lane without
    opening EP3, because they remove code nothing runs.
 4. **Losses (F10)** go to the world lane as a fidelity item first.
+
+---
+
+# Pass 5 (2026-12-08): re-grade at HEAD 33cc512619, against the book of 856758c1e9
+
+Pass 4 found nothing to re-grade. Since then, company, saas and simulation commits have landed that
+touch EP3's subject, so the saturation no longer holds. Each finding was measured again. The book is
+`docs/reports/run_output_latest.json`, stamped 856758c1e9. It is the last book run, not a published
+one: the publisher refused it on two domain invariants that are not about pricing.
+
+| Pass-3 finding | At HEAD | How measured |
+|---|---|---|
+| Ten-module adjudication | **Done by other lanes.** renewal_pricing_engine, price_elasticity, portfolio_repricing, tariff_smoothing, pricing/cost_to_serve and market/llf_register are all gone. `saas/cost_to_serve.py` is the one cost-to-serve module. | `ls` |
+| F10 losses absent on both sides | **Closed.** The world settles electricity losses (`simulation/hedged_settlement.py`, `SETTLEMENT_LOSSES_APPLIED`, prereg 2026-11-24). The company always prices them (07c824ad60: 410 of 410 strikes recompute at 1.0000). | grep, git log |
+| F9: the controller is on its clamp in 64.8% of firings | **Down to 10.4%.** portfolio_premium is at -5%/+15% on 61 of 589 firings. margin_surcharge is at 20% on 6 of 13. Median move against the strike is -1.25%; 81 of 1,039 renewals are unmoved. price_cap now fires on 450 of 1,039. | `rate_decomposition_log`, n=1,039 |
+| F9's unsourced 0.08 setpoint | **Dormant.** Since 2026-10-14 the setpoint is what the lookback's own terms were priced to earn (`renewal_rate_chain._priced_for_target`). The 8% applies only when a term in the window does not state that rate. In this book that happened on 0 of 589 readings (`target_margin_rate` is set on all 589 rows of `dynamic_pricing_log`). The constant now carries that origin and what doing it properly means. | `dynamic_pricing_log` |
+| F1: `eac_kwh` is a dead parameter | **Still true.** One rate (101.74) across 500 to 50,000 kWh at fwd 80, 2024-04-01. F1b still applies: the standing charge recovers fixed cost, so this is not a defect to fix in the unit rate. | `saas.tariff_pricing.price_fixed_tariff` |
+| F5: the value arm is not the published arm | **Still true.** `DecisionPolicy.renewal_margin_arm` defaults to `flat_rules`. `value_arm_log` is deliberately not published (`annual_report.PHASE2B_KEYS_NOT_PUBLISHED`). The value-based belief is being rebuilt under P1/P2 (53e8811dbc, 4572416a1c, both default-off, grades pending). | grep |
+| F2: no late cost truth | **Still true.** The billing true-ups in `company/billing/` are meter-read true-ups (K2, SLC 21BA), not settlement reconciliation. EP5 is still level 0 / idle. | grep |
+
+**What is left of EP3's BUILD.** Each remaining leg is already held somewhere else:
+- Switching on the value arm is held by the P1/P2 grades.
+- Late truth is held by EP5.
+- Removing the dormant 8% setpoint is a small refactor of `compute_portfolio_premium`'s default and
+  its 43 test and site references. Doing it would not change the book, because the 8% is never
+  reached.
+
+Nothing here is level-moving on its own. The item is parked until those legs report.

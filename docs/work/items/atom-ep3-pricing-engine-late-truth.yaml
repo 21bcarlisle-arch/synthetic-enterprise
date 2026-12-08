@@ -1,0 +1,32 @@
+id: atom-ep3-pricing-engine-late-truth
+title: 'EP3_pricing_engine_late_truth: level 0 -> 3 (idle)'
+lane: supplier
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#EP3_pricing_engine_late_truth
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: EP3_pricing_engine_late_truth
+blocked_by: []
+occurrences: 1
+state: parked
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked:
+  reason: 'pass 5 re-grade (frame doc): adjudication done, losses closed both sides,
+    clamp 64.8% -> 10.4%, 0.08 setpoint dormant and now carries its origin; the remaining
+    BUILD legs are held elsewhere -- value arm switch-on by the P1/P2 grades, late
+    truth by EP5 (L0) -- so a redraw before either reports cannot move the row'
+  revisit: '2026-12-22'
+obsolete: null
+finding_lane: B_commercial
+held: null

@@ -277,6 +277,11 @@ simplifications:
 
 
   ADJUDICATION of the ten dark modules. DELETE: renewal_pricing_engine (superseded by value_based_renewal), portfolio_repricing (it acts on EAC, which the price ignores), tariff_smoothing. DELETE or FOLD price_elasticity, after checking its citations against the knowledge layer. FOLD pricing/cost_to_serve into saas/cost_to_serve. PARK llf_register behind F10. OUT OF EP3: both segment_profitability (dedupe, finance lane), price_transparency_register and tariff_change_log (compliance lane; crm/tariff_notification is dark too, so the SLC 22 notice duty has no live implementation). The BUILD restatement: start from why the value arm is not the published arm.'
+- '2026-12-08 DISCOVER pass 5, level stays 0. Re-graded at HEAD 33cc512619 against the book of
+  856758c1e9 (frame doc, Pass 5). The adjudication is done by other lanes; F10 losses is closed on both
+  sides; F9''s clamp share fell from 64.8% to 10.4% (61 of 589); the 0.08 setpoint is dormant (0 of 589
+  readings use it) and now declares that origin. F1, F2 and F5 are still true. The remaining legs are
+  held by P1/P2 (value arm) and EP5 (late truth).'
 map_notes:
   origin_note: 'Portability constraint binds at design time, not on remediation: product must be first-class wherever fuel is one, and the cost stack keyed by REGIME rather than implicitly Ofgem, or a second market never fits behind this seam. The intra-year price cap (W3_1b) is a live constraint the engine must price INSIDE, not around. R12: the cap is a binding constraint, never a target to approach.'
   name: 'The pricing engine: ex-ante cost stack (wholesale, losses, network, policy, cost-to-serve, bad debt, capital) plus an explicit margin decision, priced against ESTIMATED costs and then reconciled as true-ups arrive. EPOCH2_EVIDENCE Q1 tested the director''s suspicion that prices are back-calculated rather than decided; this atom is the answer''s build half. Named in the ruling §1 as an Epoch-2 floor item.'

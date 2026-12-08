@@ -70,7 +70,14 @@ ADAPTIVE_LOOKBACK_MAX = 180         # ceiling (days)
 ADAPTIVE_VOL_MIN_BASELINE_STD = 0.5 # £/MWh; below this, vol ratio is undefined — keep base
 
 # Phase 17a: Portfolio learning premium — adjust tariff based on recent margin outcomes
-PORTFOLIO_TARGET_MARGIN_RATE = 0.08   # company targets 8% net margin on electricity revenue
+# NAMED SIMPLIFICATION, and a DORMANT one. No published source sets the margin a supplier should
+# aim for; the cap's EBIT allowance (1.9%, then ~2.5%) is a comparator, not an aim
+# (docs/domain_artefact_library/regulatory/price_cap_ebit_allowance.md). Since 2026-10-14 the
+# premium's setpoint is what the lookback's own terms were priced to earn
+# (`renewal_rate_chain._priced_for_target`); this 8% answers only when a term in the window does
+# not state that, which happened on 0 of 589 premium readings in the book of 856758c1e9.
+# To do it properly: when the aim is unstated, make no move, and delete this number.
+PORTFOLIO_TARGET_MARGIN_RATE = 0.08
 PORTFOLIO_PREMIUM_LOOKBACK = 4        # look at last N completed electricity terms (portfolio-wide)
 PORTFOLIO_PREMIUM_HALF_LIFE = 0.50    # fraction of gap to close per pricing cycle (50%)
 PORTFOLIO_PREMIUM_MIN = -0.05         # max tariff reduction if over-earning (5%)
