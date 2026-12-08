@@ -39,3 +39,25 @@ when it left, where a later missed bill re-runs the rung's Consent decision and 
 `prepayment_withheld`.
 
 **Disposition:** fix landed with this finding. The book reading is handed on.
+
+## The book reading, launched 2026-12-08 (not yet graded)
+
+No published book carries 24a3e1f222 yet: the newest, `c8a455f9d1`, was built at 372beda92f (1 Dec),
+and the PSR-hold probe still in the queue (`psr-hold-book-2017h1`) is pinned to b4435cb97c, also from
+before the fix. So I launched a plain full book at origin 4ab3d82071, which carries both 24a3e1f222 and
+the PSR wiring 1adcbe0590: long job `ep4-leaver-hold-book-4ab3d82071`, 200 min expected, 12.5 GB
+declared peak. It is queued behind three book jobs. The job builds customer pages from its own run in
+its own worktree and writes `/var/tmp/se-leaverbook-4ab3d82071/count.json`, then the artefact
+`book_done.txt`.
+
+**Counter checked against the reading above before launch.** `/var/tmp/se-leaverbook-4ab3d82071/count.py`
+takes the earliest `moved_out`/`churned` row in `timeline` and counts `collections_*` rows in `reaction_chain`
+dated after it. On the committed pages at 4ab3d82071 it reads final_notice 37, prepayment_or_debt_agency
+38, prepayment_withheld 38 and write_off 37, the table above exactly (326 pages carry a leave).
+On the SHARED tree's working copy of `site/data/customers` it reads 31, 33, 33 and 35 over 312 pages.
+Some lane has regenerated those pages in place and not committed them. That copy is not the published
+book, and it is not graded here.
+
+The prediction above stands as filed. It is also the PSR reading's prediction for this book: the held
+rows on ground `priority_services_register` are read off the same run (the 2017-H1 probe pre-registered 2;
+no full-book figure was filed, so the full-book count is a reading, not a grade).
