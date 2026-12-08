@@ -1064,3 +1064,10 @@ will re-fire the hold, so the next re-arm should move the file aside itself.
   together with a record-year gap found while scoping it: 2025 is billed at 2024's levy.
 - **Item 7 (placement)** was the weekly review's. It is moot now that 1-4 and 6 have landed.
 - **S7's one-variable book pair** is a switch-order obligation, not this steer's, and it stays queued behind S8's.
+
+## Redrawn 8 Dec as lane-0 `forward-chain-wind-fleet-on-the-net-flow-case`: premise spent
+
+The draw asked for the forward wind fleet on the net-flow case, passed to `derive_price`. `9c51a104a`
+already did this. `forward_year_inputs(year, case)` carries `wind_fleet_mw` from the same case, and
+`derive_price` refuses a forward year with no fleet. `tests/sim/test_weather_price_chain.py` re-run at
+draw time: 18 passed. Nothing rebuilt. The rest is item 5 (forward CfD levy), under its own 7 Dec finding.
