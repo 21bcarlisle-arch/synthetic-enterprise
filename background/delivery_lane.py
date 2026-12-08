@@ -5079,6 +5079,13 @@ def awaited_paths(item: dict) -> list[str]:
 _EMBARGO_PHRASE = re.compile(r"do\s+not\s+(?:draw|start)\s+(?:before|until)\b", re.IGNORECASE)
 
 
+#: A dated clause hung off another embargo: `grade-the-second-cut-over-window-on-15-dec` (8 Dec)
+#: said `DO NOT DRAW BEFORE /var/tmp/...sha EXISTS, and not before 2026-12-15T12:00Z`. Only the path
+#: was read, so it was drawn seven days early the minute the sha appeared, and nothing flagged it.
+_EMBARGO_TAIL = re.compile(r"\bnot\s+before\s+\*{0,2}(?:\d{4}-\d{2}-\d{2}|\d{1,2}:\d{2})",
+                           re.IGNORECASE)
+
+
 def unresolved_embargoes(text: str) -> list[str]:
     """Each `DO NOT DRAW BEFORE ...` phrase in `text` that neither grammar above can read.
 
@@ -5089,8 +5096,12 @@ def unresolved_embargoes(text: str) -> list[str]:
     is quoted, not given, as in `awaited_paths`.
     """
     readable = {m.start() for g in (_EMBARGO, _EMBARGO_PATH) for m in g.finditer(text)}
-    return [text[m.start():m.start() + 90] for m in _EMBARGO_PHRASE.finditer(text)
-            if m.start() not in readable and not (m.start() > 0 and text[m.start() - 1] == "`")]
+    dated = [m.span() for m in _EMBARGO.finditer(text)]
+    phrases = [m.start() for m in _EMBARGO_PHRASE.finditer(text) if m.start() not in readable]
+    phrases += [m.start() for m in _EMBARGO_TAIL.finditer(text)
+                if not any(a <= m.start() < b for a, b in dated)]
+    return [text[i:i + 90] for i in sorted(phrases)
+            if not (i > 0 and text[i - 1] == "`")]
 
 
 def _embargoed(item: dict, now: float | None) -> bool:
