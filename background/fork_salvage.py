@@ -98,11 +98,39 @@ def scan_worktrees() -> list[dict]:
             current["locked_reason"] = line[len("locked"):].strip() or None
     if current:
         worktrees.append(current)
+    # A LOCKED tree is kept in the list, not dropped as "live": `worktree_is_live` reads a lock as a
+    # live writer, so filtering on it here meant `salvage_all` never saw a locked tree and its log
+    # read "of 3 worktrees" over a machine holding 180 pinned ones. Kept so the skip is named.
     return [w for w in worktrees
             if str(Path(w["path"]).resolve()) != main_path
             and w.get("branch") not in PROTECTED_BRANCHES
             and not w.get("bare")
-            and not _is_a_live_writers_worktree(w["path"])]
+            and (w.get("locked") or not _is_a_live_writers_worktree(w["path"]))]
+
+
+def launch_holds(records: list | None = None) -> dict[str, str]:
+    """{resolved tree path: job} for every UNSETTLED launch record that names the tree in `holds`.
+
+    Keyed to the RECORD, not the unit, unlike `seat_executor._held_by_a_live_long_job`, and on
+    purpose: that reader serves the REAPER, where a claim outliving its job is a permanent
+    exemption from deletion. Here the cost runs the other way. Skipping a held tree loses nothing
+    (its work stays on disk), while a salvage commit into a pinned run tree moves its HEAD off the
+    experiment: 6c1b045f4 did that to /var/tmp/p1book-wt on 2026-12-07 between the book pair's
+    launches, when no unit was running in it. Unreadable register: no holds (the lock still guards).
+    """
+    try:
+        if records is None:
+            from background import launch_liveness
+            records = launch_liveness.load()
+        out: dict[str, str] = {}
+        for r in records:
+            if not isinstance(r, dict) or r.get("claim") != "live" or r.get("settled_at"):
+                continue
+            for h in r.get("holds") or []:
+                out[str(Path(h).resolve())] = str(r.get("job") or "?")
+        return out
+    except Exception:  # noqa: BLE001 - a reader on the shutdown path must never raise
+        return {}
 
 
 def _is_a_live_writers_worktree(path: str) -> bool:
@@ -154,6 +182,7 @@ def salvage_worktree(worktree: dict, *, now: float | None = None) -> dict:
     if add.returncode != 0:
         return {"path": path, "branch": branch, "action": "FAILED",
                 "reason": f"git add failed: {add.stderr.strip()[:200]}"}
+    links = unstage_symlinks(path)
 
     message = (
         f"SALVAGE(auto): preserve this fork's uncommitted work at {stamp}\n\n"
@@ -167,13 +196,34 @@ def salvage_worktree(worktree: dict, *, now: float | None = None) -> dict:
     commit = _git("commit", "--no-verify", "-m", message, cwd=path)
     if commit.returncode != 0:
         low = (commit.stdout + commit.stderr).lower()
-        if "nothing to commit" in low:
-            return {"path": path, "branch": branch, "action": "NOOP", "reason": "nothing to commit"}
+        if "nothing to commit" in low or "no changes added" in low:
+            return {"path": path, "branch": branch, "action": "NOOP", "reason": "nothing to commit",
+                    "symlinks_refused": links}
         return {"path": path, "branch": branch, "action": "FAILED",
                 "reason": f"git commit failed: {(commit.stderr or commit.stdout).strip()[:200]}"}
 
     sha = _git("rev-parse", "--short", "HEAD", cwd=path).stdout.strip()
-    return {"path": path, "branch": branch, "action": "SALVAGED", "sha": sha}
+    return {"path": path, "branch": branch, "action": "SALVAGED", "sha": sha, "symlinks_refused": links}
+
+
+def unstage_symlinks(path: str) -> list[str]:
+    """Take every symlink back out of the index after `add -A`, and name them.
+
+    A link in a run tree points at THIS machine's state (`sim/cache` -> the shared cache), never at
+    work: 7a8aea435 committed one, it rode to main, and the trunk broke for every checkout without
+    that target. Deleting a tracked link is still staged; only an added or changed link is refused.
+    """
+    raw = _git("diff", "--cached", "--raw", "--no-renames", "-z", cwd=path)
+    if raw.returncode != 0:
+        return []
+    fields, links = raw.stdout.split("\0"), []
+    for meta, name in zip(fields[0::2], fields[1::2]):
+        parts = meta.lstrip(":").split()
+        if len(parts) >= 2 and parts[1] == "120000":
+            links.append(name)
+    if links:
+        _git("reset", "-q", "--", *links, cwd=path)
+    return links
 
 
 def main_tree_dirty_report() -> dict | None:
@@ -187,7 +237,8 @@ def main_tree_dirty_report() -> dict | None:
     return {"dirty_paths": len(r.stdout.strip().splitlines())}
 
 
-def salvage_all(*, worktrees: list[dict] | None = None, now: float | None = None) -> dict:
+def salvage_all(*, worktrees: list[dict] | None = None, now: float | None = None,
+                held: dict[str, str] | None = None) -> dict:
     """Salvage every dirty non-main worktree. THE entry point; never raises."""
     try:
         candidates = scan_worktrees() if worktrees is None else worktrees
@@ -195,11 +246,18 @@ def salvage_all(*, worktrees: list[dict] | None = None, now: float | None = None
         # pins a long run to (the value tests') are locked for exactly that reason. On 20 Nov a
         # salvage commit inside the locked /var/tmp/value-test-cut012 moved its diff off the pin and
         # the replication refused to start (exit 5). Skipped whether dirty or not, and named in the log.
+        holds = launch_holds() if held is None else held
         locked = [w for w in candidates if w.get("locked")]
         results = [{"path": w["path"], "branch": w.get("branch"), "action": "SKIPPED_LOCKED",
-                    "reason": w.get("locked_reason") or "locked, no reason given"} for w in locked]
-        results += [salvage_worktree(w, now=now) for w in candidates
-                    if not w.get("locked") and is_dirty(w["path"])]
+                    "reason": w.get("locked_reason") or "locked, no reason given",
+                    "held_by": holds.get(str(Path(w["path"]).resolve()))} for w in locked]
+        free = [w for w in candidates if not w.get("locked")]
+        held_trees = [w for w in free if str(Path(w["path"]).resolve()) in holds]
+        results += [{"path": w["path"], "branch": w.get("branch"), "action": "SKIPPED_HELD",
+                     "reason": f"held by launch record {holds[str(Path(w['path']).resolve())]}",
+                     "held_by": holds[str(Path(w["path"]).resolve())]} for w in held_trees]
+        results += [salvage_worktree(w, now=now) for w in free
+                    if w not in held_trees and is_dirty(w["path"])]
         salvaged = [r for r in results if r["action"] == "SALVAGED"]
         failed = [r for r in results if r["action"] == "FAILED"]
         return {
@@ -207,11 +265,32 @@ def salvage_all(*, worktrees: list[dict] | None = None, now: float | None = None
             "salvaged": len(salvaged),
             "failed": len(failed),
             "skipped_locked": len(locked),
+            "skipped_held": len(held_trees),
             "results": results,
             "main_tree": main_tree_dirty_report(),
         }
     except Exception as exc:                                  # pragma: no cover - defensive
         return {"scanned": 0, "salvaged": 0, "failed": 0, "results": [], "error": str(exc)}
+
+
+#: Name every skipped tree up to this many; past it, name only the ones a live launch record holds
+#: (the experiments in flight) and count the rest. This machine keeps ~180 locked trees, and a
+#: 180-line entry every tick would bury the one line that matters.
+NAME_AT_MOST = 10
+
+
+def _skipped_lines(results: list[dict]) -> list[str]:
+    skipped = [r for r in results if r["action"] in ("SKIPPED_LOCKED", "SKIPPED_HELD")]
+    named = skipped if len(skipped) <= NAME_AT_MOST else [r for r in skipped if r.get("held_by")]
+    lines = [f"    SKIPPED  {r['path']} ("
+             + (f"locked: {r['reason']}" if r["action"] == "SKIPPED_LOCKED" else r["reason"])
+             + (f"; held by launch record {r['held_by']}"
+                if r.get("held_by") and r["action"] == "SKIPPED_LOCKED" else "") + ")"
+             for r in named]
+    if len(named) < len(skipped):
+        lines.append(f"    SKIPPED  {len(skipped) - len(named)} further locked tree(s), "
+                     "not named (no live launch record holds them)")
+    return lines
 
 
 def format_report(summary: dict) -> str:
@@ -220,8 +299,7 @@ def format_report(summary: dict) -> str:
         return f"- [{stamp}] FORK-SALVAGE ERROR: {summary['error']}"
     if not summary["scanned"]:
         return f"- [{stamp}] FORK-SALVAGE: no non-main worktrees to check"
-    skipped = [f"    SKIPPED  {r['path']} (locked: {r['reason']})"
-               for r in summary["results"] if r["action"] == "SKIPPED_LOCKED"]
+    skipped = _skipped_lines(summary["results"])
     if not summary["salvaged"] and not summary["failed"]:
         head = ("all clean" if not skipped else "none salvaged") + " — nothing at risk"
         return "\n".join([f"- [{stamp}] FORK-SALVAGE: {summary['scanned']} worktrees, {head}",
@@ -233,6 +311,9 @@ def format_report(summary: dict) -> str:
             lines.append(f"    SALVAGED {r['branch']} -> {r.get('sha', '?')}  ({r['path']})")
         elif r["action"] == "FAILED":
             lines.append(f"    FAILED   {r['branch']}: {r['reason']}")
+        if r.get("symlinks_refused"):
+            lines.append(f"    REFUSED  {len(r['symlinks_refused'])} symlink(s) left unstaged in "
+                         f"{r['path']}: {', '.join(r['symlinks_refused'][:5])}")
     main = summary.get("main_tree")
     if main:
         lines.append(f"    NOTE: main worktree has {main['dirty_paths']} uncommitted paths "
