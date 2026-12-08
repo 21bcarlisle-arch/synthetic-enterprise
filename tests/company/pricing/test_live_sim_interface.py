@@ -63,7 +63,7 @@ class TestLiveSimInterfaceGetForwardPrice:
     def test_stub_methods_return_sensible_defaults(self):
         iface = LiveSimInterface()
         assert iface.get_customer_status("C1") == "active"
-        assert iface.get_settlement_data("M123", "2020-01-01")["_stub"] is True
+        assert iface.get_settlement_data("M123", "2020-01-01")["available"] is False
         iface.notify_churn("C1", "2020-01-01")    # should not raise
         iface.notify_acquisition("C2", "2020-01-01")  # should not raise
 
@@ -98,10 +98,10 @@ class TestLiveSimInterfaceDepth:
         iface = LiveSimInterface()
         assert iface.get_customer_status('UNKNOWN_CUSTOMER') == 'active'
 
-    def test_settlement_data_stub_flag_true(self):
+    def test_settlement_data_without_a_feed_is_unavailable(self):
         iface = LiveSimInterface()
-        data = iface.get_settlement_data('M123', '2020-01-01')
-        assert data['_stub'] is True
+        data = iface.get_settlement_data('M123', '2020-01-01', as_of='2020-06-01')
+        assert data['available'] is False and 'no settlement run feed' in data['reason']
 
     def test_notify_churn_populates_log(self):
         iface = LiveSimInterface()

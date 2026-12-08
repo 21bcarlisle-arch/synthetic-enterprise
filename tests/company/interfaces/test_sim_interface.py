@@ -20,11 +20,12 @@ from interface.contracts.flex_observable_seam import (
 )
 
 
-def test_stub_interface_get_settlement_returns_stub_flag():
+def test_a_settlement_read_with_no_feed_refuses_by_name():
     iface = StubSimInterface()
-    result = iface.get_settlement_data("1234567890123", "2016-01-01")
-    assert result["_stub"] is True
-    assert result["mpan"] == "1234567890123"
+    result = iface.get_settlement_data("1234567890123", "2016-01-01", as_of="2016-03-01")
+    assert result["available"] is False
+    assert "no settlement run feed" in result["reason"]
+    assert result["book_id"] == "1234567890123"
 
 
 def test_stub_interface_get_forward_price_electricity():
@@ -150,16 +151,10 @@ def test_acquisition_notification_stores_predecessor_id():
     assert iface.acquisition_notifications[0]["predecessor_id"] == "C1"
 
 
-def test_settlement_data_returns_period():
+def test_settlement_data_returns_the_delivery_month():
     iface = StubSimInterface()
     result = iface.get_settlement_data("1234567890123", "2016-06-01")
-    assert result["period"] == "2016-06-01"
-
-
-def test_settlement_data_returns_consumption_kwh():
-    iface = StubSimInterface()
-    result = iface.get_settlement_data("1234567890123", "2016-06-01")
-    assert "consumption_kwh" in result
+    assert result["period"] == "2016-06"
 
 
 def test_get_churn_estimate_returns_float_in_range():

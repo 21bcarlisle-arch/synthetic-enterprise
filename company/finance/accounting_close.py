@@ -69,7 +69,10 @@ import saas.payment_behaviour as _default_payment_model
 from company.billing.pre_bill_validation import validate_bills
 from company.billing.read_duty_register import read_visit_cost_schedule
 from company.compliance.domain_invariants import check_billed_clock_reconciles
-from company.regulatory.settlement_reconciliation import settlement_position
+from company.regulatory.settlement_reconciliation import (
+    settlement_position,
+    settlement_true_ups,
+)
 from saas.ledger import (
     build_ledger,
     derive_pnl,
@@ -79,6 +82,7 @@ from saas.ledger import (
     make_dd_back_billing_write_off_event,
     make_epg_receipt_event,
     make_read_visit_cost_event,
+    make_settlement_true_up_event,
 )
 
 __all__ = ["AccountingClose", "close_the_books"]
@@ -137,6 +141,7 @@ def close_the_books(
     payment_model: Any = None,
     back_billing_bars: list[dict[str, Any]] | None = None,
     level_dd_collections: dict[str, list[dict[str, Any]]] | None = None,
+    settlement_runs: Any = None,
 ) -> AccountingClose:
     """Close this run's books over the settled records and assembled bills.
 
@@ -163,6 +168,10 @@ def close_the_books(
         for it (the DD balance book's `bar_actions`), written off as revenue not collected.
     `level_dd_collections` — the level direct debits the households on one pay, the schedule the
         page ledger collects; cash is booked at those amounts and dates (`saas.ledger.build_ledger`).
+
+    `settlement_runs` — the Elexon runs the world published (`sim_interface.SettlementRunFeed`).
+        With it, each month's electricity cost is booked at the latest run published by the close
+        and each revision lands on its publication day (EP5); without it, at the records' cost.
 
     The SLC 21B.4 visits the billing run instructed are read off `bills` here, not handed in: each
     bill carrying `read_instruction_raised` is one visit at the area-round price
@@ -191,6 +200,11 @@ def close_the_books(
             for event in read_visit_cost_schedule(bills)
         ]
         + held_bill_epg_receipts(bills, held_bills)
+        + [
+            make_settlement_true_up_event(t["month"], t["run"], t["published_on"], t["amount_gbp"])
+            for t in (settlement_true_ups(settled_records, settlement_runs)
+                      if settlement_runs is not None else [])
+        ]
     )
 
     events = build_ledger(
@@ -221,7 +235,11 @@ def close_the_books(
     meta["billed_clock_reconciles_with_issued_bills"] = reconciles
     # The close's energy cost is not final: no month younger than RF (14 months) has settled, so
     # each month carries the run it stood on and whether a true-up is still owed (EP5).
-    meta["settlement_position"] = settlement_position(settled_records)
+    if settlement_runs is None:
+        meta["settlement_position"] = settlement_position(settled_records)
+    else:
+        meta["settlement_position"] = settlement_position(
+            settled_records, settlement_runs=settlement_runs)
 
     return AccountingClose(
         issued_bills=issued_bills,

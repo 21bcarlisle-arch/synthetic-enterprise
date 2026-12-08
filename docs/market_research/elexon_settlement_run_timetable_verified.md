@@ -109,9 +109,52 @@ was split out.
 
 **GAP: gas.** Gas reconciles under the UNC (Xoserve), not on Elexon's runs. Its cost is counted
 apart and named as a gap. It is never stamped with an electricity run.
-**GAP: the amount.** The stamp says which cost is provisional, not by how much it will move. The
-world sends no run-by-run revision (`get_settlement_data` is still a stub), so no true-up amount
-is posted yet.
+**GAP: the amount.** *(Superseded by the next section, EP5 step 2.)* The stamp said which cost is
+provisional, not by how much it will move, because the world sent no run-by-run revision.
+
+## What the initial run's volume is, and what the world uses for it (added 2026-12-08, EP5 step 2)
+
+**What the rules establish.** A non-half-hourly meter is settled on the data aggregator's figure,
+not on the supplier's bill. Until reads bracket a settlement day, that figure is the meter point's
+EAC (estimated annual consumption, kept by the data collector from successive reads) times the
+profile coefficient for the day. Once two reads bracket it, the annualised advance replaces it, run
+by run, which is why Elexon's NHH curve climbs 30/60/80/97% on actual data from R1 to RF.
+A wrong EAC "shifts energy between Suppliers" [P], `a_new_accounts_first_months_2026-10-30.md` §5,
+with BSCP504 s.4.2(5) for the EAC x profile coefficient expected advance. A day that reaches RF with
+no read stays settled on its EAC, and the GSP-level difference is spread by group correction
+(`back_billing_and_liability.md`, [D]/[M]). So a supplier keeps three ledgers on three clocks:
+settled on the EAC, billed on its own estimate, collected on a level debit.
+
+**How far the EAC is from the supplier's billed estimate: GAP.** Both are built from the same
+meter point's read history, but by different parties and methods. The EAC is annualised and
+profiled; the bill estimate follows the supplier's own rule. No published source found sizes the
+gap between them, for a book or a meter.
+
+**What the design chooses (stated simplification).** The world has no data collector and no EAC.
+`simulation/settlement_run_series.build_settlement_revision_log` takes the initial run's figure for
+a book-month as the true settled cost scaled by that month's billed-estimate-to-true consumption
+ratio, so the initial-to-RF gap comes from the meter-read model and is not invented. Two further
+simplifications, both named:
+- **RF equals the true cost.** In the record, an unread day stays on its EAC at RF and is corrected
+  at group level, so the RF figure for one supplier is not exactly its true consumption.
+- **The initial figure is known on the month's last day.** The real SF arrives a month later, and II
+  a week later. For a close taken at month end, the supplier would book its own accrual on the
+  same basis, so the date is not moved.
+
+The revisions then follow the verified timetable: R1, R2, R3 and RF at 2, 4, 7 and 14 months, each
+resolving 30.9/30.9/20.6/17.5% of the gap (the NHH increments above, normalised).
+
+**Printed at real inputs before the build (856758c1e9 book, electricity reads only).** The
+billed-estimate-to-true ratio per book-month runs from **0.927 to 1.110** across 114 months (mean
+1.010). Over the whole decade it is **1.0085**, so the initial run over-states cost by about 0.9%.
+In the 15 months a 2025-06-08 close holds short of RF, it runs from **0.971 (Aug 2024) to 1.045
+(Mar 2025)**. Individual months sit outside the non-HH ±4% band, which is flagged and not refused.
+
+**What crosses the seam.** A real supplier receives its settled volumes and costs per run from
+Elexon, per supplier BM unit and GSP group, not per MPAN ([M]: the settlement report flows were not
+read this pass). So the world hands the company a
+book-level feed per delivery month, and `sim_interface` returns only the runs published by the
+as-of date. A read of a run not yet published is refused by name.
 
 ## Sources
 

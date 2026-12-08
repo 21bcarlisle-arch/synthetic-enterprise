@@ -96,6 +96,27 @@ def make_settlement_event(record: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def make_settlement_true_up_event(
+    month: str, run: str, published_on: str, amount_gbp: float
+) -> dict[str, Any]:
+    """Cash out (or in): one settlement run's movement of a delivery month's electricity cost.
+
+    A `settlement_event` on purpose, so the P&L and the journal count it as wholesale cost (5001)
+    with the per-half-hour lines it adjusts. `amount_gbp` is the cost added by the run: the
+    initial run's figure less the records' cost, then each later run less the one before. Dated
+    on the day the run was published, which is the period the true-up lands in (EP5).
+    """
+    return {
+        "transaction_id": _tid("settlement_true_up", month, run),
+        "event_type": "settlement_event",
+        "timestamp": published_on,
+        "month": month,
+        "settlement_run": run,
+        "commodity": "electricity",
+        "amount_gbp": -amount_gbp,
+    }
+
+
 def make_capital_charge_event(record: dict[str, Any]) -> dict[str, Any]:
     return {
         "transaction_id": _tid(

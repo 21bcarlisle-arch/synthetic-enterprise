@@ -139,6 +139,76 @@ class _FlexEnrolmentDesk:
         return self._book
 
 
+class UnpublishedSettlementRun(LookupError):
+    """A settlement run was asked for before Elexon had published it."""
+
+
+class SettlementRunFeed:
+    """The supplier's settlement runs per delivery month, as Elexon publishes them (EP5 step 2).
+
+    A real supplier is sent its settled cost per run (SF/R1/R2/R3/RF) for its whole book, per BM
+    unit and GSP group, not per meter point, and each run arrives on its timetabled date. This feed holds
+    the world's revision log (`simulation.settlement_run_series.build_settlement_revision_log`)
+    and answers only for runs published on or before the date asked about. Asking for a run not
+    yet published raises `UnpublishedSettlementRun`, by name: the close would otherwise book the
+    final cost fourteen months before any supplier could know it.
+
+    `events_by_month` is `{"YYYY-MM": [event, ...]}`, each event carrying `run`,
+    `publication_date` and `value`. Knowledge: `docs/market_research/
+    elexon_settlement_run_timetable_verified.md`, "What the initial run's volume is".
+    """
+
+    def __init__(self, events_by_month):
+        self._runs = {
+            month: tuple(
+                (str(e.run), e.publication_date, float(e.value))
+                for e in sorted(events, key=lambda e: e.publication_date)
+            )
+            for month, events in events_by_month.items()
+        }
+
+    def months(self) -> list[str]:
+        return sorted(self._runs)
+
+    def published(self, month: str, as_of: dt.date) -> list[dict]:
+        """The runs for `month` published by `as_of`, oldest first. Empty before the first."""
+        return [
+            {"run": run, "published_on": day.isoformat(), "cost": value}
+            for run, day, value in self._runs.get(month, ())
+            if day <= as_of
+        ]
+
+    def run_cost(self, month: str, run: str, as_of: dt.date) -> float:
+        """One run's figure for `month`, refused if it was not published by `as_of`."""
+        for name, day, value in self._runs.get(month, ()):
+            if name == run:
+                if day > as_of:
+                    raise UnpublishedSettlementRun(
+                        f"{run} for {month} is published on {day.isoformat()}, after "
+                        f"{as_of.isoformat()}: no supplier holds it yet")
+                return value
+        raise KeyError(f"no {run} run for {month} in the feed")
+
+
+def _settlement_read(feed, book_id: str, period: str, as_of) -> dict[str, Any]:
+    """`get_settlement_data`'s one body: the book's runs for `period`'s month as at `as_of`."""
+    month = period[:7]
+    if feed is None:
+        return {"book_id": book_id, "period": month, "available": False,
+                "reason": "no settlement run feed attached: the world sent no runs"}
+    if as_of is None:
+        return {"book_id": book_id, "period": month, "available": False,
+                "reason": "as_of is required: a read without a date could reach unpublished runs"}
+    as_of = as_of if isinstance(as_of, dt.date) else dt.date.fromisoformat(str(as_of)[:10])
+    runs = feed.published(month, as_of)
+    return {
+        "book_id": book_id, "period": month, "as_of": as_of.isoformat(), "available": bool(runs),
+        "runs": runs,
+        "latest_run": runs[-1]["run"] if runs else None,
+        "cost": runs[-1]["cost"] if runs else None,
+    }
+
+
 class SimInterface:
     """Formal interface between the company layer and the simulation.
 
@@ -147,12 +217,13 @@ class SimInterface:
     is built.
     """
 
-    def get_settlement_data(self, mpan: str, period: str) -> dict[str, Any]:
-        """What did this meter consume in the given period?
+    def get_settlement_data(self, book_id: str, period: str, as_of=None) -> dict[str, Any]:
+        """What had settlement charged the book for this delivery month, as at `as_of`?
 
-        mpan: Meter Point Administration Number
-        period: ISO date string ('YYYY-MM-DD') or half-hourly period ('YYYY-MM-DD:SP')
-        Returns: {mpan, period, consumption_kwh, unit_rate_gbp_per_mwh}
+        book_id: the book. Elexon settles a supplier per BM unit, not per meter point.
+        period: ISO date ('YYYY-MM-DD'); its month is the delivery month.
+        Returns `{book_id, period, as_of, available, runs, latest_run, cost}` with only the
+        runs published by `as_of` (`SettlementRunFeed`), or `available: False` with a reason.
         """
         raise NotImplementedError
 
@@ -400,7 +471,8 @@ class StubSimInterface(SimInterface):
     so tests can assert on them.
     """
 
-    def __init__(self, *, flex_venue_clock=None, flex_registrations=None):
+    def __init__(self, *, flex_venue_clock=None, flex_registrations=None, settlement_runs=None):
+        self._settlement_runs = settlement_runs
         self._churn_notifications: list[dict] = []
         self._acquisition_notifications: list[dict] = []
         self._retention_notifications: list[dict] = []
@@ -408,14 +480,8 @@ class StubSimInterface(SimInterface):
         self._payment_methods: dict[str, str] = {}
         self._flex_desk = _FlexEnrolmentDesk(flex_venue_clock, flex_registrations)
 
-    def get_settlement_data(self, mpan: str, period: str) -> dict[str, Any]:
-        return {
-            "mpan": mpan,
-            "period": period,
-            "consumption_kwh": 0.0,
-            "unit_rate_gbp_per_mwh": 0.0,
-            "_stub": True,
-        }
+    def get_settlement_data(self, book_id: str, period: str, as_of=None) -> dict[str, Any]:
+        return _settlement_read(self._settlement_runs, book_id, period, as_of)
 
     def get_forward_price(self, fuel: str, delivery_date: str, term_months: int = 12) -> float:
         defaults = {"electricity": 120.0, "gas": 50.0}
@@ -511,7 +577,7 @@ class StubSimInterface(SimInterface):
         return {"sent": False, "reason": "stub seam: no household behind it to receive"}
 
     def get_flex_settlement_lines(self, unit_id: str) -> list:
-        # Stub: no live settlement feed (mirrors get_settlement_data zeros).
+        # Stub: no flex settlement feed.
         # The real settlement lines are produced SIM-side by
         # sim.flex_dispatch.emit_settlement_lines and measured by the harness.
         return []
@@ -567,8 +633,9 @@ class LiveSimInterface(SimInterface):
         OBSERVABLE. The same published price history `get_forward_price` reads, as one mean
         per calendar month. Any market participant can download it.
 
-    get_settlement_data(mpan, period)
-        STUB — returns zeros. In production would be observable (meter reads).
+    get_settlement_data(book_id, period, as_of)
+        OBSERVABLE — the runs Elexon had published for the book by `as_of`, from the
+        `SettlementRunFeed` the world attached; refuses by name with no feed or no date.
 
     get_customer_status(account_id)
         STUB — hardcoded "active". In production would be observable (CRM).
@@ -604,8 +671,10 @@ class LiveSimInterface(SimInterface):
     """
 
     def __init__(self, *, flex_venue_clock=None, flex_registrations=None, household_plans=None,
-                 contacts_received=None):
+                 contacts_received=None, settlement_runs=None):
         from company.crm.event_log import CompanyEventLog
+        # The world's settlement runs (`SettlementRunFeed`); read only through its as-of bound.
+        self._settlement_runs = settlement_runs
         # The world's record of what reached each household
         # (`simulation.contact_response.ContactsReceived`). Written here, never read company-side.
         self._contacts_received = contacts_received
@@ -649,14 +718,8 @@ class LiveSimInterface(SimInterface):
         records = self._load_price_records(fuel)
         return self._engine.get_forward_price(fuel, delivery_date, records, term_months=term_months)
 
-    def get_settlement_data(self, mpan: str, period: str) -> dict[str, Any]:
-        return {
-            "mpan": mpan,
-            "period": period,
-            "consumption_kwh": 0.0,
-            "unit_rate_gbp_per_mwh": 0.0,
-            "_stub": True,
-        }
+    def get_settlement_data(self, book_id: str, period: str, as_of=None) -> dict[str, Any]:
+        return _settlement_read(self._settlement_runs, book_id, period, as_of)
 
     def get_customer_status(self, account_id: str) -> str:
         return "active"

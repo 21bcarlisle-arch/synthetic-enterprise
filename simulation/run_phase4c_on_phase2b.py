@@ -79,6 +79,7 @@ from company.interfaces.customer_value import (
 )
 from company.interfaces.dd_review import annual_dd_review_view
 from company.interfaces.growth_desk import broker_commission_schedule
+from company.interfaces.sim_interface import SettlementRunFeed
 from company.interfaces.supply_book import (
     acquired_supply_points,
     incoming_occupant_supply_points,
@@ -119,6 +120,7 @@ from simulation.meter_reads import (
 from simulation.run_phase2b import CUSTOMERS as _PHASE2B_CUSTOMERS
 from simulation.run_phase2b import main as run_phase2b
 from simulation.settlement_clocks import refresh_settlement_scalars
+from simulation.settlement_run_series import build_settlement_revision_log
 from tools.contact_centre_port import ContactCentreMessage
 from tools.meter_read_port import MeterReadMessage
 
@@ -987,6 +989,17 @@ def main(report_end: str | None = None, policy=None, instructed_read_arm: str = 
     # (a HELD bill has not been issued, so its revenue must not be recognised;
     # `bills` itself stays the full unfiltered list for every other consumer)
     # moved WITH the gate it justifies, into that module's docstring.
+    # EP5 step 2: the world publishes its settlement runs. The initial run is the true electricity
+    # cost scaled by the book-month's billed-estimate-to-true consumption (the stand-in for the data
+    # aggregator's EAC, a GAP), and R1..RF true it up on Elexon's timetable. The company reads them
+    # only through the feed, which answers for runs published by the date asked
+    # (`docs/market_research/elexon_settlement_run_timetable_verified.md`).
+    _, settlement_runs_by_month, _ = build_settlement_revision_log(
+        [r for r in all_records if r.get("commodity", "electricity") != "gas"],
+        meter_read_log,
+        value_field="wholesale_cost_gbp",
+        meter_type="non_HH",
+    )
     books = close_the_books(
         all_records,
         bills,
@@ -1008,6 +1021,7 @@ def main(report_end: str | None = None, policy=None, instructed_read_arm: str = 
         back_billing_bars=[b for b in dd_balance_book.bar_actions
                            if b["customer_id"] in level_dd_schedule],
         level_dd_collections=level_dd_schedule,
+        settlement_runs=SettlementRunFeed(settlement_runs_by_month),
     )
     ledger_events = books.events
     ledger_pnl = books.pnl

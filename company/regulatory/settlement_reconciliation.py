@@ -282,7 +282,7 @@ def run_reached(settlement_day: date, as_at: date) -> str | None:
 
 
 def settlement_position(
-    settled_records: list[dict], as_at: date | None = None
+    settled_records: list[dict], as_at: date | None = None, settlement_runs=None
 ) -> dict:
     """Which run each month's ELECTRICITY energy cost stood on at the close, and how much is provisional.
 
@@ -290,8 +290,9 @@ def settlement_position(
     emitted its energy cost as FINAL, but at a close no month younger than 14 months has reached RF,
     so its cost is the supplier's provisional figure and later runs true it up in the period they
     land (`docs/market_research/settlement_rebilling_best_practice.md`, benchmark).
-    This reads the cost per month; it does not yet carry the provisional-to-final AMOUNT, which the
-    world does not send (`get_settlement_data` is still a stub).
+    With `settlement_runs` (`sim_interface.SettlementRunFeed`, EP5 step 2) each month also names
+    the latest run published by the close and the cost that run settled, which is what the close
+    books (`settlement_true_ups`). `wholesale_cost_gbp` stays the records' own cost.
 
     A month is stamped with the run its LAST day had reached, so a month that is part-way through
     a run counts as the earlier run. `as_at` defaults to the day after the last settlement date,
@@ -326,12 +327,18 @@ def settlement_position(
     for key in sorted(cost_by_month):
         year, month = int(key[:4]), int(key[5:7])
         run = run_reached(date(year, month, monthrange(year, month)[1]), close_day)
-        months.append({
+        row = {
             "month": key,
             "run": run,
             "provisional": run != "RF",
             "wholesale_cost_gbp": round(cost_by_month[key], 2),
-        })
+        }
+        if settlement_runs is not None:
+            published = settlement_runs.published(key, close_day)
+            row["booked_run"] = published[-1]["run"] if published else None
+            row["booked_cost_gbp"] = (round(published[-1]["cost"], 2) if published
+                                      else row["wholesale_cost_gbp"])
+        months.append(row)
     total = sum(cost_by_month.values())
     provisional = sum(m["wholesale_cost_gbp"] for m in months if m["provisional"])
     return {
@@ -343,5 +350,49 @@ def settlement_position(
         # A share of cost, not of months: both counts are of the same GBP over the same records.
         "provisional_share": (provisional / total) if total else None,
         "gas_cost_gbp": round(gas_cost, 2),
+        **({"booked_cost_gbp": round(sum(m["booked_cost_gbp"] for m in months), 2)}
+           if settlement_runs is not None else {}),
         "gas_position": "GAP: gas reconciles under the UNC on its own timetable, not modelled here",
     }
+
+
+def _electricity_cost_by_month(settled_records: list[dict]) -> tuple[dict[str, float], str]:
+    cost: dict[str, float] = {}
+    last_text = ""
+    for record in settled_records:
+        raw = record["settlement_date"]
+        text = raw.isoformat() if isinstance(raw, date) else str(raw)[:10]
+        last_text = max(last_text, text)
+        if record.get("commodity", "electricity") == "gas":
+            continue
+        cost[text[:7]] = cost.get(text[:7], 0.0) + float(record.get("wholesale_cost_gbp") or 0.0)
+    return cost, last_text
+
+
+def settlement_true_ups(
+    settled_records: list[dict], settlement_runs, as_at: date | None = None
+) -> list[dict]:
+    """The runs the close books, so each month's electricity cost is the latest run published.
+
+    EP5 step 2. The ledger posts every half hour at the cost the records carry, which is the
+    world's true (RF) figure. A supplier holds only what Elexon has published by its close, so
+    for each delivery month this returns the initial run's difference from the records' cost,
+    then each later run's movement, dated on its publication day. Posted together they make the
+    month's booked cost the latest published run; a run due after the close is not booked, and
+    `settlement_runs` refuses to hand it over (`sim_interface.SettlementRunFeed`).
+
+    Returns `[{month, run, published_on, amount_gbp}]`, `amount_gbp` the cost each adds.
+    """
+    cost_by_month, last_text = _electricity_cost_by_month(settled_records)
+    if not last_text:
+        return []
+    close_day = as_at or date.fromordinal(date.fromisoformat(last_text).toordinal() + 1)
+    out = []
+    for month in sorted(cost_by_month):
+        before = cost_by_month[month]
+        for run in settlement_runs.published(month, close_day):
+            out.append({"month": month, "run": run["run"], "published_on": run["published_on"],
+                        "amount_gbp": run["cost"] - before})
+            before = run["cost"]
+    return out
+

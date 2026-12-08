@@ -175,8 +175,6 @@ make the test green.
 # market-varying token here, and that is by construction rather than by luck.
 # Machine-read by
 # tests/architecture/test_market_at_the_seams.py. Exact in both directions.
-counterparty      company/interfaces/recorded_sim_interface.py         mpan         2
-counterparty      company/interfaces/sim_interface.py                  mpan         7
 counterparty      company/interfaces/sim_interface.py                  nbp          1
 market_quantity   company/interfaces/credit_refund_requests.py         gbp          5
 market_quantity   company/interfaces/dd_review.py                      gbp          3
@@ -187,7 +185,7 @@ market_quantity   company/interfaces/point_in_time_view.py             gbp      
 market_quantity   company/interfaces/recorded_sim_interface.py         gbp          5
 market_quantity   company/interfaces/renewal_offer.py                  gbp         12
 market_quantity   company/interfaces/renewal_rate_chain.py             gbp          12
-market_quantity   company/interfaces/sim_interface.py                  gbp          12
+market_quantity   company/interfaces/sim_interface.py                  gbp          10
 # 2026-11-21, the switching-GSOP door: each reg 6ZA/6ZB payment crosses back as `amount_gbp`, row #1's
 # shape and nothing else; the door takes no tariff, rate or price.
 market_quantity   company/interfaces/switching_gsop.py                 gbp          2

@@ -323,8 +323,8 @@ class RecordedSimInterface(SimInterface):
         return float(rec.payload)
 
     # ---- ENDOGENOUS: live fixed-world delegate (company's own book) ------
-    def get_settlement_data(self, mpan: str, period: str) -> dict[str, Any]:
-        return self._endo.get_settlement_data(mpan, period)
+    def get_settlement_data(self, book_id: str, period: str, as_of=None) -> dict[str, Any]:
+        return self._endo.get_settlement_data(book_id, period, as_of)
 
     def get_customer_status(self, account_id: str) -> str:
         return self._endo.get_customer_status(account_id)
