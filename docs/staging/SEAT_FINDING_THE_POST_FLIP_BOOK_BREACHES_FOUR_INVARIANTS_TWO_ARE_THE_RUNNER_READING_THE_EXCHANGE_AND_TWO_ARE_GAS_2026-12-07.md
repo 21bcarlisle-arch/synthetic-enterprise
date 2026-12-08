@@ -327,3 +327,10 @@ population, but its share in GB is NOT ESTABLISHED here.
 
 Probes: `.probe_aq.py`, `.probe_sp.py` (worktree root, read-only over `site/data/customers`, at
 bcad9f59b6). Not committed.
+
+**Redrawn 8 Dec, premise spent.** `grade-post-flip-book-carbon-and-gas-estimated-runs` was drawn again after
+the grade above had already landed on origin in `bd0437e564`. Re-read at draw: both gate markers exist
+(`/var/tmp/se-landed-gas-trace-top-end-prebound-k8-then-probe.sha`, and this item's own landed marker), and
+the asks, CARBON on the first ad3ce502aa book and each gas ESTIMATED_RUN read against its AQ in force and
+shape, are answered above. Nothing was re-run or re-graded. The remainder, running the same-period switch
+pair, is carried by `grade-same-period-switch-pair-on-the-post-flip-book`.
