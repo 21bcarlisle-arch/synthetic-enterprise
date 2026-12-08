@@ -27,7 +27,7 @@ not maintained -- so it tells you what the project IS, not what it is currently 
 | `docs/direction/DIRECTION.yaml` | What the delivery seat is currently steering by, and what it has recorded as wrong | 2026-12-08 | 0 | UNDATED |
 | `docs/direction/decisions.jsonl` | The append-only record of decisions taken, oldest to newest | 2026-12-08 | 0 | UNDATED |
 | `docs/status/PROJECT_STATE.txt` | Build state — current phase and test count, generated each publish | 2026-12-01 | 7 | FRESH |
-| `docs/institutional/knowledge_map.md` | What we know and what we have NOT established, with the gaps named | 2026-12-03 | 5 | UNDATED |
+| `docs/institutional/knowledge_map.md` | What we know and what we have NOT established, with the gaps named | 2026-12-08 | 0 | UNDATED |
 | `docs/institutional/reading_log_against_the_gaps.md` | The knowledge gaps as work, since each gap this reading log lists is a `knowledge` item the draw picks (`background/work_items.items_from_knowledge_gaps`), so editing the log edits the knowledge row's queue | 2026-11-19 | 19 | UNDATED |
 | `docs/operations/MAINTENANCE.md` | The monthly maintenance runbook this machine operates under | 2026-11-14 | 24 | UNDATED |
 
