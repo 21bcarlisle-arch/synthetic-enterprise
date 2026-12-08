@@ -86,3 +86,10 @@ The grade is fixed now, before the run:
 3. **The 25 other events.** For each mid-supply `Insulation upgraded` / `Boiler replaced`, the month-on-month ratio of true gas kWh to the same month a year earlier should step in the event's month. An insulation event whose band was already at its cap is expected not to step. Count those apart and do not score them as misses.
 
 **2026-12-08, redraw:** w2-gas-multiplier-moves-at-the-event-not-the-term was drawn again after ae4fe0cd92 was already on origin/main. The K8 note, census, build and control all landed in that commit, and the control passes at 3d9fa87e92. Recorded as premise-spent. Grading the prediction is the job of `w2-gas-step-on-the-install-day-graded-on-a-book`; its grading book was queued by 62efd90d0b.
+
+## Prediction before the grade (2026-12-08 03:28 GMT, written before `inv.json` was opened)
+
+The ae4fe0cd92 book finished at 03:26 (`/var/tmp/se-w2gas-book/book_done.txt`). This is written before any of its outputs were read, under step 2 of `the-book-breaches-four-billing-invariants-and-the-publisher-refuses`.
+
+- **INV_ESTIMATED_RUN_CONSISTENT_WITH_THE_METER: 7, range [5, 9].** 856758c1e9 read 7 with the same-period switch off, and ae4fe0cd92 leaves the switch off. 0396g is predicted to stay in (above). Moving the 26 gas events to their install day can add or remove a run either way, so I predict no net direction.
+- **INV_E7_METER_BILLED_ON_TWO_REGISTERS: still 1, OCC-574d893fd92d's 2025-02-11 void stub.** This book predates the E7 zero-use fix (surgical_land pid 1027339 was still in flight when this was written). The void stub comes from occupancy, which the gas change does not touch. If it reads 0, the stub has moved and the fix is untested by this book.
