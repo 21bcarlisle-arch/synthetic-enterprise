@@ -133,23 +133,6 @@
   real_world_twin: "an energy supplier's public trust/transparency portal an expert or regulator would actually audit"
   depends_on: []
 
-- id: G3_method_ip_worktree_retro
-  notes_rehomed: [name]
-  lane: G_data_learning
-  value_stream: close_to_learn
-  epoch: 2
-  level_current: 0
-  level_target: 2
-  loop_stage: idle
-  dial_inherited: 2
-  provenance: proposal
-  records_rehomed: [evidence]
-  file_scope: []
-  simplifications_count: 2
-  expert_hour: {status: not_attempted, last: null, findings: []}
-  real_world_twin: "a firm capturing post-incident method lessons as reusable institutional playbook, not one-off notes"
-  depends_on: []
-
 - id: W1_5_premise_demand_shape
   notes_rehomed: [name]
   lane: W1_market_weather
