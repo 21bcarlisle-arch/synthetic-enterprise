@@ -2144,6 +2144,23 @@
       "atoms": "none -- a method page; the declared v1 model and its check are built next, under the director's 3 Dec steer",
       "theme": "billing",
       "why": "Our costliest recurring failure is one meaning defined in two places: bill shock measured as one percentage across two experiences, clock-change days handled in a dozen paths. A shared model and one check stop the second definition being written."
+    },
+    {
+      "id": "generating-weather-and-price-years",
+      "title": "Generating weather and price years, and how to tell whether the generator can be trusted",
+      "kind": "page",
+      "blurb": "Published practice makes future weather by replaying whole historical years, and makes prices with mean-reverting, regime-switching models. Neither has a published test of trust, so the test here is whether each held-out real year falls inside the generator's spread as often as it should.",
+      "rate_of_change": "slow",
+      "reviewed": {
+        "last_verified": "2026-12-09",
+        "source": "see the page's own sources"
+      },
+      "atoms": [
+        "EP16_anchored_generators",
+        "W1_6_physics_price_signal"
+      ],
+      "theme": "markets",
+      "why": "The simulation's forward years are its first world that is not the record. A generator fitted only up to 2018 has to produce 2019-2025, 2022 included, before any forward figure is published."
     }
   ],
   "edges": [
@@ -2801,6 +2818,16 @@
       "from": "hedging-forward-market",
       "type": "prerequisite-for",
       "to": "traded-products-and-the-term-structure"
+    },
+    {
+      "from": "weather-cells",
+      "type": "prerequisite-for",
+      "to": "generating-weather-and-price-years"
+    },
+    {
+      "from": "how-gb-gas-and-power-prices-move",
+      "type": "prerequisite-for",
+      "to": "generating-weather-and-price-years"
     }
   ],
   "review_policy": {

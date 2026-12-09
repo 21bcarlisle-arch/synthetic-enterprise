@@ -245,6 +245,12 @@ footer { max-width: 860px; margin: 0 auto; padding: 24px 20px 40px; font-size: 1
     <div class="card-why"><span class="why-k">Why the simulation needs it.</span> The company books DFS revenue only and has no rival aggregator in its world, so the value a household's flexibility has to someone else is invisible to it.</div>
     <div class="card-foot"><span class="layer-badge" id="layer-vpps-and-local-flexibility"></span><span class="state-badge" id="state-vpps-and-local-flexibility"></span></div>
   </a>
+  <a class="card" href="./generating-weather-and-price-years/">
+    <div class="card-h">Generating weather and price years, and how to tell whether the generator can be trusted</div>
+    <div class="card-p">Published practice makes future weather by replaying whole historical years, and makes prices with mean-reverting, regime-switching models. Neither has a published test of trust, so the test here is whether each held-out real year falls inside the generator's spread as often as it should.</div>
+    <div class="card-why"><span class="why-k">Why the simulation needs it.</span> The simulation's forward years are its first world that is not the record. A generator fitted only up to 2018 has to produce 2019-2025, 2022 included, before any forward figure is published.</div>
+    <div class="card-foot"><span class="layer-badge" id="layer-generating-weather-and-price-years"></span><span class="state-badge" id="state-generating-weather-and-price-years"></span></div>
+  </a>
   <a class="card" href="./how-gb-gas-and-power-prices-move/">
     <div class="card-h">How GB gas and power prices move: volatility at every time scale, the forward curve's shape and the spark spread</div>
     <div class="card-p">Front-month gas typically moved 8-15% a month and a third more in winter, power spikes above £500/MWh came in autumn and spring and never in summer, and the curve backwardated when prices rose. The world's own gas price is a monthly average that cannot show any of it below a month.</div>

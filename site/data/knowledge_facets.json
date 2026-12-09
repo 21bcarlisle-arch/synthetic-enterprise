@@ -520,6 +520,20 @@
    ],
    "use": []
   },
+  "generating-weather-and-price-years": {
+   "domain": "market_and_regulation",
+   "layer": "knowledge",
+   "side": "world",
+   "trust": {
+    "grade_floor": "P",
+    "verified": "yes",
+    "vintage": "2026"
+   },
+   "insights": [],
+   "use": [
+    "page:model/map"
+   ]
+  },
   "how-gb-gas-and-power-prices-move": {
    "domain": "market_and_regulation",
    "layer": "knowledge",

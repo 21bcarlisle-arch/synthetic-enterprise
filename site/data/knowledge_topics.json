@@ -2953,6 +2953,50 @@
           "body": "It does not say how much a supplier should hedge, or in which products; that is on Hedging and the forward market. It does not establish the shape inside the year (months against seasons), only the near end against the 12-month price. It does not cover peakload against baseload. And it does not say how the simulated world will quote a ladder: that design is framed and not built, and its inversion is meant to come from the world's own scarcity state, never from a date."
         }
       }
+    },
+    "generating-weather-and-price-years": {
+      "meta": {
+        "topic_id": "generating-weather-and-price-years",
+        "title": "Generating weather and price years, and how to tell whether the generator can be trusted",
+        "subtitle": "A future year is built from the past: real weather years replayed whole, gas drawn from a model that answers the weather, and electricity derived from both. Whether that can be trusted is a question the held-out years answer, not the fit.",
+        "wall_placement": "Public-reality commons, plus measurements of the record the world reads. Every published-practice figure is quoted from NESO, IEA or FRED pages read on 9 Dec 2026; figures seen only in search summaries are labelled and are not claims. The year table is measured from the world's own weather and gas files, which are the real record. No figure produced by a generator or by the company appears on this page; none exists yet.",
+        "claim_freshness": {
+          "last_verified": "2026-12-09",
+          "written": "2026-12-09",
+          "source": "NESO, Resource Adequacy in the 2030s: Modelling Approach, March 2025; NESO, Winter Outlook 2026/27 Technical Workbook and Methodology, October 2026; IEA commentary, What drives natural gas price volatility in Europe and beyond?, 21 Jul 2025; FRED PNGASEUUSDM; the world's weather and gas files, measured 9 Dec 2026",
+          "note": "Written before any build of the forward-years generator or its backtest (K8), for the director's steer of 9 Dec 2026. Research note: docs/market_research/generating_weather_and_price_years_and_backtesting_them_2026-12-09.md. Neighbouring page: how-gb-gas-and-power-prices-move."
+        }
+      },
+      "rungs": {
+        "headline": {
+          "heading": "The claim, in one sentence",
+          "body": "Published practice builds future weather by replaying whole historical years (NESO uses 34, from 1984 to 2018), nobody publishes how to decide that a weather-and-price generator can be trusted, and the record the world holds before 2019 has three winters and a highest monthly gas price of £25.4/MWh against 2022's annual mean of £100.3, so a generator fitted on it will almost certainly not produce 2022."
+        },
+        "plain": {
+          "heading": "In plain terms",
+          "body": "To run the company through years that have not happened, the world needs a way to make new ones: weather first, then the gas price, then the electricity price that follows from both.\nThe people who plan Britain's electricity system do not invent weather. They replay real years whole, so a cold week arrives with the still air and the high demand it really came with. We do the same.\nPrices are harder. A model can be fitted to past prices, but the test of a model is not how well it fits. It is whether, fitted only on the years up to 2018, it can produce the years that came after. If the real 2019 to 2024 fall inside its range about as often as the range says they should, it can be trusted to make new years. If 2022 never appears in its range, that is the finding: the gas crisis was outside what the earlier record implied, and the generator has to carry crises as a separate, labelled possibility."
+        },
+        "theory": {
+          "heading": "How it works",
+          "body": "WEATHER. Two families exist. Daily weather generators fit day-to-day processes; their known weakness is that generated years come out too alike (overdispersion: real monthly and yearly totals vary more than the model's). Resampling generators replay real days or blocks of days, which keeps every place and every variable consistent for free, but can never produce a day the record does not contain. NESO's adequacy work resamples: 34 historical weather years, 1984 to 2018, and in its Winter Outlook 17 years of paired demand and wind, kept together 'to preserve their weather-driven relationship'. ENTSO-E's European assessment reportedly uses 35 climate years.\nGAS AND POWER. The literature's price models are mean reversion (one or two factors), Markov regime switching, and mean-reverting jumps with seasonality. Published parameter values for NBP were not found in any readable source.\nCOUPLING. On the record, a cold day lifts the gas price. The day-by-day correlation of heating-degree-day anomaly with SAP anomaly in winter was 0.37 in 2018, 0.17 in 2019-21, 0.42 in 2022 and 0.31 in 2023-25. The Beast from the East took SAP from £24.2/MWh on 26 Feb 2018 to £127.2 on 1 Mar and back to £17.4 by 5 Mar.\nTHE TEST. With no published pass rule, the test is coverage, as ensemble forecasters use: rank each held-out year among the draws. If the generator is right, each year lands inside the 5th-95th percentile band nine times in ten, so at least 5 of 6 years land inside 88.6% of the time. A band that is too narrow fails."
+        },
+        "expected_shape": {
+          "heading": "What the data should look like",
+          "body": "A generator that can be trusted, fitted on the record to 31 Dec 2018, should show:\n• Each of 2019-2024's heating degree days, cold still days, wind and solar output inside its 5th-95th percentile band, for at least 5 of the 6 years.\n• Gas level, volatility and winter-summer spread covered the same way for the calm years (2019, 2020, 2023, 2024).\n• A cold still winter carrying a gas response of the size the record shows: a spike of a few days, as in March 2018, not a level shift.\n• Electricity's level, shape, negative-price hours and spikes following from the weather and gas it was given, never drawn on their own.\nThe prediction written before any generator exists: under 1% of draws reach 2022's annual gas mean, so the generator fails the 2022 question, and that failure is a finding about what history to 2018 implies."
+        },
+        "live_evidence": {
+          "heading": "Live evidence",
+          "body": "WHAT IS MEASURED HERE, FROM THE WORLD'S OWN FILES. Weather starts on 1 Jan 2016, the monthly gas proxy on 1 Oct 2015, daily SAP on 1 Jan 2018. Heating degree days by year, 2016-2024: 2,204, 2,041, 2,124, 2,129, 1,999, 2,147, 1,915, 1,953, 1,932; 2022 was the mildest. Gas proxy annual means: £11.6, 15.3, 21.1, 11.9, 8.5, 42.6, 100.3, 34.3, 29.1/MWh. 2022's mean is 3.9 times the highest month before 2019. The script is in the research note.\nWHAT IS SOURCED. NESO's 34 weather years (1984-2018) and its Winter Outlook's 17 paired years (2005-2022); the IEA's statement that European gas volatility reached an all-time high in 2022 and in 2024 was still 50% above its 2010-2019 average; FRED's monthly EU gas series, from January 1992.\nWHAT THE WORLD HAS. A weather engine, two price generators and a block-bootstrap moment check exist. The generators draw price directly, nothing in them reads the weather, and none has been fitted on a window that leaves later years out. This page comes before that build."
+        },
+        "residuals": {
+          "heading": "Where our picture is still weak",
+          "body": "Five things are missing. (1) Weather depth: the run's store starts in 2016. Daily temperature for every winter from 1991 is already on this machine (HadUK-Grid), but wind and sunshine are held only as monthly values before 2016, so daily wind for the older years has to come from reanalysis. (2) Daily gas before 2018 is not in the world; the monthly proxy reaches back to 1992 but is TTF-based. (3) No published probability or return period for a 2022-scale gas crisis, and no base rate for supply shocks, was found. (4) No published pass rule for an energy-year generator was found; the coverage rule is this project's choice, stated as one. (5) NBP mean-reversion and jump parameters remain unpublished in any readable source."
+        },
+        "scope_delta": {
+          "heading": "What this page does not yet establish",
+          "body": "It does not build or run the generator, and it publishes no generated figure: nothing from the generator reaches the site until the backtest passes, and every forward figure will carry its FES case and a 'synthetic' label. It does not reopen the forward-years choices the director ruled on 25 Oct (whole-day weather draws, the DESNZ gas band, the FES fleet band). It adds a second fit ending in 2018, used only to test them. It does not say how likely a crisis is, only that the probability has to come from evidence or be the director's labelled curriculum value."
+        }
+      }
     }
   }
 }
