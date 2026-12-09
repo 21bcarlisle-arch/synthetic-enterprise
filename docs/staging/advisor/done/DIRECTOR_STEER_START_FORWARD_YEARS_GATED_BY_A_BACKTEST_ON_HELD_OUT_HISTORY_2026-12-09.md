@@ -52,3 +52,22 @@ Name the GAPs.
 - **The test audit** batches b3–b9.
 
 Work under the advisor's 00:30 delegation. Decisions go in `for_the_director` with a recommendation, and the advisor answers them unless they are G5, mission or director-doc intent.
+
+## Done
+
+Actioned 2026-12-09 by the delivery seat (executor). The steer is routed, not finished: its work is in
+the queue in the order it asks.
+
+- **Step 0 (K8):** the knowledge page is landed, 27134be66
+  (`docs/market_research/generating_weather_and_price_years_and_backtesting_them_2026-12-09.md`). It
+  names GAPs 1-4 and predicts that a pre-2019 fit puts under 1% of draws at 2022's gas level.
+- **Step 1 (the generator):** focus row `forward-years-generator-build` in `docs/direction/DIRECTION.yaml`.
+  It is to be built in `sim/`, off by default, with a `fit_cutoff`, and with a control showing a 2018-12-31 fit never reads 2019.
+- **Steps 2-3:** `forward-years-backtest-prereg-and-grade` is released by that build's landed .sha.
+  Nothing forward is published until the preregistered coverage backtest passes.
+- **His two questions** now have dispositions in `docs/observability/open_question_register.json`
+  (33fa592c83e7 and d78e4f3855f9).
+- **Alongside:** the 400-account ceiling, the hidden household weights and test-audit batches b3-b9
+  stay as live continuations.
+
+Decision: curriculum yes

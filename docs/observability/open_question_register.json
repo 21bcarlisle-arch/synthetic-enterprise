@@ -1579,6 +1579,18 @@
       "question": "So can you please get it working a bit faster?",
       "status": "answered",
       "disposition": "ANSWERED (2026-12-09). His question was answered by the advisor's plan, which he accepted at 13:09 ('I agree with your recommendation ... get on with it'). That plan has two parts. First, every long book run goes first on a 10% sample of its accounts, adopted as a standing rule in WEEKLY_BALANCE_REVIEW_2026-12-07 (1e2985c648). Second, the 400-account memory ceiling is to be fixed, with bit-identical outputs and a measured scaling curve. That fix is still owed under the live continuation steer-break-the-400-account-ceiling; the holder census tooling has landed (454c6543cb, 895473f0a2). The speed-up itself is not yet measured."
+    },
+    "33fa592c83e7": {
+      "ruling": "DIRECTOR_STEER_START_FORWARD_YEARS_GATED_BY_A_BACKTEST_ON_HELD_OUT_HISTORY_2026-12-09.md",
+      "question": "Maybe its time to do some of the big piece we spoke about?",
+      "status": "answered",
+      "disposition": "ANSWERED (2026-12-09). Yes: he accepted the advisor's recommendation at 17:29 ('Great, do it'). The big piece is forward years, gated by a backtest on held-out history. Its K8 page landed (27134be66), and the build is focus row forward-years-generator-build in docs/direction/DIRECTION.yaml, then forward-years-backtest-prereg-and-grade."
+    },
+    "d78e4f3855f9": {
+      "ruling": "DIRECTOR_STEER_START_FORWARD_YEARS_GATED_BY_A_BACKTEST_ON_HELD_OUT_HISTORY_2026-12-09.md",
+      "question": "How far are we away from being stable and accurate enough to start simulating new years of weather and prices and not just history?",
+      "status": "answered",
+      "disposition": "ANSWERED (2026-12-09), as a measurement still to run. The K8 page (27134be66, docs/market_research/generating_weather_and_price_years_and_backtesting_them_2026-12-09.md) states what the pre-2019 record holds and predicts a pre-2019 fit puts under 1% of draws at 2022's gas level. 'Accurate enough' is decided by the steer's step 2: a coverage backtest of 2019-2024, its pass rule preregistered before the run. Until it passes nothing forward is published."
     }
   }
 }
