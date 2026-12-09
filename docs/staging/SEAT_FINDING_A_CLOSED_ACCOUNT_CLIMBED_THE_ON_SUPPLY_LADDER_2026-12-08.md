@@ -66,3 +66,53 @@ no full-book figure was filed, so the full-book count is a reading, not a grade)
 drawn again while the job above is still queued (no `book_done.txt` yet). The grading it asks for is the
 successor `ep4-grade-the-leaver-hold-book`, held on that artefact; a second book over the same seeds
 would add nothing. This id is released and retired in favour of the successor.
+
+## Graded 2026-12-09 on the 4ab3d82071 book: the zeros hold, the held count is 118, not about 75
+
+**The page-side counter could not fire on this book, so it is not the reading.** The job's driver built
+pages with `generate_customer_data` only and never ran `generate_customer_reaction_chain`. None of the
+973 pages it wrote carries a `reaction_chain`, so `count.json`'s empty `after_leave_rows` is a zero
+nothing could have broken, not a grade. Its 136 "pages with a leave" is also not comparable with the
+filed 326. A page-side count on a future book must run the reaction-chain step first.
+
+**The reading instead: the run's own journeys** (`run_output.json` `collections_journeys`, each stage
+dated). For each account, the leave date is the earliest of `home_move_outs.move_date`, a `churned`
+`customer_events` row and a `churned` `svt_departures` row, with a gas id folded onto its billing
+account. That gives 353 accounts with a leave, carrying 275 journeys. The script that does this is
+`/tmp/ep4_leaver_count_from_run.py` (not committed, a one-off reading).
+
+| stage | after the leave (predicted) | after the leave (read) | on or before the leave |
+|---|---|---|---|
+| final_notice | 0 | **0** | 16 |
+| prepayment_or_debt_agency | 0 | **0** | 9 |
+| prepayment_withheld | 0 | **0** | 9 |
+| write_off | (not predicted) | 63 | 0 |
+
+The three zeros **hold**, and they could have failed: the same accounts reach every rung while still
+supplied (the right-hand column). The 63 post-leave write-offs are the closed-account route working
+(`closed_account_unpaid_a_year_after_its_final_bill`). The arrangement and plan offers after the leave
+(58 and 52) are the route the fix sends a leaver down.
+
+**The held count misses the prediction: 118 rows on `supply_ended`, against about 75.** They are 58
+final_notice and 60 prepayment_or_debt_agency rows over 61 journeys on 61 accounts. 57 journeys hold
+both rungs. The other four are named:
+- **ACC-SYN-2016-037, -276, -579** hold only the agency rung. Each received its final notice while still
+  supplied (2020-02-06, 2017-06-13, 2020-03-12), then left, and the agency rung was held. This is the
+  remainder the prediction guessed at, but it shows up as a held row, not as `prepayment_withheld`.
+- **ACC-SYN-2016-040** holds only the final notice (2018-10-15). The journey cured nine days later,
+  before the agency rung fell due.
+
+So the hold fires once per rung a leaver would have reached, which was the prediction's mechanism. The
+size was wrong because I took "about 75" from the 1 Dec book's 37 + 38. **That is my error, and I am
+correcting it here.** That book is not this book: this book has 353 accounts with a leave on the run's
+own record, and its pages were drawn from another population. I cannot yet say how much of 118 against
+75 is the population and how much is anything else. Nothing here asks for the number. The mechanism
+reading (one held row per rung reached, zero rungs issued) is the claim, and it holds.
+
+**Priority Services Register hold, from the same book (a reading, not a grade):** 24 held rows on ground
+`priority_services_register`: 14 final_notice and 10 prepayment_or_debt_agency, over 14 journeys on
+10 accounts. The 2017-H1 probe pre-registered 2. That was a half-year window, so it does not scale to
+this figure.
+
+**Disposition:** graded. EH-M5's fix is confirmed on a book. The item `ep4-grade-the-leaver-hold-book`
+is closed by this section.
