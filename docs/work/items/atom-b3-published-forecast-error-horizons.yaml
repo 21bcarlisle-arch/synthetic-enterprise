@@ -1,0 +1,28 @@
+id: atom-b3-published-forecast-error-horizons
+title: 'B3_published_forecast_error_horizons: level 0 -> 3 (idle) -- DISCOVER/FRAME
+  only: BUILD is epoch-gated, do NOT write BUILD code'
+lane: world
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#B3_published_forecast_error_horizons
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: B3_published_forecast_error_horizons
+blocked_by: []
+occurrences: 1
+state: done
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: '2026-12-09T08:28:43+00:00'
+chosen_by: null
+done_evidence: 16a2c7074
+parked: null
+obsolete: null
+finding_lane: W1_market_weather
+held: null

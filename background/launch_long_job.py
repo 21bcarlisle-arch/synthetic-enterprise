@@ -708,7 +708,8 @@ def launch(job: str, command: list, *, artefact: str, workdir: str | None = None
            launched_at: str | None = None, out=None, peak_mb=None,
            wait_for_pid: int | None = None, residents=resident_census,
            guest_total_mb=None, expect_minutes=None, run_case: dict | None = None,
-           landing_deadline_seconds: float | None = None, holds=(), awaits=()) -> dict:
+           landing_deadline_seconds: float | None = None, holds=(), awaits=(),
+           front: str | None = None) -> dict:
     """Start `command` in a transient user unit AND write its liveness record. One call, both.
 
     THE ORDER IS THE ARGUMENT, and it is the opposite of the obvious one. The record is written
@@ -804,10 +805,13 @@ def launch(job: str, command: list, *, artefact: str, workdir: str | None = None
             peak_mb, [r for r in residents() if r["pid"] != me], guest_total_mb,
             declared=declared_peaks(records_path), wait_for_pid=wait_for_pid,
             reserved=_live_reserved_by_pid(),
-            starting={**queued_ahead(job, runner=runner), **declared_starting(records_path)})
+            starting={**queued_ahead(job, runner=runner, front=bool(front)),
+                      **declared_starting(records_path)})
         if not verdict["admitted"]:
             raise NoRoom(verdict["reason"])
         say(f"  . {verdict['reason']}")
+        if front:
+            say(f"  . FRONT of the queue (ahead of every waiter without {FRONT_FLAG}): {front}")
         if wait_for_pid is not None:
             command = wait_then(command, wait_for_pid)
         # SETTLE THE PREVIOUS RUN BEFORE THE CORPSE IS CLEARED, AND THE ORDER IS THE WHOLE SUBSTANCE.
@@ -970,8 +974,25 @@ def _awaited(tokens: list[str]) -> list[str]:
     return [tokens[i + 1] for i, t in enumerate(tokens[:-1]) if t == "--awaits"]
 
 
-def queued_ahead(job: str, *, runner=subprocess.run) -> dict:
+FRONT_FLAG = "--front"
+
+
+def _is_front(tokens: list[str]) -> bool:
+    """Whether a queue unit's argv asked for the front. Read before `--` only: the job's own
+    command may carry any token at all."""
+    head = tokens[:tokens.index("--")] if "--" in tokens else tokens
+    return any(t == FRONT_FLAG or t.startswith(FRONT_FLAG + "=") for t in head)
+
+
+def queued_ahead(job: str, *, runner=subprocess.run, front: bool = False) -> dict:
     """{job unit leaf: declared peak MB} for every queue unit that began waiting BEFORE `job`'s own.
+
+    FRONT (9 Dec, the advisor's steer under the director's delegation). A waiter launched with
+    `--front <reason>` is ahead of every waiter without it, whenever it entered; front waiters
+    keep first-come order among themselves. It moves the job's place in the QUEUE only: resident
+    admission is unchanged, so a front job still waits for real room. The case: the weather-store
+    build lost its place to an Open-Meteo hourly limit and would otherwise have re-queued behind
+    33 GB of books while every fabric-path landing stayed refused.
 
     THE DEFECT (7-8 Dec). Every queue unit re-asked for room every 60 s and the first to fit won,
     so a book queued at 02:37Z could take the room a thesis pair had waited in since 23:33Z -- and
@@ -1010,12 +1031,18 @@ def queued_ahead(job: str, *, runner=subprocess.run) -> dict:
         name = unit.removesuffix(".service")
         if not name.endswith("-queued"):
             continue
-        at = entered(unit)   # its own queue unit entered when it did, so `>=` skips it too
-        if own is not None and (at is None or at >= own):
+        if name == mine:
             continue
         tokens = _exec_tokens(unit, runner)
         if not tokens or [a for a in _awaited(tokens) if not Path(a).exists()]:
             continue
+        theirs = _is_front(tokens)
+        if front and not theirs:
+            continue
+        at = entered(unit)
+        if not theirs or front:
+            if own is not None and (at is None or at >= own):
+                continue
         flat = [x for t in tokens for x in (t.split("=", 1) if t.startswith("--peak-mb=") else [t])]
         try:
             peak = float(flat[flat.index("--peak-mb") + 1])
@@ -1146,6 +1173,9 @@ def main(argv: list | None = None) -> int:
     parser.add_argument("--no-queue", action="store_true",
                         help="refuse at once when the box has no room. The DEFAULT is to queue: "
                              "retry until the job fits, then launch and follow it")
+    parser.add_argument(FRONT_FLAG, metavar="REASON",
+                        help="wait ahead of every queued job launched without it (queue order "
+                             "only; resident admission is unchanged). Name why: it is printed")
     parser.add_argument("--dry-run", action="store_true",
                         help="print the launch argv and exit, launching and recording nothing")
     parser.add_argument(IN_QUEUE_UNIT_FLAG, dest="in_queue_unit", action="store_true",
@@ -1193,7 +1223,7 @@ def main(argv: list | None = None) -> int:
                    peak_mb=args.peak_mb, wait_for_pid=args.wait_for_pid,
                    expect_minutes=args.expect_minutes, run_case=run_case,
                    landing_deadline_seconds=0 if hands_off else None, holds=args.holds,
-                   awaits=args.awaits)
+                   awaits=args.awaits, front=args.front)
             break
         except NoRoom as exc:
             if args.no_queue:

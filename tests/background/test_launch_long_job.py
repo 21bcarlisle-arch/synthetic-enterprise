@@ -427,7 +427,7 @@ _NO_USER_SYSTEMD = shutil.which("systemd-run") is None
 
 @pytest.mark.real_subprocess
 @pytest.mark.skipif(_NO_USER_SYSTEMD, reason="no user systemd here")
-def test_a_real_launch_detaches_and_logs_both_streams(tmp_path):
+def test_a_real_launch_detaches_and_logs_both_streams(tmp_path, monkeypatch):
     """THE DOOR. Everything above runs against a fake runner and is therefore blind to whether
     these properties are ones systemd actually accepts.
 
@@ -442,6 +442,9 @@ def test_a_real_launch_detaches_and_logs_both_streams(tmp_path):
     would have started a second copy of a long job beside a running one.
     """
     log, artefact = tmp_path / "real.log", tmp_path / "real.json"
+    # The live QUEUE is admission too (queued_ahead, 7-8 Dec): with real books waiting, a 1 MB job
+    # was refused here on 9 Dec behind ep4's declared 12.5 GB, red on clean origin/main.
+    monkeypatch.setattr(llj, "queued_ahead", lambda *a, **k: {})
     job = f"selftest-{abs(hash(str(tmp_path))) % 10**8}"
     unit = llj.unit_name(job)
     try:
@@ -870,3 +873,26 @@ def test_a_direct_launch_queues_behind_every_waiter_and_an_artefact_wait_holds_n
         "longjob-a.service": 7000.0, "longjob-b.service": 5000.0}
     assert llj.queued_ahead("b", runner=_QueueRunner(queues)) == {"longjob-a.service": 7000.0}
     assert llj.queued_ahead("a", runner=_QueueRunner(queues)) == {}
+
+
+def test_a_front_waiter_is_ahead_of_every_plain_waiter_and_only_of_them():
+    """`--front` (9 Dec): a front waiter counts every plain waiter as behind it, and every plain
+    waiter counts it as ahead whenever it entered; front waiters keep first-come among themselves.
+
+    The whole partition is asserted first, so a front that orders nothing cannot pass: the late
+    front job sees nothing ahead, the early plain job sees the late front job ahead, and a second
+    front job sees the first. Fires on: the flag ignored (the front job sees both plain waiters);
+    front waiters not counted by plain ones (the plain job sees nothing); front-vs-front FIFO lost.
+    A `--front` token after `--` belongs to the job's command and orders nothing.
+    """
+    queues = {"longjob-a-queued": (100, _queued("a", 7000)),
+              "longjob-b-queued": (200, _queued("b", 5000, "--", "sh", "-c", "x --front")),
+              "longjob-f-queued": (300, _queued("f", 3000, "--front", "store-build")),
+              "longjob-g-queued": (400, _queued("g", 2000, "--front=second"))}
+    run = _QueueRunner(queues)
+    ahead = {j: llj.queued_ahead(j, runner=run, front=j in ("f", "g")) for j in "abfg"}
+    assert ahead["f"] == {} and ahead["a"] and ahead["g"], ahead
+    assert ahead["a"] == {"longjob-f.service": 3000.0, "longjob-g.service": 2000.0}
+    assert ahead["b"] == {"longjob-a.service": 7000.0, "longjob-f.service": 3000.0,
+                          "longjob-g.service": 2000.0}
+    assert ahead["g"] == {"longjob-f.service": 3000.0}

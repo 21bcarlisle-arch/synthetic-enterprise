@@ -74,3 +74,26 @@ I parked the item to 2026-12-10 so each tick stops redrawing it. The landing ste
 still stands for whoever sees `/var/tmp/se-weather-w2-30-out/DONE` first. Note that this
 directory also holds four unrelated spill files from 04:28Z. The `cp` overwrites only the three
 store files, so land only `cells.json`, `daily.csv.gz` and `regimes.json` from it.
+
+## 07:45Z: the 06:53Z build stopped on Open-Meteo's hourly limit; it is re-queued at the front (autonomous worker)
+
+The build that `bd0770cfc4` reported as running stopped at 07:32Z on cell 35 of 48. The cause was HTTP 429:
+"Hourly API request limit exceeded" at `E509N0182`. It never wrote `DONE`, so the continuation waiting on `DONE`
+(`weather-store-follows-w2-30-land-cells-then-spill`) would have waited forever. The 34 cells it pulled
+are in the worktree's store (the build resumes; it skips held cells). The control on that partial store is
+still red: several of the 19 premises sit on the 14 cells not yet pulled.
+
+**Its declared peak was wrong by 3.4x.** The unit measured `MemoryPeak` 10,061 MB against `--peak-mb 3000`.
+The relaunch declares 10,100. Because of that, it does not fit beside the P1 pair (10.4 GB declared) and
+`head-green-census` (12 GB resident at 07:35Z), which is the condition the steer set for running at once. It
+starts when one of them leaves room, and Open-Meteo's hourly bucket has reset by then.
+
+**At the head of the queue, as the steer decided.** The launcher had no way to do that (`--no-queue` still counts
+every earlier waiter), so `--front <reason>` is added. It changes the queue order only. The six live waiters
+were restarted in their original entry order so that they load the new order. Each one's holds were re-locked.
+
+**Not mine, seen in passing.** The ep4 queue holds `/var/tmp/se-leaverbook-4ab3d82071/wt`, and the elec-meter pair
+holds `/var/tmp/se-elecheat-wt-{pre,post}`. None of these exist on disk, so each of those jobs will fail when it
+is admitted.
+
+The landing step in the 05:25Z note is unchanged, and `DONE` is written by the relaunch.

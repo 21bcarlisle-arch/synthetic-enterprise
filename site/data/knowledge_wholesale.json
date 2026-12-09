@@ -1131,6 +1131,22 @@
       "why": "Buying ahead is how a supplier survives a price spike. Many of the suppliers that failed in 2021-22 had not done it."
     },
     {
+      "id": "published-forecasts-and-their-error",
+      "title": "Published forecasts of demand, wind and solar: how wrong they are, by how far ahead they look",
+      "kind": "page",
+      "blurb": "GB's system operator publishes forecasts of demand, wind and solar from the same day out to a year and more, and publishes how wrong they were. Error grows with lead time, levels off where weather forecasts lose their skill, and beyond two weeks the forecast is the seasonal average.",
+      "rate_of_change": "slow",
+      "reviewed": {
+        "last_verified": "2026-12-09",
+        "source": "see the page's own sources"
+      },
+      "atoms": [
+        "B3_published_forecast_error_horizons"
+      ],
+      "theme": "markets",
+      "why": "A supplier plans and hedges against these published forecasts and is wrong by their published error. The world does not yet publish any forecast, so the company's only view ahead is a rolling mean of past prices."
+    },
+    {
       "id": "price-cap",
       "title": "The retail price cap",
       "kind": "page",
@@ -2066,6 +2082,20 @@
       "why": "The world is to draw a few hidden household traits, and the company is to read signals of need. This page says which attributes carry which need, where the advisor's picture failed on the tables, and which of the survey's measures are only stated."
     },
     {
+      "id": "how-households-weigh-their-needs",
+      "title": "How households weigh price against hassle, certainty, control and carbon",
+      "kind": "page",
+      "blurb": "Each household trades a cheaper bill against less effort, fewer surprises, more say over when money leaves and lower carbon, at its own rate. The published record prices only time and cash flow, shows a small tail of about 2% knowingly paying about £135 a year for control, and gives only the direction for certainty and carbon.",
+      "rate_of_change": "slow",
+      "reviewed": {
+        "last_verified": "2026-12-09",
+        "source": "see the page's own sources"
+      },
+      "atoms": "none -- the build that uses this page, a world-side module that draws each household's hidden weights (default off), is not yet a map cell; the advisor's 9 Dec steer names it unminted",
+      "theme": "households",
+      "why": "The world is to give each household its own hidden weights over these needs, and a household's gain is to be scored in them. This page sets the distributions those weights are drawn from and names the scales nobody has published, which are swept rather than guessed."
+    },
+    {
       "id": "prepayment-and-self-disconnection",
       "title": "Prepayment meters and self-disconnection: who has one, how it works, how often households go without, and what a supplier can see",
       "kind": "page",
@@ -2728,6 +2758,26 @@
       "from": "what-a-supplier-can-see-of-a-house",
       "type": "prerequisite-for",
       "to": "the-bus-matrix"
+    },
+    {
+      "from": "weather-cells",
+      "type": "prerequisite-for",
+      "to": "published-forecasts-and-their-error"
+    },
+    {
+      "from": "published-forecasts-and-their-error",
+      "type": "prerequisite-for",
+      "to": "hedging-forward-market"
+    },
+    {
+      "from": "the-customer-needs-framework",
+      "type": "prerequisite-for",
+      "to": "how-households-weigh-their-needs"
+    },
+    {
+      "from": "how-households-weigh-their-needs",
+      "type": "drives",
+      "to": "how-households-behave-toward-a-supplier"
     }
   ],
   "review_policy": {
