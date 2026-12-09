@@ -229,3 +229,37 @@ scaled with the book: 40 founders / 500 cy (10%) and 80 founders / 1,000 cy (20%
     is flat in book size (P7 restated).
 13. Between the 40 and 80 points, the top holder's bytes grow by 1.8x to 2.2x (linear in book),
     not more. If one grows past 2.5x, that holder is where the convexity lives.
+
+## The census returned (9 Dec 02:18Z), and the trace spill is pre-registered before its points run
+
+**What the census found.** Three points (`/var/tmp/se-ceiling-census/f{40,80,400}.json`; 40 and 80 ran
+concurrently and are marked unclean on the shared campaign file only; 400 is clean). The largest
+named holder in `_main`'s locals is `fabric_series_by_customer`, the whole-window fabric traces:
+157 MB at 40 founders, 283 MB at 80 and 1,430 MB at 400. That is linear at about 3.5 MB per founder, and
+at 400 it is 1.6x the 0.9 GB estimate above. Next are `all_records` (254 MB in-loop, 664 MB at
+return), `treasury_drawdown` (151 MB in-loop, 274 MB at return, 5.7 M objects) and the per-customer
+weather means (78 + 73 MB). The flat holders are the tariff indexes (215 MB), the weather world
+(208 MB) and the siting OA cache (141 MB). At 400 the named bytes in-loop are 2.70 GB of 3.60 GB RSS
+(75%). The 5.49 GB VmHWM was reached between the first and second in-loop censuses, so the peak
+is a transient spike about 1.9 GB above the steady loop. The census does not yet name it.
+
+Grading: **P10** (named 50-80%) holds, at 75%. **P11** is refuted as stated. The largest
+holder is per-PREMISE and whole-window, not per-account-and-term, at 5.6x `all_records` in-loop.
+**P12** holds: `tariff_engine._INDEXES`, `_WORLD` and `_oa_cache` are in the top five and flat
+across 40, 80 and 400. **P13** holds: the top holder grows 1.80x from 40 to 80 founders.
+
+**The fix (built in the probe worktree `/var/tmp/seat-spill-probe`, held at the gate; see the finding):** `fabric_providers_for_book` writes each premise's three float32
+day-arrays to a file under `/var/tmp` (not `/tmp`, which is tmpfs) and reads a day back with `pread`.
+The file is unlinked once opened. `SE_TRACE_SPILL=0` keeps the heap path. The probe now records a
+sha256 per top-level key of the run's output.
+
+**Predictions, written before any spilled point has run:**
+
+14. At 40 founders, spill on against spill off: every output key's digest is identical. If a key
+    differs, a spill-off/spill-off pair is read first. A key that differs only on/off is a defect,
+    and the spill does not ship on by default.
+15. At 40 founders, `fabric_series_by_customer` at the first in-loop census falls from about 157 MB
+    to under 25 MB, and peak RssAnon falls by at least 100 MB.
+16. At 400 founders, peak RSS falls from 5.49 GB to 4.3 GB or below, and the first in-loop
+    census's named bytes fall by at least 1.2 GB.
+17. Wall time moves by less than 10% at 40 founders, measured on the off/on pair run side by side.

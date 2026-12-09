@@ -50,3 +50,29 @@ Relaunch once a book has published, with a duration declared from this run (more
 `python3 -m tools.settlement_ceiling_probe --budgets 1000 --force --heap --scratch
 /var/tmp/se-heap-out/s1000 --json /var/tmp/se-heap-out/point_1000.json`, through
 `background.launch_long_job`.
+
+## Ask 1, answered for the in-loop holders (9 Dec, delivery seat)
+
+The no-tracer census returned at 40, 80 and 400 founders. Read
+`docs/staging/records/SEAT_PREREG_THE_HEAP_HOLDERS_OF_THE_BOOK_AND_ITS_SCALING_LAW_2026-11-30.md`,
+its census section. The three largest holders in the loop at 400 founders:
+
+1. **The whole-window fabric traces** (`fabric_series_by_customer`): 1,430 MB, linear at about
+   3.5 MB per founder. This is **accidental**. A premise needs its trace built whole, because the
+   thermal state and the prior-year bill chain run across years. It does not need the trace on the
+   heap for the whole run, since settlement reads one day at a time.
+2. **The settled records** (`all_records`, a RecordTable): 254 MB in the loop, 664 MB at return.
+   These are **necessary** while phase 4c reads them.
+3. **The treasury drawdown path**: 151 MB in the loop, 274 MB at return, as 5.7 M small objects.
+   This is **probably accidental** in its form (a candidate for columns). Not yet read.
+
+Flat in book size: the tariff indexes (215 MB), the weather world (208 MB) and the siting cache
+(141 MB). The 5.49 GB peak is a transient spike about 1.9 GB above the steady loop, reached between
+the first two in-loop censuses. It is **not yet named**, and it is the next question after holder 1.
+
+Holder 1's fix is built, with the spill default OFF (`simulation/fabric_demand_path.py`,
+`spill_series`), and is held at the gate. Its landing is refused by
+`test_every_settling_domestic_premise_reads_a_complete_stored_cell`, which is red on clean origin/main:
+19 premises sit off the weather store. That break existed before the spill and is not caused by it.
+The 40-founder off/on pair (`/var/tmp/se-spill-pair/f40_{off,on}.json`, prereg P14-P17) runs from
+the built tree. The spill turns on only if the pair returns identical digests.

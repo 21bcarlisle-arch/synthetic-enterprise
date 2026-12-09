@@ -27,3 +27,24 @@
    - Prove each change by re-running its mutation. Leave the 15 equivalent mutations and the 18 unclear ones alone.
    - The audit said deleting is a separate decision. This file is that decision, for these 58 only.
 3. **Do not let a quiet queue end the night.** If the census waits on memory headroom behind queued books, run it in the leftover room as at 00:14. If it cannot run at all, say so, and spend the capacity on item 2.
+
+## Done
+
+1. **Census: finished** (02:18Z), at 40, 80 and 400 founders (`/var/tmp/se-ceiling-census/f{40,80,400}.json`).
+   The holder table and its grading against P10-P13 are in the prereg's census section
+   (`docs/staging/records/SEAT_PREREG_THE_HEAP_HOLDERS_OF_THE_BOOK_AND_ITS_SCALING_LAW_2026-11-30.md`).
+   At 40 founders (about 500 customer-years) the largest holder is the whole-window fabric traces at
+   157 MB. At 400 founders they are 1,430 MB. P10 holds (75% of RSS is named), P11 is refuted as stated,
+   P12 and P13 hold. The fix for the largest holder (`spill_series`, which keeps trace days on
+   disk, default OFF) was built by 02:51. Its landing was refused by
+   `test_every_settling_domestic_premise_reads_a_complete_stored_cell`. That test is red on clean
+   origin/main too: 19 premises are off the weather store. The break existed before the spill, and
+   the spill cannot land until the break is fixed.
+   The off/on pair that decides whether the spill is identical is queued under admission as
+   `longjob-spill-pair-f40-{off,on}`. Its grade is carried by `steer-break-the-400-account-ceiling-spill-grade`.
+2. **The 58 tests:** handed on as `steer-fix-the-58-tests-that-check-nothing`, with this file as the
+   deletion decision for those 58 only. It is its own item so that its forks and batched landings
+   get their own slot.
+3. **Queue:** the pair runs under admission and does not wait on a free machine.
+
+Decision: none -- the advisor's steer acts under his 00:30 delegation and answers no recommendation of ours.
