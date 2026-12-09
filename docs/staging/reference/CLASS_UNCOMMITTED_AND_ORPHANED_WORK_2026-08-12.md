@@ -2,13 +2,13 @@
 
 **Severity:** BLOCKING · **Lane:** H_harness · **Epoch:** unassigned · **Atom:** `unminted`
 
-**Instances:** 45 · **Class:** `uncommitted_and_orphaned_work` · **Source's own count:** ~7 (`DIRECTOR_RULING_FINDING_SEVERITY_AND_INTERLEAVE_2026-08-12`, clause 1, "uncommitted/orphaned work")
+**Instances:** 46 · **Class:** `uncommitted_and_orphaned_work` · **Source's own count:** ~7 (`DIRECTOR_RULING_FINDING_SEVERITY_AND_INTERLEAVE_2026-08-12`, clause 1, "uncommitted/orphaned work")
 
 **THIS IS A REGISTER, NOT A QUEUE ITEM. Do not archive it.** Since 2026-09-01 an accruing class register is DRAWN as work (`background/class_debt.py`, rank 35), and a drawn document is normally actioned and moved to `done/`. Doing that here is the 2026-08-23 failure: a bulk archive carried all five registers out of the root and wedged four consecutive publish cycles behind `MISSING CLASS DOC` while the files sat intact in `done/`. **You action this document by writing a decision into its `## Disposition` section** — repaired and closed by a named mechanism, or accepted as a limitation with its cost beside it. That is what takes it out of the draw, and it stays exactly where it is.
 
 This document supersedes the individual findings listed below, which are **archived, not deleted**, in `docs/staging/done/`. **Membership has two halves and they carry different guarantees.** The LIVE half is DERIVED, never hand-kept: `python3 -m background.finding_classes --check` re-derives it from the filesystem and fails if a live finding belongs to this class and is not listed here, if a listed instance is missing from the archive or has come back to the root, or if the count above stops equalling the length of the list below. The ARCHIVED half is CARRIED — these names are read back out of this document and kept because the file is still in the archive, and `--check` does not re-classify them. So a change to this class's patterns can leave an archived instance counted here that the classifier can no longer place; the one leg that re-reads the archive and refuses that is `tests/background/test_finding_classes.py::test_no_archived_instance_is_stranded_in_a_class_it_no_longer_classifies_into`.
 
-## The 45 instances
+## The 46 instances
 
 - `SEAT_FINDING_A_CONTENT_LANDED_RENAME_LEFT_THE_PRE_RENAME_DRAFT_IN_THE_TREE_AND_IT_WEDGED_EVERY_LANE_FOR_22_HOURS_2026-09-07.md` — LATENT
 - `SEAT_FINDING_CARRIED_A_BOUNDED_EXECUTOR_TURN_IS_RESET_OVER_FINISHED_UNLANDED_WORK_2026-10-07.md` — LATENT
@@ -27,6 +27,7 @@ This document supersedes the individual findings listed below, which are **archi
 - `SEAT_FINDING_THE_SHARED_TREES_GAP_LEDGER_RECONCILER_PREDATES_17E1640_AND_HOLDS_UNLANDED_BELIEF_KEYS_2026-12-02.md` — LATENT
 - `SEAT_FINDING_THE_SHARED_TREE_HOLDS_AN_ELEVEN_DAY_BACKLOG_OF_UNLANDED_SOURCE_AND_IT_IS_WHAT_HOLDS_THE_FAST_FORWARD_OPEN_2026-09-10.md` — BLOCKING
 - `SEAT_FINDING_THE_TURN_RESET_DELETED_A_DETACHED_RUNS_FINISHED_ARTEFACT_SEVENTEEN_MINUTES_AFTER_IT_LANDED_2026-09-03.md` — LATENT
+- `SEAT_FINDING_THE_ADVISOR_INBOX_FALLBACK_CANNOT_LAND_A_FILE_2026-12-08.md` — LATENT
 - `SEAT_RESULT_ONE_QUANTITY_TWO_VINTAGES_AND_THE_RUN_LEDGER_HAS_BEEN_UNCOMMITTED_FOR_64_DAYS_2026-09-19.md` — BLOCKING
 - `SEAT_RESULT_THE_UNCOMMITTED_HALF_OF_THE_LAUNCH_HAZARD_IS_CLOSED_BY_A_TEARDOWN_CHECK_AND_THE_SWEEP_WAS_REFUSED_BY_MEASUREMENT_2026-09-08.md` — LATENT
 - `WORKER_FINDING_AN_ATOMS_CITED_EVIDENCE_IS_NEVER_CHECKED_AGAINST_ANY_COMMIT_2026-08-18.md` — LATENT

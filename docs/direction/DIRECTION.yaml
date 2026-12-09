@@ -21,6 +21,33 @@ stretch_reviewed:
   commits: 11
   substantive: 5
 focus:
+- id: steer-break-the-400-account-ceiling
+  lane: H_harness
+  side: world
+  what: 'Director steer 8 Dec (advisor, signed 23:46). Make the book''s memory roughly flat in book size,
+    bit-identical outputs. PREMISE CORRECTED 8 Dec 23:59: holder 1 (all_records as dicts) is already
+    columnar since 6450bfcbb2 (8 Oct, RecordTable, ~260 B/row), and holder 2 (the fabric trace) is
+    0.36 MB per premise-year. At 400 supply points those two are about 1.3 GB of a ~7 GB peak (P1 child
+    VmHWM 6.97 GB at 2h18m), so most of the peak has no named holder. Step 1: a gc type census at the
+    end of phase 2b and at the 4c peak on a 10% sample book (no tracemalloc, which never returned).
+    Step 2: fix the largest holder, change off/on bit-identical on the 400 book. Step 3: 800, 1,600,
+    3,200 with peak RSS, run time and customer-years. Standing rule from now: every long book run goes
+    first on a 10% sample of its accounts over its full window, and in full only if that passes the
+    publish gate''s domain invariants.'
+  why: The thesis test needs about 3,000 households and the book holds about 400 supply points. Done
+    means the scaling curve is published and closes seat-finding-why-the-book-cannot-scale-past-400-supply-points-is-unmeasured
+    and seat-finding-the-term-loops-memory-that-scales-with-accounts-in-the-book.
+  written_at: 1796774079.088
+- id: steer-bounded-test-audit
+  lane: H_harness
+  side: world
+  what: 'Director steer 8 Dec. A 2% stratified sample of test functions (619 of 30,895, seed 20261208,
+    /var/tmp/se-test-audit/sample.json), one mutation each, in four sonnet forks in isolated worktrees,
+    launched 8 Dec 23:55. Publish a ranked list with evidence as a finding (guards nothing, never fails,
+    near-duplicates, slowest on the commit path) and a sized estimate for the whole suite. No deletions.'
+  why: Tests are about 588,000 of 1.26 million Python lines; nobody knows what share of them can fail.
+    Done means the finding is on origin with the whole-suite estimate and its interval.
+  written_at: 1796774079.088
 - id: ep5-value-pair-on-honest-code
   lane: B_commercial
   side: supplier

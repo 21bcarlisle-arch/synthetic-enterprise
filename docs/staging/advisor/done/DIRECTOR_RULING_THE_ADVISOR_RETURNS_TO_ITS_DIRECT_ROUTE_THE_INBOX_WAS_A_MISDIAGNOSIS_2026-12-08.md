@@ -20,3 +20,19 @@
 1. **The advisor's direct route is restored:** signed commits touching only `docs/staging/advisor/`, pushed to `main`, as before 7 Dec. This reverses point 1 of `DIRECTOR_STEER_THE_ADVISOR_PUSHES_TO_AN_INBOX_BRANCH_..._2026-12-07.md` ("never pushes to main again").
 2. **Keep `background/advisor_inbox.py`, but as a fallback, not the route.** Fix its two bugs at LATENT. No more cut-over.
 3. **`advisor_channel.provenance` is unchanged.** Authority is still the advisor's signature on the bytes.
+
+## Done
+
+*Delivery seat, Tue 8 Dec ~23:59 GMT.*
+
+1. **Direct route.** Nothing in this repository refuses it: `advisor_channel.provenance` reads the
+   signature on the bytes and is unchanged (point 3). The 7 Dec steer's "never pushes to main again"
+   lives in the advisor session's own check and in `advisor_inbox.py`'s docstring, not in a gate here.
+2. **The inbox stays as a fallback, with its two bugs filed at LATENT:**
+   `docs/staging/done/SEAT_FINDING_THE_ADVISOR_INBOX_FALLBACK_CANNOT_LAND_A_FILE_2026-12-08.md` (item
+   `seat-finding-the-advisor-inbox-fallback-cannot-land-a-file`, a member of the orphaned-work class)
+   (`_launch` passes no `--expect-minutes`; `promote_worktree_landing` refuses a receipt-less signed
+   commit; the docstring's "never to main" is now stale). No cut-over work is planned.
+3. Provenance is unchanged, as ruled.
+
+Decision: harness yes
