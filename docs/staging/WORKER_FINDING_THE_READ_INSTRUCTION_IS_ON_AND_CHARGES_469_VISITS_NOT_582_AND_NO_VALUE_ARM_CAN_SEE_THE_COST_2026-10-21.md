@@ -49,3 +49,14 @@ margin (`tests/tools/test_generate_value_arms_data.py`), on the premise that the
   arms, as this one would between `off` and `on`, is invisible to them. This is a question about
   what the arms measure. It needs no new number.
 - The access rate (`q6_read_visit_access_failure_rate`): still null, still a practitioner question.
+
+## Closed 2026-12-09: the A/B now publishes the cost its clock cannot see
+
+The first open question did not need an answer about what the arms *should* measure. Making the
+blindness visible was enough. `tools/run_value_cycle_ab.py::operating_cost_off_the_clock` publishes
+each arm's read visits and their charge (taken from the arm's own bills through `read_duty_summary`),
+the difference between arms at £3 and at the £17.50 bound, and `moves_the_verdict`: whether the
+bound-priced difference would flip the sign of the settled net delta. Bills that do not say whether
+a visit went out give `None`, never zero. Cost-to-serve, the other account-6100 cost, is named as
+absent: the reporting layer builds it, and an in-memory run never carries it. The settled verdict
+itself is unchanged. The access rate is still null, as above.

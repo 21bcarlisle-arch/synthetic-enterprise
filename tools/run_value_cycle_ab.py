@@ -1034,6 +1034,52 @@ def gross_to_net_bridge(control: dict, value: dict) -> dict:
     }
 
 
+def operating_cost_off_the_clock(control: dict, value: dict) -> dict:
+    """The account-6100 read-visit cost per arm, which the settled clock above cannot see.
+
+    Every verdict in this artefact sums `net_margin_gbp` from the world's settled records, and
+    the read visits the billing run sends post to the company's ledger, not to those records
+    (WORKER_FINDING_THE_READ_INSTRUCTION_IS_ON_AND_CHARGES_469_VISITS_NOT_582_..._2026-10-21).
+    While both arms send the same visits that is harmless; an arm whose policy changes how many
+    visits go out would win or lose money no verdict here counts. So the cost is published per
+    arm with its delta, and `moves_the_verdict` says whether the delta could flip the sign of the
+    settled net delta at the upper price. Cost-to-serve, the other 6100 cost, is not carried by
+    an in-memory run (the reporting layer builds it) and is named here as absent, not zero.
+    """
+    from company.billing.read_duty_register import read_duty_summary
+
+    def arm(result: dict) -> dict:
+        bills = result.get("bills")
+        if not bills:
+            return {"visits": None, "reason": "this arm's run carries no bills"}
+        return read_duty_summary(bills)["visit_cost"]
+
+    c, v = arm(control), arm(value)
+    out = {
+        "what_this_is": "read visits sent per arm and what they were charged (account 6100); "
+                        "NOT in any settled-clock figure above",
+        "control_arm": c, "value_arm": v,
+        "cost_to_serve": {"available": False, "reason": (
+            "built by saas/reporting from the published run, never in the A/B's in-memory result")},
+    }
+    if c.get("visits") is None or v.get("visits") is None:
+        out.update(delta_visits=None, moves_the_verdict=None,
+                   reason="an arm's bills do not say which instructions sent a visit")
+        return out
+    delta_charged = v["charged_gbp"] - c["charged_gbp"]
+    delta_upper = v["upper_bound_gbp"] - c["upper_bound_gbp"]
+    settled = (_bridge_one_arm(value)["net_margin_gbp"]
+               - _bridge_one_arm(control)["net_margin_gbp"])
+    out.update(
+        delta_visits=v["visits"] - c["visits"],
+        delta_charged_gbp=round(delta_charged, 2), delta_upper_bound_gbp=round(delta_upper, 2),
+        settled_net_delta_gbp=round(settled, 2),
+        # The sign the settled verdict reports, against the sign once the visits are deducted.
+        moves_the_verdict=(settled > 0) != (settled - delta_upper > 0),
+    )
+    return out
+
+
 def churn_volume_attribution(control: dict, value: dict) -> dict:
     """Test the INFERRED candidate: was the gross fall the volume of the extra churned accounts?
 
@@ -5814,6 +5860,7 @@ def run_value_cycle_ab(report_end: str | None = None, level_arm: bool = False) -
         # WHY the net delta is what it is, line by line. Without this the headline is a result
         # with no mechanism, which is the shape that let a GBP 3.08M figure stand for two days.
         "gross_to_net_bridge": gross_to_net_bridge(control, value),
+        "operating_cost_off_the_clock": operating_cost_off_the_clock(control, value),
         "churn_volume_attribution": churn_volume_attribution(control, value),
         "decision_shape": shape,
         # THE DENOMINATOR OF `decision_shape`, and it belongs immediately beside it. Every stage
