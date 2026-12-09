@@ -27,6 +27,8 @@ ICE Endex settlement prices, NESO BMRS).
 
 ### Pre-crisis (2016–2020): mild contango
 
+> **Correction 2026-12-09:** the table below has no dated source and its values are approximate ("~"). Nothing in the repo establishes it. Measured 2021-2025, GB power's 12-month forward stood between 0.64× and 1.83× the near price by quarter and below it in 40% of weeks: `gb_traded_products_and_the_term_structure_2026-12-09.md` §2. Treat 2016-2020 as a gap, not as 8-19% contango.
+
 | Year | DA mean (£/MWh) | Year+1 forward (£/MWh) | Premium |
 |------|----------------|------------------------|---------|
 | 2016 | ~45            | ~50                    | +11%    |

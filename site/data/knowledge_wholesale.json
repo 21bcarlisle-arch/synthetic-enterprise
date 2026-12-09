@@ -1132,6 +1132,23 @@
       "why": "Buying ahead is how a supplier survives a price spike. Many of the suppliers that failed in 2021-22 had not done it."
     },
     {
+      "id": "traded-products-and-the-term-structure",
+      "title": "GB's traded product ladder, and whether near-dated power trades above or below the year ahead",
+      "kind": "page",
+      "blurb": "GB power trades as named products: day-ahead, months, quarters, seasons. Measured over 2021-2025, the year-ahead price sat below the near price in 40% of weeks and above it in the rest, and each shape lasted for quarters.",
+      "rate_of_change": "slow",
+      "reviewed": {
+        "last_verified": "2026-12-09",
+        "source": "see the page's own sources"
+      },
+      "atoms": [
+        "B4_traded_product_ladder",
+        "B5_shaped_cost_benchmark_value_add"
+      ],
+      "theme": "markets",
+      "why": "A supplier hedges in named products whose prices cross each other. The world quotes one smooth forward that can only rise with tenor, so the company never faces a curve that inverts."
+    },
+    {
       "id": "published-forecasts-and-their-error",
       "title": "Published forecasts of demand, wind and solar: how wrong they are, by how far ahead they look",
       "kind": "page",
@@ -2779,6 +2796,11 @@
       "from": "how-households-weigh-their-needs",
       "type": "drives",
       "to": "how-households-behave-toward-a-supplier"
+    },
+    {
+      "from": "hedging-forward-market",
+      "type": "prerequisite-for",
+      "to": "traded-products-and-the-term-structure"
     }
   ],
   "review_policy": {

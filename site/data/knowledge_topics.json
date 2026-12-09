@@ -2909,6 +2909,50 @@
           "body": "It does not put a pound scale on certainty or carbon; those are swept. It does not make the weights drive behaviour: switching, payment method and fix uptake stay on their current parameters until a later, separate change couples them, so a result can still be attributed. It does not draw device control, which waits for a product that asks to control devices. It lists, and does not build, what a real supplier could observe to discover each weight: each is identifiable only from the response to an offer that varied, never from a customer staying. And it reads the 14 November amendment as allowing a household's own rate for time inside the utility while the vector keeps minutes and no time-in-£ figure stands alone; that reading touches canon intent and is for the director, not settled here."
         }
       }
+    },
+    "traded-products-and-the-term-structure": {
+      "meta": {
+        "topic_id": "traded-products-and-the-term-structure",
+        "title": "GB's traded product ladder, and whether near-dated power trades above or below the year ahead",
+        "subtitle": "A supplier does not buy 'the forward curve'. It buys named contracts for named delivery periods, each with its own price. Whether the near end sits above the far end or below it is not fixed: in GB it flipped 43 times in four years.",
+        "wall_placement": "Public-reality commons only. Figures are quoted from Ofgem's published Call for Input on power market liquidity, or measured from Ofgem's published 12-month forward and Elexon's published System Sell Price. No figure produced by this project's simulation appears on this page. Statements about the world and the company are about their code, read and not run.",
+        "claim_freshness": {
+          "last_verified": "2026-12-09",
+          "written": "2026-12-09",
+          "source": "Ofgem, Call for Input - Power Market Liquidity, 8 December 2023 (main findings, 1.6, 2.16-2.17, footnotes 1 and 35, Appendices 2 and 3); Ofgem weekly 12-month baseload forward for the cap basket, Feb 2021 to Jun 2025; Elexon System Sell Price, half-hourly, same weeks",
+          "note": "Written before any build of the traded product ladder (K8). Research note: docs/market_research/gb_traded_products_and_the_term_structure_2026-12-09.md; design frame: docs/design/B4_TRADED_PRODUCT_LADDER_FRAME.md."
+        }
+      },
+      "rungs": {
+        "headline": {
+          "heading": "The claim, in one sentence",
+          "body": "Measured week by week from February 2021 to June 2025, GB's year-ahead power price sat below the near price in 89 of 222 weeks (40%) and above it in the rest, by 0.64 to 1.83 times in quarterly means, so a term structure that can only rise with tenor is wrong in both directions."
+        },
+        "plain": {
+          "heading": "In plain terms",
+          "body": "Electricity for the future is not sold as one price. It is sold as separate products: tomorrow, next month, next quarter, next winter, next summer. Each has its own price, set by its own buyers and sellers.\nUsually you would expect to pay a little more to lock in a price further ahead. Sometimes it is the other way round: when energy is scarce right now, the near products cost more than the far ones. In GB both happened, each for months at a time. Through the second half of 2021, power for the coming weeks cost more than power for the coming year. From spring 2022 through 2023, the year ahead cost up to 83% more than the near price, so a supplier buying a year ahead paid a steep premium.\nA forward price is a market price, not a forecast. In 100 of 168 weeks where the whole delivery year has now happened, the year-ahead price turned out higher than the power it bought actually cost on the day."
+        },
+        "theory": {
+          "heading": "How it works",
+          "body": "THE LADDER. Under Ofgem's Secure and Promote licence condition (from 31 March 2014) the six large vertically integrated companies had to quote bids and offers on baseload and peakload Month+1, Month+2, Quarter+1, Season+1, Season+2 and Season+3, and baseload Season+4, at spreads of 0.5% to 1%. That obligation was suspended on 18 November 2019, and curve spreads widened afterwards, reaching consistently high levels in 2022.\nOFGEM'S WORDS FOR IT. Prompt: day+2, weekend, next week, balance of week and month, up to the front month. Curve: contracts of at least a month. Near curve: months and the front quarter. Far curve: quarter+2 onwards. GB power seasons are Summer (April-September) and Winter (October-March), on the EFA calendar.\nWHERE THE TRADING IS. GB power volumes have fallen since 2016, most since 2020, with a low in 2022; months and seasons fell most. Quarters rose from Q4 2022, which Ofgem links to the price cap moving to quarterly indexation. Much forward buying is done by late summer, ahead of the Q4 and Winter contracts. Gas (NBP) quotes day-ahead, months, quarters, seasons and gas years, and Ofgem has found its liquidity satisfactory; power's is considerably lower.\nCONTANGO AND BACKWARDATION. When the far products cost more than the near, the curve is in contango; when the near cost more, it is backwardated (inverted). Scarcity now lifts the near end; expected relief, or a premium for locking in, lifts the far end. Nothing fixes which one holds."
+        },
+        "expected_shape": {
+          "heading": "What the data should look like",
+          "body": "A world that quotes a faithful ladder should show these shapes against the 2021-2025 record:\n• The year-ahead price below the near price in a large minority of weeks (40% measured: 38 of 48 in 2021, 13 of 49 in 2022, 4 of 51 in 2023, 18 of 52 in 2024, 16 of 22 in 2025 to June).\n• Both shapes persisting for quarters, not flickering: near above the year ahead in nearly every week of H2 2021; the year ahead 17-83% above near from Q2 2022 through 2023; the inversion back in winter 2024-25.\n• Quarterly mean ratios of year-ahead to near spanning about 0.64 to 1.83, and single weeks far wider.\n• The inversion coming from the state of the market, never from a date: the near end lifted when supply is scarce now.\n• Products that can cross each other, which one smooth curve rising with tenor cannot do.\nThese are calibration checks on what a world quotes. They are never targets for the company."
+        },
+        "live_evidence": {
+          "heading": "Live evidence",
+          "body": "WHAT IS SOURCED. The product ladder, the market-making obligation and its suspension, Ofgem's prompt and curve taxonomy, and where liquidity sits are from Ofgem's December 2023 Call for Input on power market liquidity, read in full. Every figure is in docs/market_research/gb_traded_products_and_the_term_structure_2026-12-09.md.\nWHAT IS MEASURED HERE, FROM PUBLISHED SERIES. The far end is Ofgem's weekly 12-month baseload forward for the cap basket (222 trade weeks, February 2021 to June 2025). The near end is the weekly mean of Elexon's System Sell Price. That is the imbalance price, not a day-ahead auction price, used because the day-ahead series held here ends in January 2021, so single weeks are noisy and the quarterly means and the count of sign changes are the robust reading. The sign changed 43 times.\nWHAT THE WORLD AND COMPANY DO, READ FROM CODE AND NOT RUN. The world makes one forward per date, tenor and fuel as a smoothed spot price times a fixed seasonal shape times a premium that grows with the square root of tenor (sim/forward_curve.py), so it cannot put the near end above the far end except through the fixed seasonal table; from February 2021 it also quotes Ofgem's single 12-month price. It quotes no named month, quarter or season. The company estimates one term slope from its own observed spot trend, capped at +15% a year and -8% a year (company/pricing/tariff_engine.py); the measured range lies outside that cap at both ends in 2021 Q3 and 2022 Q4. The cap is the company's belief and it may hold it, to be graded once the world quotes a ladder. Three tenor enums in the company have no production caller. The design is docs/design/B4_TRADED_PRODUCT_LADDER_FRAME.md; it is not built."
+        },
+        "residuals": {
+          "heading": "Where our picture is still weak",
+          "body": "Four things are missing. (1) The inside of the curve: no free source has been found for dated month, quarter and season settlement prices for GB power or NBP gas, 2016-2025, so whether Winter traded above the following Summer, week by week, cannot yet be measured. ICE end-of-day data is licensed. (2) Any dated forward before February 2021. (3) Gas near against far: no NBP day-ahead or SAP series is held, so the measurement is power only; the 2021-22 gas inversion is widely reported but those pages refused automated reads, so no figure from them is used. (4) Day-ahead prices for 2021-2025, which would remove the imbalance-price noise from the near end.\nA correction sits beside an older note: uk_power_forward_curves_2016_2025.md gave an 8-19% pre-crisis premium table with approximate values and no dated source. Nothing establishes it, and 2016-2020 is treated as a gap."
+        },
+        "scope_delta": {
+          "heading": "What this page does not yet establish",
+          "body": "It does not say how much a supplier should hedge, or in which products; that is on Hedging and the forward market. It does not establish the shape inside the year (months against seasons), only the near end against the 12-month price. It does not cover peakload against baseload. And it does not say how the simulated world will quote a ladder: that design is framed and not built, and its inversion is meant to come from the world's own scarcity state, never from a date."
+        }
+      }
     }
   }
 }
