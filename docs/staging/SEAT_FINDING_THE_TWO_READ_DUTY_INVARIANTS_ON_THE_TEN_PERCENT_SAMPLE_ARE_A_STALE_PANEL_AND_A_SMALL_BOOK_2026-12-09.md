@@ -161,3 +161,20 @@ and that refusal is the store gap fixed at HEAD.
    still graded against the cause list.
 5. **The gate admits the book**, unless a row these predictions do not name breaches. Any such row is a refutation of
    "billing accuracy is ready to publish", not noise.
+
+## Grades on the 1e547960dc book (book_done 22:14Z 9 Dec; graded 22:50Z)
+
+`/var/tmp/se-headbook-1e547960dc/`: runner rc 0, printed rc 0, peak RSS 4,968 MB. The gate is origin's
+`domain_invariant_runner.gate` run on `inv_printed.json` against origin's `DOMAIN_INVARIANT_EXCEPTIONS.yaml`.
+
+| # | Prediction | Read | Grade |
+|---|---|---|---|
+| 1 | GAS_REPEAT at most 4; `weather_refusal_by_customer` 0 for domestic gas | GAS_REPEAT **0** breached, 1 flagged of 140. `weather_refusal_by_customer` is `{}`, against 29 premises on f371a8c924 | **held** |
+| 2 | MISSED_BILL 0 breached | 0 breached, 13 flagged of 28 (the level-DD frame, filed apart) | **held** |
+| 3 | METER_TYPE, E7, CARBON, SMART 0 | 0 of 995; 0 of 20,646; 0 of 2,936; 0 of 20 (26 flagged) | **held** |
+| 4 | ESTIMATED_RUN at most 9, excepted, each run graded against (a)(b)(c) | 8 of 2,458, excepted. The five runs the export names are the same five as f371a8c924, to the ratio: PROS-2016-0203 (a), PROS-2016-0374g (b), PROS-2017-0396g ×2 (c), OCC-9853808e3c0cg (b, traced in the 0396g finding). **The other three are not named by the export and are not graded here.** The book's printed pages were in its worktree, which is gone | **held on count; graded on 5 of 8** |
+| 5 | The gate admits | `refuse: false`, 0 unexcepted. Excepted: EPG_HOUSEHOLD 261, PPM_NOT_CREDIT 12, ESTIMATED_RUN 8, ELEC_MONTHLY_YOY 1, CLOSING_REFUND 8. All five are under their own exceptions. The last two are rows these predictions did not name, and both read inside their ceilings | **held** |
+
+The book was promoted at 22:49Z (`python3 -m background.sim_runner --promote
+docs/reports/run_output_1e547960dc_20261209T203153Z.json` → `run_complete_20261209T224942Z.md`). The background
+worker's sweep offers it to the publisher. The same-period switch stays off.

@@ -372,6 +372,57 @@ Both are a supplier's own typical figure, not a distribution, and say nothing ab
 share, which is what the pain point is about. The range **4–10 working days** is a stated belief from two
 suppliers, never a measured market figure. The request rate stays the page's labelled wide belief (no GB figure).
 
+### G9. How many direct-debit households pay a level amount, and how many pay the bill (depth: detailed, held)
+
+Taken from the queue on 9 Dec (drawn item `knowledge-queue-the-first-year-blind-spot`). The page *The
+first-year blind spot* names it as one of the two published gaps that bear on it. A household on a level
+(fixed) direct debit pays an amount the supplier sets, so its shock is a change in that amount. A household on a
+variable direct debit pays each bill as issued, so its shock is the bill, like standard credit
+(`what_bill_shock_is.md`, "What is not settled" item 1). This is supplier operations (grade R).
+
+**Q.** Of GB domestic households paying by direct debit, what share pay a level amount and what share pay the
+bill as issued? Is the split published for any year in 2016–2025, by fuel or in total?
+
+**Held** under the just-in-time rule. It is read when the bill-shock population split is next built: the
+"payment"/"bill" map in `saas/bill_generator.py` (`BILL_SHOCK_POPULATION_BY_PAYMENT_CHANNEL`) and the world's
+`PaymentChannel`.
+
+| Candidate | Year · countries | Grade · transferability | Verdict | What it bears on |
+|---|---|---|---|---|
+| Ofgem, *Domestic energy customer credit balances, January 2025 to December 2025* (data page, 30 Mar 2026) | 2025 · GB | regulator · UK | READ | The only count on the page: "approximately 17 million households who pay for their energy by fixed Direct Debit and hold a credit balance". Elsewhere the page says "customer accounts". It covers accounts "in credit on the last day to each quarter". £3.17bn at a £199 rolling average implies about 16 million, the same order. **A floor on fixed DD, not a count of it**: accounts not in credit at a quarter-end are left out. The page gives no count of all fixed-DD customers and none of non-fixed |
+| Ofgem, *Customer credit balance explanatory note* (Mar 2024) | 2023 · GB | regulator · UK | READ | The £8.1bn gross balance at end-Dec 2023 bridges to the £3.76bn fixed-DD policy measure by, among other items, "Non- fixed Direct debit domestic customers (£725 mill)". **Non-fixed DD accounts exist in material number, and Ofgem's returns separate them.** The two figures are on different bases (£725m is gross, £3.76bn is net of unbilled), so their ratio is not a quantity, and no customer count is given |
+| Ofgem, *Direct Debit Arrangements* (Ref 26/09, 27 Mar 2009) §1.1–1.2 | 2008 · GB | regulator · UK | READ | "Just under 14.7 million accounts" paid by DD against 13.8 million on standard credit (Energy Supply Probe, Oct 2008). The norm, stated as practice: "A customer on direct debit normally pays the same amount over a 12 month period". It gives no variable-DD count |
+| CMA, *Energy market investigation*, Appendix 8.1, *Domestic customer survey results* (2015) | 2015 · GB | survey (GfK) · UK | READ (searched in full) | The questionnaire never asks how a DD amount is set. Its note 23 says only that interviewers were briefed where respondents confused "fixed-rate tariffs and fixed direct debit amounts". **A confirmed absence in the largest GB customer survey of the period** |
+| DESNZ *Public Attitudes Tracker*, energy bills and tariffs (Summer 2025, Summer 2026) | 2025–2026 · UK | survey · UK | LISTED (search summary only) | 80% pay by "direct debit or standing order" (2025). The summary shows no fixed/variable question. The full tables are not read |
+| Ofgem, *Consumer perceptions of the energy market* (Q4 2020, Q1 2021) and *CIM* waves 3–7 (2023–2026) | 2020–2026 · GB | survey · UK | LISTED | Payment method by channel. Not yet read for a DD-type question |
+| MoneySavingExpert, *Energy direct debit hikes* (May 2022) | 2022 · GB | journalism · UK | LISTED (search summary only) | "Fixed monthly direct debit is how up to 80% of those in England, Scotland and Wales pay". The figure is unsourced and "up to" is a ceiling phrase, so it is never a value |
+| Octopus and Fuse variable-DD products (`a_new_accounts_first_months_2026-10-30.md`) | 2020s · GB | supplier practice · UK | READ (existence only) | Variable DD is a live product with smart reads behind it. It gives no take-up figure |
+| OpenAlex, two queries (below) | 2012– · GB and all | — | SEARCHED, none on point | The scholarly index does not carry the split |
+
+**ABSENCE (provisional): no published count or share of GB DD households on a variable DD, for any year.**
+- *Searched:* OpenAlex on 9 Dec, "fixed direct debit variable direct debit energy" (GB institutions 434 hits,
+  unrestricted 9,036) and "direct debit energy bills payment smoothing households Britain" (GB 63, unrestricted
+  392). None were on point. The nearest is *Flexible payments: understanding payment needs in low-income
+  households* (2024), which is listed and not read. Ofgem's DD and credit-balance publications and the CMA
+  survey were searched directly.
+- *Closest:* Ofgem's 16–17 million fixed-DD accounts in credit at quarter-ends (2025), and its £725m of
+  non-fixed-DD credit (2023).
+- *A bound, derived here and not published, conditional on the unit.* Read as households, 16–17 million
+  against about 74% of about 28 million GB households on DD (about 20.7 million; both figures are this
+  repository's, `what_bill_shock_is.md` and the other-market pages, the 28 million marked unverified) puts
+  fixed DD at **at least 77–82%** of DD households. That leaves variable DD at **no more than about a fifth**.
+  Read as accounts (one per fuel), the denominator is larger and the floor falls. This repository holds no
+  established count of DD accounts by fuel, so that reading's floor is not computed. Which unit Ofgem means is
+  the open half.
+- *Why they fall short:* both Ofgem figures are by-products of a credit-balance measure, and neither counts the
+  population. The 2009 report states the norm and does not count the exceptions.
+- *Still to read:* the DESNZ tracker's full tables, and the CIM wave reports, for a DD-type question.
+- *If it holds:* the split stays a GAP. It is not zero. The bill generator maps every DD household to the
+  "payment" population, which asserts a variable share of zero (K2), and Ofgem's £725m of non-fixed-DD credit
+  says zero is wrong. When the map is next built, the variable share is a labelled belief: above zero, at most
+  about 20% under the household reading, swept and never picked. Until then the "bill" population is
+  understated by an unknown amount up to that bound, and the page says so.
+
 ## The steer's GLM question: do our world checks test against data held back from fitting?
 
 First pass, 11 Nov. It is mixed, and this is not yet a census of every world check.
@@ -402,7 +453,6 @@ recorded as such.
 
 - what a customer is worth: the discount rate (a placeholder of 8%)
 - who lives where: the direct-debit payment gap (selection or cause)
-- the first-year blind spot: the split between fixed and variable direct debit
 - the customer-needs framework: willingness to pay by band
 - unbilled energy, back-billing and payments: the reaction GAPs in each pain-point table
 
