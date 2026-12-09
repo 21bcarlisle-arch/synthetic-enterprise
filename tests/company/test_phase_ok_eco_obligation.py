@@ -133,3 +133,58 @@ class TestECOBoardSection:
     def test_section_empty_without_data(self):
         from saas.reporting.annual_report import _section_eco_obligation
         assert _section_eco_obligation({}) == ""
+
+
+class TestECOThresholdByScheme:
+    """The threshold is the one in force that year, not one figure for 2016-2025.
+
+    Defect it names: `_section_eco_obligation` held 150,000 for every year, so a supplier with
+    200,000 domestic customers read MANDATORY in 2017, when ECO2t's threshold was 250,000. The
+    figures are SI 2018/1183 art 3(5) and docs/market_research/supplier_financial_reporting.md
+    "Gap 4 settled"; this test reads them from the published Order, not from the module.
+    """
+
+    def _render_one(self, year: int, customers: int) -> str:
+        from saas.reporting.annual_report import _section_eco_obligation
+        ids = [f"C{i}" for i in range(customers)]
+        return _section_eco_obligation({"years": {str(year): {"active_customer_ids": ids}}})
+
+    def _row(self, out: str, year: int) -> str:
+        return next(ln for ln in out.splitlines() if ln.startswith(f"| {year} |"))
+
+    def test_each_side_of_every_edge_can_be_taken(self):
+        # One control over the partition: both verdicts are reachable, and from the same count.
+        rows = {
+            (2017, 200_000): "exempt",   # ECO2t: 250,000
+            (2019, 200_000): "OVER",     # ECO3 phase 2 from 1 Apr 2019: 200,000
+            (2019, 199_999): "exempt",
+            (2020, 150_000): "OVER",     # ECO3 phase 3 from 1 Apr 2020: 150,000
+            (2018, 249_999): "exempt",   # ECO2t and ECO3 phase 1: both 250,000
+            (2025, 149_999): "exempt",   # ECO4: 150,000
+        }
+        for (year, n), want in rows.items():
+            row = self._row(self._render_one(year, n), year)
+            assert want in row, (year, n, row)
+
+    def test_a_year_outside_every_scheme_period_is_not_called_exempt(self):
+        from company.regulatory.eco_obligation import eco_lowest_threshold_in_year
+        assert eco_lowest_threshold_in_year(2014) is None
+        out = self._render_one(2014, 3)
+        assert "exempt" not in self._row(out, 2014)
+        assert "NOT SHOWN NIL" in out
+
+    def test_nil_is_said_only_when_every_year_is_under(self):
+        assert "Actual ECO liability: NIL" in self._render_one(2023, 497)
+        assert "Actual ECO liability: NIL" not in self._render_one(2020, 150_000)
+
+    def test_the_table_matches_the_published_order(self):
+        from company.regulatory.eco_obligation import (
+            ECO_OBLIGATION_THRESHOLD_DOMESTIC_CUSTOMERS as T,
+        )
+        by_scheme = {s: t for s, _, _, t in T}
+        assert [by_scheme[f"ECO3 phase {i}"] for i in (1, 2, 3, 4)] == [250_000, 200_000, 150_000, 150_000]
+        # Periods never overlap and run in order; the only gap is 1 Oct - 2 Dec 2018.
+        for (_, _, end, _), (_, start, _, _) in zip(T, T[1:]):
+            assert start > end
+            if (start - end).days > 1:
+                assert (end.isoformat(), start.isoformat()) == ("2018-09-30", "2018-12-03")

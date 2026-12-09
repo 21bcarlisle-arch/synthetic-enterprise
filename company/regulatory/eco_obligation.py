@@ -1,7 +1,42 @@
 from __future__ import annotations
 from dataclasses import dataclass
+from datetime import date
 from enum import Enum
 from typing import Optional
+
+# ECO participation threshold in domestic customers, per scheme period. Cited:
+# docs/market_research/supplier_financial_reporting.md "Gap 4 settled" (SI 2014/3219, SI 2017/490,
+# SI 2018/1183 art 2-3, SI 2022/875 art 4). The customer test binds TOGETHER with a supply-volume
+# test (GWh of domestic electricity or gas), so a count below the threshold is exempt for certain,
+# and a count above it is only over the customer half. ECO3's four phases count customers at the
+# end of qualification years 2017, 2018, 2019 and 2020. Each licence counts separately, so a
+# dual-fuel household is two customers (SI 2018/1183 art 3(4)).
+# Rows: (scheme, first day, last day, threshold). 1 Oct to 2 Dec 2018 is no scheme at all.
+ECO_OBLIGATION_THRESHOLD_DOMESTIC_CUSTOMERS: tuple[tuple[str, date, date, int], ...] = (
+    ("ECO2", date(2015, 4, 1), date(2017, 3, 31), 250_000),
+    ("ECO2t", date(2017, 4, 1), date(2018, 9, 30), 250_000),
+    ("ECO3 phase 1", date(2018, 12, 3), date(2019, 3, 31), 250_000),
+    ("ECO3 phase 2", date(2019, 4, 1), date(2020, 3, 31), 200_000),
+    ("ECO3 phase 3", date(2020, 4, 1), date(2021, 3, 31), 150_000),
+    ("ECO3 phase 4", date(2021, 4, 1), date(2022, 3, 31), 150_000),
+    ("ECO4", date(2022, 4, 1), date(2026, 3, 31), 150_000),
+)
+
+
+def eco_thresholds_in_year(year: int) -> list[tuple[str, int]]:
+    """(scheme period, threshold) for every period in force on any day of `year`."""
+    first, last = date(year, 1, 1), date(year, 12, 31)
+    return [(s, t) for s, a, b, t in ECO_OBLIGATION_THRESHOLD_DOMESTIC_CUSTOMERS if a <= last and b >= first]
+
+
+def eco_lowest_threshold_in_year(year: int) -> Optional[int]:
+    """The lowest customer threshold in force during `year`, or None when no period covers it.
+
+    The lowest, because a count under it is exempt from every period that touched the year;
+    reading any higher one would call a supplier exempt for a phase it was in.
+    """
+    found = [t for _, t in eco_thresholds_in_year(year)]
+    return min(found) if found else None
 
 _ECO_OBLIGATION_COST_PER_MWH: dict[str, float] = {
     "ECO2": 3.20, "ECO3": 4.50, "ECO4": 6.80,

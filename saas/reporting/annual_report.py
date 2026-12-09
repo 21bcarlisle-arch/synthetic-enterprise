@@ -6994,8 +6994,11 @@ def _section_carbon_emissions(data: dict) -> str:
 
 
 def _section_eco_obligation(data: dict) -> str:
-    from company.regulatory.eco_obligation import ECOObligationBook, ECOPhase, _ECO_OBLIGATION_COST_PER_MWH, _ECO_PHASE_YEARS
-    _ECO_THRESHOLD = 150_000
+    from company.regulatory.eco_obligation import (
+        _ECO_OBLIGATION_COST_PER_MWH,
+        _ECO_PHASE_YEARS,
+        eco_lowest_threshold_in_year,
+    )
     years = data.get("years", {})
     if not years:
         return ""
@@ -7009,12 +7012,17 @@ def _section_eco_obligation(data: dict) -> str:
     ma = data.get("management_accounts") or {}
     lines = ["## Energy Company Obligation (ECO) Observatory"]
     lines.append("")
-    lines.append(f"ECO requires suppliers with {_ECO_THRESHOLD:,}+ domestic customers to fund home energy efficiency upgrades.")
+    lines.append(
+        "ECO binds a supplier over BOTH a domestic customer threshold and a supply-volume threshold. "
+        "The customer threshold fell by scheme period: 250,000 (ECO2, ECO3 phase 1), 200,000 (ECO3 phase 2), "
+        "150,000 (ECO3 phases 3-4, ECO4). Each row tests the lowest threshold in force during the year."
+    )
     lines.append("Phases: ECO2 (2015-2018, GBP3.20/MWh), ECO3 (2018-2022, GBP4.50/MWh), ECO4 (2022-2026, GBP6.80/MWh).")
     lines.append("")
-    lines.append("| Year | ECO Phase | Rate (GBP/MWh) | Domestic Cust | Status | Counterfactual Liability |")
-    lines.append("|------|----------|---------------|--------------|--------|------------------------|")
+    lines.append("| Year | ECO Phase | Rate (GBP/MWh) | Domestic Cust | Customer Threshold | Status | Counterfactual Liability |")
+    lines.append("|------|----------|---------------|--------------|-------------------|--------|------------------------|")
     total_counterfactual = 0.0
+    statuses: list[str] = []
     for yr in sorted(years.keys()):
         yd = years[yr]
         yr_int = int(yr)
@@ -7027,13 +7035,21 @@ def _section_eco_obligation(data: dict) -> str:
         mwh = rev / 150_000.0  # GBP150/MWh proxy
         counterfactual = round(mwh * rate, 0)
         total_counterfactual += counterfactual
-        below = resi_count < _ECO_THRESHOLD
+        threshold = eco_lowest_threshold_in_year(yr_int)
+        if threshold is None:
+            status = "NO SCHEME PERIOD IN TABLE"
+        elif resi_count < threshold:
+            status = "OK (exempt)"
+        else:
+            status = "OVER CUSTOMER TEST (supply test not read)"
+        statuses.append(status)
         lines.append(
             "| " + yr + " | "
             + phase_name + " | "
             + "GBP" + f"{rate:.2f}" + " | "
             + f"{resi_count:,}" + " | "
-            + ("OK (exempt)" if below else "MANDATORY") + " | "
+            + (f"{threshold:,}" if threshold is not None else "none") + " | "
+            + status + " | "
             + ("GBP" + f"{counterfactual:,.0f}") + " |"
         )
     lines.append("")
@@ -7041,7 +7057,10 @@ def _section_eco_obligation(data: dict) -> str:
         f"Counterfactual total 2016-2025 (if 150k domestic): **GBP{total_counterfactual:,.0f}**"
     )
     lines.append("")
-    lines.append("> Actual ECO liability: NIL -- domestic customer count is far below threshold.")
+    if statuses and all(st == "OK (exempt)" for st in statuses):
+        lines.append("> Actual ECO liability: NIL -- every year's domestic customer count is below the lowest threshold in force that year.")
+    else:
+        lines.append("> Actual ECO liability: NOT SHOWN NIL -- at least one year is over the customer test or outside the threshold table.")
     lines.append("> Counterfactual shows obligation rate if portfolio scaled to 150,000 domestic customers.")
     return "\n".join(lines)
 

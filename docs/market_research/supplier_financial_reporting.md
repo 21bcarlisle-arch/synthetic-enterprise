@@ -139,13 +139,15 @@ the scheme year:
 | Scheme | Period | Threshold (domestic customers) | Source |
 |---|---|---|---|
 | ECO2 / ECO2t | to 30 Sep 2018 | 250,000, plus 400 GWh elec or 2,000 GWh gas | SI 2014/3219 art 4; SI 2017/490 |
-| ECO3 | Dec 2018 → Mar 2022 | 250,000 → 200,000 → 150,000 by phase | SI 2018/1183 |
+| ECO3 | 3 Dec 2018 → Mar 2022, four phases ending 31 Mar 2019, 2020, 2021, 2022 | 250,000 / 200,000 / 150,000 / 150,000, counted at the end of qualification years 2017-2020; plus 500/400/300/300 GWh elec or 1,400/1,100/700/700 GWh gas | SI 2018/1183 art 2, art 3(5) (read 9 Dec 2026). *Corrected 9 Dec 2026: this row said three phases; the Order has four, the fourth also 150,000.* |
 | ECO4, GBIS | Jul 2022 → Mar 2026 | 150,000, plus 300 GWh elec or 700 GWh gas | SI 2022/875 art 4; Ofgem GBIS guidance v2.1 |
 | WHD SY1–SY8 | to Mar 2019 | 250,000 | SI 2011/1033; Ofgem SY7 and SY8 reports |
 | WHD SY9 | 2019/20 | 200,000 (core group only) | Ofgem SY8 report |
 | WHD SY10–SY11 | 2020/21–2021/22 | 150,000 (core group only) | Ofgem SY10 report |
 | WHD SY12 | 2022/23 | 50,000 | SI 2022/772 reg 6(5) |
 | WHD SY13–SY15 | Apr 2023 → Mar 2026 | **1,000** | SI 2022/772 reg 6(5) |
+
+The ECO periods are held as `ECO_OBLIGATION_THRESHOLD_DOMESTIC_CUSTOMERS` in `company/regulatory/eco_obligation.py`. The annual report tests each year against the lowest threshold in force during it. Before 9 Dec 2026 it held 150,000 for every year.
 
 **The book against them.** On the 5200cd6239 book, the domestic legs active in December were:
 - 2022: 179 electricity and 126 gas;
