@@ -304,7 +304,9 @@ def test_FAIL_CLOSED_an_empty_artefact_refuses_rather_than_reporting_a_clean_cha
 
 
 def test_FAIL_CLOSED_an_artefact_absent_at_the_rev_raises(tmp_path):
-    with pytest.raises(wcc.CensusUnavailable):
+    # Matched on the reason: an absent artefact also fails the JSON decode further down, which
+    # raises the same type.
+    with pytest.raises(wcc.CensusUnavailable, match="not readable at HEAD"):
         wcc.artefact_at("HEAD", repo_root=tmp_path)
 
 

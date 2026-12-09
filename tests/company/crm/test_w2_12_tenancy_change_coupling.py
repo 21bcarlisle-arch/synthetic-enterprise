@@ -259,6 +259,18 @@ class TestDoubleJeopardySummary:
         assert s["double_jeopardy"] == 1
         assert s["acquisitions_won"] == 1
 
+    def test_summary_counts_double_jeopardy_not_its_complement(self):
+        # The frame is 1 of 2, which the complement also reads as 1: a third,
+        # paid exit makes the two counts differ.
+        c = self._populated()
+        paid = c.observe_move_out("SP-3", "electricity", MOVE_OUT, exit_balance_gbp=50.0)
+        c.record_exit_outcome(
+            paid.change_id, ExitOutcome.PAID_ON_TIME, dt.date(2024, 5, 1), recovered_gbp=50.0
+        )
+        s = c.double_jeopardy_summary(AS_OF)
+        assert s["tenancy_changes"] == 3
+        assert s["double_jeopardy"] == 1
+
     def test_summary_keeps_unanswered_exposure_off_the_loss_line(self):
         s = self._populated().double_jeopardy_summary(AS_OF)
         assert s["exit_shortfall_gbp"] == 240.0, "only the observed loss"

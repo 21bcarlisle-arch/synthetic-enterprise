@@ -160,6 +160,10 @@ def test_the_roll_is_deterministic_for_one_customer_term():
     assert world.rolls_active_renewal("2020-01-01", "C1_2") == world.rolls_active_renewal(
         "2020-01-01", "C1_2"
     )
+    # One pair agrees by chance about half the time: forty terms, each rolled twice, do not.
+    terms = [(f"20{y}-01-01", f"C{c}_2") for y in range(16, 26) for c in range(1, 5)]
+    assert [world.rolls_active_renewal(*t) for t in terms] == [
+        world.rolls_active_renewal(*t) for t in terms]
 
 
 def test_the_cap_applies_only_to_the_passive_roller():

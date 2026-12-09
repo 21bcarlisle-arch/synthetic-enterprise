@@ -581,6 +581,7 @@ def test_a_number_with_no_cost_word_near_it_is_not_a_cost():
 
 
 def test_mutation_c_dropping_the_cost_context_requirement_kills_that_test(tmp_path):
+    _assert_bare_number_is_not_a_cost(fc)  # control arm: the real extractor passes the check
     mutant = _load_mutant(
         tmp_path,
         "            if not _COST_CONTEXT_RE.search(window):",
@@ -1239,6 +1240,8 @@ def test_a_class_id_named_outside_the_registration_section_is_a_mention_not_a_cl
     )
     assert fc.classify_file(path).class_id is None
     assert fc.declared_class_of(path.read_text(encoding="utf-8")) is None
+    # With no heading at all, nothing truncates the body: only the section scope refuses it.
+    assert fc.declared_class_of("Belongs to `publish_gate_and_wedge`, as quoted.\n") is None
 
 
 def test_mutation_k_reading_the_declaration_from_the_whole_body_kills_that_test(tmp_path):

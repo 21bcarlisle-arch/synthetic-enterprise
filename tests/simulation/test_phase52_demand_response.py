@@ -60,6 +60,9 @@ class TestApplyDemandShift:
         shifted, kwh = apply_demand_shift(_FLAT_PROFILE, 0.0)
         assert shifted == _FLAT_PROFILE
         assert kwh == 0.0
+        # A flat profile equals itself reordered: a shaped one does not.
+        ramp = [float(i) for i in range(48)]
+        assert apply_demand_shift(ramp, 0.0)[0] == ramp
 
     def test_total_consumption_conserved(self):
         shifted, kwh = apply_demand_shift(_FLAT_PROFILE, BASE_SHIFT_FRACTION)

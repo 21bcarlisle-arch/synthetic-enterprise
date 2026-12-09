@@ -534,7 +534,11 @@ def test_force_republish_flag_bypasses_identical_fingerprint(tmp_path, monkeypat
     _full_isolation_setup(tmp_path, monkeypatch)
     marker, json_data = make_marker(tmp_path)
     prc.LAST_FINGERPRINT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    prc.LAST_FINGERPRINT_FILE.write_text(json.dumps(prc._run_fingerprint(json_data), sort_keys=True))
+    fp = prc._run_fingerprint(json_data)
+    # The hash main() folds in, as the skip test above stores it: without it the stored
+    # fingerprint never matches and the flag is not what decides.
+    fp["source_git_hash"] = "abc1234"
+    prc.LAST_FINGERPRINT_FILE.write_text(json.dumps(fp, sort_keys=True))
     prc.FORCE_REPUBLISH_FLAG.parent.mkdir(parents=True, exist_ok=True)
     prc.FORCE_REPUBLISH_FLAG.touch()
 

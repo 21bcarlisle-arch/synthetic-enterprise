@@ -69,8 +69,11 @@ def test_upheld_rate():
     c1 = reg.raise_complaint('U001', 'C001', dt.date(2022, 4, 1), ComplaintCategory.BILLING)
     c2 = reg.raise_complaint('U002', 'C002', dt.date(2022, 4, 1), ComplaintCategory.BILLING)
     c1.resolve(dt.date(2022, 4, 20), upheld=True)
+    c3 = reg.raise_complaint('U003', 'C003', dt.date(2022, 4, 1), ComplaintCategory.BILLING)
     c2.resolve(dt.date(2022, 4, 25), upheld=False)
-    assert reg.upheld_rate_pct(2022) == pytest.approx(50.0)
+    c3.resolve(dt.date(2022, 4, 26), upheld=False)
+    # 1 of 3 upheld: a 1-of-2 split reads 50% whichever status is counted.
+    assert reg.upheld_rate_pct(2022) == pytest.approx(33.3)
 
 
 def test_complaints_summary():

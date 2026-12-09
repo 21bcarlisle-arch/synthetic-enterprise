@@ -117,8 +117,8 @@ def test_low_carbon_bold():
     from saas.reporting.annual_report import _section_fuel_mix_disclosure
     d = {"years": {"2020": {}}}
     result = _section_fuel_mix_disclosure(d)
-    if result:
-        assert "**" in result  # bold markers for low-carbon
+    assert result
+    assert "| **56.4%** |" in result  # 2020/21's low-carbon cell, bold (DESNZ FMD: 40.3 + 16.1)
 
 
 # 15. Nuclear column present

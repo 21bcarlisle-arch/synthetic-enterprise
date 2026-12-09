@@ -89,8 +89,15 @@ def test_is_crisis_flag():
 
 
 def test_no_crisis_in_2020():
-    r = extract_monthly_ops(_data())
+    # The base fixture's 2020 has no events, so it yields no months: give it one.
+    data = _data()
+    data["years"]["2020"]["bill_shock_events"] = [
+        {"customer_id": "C9", "period_end": "2020-03-31", "bill_shock_pct": 0.4,
+         "bill_shock_population": "bill"},
+    ]
+    r = extract_monthly_ops(data)
     months_2020 = [m for m in r["monthly"] if m["month"].startswith("2020")]
+    assert months_2020, "no 2020 month reached the output, so the loop below asserts nothing"
     for m in months_2020:
         assert m["is_crisis"] is False
 

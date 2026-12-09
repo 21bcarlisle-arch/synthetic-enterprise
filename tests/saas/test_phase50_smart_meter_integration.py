@@ -104,6 +104,8 @@ class TestSmartMeterConstants:
     def test_get_smart_meter_status_returns_bool(self):
         result = get_smart_meter_status("C1", 2020, "resi")
         assert isinstance(result, bool)
+        # The rollout branch too: an acquired customer is not in the fleet record.
+        assert isinstance(get_smart_meter_status("C1_A7", 2020, "resi"), bool)
 
     def test_get_smart_meter_status_acquired_returns_bool(self):
         result = get_smart_meter_status("CNEW_99", 2020, "resi")

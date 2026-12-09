@@ -174,3 +174,20 @@ def test_keys_at_head_reads_head_and_not_the_working_copy():
     assert seen[0] != live or "RETIRED_CLASSES" in seen[0], (
         "the extractor was handed the working copy, not HEAD's"
     )
+
+
+def test_keys_at_head_reads_head_in_a_repo_whose_working_copy_differs(tmp_path):
+    """The live register's HEAD and working copy usually agree, which cannot tell the two reads
+    apart: a scratch repo whose working copy has moved past its commit can."""
+    import subprocess
+
+    def _git(*args):
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+
+    _git("init", "-q")
+    (tmp_path / "reg.txt").write_text("committed\n")
+    _git("add", "reg.txt")
+    _git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "c")
+    (tmp_path / "reg.txt").write_text("working\n")
+    keys = rlw.keys_at_head("reg.txt", lambda text: text.split(), project_dir=tmp_path)
+    assert keys == frozenset({"committed"}), keys

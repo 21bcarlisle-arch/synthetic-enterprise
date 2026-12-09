@@ -884,6 +884,10 @@ class TestCheckStaleRunningCode:
     def test_not_running_session_is_not_named(self, monkeypatch, tmp_path):
         """A daemon that isn't running at all is _start_session's job to start fresh --
         stale_daemon_sessions only names LIVE-but-stale processes to kill."""
+        # The scripts exist, so the missing-script guard cannot be what keeps the list empty.
+        (tmp_path / "background").mkdir()
+        for script in health_check.EXPECTED_PANES.values():
+            (tmp_path / "background" / script).write_text("# on disk")
         monkeypatch.setattr(health_check, "PROJECT_DIR", tmp_path)
         monkeypatch.setattr(health_check.subprocess, "check_output", lambda *a, **k: _fake_ps_lstart_output([]))
         assert health_check.stale_daemon_sessions() == []

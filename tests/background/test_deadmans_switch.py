@@ -98,11 +98,14 @@ def test_no_staged_files_is_clean_no_ntfy(monkeypatch):
 
 def test_gitkeep_alone_does_not_count_as_staged_work(monkeypatch):
     (dms.STAGING_DIR / ".gitkeep").write_text("")
-    monkeypatch.setattr(dms, "last_activity_epoch", lambda: time.time() - 60)  # recent commit
+    # A STALE clock, so real staged work WOULD alert here (the test below): only the .gitkeep
+    # exclusion keeps this quiet.
+    monkeypatch.setattr(dms, "last_activity_epoch", lambda: time.time() - (2 * 3600))
     calls = []
     monkeypatch.setattr("background.ntfy_utils.send_ntfy", lambda msg, **k: calls.append(msg))
     dms.run_cycle()
-    assert calls == []
+    # A stale clock with nothing queued is a [STALL]; only staged work is [BLOCKED].
+    assert not [c for c in calls if "[BLOCKED]" in c], calls
 
 
 def test_staged_work_with_recent_activity_not_blocked(monkeypatch):

@@ -68,7 +68,7 @@ def test_total_clv_shown():
         "C2": _bba(10000, 0.1),
     }}
     result = _section_customer_strategic_value(d)
-    assert "£15,000.00" in result or "Total portfolio CLV" in result
+    assert "Total portfolio CLV: £15,000.00" in result
 
 
 # 7. Median CLV shown
@@ -143,10 +143,11 @@ def test_gas_accounts_excluded():
     assert result == ""
 
 
-def test_total_clv_shown():
+def test_total_clv_shown_at_larger_values():
+    # Renamed: it shared test_total_clv_shown's name, so the earlier test was never collected.
     d = {"by_billing_account": {
         "C1": _bba(50000, 0.10),
         "C2": _bba(200000, 0.05),
     }}
     result = _section_customer_strategic_value(d)
-    assert "Total portfolio CLV" in result or "total" in result.lower()
+    assert "Total portfolio CLV: £250,000.00" in result

@@ -1109,6 +1109,7 @@ def test_section_retention_strategy_empty():
     from saas.reporting.annual_report import _section_retention_strategy
     result = _section_retention_strategy({})
     assert "Retention Strategy" in result
+    assert "No retention offers made and no tracked churns" in result  # the empty branch's own line
 
 
 def test_section_retention_strategy_with_retained():

@@ -43,7 +43,7 @@ def test_profitable_not_marked():
 # 5. Total row shown
 def test_total_row():
     result = _section({"C1": _cid(elec_net=1000), "C2": _cid(gas_net=500)})
-    assert "Total" in result
+    assert "| **Total** | **£1,000** | **£500** | **£1,500** |" in result
 
 
 # 6. Gas loss-making listed in summary

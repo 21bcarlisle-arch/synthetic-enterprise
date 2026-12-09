@@ -41,9 +41,11 @@ def test_turns_in_last_hour_empty():
 def test_turns_in_last_hour_counts_recent():
     autonomous_runner._turn_times.clear()
     now = time.time()
-    autonomous_runner._turn_times.append(now - 100)
+    # Oldest first, as the runner appends them; the first is near the hour's edge, still inside.
+    autonomous_runner._turn_times.append(now - 3500)
     autonomous_runner._turn_times.append(now - 200)
-    assert autonomous_runner.turns_in_last_hour() == 2
+    autonomous_runner._turn_times.append(now - 100)
+    assert autonomous_runner.turns_in_last_hour() == 3
 
 
 def test_turns_in_last_hour_excludes_old():

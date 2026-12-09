@@ -488,7 +488,7 @@ def test_the_width_against_repetition_comparison_reaches_both_of_its_answers():
         "evidence and the guard reading empty as no complaint")
 
 
-def test_every_census_row_carries_its_repeat_count_including_the_ungraded_ones():
+def test_every_census_row_carries_its_repeat_count_including_the_ungraded_ones(monkeypatch):
     """Fires on: counting repeats only for the families that graded.
 
     A floor the bounds rule REFUSED still repeats however many draws it repeats, and that is
@@ -509,3 +509,13 @@ def test_every_census_row_carries_its_repeat_count_including_the_ungraded_ones()
         "the census publishes per-family repeat counts and no comparison across them, so the "
         "question they exist to answer -- whether repeating is what makes a floor narrow -- is "
         "left for a reader to assemble from five rows")
+
+    # THE UNGRADED HALF, forced. Every family on disk grades today, so the loop above never meets
+    # the row this test is named for: refuse every bound and read the same census again.
+    monkeypatch.setattr(gva, "_legs_on_one_bar",
+                        lambda *a, **k: {"available": False, "reason": "forced ungraded"})
+    ungraded = [f for f in gva._the_sign_across_families()["families"] if not f.get("available")]
+    assert ungraded, "forcing every bound to refuse produced no ungraded row"
+    for family in ungraded:
+        assert family.get("repetition"), (
+            "ungraded {!r} carries no repeat count".format(family["family"]))

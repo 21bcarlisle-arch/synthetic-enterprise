@@ -199,6 +199,10 @@ def test_the_writer_never_reds_a_green_gate(tmp_path, monkeypatch):
     """
     monkeypatch.chdir(tmp_path)  # not a repository
     assert hook_gate_mark.record(tmp_path)[0] is False
+    # `record()` defaults to the project ROOT, not the cwd: without this `main` records into this
+    # repository's own git dir and the not-recorded branch is never taken.
+    real_record = hook_gate_mark.record
+    monkeypatch.setattr(hook_gate_mark, "record", lambda root=tmp_path: real_record(tmp_path))
     assert hook_gate_mark.main(["--record"]) == 0
     assert hook_gate_mark.main(["--stamp", str(tmp_path / "nope")]) == 0
 

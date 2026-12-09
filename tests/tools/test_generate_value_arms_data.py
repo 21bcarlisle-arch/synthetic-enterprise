@@ -11697,7 +11697,7 @@ def _book_of(artefact: dict):
     return gva._the_runs_realised_book(artefact)[0].get("billing_accounts_settled_in_window")
 
 
-def test_the_composition_floor_is_selected_by_the_runs_book_and_never_by_its_answer():
+def test_the_composition_floor_is_selected_by_the_runs_book_and_never_by_its_answer(tmp_path):
     """The floor bounding the composition share must be drawn over the run's OWN population.
 
     THE DEFECT (2026-09-22). `_composition_in_this_world` asked the right question -- is the level
@@ -11737,6 +11737,18 @@ def test_the_composition_floor_is_selected_by_the_runs_book_and_never_by_its_ans
     assert _book_of(payload) is not None and _book_of(run) is not None, (
         "one side of the pairing states no settled-account count, so the overlap above was "
         "computed on some other field and this rung's subject is not the book")
+
+    # SILENCE, OFFERED ALONE. Every floor on disk today states its book, so the empty-
+    # `fields_compared` refusal is never reached above: the chosen floor stripped of its book is.
+    silent = copy.deepcopy(payload)
+    silent.pop("book_identity", None)
+    for seed in silent["seeds"]:
+        for field in gva.BOOK_REALISED_FIELDS:
+            seed.pop(field, None)
+    (tmp_path / block["selected"]["artefact"]).write_text(json.dumps(silent))
+    chosen, refused = gva._the_floor_that_realises_this_runs_book(
+        run, live, directory=tmp_path, excluded=frozenset())
+    assert chosen is None and refused["refusal"], "a floor that states no book was admitted"
 
 
 def test_a_book_silent_floor_is_REFUSED_and_the_one_the_page_used_to_read_is_the_witness():

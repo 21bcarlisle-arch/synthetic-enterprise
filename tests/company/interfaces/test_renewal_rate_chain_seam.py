@@ -545,6 +545,9 @@ def test_a_first_term_learns_from_nothing():
 
 
 def test_mutation_dropping_the_first_term_guard_is_caught():
+    # Both legs: the real desk learns nothing at term 0, so the mutant's learning is the edit's.
+    real = [c["cause"] for c in _drive_door(term_index=0)["components"]]
+    assert "portfolio_premium" not in real, "the real desk already learns on a first term"
     mutated = _impl_source().replace(
         "MIN_TERM_INDEX_FOR_LEARNED_ADJUSTMENT = 1",
         "MIN_TERM_INDEX_FOR_LEARNED_ADJUSTMENT = 0  # <-- the defect",

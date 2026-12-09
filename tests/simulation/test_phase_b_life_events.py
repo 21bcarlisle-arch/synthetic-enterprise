@@ -129,9 +129,12 @@ def test_generate_events_is_deterministic():
 
 def test_generate_events_returns_sorted_by_date():
     h = _semi()
-    events = generate_life_events(h, 2016, 2025, seed=42)
-    dates = [e.event_date for e in events]
-    assert dates == sorted(dates)
+    # Seed 13 draws two events in one year in the opposite order to their dates (seeds 13, 50 and
+    # 88 of the first 89 do): seed 42 alone was generated already in order, so it tested no sort.
+    for seed in (42, 13, 50, 88):
+        events = generate_life_events(h, 2016, 2025, seed=seed)
+        dates = [e.event_date for e in events]
+        assert dates == sorted(dates)
 
 
 def test_generate_events_customer_id_on_all_events():

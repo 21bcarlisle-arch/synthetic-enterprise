@@ -1369,13 +1369,18 @@ def test_a_taken_slug_is_reused_for_the_same_bytes_and_refused_for_different_one
     assert _run(repo, "show", "{}:m.py".format(ref)) == RIVAL_KIND_A
 
 
-def test_a_refused_slug_writes_nothing_to_disk_through_the_cli_path(repo: Path) -> None:
+def test_a_refused_slug_writes_nothing_to_disk_through_the_cli_path(repo: Path, capsys) -> None:
     """The refusal must come from the SLUG: RIVAL_KIND_A is a copy this tool refreshes on a fresh
     slug (the reachability test above), so a 1 here is the taken slug and nothing else."""
     (repo / "m.py").write_text(LANDED + "\n# an earlier draft, already preserved\n")
     rth.preserve(repo, ["m.py"], "taken", "an earlier, different preservation")
     (repo / "m.py").write_text(RIVAL_KIND_A)
+    capsys.readouterr()
     assert rth.main(["--root", str(repo), "--write", "--slug", "taken", "m.py"]) == 1
+    # The recoverability check downstream also refuses this input: only the slug's own reason
+    # proves the slug refused it.
+    out = capsys.readouterr()
+    assert "already exists and preserves different bytes" in out.out + out.err
     assert (repo / "m.py").read_text() == RIVAL_KIND_A, "HEAD's bytes landed over the draft"
     assert rth.main(["--root", str(repo), "--write", "--slug", "fresh", "m.py"]) == 0
 

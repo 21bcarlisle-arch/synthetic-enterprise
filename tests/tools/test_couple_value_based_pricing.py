@@ -220,6 +220,11 @@ def test_the_gap_is_measured_at_the_price_the_ARM_ACTUALLY_CHOOSES():
     assert scored is not None
     assert set(scored) >= {"price_differential_vs_svt", "company_believes_p_leave",
                            "world_would_p_leave", "belief_error_pp"}
+    # Measured at the OFFERED rate: the current rate (150) sits at a different differential.
+    at_offer = cvp._price_differential_vs_market(200.0, "2025-01-01", commodity="electricity")
+    at_current = cvp._price_differential_vs_market(150.0, "2025-01-01", commodity="electricity")
+    assert round(at_offer, 4) != round(at_current, 4)
+    assert scored["price_differential_vs_svt"] == round(at_offer, 4)
 
 
 def test_an_UNKNOWN_market_position_is_NOT_scored_as_a_perfect_prediction():

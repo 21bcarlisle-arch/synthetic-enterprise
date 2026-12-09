@@ -111,6 +111,21 @@ def test_headcount_never_drops_below_one():
         assert updated[sid] >= 1
 
 
+def test_headcount_floor_binds_when_churn_would_empty_a_segment(monkeypatch):
+    """No live segment churns over 20%, so one customer never rounds to a churn and the floor
+    above is never reached. A segment that churns 90% of one customer and wins nobody back must
+    still keep one (with any win rate, acquisition refills it and hides the floor)."""
+    import dataclasses
+
+    import simulation.segments as seg_mod
+
+    hot = [dataclasses.replace(s, base_churn_rate=0.9, acquisition_win_rate=0.0)
+           for s in seg_mod.SEGMENTS]
+    monkeypatch.setattr(seg_mod, "SEGMENTS", hot)
+    updated = seg_mod.apply_annual_headcount_changes({s.segment_id: 1 for s in hot}, "2020")
+    assert all(updated[s.segment_id] >= 1 for s in hot), updated
+
+
 def test_churn_reduces_headcount_before_acquisition():
     # With headcount=100, churn_rate=0.15 → 15 churned
     # Then acquisition replaces some

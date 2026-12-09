@@ -555,11 +555,16 @@ def test_idle_discover_frame_draw_concurrent_default_excludes_nothing_stalled():
     """exclude_stalled defaults False -- pre-existing/other callers never
     silently start filtering just because the tracker file happens to
     exist from another test's or process's own prior run."""
-    supervisor.MATURITY_MAP_PATH.write_text(_IDLE_ATOM_YAML)
+    # An unstalled rival too: with ONLY a stalled atom the anti-livelock keeps it even when
+    # filtering is on, so the default would not be what kept it.
+    supervisor.MATURITY_MAP_PATH.write_text(
+        _IDLE_ATOM_YAML
+        + "- id: IDLE_FRESH\n  lane: L\n  dial_inherited: 3\n  loop_stage: idle\n"
+        "  level_current: 0\n  level_target: 2\n"
+    )
     supervisor._save_atom_stall_state({"X8_idle_atom": {"fingerprint": "x", "consecutive_unchanged": 5, "stalled": True}})
-    selected = supervisor._idle_discover_frame_draw_concurrent()
-    assert len(selected) == 1
-    assert selected[0]["id"] == "X8_idle_atom"
+    selected = supervisor._idle_discover_frame_draw_concurrent(width=6)
+    assert "X8_idle_atom" in {a["id"] for a in selected}
 
 
 # ── BOUNDED FAN-OUT: hard ceiling on concurrent forks (director P0, 2026-07-17) ──

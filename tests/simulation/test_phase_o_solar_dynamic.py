@@ -191,3 +191,4 @@ class TestSolarDynamicEdgeCases:
         shape = fn("2022-01-15")
         assert len(shape) == 48
         assert all(v >= 0.0 for v in shape)
+        assert shape == _flat_base("2022-01-15")
