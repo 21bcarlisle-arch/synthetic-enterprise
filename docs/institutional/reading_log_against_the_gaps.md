@@ -241,6 +241,88 @@ own. Ofgem's standing-charge review documents set out that allocation and are th
 page's GAP is therefore now **a build gap (the term P&L carries no standing-charge line) on a published
 cost**, not an unknown cost.
 
+### G7. Three knowledge-map GAPs: operational carbon, bad-debt write-off against recovery, and the 2016–2018 active-renewal split (depth: detailed, held)
+
+Taken from the queue on 9 Dec (drawn item `knowledge-queue-knowledge-map`). The bullet named three
+`knowledge_map.md` rows. They have nothing in common, so each is its own question. OpenAlex was searched
+on 9 Dec, UK-only and unrestricted, from 2012.
+
+**Q1. Operational carbon (E5 SPENT).** Is there a published energy figure per prompt or per token that
+applies to the model this company runs on, and on which grid is it served? (Knowledge map row
+*Operational carbon*.) The physics transfers (P). The figure does not, because it is model-, hardware-
+and operator-specific.
+
+**Q2. Bad-debt write-off against recovery.** What does Energy UK's "recovery rate" count, and on what
+clock does a GB supplier write off a closed account's balance? (Rows *Bad debt (DD book)* and *Debt
+lifecycle*.) This is supplier operations (grade R).
+
+**Q3. The 2016–2018 active-renewal split.** In 2016–2018, what share of households reaching the end of a
+fixed term actively chose a new fixed deal rather than rolling to the default? (Row *Active vs passive
+renewal*.) The 35/65 we use is inferred from the inverse of the SVT stock share
+(`svt_rates_active_passive_2016_2025.md` §2, graded M). It is not a published flow.
+
+**Held** under the log's just-in-time rule. Q1 is read when `E5_carbon_three_ledger` leaves its park,
+Q2 when the write-off rule re-keyed to the balance at close is built (design C6), and Q3 when the
+renewal draw is next refitted.
+
+| Candidate | Year · countries | Grade · transferability | Verdict | What it bears on |
+|---|---|---|---|---|
+| Elsworth et al. (Google), *Measuring the environmental impact of delivering AI at Google scale* (arXiv 2508.15734) | 2025 · US | OBS, operator-instrumented production serving · P (method), not the figure | ABSTRACT | **Q1, the only production measurement found.** The median Gemini Apps text prompt uses 0.24 Wh, counting accelerator, host, idle capacity and data-centre overhead. That is one operator's model, its own fleet and its own energy procurement. It sets the method's boundary, not our figure |
+| Jegham et al., *How hungry is AI? Benchmarking energy, water and carbon footprint of LLM inference* (arXiv 2505.09598) | 2025 · TN, US | MOD, public API timings × inferred hardware × operator multipliers · P | ABSTRACT | Q1: 30 models, with a short query at about 0.42 Wh and the most intensive above 29 Wh per long prompt. The figures are inferred, not measured, so this is a range on the order of magnitude, not a value |
+| Luccioni, Jernite, Strubell, *Power hungry processing* (FAccT, 10.1145/3630106.3658542) | 2024 · US | OBS, measured on open models · P | LISTED | Q1: energy per inference by task and model size on open models, which bounds how the figure scales with output length |
+| Samsi et al., *From words to watts* (HPEC, 10.1109/hpec58863.2023.10363447) | 2023 · US | OBS, measured on LLaMA on V100/A100 · P | LISTED | Q1: measured energy per token on named hardware |
+| *LLMCarbon* (arXiv 2309.14393) | 2024 · US | MOD · P | LISTED | Q1: an end-to-end carbon model, a method rather than a figure |
+| *TokenPowerBench* (AAAI, 10.1609/aaai.v40i38.40535) | 2026 · CN, US | OBS, benchmark · P | LISTED | Q1: power per token across context lengths |
+| Our model's provider | — | — | SEARCHED, none found | Q1: the knowledge map already records that no per-token figure is published for the model in use. Nothing found on 9 Dec changes that |
+| Energy UK, debt recovery chart (Feb 2026) | 2026 · GB | trade-body aggregate · UK | READ (knowledge map, *Bad debt*) | Q2: recovery by age (<12m about 38–60%, >12m about 9–31%), read off a chart. **The rate's definition is not stated**, which is the open half of Q2 |
+| Ofgem, cap Appendix 2, debt-related costs (Dec 2024) §2.4–2.6, and the Debt Relief Scheme consultation (Aug 2025) §5.20 | 2024–2025 · GB | regulator · UK | READ (`how_a_gb_supplier_decides_to_write_off_a_failed_payment.md`) | Q2: the P&L charge is provisions plus write-offs, and closed-account debt is a separately provisioned class. Neither gives a close-to-write-off clock |
+| Centrica annual reports 2024–25, IFRS 9 provision matrix (Note 17) | 2024–2025 · GB | audited accounts · UK | READ (knowledge map, *IFRS 9 debt provision matrix*) | Q2: provision rates by age × method × live or final, for one supplier. A provision rate, not a recovery rate |
+| `final_account_debt_recovery_primary_check_2026-11-07.md` (our own) | 2026 · GB | sourced note | READ | Q2: the earlier primary check on final-account recovery. Its absences carry over |
+| Other listed suppliers' accounts (OVO, Octopus, E.ON UK, EDF UK, Scottish Power) | 2016–2025 · GB | audited accounts · UK | LISTED (located, not read) | Q2: any write-off policy note giving a days-past-final-bill rule. The only place a clock could be stated |
+| Ofgem, *Consumer Engagement Survey* 2016, 2017, 2018 (TNS BMRB / Ipsos) | 2016–2018 · GB | survey · UK | READ in part (`gb_domestic_switcher_split_cim_2022_2025.md`; 2018 report) | Q3: "changed tariff with the existing supplier in the last 12 months" is 16% (2014), 17% (2015), 15% (2018); 2017 is "similar", with no figure. This is a share of all households, not of households whose fix ended, so it is not the split |
+| CMA, *Energy market investigation: final report* and its customer-survey appendix (2016) | 2016 · GB | survey and supplier data · UK | READ in part (the 70%+ SVT stock, `svt_rates_active_passive_2016_2025.md` §2) | Q3: the stock on the SVT. The appendix data on what happened at fixed-term end is not read |
+| Ofgem, *State of the market* (2017, 2018) and *Retail energy markets in 2016* | 2016–2018 · GB | regulator · UK | LISTED | Q3: the SVT share at the ten largest suppliers (57% Sept 2017, already used). Not yet read for any expiry-cohort figure |
+| Ofgem, *Prompting engagement* trials: the Cheaper Market Offers Letter trial and its write-up | 2018–2019 · GB | RCT · UK | LISTED | Q3: a randomised trial on long-standing default customers. That is the stock on the default, not households at fixed-term end, so at best it is an analogue |
+| Hortaçsu, Madanizadeh, Puller, *Power to choose? Consumer inertia in the residential electricity market* (NBER w20988) | 2015 · US | OBS, Texas · B | LISTED | Q3: inertia toward the incumbent in a market with a default. A foreign analogue, and it never sets a GB value |
+| *Effective paths for consumer empowerment and protection in retail energy markets* (*J. Consumer Policy*, 10.1007/s10603-018-9372-5) | 2018 · GB | REV · UK | LISTED | Q3: the GB policy record on default-tariff inertia |
+
+**ABSENCE (provisional) for Q1: no published energy-per-token figure for the model this company runs on.**
+- *Searched:* OpenAlex on 9 Dec, "carbon footprint large language model inference per prompt" and
+  "energy consumption per query large language model inference", UK-only (782 hits) and unrestricted
+  (7,277 and 27,572), plus the provider's own publications.
+- *Closest:* Google's measured 0.24 Wh median Gemini prompt, and the 0.42 Wh to 29 Wh modelled range above.
+- *Why they fall short:* a different model, a different fleet, and a different operator's energy
+  procurement. Inference does not run on the GB grid, so the GB intensity series does not apply either.
+- *If it holds:* E5 SPENT stays an omitted term (`company/carbon/carbon_ledger.py`). If a figure is ever
+  used, it is the 0.24–29 Wh order-of-magnitude range, stated as borrowed. It is never a point.
+
+**ABSENCE (provisional) for Q2: no published definition of the recovery rate, and no published
+close-to-write-off clock.**
+- *Searched:* OpenAlex on 9 Dec, "energy supplier customer debt arrears write-off" (UK-only, 44 hits,
+  none on supplier collections) and "utility arrears collection recovery rate bad debt" (unrestricted,
+  1,010 hits, none on GB energy).
+- *Closest:* Centrica's provision matrix (a provision rate, not a recovery rate) and Energy UK's chart
+  (rate undefined).
+- *Why they fall short:* write-off timing is supplier accounting policy, and the scholarly index does not
+  carry it. Suppliers' annual-report policy notes are the only place it could be stated, and they are
+  listed, not read.
+- *If it holds:* the clock stays `None` with its reason, as design C6 already says. Energy UK's rate is not
+  used as a provision rate until its definition is established. This is a K4 question for the
+  practitioner only after the accounts are read.
+
+**ABSENCE (provisional) for Q3: no published 2016–2018 flow of households at fixed-term end split by
+active choice against rolling to the default.**
+- *Searched:* OpenAlex on 9 Dec, "consumer inertia default tariff retail energy switching Britain"
+  (unrestricted, 307 hits) and "fixed term tariff expiry renewal energy consumers UK" (UK-only, 15 hits,
+  none on point).
+- *Closest:* the Consumer Engagement Survey's 15–17% internal tariff change a year (a share of all
+  households), and the CMA and Ofgem SVT stock shares (a stock, not an expiry flow).
+- *Why they fall short:* both use the wrong denominator. A stock share inverted into a flow is how 35/65
+  was made, and that is why it is graded M.
+- *Still to search:* the CMA 2016 customer-survey appendix and Ofgem's State of the Market 2017 and 2018.
+- *If it holds:* 35/65 stays, labelled inferred, and the CMA and Ofgem pair stays a band rather than a
+  point.
+
 ## The steer's GLM question: do our world checks test against data held back from fitting?
 
 First pass, 11 Nov. It is mixed, and this is not yet a census of every world check.
@@ -275,7 +357,5 @@ recorded as such.
 - payments and direct debit: refund speed (the licence names no number of days)
 - the customer-needs framework: willingness to pay by band
 - unbilled energy, back-billing and payments: the reaction GAPs in each pain-point table
-- knowledge map: operational carbon (E5), bad-debt write-off against recovery, and the 2016–2018
-  active-renewal split
 
 The **Z.ai entry** (11 Nov) is software practice, so it is in part one.
