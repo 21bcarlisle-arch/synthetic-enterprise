@@ -83,3 +83,81 @@ inconvenient, before the reading that could show it is wrong. *Printed for the r
   CARBON 0. SMART: **I cannot yet say.** With about 10 times the Smart accounts, a fuel-year breaches only if the
   traditional-mode incidence is really above about twice the DESNZ stock. My weak expectation is that gas 2016–2017
   still breach (few smart gas meters existed then, so n stays small) and electricity is clean.
+
+## Graded on the f371a8c924 full book (9 Dec, draw `grade-the-f371a8c924-head-book-through-the-publisher`)
+
+The book finished at 19:58Z (`/var/tmp/se-headbook-f371a8c924`, runner rc 0, peak 5.7 GB). The grade below is
+`inv_printed.json`, the publisher path on the book's own ledger. A second grade at the same commit kept every breach
+example, not the first five (`/var/tmp/se-headbook-f371-regrade/`), and every row reads the same in both.
+
+| Prediction (filed before launch) | Read | Grade |
+|---|---|---|
+| METER_TYPE 0 | 0 of 995 | **held** |
+| E7 0 | 0 of 20,737 | **held** |
+| CARBON 0 | 0 of 975 | **held** |
+| ESTIMATED_RUN at most 9, inside the exception | 8 of 2,458, excepted (`max_breached` 9) | **held**. The run-by-run claim is graded in the 0396g finding |
+| SMART: "I cannot yet say"; weak expectation gas 2016-17 breach, electricity clean | **0 breached** of 20 fuel-years, 26 flagged | the weak expectation is **refuted** on gas |
+
+**SMART_BILLED.** No fuel-year breaches on the full book, so the choice the 10% reading raised does not arise. That
+choice was a clustered bound or the world's incidence. The upper band stands unwidened, and the per-account read
+against DESNZ's 6.8%/14.2% is not owed. The 26 flags are single runs of 7 estimates on a Smart meter (C2/C2g from
+2017-01, OCC-4b4506a1fdd4 twice, ...). Each sits one over the row's bound of 6. The 10% sample's breaches were one or
+two traditional-mode meters among 5 to 9 accounts. They do not survive ten times the accounts, which is what the
+sampling argument above predicted, and against my own weak expectation.
+
+## The gate does not admit this book, on two rows the predictions never named
+
+`gate(inv_printed, DOMAIN_INVARIANT_EXCEPTIONS.yaml)`: enforce true, **refuse true**. Excepted: EPG_HOUSEHOLD 268,
+PPM_NOT_CREDIT 12, ESTIMATED_RUN 8, ELEC_MONTHLY_YOY 2. Unexcepted:
+
+1. **INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR 6, against the exception's 4.** The five legs are OCC-9c6440bde541g,
+   OCC-af9151297d8bg, OCC-eb48fd868be7g, SYN-2016-133g and SYN-2016-540g, plus the book-share leg (4.33%). **All five
+   are on premises the weather store refused in this run.** The book's `weather_refusal_by_customer` names 29 accounts
+   on 15 premises, SYN-2016-133g and -540g among them. The three OCC legs share an MPRN with SYN-2016-535g, -524g and
+   -133g. Those premises are refused and read the 1991-2020 normal, which repeats by construction. This is the 19-premise
+   regression from W2_30 (`857de9a4e7`, in this book). Its fix, `dda0636a73` (47 cells), landed at 13:22Z, **40
+   minutes after f371a8c924**, so this book was drawn on a store that could not hold it. The refusal is spent at HEAD,
+   and no exception is widened for it.
+2. **INV_HOUSEHOLD_PAGE_MISSED_BILL_WAS_NOT_SETTLED 1** (PROS-2019-0318 at 2022-12-31, printed 76 against 75
+   unsettled). **The driver made this, not the publisher.** The cast printed "0 of 76 bills paid, 76 missed" for a
+   level-DD household whose every collection succeeded, and SYN-2016-211 "0 of 12 paid", where the live 1 Dec cast
+   reads "11 of 11". The pages carried no `ledger` block. `grade_tail.py` skipped `generate_payment_ledger_data`, the
+   step `process_run_complete` runs after the invoices, so the cast saw no payments. It is the same class as the stale
+   side panels above: a hand-rolled driver that runs part of the publisher. A re-grade with that step added is below.
+
+Also read: the row's evaluator counts a bill met only on cash from issue to due date (`_unsettled_by`). A level DD
+collects before the bill is issued, so it reads PROS-2019-0318 as 75 unsettled of 76 when it is 0. Once the page
+prints the true tally, that is a FLAG ("fewer missed than unsettled"), not a breach. The evaluator's frame is wrong
+for level-DD accounts, and that is filed below as a finding of its own.
+
+**Re-graded with the payment-ledger step** (`/var/tmp/se-headbook-f371-regrade/with_pay_ledger.py`: the full.py pages
+plus `generate_payment_ledger_data` on the book's ledger and `generate_customer_consumption`, then sample, carbon and
+cast rebuilt). The outcome was expected but **not written down before the run**, so it is not graded as a prediction.
+MISSED_BILL goes from **1 breached to 0 breached, 6 flagged** (all "fewer missed than unsettled", the evaluator's
+level-DD frame). PROS-2019-0318 prints "73 of 76 bills paid, 2 returned, 3 missed" and SYN-2016-211 "11 of 11", as
+live. Four rows the partial driver left NOT_IN_EXPORT are now graded: PAYMENT_RECORD_RECONCILES_TO_COLLECTIONS_DUE
+CLEAN, REFUND_WITHIN_THE_PAGE_CREDIT CLEAN, and two UNREACHED. **The gate then refuses on gas-repeat alone (6 > 4)**,
+and that refusal is the store gap fixed at HEAD.
+
+## Disposition
+
+- This book is **not published**. The gate refuses it, and the world it ran on had 15 premises on the national
+  shape. Widening the gas-repeat ceiling to 6 would except a known world defect that is already fixed.
+- One plain book at **1e547960dc** (origin/main, carries `dda0636a73`) is queued as `headbook-1e547960dc`, with the
+  driver's tail corrected to run every page step the publisher runs (`/var/tmp/se-headbook-1e547960dc/grade_tail.py`).
+  The predictions are filed before launch, in the next section.
+- The same-period switch stays off.
+
+## Predictions for the 1e547960dc book (filed before launch)
+
+1. **GAS_REPEAT at most 4, inside the exception.** The five store-refused legs leave, because their premises now read
+   their own cell. `weather_refusal_by_customer` reads **0** for domestic gas premises. A refused premise on the new
+   book refutes this, whatever the count.
+2. **MISSED_BILL 0 breached.** The flags stay ("fewer missed than unsettled" on level-DD households) until the
+   evaluator's frame is fixed.
+3. METER_TYPE 0, E7 0, CARBON 0, SMART 0 breached.
+4. ESTIMATED_RUN at most 9, excepted. **I cannot yet say** which runs. The book redraws (W2_30 and the boiler change
+   move which homes are on gas), so a run on an account not named in the exception is expected, not a surprise. It is
+   still graded against the cause list.
+5. **The gate admits the book**, unless a row these predictions do not name breaches. Any such row is a refutation of
+   "billing accuracy is ready to publish", not noise.

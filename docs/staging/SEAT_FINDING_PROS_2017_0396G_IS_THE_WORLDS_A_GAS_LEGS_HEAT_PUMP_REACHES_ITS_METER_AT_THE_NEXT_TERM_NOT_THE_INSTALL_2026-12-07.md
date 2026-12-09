@@ -143,3 +143,22 @@ An earlier tick holding this item wrote a successor, `w2-boiler-replacement-reac
 433g reads 0.805 with no multiplier change, and that is the placebo's spread showing. Year-on-year gas on one leg moves by about ±25% without any event. That is the scale the ESTIMATED_RUN invariant's r has to clear, and it is worth knowing before any future rule is written against a single leg's year-on-year ratio.
 
 **Disposition.** The step-on-the-install-day wiring is held by `tests/simulation/test_a_gas_meter_moves_on_the_install_day_not_the_next_term.py`, not by this book. The meter cannot grade single events at this noise. A population grade would need about 25+ moving events per arm. The boiler omission is carried by `w2-boiler-replacement-reaches-the-gas-meter` (K8 first, then the build). Its cited finding was never landed by the tick that wrote it, so it is recreated as `SEAT_FINDING_A_REPLACED_BOILER_NEVER_REACHES_THE_GAS_METER_2026-12-08.md`. The cooking-only residual at the population 0.85 HDD share remains open and is not graded here.
+
+## The HEAD-book prediction graded, on the f371a8c924 book (9 Dec, draw `grade-the-f371a8c924-head-book-through-the-publisher`)
+
+The 9e6de12398 book never ran. f371a8c924 carries the same fixes, and its publisher-path grade (own ledger, every panel
+fresh) is the grade here. Prediction: "ESTIMATED_RUN 9, the same nine runs, excepted; E7 0."
+
+- **E7 0: held** (0 of 20,737).
+- **Count: refuted, inside the exception.** It reads **8**, excepted (`max_breached` 9). Seven of the nine stay:
+  PROS-2016-0203 (3.237), PROS-2016-0374g (3.143), 0396g three times (2018-04..08 at 3.596, 2018-10..12 at 11.564,
+  2019-02..09 at 3.925), PROS-2019-0302 (3.026) and 0302g (0.322). Two leave. OCC-984394008a4bg is not in this book at
+  all, and SYN-2016-565 is in it but reads its own meter through mid-2024.
+- **Cause claim: refuted as written** ("a breach on a new account refutes the cause claim"). The new run is
+  **OCC-9853808e3c0cg gas, Jul-Aug 2024, r 0.296 below**, an occupier at SYN-2016-294g's MPRN. By shape it is cause
+  (b): summer actuals of about 128 kWh a month (Jun and Sep 2024) against summer estimates of 33, a flat
+  cooking and hot-water floor under-billed on EUC01B. The account is new and the cause is old. The exception's
+  `max_breached` admits it, and its scope line names accounts rather than the cause. A redraw that swaps households
+  will refute account-named scopes every time. Keying the row to a cause class (as the closing-refund exception is)
+  is the durable form, and that is owed to the row's owner, not done here.
+- 0396g's three runs move in r (12.024 → 11.564, 3.79 → 3.596, 4.171 → 3.925), all still outside. None crosses back.
