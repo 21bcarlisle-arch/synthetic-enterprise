@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Score a value run's arms through each household's hidden need weights (canon M3, 14 Nov).
+
+Reads a three-arm artefact (`docs/observability/value_cycle_ab_s1_three_arm_*.json`, written by
+`tools/run_value_cycle_ab.py`) and gives the verdict `simulation.household_need_weights.verdict`
+returns on the arm-minus-control vector of every household the two arms can be compared on.
+
+WHAT IS COMPARED. A household-year enters only where both arms settled it over the same volume
+(`household_paid_by_customer_year`, equal MWh to 1e-6 relative). Equal volume is the fingerprint of
+the same supplied days: a household that left earlier in one arm, or joined later, settled a
+different volume, and differencing what it paid would be a coverage gap wearing a cost's name.
+Excluded household-years are counted by reason, never dropped silently. Only `resi` accounts are
+households; an account whose settled rows carry no segment is excluded and counted.
+
+WHAT IS MEASURED. Cost only: `cost_gbp` = paid in the arm minus paid under control, same days.
+Cash flow, certainty, control, time and carbon are not on the artefact, and the comfort/health
+floor is not either, so each is None, which the scorer names as unmeasured (K2: never 0). So the
+verdict cannot be "better" on this reader; it can be "worse", or "we cannot tell" with the gaps
+named. That is the result until the run writes the other needs.
+
+NOTHING HERE IS PUBLISHED ON THE SITE. The output goes to `docs/observability/` as a diagnostic
+(R12), and `NEED_WEIGHTS_SCORED_IN_RUNS` stays off: no run's own output changes.
+
+REUSE: the index returned `tools/generate_value_arms_data.py` (publishes the arms' book-level
+nets to the site; its subject is the supplier, not the household) and `tools/run_price_ladder.
+household_side` (the per-customer saving column, which is summed over periods that may differ
+between arms, so it cannot be differenced). The scorer itself is reused whole from
+`simulation.household_need_weights`; this file only assembles its input.
+
+    python3 -m tools.need_weights_value_verdict [ARTEFACT] [--arm value_arm] [--write]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+from simulation import household_need_weights as H
+
+ROOT = Path(__file__).resolve().parents[1]
+OBS = ROOT / "docs" / "observability"
+
+#: Relative volume agreement that counts as the same supplied days. Settled volume is world-drawn
+#: per day and identical across arms on a shared day, so equal days agree to rounding (1e-9 MWh in
+#: the column); a single extra day moves a year's volume by ~0.3%, three orders above this.
+SAME_DAYS_REL_TOL = 1e-6
+
+CONTROL = "control_arm"
+HOUSEHOLD_SEGMENT = "resi"
+
+
+def latest_artefact() -> Optional[Path]:
+    found = sorted(OBS.glob("value_cycle_ab_s1_three_arm_*.json"), key=lambda p: p.stat().st_mtime)
+    return found[-1] if found else None
+
+
+def _same_days(a_mwh: float, b_mwh: float) -> bool:
+    return abs(a_mwh - b_mwh) <= SAME_DAYS_REL_TOL * max(1.0, abs(a_mwh), abs(b_mwh))
+
+
+def paired_cost_deltas(side: dict, arm: str) -> Tuple[Dict[Tuple[str, int], float], Dict[str, int]]:
+    """(customer, year) -> arm paid minus control paid over the same days, plus exclusion counts."""
+    ctl, alt = side.get(CONTROL) or {}, side.get(arm) or {}
+    cp, ap = ctl.get("household_paid_by_customer_year"), alt.get("household_paid_by_customer_year")
+    if cp is None or ap is None:
+        raise LookupError(f"the artefact carries no household_paid_by_customer_year for {CONTROL} and "
+                          f"{arm}: it predates the column (tools/run_price_ladder.household_side)")
+    segments = {**(ctl.get("segment_by_customer") or {}), **(alt.get("segment_by_customer") or {})}
+    excluded = {"not_a_household": 0, "segment_not_on_the_book": 0, "in_one_arm_only": 0,
+                "different_days": 0}
+    out: Dict[Tuple[str, int], float] = {}
+    for cid in sorted(set(cp) | set(ap)):
+        seg = segments.get(cid)
+        years = set(cp.get(cid, {})) | set(ap.get(cid, {}))
+        if seg is None:
+            excluded["segment_not_on_the_book"] += len(years)
+            continue
+        if seg != HOUSEHOLD_SEGMENT:
+            excluded["not_a_household"] += len(years)
+            continue
+        for y in sorted(years):
+            c, a = cp.get(cid, {}).get(y), ap.get(cid, {}).get(y)
+            if c is None or a is None:
+                excluded["in_one_arm_only"] += 1
+            elif not _same_days(c[1], a[1]):
+                excluded["different_days"] += 1
+            else:
+                out[(cid, int(y))] = a[0] - c[0]
+    return out, excluded
+
+
+def outcomes_for(deltas: Dict[Tuple[str, int], float], base_seed: int = 0) -> List[H.HouseholdArmOutcome]:
+    draws: Dict[str, H.HouseholdNeedDraw] = {}
+    out = []
+    for (cid, year), cost in sorted(deltas.items()):
+        if cid not in draws:
+            draws[cid] = H.draw_need_weights(H.attributes_for_customer(cid, base_seed), base_seed)
+        out.append(H.HouseholdArmOutcome(
+            draw=draws[cid], year=year, new_floor_breach=None, cost_gbp=cost,
+            cash_flow_gbp_months=None, downside_surprise_gbp=None, control_years=None,
+            time_minutes=None, carbon_kg_saved=None))
+    return out
+
+
+def verdict_for(artefact: dict, arm: str, base_seed: int = 0) -> dict:
+    side = artefact.get("household_side") or {}
+    try:
+        deltas, excluded = paired_cost_deltas(side, arm)
+    except LookupError as e:
+        return {"available": False, "reason": str(e), "arm": arm, "against": CONTROL}
+    if not deltas:
+        return {"available": False, "arm": arm, "against": CONTROL, "excluded_household_years": excluded,
+                "reason": "no household-year was settled over the same days in both arms"}
+    v = H.verdict(outcomes_for(deltas, base_seed))
+    return {
+        "available": True,
+        "arm": arm,
+        "against": CONTROL,
+        "unit": v.unit,
+        "verdict": v.verdict,
+        "reason": v.reason,
+        "breaches": v.breaches,
+        "flipped_by": list(v.flipped_by),
+        "household_years_compared": len(deltas),
+        "households_compared": len({c for c, _y in deltas}),
+        "excluded_household_years": excluded,
+        "cost_delta_gbp_sum": round(sum(deltas.values()), 2),
+        "worlds": [{
+            "world": {k: getattr(r.world, k) for k in r.world.__dataclass_fields__},
+            "mean_cv_hv_gbp": r.mean_cv_hv_gbp,
+            "share_better": r.share_better, "share_equal": r.share_equal, "share_worse": r.share_worse,
+            "precarity_equal_weight_mean_hv_gbp": r.precarity_equal_weight_mean_hv_gbp,
+            "unmeasured_needs": list(r.unmeasured_needs), "unpriced_needs": list(r.unpriced_needs),
+        } for r in v.worlds],
+        "what_this_is_not": ("NOT a published figure and NOT value created: cost is the only need "
+                             "measured, so the floor and five needs are named unmeasured, never 0."),
+    }
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("artefact", nargs="?", type=Path)
+    ap.add_argument("--arm", default="value_arm")
+    ap.add_argument("--write", action="store_true", help="write the verdict beside the artefact")
+    a = ap.parse_args(argv)
+    path = a.artefact or latest_artefact()
+    if path is None:
+        print("no three-arm artefact under docs/observability/", file=sys.stderr)
+        return 2
+    result = {"artefact": str(path.relative_to(ROOT) if path.is_absolute() and ROOT in path.parents
+                              else path),
+              **verdict_for(json.loads(path.read_text()), a.arm)}
+    text = json.dumps(result, indent=1, default=str)
+    if a.write:
+        out = path.with_name(path.stem + f"__need_weights_{a.arm}.json")
+        out.write_text(text + "\n")
+        print(out)
+    else:
+        print(text)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

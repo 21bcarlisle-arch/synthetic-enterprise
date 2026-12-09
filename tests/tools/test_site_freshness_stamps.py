@@ -151,15 +151,16 @@ def test_the_wholesale_page_states_the_vintage_of_the_charts_it_shows():
 def test_claim_review_is_allowed_to_be_newer_than_the_data():
     """ANTI-TAUTOLOGY / not-always-red: the control must NOT fire on the legitimate case it
     was carefully scoped around, or it would push the page toward deleting a true stamp."""
+    # THE CASE IS BUILT, NOT FOUND. This read the wholesale page's own `last_verified`, and on 24
+    # Nov that page honestly set it to null ("a write is not a check") -- no live page now carries
+    # a review newer than its data, so the fixture went red for the page becoming MORE honest. The
+    # real page's structure is kept; only the review stamp is set, a year after the data.
     payload = json.loads((SITE_DATA / "knowledge_wholesale.json").read_text())
-    verified = payload["meta"]["claim_freshness"]["last_verified"]
     data_as_of = payload["meta"]["data_freshness"]["as_of"]
+    verified = f"{int(data_as_of[:4]) + 1}{data_as_of[4:7]}-01"
+    payload["meta"].setdefault("claim_freshness", {})["last_verified"] = verified
 
-    assert _month(verified) > _month(data_as_of), (
-        "this page is the fixture for the legitimate case — claims reviewed after the data "
-        "was captured; if that stops being true, re-point this test rather than widening "
-        "the control"
-    )
+    assert _month(verified) > _month(data_as_of)
     assert not [
         k for k, v in _stamps(payload)[0].items() if _month(v) > _month(data_as_of)
     ], "last_verified must not be read as a data-vintage header stamp"
