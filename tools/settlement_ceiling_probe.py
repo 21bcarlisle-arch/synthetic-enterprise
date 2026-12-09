@@ -224,7 +224,8 @@ def _start_heap_sampler(nframes: int = HEAP_NFRAMES):
 
 
 def run_point(budget: float, out_path: Path, heap: bool = False,
-              end_year: int | None = None, heap_frames: int = HEAP_NFRAMES) -> int:
+              end_year: int | None = None, heap_frames: int = HEAP_NFRAMES,
+              census: bool = False, founders: int | None = None) -> int:
     """IN THE CHILD. Set the ceiling, run the live path's compute, report what it committed.
 
     THE CAMPAIGN IS READ IN-PROCESS, AND THE FIRST DRAFT READ IT FROM DISK. That draft is the
@@ -242,12 +243,19 @@ def run_point(budget: float, out_path: Path, heap: bool = False,
     can reach it, so it is the only honest source here. The file is still compared against
     (`campaign_record_agrees`) precisely so a future divergence is REPORTED rather than adopted.
     """
+    if founders is not None:
+        # A SAMPLE of the book, for measurement only: the curriculum's own number stays in
+        # docs/design/FOUNDER_BOOK.yaml. Every caller reads `lp.founder_accounts()` through the
+        # module, so this binding is the one the book is drawn with.
+        import simulation.live_population as lp
+        lp.founder_accounts = lambda: int(founders)
     import simulation.net_new_acquisition as nna
 
     # Assignable because `plan_growth_campaign` reads the constant AT CALL TIME rather than
     # binding it as a default argument -- a correction made on 2026-08-24 precisely so that the
     # sensitivity of this dial could be measured. Without it every sweep silently measured 279.
-    nna.SETTLEMENT_CUSTOMER_YEAR_BUDGET = float(budget)
+    if budget > 0:      # 0 = the live budget, unchanged
+        nna.SETTLEMENT_CUSTOMER_YEAR_BUDGET = float(budget)
 
     import tools.run_annual_report as rar
     from simulation.live_population import LAST_CAMPAIGN
@@ -255,6 +263,9 @@ def run_point(budget: float, out_path: Path, heap: bool = False,
 
     producer_at_start = a_run_is_in_flight()
     heap_finish = _start_heap_sampler(heap_frames) if heap else None
+    census_rows: list = []
+    if census:
+        _install_census(census_rows)
     t0 = time.monotonic()
     data = rar._run_and_extract(report_end=f"{end_year}-12-31" if end_year else None)
     elapsed = time.monotonic() - t0
@@ -300,6 +311,8 @@ def run_point(budget: float, out_path: Path, heap: bool = False,
         "campaign_record_agrees": (on_disk == committed),
         "campaign_record_on_disk_said": on_disk,
         "heap": heap_row,
+        "founders_override": founders,
+        "census": census_rows or None,
     }, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -337,8 +350,136 @@ def _wait_keeping_rss_peaks(pid: int) -> tuple[int, object, dict]:
         time.sleep(RSS_SAMPLE_INTERVAL_S)
 
 
+# ── The holder census: deep sizes by NAME, no tracer ─────────────────────────────────────────
+#
+# WHY NOT TRACEMALLOC: four traced points (30 Nov - 1 Dec) never returned, the last after 5 h with
+# workers untraced. A census pays only when taken: it walks what a named root reaches and charges
+# each object to the FIRST root that reaches it, so the sizes add up and never double-count. The
+# 30 Nov prereg named holders by reading the loop, and one of them (the settled book as dict rows)
+# had been columnar since 6450bfcbb2; this is the instrument that names them by measuring instead.
+
+#: Taken again each time the process's RSS has grown this much past the last census. A poll
+#: ratio, not a domain quantity: about eight censuses between a 1 GB and a 7 GB process.
+CENSUS_RESNAP_RATIO = 1.25
+CENSUS_TOP = 25
+
+
+def _vm_kb(field: str) -> int:
+    try:
+        for line in Path("/proc/self/status").read_text().splitlines():
+            if line.startswith(field + ":"):
+                return int(line.split()[1])
+    except OSError:
+        pass
+    return 0
+
+
+def deep_sizes(roots, seen: set | None = None) -> list[tuple[str, int, int]]:
+    """`[(name, bytes, objects)]` for each `(name, obj)` root, each object charged once, to the
+    first root that reaches it. Modules, classes, functions and code are not walked: they reach
+    every global in the program, and a census that charged the world to its first root would
+    name a holder that holds nothing."""
+    import gc
+    import types
+
+    skip = (type, types.ModuleType, types.FunctionType, types.BuiltinFunctionType,
+            types.MethodType, types.CodeType, types.FrameType)
+    seen = set() if seen is None else seen
+    out = []
+    for name, obj in roots:
+        total = count = 0
+        stack = [obj]
+        while stack:
+            o = stack.pop()
+            i = id(o)
+            if i in seen:
+                continue
+            seen.add(i)
+            if isinstance(o, skip):
+                continue
+            try:
+                total += sys.getsizeof(o)
+            except TypeError:
+                continue
+            count += 1
+            stack.extend(gc.get_referents(o))
+        out.append((name, total, count))
+    return out
+
+
+def _module_roots(prefixes=("simulation.", "sim.", "company.", "saas.", "tools.")):
+    """Every module-level value in the repo's packages, plus every `lru_cache`, as named roots."""
+    import functools
+    import gc
+    import types
+
+    roots = []
+    for mname, mod in list(sys.modules.items()):
+        if not mname.startswith(prefixes) or mod is None:
+            continue
+        for k, v in list(vars(mod).items()):
+            if not isinstance(v, (type, types.ModuleType, types.FunctionType)):
+                roots.append((f"{mname}.{k}", v))
+    for o in gc.get_objects():
+        if isinstance(o, functools._lru_cache_wrapper):
+            roots.append((f"lru:{getattr(o, '__module__', '?')}.{getattr(o, '__qualname__', '?')}",
+                          o))
+    return roots
+
+
+def _census(label: str, roots, seen: set | None = None) -> dict:
+    t0 = time.monotonic()
+    rss_kb = _vm_kb("VmRSS")
+    sizes = deep_sizes(roots, seen)
+    mb = lambda b: round(b / 2**20, 1)  # noqa: E731
+    named = sum(s for _, s, _ in sizes)
+    top = sorted(sizes, key=lambda r: -r[1])[:CENSUS_TOP]
+    return {"at": label, "rss_mb": round(rss_kb / 1024, 1),
+            "vmhwm_mb": round(_vm_kb("VmHWM") / 1024, 1), "named_mb": mb(named),
+            "census_s": round(time.monotonic() - t0, 1),
+            "top": [[n, mb(s), c] for n, s, c in top]}
+
+
+def _install_census(rows: list) -> None:
+    """Hook phase 2b's per-term fold (which `_main` calls once per settled term) to census
+    `_main`'s own locals whenever RSS has grown `CENSUS_RESNAP_RATIO` past the last census, and
+    phase 4c's call of phase 2b to census its result and the module roots when it returns."""
+    import simulation.run_phase2b as rp
+    import simulation.run_phase4c_on_phase2b as r4c
+
+    state = {"last_kb": 0}
+    real_fold = rp.fold_to_days
+
+    def fold(records):
+        out = real_fold(records)
+        kb = _vm_kb("VmRSS")
+        if kb >= max(512 * 1024, state["last_kb"] * CENSUS_RESNAP_RATIO):
+            frame = sys._getframe(1)
+            if frame.f_code.co_name == "_main":
+                roots = [(f"_main.{k}", v) for k, v in frame.f_locals.items()]
+                rows.append(_census(f"phase2b term fold #{len(rows)}", roots))
+            del frame
+            state["last_kb"] = _vm_kb("VmRSS")
+        return out
+
+    rp.fold_to_days = fold
+    real_2b = r4c.run_phase2b
+
+    def run_2b(*a, **kw):
+        result = real_2b(*a, **kw)
+        seen: set = set()
+        roots = [(f"phase2b_result.{k}", v) for k, v in result.items()]
+        rows.append(_census("phase2b returned: its result", roots, seen))
+        rows.append(_census("phase2b returned: module roots not in its result",
+                            _module_roots(), seen))
+        return result
+
+    r4c.run_phase2b = run_2b
+
+
 def measure(budget: float, scratch: Path, heap: bool = False,
-            end_year: int | None = None, heap_frames: int = HEAP_NFRAMES) -> dict:
+            end_year: int | None = None, heap_frames: int = HEAP_NFRAMES,
+            census: bool = False, founders: int | None = None) -> dict:
     """Run one point in a child and return wall clock, peak RSS and what it committed."""
     out = scratch / f"point_{int(budget)}.json"
     argv = [sys.executable, "-m", "tools.settlement_ceiling_probe",
@@ -347,6 +488,10 @@ def measure(budget: float, scratch: Path, heap: bool = False,
         argv += ["--heap", "--heap-frames", str(heap_frames)]
     if end_year:
         argv += ["--end-year", str(end_year)]
+    if census:
+        argv += ["--census"]
+    if founders is not None:
+        argv += ["--founders", str(founders)]
     err_path = scratch / f"point_{int(budget)}.stderr"
     t0 = time.monotonic()
     with err_path.open("w", encoding="utf-8") as err:
@@ -661,6 +806,11 @@ def main() -> int:
                     help="frames kept per traced allocation (fewer is cheaper, keys shallower)")
     ap.add_argument("--end-year", type=int, default=None,
                     help="truncate the window here (names holders cheaply; does not size them)")
+    ap.add_argument("--census", action="store_true",
+                    help="deep-size the run's named holders as RSS grows (no tracer)")
+    ap.add_argument("--founders", type=int, default=None,
+                    help="draw a book of this many founders instead of FOUNDER_BOOK.yaml's "
+                         "(a measurement sample; budget 0 keeps the live budget)")
     ap.add_argument("--scratch", type=Path, default=None,
                     help="child scratch dir (default ~/.cache/...); one per concurrent probe")
     args = ap.parse_args()
@@ -669,7 +819,8 @@ def main() -> int:
         if args.out is None:
             ap.error("--run-point requires --out")
         return run_point(args.run_point, args.out, heap=args.heap,
-                         end_year=args.end_year, heap_frames=args.heap_frames)
+                         end_year=args.end_year, heap_frames=args.heap_frames,
+                         census=args.census, founders=args.founders)
 
     from background.resource_headroom import sample
     from tools.settlement_footprint_probe import a_run_is_in_flight
@@ -713,7 +864,8 @@ def main() -> int:
                 continue
             print(f"[run ] budget {budget} ...", flush=True)
             row = measure(budget, scratch, heap=args.heap,
-                          end_year=args.end_year, heap_frames=args.heap_frames)
+                          end_year=args.end_year, heap_frames=args.heap_frames,
+                          census=args.census, founders=args.founders)
             rows.append(row)
             print(f"[done] budget {budget}: {row.get('wall_s')}s  {row.get('peak_rss_mb')}MB  "
                   f"cy={row.get('customer_years_committed')}  wins={row.get('wins')}  "

@@ -200,3 +200,32 @@ committed customer-years) x the `getsizeof` of one real folded row. No run outpu
 so the row's size comes from `fold_to_days` on one in-process term in a test, not from a book. If holder 1's slope and that product
 disagree by more than 30%, the field count above is wrong, and that disagreement is the next thing to
 read. This plan was written before the curve was taken, and P9 is graded against it.
+
+## Correction and re-design, 9 Dec 00:10Z: holder 1 was already fixed, and a census replaces the tracer
+
+**Correction, beside the claim.** Holder 1 above sizes `all_records` as one `dict` a row (1,792 B).
+That has been false since `6450bfcbb2` (8 Oct): the settled book is a `RecordTable`
+(`simulation/record_table.py`), typed columns at about 260 B a row. The section above was written
+seven weeks after that landed and did not check `git log -S` on the holder. **P9 is withdrawn as
+stated.** At 400 supply points over ten years (~1.5 M daily rows) the book is about 0.4 GB, and the
+fabric trace (P8', 0.36 MB per premise-year) is about 0.9 GB. That is ~1.3 GB of the ~7.0 GB VmHWM
+the P1 child (`/var/tmp/p1book-driver`, book 61118) held at 2 h 18 m. **Most of the peak has no
+named holder.** The 8 Dec steer built its main work on holder 1; it is corrected in focus.
+
+**The instrument.** `tools/settlement_ceiling_probe.py --census --founders N`: no tracer. Each time
+RSS grows 25%, it deep-sizes `_main`'s own locals by name, hooked at the per-term fold. Each object
+is charged once, to the first root that reaches it. When phase 2b returns, it sizes the result's keys,
+then every repo module global and `lru_cache` not already charged. Two queued long jobs at budget
+scaled with the book: 40 founders / 500 cy (10%) and 80 founders / 1,000 cy (20%).
+
+**Predictions, before either returns:**
+
+10. Named bytes at the last in-loop census cover 50 to 80% of RSS. The rest is allocator
+    fragmentation and native (numpy/PyTensor) memory the walker cannot see.
+11. The largest named holder in `_main`'s locals is **not** `all_records`. It is a per-account
+    structure keyed by customer and growing with terms (a log, a history or a per-term cache), at
+    two or more times `all_records`' bytes.
+12. At least one `lru_cache` or module-level dict ranks in the top five at phase 2b's return. It
+    is flat in book size (P7 restated).
+13. Between the 40 and 80 points, the top holder's bytes grow by 1.8x to 2.2x (linear in book),
+    not more. If one grows past 2.5x, that holder is where the convexity lives.
