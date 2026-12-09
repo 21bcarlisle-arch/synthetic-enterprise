@@ -1887,6 +1887,20 @@
    "use": [
     "page:harness"
    ]
+  },
+  "published-forecasts-and-their-error": {
+   "domain": "market_and_regulation",
+   "layer": "knowledge",
+   "side": "both",
+   "trust": {
+    "grade_floor": "P",
+    "verified": "yes",
+    "vintage": "2026"
+   },
+   "insights": [],
+   "use": [
+    "page:model/map"
+   ]
   }
  }
 }

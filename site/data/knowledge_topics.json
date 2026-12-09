@@ -2821,6 +2821,50 @@
           "body": "v1 is billing and payments only. Customers and offers, then the market, follow only after v1 has prevented at least one define-twice error or made one addition cheaper. The world's physics (weather, merit order, how a house holds heat) is not event-shaped and is out of scope. There is no rewrite: code conforms to the declaration, and is changed only where the check finds a second definition."
         }
       }
+    },
+    "published-forecasts-and-their-error": {
+      "meta": {
+        "topic_id": "published-forecasts-and-their-error",
+        "title": "Published forecasts of demand, wind and solar: how wrong they are, by how far ahead they look",
+        "subtitle": "A forecast is published before delivery and scored after it. The further ahead it looks, the larger the error, until the weather forecast runs out of skill; after that the forecast is the season's average and the error stops growing.",
+        "wall_placement": "Public-reality commons only. Every figure is quoted from NESO's own published reports or measured from BMRS's published forecasts against BMRS's published outturn. No figure produced by this project's simulation appears on this page. Statements about the world and the company are about their code, read and not run.",
+        "claim_freshness": {
+          "last_verified": "2026-12-09",
+          "written": "2026-12-09",
+          "source": "NESO RIIO-2 BP3 (2025-26) End-Scheme Report, Reported Metrics Annex, May 2026, sections 2, 3 and 15; National Grid Demand Forecasting report, 19 Jun to 10 Sep 2017; Elexon Insights API NDF, NDFD and INDO, target days 1 Apr 2021 to 31 Mar 2026, pulled 21 Nov 2026",
+          "note": "Written before any build of the published forecast feed (K8). Research notes: docs/market_research/published_forecast_error_by_horizon_neso_2026-11-21.md and docs/market_research/WEATHER_FORECAST_ERROR_BY_HORIZON.md; measured aggregates: docs/market_research/published_demand_forecast_error_by_lead_day_bmrs_2021_2026.csv; design frame: docs/design/B3_PUBLISHED_FORECAST_ERROR_HORIZONS_FRAME.md."
+        }
+      },
+      "rungs": {
+        "headline": {
+          "heading": "The claim, in one sentence",
+          "body": "GB's day-ahead national demand forecast missed by 682 MW per half-hour on average in 2025-26, its peak-demand forecast misses by about 590 MW a day ahead, 1,050 MW a week ahead and 1,370 MW a fortnight ahead, and beyond two weeks it is built on seasonal-average weather, so the error stops depending on how far ahead it looks."
+        },
+        "plain": {
+          "heading": "In plain terms",
+          "body": "Before every day, the system operator publishes how much electricity Britain will use and how much wind and sun will generate. A supplier buys ahead against those numbers. Afterwards the real figures arrive, and the gap between the two is the forecast error.\nThe further ahead a forecast looks, the bigger the gap, because it rests on a weather forecast and weather forecasts get worse with time. Wind and solar forecasts stop getting worse after about a week: by then the weather forecast has little skill left. Demand keeps getting worse for longer, to about eleven days, probably because temperature stays forecastable longer than wind or cloud. Beyond two weeks no weather forecast is used at all, and the forecast assumes an average season.\nNobody publishes a forecast of the price. What a supplier sees ahead of time is the price at which energy is trading for a future month. That is a market price, not a forecast, and it is not scored the same way."
+        },
+        "theory": {
+          "heading": "How it works",
+          "body": "WHAT IS PUBLISHED. BMRS carries NESO's national demand forecast for the next day, half-hour by half-hour (NDF, published in fragments, the one scored being the last at or before 10:00 on the day before), and a daily forecast of each day's peak demand from 2 to 14 days ahead (NDFD, published about 14:45). The outturn it is scored against is Initial National Demand Outturn. NESO forecasts from within the day to 52 weeks ahead under its licence, and scores its day-ahead demand and wind forecasts each month in its incentive reports.\nTHREE REGIMES. From the same day to about a week ahead, error grows with lead time: in summer 2017, wind speed error rose from 0.55 m/s within the day to 1.93 m/s six days ahead, and solar error from 376 MW to 750 MW a day ahead and six days ahead. From about 7 to 13 days, wind and solar error is flat at the limit of weather skill (wind 1.92-2.01 m/s, solar 843-859 MW). Demand is different: its error keeps rising to about day 11 and flattens only from day 11 to 14. Beyond 14 days the forecast uses seasonal-average weather; its peak-demand error was 1.1 GW over that 2017 quarter.\nYEARS AHEAD. For capacity auctions NESO forecasts weather-corrected peak demand. For 2025-26 the forecast made a year ahead missed by 0.9% and the one made four years ahead by 3.7%. Weather is corrected out, so this is the error from load growth and embedded generation alone.\nCONVERTING WIND. NESO's rule of thumb is that in the middle of a turbine's power curve, 1 m/s of wind-speed error is about 10% of the generator's output. That is a rule of thumb, not a measurement."
+        },
+        "expected_shape": {
+          "heading": "What the data should look like",
+          "body": "A world that publishes forecasts faithfully should show these shapes against the record:\n• Day-ahead half-hourly demand error near 600-700 MW a year (682 MW in 2025-26; 598-695 MW measured for each year 2021-22 to 2025-26), highest in spring and winter and lowest in late summer.\n• Peak-demand error rising with lead time: about 590 MW at 1 day, 725 MW at 2, 1,054 MW at 7, 1,290 MW at 10, and 1,335-1,379 MW from 11 to 14 days.\n• In winter a steady rise (816 MW at 2 days, 1,340 MW at 7, 1,876 MW at 13); in summer a flat stretch from day 6 to day 10.\n• Large misses about twice the average: the 90th-percentile peak error is 1.2 GW a day ahead and 2.2 GW a week ahead.\n• Wind and solar error flat from about a week out.\n• Error that never grows as delivery approaches, within the year-to-year range. Strictly shrinking at every step is the wrong test: the pooled 14-day error is below the 13-day.\nThese are calibration checks on what a world publishes. They are never targets for the company."
+        },
+        "live_evidence": {
+          "heading": "Live evidence",
+          "body": "WHAT IS SOURCED. NESO's own day-ahead demand and wind scores by month for 2025-26, with five-year averages; the 2017 horizon tables for wind speed, solar and 2-52 week peak demand; the one-year and four-year capacity forecast errors for 2025-26. Every figure and URL is in docs/market_research/published_forecast_error_by_horizon_neso_2026-11-21.md.\nWHAT IS MEASURED HERE, FROM PUBLISHED SERIES. Day-ahead half-hourly demand error for 2025-26 reads 695 MW, within 2% of NESO's 682 MW, and each month within 60 MW of NESO's own table; that agreement is the evidence the series is the one NESO scores. Peak-demand error by lead day 1-14 for five financial years, by season, is in docs/market_research/published_demand_forecast_error_by_lead_day_bmrs_2021_2026.csv. A prediction written before reading it, that demand would flatten from day 7 as wind and solar do, was refuted.\nWHAT THE WORLD AND COMPANY DO, READ FROM CODE AND NOT RUN. The world publishes no forecast at any horizon. The company's only forward view of the price is a rolling mean of the last 120 days of observed spot prices (company/pricing/tariff_engine.py), which looks backward and carries no information about the future. So the company is never wrong by a published forecast's error, because it never receives one. The design for a published forecast feed, and the seam it would cross, is docs/design/B3_PUBLISHED_FORECAST_ERROR_HORIZONS_FRAME.md; it is not built."
+        },
+        "residuals": {
+          "heading": "Where our picture is still weak",
+          "body": "Five things are missing. (1) Wind power error beyond a day ahead: only wind speed is published by horizon, and the 10% per m/s conversion is a rule of thumb. (2) The published wind score excludes curtailed and withdrawn periods, so a supplier exposed to the whole fleet's outturn faces a larger error than the one published, by an amount nobody publishes. (3) A step in the peak forecast's bias between day 7 and day 8, from 72 MW to 377 MW high, which looks like a change of method that we have not identified. (4) Year-by-year error for 2016-2020: the published reports give one 2017 quarter and five-year monthly averages. (5) Our 2- and 7-day figures are measured on BMRS's peak series, not on NESO's exact incentive basis, which we match only for day-ahead."
+        },
+        "scope_delta": {
+          "heading": "What this page does not yet establish",
+          "body": "It does not cover price. No one publishes a price forecast, and the forward curve a supplier trades against is a market price with its own page (Hedging and the forward market). It does not cover regional or household-level forecasts, which a supplier makes for itself from its own meter data. It does not say how a supplier should hedge against forecast error, only how large that error is. And it does not yet say how the simulated world will publish forecasts; that design is decided and not built."
+        }
+      }
     }
   }
 }

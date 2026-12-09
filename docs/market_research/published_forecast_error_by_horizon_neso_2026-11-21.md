@@ -1,6 +1,6 @@
 # What GB's system operator publishes about its own forecast error, by horizon
 
-**Knowledge:** none -- no knowledge page covers the published forecast layer yet; this anchors B3's frame (`docs/design/B3_PUBLISHED_FORECAST_ERROR_HORIZONS_FRAME.md` §7), which is where it is read
+**Knowledge:** published-forecasts-and-their-error
 
 **date**: 2026-11-21
 **domain**: weather / system forecasts

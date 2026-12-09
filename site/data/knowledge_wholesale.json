@@ -1131,6 +1131,22 @@
       "why": "Buying ahead is how a supplier survives a price spike. Many of the suppliers that failed in 2021-22 had not done it."
     },
     {
+      "id": "published-forecasts-and-their-error",
+      "title": "Published forecasts of demand, wind and solar: how wrong they are, by how far ahead they look",
+      "kind": "page",
+      "blurb": "GB's system operator publishes forecasts of demand, wind and solar from the same day out to a year and more, and publishes how wrong they were. Error grows with lead time, levels off where weather forecasts lose their skill, and beyond two weeks the forecast is the seasonal average.",
+      "rate_of_change": "slow",
+      "reviewed": {
+        "last_verified": "2026-12-09",
+        "source": "see the page's own sources"
+      },
+      "atoms": [
+        "B3_published_forecast_error_horizons"
+      ],
+      "theme": "markets",
+      "why": "A supplier plans and hedges against these published forecasts and is wrong by their published error. The world does not yet publish any forecast, so the company's only view ahead is a rolling mean of past prices."
+    },
+    {
       "id": "price-cap",
       "title": "The retail price cap",
       "kind": "page",
@@ -2728,6 +2744,16 @@
       "from": "what-a-supplier-can-see-of-a-house",
       "type": "prerequisite-for",
       "to": "the-bus-matrix"
+    },
+    {
+      "from": "weather-cells",
+      "type": "prerequisite-for",
+      "to": "published-forecasts-and-their-error"
+    },
+    {
+      "from": "published-forecasts-and-their-error",
+      "type": "prerequisite-for",
+      "to": "hedging-forward-market"
     }
   ],
   "review_policy": {
