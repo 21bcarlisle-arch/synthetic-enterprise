@@ -189,6 +189,58 @@ and a joint table of payment method by tenure, income, heating fuel and EPC band
 any of these. Fawcett is one supplier's customers; Ofgem's counts have no denominator. The world
 carries them as ranges or GAP (K2).
 
+### G6. Acquisition and retention economics: does a below-cost retention offer pay, and what does the standing charge cost to serve (depth: detailed, held)
+
+Taken from the queue on 9 Dec (drawn item `knowledge-queue-acquisition-and-retention-economics`). The page
+`site/data/knowledge_topics.json` states two GAPs, and they need different kinds of evidence, so they are
+two search questions.
+
+**Q1. Does a retention offer priced below the cost floor pay for itself?** The question is the retained
+margin over the customer's remaining life, net of the offer, against letting the customer go and
+re-acquiring. It is causal: it needs customers who were randomly offered and customers who were not.
+**Q2. What does it cost to serve one domestic account, and which part of that does the standing charge
+pay?** This is a GB cost and rules question (grade R).
+
+**Held** under the log's just-in-time rule. Q1 is read when the retention holdout reports
+(`docs/market_research/a_randomised_retention_holdout_and_customers_in_payment_difficulty_2026-12-01.md`).
+Q2 is read when the term P&L gains a standing-charge line.
+
+| Candidate | Year · countries | Grade · transferability | Verdict | What it bears on |
+|---|---|---|---|---|
+| Ascarza, *Retention futility: targeting high-risk customers might be ineffective* (*JMR*, 10.1509/jmr.16.0163) | 2018 · US | RCT, two field experiments · B | ABSTRACT | **First to read for Q1.** Customers at highest churn risk are not the best targets; target on response to the offer, not on risk. This bears directly on the desk's risk-tier cuts |
+| Lemmens and Gupta, *Managing churn to maximize profits* (*Marketing Science*, 10.1287/mksc.2020.1229) | 2020 · NL, US | MOD on field-experiment data (causal ML) · B | ABSTRACT | Profit-optimal targeting of proactive retention offers. The method is what transfers, not the numbers |
+| Devriendt et al., *Why you should stop predicting customer churn and start using uplift models* (*Inf. Sci.*, 10.1016/j.ins.2019.12.075) | 2019 · BE | MOD, a profit-uplift metric on case data · B | ABSTRACT | How the holdout's result should be scored (maximum profit uplift) |
+| Ascarza et al., *In pursuit of enhanced customer retention management* (*Customer Needs and Solutions*, 10.1007/s40547-017-0080-0) | 2017 · GB, NL, US | REV · B | LISTED (no abstract in OpenAlex) | Review of what is known on retention-campaign economics |
+| *Profit-based model selection for customer retention using individual customer lifetime values* (*Big Data*, 10.1089/big.2018.0015) | 2018 · BE, GB | MOD · B | LISTED | Retention targeting scored in lifetime value |
+| `docs/market_research/retention_slope_per_pound_of_renewal_cut.md` (our own, 2026) | — · GB | sourced note | READ | Already finds **no GB source gives the retention slope causally**. Q1 needs that slope, so this absence carries over |
+| Ofgem, *Default tariff cap: decision*, Appendix 6, operating costs (Sept 2018), and the cap level model v1.28 | 2018–2025 · GB | regulator benchmark · UK | READ (in `docs/market_research/the_caps_operating_debt_and_industry_allowance_per_cap_period.md`) | **Answers most of Q2.** The operating cost benchmark is £78.26 elec and £89.20 gas per DD customer a year (2017 base, lower quartile less £5), CPIH-indexed. Core operating costs and industry charges are separate from July 2025 |
+| Smart DCC, *Charging Statement RY26/27* | 2026 · GB | published tariff · UK | READ (ASSUMPTIONS.md) | £19.01 per electricity meter a year, one fixed per-meter line of cost to serve |
+| Ofgem, *Standing charges* review: call for input (Nov 2023), *Domestic retail options* (Aug 2024), the zero-standing-charge variant (Feb 2025), *Requirement to offer lower standing charge tariffs* (Sept 2025), and the *Energy system cost allocation and recovery review* (call for input, Aug 2025) | 2023–2025 · GB | regulator consultations · UK | LISTED (located 9 Dec; not read) | Which cap costs Ofgem allocates per day and per kWh, and why. This is the open half of Q2 |
+| *Higher prices in a more competitive market* (*SCED*, 10.1016/j.strueco.2024.12.001) | 2024 · CN, GB | OBS, ARDL on 2010–2019 monthly data · UK | ABSTRACT | Incumbents' indirect cost per MWh rose as volume fell, so a cost per account does not scale down with the book |
+| Burger et al., *Efficiency and distributional effects of alternative residential rate designs* (*Energy J.*, 10.5547/01956574.41.1.sbur) | 2020 · US | OBS, 100,000+ metered customers · R (analogue) | ABSTRACT | Moving fixed cost into a fixed charge raises low-income bills on average. Bears on F11 if Poesys ever prices its standing charge to cost |
+
+**ABSENCE (provisional) for Q1: no published GB evidence on whether a below-cost retention offer
+from an energy supplier pays.**
+- *Searched:* OpenAlex, 9 Dec, three queries ("retention offer customer churn energy supplier",
+  "customer retention discount profitability churn field experiment", "win-back offer subscription
+  cancellation randomized"), each UK-only and unrestricted, from 2012.
+- *Closest:* the US telecoms and subscription field experiments above (Ascarza; Lemmens and Gupta).
+- *Why they fall short:* wrong market, and in GB an offer is bounded by the cap and the switching rules
+  (`a_save_offer_against_the_switching_rules_and_the_seam.md`). Neither measures the payoff of an offer
+  priced below cost.
+- *Still to search:* Ofgem's retention-tariff and loyalty-penalty work, and CMA 2016's
+  acquisition-and-retention tariffs analysis.
+- *If it holds:* the company's own randomised retention holdout is the only instrument, which the page
+  already says. That is a place Poesys could publish something new (M4). The cost floor stays.
+
+**Not an absence for Q2. The question is narrower than the page states.** What a domestic account costs
+to serve is published and already read (Ofgem's operating-cost benchmark, plus DCC's per-meter charge).
+What is not established is the **split**: how much of that cost, and of the fixed network share after the
+TCR (April 2023), sits in the standing charge, and so whether the standing charge earns or loses on its
+own. Ofgem's standing-charge review documents set out that allocation and are the next to read. The
+page's GAP is therefore now **a build gap (the term P&L carries no standing-charge line) on a published
+cost**, not an unknown cost.
+
 ## The steer's GLM question: do our world checks test against data held back from fitting?
 
 First pass, 11 Nov. It is mixed, and this is not yet a census of every world check.
@@ -217,8 +269,6 @@ These GAPs are stated on the published knowledge pages (`site/data/knowledge_top
 supplier operations (grade R), where scholarly search will find little, and the absence should be
 recorded as such.
 
-- acquisition and retention economics: whether a retention offer below cost pays for itself; what
-  the standing charge costs to serve
 - what a customer is worth: the discount rate (a placeholder of 8%)
 - who lives where: the direct-debit payment gap (selection or cause)
 - the first-year blind spot: the split between fixed and variable direct debit
