@@ -89,3 +89,50 @@ def test_a_turn_ending_with_its_landing_running_is_IN_FLIGHT_and_keeps_its_claim
     assert "FINISHED the-item" in turn.log()
     assert not seat_executor.in_flight_file().exists()
     assert not seat_executor._still_claimed("the-item")
+
+
+def test_a_released_turn_whose_unit_landed_is_read_from_the_units_signal(tmp_path, monkeypatch):
+    """A turn that detached and then released its claim leaves the unit nothing to bind to; its
+    landed signal, written after the turn started and naming a commit whose paths moved, is the
+    landing. A signal older than the turn, or a commit that did not move, is not.
+
+    MUTATION (must fire): drop the mtime-vs-started term (the stale signal reads as landed), or the
+    overlap test (the unmoved commit reads as landed), or the `_signal_moved` call in
+    `settle_landing_in_flight` (the fresh signal reads as LANDED NOTHING)."""
+    import os
+    import subprocess
+
+    sig = tmp_path / "se-landed-the-item.sha"
+    sig.write_text("abc1234def\n")
+    started = time.time() - 600
+
+    def git(cmd, **kwargs):
+        return subprocess.CompletedProcess(cmd, 0, stdout="background/x.py\n", stderr="")
+
+    monkeypatch.setattr(seat_executor.subprocess, "run", git)
+    monkeypatch.setattr(seat_executor, "shared_tree_changes_since",
+                        lambda base: ({"background/x.py"}, ""))
+    rec = {"signal": str(sig), "started": started, "base": "b0"}
+    moved, why = seat_executor._signal_moved(rec, "unbound")
+    assert moved and "abc1234de" in why, "the branch must be takeable"
+
+    os.utime(sig, (started - 60, started - 60))
+    assert seat_executor._signal_moved(rec, "unbound") == (False, "unbound")
+    os.utime(sig, None)
+    monkeypatch.setattr(seat_executor, "shared_tree_changes_since", lambda base: ({"other.py"}, ""))
+    assert seat_executor._signal_moved(rec, "unbound") == (False, "unbound")
+
+    # Through the settle path: no binding, a fresh signal, the unit exited -> FINISHED.
+    monkeypatch.setattr(seat_executor, "shared_tree_changes_since",
+                        lambda base: ({"background/x.py"}, ""))
+    monkeypatch.setattr(seat_executor, "bound_landing", lambda wid: (0.0, []))
+    monkeypatch.setattr(seat_executor, "in_flight_file", lambda: tmp_path / "flight.json")
+    monkeypatch.setattr(seat_executor, "LOG_FILE", tmp_path / "log.md")
+    monkeypatch.setattr(seat_executor, "_hand_back", lambda wid, at: None)
+    concluded = []
+    monkeypatch.setattr(seat_executor, "_conclude",
+                        lambda wid, base, st, how, rel, moved, why: concluded.append(moved) or (True, why))
+    (tmp_path / "flight.json").write_text(json.dumps(
+        {"work_id": "the-item", "unit": "u", "how": "rc=0", **rec}))
+    seat_executor.settle_landing_in_flight(running=lambda u: False)
+    assert concluded == [True]

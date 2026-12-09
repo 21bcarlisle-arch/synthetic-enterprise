@@ -1205,6 +1205,32 @@ def _conclude(work_id: str, base: str, started: float, how: str, tick_released: 
     return True, detail
 
 
+def _signal_moved(rec: dict, why: str) -> tuple[bool, str]:
+    """The unit's own landed signal, read when no binding was made. A turn that detaches and then
+    runs `--release`, as the charter tells it to, leaves the unit's binding with no claim to bind
+    to ("NOT CLAIMED"), so `subject_moved` reads a landing that reached origin as nothing: 7 of 126
+    settled landings in the week to 9 Dec, one of them STOPPED after three "empty" turns (grade in
+    docs/staging/SEAT_FINDING_THE_NO_WAITING_CHARTER_..._2026-11-25.md). The signal counts only if
+    it was written after the turn started and its commit's paths moved on the shared tree."""
+    signal = Path(rec.get("signal") or "")
+    try:
+        if not rec.get("signal") or signal.stat().st_mtime <= float(rec.get("started") or 0):
+            return False, why
+        sha = signal.read_text(encoding="utf-8").strip().split()[0]
+        out = subprocess.run(["git", "diff", "--name-only", "--no-renames", f"{sha}^", sha],
+                             cwd=str(PROJECT_DIR), capture_output=True, text=True, timeout=120)
+    except (OSError, IndexError, ValueError, subprocess.SubprocessError):
+        return False, why
+    paths = set(out.stdout.split()) if out.returncode == 0 else set()
+    changed, unreadable = shared_tree_changes_since(rec.get("base") or "")
+    overlap = sorted(paths & changed)
+    if unreadable or not overlap:
+        return False, why
+    return True, (f"{len(overlap)} of {len(paths)} path(s) of {sha[:9]}, named by the unit's landed "
+                  f"signal {signal}, moved on the shared tree, including {overlap[0]} (no claim "
+                  "was bound: the turn released it before the unit promoted)")
+
+
 def settle_landing_in_flight(*, running=None) -> str | None:
     """Settle the turn recorded in `in_flight_file()` once its landing unit has exited: hand its claim
     back and give it the verdict it would have had at its own end. Returns the logged line, or None
@@ -1221,6 +1247,8 @@ def settle_landing_in_flight(*, running=None) -> str | None:
         work_id = rec["work_id"]
         _hand_back(work_id, float(rec.get("claimed_at") or 0))
         moved, why = subject_moved(work_id, rec.get("base") or "", float(rec.get("started") or 0))
+        if not moved:
+            moved, why = _signal_moved(rec, why)
         how = f"{rec.get('how')}, landing settled after {rec.get('unit')} exited"
         _ran, detail = _conclude(work_id, rec.get("base") or "", float(rec.get("started") or 0),
                                  how, bool(rec.get("tick_released")), moved, why)

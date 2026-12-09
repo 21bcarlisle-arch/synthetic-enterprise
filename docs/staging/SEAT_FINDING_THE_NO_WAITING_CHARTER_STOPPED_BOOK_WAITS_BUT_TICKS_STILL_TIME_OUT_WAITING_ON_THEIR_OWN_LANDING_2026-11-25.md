@@ -184,3 +184,54 @@ this. The rule is handed on as `the-executor-ends-a-turn-whose-landing-unit-is-r
 `LANDING IN FLIGHT` and is later settled with `landing settled after`, so the branch is taken live;
 (b) no timed-out turn spends more than 50% of its span waiting on its own landing (the same
 classifier as above). If (b) fails while (a) holds, the next build is the executor-side kill.
+
+## Grade of the rule's pre-registration (9 Dec 2026, claim `grade-the-executor-ends-a-turn-whose-landing-unit-is-running`)
+
+**Window and sources.** `docs/observability/seat-executor-log.md` from 2 Dec 09:06Z to 9 Dec 09:00Z
+(log lines 10420-11712 on the shared tree) and the 186 transcripts under
+`~/.claude/projects/-var-tmp-se-seat-executor/` that start in that window. The measure and classifier
+are the 2 Dec ones, task-output polls resolved to the backgrounded command. The probes are throwaway,
+in `/tmp/grade_probe3/` (`measure.py`, `show.py`, `rel.py`).
+
+**(a) "at least one turn logs `LANDING IN FLIGHT` and is later settled": CONFIRMED.** 128 entries read
+`LANDING IN FLIGHT` and 126 read `landing settled after`. The first was 2 Dec 10:06
+(ep1-held-out-r1-replication-has-a-reader), 22 minutes after the rule landed. Of the 126 settled,
+68 are `FINISHED` and 58 are `LANDED NOTHING`. 147 of the 186 transcripts contain a `LANDING DETACHED`
+line.
+
+**(b) "no timed-out turn spends more than 50% of its span waiting on its own landing": CONFIRMED.**
+Only **1 of 186** turns timed out, against 10 of 124 the week before. That was ab40f344
+(b7-grade-the-level-the-built-moves-have-earned, 9 Dec 00:07-01:37), and it spent **0 minutes** on
+its own landing. Its 68 waited minutes were all on its own pytest logs (`/var/tmp/b7_tests*.log`).
+The classifier files those under "other" because the polled command does not say `pytest`. That is
+a test wait, and it is still not an own-landing wait. Across all 186 turns, own-landing waits total
+122 minutes, against 503 in the 10 timeouts alone the week before. Under the pre-registration's
+rule, the executor-side kill is **not** the next build.
+
+**Also reported (not graded): turns do still poll the unit themselves after a detach, but it costs
+little.** Four turns followed their own unit after `LANDING DETACHED`, by `wait_for --pid`, an
+`until [ -e <signal> ]` loop or a grep on the unit log: 8ddca7a9 (the rule's own build turn, 23
+min), 3c7c2d56 (23), 4f708160 (20) and 71c6190c (2). That is 68 minutes across 147 detached turns,
+and none of the four timed out.
+
+**A defect the grade found, fixed in this commit.** Of the 58 settled `LANDED NOTHING`, 45 were real
+refusals: 32 `GATE RED`, 10 `MESSAGE GATE RED` and 3 merge conflicts. Their work rightly returns to
+the pool. **7 had reached origin and written their signal.** Each unit's binding said `bound NOTHING
+to <id>: it is NOT CLAIMED`, because the turn had run `--release` after detaching, as the charter's
+hand-off step tells it to. `subject_moved` reads only the binding, so a landing on origin was logged
+as an empty turn. One of the seven, ep1-held-out-r1-replication-has-a-reader (f4d7d0a8f), was
+`STOPPED` at 10:56 on 2 Dec after "3 empty turns in a row". The other six were re-offered after they
+had landed: worker-finding-the-world-wins-a-prospect… 627a6d189, rankq-is-admitted… ceda27cb3,
+rankq-reruns-alone… 103d824ca, ep4-the-psr-register… 1adcbe059, steer-break-the-400… 9d2cb3075 and
+steer-fix-the-58-tests… 88104e78f. 6 further `LANDED NOTHING` units have no `REFUSED` line and no
+signal, and they are not explained here.
+
+The fix: `seat_executor._signal_moved`. When the settle finds no binding, it reads the unit's own
+landed signal. The signal counts only if it was written after the turn started and the commit it
+names has paths that moved on the shared tree (the same three-dot check as `subject_moved`).
+Control: `tests/background/test_a_turn_whose_landing_is_in_flight_is_not_landed_nothing.py::
+test_a_released_turn_whose_unit_landed_is_read_from_the_units_signal`. Two mutations were run and
+both fired: removing the call in `settle_landing_in_flight`, and removing the mtime term.
+
+**Not done:** unSTOPping ep1-held-out-r1-replication-has-a-reader. Its premise may have been spent by
+f4d7d0a8f anyway, and the next draw over it is the place to ask that.
