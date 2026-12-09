@@ -27,3 +27,11 @@ the feed that removes that read, and queuing the *after* leg with the same drive
 file.
 
 Nothing was re-launched: a second launch would run the same seeds twice.
+
+**Drawn again, 9 Dec ~02:40.** Releasing the claim did not retire the continuation. The retirement check
+took `/var/tmp/se-valuepair-EP5/pair_done.txt` in its WHAT as its own done-file, so it stayed offered
+until the pair finishes. Its done-means already held: the pre-registration on origin, the `-queued` unit
+live, and `EP5_step3_grade_the_booked_run_predictions` holding on that file. So it was removed with
+`seat_continuation --drop ep5-value-pair-on-honest-code`. The step-3 grade (on pair_done.txt) and
+`ep5-in-loop-feed-build` (the after leg) carry the rest. To reverse: hand off the same id again. Nothing
+was launched.
