@@ -233,6 +233,28 @@ three ways to build one, and two of them are refused:
   reprices the four routes above. It is book-level and pro rata, as in the step above, so
   `all_records` is already the denominator it needs.
 
+**Two facts the chosen design has to meet, from reading the code at e4f6548105 (added 2026-12-09).**
+- *The bill estimate is a stateful walk, not a function to call once a month.*
+  `company/billing/monthly_bill_assembly.build_monthly_bills` (line 701) walks each customer's months in order. It carries
+  `register_reads`, `trailing_actual_periods` and the register periods from one bill to the next, and picks among the
+  registry figure, the BSC blend, the annualised advance and the home's own same-period history (lines ~1160-1225), under
+  policy flags the post-run caller sets (`annualised_advance_estimate`, `bsc_blend_spar`, `same_period_estimate`, ...). So
+  "the same estimator, called once per month" needs that walk split into a per-customer step object that both the loop and
+  the post-run bills drive. Its state is the reads the customer has delivered so far, so it is the same thing, held
+  once. That split is the first build step, and it lands as a refactor. **Done means:** the post-run bills are
+  bit-identical through it, before the loop calls it.
+- *The loop is ordered by term start, not by calendar month.* `run_phase2b` pops terms from a heap keyed on
+  `term_start` (line ~3738) and settles each term whole. When a term ends, `all_records` already holds later months
+  from terms that started earlier, and it does not yet hold months from terms that started later. So "the book so
+  far" is a sample of each month's customers, not the month's whole book. For the pro-rata repricing this is
+  self-consistent: the factor is the month's run figure over its records' cost, and it depends only on the
+  estimate-to-true ratio of the customers present. But a month's ratio read at one renewal can differ from the same
+  month's ratio read at a later renewal, after more customers' terms have settled it. Keep the first reading
+  ("kept"), as the design says. Report the drift against the post-run feed as a measured gap, not as an error.
+- *A post-run step the loop cannot copy.* `rebill_catchups_off_direct_debit` (`run_phase4c_on_phase2b.py:297`) re-bills
+  after the run, and the SLC 21B final-read override applies only at billing. So the in-loop feed and the post-run
+  feed can differ on those months. Measure that gap at the one-account table rather than assume it is zero (GAP).
+
 ## Sources
 
 - Elexon, *Settlement Timetable — Electricity settlement expert group*, Jonathan Priestley,
