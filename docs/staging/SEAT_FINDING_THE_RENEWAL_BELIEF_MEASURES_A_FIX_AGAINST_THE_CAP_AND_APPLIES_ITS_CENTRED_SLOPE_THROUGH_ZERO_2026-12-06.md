@@ -241,3 +241,70 @@ High stayed at +0.120.
 the pricing belief used. Until it does, a void check keyed on `learned_delta` flags every riding leg whose
 household's own channel has no slope. It should take the reading under `EVERY_CHANNEL`. This is the probe's
 column, not the company's belief. It is handed on as `decision-probe-reports-the-pooled-slope-the-arm-applied`.
+
+## P1 at book scale: graded (9 Dec 2026, delivery seat, claim `renewal-belief-p1-book-pair-grade`)
+
+*This grades the pair pre-registered in the K8 page §4a. Four configurations ran at `fefd760fc7`, book 61118, churn
+seeds 13131/14141, `/var/tmp/p1book-out/{cut,twin}_{off,on}/`, and `pair_done.txt` was written 9 Dec 15:55Z. The grader
+`/var/tmp/p1book-grade/grade.py` (sha256 `f59966b8…`) ran unchanged. Its full output is kept at
+`/var/tmp/p1book-grade/grade_output_20261209.txt`. Graded as registered, not re-fitted. Money is £/household-year, the
+mean of the two seeds with its 95% interval.*
+
+**Not void.** G0: all eight members ran at commit `fefd760fc758` on world `3f5d1f61f355e9a3`, and their switches are
+the registered ones. **C0 held**: the control arm moved £0.000 with 0 moved units in both `cut` and `twin`.
+**G4b held**: every pre-2019 value-arm row is bit-identical across halves (212/212, 216/216, 212/212, 215/215).
+
+| Row | Predicted | Read | Grade |
+|---|---|---|---|
+| G1 `cut` | +£2.0 (+0.5 to +5.0) | **−£0.009** [−1.32, +1.40] | **REFUTED.** The point is at or below 0 |
+| G1 `twin` | +£2.0 (+0.5 to +5.0) | +£0.255 [−1.06, +1.73] | Missed the band. The "lower bound below 0 in both" leg also fires |
+| G2 `cut` | +£0.35 (−0.15 to +1.0) | +£1.121 [−1.44, +3.96] | Above the band, under the +£2.0 defect line. Not refuted |
+| G2 `twin` | +£0.35 (−0.15 to +1.0) | +£0.919 [−1.54, +3.71] | Held, in the band. Does not clear zero, as predicted |
+| G3 off | −£0.15 (−0.60 to +0.30) | −£0.141 [−0.694, +0.213] | Held. Cannot tell. Reproduces the refit grade's −0.148 |
+| G3 on | −£0.10 (−0.60 to +0.40) | +£0.062 [−0.061, +0.238] | Held. **Cannot tell** |
+| G3 shift | within ±£0.50 | +£0.202 | Held |
+| G4 2019–20, OFF believed | 0.30–0.45, world ≥ 0.70 | 0.347 / 0.333; world 0.683 / 0.673 | Belief held. World a hair under 0.70 (n 17 / 11) |
+| G4 2019–20, ON believed | 0.50–0.70 | 0.505 / 0.490 | 2019 held, 2020 just under. Above the 0.45 kill |
+| G4 2019–20, gap shrink | ≥ 0.15 | 0.336 → 0.039 and 0.340 → 0.028 (−0.30, −0.31) | Held, with the caveat below |
+| G4 2021, ON − OFF | +0.05 to +0.20, and less than 2019–20's rise | **+0.232** (twin +0.228), against 2019–20's +0.157 | **REFUTED** on both legs. It rose more than 2019–20 did |
+| G4 2022–23, ON − OFF | within ±0.03, kill ±0.05 | 2022: **no rows**. 2023: +0.034 (twin +0.031) | Outside the band, inside the kill. 2022 is ungraded because there are no renewals that year |
+| G4 2024–25, ON − OFF | +0.02 to +0.12; gap stays > 0.35 | +0.072 / +0.087; gap 0.465 / 0.673 | Held (world n = 9 / 6) |
+
+**The G4 gap shrinks from both ends, not only from the belief side.** In 2019–20 the belief rose by 0.16, and the
+world's stated P(leave) at the offered rate fell from 0.68 to 0.54 (2019) and from 0.67 to 0.52 (2020). P1's higher
+belief lowers the offer, and a lower offer is one the world is less likely to leave. So about half of the
+"shrinkage" is the offer moving the world toward the belief. The pre-registration did not separate those two parts,
+so it overstates how much P1 corrects the belief. The world column is also thin, because only rows joined to a world
+reading count: n 17–27 in 2019–20, and 3 (off) against 11 (on) in 2021.
+
+**R13 (a)–(c).** (a) holds. (b) holds in 2019–21, with the both-ends caveat. (c) **does not establish**: G1 is
+£0 ± £1.4 in `cut`, and its point is 1p negative. Nothing is credited. G3-on cannot tell in any case, so there is no
+headline rise to credit.
+
+**What this decides.** By §4a's own rules:
+- P1 is **not** a candidate for the standing value policy. G3-on's interval spans zero.
+- In `cut` the points have the transfer shape: G2 +£1.12 and G1 −£0.01. Neither is distinguishable from 0, so this
+  is not the registered transfer finding (which needs G1 negative), but it is not a household gain either.
+  Erring against the thesis (F11), P1 stays default-off.
+- The open row "the per-customer arm does not beat the flat twin" **stays open, at cannot tell, with P1 on or
+  off**.
+- No 2024–25 reading is credited as fidelity (the world after 2024 is unrefit).
+
+**Correction to the §4 and §4a premise, kept beside the claim.** "Lower gap-year margins mean stayers pay less"
+predicted a household gain of about £2. At book scale it is about £0. I cannot yet say why. The
+candidates, none of them run:
+- the extra households kept at a lower margin are ones whose saving against the default tariff is small;
+- the lower offer reaches too few household-years to register (124 moved units over about 4,200 household-years);
+- the saving measure does not see the margin cut.
+
+The 2021 over-rise is also unexplained. The 2021 believed level under P1 (0.58) sits above 2019–20's (0.50), while
+the page predicted a smaller move because 2021's gap is 0.167.
+
+**Seen, not registered, not credited.**
+- G3's household row, `cut` − `twin` saving with P1 off, reads **+£0.438 [+0.010, +1.145]**. Its lower bound is just
+  above zero. It was not a registered verdict row, it is one of four rows read, and it rests on two seeds. A
+  pre-registered question could be made of it. It is not a result.
+- G3-on's interval (width 0.30) is a third of G3-off's (0.91). P1 brings the two value arms' offers closer
+  together (226 moved units against 240). I cannot yet say why.
+
+The worktree `/var/tmp/p1book-wt` was unlocked after grading.

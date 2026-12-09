@@ -294,6 +294,8 @@ pin (`e3b0c442…`). Driver, grader, configurations, seeds and predictions are u
 cleared, so the job now queues for memory behind the d48 same-period pair (12.5 GB), in
 `longjob-renewal-belief-p1-book-pair-queued`.
 
+*Graded, 9 Dec 2026: not void (C0 and G4b held). **G1 refuted**: the household side is about £0, at −£0.01 in `cut` and +£0.26 in `twin`, against +£2 predicted. **G4 2021 refuted**: it rose +0.23, more than 2019–20's +0.16. G3 cannot tell, with P1 off and with it on (+£0.06 [−0.06, +0.24]), so P1 is not a policy candidate and the open row stays open. The 2019–20 gap shrink is partly the lower offer moving the world's stated P(leave), not only the belief rising. The full grade is in the 2026-12-06 renewal-belief finding, under "P1 at book scale: graded".*
+
 ## 4b. Why P1 does not reach 2024–25: the leading cause (7 Dec 2026, before any build)
 
 *Delivery seat, claim `renewal-belief-2024-25-under-belief-cause`. Read only. Nothing was run except two
