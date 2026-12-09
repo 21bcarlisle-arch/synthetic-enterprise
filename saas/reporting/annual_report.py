@@ -1079,6 +1079,11 @@ def extract_report_data(run_output: dict) -> dict:
         # hand-built one in the tests) carries no provisioned reading, and `None` says "this run
         # did not record one" where 0.0 would be a fabricated provision.
         "provisioned_bad_debt_gbp": phase2b.get("provisioned_total_bad_debt"),
+        # Each customer's arrears lines (`book_arrears_lines`): placeholder released, write-off at
+        # close and statute-barred, recovery, and what `_row_for` left unbooked. Without them a
+        # gap between `years[y].bad_debt_gbp` and the ledger cannot be split by customer from the
+        # book (worker-finding-2022-is-a-hollow-year...). `None` for a run without them.
+        "arrears_lines_by_customer": phase2b.get("arrears_lines_by_customer"),
         # THE COMPANY'S PROVISION: a stock over its own receivables (the payment-seam ledger), by
         # footing and age band on the published rows, at each 31 December and the run's end.
         # `None` for a run that did not record one.

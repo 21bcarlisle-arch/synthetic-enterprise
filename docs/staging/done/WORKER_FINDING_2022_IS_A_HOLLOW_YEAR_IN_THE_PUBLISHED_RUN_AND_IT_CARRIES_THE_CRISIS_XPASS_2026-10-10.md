@@ -175,3 +175,57 @@ lifetime row per customer, which only lives on `phase2b_result` in memory
 lifetime fold or as a probe that re-books one run's `all_records`. The prediction filed above
 stands unchanged and unlooked-at: the residue sits on a handful of customers, and the
 statute-barred leg carries most of it.
+
+## Re-read 2026-12-09 on the 856758c1e9 book (7 Dec, the refused one on disk): the residue is £98.73, statute-bar carries none of it, and the split now has its input
+
+**Like for like.** This compares the run's `years[y].bad_debt_gbp` with `docs/state/billing_ledger.json`,
+the publisher's ledger built from the same run (`meta.source_json`). It is the same test as on 26 Nov:
+the ledger's `WRITTEN_OFF` less `RECOVERED`/`SOLD`, grouped by each account's exit year.
+
+| | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| ledger less run | 0.0 | -1.99 | -9.69 | -14.44 | -15.67 | -29.07 | 0.0 | -27.87 | 0.0 | 0.0 |
+
+The residue is down to **£98.73** (from £326) and is still one-signed: the run charges more than
+the ledger accounts for. The run totals £3,413.72 and the ledger £3,314.99.
+
+**The 26 Nov prediction is refuted.** It said "the statute-barred leg carries most of it", but that
+leg is empty on this book. `emergent_bad_debt_lines` returns `statute_bar` = 0 over 0 accounts, and
+the ledger has no `WRITTEN_OFF` without its `RECOVERED` (105 of each). The candidates left are a
+placeholder that `apply_emergent_bad_debt` does not fully release, and the level-paid class: the
+engine writes off a bill's face that the page's level schedule reads as not short. That class is
+held open by `DISAGREEING_ACCOUNTS_CEILING` = 44 in
+`tests/tools/test_the_ledger_and_the_pnl_write_off_agree_on_the_real_book.py`, and it has the same sign.
+
+**Why the split still could not be done, and what this commit changes.** `book_arrears_lines`
+computes every customer's lines in the run (`run_phase4c_on_phase2b.py:821`). The report writer
+(`saas/reporting/annual_report.py`) dropped them, so no book carries them. It forwards
+`arrears_lines_by_customer` now. Recomputing from a published book is **not** a substitute. The
+walk at HEAD, run on this book's own bills with the run's own arguments, writes off £7,219.65
+(net £6,404.63), not the run's £3,413.72. That is because HEAD is not the run's code: 01b2010a9b
+(EH-M3, 8 Dec, after this run) writes off a level leaver's no-bill shortfall at close. A
+fresh `generate()` of the ledger at HEAD agrees with that walk (£7,110 written off over 79
+accounts, against 38 accounts in the publisher's ledger). **Any recompute at a later commit
+measures the later code, not the run.**
+
+**Prediction for the next book, filed before it exists.** EH-M3's census on the published book
+counted +£1,038.92 over 11 accounts. On this book, HEAD's walk adds £3,406 of write-offs over 41
+more accounts, so I expect the next book's `total_bad_debt_gbp` to be roughly £6.0k-6.6k
+rather than about £3.4k. I cannot yet say that all of the move is EH-M3's. Of the walk-file
+commits between the run and HEAD, the only other one is 35f24e2010 (two-register 0 kWh bills),
+which should not move debt. 2023 and 2022 move most: 2022 goes from £43.56 to about £720 by
+exit year. That bears on the crisis step-up test this finding began with, so re-read its marker
+on that book.
+
+**The one-variable test, unchanged and now possible.** On the first book that carries
+`arrears_lines_by_customer`, set each customer's `write_off_at_close_gbp + write_off_statute_barred_gbp
+- dca_recovery_gbp` (less `unbooked_*`) against the ledger's per-customer net, and name the
+customers carrying the residue. The lines are each customer's lifetime fold, without the year (the
+19:20 section above), so they name WHO carries the residue, not which year. That is enough to tell
+the level-paid class from a placeholder that was not released.
+
+**Seen in passing.** On the local 856758c1e9 book, the strict xfail
+`test_the_real_book_carries_the_bills_that_made_the_two_disagree` XPASSes, because the book
+carries 2 held bills. The test's own reason says to take the mark off then. That book is refused
+and unpublished, so the mark stays until a published book carries a held bill. 01b2010a9b's
+message records the same thing.

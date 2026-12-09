@@ -52,6 +52,20 @@ GRADING_RECORDS = {
     "riding_leg_answers": [
         {"customer_id": "C1g", "riding_leg": "gas", "answer": "renewed", "basis": "household"},
     ],
+    # 9 Dec: each customer's arrears lines, which the run-vs-ledger bad-debt residue is split on.
+    "arrears_lines_by_customer": {
+        "C1": {"pre_4c_net_gbp": 120.5, "placeholder_bad_debt_released_gbp": 3.1,
+               "write_off_at_close_gbp": 83.36, "write_off_statute_barred_gbp": 0.0,
+               "stayer_provision_gbp": 0.0, "line_rounding_gbp": 0.0,
+               "unbooked_bad_debt_gbp": 0.0, "dca_recovery_gbp": 10.17,
+               "unbooked_recovery_gbp": 0.0},
+    },
+    # 22 Nov: the churn desk's belief per renewal with the term it ended, which the ending-term
+    # belief's grade on a standing book reads.
+    "desk_belief_log": [
+        {"account_id": "C1", "term_start": "2019-03-01", "fuel": "electricity",
+         "desk_churn_belief": 0.41, "desk_asked": True, "left": False, "ending_term_type": "fixed"},
+    ],
     # 21 Nov: the wins the world refused to supply, which grading the supplied wins reads beside.
     "won_switches_not_supplied": [
         {"customer_id": "SYN-2016-163_3", "won_on": "2017-03-31", "predecessor": "SYN-2016-163",

@@ -8,7 +8,7 @@ class: standard
 severity: LATENT
 source: finding
 evidence:
-- docs/staging/WORKER_FINDING_2022_IS_A_HOLLOW_YEAR_IN_THE_PUBLISHED_RUN_AND_IT_CARRIES_THE_CRISIS_XPASS_2026-10-10.md
+- docs/staging/done/WORKER_FINDING_2022_IS_A_HOLLOW_YEAR_IN_THE_PUBLISHED_RUN_AND_IT_CARRIES_THE_CRISIS_XPASS_2026-10-10.md
 knowledge_gap: null
 insight: 'corrected 2026-11-26: the exit-year booking is the s.7.4 expected-loss-at-close
   basis, not a defect (do not build the write-off-year row); both original reds cleared;
@@ -26,12 +26,9 @@ closed_at: null
 chosen_by: null
 done_evidence: null
 parked:
-  reason: title question answered (both reds cleared, 26 Nov re-read); the open GBP
-    326 one-signed 2018-2023 residue needs its per-customer split, and the run's per-customer
-    arrears lines (simulation/run_phase4c_on_phase2b.py:819 arrears_lines_by_customer)
-    are computed but absent from run_output_76f894811d_20261126T155009Z.json, so the
-    split waits on a run that publishes them or a re-run, not beside the in-flight
-    publish gate (PID 3663228)
-  revisit: '2026-12-03'
+  reason: 're-read 9 Dec on 856758c1e9: residue GBP 98.73 one-signed, statute-bar
+    leg empty (26 Nov prediction refuted); the per-customer split waits on the first
+    book carrying arrears_lines_by_customer, which the report writer now forwards'
+  revisit: '2026-12-23'
 obsolete: null
 finding_lane: H_harness
