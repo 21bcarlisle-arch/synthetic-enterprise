@@ -323,3 +323,23 @@ Rival explanations, ranked:
     ≤ 0.55 MB per customer-year. The spill-off slope from the 40→400 census is about
     (5,491 − 1,986) / (5,000 − 495) ≈ 0.78. The 3,200 point is not queued until 800 and 1,600 have
     given that slope, so its declared peak is a projection rather than a guess.
+
+## The 400 pair on one tree (director steer, 9 Dec 20:10): predictions before either arm finishes
+
+P18 grades the 400 spill-on point against the 30 Nov spill-off census, which ran on an older tree and
+recorded no key digests. The steer asks for a pair on one world and one seed, so a spill-off arm now
+runs in the same worktree (`/var/tmp/se-spill-curve`, base 62754ccb9 plus the spill as landed in
+e27846c1). The on arm is `longjob-spill-curve-f400` (started 19:59Z) and the off arm is
+`longjob-spill-pair-f400-off` (`SE_TRACE_SPILL=0`, started 20:18Z). Their artefacts are
+`/var/tmp/se-spill-curve-out/f400.json` and `f400_off.json`. The arms overlap only in part, so their
+wall clocks are not compared. Peak RSS and VmHWM are each arm's own.
+
+22. All top-level output keys have equal `output_sha256_by_key` off and on, as at 40 founders (141 of
+    141). If any key differs, `SPILL_BY_DEFAULT` goes back to `False` and the differing keys are
+    published as the finding. No off/off noise pair exists at 400, so a difference is not excused as
+    noise until one is run.
+23. Peak RssAnon on is below peak RssAnon off by at least 1.0 GB, the 400-founder traces measured at
+    1,430 MB less the census's allowance. That is the movement the 40-founder pair could not show,
+    because there the peak was set after phase 2b. If the gap is under 0.3 GB, the ceiling is not set
+    by the traces at 400 either, and the next census targets the post-phase-2b peak and the 1.9 GB
+    transient (the steer's step 3).
