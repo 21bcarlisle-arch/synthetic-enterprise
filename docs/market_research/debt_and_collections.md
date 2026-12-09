@@ -641,6 +641,45 @@ What it shows, and what it corrects in the 15 Oct finding:
 
 Next: one capture at HEAD to 2024-12-31, read through `shape`, before any change to cure or driver.
 
+**At HEAD (f9fd26c18, read 2026-12-09).** Two captures to 2024-12-31 (default dice and dice seed
+2, 361 electricity accounts), pooled, graded by the rule pre-registered on 30 Nov in
+`docs/staging/done/WORKER_FINDING_THE_WORLDS_2021_23_ARREARS_STEP_UP_IN_WINTER_POUNDS_NOT_IN_HEADS_AND_CLEAR_WITHIN_THREE_QUARTERS_2026-10-15.md`.
+The captures are in `/var/tmp/w238-head-f9fd26c18-out/`.
+
+| Q4 | Behind | GBP per behind | GBP index [95%] | Ofgem GBP index | Verdict | 20 Oct index |
+|---|---|---|---|---|---|---|
+| 2019 | 10.6% | 152 | 1.00 | 1.00 | base | 1.00 (GBP 81) |
+| 2020 | 9.5% | 93 | 0.61 [0.26-1.23] | 1.14 | MET | not read |
+| 2021 | 10.9% | 114 | 0.75 [0.32-1.51] | 1.15 | MET | 1.24 |
+| 2022 | 10.6% | 146 | 0.96 [0.48-2.21] | 1.38 | MET | 2.55 |
+| 2023 | 11.6% | 209 | **1.37 [0.69-3.17]** | 1.87 | **MET** | 4.54, NOT MET |
+| 2024 | 10.8% | 166 | 1.09 [0.52-2.49] | 2.21 | MET | 2.20 |
+
+The single captures read 2023 at x1.24 (default dice) and x1.49 (seed 2), against x4.00 for the
+20 Oct default-dice capture. These are points only.
+
+Graded against the rule:
+1. **Primary: the NOT MET is not shown at HEAD.** The pooled 2023 interval [0.69-3.17] contains
+   Ofgem's x1.87. By the rule, no cure or driver change is made on it.
+2. **The retreat holds.** The 2024 point (x1.09) is below 2023's (x1.37) and below Ofgem's x2.21.
+   The world still falls in 2024 while Ofgem's rises, so the path is still not matched. The
+   interval is too wide to call that a failure.
+3. **The level moved.** GBP 152 per behind account at 2019, against 81 on 20 Oct. It is now about
+   3.6x below GBP 553, not 7x. The behind share rose from 6.6% to 10.6%.
+4. The crisis step shrank in pounds as well as in the index. 2023 is GBP 209 per behind account,
+   against 366. The index falls from both ends: the base doubled, and the 2023 level fell.
+
+**The prediction was wrong on two of its three parts. Kept beside the result:** "the 2023 point
+stays above x3" (it is x1.37); "the lower bound stays above 1.87" (it is 0.69); "2024 retreats"
+(right). I cannot say which of the 36 `simulation/` commits between the pin and f9fd26c18 moved
+the level or the step. More than one changed, and nothing here separates them. One new feature
+is not explained: 2020 falls below 2019 (x0.61), both in pounds and in heads (x0.90). Ofgem's
+index rises to x1.14 that year. The interval [0.26-1.23] is too wide to grade that as a miss.
+
+What stands now: the world's level is low (about 3.6x). Its 2021-24 shape is inside Ofgem's on
+every year, on intervals that would also hold a flat line. A shape claim, either way, needs more
+debtors than 361 accounts give (about 38 behind per Q4).
+
 ### 7.2 The desk chases the bill the supplier issued, not true consumption (2026-10-28)
 
 **What the desk's figure is.** The collections desk's "overdue" is the sum of bills the account has

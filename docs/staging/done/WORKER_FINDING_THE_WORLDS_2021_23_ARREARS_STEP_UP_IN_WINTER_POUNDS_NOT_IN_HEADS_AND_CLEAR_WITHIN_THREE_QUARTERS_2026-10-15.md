@@ -73,3 +73,11 @@ dice seed 2, then the shape grade. Outputs go to `/var/tmp/w238-head-f9fd26c18-o
 `shape_seed2.txt`, `shape_pooled.txt`). The grading rule and the prediction above stand unchanged.
 "HEAD" now means f9fd26c18, not 84d1ffc73. On 8 Dec it is queued behind two 12.5 GB books
 (50.8 GB resident against a 23 GB guest).
+
+**Result (2026-12-09), beside the prediction.** Pooled at f9fd26c18, Q4 2023 reads x1.37
+[0.69-3.17] against Ofgem's x1.87. The interval holds 1.87, so **the NOT MET is not shown at HEAD
+and no cure or driver change is made on it.** 2024 retreats to x1.09, which is below both 2023
+and Ofgem's x2.21. The 2019 level is GBP 152 per behind account, against 81. The prediction was
+wrong on the 2023 point (above x3) and on the lower bound (above 1.87), and right on the retreat.
+The cause cannot be attributed across the 36 commits. Table:
+`docs/market_research/debt_and_collections.md` "At HEAD (f9fd26c18...)".
