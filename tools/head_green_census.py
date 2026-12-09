@@ -282,7 +282,7 @@ def memory_by_directory(text: str) -> dict:
     previous = 0
     for line in text.splitlines():
         parts = line.split("\t")
-        if len(parts) != 4:
+        if len(parts) not in (4, 5):
             continue
         try:
             current = int(parts[3])
@@ -297,10 +297,35 @@ def memory_by_directory(text: str) -> dict:
     return out
 
 
+def high_water_steps(text: str, shown: int = 3) -> list:
+    """[(module, MB)] where the cgroup's memory.peak rose most during that module, largest first.
+
+    The step is credited to the module whose reading first shows it, which is the module that ran
+    while it happened. Rows without the fifth column (streams before 2026-12-09) contribute none.
+    """
+    steps, previous = [], None
+    for line in text.splitlines():
+        parts = line.split("\t")
+        if len(parts) != 5 or not parts[4].strip().isdigit():
+            continue
+        peak = int(parts[4])
+        if previous is not None and peak > previous:
+            steps.append((parts[0], peak - previous))
+        previous = peak
+    return sorted(steps, key=lambda s: -s[1])[:shown]
+
+
 def memory_stream_path(root: Path) -> Path:
-    """Outside the throwaway checkout, so it outlives the run; one per UTC day."""
-    return root / "head_census_memory_{}.tsv".format(
-        datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d"))
+    """Outside the throwaway checkout, so it outlives the run; one per UTC day AND runner pid.
+
+    The pid is load-bearing. This module's own tests call `run_suite` from inside the census, with
+    the census's TMPDIR, and `_run_admitted_suite` unlinks its stream before starting. Keyed by
+    day alone, that unlink deleted the live census's stream at `tests/tools/test_head_green_
+    census.py`: the 4-6 Dec streams hold tests/tools rows only, on exactly the nights whose
+    15-20 GB peaks the stream existed to attribute.
+    """
+    return root / "head_census_memory_{}_{}.tsv".format(
+        datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d"), os.getpid())
 
 
 def first_modules() -> list[str]:
@@ -711,12 +736,17 @@ def _run_admitted_suite(subject, env, timeout, observed: dict | None = None) -> 
 
 
 def _report_memory(memory: Path) -> None:
-    by_dir = memory_by_directory(_read(memory))
+    text = _read(memory)
+    by_dir = memory_by_directory(text)
     if by_dir:
         sys.stderr.write("[head-green-census] cgroup MB by directory (entry/peak/rise), stream {}: "
                          "{}\n".format(memory, "; ".join(
                              "{} {}/{}/{}".format(d, r["entry"], r["peak"], r["rise"])
                              for d, r in by_dir.items())))
+        steps = high_water_steps(text)
+        if steps:
+            sys.stderr.write("[head-green-census] cgroup high-water steps (MB): {}\n".format(
+                "; ".join("{} +{}".format(m, mb) for m, mb in steps)))
         sys.stderr.flush()
 
 

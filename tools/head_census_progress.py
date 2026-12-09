@@ -100,6 +100,14 @@ def cgroup_memory_mb(root: str = "/sys/fs/cgroup") -> dict | None:
             stat["current"] = int(fh.read().strip()) // (1024 * 1024)
     except (OSError, StopIteration, ValueError, IndexError):
         return None
+    # THE CGROUP'S HIGH-WATER MARK (2026-12-09). Read after a module, `current` misses a spike
+    # inside it: 1-5 Dec peaked at 15-20 GB while no module's reading passed 10.6 GB. The module
+    # where `peak` steps is the one that made it. Optional: an older kernel has no memory.peak.
+    try:
+        with _OPEN(base + "/memory.peak") as fh:
+            stat["peak"] = int(fh.read().strip()) // (1024 * 1024)
+    except (OSError, ValueError):
+        pass
     return stat if {"anon", "file"} <= set(stat) else None
 
 
@@ -108,8 +116,8 @@ def _flush_module(path: str) -> None:
     if module is None or reading is None:
         return
     with _OPEN(path, "a") as fh:
-        fh.write("{}\t{}\t{}\t{}\n".format(module, reading["anon"], reading["file"],
-                                           reading["current"]))
+        fh.write("{}\t{}\t{}\t{}\t{}\n".format(module, reading["anon"], reading["file"],
+                                               reading["current"], reading.get("peak", "")))
 
 
 def pytest_runtest_logfinish(nodeid, location):
