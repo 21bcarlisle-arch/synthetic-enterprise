@@ -245,3 +245,12 @@ Do not build B4 first purely to satisfy the map's `depends_on` — that would
 delay a real, honest first cut of the benchmark that is buildable today, for a
 dependency that only affects the *quality* of the price source, not whether
 the benchmark exists at all.
+
+## Addendum, 2026-12-09: finding 4's shaping premium is now sourced
+
+The "MISSING: a distinct shaping premium ... must be added, sourced externally" in finding 4 is answered by
+`docs/market_research/what_the_cap_assumes_an_efficient_supplier_pays_to_buy_its_shape_2026-12-09.md`. Ofgem's cap
+wholesale allowance is a published benchmark of exactly this shape: a 70/30 baseload/peak quarterly strategy plus fixed
+uplifts (electricity shaping 0.23% + 4.16%, re-hedge 0.29%, imbalance 1.31%, transactions 0.39%), unchanged from 2019
+to 2027. The same note finds that the friction this frame proposed to reuse (`hedge_decision.py`'s bid-ask) is about
+twice what its anchor supports, so it is fixed before B5 nets it. See the staged finding on the full spread.
