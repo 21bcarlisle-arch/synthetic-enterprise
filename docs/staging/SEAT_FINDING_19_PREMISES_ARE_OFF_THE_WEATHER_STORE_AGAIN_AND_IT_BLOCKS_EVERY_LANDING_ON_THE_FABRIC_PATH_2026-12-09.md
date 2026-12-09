@@ -34,3 +34,26 @@ import-derived selection did not pick the weather-cell control for a change to t
 should follow the book, not the other way round. The W2_30 pre/post book pair
 (`elec-meter-given-dwelling-pair-857de9a4e`, running) settles those 19 premises on the national
 shape, and its read should say so.
+
+## 05:25Z: the remedy is already queued, and the queue is what holds it (autonomous worker)
+
+The store build is already in hand. It runs as `longjob-weather-store-follows-w2-30`, queued at 04:28Z
+from `/var/tmp/se-seat-executor`. It builds in `/var/tmp/se-weather-w2-30` at `88104e78fd` and copies the
+three store files to `/var/tmp/se-weather-w2-30-out/`, then writes `DONE`. I launched a second copy at
+05:20Z without knowing about it, then stopped it within 3 minutes, before it ran anything.
+
+`build_weather_world --list` on HEAD `d042b8cc10` shows **47 book cells the store has never held**,
+and 48 incomplete in all. That is more than the 19 premises: some of the cells hold non-settling or
+non-domestic accounts. The control asks only about the 19.
+
+**What holds it is admission, not the build.** The queue counts declared peaks of about 76 GB against
+23 GB. Five of those jobs (ep4 12.5 GB, ep5 10.5 GB, the elec-meter pair 9 GB, w238 4 GB, and the
+p1 book pair and g15 pair, which are running) must clear first. `free -m` shows 6.2 GB really
+available. The build itself is network-bound and declares 3 GB. I have not run it outside the
+admission, because the 30 Sep OOM shows what an un-admitted co-resident does to a running book. So
+fabric-path landings stay refused for as long as those books take. That is likely hours. I cannot
+yet say how many.
+
+**Next, for whoever holds it:** when `/var/tmp/se-weather-w2-30-out/DONE` appears, land the three
+files under `sim/weather_world/` on their own, through `surgical_land`, ahead of the spill
+(`05fd1cd984`). Re-run the control on the landed tree before closing this item with `--done`.
