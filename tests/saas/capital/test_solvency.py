@@ -90,5 +90,9 @@ class TestSolvencyConstants:
         assert isinstance(result, dict)
 
     def test_compute_solvency_by_year_returns_dict(self):
-        result = compute_solvency_by_year({})
+        assert compute_solvency_by_year({}) == {}
+        # Audit b1 (2026-12-09): an empty input could not tell a real per-year signal from None.
+        result = compute_solvency_by_year({2020: {"treasury_gbp": 1150.0, "active_customer_count": 5}})
         assert isinstance(result, dict)
+        assert result[2020] == compute_solvency_signal(1150.0, 5)
+        assert result[2020]["solvency_ratio"] == pytest.approx(2.0)

@@ -348,6 +348,13 @@ def test_turns_in_last_hour_returns_int():
     autonomous_runner._turn_times.clear()
     result = autonomous_runner.turns_in_last_hour()
     assert isinstance(result, int)
+    # Audit b1 (2026-12-09): the type alone could not see the one-hour window move.
+    now = autonomous_runner.time.time()
+    autonomous_runner._turn_times.extend([now - 3700, now - 60])
+    try:
+        assert autonomous_runner.turns_in_last_hour() == 1
+    finally:
+        autonomous_runner._turn_times.clear()
 
 # ── Publish-gate scope (R10, 2026-07-18): DAEMON-LIFECYCLE test module ──────────
 # Validates pipeline MACHINERY (process/session lifecycle, scheduling, notify transport,

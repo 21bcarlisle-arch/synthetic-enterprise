@@ -357,6 +357,10 @@ def test_uk_corporation_tax_marginal_relief_is_continuous_at_both_thresholds():
     tax_at_250k = uk_corporation_tax_gbp(250_000.0, 2024)
     assert tax_at_50k / 50_000.0 == pytest.approx(0.19)
     assert tax_at_250k / 250_000.0 == pytest.approx(0.25)
+    # Audit b1 (2026-12-09): the two thresholds are taken by their own branches, so continuity
+    # is only tested by stepping just inside the marginal-relief band from each side.
+    assert uk_corporation_tax_gbp(50_001.0, 2024) == pytest.approx(tax_at_50k, abs=1.0)
+    assert uk_corporation_tax_gbp(249_999.0, 2024) == pytest.approx(tax_at_250k, abs=1.0)
 
 
 def test_uk_corporation_tax_marginal_relief_midpoint():
