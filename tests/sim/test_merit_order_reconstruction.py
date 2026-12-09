@@ -65,6 +65,9 @@ def test_grounded_ets_series_matches_its_cited_provenance():
     reference rate, 2016-2020; the DESNZ statutory same-year UK figure for 2021.
     Provenance: docs/market_research/eu_uk_ets_carbon_price_series_2026-08-03.md.
     This pins the DERIVATION (EUR x FX), so a silent edit to either input is caught."""
+    import re
+    from pathlib import Path
+
     from sim.merit_order_reconstruction import (
         ECB_GBP_PER_EUR_ANNUAL_AVERAGE_BY_YEAR,
         ETS_SERIES_NAMED_GAP_YEARS,
@@ -72,10 +75,18 @@ def test_grounded_ets_series_matches_its_cited_provenance():
         ets_carbon_price_gbp_per_tonne,
     )
 
+    # Both inputs are read back against the tables of the cited document. Derived from the
+    # module's own tables alone, an edited input moves both sides and the check stays green.
+    doc = Path("docs/market_research/eu_uk_ets_carbon_price_series_2026-08-03.md").read_text()
+    vwap_table = doc.split("## 1. EU ETS")[1].split("\n## ")[0]
+    fx_table = doc.split("## 3. EUR")[1].split("\n## ")[0]
+    cited_vwap = {int(y): float(v) for y, v in re.findall(r"^\| (20\d\d) \| ([\d.]+) \|", vwap_table, re.M)}
+    cited_fx = {int(y): float(v) for y, v in re.findall(r"^\| (20\d\d) \| ([\d.]+) \|", fx_table, re.M)}
     for year in (2016, 2017, 2018, 2019, 2020):
+        assert EUA_AUCTION_VWAP_EUR_PER_TONNE_BY_YEAR[year] == cited_vwap[year], year
+        assert ECB_GBP_PER_EUR_ANNUAL_AVERAGE_BY_YEAR[year] == cited_fx[year], year
         assert ets_carbon_price_gbp_per_tonne(year) == pytest.approx(
-            EUA_AUCTION_VWAP_EUR_PER_TONNE_BY_YEAR[year]
-            * ECB_GBP_PER_EUR_ANNUAL_AVERAGE_BY_YEAR[year]
+            cited_vwap[year] * cited_fx[year]
         )
     # The real EU-ETS carbon price ROSE sharply over the calm window (~EUR 5 -> ~EUR 25).
     # That is a fact about the world and the reason a FLAT carbon term mis-tracked it.

@@ -80,6 +80,13 @@ def test_the_agency_lag_is_learned_and_its_remittance_reached():
     rates = _rates(_book(0.063, 0.122))
     assert rates.remittance_lag_days == (REMIT - WRITE_OFF).days
     assert rates.written_off_debts == 16 and rates.written_off_recovered_gbp > 0
+    # Every agency above pays after the same gap, so the longest gap and the shortest coincide.
+    # One that pays 60 days sooner must not shorten the lag: the window is the longest gap seen.
+    book = _book(0.063, 0.122)
+    _account(book, "EARLY", YOUNG_BILL, 0.0)
+    book.post(LedgerEvent("EARLY-r", "EARLY", T.PAYMENT_CREDIT, 6.0, REMIT - dt.timedelta(days=60),
+                          TT, remittance=(f"EARLY-{YOUNG_BILL}",)))
+    assert _rates(book).remittance_lag_days == (REMIT - WRITE_OFF).days
     # Before the agency has paid, no debt is resolved: a write-off is not read as a zero recovery.
     assert _rates(_book(0.063, 0.122), as_of=REMIT - dt.timedelta(days=1)).written_off_debts == 0
 

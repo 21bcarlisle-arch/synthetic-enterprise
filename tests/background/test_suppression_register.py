@@ -78,7 +78,10 @@ def test_silent_unremediated_reds():
         "what_still_pages": "nothing, honestly",
     })
     violations = sr.validate_suppression_register(reg)
-    assert any("mutant_silent_unremediated" in v for v in violations), (
+    # The entry also lacks a re-arm, which LAW A flags under its id too, so the id alone would pass
+    # with this check deleted. The violation read is the remediation one.
+    assert any("mutant_silent_unremediated" in v and "remediation 'none'" in v
+               for v in violations), (
         "a silence-failing suppression with no remediation must be flagged"
     )
 

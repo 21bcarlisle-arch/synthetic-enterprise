@@ -235,7 +235,7 @@ def test_an_unrecognised_push_failure_fails_toward_ERROR(spy):
         "an empty push failure — the shape a truncated or unreadable stderr takes — fell open"
 
 
-def test_the_race_status_does_not_report_the_run_as_a_success(spy):
+def test_the_race_status_does_not_report_the_run_as_a_success(spy, monkeypatch, tmp_path):
     """A NAMED RACE IS STILL NOT A CLOSED FORK.
 
     The rename must not smuggle the outcome into the success set: `main()` exits 0 only for
@@ -248,3 +248,8 @@ def test_the_race_status_does_not_report_the_run_as_a_success(spy):
     assert orc.REFUSED_RACE not in (orc.LEVEL, orc.RECONCILED, orc.PUSHED)
     r = _run(spy, push_rc=1, push_err=RACE_STDERR)
     assert r["behind"] == 6, "the fork was reported closed by a run that pushed nothing"
+    # And `main()` itself: the constants differing says nothing about its success tuple.
+    monkeypatch.setattr(orc, "shared_tree", lambda: tmp_path)
+    monkeypatch.setattr(orc, "reconcile", lambda _subject: {"status": orc.REFUSED_RACE,
+                                                            "detail": "lost the push race"})
+    assert orc.main([]) == 1

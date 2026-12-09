@@ -1079,6 +1079,8 @@ def test_a_decision_with_no_net_margin_is_excluded_and_counted_never_valued_at_z
     result = method_skill(_a48_run(log, records))
     assert result["decisions_scored"] == 3
     assert result["decisions_the_outcome_could_not_reach"] == 1
+    # The counts hold if the decision is dropped under another reason; the reason is the claim.
+    assert result["drop_out"]["dropped_by_reason"]["a_settled_row_carried_no_net_margin"] == 1
 
 
 def test_settled_pounds_outside_the_priced_term_never_reach_the_decision():

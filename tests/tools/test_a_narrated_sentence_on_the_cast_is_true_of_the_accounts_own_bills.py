@@ -67,6 +67,13 @@ def test_each_verdict_of_the_use_claim_can_be_reached():
     estimated = {**price_only, "read_type": "E"}
     assert [use_did_not_explain_is_true(bill_change_split(before, b)) for b in (price_only, use_led, estimated)] \
         == [True, False, None]
+    # use_led also fails the share ceiling, so it never shows the use-change rule deciding. Here
+    # use rose 30% the same way as the bill while price carried 86% of the change: still a breach.
+    use_rose_price_dominant = {**before, "consumption_kwh": 1300, "commodity_amount_gbp": 1300,
+                               "non_commodity_amount_gbp": 650}
+    split = bill_change_split(before, use_rose_price_dominant)
+    assert split["use_share"] < 0.25 and split["use_change"] >= 0.25
+    assert use_did_not_explain_is_true(split) is False
     assert g._shock_cause({"before_bill": before, "now_bill": estimated})[1].startswith("One of the two bills is estimated")
 
 

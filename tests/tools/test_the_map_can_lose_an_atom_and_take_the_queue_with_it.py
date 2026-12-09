@@ -179,6 +179,10 @@ def test_an_unreadable_retirement_register_grants_no_reasons():
     out = _run(new_map_text=MAP_MINUS_B, new_retired_text="- a\n- list\n",
                staged_tracks_retired=True)
     assert any("unparseable" in f for f in out)
+    # `dict()` happens to raise on that list by itself, so the shape guard was never what refused
+    # it. An empty list is no mapping either, and `dict([])` would read it as an empty register.
+    out = _run(new_map_text=MAP_MINUS_B, new_retired_text="[]\n", staged_tracks_retired=True)
+    assert any("unparseable" in f for f in out)
 
 
 @pytest.mark.parametrize("text", ["- not\n- a mapping\n", "just a string\n", "3\n"])

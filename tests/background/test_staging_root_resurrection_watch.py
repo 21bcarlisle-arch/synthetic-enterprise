@@ -191,6 +191,9 @@ def test_silent_when_nothing_reappeared(repo, tmp_path):
     log = tmp_path / "out.jsonl"
     sdir = _staging(repo)
     (sdir / MARKER).write_text("body\n")     # present BEFORE and untouched throughout
+    # Already in both rooms before the landing: only what the landing BROUGHT BACK is a return.
+    # Without this the marker has no twin, and the before/after diff is never what keeps it quiet.
+    _twin(sdir, MARKER)
     with watch.bracket(repo, "quiet landing", staging_dir=sdir, out=log):
         pass
     assert _events(log) == [], "an instrument that fires on a quiet landing is noise"

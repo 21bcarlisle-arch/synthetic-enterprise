@@ -145,6 +145,9 @@ def test_a_year_billed_EXACTLY_as_quoted_reads_NO_rise():
     assert shock["reference"] == "quote" and shock["population"] == POPULATION_LEVEL_PAYMENT, shock
     # The round-up to the pound is at most £1 on a ~£50 payment.
     assert 0.0 <= shock["rise_fraction"] < 0.025, shock
+    # The payment met is the review letter's, rounded up to the pound; this quote is not a whole
+    # pound, so the rise is the round-up and not zero. Zero means the year was read without review.
+    assert shock["rise_fraction"] > 0.0, shock
     assert shock["shocked"] is False
 
 

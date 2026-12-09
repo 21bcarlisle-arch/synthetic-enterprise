@@ -358,6 +358,11 @@ def test_events_arrive_in_date_order():
     events = pd.draw_population(base_seed=2024)
     dates = [e.acquisition_date for e in events]
     assert dates == sorted(dates)
+    # The default rate draws about one event a year, so the order WITHIN a year never arises.
+    events = pd.draw_population(base_seed=2024, acquisitions_per_year_lambda=20.0)
+    dates = [e.acquisition_date for e in events]
+    assert len(dates) > len({d[:4] if isinstance(d, str) else d.year for d in dates})
+    assert dates == sorted(dates)
 
 
 def test_iter_is_lazy_stream_not_prebuilt_list():

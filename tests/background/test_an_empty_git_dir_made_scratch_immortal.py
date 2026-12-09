@@ -174,7 +174,12 @@ def test_a_git_dir_git_cannot_READ_is_still_spared_and_that_boundary_is_delibera
 def test_a_young_copy_is_still_spared_however_empty_its_git(scratch):
     """TTL is untouched: a probe that is still running is not abandoned."""
     p = _repo_copy(scratch, "young", age_s=60)
-    (p / ".git").mkdir()
+    # A readable empty repository, as the live victims were: a bare `mkdir .git` is unreadable and
+    # spared by the git-dir guard first, so the TTL would never be what spared it.
+    subprocess.run(["git", "init", "-q", str(p)], check=True, capture_output=True)
+    stamp = time.time() - 60
+    os.utime(p, (stamp, stamp))
+    assert dh._git_dir_may_hold_work(p / ".git") is False
     assert p.name not in _reapable_names(scratch)
 
 

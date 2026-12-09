@@ -36,7 +36,9 @@ def test_customer_id():
 def test_roi_computed():
     d = {"retention_log": [_entry("C_IC1", "2018-01-31", 24333, 164194)]}
     result = _section_retention_decision_economics(d)
-    assert "6.7×" in result
+    # For one row the portfolio and best-ROI lines print 6.7x too, so the table row is read itself.
+    (row,) = [line for line in result.splitlines() if line.startswith("| C_IC1 |")]
+    assert "| 6.7× |" in row
 
 
 # 5. Total spend correct

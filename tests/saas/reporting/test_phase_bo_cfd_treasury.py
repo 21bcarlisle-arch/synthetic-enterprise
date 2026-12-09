@@ -123,7 +123,8 @@ def test_cfd_credit_label():
                              "bad_debt_gbp": 200.0, "treasury_drawdown_events": [],
                              "bills_count": 50}}}
     result = _section_cfd_and_treasury(d)
-    assert "CREDIT" in result
+    # The summary line also says "CfD turned CREDIT", so the table cell is read itself.
+    assert "| 2022 | -£12,000 CREDIT |" in result
 
 
 # 14. Peak bad debt year shown

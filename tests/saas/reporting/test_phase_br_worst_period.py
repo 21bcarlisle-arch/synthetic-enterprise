@@ -28,7 +28,8 @@ def test_header_present():
 def test_year_row():
     d = _data(("2022-12-31", 1, "C_IC3g", -2969.97))
     result = _section_worst_settlement_periods(d)
-    assert "| 2016 |" in result
+    # The year leads the row and the date follows it: "| 2016 |" alone passes with them swapped.
+    assert "| 2016 | 2022-12-31 |" in result
 
 
 # 4. Customer ID in row

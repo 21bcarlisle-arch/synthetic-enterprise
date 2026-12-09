@@ -39,7 +39,8 @@ def test_header_present():
 def test_total_sessions_shown():
     d = _data({2022: [_wk(), _wk()], 2023: [_wk()]})
     result = _section_risk_committee_activity(d)
-    assert "3" in result and "Total sessions" in result
+    # A bare "3" is met by "2023"; the total is read where it is printed.
+    assert "**Total sessions 2016-2025: 3**" in result
 
 
 # 5. Busiest year identified

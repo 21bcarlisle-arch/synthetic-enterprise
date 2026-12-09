@@ -220,4 +220,5 @@ class TestCCLBoardSection:
         assert _section_ccl_levy({}) == ""
 
     def test_section_shows_rate_spike_explanation(self):
-        assert "0.583" in self._render() or "0.847" in self._render()
+        # Both rates also print in the CCL rate table, so the footnote itself is read.
+        assert "electricity CCL +45% (0.583->0.847p/kWh)" in self._render()

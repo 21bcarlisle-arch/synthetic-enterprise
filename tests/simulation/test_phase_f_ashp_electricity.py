@@ -201,15 +201,15 @@ class TestHouseholdDemandRegisterASHP:
     """Register correctly models ASHP electricity uplift over simulation period."""
 
     def test_register_ashp_customer_eac_higher_than_baseline(self):
-        """C3 (suburban semi) may get ASHP; seed=99 maximises chance."""
+        """C3 (suburban semi) gets an ASHP in June 2022 at seed 83. Seed 99 drew none, so the uplift
+        branch below never ran and only positivity was checked."""
         customers = [
             {"customer_id": "C3", "segment": "resi", "commodity": "electricity", "eac_kwh": 4_200}
         ]
-        register = HouseholdDemandRegister(customers, seed=99)
-        # Find whether C3 ever gets heat pump
+        register = HouseholdDemandRegister(customers, seed=83)
         events = register._events.get("C3", [])
         hp_events = [e for e in events if e.event_type == "heat_pump_installed"]
-        # If HP event exists, multiplier in that year should exceed pre-HP
+        assert hp_events, "the fixture must draw a heat pump, or the uplift below is never tested"
         if hp_events:
             install_date = hp_events[0].event_date
             year_before = str(int(install_date[:4]) - 1) + "-06-01"
