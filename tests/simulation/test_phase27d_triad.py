@@ -118,12 +118,12 @@ def test_compute_triad_exposure_calculates_tnuos():
 
 
 # 13. _triad_year returns correct triad year for Nov (same year)
-def test_triad_year_november():
+def test_triad_year_november_2022():
     assert _triad_year("2022-11-15") == 2022
 
 
 # 14. _triad_year returns previous year for Jan/Feb
-def test_triad_year_january():
+def test_triad_year_january_2023():
     assert _triad_year("2023-01-15") == 2022
 
 

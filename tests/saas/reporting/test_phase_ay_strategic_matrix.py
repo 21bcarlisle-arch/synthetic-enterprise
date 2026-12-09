@@ -137,7 +137,7 @@ def test_header_contains_strategic_value():
     assert "Strategic Value Matrix" in result
 
 
-def test_gas_accounts_excluded():
+def test_a_gas_only_book_returns_empty():
     d = {"by_billing_account": {"C_IC3g": _bba(1000000, 0.08)}}
     result = _section_customer_strategic_value(d)
     assert result == ""

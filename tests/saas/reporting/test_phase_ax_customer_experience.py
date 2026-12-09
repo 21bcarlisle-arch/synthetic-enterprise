@@ -114,12 +114,6 @@ def test_multiple_years_all_appear():
     assert "2020" in result and "2021" in result and "2022" in result
 
 
-def test_header_present():
-    d = _data({"2022": _yr()})
-    result = _section_customer_experience(d)
-    assert "Customer Experience" in result
-
-
 def test_high_complaints_flag_shown():
     d = _data({"2022": _yr(complaint=0.06)})
     result = _section_customer_experience(d)

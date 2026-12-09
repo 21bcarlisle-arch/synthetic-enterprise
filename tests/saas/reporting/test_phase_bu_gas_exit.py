@@ -149,6 +149,6 @@ def test_three_scenarios_in_table():
 
 
 # 15. Returns empty when no data
-def test_empty_returns_empty():
+def test_empty_comm_pnl_without_lifetime_returns_empty():
     assert _section_gas_exit_decision({}) == ""
     assert _section_gas_exit_decision({"per_cid_comm_pnl": {}}) == ""

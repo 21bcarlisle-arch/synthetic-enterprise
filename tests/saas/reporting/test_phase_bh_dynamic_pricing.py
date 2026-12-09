@@ -151,7 +151,7 @@ def test_year_in_rows():
     assert "| 2019 |" in result
 
 
-def test_header_present():
+def test_header_present_for_a_2019_entry():
     d = {"dynamic_pricing_log": [_entry("2019-03-01", 100.0, 110.0)], "margin_feedback_log": []}
     result = _section_dynamic_pricing_activity(d)
     assert "Dynamic Pricing Activity" in result

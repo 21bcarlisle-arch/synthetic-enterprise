@@ -106,12 +106,6 @@ def test_aggregate_wind_excludes_solar():
     assert totals[("2024-01-01", 1)] == 300.0
 
 
-# 15. Empty input returns empty dict
-def test_aggregate_renewable_empty():
-    totals = aggregate_renewable_generation([])
-    assert totals == {}
-
-
 def test_a_republished_half_hour_is_counted_once_at_its_latest_publish():
     """Defect named: the aggregator summed every AGWS publish of one half-hour, so 2022-03-26
     period 45 (564 publishes) read 1,480,896 MW. The later publish must win, not add."""

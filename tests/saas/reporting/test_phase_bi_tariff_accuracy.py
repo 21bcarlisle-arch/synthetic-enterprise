@@ -111,7 +111,7 @@ def test_sorted_years():
 
 
 # 13. POOR flag when mean >= 15%
-def test_poor_accuracy_flag():
+def test_poor_accuracy_flag_just_above_the_threshold():
     d = _data({"2022": {"n": 10, "mean_abs_error_pct": 0.16, "max_abs_error_pct": 0.40}})
     assert "POOR" in _section_tariff_estimation_accuracy(d)
 

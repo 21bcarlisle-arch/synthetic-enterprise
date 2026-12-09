@@ -126,7 +126,7 @@ def test_total_events_shown():
 
 
 # 14. Peak intervention year noted
-def test_peak_intervention_year():
+def test_peak_intervention_year_with_no_adjustments():
     d = {"years": {
         "2022": {"committee_wake_ups": [{"adjustments": {}, "portfolio_var_stressed_gbp": 1000}]},
         "2023": {"committee_wake_ups": [

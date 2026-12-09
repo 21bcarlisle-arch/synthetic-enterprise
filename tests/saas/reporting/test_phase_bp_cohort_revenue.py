@@ -170,7 +170,7 @@ def test_best_rpc_cohort_shown():
 
 
 # 15. Header present
-def test_header_present():
+def test_header_present_from_raw_dicts():
     pcl = {"C1": {"acquisition_date": "2020-01-01", "segment": "resi"}}
     pcp = {"C1": {"revenue": 1000.0, "gross": 200.0, "net": 100.0}}
     d = {"per_customer_lifetime": pcl, "per_cid_pnl": pcp}
