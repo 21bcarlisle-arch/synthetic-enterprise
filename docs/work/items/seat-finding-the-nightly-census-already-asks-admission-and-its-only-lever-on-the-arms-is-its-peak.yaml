@@ -16,12 +16,12 @@ director_rank: null
 atom: null
 blocked_by: []
 occurrences: 1
-state: parked
+state: done
 opened_at: '2026-10-21T00:00:00+00:00'
 chosen_at: null
-closed_at: null
+closed_at: '2026-12-09T13:14:59+00:00'
 chosen_by: null
-done_evidence: null
+done_evidence: d5960c9a7
 parked:
   reason: Memory stream landed at 7584c9ad3; the next completed census prints per-directory
     cgroup entry/peak/rise to the journal and /var/tmp/head_census_memory_<date>.tsv.
