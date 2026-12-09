@@ -64,10 +64,10 @@ THE RUN (slice 2)
 household's own supply window, and `term_window_under_move` then cuts the term the move falls in at
 the move date and drops every later term. The move goes on the churn journey as
 `HOME_MOVE_CHURNED`, which is the only state `is_catchable()` excludes and which nothing set until
-now. It is NOT a registration loss: the supplier keeps the premise on deemed terms. That incoming
-leg is not yet supplied in the run, so with the layer on the premise simply stops — which is why
-`moves_active()` reads a curriculum file that defaults OFF (whether this world has moves is the
-director's), and why it should stay off until the incoming deemed leg exists.
+now. It is NOT a registration loss: the supplier keeps the premise on deemed terms, and the run
+supplies it to the incoming occupant from the move date (slice 3, 8359d5acd), after a void of the
+vacated tenure's length (5531ef8a6). `moves_active()` reads a curriculum file because whether this
+world has moves is the director's; he switched it ON on 2026-10-08.
 
 THE CHANGE-OF-TENANCY GAP (W2_36 slice 3)
 -----------------------------------------
