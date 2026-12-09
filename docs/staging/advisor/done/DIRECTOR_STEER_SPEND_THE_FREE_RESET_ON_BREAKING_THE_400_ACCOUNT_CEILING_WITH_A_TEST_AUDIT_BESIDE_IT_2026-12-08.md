@@ -64,3 +64,25 @@ This file was pushed to `advisor/inbox` at 13:09 GMT (`27b14ae373`) and again, r
 - **The inbox fix in the delivery note is downgraded to LATENT.** The director has restored the advisor's direct route (ruling file of the same date). Fix the two inbox bugs when there is room, not first:
   - `_launch` gives no `--expect-minutes`;
   - `promote_worktree_landing` refuses an advisor-signed commit without a receipt.
+
+## Done
+
+Delivery seat, Wed 9 Dec. Every part of this steer has either landed on origin or is carried by a live
+item. Nothing is left that only this file asks for.
+
+- **Weekly balance review**, with this steer as its spending plan: `docs/operations/WEEKLY_BALANCE_REVIEW_2026-12-07.md`
+  (1e2985c648). It also adopts the 10%-sample-first rule for long book runs as a standing rule.
+- **The 400-account ceiling**: Lane 0 focus item 1, carried by the live continuation
+  `steer-break-the-400-account-ceiling`. Its premise was corrected beside it: the settled book has been columnar
+  since 6450bfcbb2, so the first step is a holder census. The census tooling landed in 454c6543cb and
+  895473f0a2. The bit-identical test and the 800-3,200 scaling curve are still owed under that id.
+- **Test audit**: 895473f0a2. 619 functions sampled. About 15.1% ± 2.8% survive one mutation or guard
+  nothing. Ranked finding and per-test evidence published. No deletions.
+- **The K8 willingness-to-pay page**, run as the parallel fork: 8771b6bf6a.
+- **Inbox bugs**: LATENT, as re-staged. They are not built here.
+- **Not now**: forward years with invented weather. Unchanged.
+
+The 10% rule is prose in the weekly review. `launch_long_job` does not enforce it. A run launched
+without its sample leg should say why, in its own record.
+
+Decision: harness yes

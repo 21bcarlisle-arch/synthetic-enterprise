@@ -842,3 +842,36 @@ def test_both_holdings_are_reachable_and_the_record_refuses_a_reasonless_wait(re
     wid, pid = (f"**{rows[1]['id']}**", f"**{rows[0]['id']}**")
     assert wid in waiting and pid not in waiting
     assert pid in proceeding and wid not in proceeding
+
+
+def test_the_advisor_answers_a_delegated_row_but_not_a_one_way_door_nor_as_his_acceptance(
+        record_file):
+    """Director, 9 Dec 00:30 GMT: the advisor may answer his rows on its recommendation, except G5,
+    the mission and director-document intent. Defects: a delegated answer accepted on a reserved or
+    canon-intent row; or counted as HIS acceptance, which would let the advisor agreeing with the
+    machine argue that a kind may move to the machine.
+
+    MUTATION (must fire): make `delegation_refusal` return None; or drop the `answered_by` skip in
+    `acceptance_by_kind`; or drop `closing["answered_by"] = "advisor"`."""
+    ok = _raise("strategy", GOOD_WHAT, GOOD_PROPOSAL, recommendation=GOOD_RECOMMENDATION)
+    door = _raise("reserved", f"{GOOD_WHAT} (door)", GOOD_PROPOSAL,
+                  recommendation=GOOD_RECOMMENDATION, g5_class="real_money")
+    canon = _raise("canon_intent", f"{GOOD_WHAT} (canon)", GOOD_PROPOSAL,
+                   recommendation=GOOD_RECOMMENDATION)
+    for row in (door, canon):
+        assert dc.main(["--answer", row["id"], "--resolution", "advisor: yes",
+                        "--no-action", "none owed", "--answer-code", "yes",
+                        "--answered-by", "advisor"]) == 2
+    assert len(dc.open_rows(dc.read_raw())) == 3, "a refused delegated answer still closed a row"
+    # The passing branch, through the CLI, so the refusal is not a refusal of everything.
+    assert dc.main(["--answer", ok["id"], "--resolution", "advisor on the 9 Dec ruling: yes",
+                    "--no-action", "none owed", "--answer-code", "yes",
+                    "--answered-by", "advisor"]) == 0
+    # The director answers the door himself: still allowed, and counted.
+    dc.resolve(door["id"], "answered", "his no", answer_code="no", no_action="none owed")
+    record = dc.read_raw()
+    assert d.validate(record) == []
+    closed = {r["id"]: r for r in dc.rows_of(record) if r.get("status") == "answered"}
+    assert closed[ok["id"]]["answered_by"] == "advisor" and "answered_by" not in closed[door["id"]]
+    table = dc.acceptance_by_kind(dc.closes_on_record(history=[], records=(record,), revisions=[]))
+    assert set(table) == {"g5"} and table["g5"]["no"] == 1, table

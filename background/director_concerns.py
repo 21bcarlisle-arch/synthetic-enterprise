@@ -450,9 +450,27 @@ def raise_concern(kind: str, what: str, proposal: str, evidence: str | None = No
     return row
 
 
+# DELEGATED ANSWERS. Director, 9 Dec 00:30 GMT: *"I meant if it asks for a decision, you give it.
+# Most of the time I go with your recommendation anyway"* -- the advisor may answer a row, except a
+# G5 class, the mission or a director document's intent, and its own access. An answer recorded
+# `--answered-by advisor` is refused on those rows, and is not his acceptance: counting it would
+# let the advisor's agreement with the machine argue that a kind may move to the machine.
+ANSWERERS = ("director", "advisor")
+NOT_DELEGATED_KINDS = ("reserved", "canon_intent", "vision")
+
+
+def delegation_refusal(row: dict) -> str | None:
+    """Why the advisor may not answer this row on his behalf, or None."""
+    if row.get("kind") in NOT_DELEGATED_KINDS:
+        return (f"row {row.get('id')!r} is kind {row.get('kind')!r}: the 9 Dec ruling keeps G5, "
+                "the mission and director-document intent his alone -- set it out for him")
+    return None  # a g5 decision kind is only ever on a reserved row (`raise_concern` refuses others)
+
+
 def resolve(concern_id: str, status: str, resolution: str, *, path: Path | None = None,
             now: datetime | None = None, commitment: dict | None = None,
-            no_action: str | None = None, answer_code: str | None = None) -> dict:
+            no_action: str | None = None, answer_code: str | None = None,
+            answered_by: str = "director") -> dict:
     """Mark a concern answered or withdrawn. The resolution is required and is dated, and from
     `CLOSE_COMMITMENT_FROM` the close names what it commits the machine to, or why nothing. An
     answer carries how he answered (`direction.ANSWER_CODES`), coded by whoever records it, which
@@ -485,6 +503,15 @@ def resolve(concern_id: str, status: str, resolution: str, *, path: Path | None 
     hit = [r for r in rows if str(r.get("id")) == concern_id]
     if not hit:
         raise ConcernRefused(f"no concern with id {concern_id!r} in {path.name}")
+    if answered_by not in ANSWERERS:
+        raise ConcernRefused(f"answered_by is one of {', '.join(ANSWERERS)} (got {answered_by!r})")
+    if answered_by == "advisor":
+        if status != "answered":
+            raise ConcernRefused("--answered-by is for an answer; a withdrawal is the machine's")
+        refusal = delegation_refusal(hit[0])
+        if refusal:
+            raise ConcernRefused(refusal)
+        closing["answered_by"] = "advisor"
     hit[0].update(closing)
     _write(path, text, rows)
     return hit[0]
@@ -687,7 +714,7 @@ def acceptance_by_kind(closes: dict[str, dict]) -> dict[str, dict]:
 
     out: dict[str, dict] = {}
     for row in closes.values():
-        if row.get("status") != "answered":
+        if row.get("status") != "answered" or row.get("answered_by") == "advisor":
             continue
         tally = out.setdefault(row.get("decision_kind")
                                or f"unkinded ({row.get('kind') or 'unstated'})",
@@ -891,6 +918,9 @@ def main(argv=None) -> int:
                      help="print how often he took the recommendation, by kind, from the codes")
     ap.add_argument("--answer-code", choices=direction_mod.ANSWER_CODES,
                     help="answering: how he answered; silence for a close taken as yes unanswered")
+    ap.add_argument("--answered-by", choices=ANSWERERS, default="director",
+                    help="answering: advisor when it decides on his 9 Dec delegation (refused on "
+                         "G5, mission and director-document rows; not counted as his acceptance)")
     ap.add_argument("--kind", choices=direction_mod.CONCERN_KINDS)
     ap.add_argument("--decision-kind", choices=direction_mod.DECISION_KINDS,
                     help="for --raise: what it asks him to approve "
@@ -954,7 +984,7 @@ def main(argv=None) -> int:
                           if args.work_id or args.done_means or args.due else None)
             row = resolve(rid, "answered" if args.answer else "withdrawn", args.resolution or "",
                           commitment=commitment, no_action=args.no_action,
-                          answer_code=args.answer_code)
+                          answer_code=args.answer_code, answered_by=args.answered_by)
     except ConcernRefused as exc:
         print(f"REFUSED: {exc}", file=sys.stderr)
         return 2
