@@ -18,3 +18,22 @@
 3. **Next, the census targets the post-phase-2b peak and the 1.9 GB transient.** These now set the ceiling.
 
 Forward years (`27134be6` and onwards) and the value run on the hidden weights continue in parallel. Keep the machine continuously busy to Sun 03:00: about 1.3 points an hour, stop at 97% weekly.
+
+## Done
+
+Actioned 2026-12-09 by the delivery seat (executor). The steer is routed: each step is a run or a
+continuation already in the queue, in the order it asks.
+
+- **Step 1 (the pair at 400):** both arms are running on one tree, 1e547960dc. The on arm is the
+  curve's f400 point, the off arm runs with `SE_TRACE_SPILL=0`. P22 (all output keys sha256-equal,
+  default goes back off if any differs) and P23 (peak RssAnon falls by at least 1.0 GB) were filed
+  before either arm finished. The grade is continuation `steer-1209-spill-pair-400-grade`, held
+  until `/var/tmp/se-spill-curve-out/f400_off.json` exists.
+- **Step 2 (the curve at 800, 1,600 and 3,200):** continuation `steer-break-the-400-account-ceiling-curve-grade`,
+  held until `/var/tmp/se-spill-curve-out/f400.json` exists.
+- **Step 3 (the census on the post-phase-2b peak and the 1.9 GB transient):** follows the curve's
+  grade. The heap-holders prereg (`docs/staging/records/SEAT_PREREG_THE_HEAP_HOLDERS_OF_THE_BOOK_AND_ITS_SCALING_LAW_2026-11-30.md`)
+  carries it.
+- **Forward years** continue in parallel: `forward-years-generator-build` is being built now.
+
+Decision: none -- the advisor's steer acts under his 00:30 delegation and answers no recommendation of ours.
