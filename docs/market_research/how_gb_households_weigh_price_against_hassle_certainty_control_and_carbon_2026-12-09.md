@@ -368,6 +368,29 @@ values above. The value run reads the **centre** (certainty 0.5, control £50, c
 of the three scales (2³ = 8 worlds) on the level-matched pair only (as Rule 5's sensitivity reads 84/86/88). The verdict
 rule in §3 applies across all nine.
 
+### 4.5 Three things this page left open, and what the build reads for them (added 9 Dec, after the build)
+
+When `simulation/household_need_weights.py` was built, three gaps in this page itself came to light. The build fills
+each one as shown below, graded A. Each stays a GAP until evidence replaces it.
+
+1. **Carbon's dispersion.** §4.2 gave no σ_log for the engaged households' carbon weight. The build sweeps
+   {0.5, 1.0}, the same range as certainty and control. Nothing published sets it.
+2. **No centre for the swept dispersions and shares.** The page did not give one for the certainty zero share
+   {0.2, 0.5}, the σ_log of certainty, control and carbon {0.5, 1.0}, or the neutral-stance carbon share {0, 0.25}.
+   - The nine verdict worlds read the **midpoint** of each: 0.35, 0.75 and 0.125.
+   - `extended_sweep_worlds()` reads both ends.
+   - A verdict that holds on the nine but flips at an end is published as such, and never as settled.
+3. **"Savings cover the draw".** §4.2 says the household uses its own savings when they cover the draw. But the size
+   of the draw is not known when the weight is read. The build stands in the WAS thin-buffer line: under £1,000
+   liquid, the household uses an overdraft or a payday loan (§1.2). This is a named simplification, and the proper
+   form is for the scorer to carry each draw's size.
+
+At the centre world, the build's 3,000-household draw reproduces this page's targets within sampling noise:
+- certainty: zero share 0.34 against 0.35, positive median 0.49 against 0.5;
+- control: positive share 0.31 against 0.30, median £52 against £50;
+- carbon: the engaged median in the high corner is 0.133 against 0.135;
+- every latent Spearman sign in §4.3 holds.
+
 ---
 
 ## 5. Published, GAP, and what the design chooses and why

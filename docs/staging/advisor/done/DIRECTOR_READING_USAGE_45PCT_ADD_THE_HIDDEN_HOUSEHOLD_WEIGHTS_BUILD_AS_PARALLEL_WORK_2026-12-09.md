@@ -39,3 +39,25 @@ That leaves the 4 Dec steer's per-segment value verdicts with nothing to read. I
 
 - The target stays about 95% by 17:00, stopping at 97%.
 - If the 12:00 reading is below about 60%, the advisor will recommend that the director trigger the reset later (his deadline is 22:00). Keep spending at full width either way.
+
+## Done
+
+Actioned 2026-12-09 by the autonomous worker. All four steps are in this commit or on origin:
+1. **K8 page:** landed earlier as `7a3b865404`
+   (`docs/market_research/how_gb_households_weigh_price_against_hassle_certainty_control_and_carbon_2026-12-09.md`).
+   Its §4.5 addendum (three gaps in the page that the build exposed) lands in this commit.
+2. **World side, 3. scorer, 4. default OFF and the wall:** `simulation/household_need_weights.py` and
+   `tests/simulation/test_household_need_weights.py`.
+   - These were built by an opus fork in worktree `agent-a59d37243cdabc49e`. Its process (pid 2468679)
+     died after it staged the files at about 09:00 and before it committed them. They were salvaged into
+     the main tree unchanged, except that each of 21 constants that had no anchor now cites its section
+     of the K8 page or is labelled EVIDENCE RANGE (`test_a_world_constant_cites_its_anchor...`).
+   - Each household draws its weights once, from a Gaussian copula over income, precarity, pensioner
+     status and payment method.
+   - The scorer checks the floor first. It then gives a compensating variation in household-valued £,
+     always published beside the vector.
+   - `NEED_WEIGHTS_SCORED_IN_RUNS = False`, so no run's output changes.
+   - An AST and name scan of `company/` and `saas/` holds the wall. A planted-import mutation test shows
+     the scan can fail.
+   - All 12 tests pass, and the epistemic verifier passes.
+
