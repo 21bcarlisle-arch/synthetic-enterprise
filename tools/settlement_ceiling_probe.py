@@ -265,7 +265,7 @@ def run_point(budget: float, out_path: Path, heap: bool = False,
     heap_finish = _start_heap_sampler(heap_frames) if heap else None
     census_rows: list = []
     if census:
-        _install_census(census_rows)
+        _install_census(census_rows, spill=out_path.with_suffix(".census.json"))
     t0 = time.monotonic()
     data = rar._run_and_extract(report_end=f"{end_year}-12-31" if end_year else None)
     elapsed = time.monotonic() - t0
@@ -420,8 +420,11 @@ def _module_roots(prefixes=("simulation.", "sim.", "company.", "saas.", "tools."
         for k, v in list(vars(mod).items()):
             if not isinstance(v, (type, types.ModuleType, types.FunctionType)):
                 roots.append((f"{mname}.{k}", v))
+    lru = functools._lru_cache_wrapper
     for o in gc.get_objects():
-        if isinstance(o, functools._lru_cache_wrapper):
+        # `type(o) is`, never `isinstance`: the heap holds weak proxies, and `isinstance` on a
+        # dead one raises ReferenceError -- which ended the first census at phase 2b's return.
+        if type(o) is lru:
             roots.append((f"lru:{getattr(o, '__module__', '?')}.{getattr(o, '__qualname__', '?')}",
                           o))
     return roots
@@ -440,7 +443,19 @@ def _census(label: str, roots, seen: set | None = None) -> dict:
             "top": [[n, mb(s), c] for n, s, c in top]}
 
 
-def _install_census(rows: list) -> None:
+def _census_soft(rows: list, label: str, roots_fn, seen: set | None = None,
+                 spill: Path | None = None) -> None:
+    """One census, appended to `rows` and spilled to disk at once; a census that raises is
+    recorded as its error and never ends the run it is measuring."""
+    try:
+        rows.append(_census(label, roots_fn(), seen))
+    except Exception as exc:  # noqa: BLE001 -- the run outranks its instrument
+        rows.append({"at": label, "error": f"{type(exc).__name__}: {exc}"})
+    if spill is not None:
+        spill.write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
+
+
+def _install_census(rows: list, spill: Path | None = None) -> None:
     """Hook phase 2b's per-term fold (which `_main` calls once per settled term) to census
     `_main`'s own locals whenever RSS has grown `CENSUS_RESNAP_RATIO` past the last census, and
     phase 4c's call of phase 2b to census its result and the module roots when it returns."""
@@ -456,8 +471,10 @@ def _install_census(rows: list) -> None:
         if kb >= max(512 * 1024, state["last_kb"] * CENSUS_RESNAP_RATIO):
             frame = sys._getframe(1)
             if frame.f_code.co_name == "_main":
-                roots = [(f"_main.{k}", v) for k, v in frame.f_locals.items()]
-                rows.append(_census(f"phase2b term fold #{len(rows)}", roots))
+                local = dict(frame.f_locals)
+                _census_soft(rows, f"phase2b term fold #{len(rows)}",
+                             lambda: [(f"_main.{k}", v) for k, v in local.items()], spill=spill)
+                del local
             del frame
             state["last_kb"] = _vm_kb("VmRSS")
         return out
@@ -468,10 +485,10 @@ def _install_census(rows: list) -> None:
     def run_2b(*a, **kw):
         result = real_2b(*a, **kw)
         seen: set = set()
-        roots = [(f"phase2b_result.{k}", v) for k, v in result.items()]
-        rows.append(_census("phase2b returned: its result", roots, seen))
-        rows.append(_census("phase2b returned: module roots not in its result",
-                            _module_roots(), seen))
+        _census_soft(rows, "phase2b returned: its result",
+                     lambda: [(f"phase2b_result.{k}", v) for k, v in result.items()], seen, spill)
+        _census_soft(rows, "phase2b returned: module roots not in its result",
+                     _module_roots, seen, spill)
         return result
 
     r4c.run_phase2b = run_2b

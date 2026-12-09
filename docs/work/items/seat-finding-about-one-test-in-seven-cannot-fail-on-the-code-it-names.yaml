@@ -1,0 +1,26 @@
+id: seat-finding-about-one-test-in-seven-cannot-fail-on-the-code-it-names
+title: About one test in seven does not fail when the code it names is broken (2% mutation audit)
+lane: building
+kind: harness
+affects: null
+class: standard
+severity: LATENT
+source: finding
+evidence:
+- docs/staging/done/SEAT_FINDING_ABOUT_ONE_TEST_IN_SEVEN_CANNOT_FAIL_ON_THE_CODE_IT_NAMES_2026-12-09.md
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: null
+blocked_by: []
+occurrences: 1
+state: open
+opened_at: '2026-12-09T01:30:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked: null
+obsolete: null
+finding_lane: H_harness
