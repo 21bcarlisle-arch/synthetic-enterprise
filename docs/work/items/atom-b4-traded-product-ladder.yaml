@@ -1,0 +1,28 @@
+id: atom-b4-traded-product-ladder
+title: 'B4_traded_product_ladder: level 0 -> 3 (idle) -- DISCOVER/FRAME only: BUILD
+  is epoch-gated, do NOT write BUILD code'
+lane: world
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#B4_traded_product_ladder
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: B4_traded_product_ladder
+blocked_by: []
+occurrences: 1
+state: done
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: '2026-12-09T14:13:16+00:00'
+chosen_by: null
+done_evidence: a9dfa7582
+parked: null
+obsolete: null
+finding_lane: W1_market_weather
+held: null
