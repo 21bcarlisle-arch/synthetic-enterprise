@@ -19,6 +19,7 @@ This document supersedes the individual findings listed below, which are **archi
 - `SEAT_FINDING_CARRIED_STRANDED_MAP_MOVES_ARE_REPLAYED_FROM_A_PRESERVED_REF_AS_WRITTEN_2026-10-07.md` — LATENT
 - `SEAT_FINDING_FIVE_CONTROLS_ARE_GREEN_ONLY_BECAUSE_OF_UNCOMMITTED_WORK_AND_GATE_NOTHING_2026-09-03.md` — LATENT
 - `SEAT_FINDING_ONE_CLAIM_ID_TWO_SEATS_TWO_FORKED_TREES_AND_THE_COMPLETE_ANSWER_IS_STRANDED_ON_THE_SIDE_THAT_CANNOT_LAND_2026-09-11.md` — BLOCKING
+- `SEAT_FINDING_THE_ADVISOR_INBOX_FALLBACK_CANNOT_LAND_A_FILE_2026-12-08.md` — LATENT
 - `SEAT_FINDING_THE_MECHANICAL_ADVANCE_IS_BLOCKED_BY_THE_SAME_DIRTY_TREE_THAT_IS_ITS_REASON_FOR_EXISTING_2026-09-04.md` — LATENT
 - `SEAT_FINDING_THE_ORPHAN_RATCHET_ACCUSES_A_COMMITTED_REACHABLE_MODULE_BECAUSE_ANOTHER_LANES_DIRTY_FILE_BROKE_THE_CHAIN_2026-09-07.md` — BLOCKING
 - `SEAT_FINDING_THE_PUBLISH_DAEMON_COMMITTED_A_NOTE_DECLARATION_WITHOUT_ITS_CONTENT_SO_ONLY_AN_ISOLATED_WORKTREE_CAN_SEE_THE_RED_2026-09-04.md` — BLOCKING
@@ -27,7 +28,6 @@ This document supersedes the individual findings listed below, which are **archi
 - `SEAT_FINDING_THE_SHARED_TREES_GAP_LEDGER_RECONCILER_PREDATES_17E1640_AND_HOLDS_UNLANDED_BELIEF_KEYS_2026-12-02.md` — LATENT
 - `SEAT_FINDING_THE_SHARED_TREE_HOLDS_AN_ELEVEN_DAY_BACKLOG_OF_UNLANDED_SOURCE_AND_IT_IS_WHAT_HOLDS_THE_FAST_FORWARD_OPEN_2026-09-10.md` — BLOCKING
 - `SEAT_FINDING_THE_TURN_RESET_DELETED_A_DETACHED_RUNS_FINISHED_ARTEFACT_SEVENTEEN_MINUTES_AFTER_IT_LANDED_2026-09-03.md` — LATENT
-- `SEAT_FINDING_THE_ADVISOR_INBOX_FALLBACK_CANNOT_LAND_A_FILE_2026-12-08.md` — LATENT
 - `SEAT_RESULT_ONE_QUANTITY_TWO_VINTAGES_AND_THE_RUN_LEDGER_HAS_BEEN_UNCOMMITTED_FOR_64_DAYS_2026-09-19.md` — BLOCKING
 - `SEAT_RESULT_THE_UNCOMMITTED_HALF_OF_THE_LAUNCH_HAZARD_IS_CLOSED_BY_A_TEARDOWN_CHECK_AND_THE_SWEEP_WAS_REFUSED_BY_MEASUREMENT_2026-09-08.md` — LATENT
 - `WORKER_FINDING_AN_ATOMS_CITED_EVIDENCE_IS_NEVER_CHECKED_AGAINST_ANY_COMMIT_2026-08-18.md` — LATENT
@@ -59,7 +59,7 @@ This document supersedes the individual findings listed below, which are **archi
 
 ## Cumulative cost, measured from the instances' own recorded evidence
 
-**101.0 recorded episode-hours** across 4 of the 45 instances; largest single recorded episode **48h**; 3 instance(s) name a published figure in scope.
+**101.0 recorded episode-hours** across 4 of the 46 instances; largest single recorded episode **48h**; 3 instance(s) name a published figure in scope.
 
 **The definition, because a bare sum here would be the very defect this class catalogues.** Each instance contributes the LARGEST duration it records with evidence — one figure per document, so a finding that states the same episode twice is not billed twice. The sum is then over DOCUMENTS, not over distinct outages: two findings describing the same wedge from different angles each contribute, so this is *recorded episode-hours*, not a claim that this many distinct hours were lost. An instance that never measured its own damage contributes zero, which makes the figure a floor on attention spent and never an estimate. Every line below is traceable to the document and the sentence it came from — a cost that cannot be traced is the mirror class this consolidation itself lists.
 
