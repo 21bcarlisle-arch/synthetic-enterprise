@@ -371,6 +371,12 @@ def household_side(result: dict) -> dict:
         # in `household_saving_curve` is taken over this column, so a calm total can be seen to
         # sit on supply points moving each way.
         "household_saving_by_customer_gbp": _saving_by_customer(view),
+        # PAID AND VOLUME PER CUSTOMER-YEAR, so two arms can be differenced per household
+        # (`tools/need_weights_value_verdict.py`). Saving-vs-cap differenced across arms is a cost
+        # delta only where the household was supplied over the same days in both, and the summed
+        # column above cannot say which those are; equal settled volume in a year can.
+        "household_paid_by_customer_year": _paid_by_customer_year(view),
+        "segment_by_customer": _segment_by_customer(records),
         "what_this_is_not": (
             "NOT value created. Creation is a comparison of COSTS and the counterfactual "
             "supplier's cost is not observable to us; this is how a surplus whose size we "
@@ -631,6 +637,28 @@ def _saving_by_customer(view) -> dict[str, float]:
     for (customer, _period), row in view.by_customer_period.items():
         if row.household_saving_gbp is not None:
             out[customer] = out.get(customer, 0.0) + float(row.household_saving_gbp)
+    return out
+
+
+def _paid_by_customer_year(view) -> dict[str, dict[str, list[float]]]:
+    """customer -> {period: [paid_gbp, consumption_mwh]} over the comparable rows."""
+    out: dict[str, dict[str, list[float]]] = {}
+    for (customer, period), row in view.by_customer_period.items():
+        if row.household_saving_gbp is not None:
+            out.setdefault(customer, {})[str(period)] = [round(float(row.paid_gbp), 6),
+                                                         round(float(row.consumption_mwh), 9)]
+    return out
+
+
+def _segment_by_customer(records) -> dict[str, str]:
+    """The segment a settled row carries, first seen. A customer whose rows carry none is absent,
+    never defaulted: a household scorer must not read a firm as a household."""
+    out: dict[str, str] = {}
+    for record in records:
+        seg = record.get("segment") if isinstance(record, dict) else None
+        cid = record.get("customer_id") if isinstance(record, dict) else None
+        if seg and cid and cid not in out:
+            out[cid] = seg
     return out
 
 

@@ -9151,6 +9151,12 @@ def main(argv: list[str] | None = None) -> int:
     result = run_value_cycle_ab(report_end=report_end, level_arm=args.level_arm)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2), encoding="utf-8")
+    # The households' side of the same run, through their hidden need weights (canon M3): written
+    # beside the artefact as a diagnostic, never into it, so no figure this file publishes moves.
+    from tools.need_weights_value_verdict import verdict_for
+    weights_out = args.out.with_name(args.out.stem + "__need_weights_value_arm.json")
+    weights_out.write_text(json.dumps(verdict_for(result, "value_arm"), indent=1, default=str),
+                           encoding="utf-8")
 
     d = result["realised_delta"]
     shape = result["decision_shape"]

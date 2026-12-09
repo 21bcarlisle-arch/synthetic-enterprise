@@ -542,7 +542,7 @@ class HouseholdArmOutcome:
 
     draw: HouseholdNeedDraw
     year: int
-    new_floor_breach: bool
+    new_floor_breach: Optional[bool]                 # None = the floor was not measured (never False)
     cost_gbp: Optional[float]
     cash_flow_gbp_months: Optional[float]
     downside_surprise_gbp: Optional[float]
@@ -580,7 +580,9 @@ def score_household(o: HouseholdArmOutcome, world: SweepWorld) -> HouseholdScore
     if o.new_floor_breach:
         return HouseholdScore(o.draw.customer_id, True, None)
     w = o.draw.weights(world, o.year)
-    unmeasured, unpriced = [], []
+    # An unmeasured floor cannot be read as no breach (K2): the CV is still computed, but "floor" is
+    # named as unmeasured, so the verdict can never be "better" on it. It can still be "worse".
+    unmeasured, unpriced = (["floor"] if o.new_floor_breach is None else []), []
     cv = 0.0
     for need, d in _deltas(o).items():
         v = w[need]
