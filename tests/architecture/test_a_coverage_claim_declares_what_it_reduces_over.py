@@ -236,7 +236,7 @@ def test_a_claim_in_class_by_its_filename_alone_is_found(tmp_path):
     assert any("filename" in reason for reason in found["tools.fake_thing_ceiling"])
 
 
-def test_no_claim_about_the_drawn_population_arrives_silent():
+def test_no_claim_about_the_drawn_population_arrives_silent(tmp_path, monkeypatch):
     """THE LIVE TREE, AND THE PROPERTY IS THAT A NEW CLAIM CANNOT ARRIVE SILENT.
 
     Not `undeclared() == []`. That reads stricter and is not: it also refuses a claim whose
@@ -245,6 +245,20 @@ def test_no_claim_about_the_drawn_population_arrives_silent():
     named in `OUTSTANDING` with the document that discharges it. Anything else silent is the defect
     this leg owns, and the refusal names the module.
     """
+    # The live reading below is green when the census is blind too, so first the same call must
+    # name a planted claim that declares nothing.
+    _fake_tree(tmp_path, filename="fake_silent_probe.py", body=(
+        "from tools import need_stock_joint\n\n\n"
+        "def coverage(k):\n"
+        "    return 0.99\n"
+    ))
+    import tools.reduction_dimension as rd
+    real = rd.declaration_of
+    monkeypatch.setattr(rd, "declaration_of",
+                        lambda dotted: None if dotted == "tools.fake_silent_probe" else real(dotted))
+    assert "tools.fake_silent_probe" in dict(unexpected_silence(tmp_path))
+    monkeypatch.undo()
+
     unexpected = unexpected_silence()
     assert unexpected == [], (
         "claims about the drawn population that declare no reduction dimension and are not named "

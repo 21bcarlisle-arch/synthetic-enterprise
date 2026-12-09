@@ -155,15 +155,20 @@ def test_year_one_retirement_decision_comes_from_retirement_substream():
     hh = _resi_hh("CR")  # suburban_semi -> ERA_1945_1964, retire_prob > 0
     retire_prob = _RETIREMENT_PROB_BY_ERA[hh.build_era.value]
     assert retire_prob > 0
-    seed = 5551212
-    base = _base_seed_for(hh, seed)
-    first = _substream(base, "retirement_starts").random()
-    events = generate_life_events(hh, 2016, 2025, seed=seed)
-    fired_year_one = any(
-        e.event_type == "retirement_starts" and e.event_date.startswith("2016")
-        for e in events
-    )
-    assert fired_year_one == (first < retire_prob)
+    # One seed draws far above a ~3.5% probability, so the household retires under ANY stream.
+    # Over many seeds some must fire, and every one must agree with the retirement substream.
+    fired = 0
+    for seed in range(5551212, 5551212 + 200):
+        base = _base_seed_for(hh, seed)
+        first = _substream(base, "retirement_starts").random()
+        events = generate_life_events(hh, 2016, 2025, seed=seed)
+        fired_year_one = any(
+            e.event_type == "retirement_starts" and e.event_date.startswith("2016")
+            for e in events
+        )
+        assert fired_year_one == (first < retire_prob), seed
+        fired += fired_year_one
+    assert fired > 0
 
 
 # ── 6. Regression witness: the OLD shared-stream design would fail this ───────

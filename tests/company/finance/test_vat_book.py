@@ -228,9 +228,11 @@ class TestVATBook:
 
     def test_total_output_vat_filtered_by_year(self):
         book = self._book()
-        book.record_transaction(_txn(date=dt.date(2022, 6, 1), net=200.0))
+        # Unequal nets: with equal ones, keeping the other year's rows gives the same total.
+        book.record_transaction(_txn(date=dt.date(2022, 6, 1), net=600.0))
         book.record_transaction(_txn(date=dt.date(2023, 6, 1), net=200.0))
         assert book.total_output_vat_gbp(year=2023) == 10.0
+        assert book.total_output_vat_gbp(year=2022) == 30.0
 
     def test_vat_summary_keys(self):
         book = self._book()

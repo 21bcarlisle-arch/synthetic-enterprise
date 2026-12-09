@@ -89,9 +89,19 @@ def test_the_peak_sentence_only_blames_the_price_surge_when_the_peak_IS_the_surg
 
 # 6. 2025 flagged as << (0.51% > 0.40% threshold)
 def test_high_ratio_flagged():
-    result = _render()
-    # 2025: 0.51% ratio should be flagged
-    assert "<<" in result
+    from saas.reporting.annual_report import _section_bsc_settlement_exposure
+    # The legend line under the table always contains "<<", so the flag is read off the rows.
+    years = {
+        "2024": {"bsc_credit_required_gbp": 300, "revenue_gbp": 100_000},  # 0.30%
+        "2025": {"bsc_credit_required_gbp": 510, "revenue_gbp": 100_000},  # 0.51%
+    }
+    rows = {
+        line.split("|")[1].strip(): line
+        for line in _section_bsc_settlement_exposure({"years": years}).splitlines()
+        if line.startswith("| 202")
+    }
+    assert rows["2025"].endswith("<< |")
+    assert "<<" not in rows["2024"]
 
 
 # 7. Peak year identified in summary

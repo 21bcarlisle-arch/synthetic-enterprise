@@ -78,7 +78,8 @@ def test_the_register_has_the_household_back_on_dd(half):
                      if a.mandate_reference == mandate.mandate_reference]
             # A re-mandate on the last bill has nothing after it to collect.
             assert bool(later) == (s[-1][1] < "2023-12-28"), (cid, s, len(later))
-            collected_after += bool(later)
+            # Back on DD means the money comes by DD again, not only that attempts are filed.
+            collected_after += any(a.outcome == "collected" for a in later)
     assert collected_after
 
 

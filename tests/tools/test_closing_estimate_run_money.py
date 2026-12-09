@@ -167,6 +167,19 @@ def test_the_must_read_grade_counts_gas_attempts_only_and_the_ceiling_leaves_the
     assert row["open_gbp"] == pytest.approx(30.0)
     assert row["open_gbp_after_ceiling"] == pytest.approx(5.0)
 
+    # 30 bills reach one ceiling read, so the spacing between reads is never used. At 60 the second
+    # read falls 25 bills after the first (bill 49), leaving the ten bills 50..59 open after it.
+    long_run = []
+    for i in range(60):
+        bill = _month("C3g", i, "estimated", 10.0, 11.0)
+        bill["commodity"] = "gas"
+        read = _read(bill)
+        read["meter_type"] = "traditional"
+        long_run.append((bill, read))
+    (row,) = must_read_reach(_run_output(long_run, churned=("C3",)))["accounts"]
+    assert row["ceiling_reads"] == 2
+    assert row["open_gbp_after_ceiling"] == pytest.approx(10.0)
+
 
 def test_the_grade_places_the_instructed_visit_where_the_billing_run_does():
     """Defect named: the grade's visits one bill early or late against `build_monthly_bills`

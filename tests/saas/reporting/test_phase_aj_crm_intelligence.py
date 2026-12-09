@@ -60,7 +60,8 @@ def test_high_band_classification():
 def test_critical_band_classification():
     data = _data([_cbr("C1", "2024-01-01", 0.55)])
     result = _section_crm_intelligence(data)
-    assert "CRITICAL" in result
+    # The legend prints "CRITICAL" and the threshold for any input; the count is the account's band.
+    assert "- CRITICAL (>=50%): 1 accounts" in result
     assert "55%" in result
 
 

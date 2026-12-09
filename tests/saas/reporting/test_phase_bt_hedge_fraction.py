@@ -132,4 +132,5 @@ def test_naked_positions_label():
 def test_regime_change_blindness_note():
     d = {"years": {"2022": {"hedge_fractions": {"C1": {"avg_hf": 0.4}}}}}
     result = _section_hedge_fraction_evolution(d)
-    assert "Regime-change blindness" in result or "regime-change" in result.lower()
+    # The "lowest hedge fraction" line also says regime-change blindness, so the note is read itself.
+    assert "> Regime-change blindness: the sim converged toward lower hedging" in result
