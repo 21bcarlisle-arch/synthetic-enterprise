@@ -1,7 +1,32 @@
 from __future__ import annotations
 from dataclasses import dataclass
+from datetime import date
 from enum import Enum
 from typing import Optional
+
+# WHD compulsory-supplier threshold in domestic customers, per scheme year (1 Apr to 31 Mar),
+# counted on the 31 December before the year. Cited: docs/market_research/
+# supplier_financial_reporting.md "Gap 4 settled" (SI 2011/1033; Ofgem SY8 and SY10 reports;
+# SI 2022/772 reg 6(5)). SY9-SY11 thresholds bind the core group only.
+# Rows: (scheme years, first day, last day, threshold).
+WHD_OBLIGATION_THRESHOLD_DOMESTIC_CUSTOMERS: tuple[tuple[str, date, date, int], ...] = (
+    ("SY1-SY8", date(2011, 4, 1), date(2019, 3, 31), 250_000),
+    ("SY9", date(2019, 4, 1), date(2020, 3, 31), 200_000),
+    ("SY10", date(2020, 4, 1), date(2021, 3, 31), 150_000),
+    ("SY11", date(2021, 4, 1), date(2022, 3, 31), 150_000),
+    ("SY12", date(2022, 4, 1), date(2023, 3, 31), 50_000),
+    ("SY13-SY15", date(2023, 4, 1), date(2026, 3, 31), 1_000),
+)
+
+
+def whd_lowest_threshold_in_year(year: int) -> Optional[int]:
+    """The lowest WHD threshold in force on any day of `year`, or None when no scheme year covers it.
+
+    The lowest, because a count under it is exempt from every scheme year that touched the year.
+    """
+    first, last = date(year, 1, 1), date(year, 12, 31)
+    found = [t for _, a, b, t in WHD_OBLIGATION_THRESHOLD_DOMESTIC_CUSTOMERS if a <= last and b >= first]
+    return min(found) if found else None
 
 _CORE_DISCOUNT: dict[int, float] = {
     2015: 140.0, 2016: 140.0, 2017: 140.0, 2018: 140.0, 2019: 140.0,

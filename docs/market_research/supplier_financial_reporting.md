@@ -147,7 +147,7 @@ the scheme year:
 | WHD SY12 | 2022/23 | 50,000 | SI 2022/772 reg 6(5) |
 | WHD SY13–SY15 | Apr 2023 → Mar 2026 | **1,000** | SI 2022/772 reg 6(5) |
 
-The ECO periods are held as `ECO_OBLIGATION_THRESHOLD_DOMESTIC_CUSTOMERS` in `company/regulatory/eco_obligation.py`. The annual report tests each year against the lowest threshold in force during it. Before 9 Dec 2026 it held 150,000 for every year.
+The ECO periods are held as `ECO_OBLIGATION_THRESHOLD_DOMESTIC_CUSTOMERS` in `company/regulatory/eco_obligation.py`. The annual report tests each year against the lowest threshold in force during it. Before 9 Dec 2026 it held 150,000 for every year. The WHD scheme years are held as `WHD_OBLIGATION_THRESHOLD_DOMESTIC_CUSTOMERS` in `company/regulatory/warm_home_discount.py`, read the same way; before 9 Dec 2026 the WHD section also held 150,000 for every year, wrong for 2016-2019 and 2022-2025.
 
 **The book against them.** On the 5200cd6239 book, the domestic legs active in December were:
 - 2022: 179 electricity and 126 gas;

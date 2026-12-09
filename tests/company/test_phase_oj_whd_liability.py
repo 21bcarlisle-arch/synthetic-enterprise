@@ -65,31 +65,55 @@ class TestWHDBookOperations:
         assert book.levy_recoverable_gbp() == pytest.approx(0.0)
 
 
-class TestWHDThresholdExemption:
-    """Test WHD threshold logic -- our portfolio is exempt."""
+class TestWHDThresholdByScheme:
+    """The threshold is the one in force that year, not one figure for 2016-2025.
 
-    _WHD_THRESHOLD = 150_000
+    Defect it names: `_section_whd_liability` held 150,000 for every year, and this class held its
+    own copy of 150,000, so the two could never disagree. The production figure was wrong for
+    2016-2019 (250,000/200,000) and 2022-2025 (50,000, then 1,000). The figures here are read from
+    docs/market_research/supplier_financial_reporting.md "Gap 4 settled", not from the module.
+    """
 
-    def _ic_customers_only(self):
-        return ["C_IC1", "C_IC2", "C_IC3", "C_IC4"]
+    def _render_one(self, year: int, customers: int) -> str:
+        from saas.reporting.annual_report import _section_whd_liability
+        ids = [f"C{i}" for i in range(customers)] + ["C_IC1"]
+        return _section_whd_liability({"years": {str(year): {"active_customer_ids": ids}}})
 
-    def _mixed_portfolio(self, n_domestic=5):
-        return [f"C{i}" for i in range(1, n_domestic + 1)] + ["C_IC1", "C_IC2"]
+    def _row(self, out: str, year: int) -> str:
+        return next(ln for ln in out.splitlines() if ln.startswith(f"| {year} |"))
 
-    def test_ic_only_portfolio_is_exempt(self):
-        cids = self._ic_customers_only()
-        domestic = [c for c in cids if not (c.startswith("C_IC") or c.startswith("IC"))]
-        assert len(domestic) < self._WHD_THRESHOLD
+    def test_each_side_of_every_edge_can_be_taken(self):
+        rows = {
+            (2017, 200_000): "exempt",   # SY1-SY8: 250,000
+            (2019, 199_999): "exempt",   # SY9 from 1 Apr 2019: 200,000
+            (2019, 200_000): "OVER",
+            (2020, 150_000): "OVER",     # SY10: 150,000
+            (2022, 49_999): "exempt",    # SY12 from 1 Apr 2022: 50,000
+            (2022, 50_000): "OVER",
+            (2023, 999): "exempt",       # SY13 from 1 Apr 2023: 1,000
+            (2025, 1_000): "OVER",
+        }
+        for (year, n), want in rows.items():
+            row = self._row(self._render_one(year, n), year)
+            assert want in row, (year, n, row)
 
-    def test_small_mixed_portfolio_is_exempt(self):
-        cids = self._mixed_portfolio(n_domestic=9)
-        domestic = [c for c in cids if not (c.startswith("C_IC") or c.startswith("IC"))]
-        assert len(domestic) < self._WHD_THRESHOLD
+    def test_over_the_threshold_prints_no_invented_liability(self):
+        row = self._row(self._render_one(2024, 1_000), 2024)
+        assert "not computed" in row and "NIL" not in row
 
-    def test_large_domestic_portfolio_exceeds_threshold(self):
-        cids = [f"C{i}" for i in range(1, 200_001)]
-        domestic = [c for c in cids if not (c.startswith("C_IC") or c.startswith("IC"))]
-        assert len(domestic) >= self._WHD_THRESHOLD
+    def test_a_year_outside_every_scheme_year_is_not_called_exempt(self):
+        from company.regulatory.warm_home_discount import whd_lowest_threshold_in_year
+        assert whd_lowest_threshold_in_year(2010) is None
+        out = self._render_one(2010, 3)
+        assert "exempt" not in self._row(out, 2010)
+        assert "NOT SHOWN NIL" in out
+
+    def test_the_table_is_contiguous_april_to_march(self):
+        from company.regulatory.warm_home_discount import (
+            WHD_OBLIGATION_THRESHOLD_DOMESTIC_CUSTOMERS as T,
+        )
+        for (_, _, end, _), (_, start, _, _) in zip(T, T[1:]):
+            assert (start - end).days == 1 and start.month == 4 and start.day == 1
 
 
 class TestWHDBoardSection:
@@ -115,12 +139,13 @@ class TestWHDBoardSection:
     def test_section_shows_nil_liability(self):
         assert "NIL" in self._render()
 
-    def test_section_shows_threshold(self):
-        assert "150,000" in self._render()
+    def test_section_shows_the_threshold_in_force(self):
+        out = self._render()
+        assert "| 2022 | 3 | 50,000 |" in out
+        assert "| 2023 | 2 | 1,000 |" in out
 
     def test_section_shows_growth_warning(self):
-        out = self._render()
-        assert "150,000" in out
+        assert "1,000 domestic customers" in self._render()
 
     def test_section_empty_without_data(self):
         from saas.reporting.annual_report import _section_whd_liability

@@ -7066,44 +7066,51 @@ def _section_eco_obligation(data: dict) -> str:
 
 
 def _section_whd_liability(data: dict) -> str:
-    from company.regulatory.warm_home_discount import _CORE_DISCOUNT, _BROADER_DISCOUNT
-    _WHD_THRESHOLD = 150_000  # mandatory participation threshold (domestic customers)
+    from company.regulatory.warm_home_discount import _BROADER_DISCOUNT, whd_lowest_threshold_in_year
     years = data.get("years", {})
     if not years:
         return ""
     lines = ["## Warm Home Discount (WHD) Liability Observatory"]
     lines.append("")
-    lines.append(f"WHD is mandatory for suppliers with {_WHD_THRESHOLD:,}+ domestic customers.")
+    lines.append(
+        "WHD binds a supplier over a domestic customer threshold that fell by scheme year: 250,000 (to Mar 2019), "
+        "200,000 (SY9), 150,000 (SY10-SY11), 50,000 (SY12, 2022/23), 1,000 (from Apr 2023). "
+        "Each row tests the lowest threshold in force during the year."
+    )
     lines.append("Eligible customers receive a GBP 140-150 rebate applied to their electricity bill.")
     lines.append("")
     lines.append("| Year | Domestic Customers | WHD Threshold | Status | Rebate/Customer | Liability |")
     lines.append("|------|-------------------|--------------|--------|----------------|---------|")
-    any_liable = False
+    statuses: list[str] = []
     for yr in sorted(years.keys()):
         yd = years[yr]
         yr_int = int(yr)
         active_ids = yd.get("active_customer_ids", [])
         resi_count = sum(1 for cid in active_ids if not (cid.startswith("C_IC") or cid.startswith("IC")))
-        rebate = _BROADER_DISCOUNT.get(yr_int, 150.0)
-        below = resi_count < _WHD_THRESHOLD
-        status = "EXEMPT" if below else "LIABLE"
-        liability_gbp = 0.0 if below else round(resi_count * rebate, 0)
-        if not below:
-            any_liable = True
+        threshold = whd_lowest_threshold_in_year(yr_int)
+        if threshold is None:
+            status, liability = "NO SCHEME YEAR IN TABLE", "not shown"
+        elif resi_count < threshold:
+            status, liability = "OK (exempt)", "NIL"
+        else:
+            # The obligation is per eligible recipient, which this section does not count.
+            status, liability = "OVER THRESHOLD", "not computed (eligible count not read)"
+        statuses.append(status)
+        rebate = _BROADER_DISCOUNT.get(yr_int)
         lines.append(
             "| " + yr + " | "
             + f"{resi_count:,}" + " | "
-            + f"{_WHD_THRESHOLD:,}" + " | "
-            + ("OK (exempt)" if below else "MANDATORY") + " | "
-            + ("GBP" + f"{rebate:.0f}" if not below else "N/A") + " | "
-            + ("NIL" if below else "GBP" + f"{liability_gbp:,.0f}") + " |"
+            + (f"{threshold:,}" if threshold is not None else "none") + " | "
+            + status + " | "
+            + (f"GBP{rebate:.0f}" if rebate is not None and status == "OVER THRESHOLD" else "N/A") + " | "
+            + liability + " |"
         )
     lines.append("")
-    if any_liable:
-        lines.append("> WARNING: domestic customer count exceeds WHD threshold. WHD registration with Ofgem required.")
+    if statuses and all(st == "OK (exempt)" for st in statuses):
+        lines.append("> Actual WHD liability: NIL -- every year's domestic customer count is below the lowest threshold in force that year.")
+        lines.append("> From April 2023 the threshold is 1,000 domestic customers: a book past 1,000 carries a WHD obligation.")
     else:
-        lines.append("> Portfolio is primarily I&C. Domestic customer count is far below WHD threshold -- no obligation to participate.")
-        lines.append("> If domestic portfolio grows to 150,000+, WHD registration with Ofgem becomes mandatory.")
+        lines.append("> Actual WHD liability: NOT SHOWN NIL -- at least one year is over the threshold or outside the table. WHD registration with Ofgem may be required.")
     return "\n".join(lines)
 
 
