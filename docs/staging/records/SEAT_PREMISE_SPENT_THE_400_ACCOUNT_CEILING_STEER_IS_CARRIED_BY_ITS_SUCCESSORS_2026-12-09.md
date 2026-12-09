@@ -26,3 +26,11 @@ Re-measured at draw (2026-12-09 ~03:45 UTC) in an isolated worktree on fbd21ec97
 
 Nothing was rebuilt or re-launched, because a second pair would run the same seeds twice. The claim is
 released with this note.
+
+**Drawn a third time, re-measured (same day, after d7c1f6f462).** Nothing has changed: `SPILL_BY_DEFAULT`
+is still absent on origin, both `longjob-spill-pair-f40-*-queued` units are still running, and
+`/var/tmp/se-spill-pair/` is still empty. Why it came back: `delivery_lane --release` frees the claim but
+does not retire the continuation that the item's own store holds. Running `--release` again this time
+printed `retired the continuation steer-break-the-400-account-ceiling: it will not be offered again`.
+`--premise-spent` recorded nothing, because the item already holds a landing after its draw. Nothing was
+rebuilt or relaunched.
