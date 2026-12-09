@@ -20,10 +20,11 @@ def _spec(tmp_path, expires="2026-11-24", rows=None):
     return p
 
 
-def _admit(tmp_path, monkeypatch, *, carried=("aaa",), queued=(), **spec):
+def _admit(tmp_path, monkeypatch, *, carried=("aaa",), queued=(), wedged=False, **spec):
     monkeypatch.setattr(sim_runner, "LOG_FILE", tmp_path / "log.md")
     return sim_runner.book_admission("head1", spec_path=_spec(tmp_path, **spec), today="2026-11-16",
-                                     carries=lambda c: c in carried, queued=list(queued))
+                                     carries=lambda c: c in carried, queued=queued if queued is None
+                                     else list(queued), wedged=wedged)
 
 
 def test_every_leg_of_the_book_condition_is_reachable(tmp_path, monkeypatch):
@@ -39,7 +40,8 @@ def test_every_leg_of_the_book_condition_is_reachable(tmp_path, monkeypatch):
     }
     monkeypatch.setattr(sim_runner, "LOG_FILE", tmp_path / "log.md")
     unknown = sim_runner.book_admission("head1", spec_path=_spec(tmp_path, rows=landed),
-                                        today="2026-11-16", carries=lambda c: True, queued=None)
+                                        today="2026-11-16", carries=lambda c: True, queued=None,
+                                        wedged=False)
     assert got["admit"]["admitted"] and got["lapsed"]["admitted"]
     assert not any(got[k]["admitted"] for k in ("unlanded", "lacks", "queued")) and not unknown["admitted"]
     assert "fix D has not landed, owner ATOM_D" in got["unlanded"]["reason"]
@@ -51,7 +53,33 @@ def test_every_leg_of_the_book_condition_is_reachable(tmp_path, monkeypatch):
 def test_no_declaration_admits_as_before(tmp_path, monkeypatch):
     monkeypatch.setattr(sim_runner, "LOG_FILE", tmp_path / "log.md")
     assert sim_runner.book_admission("head1", spec_path=tmp_path / "absent.yaml", today="2026-11-16",
-                                     carries=lambda c: False, queued=[])["admitted"]
+                                     carries=lambda c: False, queued=[], wedged=False)["admitted"]
+
+
+def test_an_open_publish_episode_outranks_a_queued_experiment_and_nothing_else(tmp_path, monkeypatch):
+    """Defect: 8-9 Dec, the fix for the refusing row had landed, yet queued experiments held the
+    publishing book about 30 h (sim-runner-log 19:55Z: yielding to spill-curve-f400-queued). The
+    partition: while the episode is open a queued or unreadable queue admits. While it is closed
+    the same queue yields. An open episode never admits a book lacking a required fix."""
+    landed = [{"commit": "aaa", "what": "fix A"}]
+    q = ["longjob-spill-curve-f400-queued.service"]
+    open_q = _admit(tmp_path, monkeypatch, rows=landed, queued=q, wedged=True)
+    open_unknown = _admit(tmp_path, monkeypatch, rows=landed, queued=None, wedged=True)
+    closed_q = _admit(tmp_path, monkeypatch, rows=landed, queued=q, wedged=False)
+    open_lacks = _admit(tmp_path, monkeypatch, carried=(), rows=landed, queued=q, wedged=True)
+    assert open_q["admitted"] and open_unknown["admitted"]
+    assert not closed_q["admitted"] and not open_lacks["admitted"]
+    assert "head1 does not carry aaa" in open_lacks["reason"]
+    assert "PRIORITY ZERO" in (tmp_path / "log.md").read_text()
+
+
+def test_the_episode_is_read_from_the_publishers_record(tmp_path):
+    p = tmp_path / "state.json"
+    p.write_text('{"wedge_since": 1796618607.0}')
+    assert sim_runner.publish_episode_open(p)
+    p.write_text('{"wedge_since": null}')
+    assert not sim_runner.publish_episode_open(p)
+    assert not sim_runner.publish_episode_open(tmp_path / "absent.json")
 
 
 def test_the_queued_units_are_read_from_systemd_and_a_failure_is_not_an_empty_queue():

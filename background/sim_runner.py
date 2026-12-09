@@ -500,8 +500,22 @@ def queued_long_jobs(runner=subprocess.run) -> list[str] | None:
     return [u for u in units if not unmet_awaits(u, runner=runner)]
 
 
+#: The publisher's wedge record: `wedge_since` is set while a publish episode is open.
+PUBLISH_GATE_STATE_FILE = PROJECT_DIR / "docs" / "observability" / ".publish_gate_state.json"
+
+
+def publish_episode_open(path: Path | None = None) -> bool:
+    """True while the publisher's record shows a wedge episode with no clean publish inside it.
+    Unreadable reads as closed, so the yield below stays the default when the record cannot say."""
+    try:
+        since = json.loads(Path(path or PUBLISH_GATE_STATE_FILE).read_text()).get("wedge_since")
+    except (OSError, ValueError, AttributeError):
+        return False
+    return isinstance(since, (int, float)) and not isinstance(since, bool) and since > 0
+
+
 def book_admission(head: str | None = None, *, spec_path: Path | None = None, today=None,
-                   carries=None, queued=...) -> dict:
+                   carries=None, queued=..., wedged=...) -> dict:
     """May the next book be built on this commit? Only if it carries every fix the declaration
     names, and only if no long job is queued for room.
 
@@ -510,6 +524,13 @@ def book_admission(head: str | None = None, *, spec_path: Path | None = None, to
     Then it was refused on the same rows. `code_admission` asks whether the code is origin's. This
     asks whether the book could change a refusing row, and whether a thesis run is waiting.
     Past the declaration's `expires`, the requirement lapses, with a log line saying so.
+
+    While a publish episode is open the book does NOT yield to a queued long job. Publishing is
+    priority zero (UNWEDGE_PUBLISH_PRIORITY_ZERO), and only a new book can close the episode. From
+    8 to 9 Dec, after the fix for the refusing row (35f24e2010) had landed, queued experiments held
+    the book for about 30 h: each retries every 60 s against this 300 s cycle, so each wins the
+    room the last one frees. `cycle_admission`'s measured budget still applies, so a book never
+    starts into memory a running job needs. The fix-carrying rows above still apply too.
     """
     import yaml
 
@@ -531,6 +552,11 @@ def book_admission(head: str | None = None, *, spec_path: Path | None = None, to
             elif not carries(str(row["commit"])):
                 reasons.append(f"{head} does not carry {row['commit']} ({row['what']}{owner})")
     waiting = queued_long_jobs() if queued is ... else queued
+    if (publish_episode_open() if wedged is ... else wedged) and waiting != []:
+        log("PRIORITY ZERO -- the publish episode is open, so the book does not yield to a queued "
+            "long job ({}); the measured cycle budget still applies".format(
+                ", ".join(waiting) if waiting else "queue unreadable"))
+        waiting = []
     if waiting is None:
         reasons.append("cannot tell whether a long job is queued for room (systemctl gave no answer)")
     elif waiting:
