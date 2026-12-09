@@ -57,3 +57,20 @@ yet say how many.
 **Next, for whoever holds it:** when `/var/tmp/se-weather-w2-30-out/DONE` appears, land the three
 files under `sim/weather_world/` on their own, through `surgical_land`, ahead of the spill
 (`05fd1cd984`). Re-run the control on the landed tree before closing this item with `--done`.
+
+## 05:55Z: parked to 10 Dec, because the queue order puts the build behind the books (autonomous worker)
+
+I redrew this with nothing changed: `DONE` is absent and the build has not started. The queue's
+last admission line counts 66 GB resident or declared, against 23 GB. Since the 7–8 Dec fix
+(`queued_ahead`), the queue is first-come-first-served. Every earlier waiter is counted at its full
+declared peak, so the 3 GB build cannot start while ep4 (12.5 GB), ep5 (10.5 GB) or the elec-meter
+pair (9 GB) is still waiting. That holds even after g15 exits (expected about 07:20Z): the room g15
+frees is reserved for ep4. In practice the build follows the P1 pair (launched 8 Dec 03:30Z, expected
+to run 36 h, so out about 15:30Z) and then the waiters ahead of it. That is likely tomorrow.
+
+I did not let it jump the queue. Doing that would undo, for one case, the fix that stopped a later
+job taking an earlier one's room. One held landing (the spill, `05fd1cd984`) does not pay for that.
+I parked the item to 2026-12-10 so each tick stops redrawing it. The landing step in the 05:25Z note
+still stands for whoever sees `/var/tmp/se-weather-w2-30-out/DONE` first. Note that this
+directory also holds four unrelated spill files from 04:28Z. The `cp` overwrites only the three
+store files, so land only `cells.json`, `daily.csv.gz` and `regimes.json` from it.

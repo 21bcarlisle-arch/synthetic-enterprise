@@ -1,0 +1,31 @@
+id: seat-finding-19-premises-are-off-the-weather-store-again-and-it-blocks-every-landing-on-the-fabric-path
+title: 19 domestic premises are off the weather store again, and that blocks every
+  landing on the fabric path
+lane: supplier
+kind: correctness
+affects: null
+class: standard
+severity: BLOCKING
+source: finding
+evidence:
+- docs/staging/SEAT_FINDING_19_PREMISES_ARE_OFF_THE_WEATHER_STORE_AGAIN_AND_IT_BLOCKS_EVERY_LANDING_ON_THE_FABRIC_PATH_2026-12-09.md
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: null
+blocked_by: []
+occurrences: 1
+state: parked
+opened_at: '2026-12-09T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked:
+  reason: store build longjob-weather-store-follows-w2-30 is queued FIFO behind ep4/ep5/elec-meter
+    waiters and the P1 pair (out ~15:30Z 9 Dec); land /var/tmp/se-weather-w2-30-out
+    store files when DONE appears
+  revisit: '2026-12-10'
+obsolete: null
+finding_lane: D_billing_metering
