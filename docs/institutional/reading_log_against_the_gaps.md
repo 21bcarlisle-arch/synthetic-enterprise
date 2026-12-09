@@ -323,6 +323,55 @@ active choice against rolling to the default.**
 - *If it holds:* 35/65 stays, labelled inferred, and the CMA and Ofgem pair stays a band rather than a
   point.
 
+### G8. How fast a live account's credit refund must be, and how fast it is (depth: detailed, held)
+
+Taken from the queue on 9 Dec (drawn item `knowledge-queue-payments-and-direct-debit`). It is the payments
+page's residual (2): SLC 27.16 requires a credit refund "in a timely manner" on request and names no number
+of days. This is supplier operations and rules (grade R).
+
+**Q. Two things that are easy to run together, kept apart.** (a) *Requirement:* does any GB rule, decision or
+guidance put a number of days on a refund a customer on supply asks for? (b) *Practice:* how many working
+days do suppliers take, from request to money in the bank? A closing account is a third case and is **not**
+this gap: GSoP reg 6D (SI 2019/218, from 1 May 2019) fixes 10 working days from the final bill, with
+compensation, and it is already sourced (`home_moves.md` §8.8) and built (`company/billing/credit_refund.py`).
+
+**Held** under the just-in-time rule. It is read when a refund *request* path for a live account is built:
+the page's pain-point row *Excess credit and refund friction* (signal: refund cycle time), which today has no
+build.
+
+| Candidate | Year · countries | Grade · transferability | Verdict | What it bears on |
+|---|---|---|---|---|
+| Ofgem, *Compliance Bulletin* June 2021, §1.4 and §1.8–1.13 | 2021 · GB | regulator · UK | READ (§1) | (a): restates SLC 27.16 as "refund any credit within a timely manner, unless the supplier considers that it is fair and reasonable not to do so", with the reasons given (§1.12). Its case studies (Robin Hood Energy 2020, over 17,000 customers; ENSTROGA, a refund backlog) are delays Ofgem acted on, **with no days figure** given as the line crossed |
+| Ofgem, *Ofgem reforms could see credit balances of around £1.4bn automatically returned* (press release, 17 Mar 2021) and the *Reducing credit balance mutualisation* consultation | 2021 · GB | regulator · UK | READ (release) | (a): proposed an annual auto-refund of credit above £0 on the contract anniversary for fixed-DD customers, "rolled out from 2022" if confirmed. On a requested refund the release says only "promptly, unless there are reasonable grounds not to". **Whether the auto-refund was adopted is not established**: the consultation shows "closed (with decision)", and the decisions it links (fixed DD rules, Aug 2022; ongoing requirements and exit arrangements) are listed, not read |
+| Ofgem, *Decision: strengthening fixed direct debit rules* (Aug 2022) | 2022 · GB | regulator · UK | READ in part (payments page theory, SLC 27.15) | (a): removed SLC 27.15's conditional parts. Not yet read for any change to 27.16 or for the auto-refund's fate |
+| Ofgem, *Customers entitled to automatic compensation for switching problems from 1 May* (30 Apr 2019) | 2019 · GB | regulator · UK | READ | The closing-account clock only: "within 10 working days of a final bill being issued", £30 (a further £30 if that is late). It speaks of switching. It is an **upper analogue** for (b), not a rule for a live account |
+| British Gas, *How to claim a refund from your energy account* (live page, read 9 Dec 2026) | 2026 · GB | supplier practice · UK | READ | (b): live-account refund "usually within 5-8 working days" to the DD bank account. Conditions: in credit, nothing due in the next 3 days, an actual-read bill in the last 28 days; may refuse if "your payments look about right" |
+| Octopus Energy, *Getting a refund from Octopus just got faster* (blog, 23 Dec 2025) | 2025 · GB | supplier practice · UK | READ | (b): "most refunds now land in your account within four days, instead of 7 to 10 working days", credited to a move of its DD rails to GoCardless. One supplier's own claim, with no distribution |
+| OVO, *Direct debit review* help page (already cited on the page) | — · GB | supplier practice · UK | READ (eligibility only) | (b): eligibility conditions (90 days open, two DD payments, a read within 28 days, at least £5). No time to pay is stated |
+| Which?, *Common energy company complaints* (Oct 2021, n=8,803) and *Does your energy company owe you £100s?* (Oct 2019) | 2019–2021 · GB | consumer survey, self-selected · UK | READ in part (page evidence) | (b): 9% of payment complainants struggled to get a credit refund (2021). A search summary attributes to the 2019 piece "only 46%" of surveyed customers owed money refunded correctly. That figure is unverified at source. Neither gives a time |
+| E.ON, EDF, Scottish Power refund pages | 2026 · GB | supplier practice · UK | LISTED | (b): third-party summaries quote E.ON's 10 working days after a switch and EDF's 14 days after a final bill. Both are closing-account figures, and both are unverified at source |
+| Energy Ombudsman annual and quarterly reports | 2016–2025 · GB | ombudsman · UK | LISTED | (b): complaint volumes on refunds, the only place a delay distribution could appear |
+| OpenAlex, three queries (below) | 2012– · GB and all | — | SEARCHED, none on point | (a) and (b): the scholarly index does not carry supplier refund operations |
+
+**ABSENCE (provisional) for (a): no GB rule, decision or guidance puts a number of days on a live account's
+requested refund.**
+- *Searched:* OpenAlex on 9 Dec, "energy supplier credit balance refund", "direct debit credit balance refund
+  energy consumers" and "utility customer refund delay overpayment", UK-only (294, 48 and 10 hits) and
+  unrestricted (5,218, 999 and 254). None was on GB energy refunds. Ofgem's own publications were searched directly.
+- *Closest:* reg 6D's 10 working days, which applies to a closing account, and Ofgem's "promptly".
+- *Why they fall short:* reg 6D is written for the final bill. SLC 27.16 is deliberately principles-based, and
+  Ofgem's 2021 enforcement names delays without naming the day that made them delays.
+- *Still to read:* the Aug 2022 decisions, for the auto-refund's fate. If it was adopted, the anniversary
+  refund is a second, dated clock for fixed-DD customers.
+- *If it holds:* the requirement stays "timely" with no days. A company that wants a bound can borrow reg 6D's
+  10 working days as its own policy, labelled as a borrowed analogue (F11: it is the stricter reading).
+
+**Finding for (b): practice is published for two suppliers, and it sits inside the closing-account clock.**
+British Gas states 5–8 working days. Octopus states 7–10 working days until Dec 2025 and about 4 days after.
+Both are a supplier's own typical figure, not a distribution, and say nothing about the refused or conditional
+share, which is what the pain point is about. The range **4–10 working days** is a stated belief from two
+suppliers, never a measured market figure. The request rate stays the page's labelled wide belief (no GB figure).
+
 ## The steer's GLM question: do our world checks test against data held back from fitting?
 
 First pass, 11 Nov. It is mixed, and this is not yet a census of every world check.
@@ -354,7 +403,6 @@ recorded as such.
 - what a customer is worth: the discount rate (a placeholder of 8%)
 - who lives where: the direct-debit payment gap (selection or cause)
 - the first-year blind spot: the split between fixed and variable direct debit
-- payments and direct debit: refund speed (the licence names no number of days)
 - the customer-needs framework: willingness to pay by band
 - unbilled energy, back-billing and payments: the reaction GAPs in each pain-point table
 
