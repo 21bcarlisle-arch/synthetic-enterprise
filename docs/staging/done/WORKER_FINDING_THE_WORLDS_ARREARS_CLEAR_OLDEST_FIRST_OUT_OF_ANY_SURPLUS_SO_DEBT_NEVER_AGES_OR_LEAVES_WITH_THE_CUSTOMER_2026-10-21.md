@@ -326,3 +326,11 @@ cut food and energy together.
 short of money cuts", to state stock vs demand and what the JRF/ONS rows can and cannot say about it. Then flip one
 variable: `owed_total` → this month's bill in the pro-rata line only. Pre-register against the depth column before the
 run. It is decided blind to company results.
+
+## Closed 2026-12-09 (worker tick): done against 5c0eeeb489
+
+The title's premise was refuted at step 1 (21 Oct): the world's debt does age, and leavers do carry it. The one build
+question left, depth, was the shortfall rule. It was built behind a switch (f9bbffbfd9) and turned on by default at
+5c0eeeb489 once D1-D5 held on two dice seeds. Depth at Q4 2023 went from 1.6-1.7 to 4.3-5.1 months. 6b81d3b25a then
+counted held money as a part payment. Nothing on this page is still open as world work. The per-bill path's
+double payment (23:50 section) is gap 4 of `simulation/payment_behaviour_source.py` and is still named there.
