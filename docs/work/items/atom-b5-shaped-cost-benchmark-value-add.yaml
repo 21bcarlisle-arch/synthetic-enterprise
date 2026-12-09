@@ -1,0 +1,28 @@
+id: atom-b5-shaped-cost-benchmark-value-add
+title: 'B5_shaped_cost_benchmark_value_add: level 0 -> 3 (idle) -- DISCOVER/FRAME
+  only: BUILD is epoch-gated, do NOT write BUILD code'
+lane: supplier
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#B5_shaped_cost_benchmark_value_add
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: B5_shaped_cost_benchmark_value_add
+blocked_by: []
+occurrences: 1
+state: done
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: '2026-12-09T12:09:29+00:00'
+chosen_by: null
+done_evidence: 1182864ba
+parked: null
+obsolete: null
+finding_lane: B_commercial
+held: null
