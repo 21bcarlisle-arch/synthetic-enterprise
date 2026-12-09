@@ -89,3 +89,10 @@ read them, which is why the publisher grade is the one that counts.
 - The METER_TYPE breach is a disagreement between the page header (`Smart`, set by `generate_customer_data`) and the
   meter type on the ledger's bill. I have not yet established which of the two is wrong. That is the next question,
   and it is handed on.
+
+### Disposition (re-draw, 2026-12-09)
+
+This item was drawn again after this finding landed (18f86fe285, on origin). The premise is spent: done-means
+(each invariant named cleared or firing, with count and denominator) is met above. The remainder, which is why the
+two read_duty invariants still fire, is carried by `two-read-duty-invariants-still-refuse-the-head-publish`. No second
+sample was launched.
