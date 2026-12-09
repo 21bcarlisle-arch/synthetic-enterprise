@@ -1490,6 +1490,24 @@ class LivePaymentTriad:
                 owed -= e.amount_gbp
         return round(owed, 2)
 
+    @staticmethod
+    def _dunning_tone(event, segment: str, bill_month: str,
+                      period_end: Optional[str]) -> Optional[str]:
+        """The tone of the arrears letter the company sent for a failed domestic bill, read as
+        the world reads any letter: its tone, through `collections_tone_for`, keyed by the bill's
+        last day as the arrears engine keys it. None for a paid bill, a business bill, or with
+        `world_payment_truth.DUNNING_TONE_MOVES_THE_LATER_SETTLEMENT` off."""
+        if (event.result != "failed" or normalise_segment(segment) != RESIDENTIAL
+                or not world_payment_truth.DUNNING_TONE_MOVES_THE_LATER_SETTLEMENT):
+            return None
+        from company.interfaces.collections_communication import collections_tone_for
+        if period_end:
+            last_day = period_end[:10]
+        else:
+            year, month = int(bill_month[:4]), int(bill_month[5:7])
+            last_day = (date(year + month // 12, month % 12 + 1, 1) - timedelta(days=1)).isoformat()
+        return collections_tone_for(event.customer_id, last_day)
+
     def _method_for(self, customer_id: str, fuel: str = "electricity") -> str:
         """The supply point's method, from the world's one channel draw -- the one
         `SimInterface.get_payment_method` reports for it. The fuel must be the supply
@@ -2046,7 +2064,9 @@ class LivePaymentTriad:
         # the household pays this bill off after all -- its own substream, so no draw above moves
         # -- and the cash waits in the queue until the run reaches that day.
         settled_on = (None if final_exit is not None or budget_unpaid
-                      else later_settlement_date(event, segment=segment))
+                      else later_settlement_date(
+                          event, segment=segment,
+                          tone=self._dunning_tone(event, segment, bill_month, period_end)))
         window_end = presented_on + timedelta(days=early_contact.EARLY_WINDOW_DAYS)
         if (event.result == "failed" and not budget_unpaid and early_contact.EARLY_CONTACT_SHARE
                 and self._contacts_received is not None

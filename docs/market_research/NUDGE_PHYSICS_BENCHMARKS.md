@@ -16,6 +16,34 @@ before treating any range below as final.
 | Debt-collection letter tone/framing | additive uplift in payment response | +3 to +10pp | M (cross-sector: tax/fines, not energy) | Cabinet Office/BIT, "Applying Behavioural Insights to Reduce Fraud, Error and Debt" (2012) |
 | Commitment devices (opt-in payment plans) | relative reduction in missed-payment probability | 20-40% | H (phenomenon) / L (magnitude - imported from savings-product studies) | Ashraf, Karlan & Yin (2006) QJE 121(2); Thaler & Benartzi (2004) JPE 112(S1) |
 
+## Where a dunning letter's tone acts (2026-12-09)
+
+**What the evidence measures.** The reminder-letter trials behind the tone row were sent to people
+who had *already* failed to pay: HMRC's letters to taxpayers with outstanding debts ("nine out of
+ten people pay their tax on time"), whose best social-norm wording raised payment by about 5
+percentage points nationally and more with local norms (up to about 15 pp for town-level norms), as
+reported by secondary summaries of BIT's 2012 paper and Hallsworth, List, Metcalfe and Vlaev (NBER
+w20007). The outcome is whether the debt is paid after the letter arrives, not whether the original
+bill was paid on time. So the evidence is about the response to a demand for a debt that is already
+overdue.
+
+**Where the world puts it.** The world's later-settlement draw
+(`simulation/payment_behaviour_source.later_settlement_date`) is that response: whether, and when, a
+household pays off a domestic bill that has already failed. A household whose hidden susceptibility
+matches the tone the company sent gets a higher share of failed bills repaid, by an additive
+uplift drawn per household from the row's +3 to +10 pp. The automatic Direct Debit re-presentation
+comes before any arrears letter, so the tone never moves it. Before 2026-10-12 the arrears engine
+applied the tone to a bill's *first* on-time probability. That put it on a payment made before any
+dunning letter existed, so the move to one payment truth (which dropped that wiring) is not undone.
+The tone moves to where the evidence puts it.
+
+**GAP: a tone matched to the household.** The trials compare message *content* (social norms,
+personalisation, stated consequences) and report one average effect per message. None found
+measures a household-specific response to empathetic against firm wording. The world's hidden
+susceptibility split (`nudge_physics._TONE_SUSCEPTIBILITY_WEIGHTS`) is a modelling belief, not an
+established fact. Its magnitude is the row's range. Its existence is what the company's A/B has to
+discover, and it may find none.
+
 ## Cross-cutting notes
 - Only Opower (usage) and the UK switching-rate trend are energy-sector-specific studies; the rest
   are cross-domain imports (retirement savings, tax debt, retail pricing, lab tasks) - directionally

@@ -63,3 +63,32 @@ another act the world does not price. The difference would still do nothing.
 **What it does not do.** It does not make the tone a lever. That is the world change named above,
 decided blind to company results, and it stays open. Prereg §16's `flat` arm was run with the firm
 tone. By §17's byte-identical evidence that difference did nothing, so the §16 reading stands as it is.
+
+## Closed 2026-12-09: the tone reaches the later settlement, where the evidence puts it
+
+**The world change, made before any supplier result was seen.** The reminder-letter trials behind
+the +3–10pp anchor were sent to people who had already missed a payment, and they measure whether
+the debt was then paid. So the tone does not go back onto a bill's first on-time probability (the
+engine's old placement, which came before any letter existed). It goes onto the triad's
+later-settlement draw: a household whose hidden susceptibility matches the tone repays a larger
+share of its failed bills (`nudge_physics.tone_settlement_uplift`, added to `repaid` in
+`later_settlement_date`). The automatic DD re-presentation comes before any letter and is not
+moved. Switch: `world_payment_truth.DUNNING_TONE_MOVES_THE_LATER_SETTLEMENT`, on. K8:
+`NUDGE_PHYSICS_BENCHMARKS.md`, "Where a dunning letter's tone acts", which also files the GAP that
+no published trial measures a tone *matched to the household*.
+
+**Numbers at real inputs** (3,000 synthetic households × 24 months at HIGH stress, failed bills
+only): repaid share 0.4886 → 0.5197 (empathetic) / 0.5125 (firm) on pay-on-receipt, and 0.9608 →
+0.9749 / 0.9712 on DD. Matched households gain 3–10pp, and the book gains about 1.4–3.1pp.
+
+**The flat arm is one tone again** (`FLAT_SUPPLIER_POLICY.tone_mode = "firm_toned"`), as
+`test_the_tone_differs_iff_the_payment_truth_reads_it` required once the triad read it.
+
+**The triad's pinned figures.** On the shipped world the first block does not move. The old-world
+block (35% tiers, flat 0.5) moves its ageing gap 0.1629 → 0.1513, so the switch is off for every
+later block, following that file's convention.
+
+**Not done here.** Tone changes whether a failed bill is
+later repaid, so it can now reach `total_bad_debt_gbp` through the repayments the one truth
+carries. That is a prediction, not a measurement, until a book pair is run. Found beside it:
+`SEAT_FINDING_THE_ONE_PAYMENT_TRUTH_DROPS_THE_FUEL_POVERTY_PAYMENT_EFFECT_2026-12-09.md`.

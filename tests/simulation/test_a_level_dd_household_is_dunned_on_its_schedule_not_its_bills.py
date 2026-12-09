@@ -42,7 +42,7 @@ AF31_ELEC = [
 def triad(monkeypatch):
     monkeypatch.setattr(household_budget, "BUDGET_DECIDES_PAYMENT", False)
     monkeypatch.setattr(lpt.early_contact, "EARLY_CONTACT_SHARE", 0.0)
-    monkeypatch.setattr(lpt, "later_settlement_date", lambda event, segment="resi": None)
+    monkeypatch.setattr(lpt, "later_settlement_date", lambda event, segment="resi", tone=None: None)
     t = LivePaymentTriad()
     t._method_for = lambda cid, fuel="electricity": DIRECT_DEBIT
     return t
@@ -130,7 +130,7 @@ def test_a_repaid_return_cures_though_the_seasonal_debit_stays(triad, monkeypatc
     """Repaying the missed collection meets the schedule, so the journey cures, though bills the
     level amount has not yet covered are still unpaid past their due dates."""
     _fail_months(monkeypatch, ["2025-01"])
-    monkeypatch.setattr(lpt, "later_settlement_date", lambda event, segment="resi": (
+    monkeypatch.setattr(lpt, "later_settlement_date", lambda event, segment="resi", tone=None: (
         date.fromisoformat(event.due_date) + timedelta(days=20) if event.result == "failed" else None))
     journeys = _replay(triad, "SEAS-REPAID", SEASONAL, lambda m: (f"{m}-05", 60.00))
     assert [j["exit"] for j in journeys] == ["cured"], journeys
@@ -189,12 +189,12 @@ def test_a_missed_instalment_not_made_good_holds_the_journey_and_a_made_good_one
     _fail_months(monkeypatch, ["2025-01"])
     repaid = LivePaymentTriad()
     repaid._method_for = lambda cid, fuel="electricity": DIRECT_DEBIT
-    monkeypatch.setattr(lpt, "later_settlement_date", lambda event, segment="resi": (
+    monkeypatch.setattr(lpt, "later_settlement_date", lambda event, segment="resi", tone=None: (
         date.fromisoformat(event.due_date) + timedelta(days=20) if event.result == "failed" else None))
     good = _replay(repaid, "SEAS-MADE-GOOD", SEASONAL, lambda m: (f"{m}-05", 60.00))
     assert [j["exit"] for j in good] == ["cured"], good
 
-    monkeypatch.setattr(lpt, "later_settlement_date", lambda event, segment="resi": None)
+    monkeypatch.setattr(lpt, "later_settlement_date", lambda event, segment="resi", tone=None: None)
     _replay(triad, "SEAS-NEVER-GOOD", SEASONAL, lambda m: (f"{m}-05", 60.00))
     still_open, cured, journeys = _journey_state(triad, "SEAS-NEVER-GOOD", date(2025, 6, 30))
     assert journeys, "the return must open a journey, or the hold below proves nothing"
@@ -210,7 +210,7 @@ def test_an_account_that_left_level_dd_is_dunned_on_its_bills(triad, monkeypatch
     that met everything asked and the journey cured on 6 Mar, with GBP 260 owed on bills past their
     due dates. Walked on its bills, it does not cure while a bill due is unpaid."""
     _fail_months(monkeypatch, ["2025-01"])
-    monkeypatch.setattr(lpt, "later_settlement_date", lambda event, segment="resi": (
+    monkeypatch.setattr(lpt, "later_settlement_date", lambda event, segment="resi", tone=None: (
         date.fromisoformat(event.due_date) + timedelta(days=20) if event.result == "failed" else None))
     level_months = {"2024-10", "2024-11", "2024-12"}
     _replay(triad, "SEAS-LEFT", SEASONAL,
@@ -265,13 +265,13 @@ def test_a_left_level_household_one_bill_behind_does_not_cure_on_each_due_date(t
     _fail_months(monkeypatch, ["2025-01"])
     made_good = LivePaymentTriad()
     made_good._method_for = lambda cid, fuel="electricity": DIRECT_DEBIT
-    monkeypatch.setattr(lpt, "later_settlement_date", lambda event, segment="resi": (
+    monkeypatch.setattr(lpt, "later_settlement_date", lambda event, segment="resi", tone=None: (
         date.fromisoformat(event.due_date) + timedelta(days=20) if event.result == "failed" else None))
     _replay(made_good, "LEFT-MADE-GOOD", LEFT_SQUARE, _left_square)
     _open, cured_good, _j = _journey_state(made_good, "LEFT-MADE-GOOD", date(2025, 6, 30))
     assert cured_good, "a left-level household that made its missed bill good must be able to cure"
 
-    monkeypatch.setattr(lpt, "later_settlement_date", lambda event, segment="resi": None)
+    monkeypatch.setattr(lpt, "later_settlement_date", lambda event, segment="resi", tone=None: None)
     _replay(triad, "LEFT-BEHIND", LEFT_SQUARE, _left_square)
     ledger = triad._ledger_book.ledger(lpt.account_of("LEFT-BEHIND"))
     still_open, cured, journeys = _journey_state(triad, "LEFT-BEHIND", date(2025, 6, 30))

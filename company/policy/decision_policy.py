@@ -559,13 +559,14 @@ VALUE_ARM_CAPPED_LEARNED_IN_PERCENT_POLICY = replace(
 #: offers go out in one framing. Every other field is CURRENT_POLICY's, pinned by
 #: `test_the_flat_supplier_policy_differs_from_current_in_exactly_the_per_customer_fields`.
 #: SEAT_FINDING_B11_THE_FLAT_SUPPLIER_ARM_HAS_NO_DOOR_ON_A_VARIED_BOOK_2026-10-16.
-#: THE TONE IS NOT ONE OF THEM (2026-10-24). Since the world went to one payment truth the triad's
-#: draws read no dunning tone, so a flat arm that changed it would carry a difference that does
-#: nothing. It comes back when the triad reads it, and the test keyed to that says when.
+#: THE TONE IS ONE OF THEM AGAIN (2026-12-09): one firm letter for everyone. From 24 Oct to 9 Dec
+#: it was left out, because the triad's draws read no dunning tone. The triad's later-settlement
+#: draw now reads it (`world_payment_truth.DUNNING_TONE_MOVES_THE_LATER_SETTLEMENT`), and
+#: `test_the_tone_differs_iff_the_payment_truth_reads_it` keys the field to that.
 #: SEAT_FINDING_THE_COLLECTIONS_TONE_REACHES_NO_PAYMENT_SINCE_THE_WORLD_WENT_TO_ONE_PAYMENT_TRUTH_2026-10-22.
 FLAT_SUPPLIER_POLICY = replace(
     CURRENT_POLICY, name="flat_supplier", retention_discount_mode="flat", flat_discount_pct=0.0,
-    retention_tiers=(), framing_mode="gain_framed")
+    retention_tiers=(), framing_mode="gain_framed", tone_mode="firm_toned")
 
 
 # ---- THE RUN'S POLICY, for consumers that are not handed one ----------------

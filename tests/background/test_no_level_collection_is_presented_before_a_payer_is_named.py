@@ -38,7 +38,7 @@ MONTHS = [
 def triad(monkeypatch):
     monkeypatch.setattr(household_budget, "BUDGET_DECIDES_PAYMENT", False)
     monkeypatch.setattr(lpt.early_contact, "EARLY_CONTACT_SHARE", 0.0)
-    monkeypatch.setattr(lpt, "later_settlement_date", lambda event, segment="resi": None)
+    monkeypatch.setattr(lpt, "later_settlement_date", lambda event, segment="resi", tone=None: None)
     real = lpt.generate_payment_event
 
     def collected(cid, period_index, due, amount, stress, method, **kw):

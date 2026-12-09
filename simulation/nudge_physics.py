@@ -132,3 +132,14 @@ def tone_effectiveness_multiplier(customer_id: str, tone: str) -> float:
     lo, hi = _MATCHED_TONE_UPLIFT_RANGE
     frac = _stable_fraction("tone_uplift_" + customer_id)
     return 1.0 + lo + frac * (hi - lo)
+
+
+def tone_settlement_uplift(customer_id: str, tone: str | None) -> float:
+    """Additive rise in the share of a household's FAILED domestic bills it later pays off, from
+    the dunning letter's tone. 0.0 unless its hidden susceptibility matches. Same household draw
+    as `tone_effectiveness_multiplier`, applied where the evidence measures it: whether an
+    overdue debt is paid after the letter arrives (NUDGE_PHYSICS_BENCHMARKS.md, "Where a dunning
+    letter's tone acts")."""
+    if tone is None:
+        return 0.0
+    return tone_effectiveness_multiplier(customer_id, tone) - 1.0

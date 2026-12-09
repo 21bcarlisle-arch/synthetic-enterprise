@@ -65,6 +65,15 @@ UNIFIED = True
 #: `docs/market_research/debt_realism_three_world_fidelity_gaps.md` s.1a.
 GONE_HOUSEHOLD_PAYS_NO_LUMP = True
 
+#: THE DUNNING LETTER'S TONE REACHES THE ONE PAYMENT TRUTH (2026-12-09). Since `UNIFIED`, the tone
+#: the company chose for a bill (`collections_tone_for`) reached only the engine's fallback bills,
+#: and on the first payment, before any letter exists. ON, the triad hands it to its later-
+#: settlement draw, where the reminder-letter evidence measures it: a matched household repays more
+#: of its failed bills (`nudge_physics.tone_settlement_uplift`). A world correction made before any
+#: supplier result was seen. Off brings back the book without it. Knowledge:
+#: `docs/market_research/NUDGE_PHYSICS_BENCHMARKS.md`, "Where a dunning letter's tone acts".
+DUNNING_TONE_MOVES_THE_LATER_SETTLEMENT = True
+
 #: The behavioural-record key the run writes and the arrears engine reads.
 RECORD_KEY = "world_payment_truth"
 

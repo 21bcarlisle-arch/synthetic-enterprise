@@ -536,7 +536,8 @@ def _add_months(d: date, months: int) -> date:
 
 
 def later_settlement_date(event: PaymentEvent, segment: str = "resi",
-                          seed: Optional[int] = None) -> Optional[date]:
+                          seed: Optional[int] = None,
+                          tone: Optional[str] = None) -> Optional[date]:
     """The date the world's household pays an unpaid domestic bill off, or None if it does not.
 
     Only a domestic `failed` bill is ever settled here: a paid or late bill already carries its
@@ -549,6 +550,12 @@ def later_settlement_date(event: PaymentEvent, segment: str = "resi",
     bill's record stays `failed` (the return happened and the supplier saw it); only its
     settlement date changes. One not cured has passed 90 days unpaid by its earliest settlement,
     and is never repaid with its method's `never_repaid_share`.
+
+    `tone` is the dunning letter's tone the company chose for this bill (the triad reads it through
+    `collections_tone_for`). A household whose hidden susceptibility matches it repays more of its
+    unpaid bills: `nudge_physics.tone_settlement_uplift`, added to the repaid share. The
+    re-presentation above is automatic and comes before any letter, so the tone never moves it.
+    None, the default, is the world without the letter.
     """
     if event.result != "failed" or is_business(segment):
         return None
@@ -563,6 +570,9 @@ def later_settlement_date(event: PaymentEvent, segment: str = "resi",
                           + timedelta(days=DEBT_OBJECTION_MIN_DAYS_OUTSTANDING))
     u = _period_substream(base_seed, _LATER_SETTLEMENT_SUBSTREAM_BASE, event.period_index).random()
     repaid = 1 - never_repaid_share(event.payment_method)
+    if tone is not None:
+        from simulation.nudge_physics import tone_settlement_uplift
+        repaid = min(1.0, repaid + tone_settlement_uplift(event.customer_id, tone))
     if u < repaid * LATER_SETTLEMENT_WITHIN_FIRST_WINDOW_SHARE:
         return _add_months(objectionable_from, LATER_SETTLEMENT_FIRST_WINDOW_MONTHS)
     if u < repaid:

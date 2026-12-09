@@ -37,7 +37,7 @@ PER_CUSTOMER_FIELDS = {"name", "retention_discount_mode", "flat_discount_pct", "
 #: Extend this when the triad's draw moves.
 PAYMENT_TRUTH_PATH = ("background/live_payment_triad.py", "simulation/payment_behaviour_source.py",
                       "simulation/payment_seam_adapter.py", "simulation/world_payment_truth.py")
-TONE_READERS = ("collections_tone_for", "tone_effectiveness_multiplier")
+TONE_READERS = ("collections_tone_for", "tone_effectiveness_multiplier", "tone_settlement_uplift")
 WINDOW_END = "2017-12-31"
 #: The withheld reasons a renewal can carry WITHOUT being given a cut. Any other reason was
 #: asked after the cut, so an unknown new reason counts against the flat arm.
@@ -91,8 +91,9 @@ def test_every_household_gets_one_framing_and_the_tone_current_gives_it():
         "gain_framed", "loss_framed"}
     assert {framing_type_for(FLAT_SUPPLIER_POLICY, c, "2018-01-01") for c in ids} == {
         "gain_framed"}
-    assert {tone_for(FLAT_SUPPLIER_POLICY, c, "2018-01-31") for c in ids} == {
-        tone_for(CURRENT_POLICY, c, "2018-01-31") for c in ids}
+    assert {tone_for(CURRENT_POLICY, c, "2018-01-31") for c in ids} == {
+        "empathetic_toned", "firm_toned"}
+    assert {tone_for(FLAT_SUPPLIER_POLICY, c, "2018-01-31") for c in ids} == {"firm_toned"}
 
 
 def _arm(run) -> dict:

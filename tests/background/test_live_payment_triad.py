@@ -1761,6 +1761,13 @@ def test_q3_EVERY_PUBLISHED_FIGURE_IS_UNCHANGED_BY_THE_NEW_LEGS(monkeypatch):
     fewer late DDs are flagged wrongly, and ageing moves 0.3395124717 -> 0.3374409086. With the switch
     off it reproduces the eighth change's values exactly, so it is off for every block after the first.
 
+    NOT RE-PINNED 2026-12-09 FOR A TENTH WORLD CHANGE: the dunning letter's tone moves the later
+    settlement (world_payment_truth.DUNNING_TONE_MOVES_THE_LATER_SETTLEMENT). On this book's shipped
+    world the first block does not move: it has too few failed bills for the matched uplift to flip
+    one. In the old-world block it can, with the 3/12/35% tiers and the flat 0.5 (pre_dd ageing
+    0.1629183071 -> 0.1513463439). So the switch is off for every block after the first, which
+    reproduces the ninth change's values exactly.
+
     HELD AT THE NEVER-FORGETS COMPANY since 2026-12-01 (atom D27): every pin here is a history of
     WORLD changes, read by the run-spanning company the live triad was built as until then. The live
     company is now the organ's own window; its figures are held by
@@ -1775,6 +1782,7 @@ def test_q3_EVERY_PUBLISHED_FIGURE_IS_UNCHANGED_BY_THE_NEW_LEGS(monkeypatch):
     assert round(result["belief_population_mix"].gap, 10) == 0.0533333333
     assert round(result["ageing"].gap, 10) == 0.3374409086  # was 0.3395124717: a DD is never late
 
+    monkeypatch.setattr(lpt.world_payment_truth, "DUNNING_TONE_MOVES_THE_LATER_SETTLEMENT", False)
     import simulation.arrears_engine as ae
     monkeypatch.setattr(ae, "A_DD_IS_NEVER_LATE", False)
     dd_late = _build_triad().measure()

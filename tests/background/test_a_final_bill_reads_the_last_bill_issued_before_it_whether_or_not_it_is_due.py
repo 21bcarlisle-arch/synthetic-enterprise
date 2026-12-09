@@ -30,7 +30,7 @@ def asked(monkeypatch):
     """Every amount the world presented, keyed by (leg, period index), every draw collected."""
     monkeypatch.setattr(household_budget, "BUDGET_DECIDES_PAYMENT", False)
     monkeypatch.setattr(lpt.early_contact, "EARLY_CONTACT_SHARE", 0.0)
-    monkeypatch.setattr(lpt, "later_settlement_date", lambda event, segment="resi": None)
+    monkeypatch.setattr(lpt, "later_settlement_date", lambda event, segment="resi", tone=None: None)
     monkeypatch.setattr(lpt, "FINAL_BILL_ASKS_THE_LEVEL_DEBIT", True)
     real = lpt.generate_payment_event
     seen: dict = {}
