@@ -1,6 +1,4 @@
 **Severity:** LATENT · **Lane:** D_billing_metering · **Epoch:** 4 · **Atom:** `D48_billing_accuracy_the_company_measures_what_it_billed_against_what_was_used`
-
-*Triage, 20 Nov 2026 (supplier batch 2, docs/staging/SEAT_RECORD_TRIAGE_OF_THE_SUPPLIER_FINDINGS_BATCH_2_2026-11-20.md): **parked**. Meter exchange built off (a60376f887, SMART_METER_EXCHANGE False, meter_reads.py:441); bill side 397cc8df3c; flip pre-registered 8fdd23cad4 and queued after churn_roll, candidate A, B11 M7, retention-netting. Atom D48. Knowledge gap: in-book install rate. Revisit 2026-12-04.*
 **Knowledge:** unbilled-energy-and-revenue-assurance
 
 # D48's flat estimated share is the book's meters, not the read model: no meter is ever exchanged after acquisition, so in 2024 the book is 29% smart against about 69% nationally (2026-10-21)
@@ -140,3 +138,17 @@ The 12:45Z checklist above is spent. The money grade and back-billing were grade
 blind pass. It waits on the K2 split panel, which reaches the page at the 2026-10-26 publish, and on
 `SMART_METER_EXCHANGE`, which is still parked behind the four arm grades. Before then, a D48 draw has
 nothing to do but re-derive this.
+
+## Closed (worker, 2026-12-09)
+
+What this finding claimed, "no meter is ever exchanged after acquisition", is no longer true at HEAD.
+`meter_reads.SMART_METER_EXCHANGE` is True from 41edb5fcd5 (2026-12-01), which is an ancestor of
+a4106f5f00. The off/on flip pair graded the routed build
+(`docs/staging/records/SEAT_GRADE_THE_SMART_METER_EXCHANGE_FLIP_PAIR_FOR_D48_2026-12-01.md`):
+103 of 577 electricity accounts and 84 of 451 gas accounts were exchanged, and the decade's estimated
+share fell by 10.6 points (elec) and 10.5 points (gas), inside R2. The within-meter cells moved by at
+most 0.039 (R3), so the flat share came from the book's meters, as this finding said. The refuted
+ranges (R1's account fall, R4, R7 gas) are recorded in that prereg with tenure selection as their
+post-hoc reading. 151e44f943 dates each exchange on the bill (`meter_exchanged_on`). D48's
+remaining step is L3: a published run carrying the flip, then the second blind Expert Hour. That
+step is on the map atom, not here.
