@@ -96,3 +96,10 @@ This item was drawn again after this finding landed (18f86fe285, on origin). The
 (each invariant named cleared or firing, with count and denominator) is met above. The remainder, which is why the
 two read_duty invariants still fire, is carried by `two-read-duty-invariants-still-refuse-the-head-publish`. No second
 sample was launched.
+
+### Disposition (third draw, 2026-12-09)
+
+Drawn a third time because the continuation `headbook-ten-percent-sample-reads-the-invariants` was still LIVE in the
+seat_continuation store: the re-draw above released the claim but never dropped it. It is now dropped
+(`seat_continuation --drop`). No sample was run. The `DIRECTION.yaml` focus row of the same id still exists, so the
+next orientation should retire it rather than re-issue it.
