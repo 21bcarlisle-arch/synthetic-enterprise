@@ -147,6 +147,12 @@ _AUTHORITATIVE_COUPLING = {
     # EP4, whose short id is not a C twin, so the table is this pair's only source. No gap
     # is defined, so W2_38 stays held below L3.
     "W2_38": "C11",
+    # B7 home moves <-> D48 billing accuracy, the pair the row's couples_with names. A move is a
+    # final bill at the old premise and an unnamed occupier's deemed account at the vacated one;
+    # what the company bills across that window against what the world says was used there is
+    # D48's belief-vs-truth reading. No company atom detects a move from its own signals yet
+    # (no premise_occupancy seam), and no gap row is written, so B7 stays held below L3.
+    "B7": "D48",
 }
 
 # TWIN-EXEMPT world atoms (director-authored exemptions from binding rule 1).
