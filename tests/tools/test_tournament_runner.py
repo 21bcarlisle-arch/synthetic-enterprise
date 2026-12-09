@@ -143,6 +143,9 @@ def test_rss_watermark_reflects_a_real_reaped_child():
     )
     after = tr._rss_watermark_bytes()
     assert after >= before
+    # Audit b1 (2026-12-09): a constant 0 met `after >= before`. The child held 80 MiB, so the
+    # children's high-water mark is at least that.
+    assert after >= 80 * 1024 * 1024
 
 
 def test_run_one_life_reports_measured_rss_delta(tmp_path, monkeypatch):

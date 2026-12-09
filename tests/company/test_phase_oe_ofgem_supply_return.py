@@ -172,3 +172,5 @@ class TestOfgemSupplyReturnBoardSection:
     def test_all_returns_filed_message(self):
         out = self._section(self._data())
         assert "filed" in out.lower() or "submitted" in out.lower()
+        # Audit b1 (2026-12-09): "filed" is in the always-printed intro too; read the verdict line.
+        assert "annual returns filed**" in out, out

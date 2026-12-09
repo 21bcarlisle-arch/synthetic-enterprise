@@ -19,7 +19,12 @@ def _make_records(spot=80.0, date_str="2022-01-01", markup=2.0, shape=None):
     for sp in range(1, 49):
         prior.append({"settlementDate": date_str, "settlementPeriod": sp, "systemSellPrice": spot})
     consumption = shape or (lambda _: [1000.0] * 48)
-    return run_flex_term("C_IC4", date_str, "2022-01-02", markup, consumption, prior, "I&C")
+    # Audit b1 (2026-12-09): the end was a fixed 2022-01-02, so every call starting later ran an
+    # EMPTY term and its loop asserted nothing. A term ends no earlier than the day after it starts.
+    end = max("2022-01-02", (date.fromisoformat(date_str) + timedelta(days=1)).isoformat())
+    records = run_flex_term("C_IC4", date_str, end, markup, consumption, prior, "I&C")
+    assert records, f"empty flex term from {date_str} to {end}: every loop below would assert nothing"
+    return records
 
 
 def test_flex_net_margin_equals_markup_only():

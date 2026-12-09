@@ -304,6 +304,14 @@ def test_any_vulnerability_evidence_held_blocks_a_summer_disconnection():
     assert safety_net_on_record(
         VulnerabilityRecord("E1", (VulnerabilityFlag.JOB_LOSS,), jul), jul
     ).protection is DisconnectionProtection.CANNOT_DETERMINE
+    # Audit b1 (2026-12-09): the six stay PROHIBITED on the RECORD path too, where a household's
+    # evidence arrives; only the direct decider was asserted, so a record path that downgraded
+    # them to CANNOT_DETERMINE stayed green.
+    net_codes = [c for c in codes if graded(c).category in SAFETY_NET_CATEGORIES
+                 and graded(c).evidence is NeedsCodeEvidence.EVIDENCED]
+    assert net_codes
+    assert {safety_net_on_record(psr(c), jul).protection for c in net_codes} == {
+        DisconnectionProtection.PROHIBITED}
 
 
 def test_exactly_one_of_categories_or_record():

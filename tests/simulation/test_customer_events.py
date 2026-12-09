@@ -268,6 +268,8 @@ def test_roll_lifecycle_event_retention_modifier_increases_retention_probability
     p_no = result_no_mod["effective_retention_probability"]
     p_with = result_with_mod["effective_retention_probability"]
     assert p_with >= p_no
+    # Audit b1 (2026-12-09): `>=` held for a modifier that did nothing. It must INCREASE it.
+    assert p_with > p_no
 
 
 def test_roll_lifecycle_event_modifier_zero_leaves_probability_unchanged():

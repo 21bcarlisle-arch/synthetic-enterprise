@@ -97,6 +97,10 @@ def test_r14_basis_labels_present(data):
     md = render_css(data)
     for token in ("settlement basis", "billed", "banked", "settled"):
         assert token in md.lower(), token
+    # Audit b1 (2026-12-09): each token also appears elsewhere in the statement; the basis
+    # paragraph itself must state the basis.
+    basis = next(ln for ln in md.splitlines() if ln.startswith("**Basis (R14):**"))
+    assert "settlement basis" in basis.lower(), basis
 
 
 def test_render_contains_all_css_lines(data):

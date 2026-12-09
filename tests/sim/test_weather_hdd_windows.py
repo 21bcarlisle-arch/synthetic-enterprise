@@ -313,6 +313,9 @@ class TestCumulativeHddSanity:
             date_str = f"2020-01-{day:02d}"
             result = get_cumulative_hdd(date_str, "C1")
             assert result >= 0.0
+        # Audit b1 (2026-12-09): January never warms past the base, so the floor never bound.
+        _inject("HOT", {f"2021-07-{d:02d}": 25.0 for d in range(1, 11)})
+        assert get_cumulative_hdd("2021-07-10", "HOT", window_days=10) == 0.0
 
     def test_cumulative_hdd_close_to_memoryless_in_a_stable_regime(self):
         # In a run of identical days, the cumulative and memoryless HDD must

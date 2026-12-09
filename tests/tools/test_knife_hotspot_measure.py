@@ -57,10 +57,17 @@ def test_cli_returns_zero_on_the_live_plan(capsys):
     assert "KNIFE LEDGER: OK" in capsys.readouterr().out
 
 
-def test_json_report_separates_the_two_sources():
+def test_json_report_separates_the_two_sources(capsys):
     """TAUTOLOGY: the report must make the independence auditable, not promise it."""
     rc = knife.main(["--doc", str(LIVE_DOC), "--json"])
     assert rc == 0
+    # Audit b1 (2026-12-09): the exit code alone stayed green with no report printed at all.
+    report = json.loads(capsys.readouterr().out)
+    assert report["declared_source"] and report["measured_source"]
+    assert report["declared_source"] != report["measured_source"]
+    assert report["hotspots"] and all(
+        "declared_overlaps" in h and "measured_overlaps" in h for h in report["hotspots"]
+    )
 
 
 # --------------------------------------------------------------------------

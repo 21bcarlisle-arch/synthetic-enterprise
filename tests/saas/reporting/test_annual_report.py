@@ -2854,6 +2854,12 @@ def test_section_active_passive_passive_estimate_lower():
     # Active estimate: 20.0%, passive estimate: 5.0%
     assert "20.0%" in result or "20%" in result
     assert "5.0%" in result or "5%" in result
+    # Audit b1 (2026-12-09): a bare "5%" also appears in the year table, so a passive line that
+    # printed the ACTIVE estimate stayed green. Read each summary line for its own figure.
+    passive_line = next(ln for ln in result.splitlines() if "Passive SVT-rollers" in ln)
+    active_line = next(ln for ln in result.splitlines() if "Active renewers" in ln)
+    assert "mean company estimate 5.0%" in passive_line, passive_line
+    assert "mean company estimate 20.0%" in active_line, active_line
 
 
 # Phase 37a: Forward scenario metadata section

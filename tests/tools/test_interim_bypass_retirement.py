@@ -223,6 +223,10 @@ def test_the_replacement_runs_from_a_cold_command_line():
         "The CLI runs but no longer offers the message/paths interface the canon tells a seat "
         f"to use. stdout:\n{proc.stdout[-800:]}"
     )
+    # Audit b1 (2026-12-09): "paths" also appears in other options' help, so a renamed positional
+    # stayed green. Read the positional itself.
+    import re
+    assert re.search(r"^  paths +\S", proc.stdout, re.M), proc.stdout[-800:]
 
 
 @pytest.mark.parametrize("phrase", ["expires with this tool", "will retire", "retires under"])

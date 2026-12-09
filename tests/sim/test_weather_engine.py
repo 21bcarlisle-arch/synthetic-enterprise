@@ -63,6 +63,9 @@ def test_diurnal_mid_ascending_is_zero():
 
 def test_diurnal_wraps_at_48():
     assert diurnal_temperature_shape(0) == pytest.approx(diurnal_temperature_shape(48))
+    # Audit b1 (2026-12-09): at 48 alone the evening branch's own day shift hides a missing wrap.
+    for p in range(48):
+        assert diurnal_temperature_shape(p + 48) == pytest.approx(diurnal_temperature_shape(p)), p
 
 
 def test_diurnal_range_bounded():

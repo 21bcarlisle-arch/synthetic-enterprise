@@ -201,6 +201,11 @@ class TestBlockUnevidencedClaim:
         )
         result = _run(BLOCK_CLAIM, {"tool_name": "Bash", "tool_input": {"command": cmd}})
         assert result.returncode == 0
+        # Audit b1 (2026-12-09): the prose above quotes no message, so the claim check never ran
+        # and a hook that read ANY mention as a call stayed green. Quote a claiming message too.
+        quoted = "git commit -m 'Document that send_ntfy(\"deployed and verified\") is refused'"
+        result = _run(BLOCK_CLAIM, {"tool_name": "Bash", "tool_input": {"command": quoted}})
+        assert result.returncode == 0, result.stderr
 
 
 class TestBlockPointInTimeRead:

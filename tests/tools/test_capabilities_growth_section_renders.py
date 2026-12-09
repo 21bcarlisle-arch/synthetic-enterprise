@@ -125,3 +125,5 @@ def test_the_section_survives_the_growth_feed_failing_entirely():
     assert _text(out, "use-cases") or _text(out, "wall"), (
         "a failing growth feed took the capabilities door's own sections down with it"
     )
+    # Audit b1 (2026-12-09): the failure path's own output was never read. It must say so.
+    assert "could not be loaded" in _text(out, "growth-note"), _text(out, "growth-note")

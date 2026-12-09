@@ -115,6 +115,9 @@ def test_extract_query_context_starts_with_section_header(run_data):
     from tools.generate_dashboard_data import extract_query_context
     result = extract_query_context(run_data)
     assert result.startswith("=") or result[:3].isupper() or "PORTFOLIO" in result[:100]
+    # Audit b1 (2026-12-09): the last disjunct holds for any header; pin the header's own shape.
+    first = result.splitlines()[0]
+    assert first.startswith("=== ") and first.endswith(" ==="), first
 
 
 def test_extract_query_context_has_net_figure(run_data):

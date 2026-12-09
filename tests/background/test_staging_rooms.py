@@ -753,8 +753,14 @@ def test_no_LIVE_reference_or_console_document_exists_ONLY_in_the_root():
     )
 
 
-def test_the_LIVE_rooms_are_populated():
+def test_the_LIVE_rooms_are_populated(tmp_path):
     assert sr.population_floor_violations() == []
+    # Audit b1 (2026-12-09): the live rooms all clear their floors, so a floor check that never
+    # fired stayed green. Every room present and empty must read as under its floor.
+    for dirname in sr.POPULATION_FLOORS:
+        (tmp_path / dirname).mkdir(parents=True, exist_ok=True)
+    under = sr.population_floor_violations(tmp_path)
+    assert len(under) == sum(1 for f in sr.POPULATION_FLOORS.values() if f > 0) > 0, under
 
 
 def test_the_LIVE_queue_carries_no_reference_or_console_WORK():

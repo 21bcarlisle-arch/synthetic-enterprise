@@ -740,7 +740,9 @@ def test_R15_the_encoder_refuses_a_payload_class_that_only_looks_like_the_contra
         internal_scoring_note=object(),
     )
     assert type(look_alike).__name__ == "RemittanceAdvice"
-    with pytest.raises(SeamEncodeError):
+    # Audit b1 (2026-12-09): the undeclared field is refused by a LATER belt too, so a bare
+    # raises() stayed green with the identity check gone. Name the belt this test is about.
+    with pytest.raises(SeamEncodeError, match="is not one of the payload types"):
         encode_observable_payload(look_alike)
 
 

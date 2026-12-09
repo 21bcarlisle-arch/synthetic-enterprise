@@ -95,9 +95,14 @@ class TestSolarRoofConstraint:
             assert not any(e.event_type=="solar_install" for e in events)
     def test_north_facing_never_gets_solar(self):
         hh=_hh(customer_id="TR1",property_type=PropertyType.TERRACED,has_driveway=False,roof_aspect="north")
-        for seed in range(30):
+        for seed in range(120):
             events=generate_life_events(hh,2016,2025,seed=seed)
             assert not any(e.event_type=="solar_install" for e in events)
+        # Audit b1 (2026-12-09): the same home facing south drew no install in the old 30 seeds
+        # either, so this could not fail. Over these seeds the south-facing twin must install.
+        south=_hh(customer_id="TR1",property_type=PropertyType.TERRACED,has_driveway=False,roof_aspect="south")
+        assert any(e.event_type=="solar_install" for seed in range(120)
+                   for e in generate_life_events(south,2016,2025,seed=seed))
     def test_south_facing_eligible(self):
         hh=_hh(customer_id="DT1",property_type=PropertyType.DETACHED,has_driveway=True,roof_aspect="south")
         assert isinstance(generate_life_events(hh,2016,2025,seed=0),list)

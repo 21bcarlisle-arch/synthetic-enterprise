@@ -2197,6 +2197,10 @@ def test_L2_2_correlation_FIRES_on_a_cloned_population(generated):
     assert after == pytest.approx(1.0, abs=1e-6), "clones correlate at 1 on any residual"
     assert before < 0.6
     assert fgl.BANDS["L2.2_between_home_correlation"].judge(after) is fgl.Verdict.FAIL
+    # Audit b1 (2026-12-09): the statistic is the population's MEDIAN pair. One cloned pair in an
+    # otherwise generated population must not fail it; a max() would read that pair as the whole.
+    one_pair = [list(map(list, grids[0]))] + grids[:-1]
+    assert fgl.between_home_correlation(one_pair, driver) < 0.6
 
 
 def test_L2_2_does_NOT_use_a_population_derived_common_mode(generated):

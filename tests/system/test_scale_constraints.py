@@ -136,7 +136,7 @@ def test_cs4_durable_state_is_not_forked_across_copies():
     sc.assert_durable_state_is_not_forked(sc.probe_durable_state_duplication())
 
 
-def test_cs4_the_published_reader_reads_the_commit_not_the_working_tree():
+def test_cs4_the_published_reader_reads_the_commit_not_the_working_tree(tmp_path, monkeypatch):
     """NON-VACUITY + INDEPENDENCE for the reader the check depends on.
 
     `_read_published` is the whole reason this check is stable, so it needs its own
@@ -158,6 +158,20 @@ def test_cs4_the_published_reader_reads_the_commit_not_the_working_tree():
         "back to the working tree, which is exactly the mid-publish window this "
         "check exists to exclude"
     )
+    # Audit b1 (2026-12-09): the path above exists NOWHERE, so a working-tree fallback also returns
+    # None for it. Build a repo where one file is committed and one exists only on disk.
+    import subprocess
+    for var in ("GIT_DIR", "GIT_INDEX_FILE", "GIT_WORK_TREE"):
+        monkeypatch.delenv(var, raising=False)
+    git = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-C", str(tmp_path)]
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    (tmp_path / "committed.txt").write_text("at rest\n")
+    subprocess.run(git + ["add", "committed.txt"], check=True)
+    subprocess.run(git + ["commit", "-q", "-m", "x"], check=True)
+    (tmp_path / "on_disk_only.txt").write_text("mid-publish\n")
+    monkeypatch.setattr(sc, "ROOT", tmp_path)
+    assert sc._read_published("committed.txt") == "at rest\n"
+    assert sc._read_published("on_disk_only.txt") is None
 
 
 def test_cs4_the_mirror_register_is_the_only_declared_duplication():

@@ -62,6 +62,9 @@ class TestErosionFires:
         assert observation_window_credit_limit(RATING, b) == pytest.approx(
             PRIOR * _WINDOW_LIMIT_FLOOR_FRACTION
         )
+        # Audit b1 (2026-12-09): the expected side reads the same constant, so a floor of 1.0 moved
+        # both sides and stayed green. The property the comment above names: the cap ERODES.
+        assert observation_window_credit_limit(RATING, b) < PRIOR
 
     def test_disputes_erode_less_than_defaults(self):
         # A dispute is a softer signal than a default: an all-disputed book erodes, but by less

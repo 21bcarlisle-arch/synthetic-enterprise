@@ -183,6 +183,11 @@ def test_send_ntfy_still_sends_a_recommending_message():
     assert _probe_ntfy_utils().send_ntfy(
         "Publish gate cleared. I'm proceeding to the next atom unless you object."
     ) == "pytest-suppressed"
+    # Audit b1 (2026-12-09): the message above is not an ASK, so the recommendation exemption
+    # never decided it. An ask that recommends must still go through.
+    assert _probe_ntfy_utils().send_ntfy(
+        "Publish gate cleared -- shall I go on? I'm proceeding to the next atom unless you object."
+    ) == "pytest-suppressed"
 
 
 # ---------------------------------------------------------------------------
