@@ -313,8 +313,22 @@ def run_point(budget: float, out_path: Path, heap: bool = False,
         "heap": heap_row,
         "founders_override": founders,
         "census": census_rows or None,
+        "trace_spill": os.environ.get("SE_TRACE_SPILL") or "default",
+        "output_sha256_by_key": _digest_by_key(data),
     }, indent=2) + "\n", encoding="utf-8")
     return 0
+
+
+def _digest_by_key(data) -> dict | None:
+    """sha256 of each top-level key of the run's output, so two points can be compared byte for
+    byte (a change that must not move the book: the trace spill's off/on control) and a
+    difference located to its key. Keys that differ between two runs of the SAME code are the
+    run's own noise, and the comparison is read against that pair, not against nothing."""
+    import hashlib
+    if not isinstance(data, dict):
+        return None
+    return {k: hashlib.sha256(json.dumps(v, sort_keys=True, default=repr).encode()).hexdigest()
+            for k, v in sorted(data.items())}
 
 
 # ── The parent ───────────────────────────────────────────────────────────────────────────────
@@ -464,10 +478,18 @@ def _install_census(rows: list, spill: Path | None = None) -> None:
 
     state = {"last_kb": 0}
     real_fold = rp.fold_to_days
+    # RSS and VmHWM at EVERY fold, not only at a census: the 400-founder census saw VmHWM 1.1 GB
+    # above RSS at its first fold and 1.9 GB above at its second, and only a mark per term says
+    # which term the transient falls in. Two /proc reads a term; no walk.
+    marks: list = []
+    marks_path = spill.with_name(spill.name.replace(".census.json", ".folds.json")) if spill else None
 
     def fold(records):
         out = real_fold(records)
         kb = _vm_kb("VmRSS")
+        marks.append([len(marks), round(kb / 1024, 1), round(_vm_kb("VmHWM") / 1024, 1)])
+        if marks_path is not None:
+            marks_path.write_text(json.dumps(marks) + "\n", encoding="utf-8")
         if kb >= max(512 * 1024, state["last_kb"] * CENSUS_RESNAP_RATIO):
             frame = sys._getframe(1)
             if frame.f_code.co_name == "_main":

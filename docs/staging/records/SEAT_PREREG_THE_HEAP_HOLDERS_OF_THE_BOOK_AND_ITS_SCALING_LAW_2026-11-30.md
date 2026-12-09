@@ -263,3 +263,63 @@ sha256 per top-level key of the run's output.
 16. At 400 founders, peak RSS falls from 5.49 GB to 4.3 GB or below, and the first in-loop
     census's named bytes fall by at least 1.2 GB.
 17. Wall time moves by less than 10% at 40 founders, measured on the off/on pair run side by side.
+
+## The 40-founder off/on pair, graded (9 Dec ~18:45Z), and the spill goes on by default
+
+Raw: `/var/tmp/se-spill-pair/f40_{off,on}.json` and `s40_{off,on}/point_500.{json,census.json}`. Both
+arms ran the salvaged spill build (9556ec100a; the 03:08Z landing unit had failed, so the spill was
+never on origin until this landing), on the same book (founders 40, budget 500).
+
+| | off | on |
+|---|---|---|
+| Output keys, sha256 equal | 141 | 141 (none differs) |
+| `fabric_series_by_customer`, first in-loop census | 156.6 MB | 1.8 MB |
+| RSS at first in-loop census | 1,456 MB | 1,282 MB |
+| VmHWM at first in-loop census | 1,731 MB | 1,545 MB |
+| Peak RssAnon (whole run) | 1,866 MB | 1,879 MB |
+| Wall (parent / child) | 674 s / 661 s | 665 s / 646 s |
+
+- **P14 holds.** Every one of the 141 top-level output keys has the same digest off and on, so no
+  off/off pair is needed. `SPILL_BY_DEFAULT` is now `True`.
+- **P15 holds on the holder and is refuted on the peak.** The holder falls from 157 MB to 1.8 MB,
+  and in-loop RSS falls by 174 MB. But peak RssAnon rose by 13 MB rather than falling by 100 MB.
+  Why: at 40 founders the run's peak is not reached in the loop. VmHWM is 1,731 MB through phase 2b's
+  return and 2,004 MB (off) / 1,983 MB (on) only at the last census, which walks the module roots after
+  2b returns. So the 40-founder peak is set after the traces are already gone, either by the
+  post-loop result or by that census walk itself. I did not foresee this when writing P15. The peak
+  leg should have been keyed to the in-loop VmHWM, which fell by 186 MB.
+- **P17 holds, and it is a side-by-side reading.** The item that drew this grade said the arms ran
+  at different times. They did not: the headroom stamps show off from 17:42:42 to 17:53:56 and on
+  from 17:43:15 to 17:54:19, so they ran concurrently on the same machine. Wall moved −1.4% (parent)
+  and −2.3% (child), inside 10%. Both arms were equally contended, so this bounds the spill's cost
+  and does not measure an uncontended wall.
+- **P16 has not run.** It needs the 400-founder point with spill on, which is queued below.
+
+## The transient peak, and the curve: predictions before the points run
+
+At 400 founders (spill off, `/var/tmp/se-ceiling-census/s400`) VmHWM was already 1.08 GB above RSS
+at the first in-loop census (3,943 vs 2,862 MB), and 1.89 GB above at the second (5,491 vs 3,600 MB).
+So there are at least two transients, one before term fold #0 and one between #0 and #1. The census
+cannot locate them, because it fires only when RSS has grown 25% and walks only at a fold. Lowering
+`CENSUS_RESNAP_RATIO` would only add walks at the same points. Instead the probe now writes RSS and
+VmHWM at **every** fold to `point_<budget>.folds.json`: two /proc reads a term, and no walk.
+
+Rival explanations, ranked:
+- (a) A per-term working set in phase 2b's settlement of a term, whose size scales with the book.
+- (b) The fabric build's own transient: the heap traces plus the forked pool's hand-back while
+  `fabric_providers_for_book` runs. This is weak, because `pool.map` unpickles one result at a
+  time, but it would vanish with the spill.
+
+**Predictions:**
+
+18. (P16 restated, unchanged) At 400 founders with spill on, peak RSS ≤ 4.3 GB, and the first in-loop
+    census's named bytes fall by ≥ 1.2 GB against 2,093 MB.
+19. With spill on, the VmHWM−RSS gap at the first in-loop census stays above 0.5 GB at 400 founders,
+    meaning (b) is not the transient. If it falls below 0.5 GB, (b) was the transient and the spill
+    removed it.
+20. The fold marks put the largest single VmHWM step in one term, not spread across terms, and that
+    term is among the first three of the run.
+21. Peak RSS is linear in customer-years over 400/800/1,600 founders, with a slope with spill on of
+    ≤ 0.55 MB per customer-year. The spill-off slope from the 40→400 census is about
+    (5,491 − 1,986) / (5,000 − 495) ≈ 0.78. The 3,200 point is not queued until 800 and 1,600 have
+    given that slope, so its declared peak is a projection rather than a guess.

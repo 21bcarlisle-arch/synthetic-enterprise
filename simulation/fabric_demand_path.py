@@ -69,6 +69,7 @@ parameters, the away-day calendar and the comfort constraint never cross the wal
 
 from __future__ import annotations
 
+import collections.abc as _abc
 import contextlib
 import datetime as dt
 import math
@@ -706,6 +707,190 @@ COVERAGE_REFUSAL = "archive does not cover the settlement window"
 JOINS_AFTER_WINDOW_REFUSAL = "joins after the settlement window ends, so no trace is built"
 
 
+# ---------------------------------------------------------------------------
+# The trace's days on disk: what keeps the book's memory flat in its size
+# ---------------------------------------------------------------------------
+
+# WHY THE DAYS LEAVE THE HEAP (steer of 8 Dec 2026, "memory roughly flat in book size"). The holder
+# census of 9 Dec named this module's output the largest thing a book holds: `fabric_series_by_customer`
+# was 157 MB at 40 founders, 283 MB at 80 and 1,430 MB at 400, about 3.6 MB a premise. Each premise
+# carries a whole-window trace (thermal state and the prior-year bill chain across years, so it is
+# built whole), and every one is alive for the whole settlement loop. So the three day-arrays go to a
+# file per premise under `SPILL_DIR` once built, and a day is read back with `pread` when settlement
+# asks for it. The page cache holds what is hot, the kernel can reclaim it, and it is not the
+# process's anonymous memory. Bytes are unchanged: a day is written and read as the same float32
+# array, so every reader gets the values it got before. Not /tmp, which is tmpfs here and so is
+# memory by another name.
+#
+# ON SINCE A BOOK SHOWED IT CHANGES NOTHING. The steer asked for off/on bit-identical on a book
+# before it went live: prereg P14 (9 Dec, 40 founders, /var/tmp/se-spill-pair) read all 141
+# top-level output keys' sha256 equal, off against on. `SE_TRACE_SPILL=0` keeps the heap path.
+SPILL_DIR_DEFAULT = "/var/tmp"
+SPILL_BY_DEFAULT = True
+
+
+def _spill_enabled() -> bool:
+    import os
+    env = os.environ.get("SE_TRACE_SPILL", "").strip()
+    return SPILL_BY_DEFAULT if not env else env != "0"
+
+
+_INDEX_BY_KEYS: dict[tuple, dict[str, int]] = {}
+
+
+def _shared_index(keys: tuple) -> dict[str, int]:
+    """One date-to-row dict per distinct window, shared by every premise on it: a per-premise
+    index of 3,650 ten-character keys would be a tenth of what the spill saves."""
+    index = _INDEX_BY_KEYS.get(keys)
+    if index is None:
+        index = _INDEX_BY_KEYS[keys] = {k: i for i, k in enumerate(keys)}
+    return index
+
+
+class _TraceFile:
+    """One premise's spilled days: `n_days` records of `n_cols` float32 rows of `width` values.
+    Pickles as its path until the parent has opened and unlinked it; after that, its views pickle
+    as plain dicts (`_SpilledDays.__reduce__`), so a copy never shares an fd it cannot own."""
+
+    __slots__ = ("path", "width", "n_cols", "fd", "__weakref__")
+
+    def __init__(self, path: str, width: int, n_cols: int):
+        self.path, self.width, self.n_cols, self.fd = path, width, n_cols, None
+
+    def __getstate__(self):
+        if self.fd is not None:
+            raise TypeError("an opened trace file is pickled through its views, as dicts")
+        return (self.path, self.width, self.n_cols)
+
+    def __setstate__(self, state):
+        self.path, self.width, self.n_cols = state
+        self.fd = None
+
+    def open_and_unlink(self) -> None:
+        import os
+        import weakref
+        if self.fd is None:
+            self.fd = os.open(self.path, os.O_RDONLY)
+            os.unlink(self.path)
+            weakref.finalize(self, os.close, self.fd)
+
+    def row(self, day: int, col: int) -> array:
+        import os
+        if self.fd is None:
+            self.open_and_unlink()
+        n = self.width * 4
+        out = array("f")
+        out.frombytes(os.pread(self.fd, n, (day * self.n_cols + col) * n))
+        return out
+
+
+class _SpilledDays(_abc.Mapping):
+    """`date_str -> array('f')`, read from a `_TraceFile`: a read-only stand-in for the dict
+    `build_fabric_series` fills, with its keys in the same order. Each read is a fresh array;
+    readers index, sum and zip and none mutates a day (the note at `build_fabric_series`)."""
+
+    __slots__ = ("_file", "_index", "_col")
+
+    def __init__(self, file: _TraceFile, index: dict[str, int], col: int):
+        self._file, self._index, self._col = file, index, col
+
+    def __getitem__(self, key: str) -> array:
+        return self._file.row(self._index[key], self._col)
+
+    def __contains__(self, key) -> bool:
+        return key in self._index
+
+    def __iter__(self):
+        return iter(self._index)
+
+    def __len__(self) -> int:
+        return len(self._index)
+
+    def __reduce__(self):
+        # Unopened (a forked worker handing its result back): the file travels by path. Opened:
+        # the copy is a plain dict, never a second owner of this process's fd.
+        if self._file.fd is None:
+            return (_SpilledDays, (self._file, self._index, self._col))
+        return (dict, (list(self.items()),))
+
+
+class _HeatingByDay(_abc.Mapping):
+    """`gas_space_heating_kwh` as one float64 array on the shared index: exact, since a Python
+    float is a double, at 8 bytes a day against about 60 in a dict."""
+
+    __slots__ = ("_values", "_index")
+
+    def __init__(self, values: array, index: dict[str, int]):
+        self._values, self._index = values, index
+
+    def __getitem__(self, key: str) -> float:
+        return self._values[self._index[key]]
+
+    def __contains__(self, key) -> bool:
+        return key in self._index
+
+    def __iter__(self):
+        return iter(self._index)
+
+    def __len__(self) -> int:
+        return len(self._index)
+
+    def __reduce__(self):
+        return (_HeatingByDay, (self._values, self._index))
+
+
+def spill_series(series: FabricDemandSeries, directory: str) -> FabricDemandSeries:
+    """The same series with its three day-dicts on disk, or the series unchanged when its days are
+    not one rectangular block (keys that differ between commodities, or a day not `PERIODS_PER_DAY`
+    long): a refusal to spill is a heap-held series, never a different one."""
+    import dataclasses
+    import os
+    import tempfile
+
+    cols = (series.gross_electricity_kwh, series.pv_generation_kwh, series.gas_kwh)
+    keys = tuple(series.gross_electricity_kwh)
+    if not keys or any(tuple(c) != keys for c in cols[1:]):
+        return series
+    if (series.gas_space_heating_kwh and tuple(series.gas_space_heating_kwh) != keys):
+        return series
+    if any(len(c[k]) != PERIODS_PER_DAY or getattr(c[k], "typecode", None) != "f"
+           for c in cols for k in keys):
+        return series
+    fd, path = tempfile.mkstemp(prefix=f"se-trace-{series.customer_id}-", suffix=".f32",
+                                dir=directory)
+    with os.fdopen(fd, "wb") as fh:
+        for k in keys:
+            for c in cols:
+                c[k].tofile(fh)
+    file = _TraceFile(path, PERIODS_PER_DAY, len(cols))
+    index = _shared_index(keys)
+    heating = series.gas_space_heating_kwh
+    if heating:
+        heating = _HeatingByDay(array("d", (heating[k] for k in keys)), index)
+    return dataclasses.replace(
+        series,
+        gross_electricity_kwh=_SpilledDays(file, index, 0),
+        pv_generation_kwh=_SpilledDays(file, index, 1),
+        gas_kwh=_SpilledDays(file, index, 2),
+        gas_space_heating_kwh=heating,
+    )
+
+
+def open_spilled(series: FabricDemandSeries) -> None:
+    """Open a spilled series' file in THIS process and unlink it, so nothing is left on disk
+    however the run ends. A heap-held series is left alone."""
+    days = series.gross_electricity_kwh
+    if isinstance(days, _SpilledDays):
+        days._file.open_and_unlink()
+        # Each forked worker's result arrives as its own pickle, carrying its own copy of the
+        # index; re-intern it here or the sharing `_shared_index` promises is lost at the fork.
+        index = _shared_index(tuple(days._index))
+        for view in (series.gross_electricity_kwh, series.pv_generation_kwh, series.gas_kwh,
+                     series.gas_space_heating_kwh):
+            if isinstance(view, (_SpilledDays, _HeatingByDay)):
+                view._index = index
+
+
 def fabric_providers_for_book(
     *,
     customers: Sequence[Mapping],
@@ -774,7 +959,18 @@ def fabric_providers_for_book(
         planned.append((cid, site, customer, verdict, len(verdicts)))
         verdicts.append(None)  # this slot is filled below, so the verdicts keep customer order
 
+    spill_dir = None
+    if _spill_enabled():
+        import os
+        import tempfile
+        spill_dir = tempfile.mkdtemp(prefix="se-fabric-traces-",
+                                     dir=os.environ.get("SE_TRACE_SPILL_DIR") or SPILL_DIR_DEFAULT)
+
     def _build(plan: tuple) -> FabricDemandSeries:
+        series = _build_on_heap(plan)
+        return series if spill_dir is None else spill_series(series, spill_dir)
+
+    def _build_on_heap(plan: tuple) -> FabricDemandSeries:
         cid, site, customer, _, _ = plan
         return build_fabric_series_for_site(
             customer_id=cid,
@@ -789,7 +985,14 @@ def fabric_providers_for_book(
 
     from simulation.fork_map import fork_map
 
-    built = fork_map(_build, planned)
+    try:
+        built = fork_map(_build, planned)
+        for series in built:
+            open_spilled(series)
+    finally:
+        if spill_dir is not None:
+            import shutil
+            shutil.rmtree(spill_dir, ignore_errors=True)
     series_by_customer: dict[str, FabricDemandSeries] = {}
     for (cid, site, customer, verdict, slot), series in zip(planned, built):
         if not series_covers_window(series, window):
