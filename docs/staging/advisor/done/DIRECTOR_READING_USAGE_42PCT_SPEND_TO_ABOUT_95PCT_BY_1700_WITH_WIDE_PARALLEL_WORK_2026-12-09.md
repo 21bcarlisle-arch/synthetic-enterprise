@@ -37,3 +37,31 @@ The advisor reads this as follows. He will trigger the free reset at about 17:00
 4. **The 4 Dec steer's per-segment value verdicts.** Re-read the C30 result per segment of hidden weights and affordability, if the data to do so is already on origin. If it is not, write down what run it needs.
 
 If an item blocks, its forks move to the next item. If the box's memory refuses a fork, run fewer forks, not none.
+
+## Done
+
+Actioned Wed 9 Dec ~07:30Z by the seat executor. This was pacing and sequencing under the 15 Oct
+delegation. No mission, canon or reserved action is involved.
+
+- **Dial:** `tick_mode` stays `normal`, its fastest setting. Pace comes from the parallel work below,
+  not from the dial.
+- **Item 1 (ceiling):** the store build is running (admitted 06:53Z). The spill, the identical-results
+  pair and the scaling curve are carried by `weather-store-follows-w2-30-land-cells-then-spill` and
+  `steer-weather-store-400-pair-and-scaling-curve`. The spike census is newly handed on as
+  `census-the-1-9gb-transient-spike`.
+- **Item 2 (test audit to 20%):** a further 18% was drawn, stratified by top directory with seed
+  20261209 and excluding the 2% pass (seed 20261208). It was dealt into 9 disjoint batches of about
+  620 functions each (5,568 in all). The batches are in `/var/tmp/se-test-audit-20/batches.json`,
+  regenerable with `python3 /var/tmp/se-test-audit-20/sample.py` from the repo root. Each batch is a
+  continuation, `test-audit-20pct-batch-b1` … `-b9`. Each runs four sonnet forks, uses the 2% method,
+  and repairs missing-assertion and guards-nothing tests, each proven by its own re-run mutation.
+  Because the batches are disjoint, any number can be drawn at once.
+- **Item 3 (ontology and standards evidence check):** started in this turn as four sonnet forks:
+  weather + units (CF, QUDT); markets + the DTC (IEC 62325, DTC/REC); homes + devices (EPC/SAP, BEDES,
+  Brick, SAREF4ENER, OCPP, SunSpec, OpenADR); people (ONS/ISCO, ESS, BSA, SDMX/DDI). Their results are
+  assembled as one K8 page in `docs/market_research/`. No build.
+- **Item 4 (C30 per segment):** handed on as `c30-per-segment-value-verdicts`. It first establishes
+  whether the outputs on origin carry the segment fields. If not, it names the run that would.
+- **Stop at 97%:** no usage reading is visible to the machine. The next reading in the advisor channel governs.
+
+To reverse: `python3 -m background.seat_continuation --drop <id>` for any of the ids above.
