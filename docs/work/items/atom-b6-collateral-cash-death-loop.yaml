@@ -1,0 +1,28 @@
+id: atom-b6-collateral-cash-death-loop
+title: 'B6_collateral_cash_death_loop: level 0 -> 3 (idle) -- DISCOVER/FRAME only:
+  BUILD is epoch-gated, do NOT write BUILD code'
+lane: supplier
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#B6_collateral_cash_death_loop
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: B6_collateral_cash_death_loop
+blocked_by: []
+occurrences: 1
+state: done
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: '2026-12-10T01:16:37+00:00'
+chosen_by: null
+done_evidence: 608966e6c
+parked: null
+obsolete: null
+finding_lane: E_finance_treasury
+held: null
