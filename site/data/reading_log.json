@@ -1065,11 +1065,25 @@
     "label": null,
     "anchor": null
    }
+  },
+  {
+   "read": "2 Dec",
+   "source": "Gabriel Ziembicki, Polish power market data model served over MCP (gabrielziembicki.com/mcp; PSE and ENTSO-E data; \"Independent project ... No guarantee of accuracy\"); shared by the director",
+   "claim": "A market data model is worth its documented tables, columns, units and time conventions",
+   "evidence": "Single independent project",
+   "verdict": "ADAPT (time convention)",
+   "done": "No MCP for us: the company may not open a socket, the data is already local, and an unvetted intermediary adds risk and no knowledge. We took the documented time convention. GB's is declared once (`docs/market_research/gb_settlement_time_convention_2026-12-02.md`, `sim/settlement_time.py`), and the clock-change days are checked as a class (`tests/sim/test_gb_settlement_time_is_one_convention.py`). Two settlement loops were found wrong and fixed",
+   "concept": "Testing and controls",
+   "placed": {
+    "kind": "step",
+    "label": "Testing and controls",
+    "anchor": "s-build-Testing-and-controls"
+   }
   }
  ],
  "placed": {
   "concept": 20,
-  "step": 37,
+  "step": 38,
   "unplaced": 8,
   "none": 11
  },

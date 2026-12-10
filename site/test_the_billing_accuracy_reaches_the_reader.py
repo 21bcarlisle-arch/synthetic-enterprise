@@ -41,6 +41,7 @@ from __future__ import annotations
 
 import html as html_lib
 import json
+import math
 import re
 import subprocess
 from pathlib import Path
@@ -54,6 +55,13 @@ DOOR_REL = "site/capabilities/index.html"
 FEED_REL = "site/data/billing_accuracy.json"
 PANELS = ("billacc-fuels", "billacc-k2split", "billacc-dd", "billacc-ddarms", "billacc-snapshot", "billacc-readduty", "billacc-yearend",
           "billacc-unbilled", "billacc-example", "billacc-note")
+
+
+def _whole(x: float) -> int:
+    """A figure to the whole pound as the page's `Math.round` prints it: halves round up. Python's
+    `round` takes halves to even, so a feed figure of exactly £15,532.50 printed £15,533 and this
+    test looked for £15,532 (the c43e7d34dc publish, refused 10 Dec)."""
+    return math.floor(x + 0.5)
 
 
 def _text(fragment: str) -> str:
@@ -362,7 +370,7 @@ def test_the_published_feeds_review_arms_reach_the_reader():
     for name in ("never_seeks", "seeks"):
         x = arms["arms"][name]
         assert "{:,} {:,}".format(x["accounts_met_recovery_action"], x["accounts_barred"]) in text
-        assert "£{:,} £{:,} £{:,}".format(*(round(x[k]) for k in (
+        assert "£{:,} £{:,} £{:,}".format(*(_whole(x[k]) for k in (
             "barred_gbp", "open_exposure_gbp", "barred_plus_open_exposure_gbp"))) in text
     stepped = [y for y in arms["by_year"] if y["step_up_median_gbp"] is not None]
     assert stepped, "no year carries a step-up, so the household's side cannot be shown"
@@ -400,8 +408,8 @@ def test_the_published_feeds_unbilled_accrual_reaches_the_reader():
     last = accrual["month_ends"][-1]
     x = last["by_fuel"]["electricity"]
     row = "electricity {} {:,} {:,} {:,} {:,} kWh £{:,} {:,} kWh {:,} kWh".format(
-        last["as_of"], x["accounts"], x["held_estimates"], x["held_actuals"], round(x["kwh"]),
-        round(x["gbp"]), round(x["older_than_12_months_kwh"]), round(x["closed_account_kwh"]))
+        last["as_of"], x["accounts"], x["held_estimates"], x["held_actuals"], _whole(x["kwh"]),
+        _whole(x["gbp"]), _whole(x["older_than_12_months_kwh"]), _whole(x["closed_account_kwh"]))
     assert row in _render(live)["billacc-unbilled"]
 
 

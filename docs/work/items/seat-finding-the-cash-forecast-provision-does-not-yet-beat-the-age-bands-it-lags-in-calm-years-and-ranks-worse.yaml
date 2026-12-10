@@ -23,11 +23,12 @@ closed_at: null
 chosen_by: null
 done_evidence: null
 parked:
-  reason: its open work is a build inside E6's file_scope (a labelled-range roll-rate
-    prior until enough closes resolve, and the oldest-unpaid age as a state in the
-    chain), re-graded on seeds 61109-61112 against /var/tmp/provgrade/grade_provision.py;
-    E6 is blocked_on W2_38 and the four-seed re-grade needs seeded runs longer than
-    one bounded invocation. Re-ask when W2_38 clears or on the date.
-  revisit: '2026-12-10'
+  reason: 'Revisited 2026-12-10: E6 is still blocked_on W2_38, which is at L2 in build
+    with its HEAD-capture pair relaunched at f9fd26c18 (f429381e26) and not yet graded.
+    The open work (roll-rate prior as a labelled range, oldest-unpaid age as a chain
+    state, re-grade on seeds 61109-61112 via /var/tmp/provgrade/grade_provision.py)
+    is inside E6''s file_scope and needs four seeded runs, more than one bounded invocation.
+    Re-ask when W2_38 grades its pair or on the date.'
+  revisit: '2026-12-17'
 obsolete: null
 finding_lane: D_billing_metering

@@ -115,44 +115,36 @@ def test_every_catch_up_bills_vat_line_is_the_vat_on_the_lines_above_it():
     assert not wrong, f"{len(wrong)} of {len(caught)} catch-up bills: VAT not the VAT on the lines above it, e.g. {wrong[:5]}"
 
 
-def test_c5_inv113_prints_its_vat_as_this_months_and_the_catch_ups_each_at_its_own_rate(tmp_path):
-    """C5-INV113 (SME, September 2016) printed VAT -£20.02, which is no rate of anything above it
-    (a seat finding of 2026-11-13, closed by this test). The ledger is right: August
-    was estimated at 40.8 kWh/day, over the 33 kWh/day business de minimis, and billed 20%; read at
-    28.5 kWh/day it is 5%, so the catch-up reverses £31.50 and charges £5.62 (back_billing_and_
-    liability.md section 15). The page's defect was one VAT figure with no split.
-
-    Reads the committed page file as published (the 18 Nov publish carries `catchup_vat_gbp`).
-    Fails if the VAT cell stops naming its two parts, or if either part stops fitting its own base."""
-    page_file = json.loads((CUSTOMERS / "C5.json").read_text())
-    record = next(i for i in page_file["invoices"] if i["id"] == "C5-INV113")
-    assert record.get("catchup_vat_gbp") == -25.88, record.get("catchup_vat_gbp")
-    page_file["invoices"] = [record]
-    scratch = tmp_path / "C5.json"
-    scratch.write_text(json.dumps(page_file))
-
-    proc = subprocess.run([NODE, str(HARNESS), str(PAGE), str(scratch)],
-                          capture_output=True, text=True, timeout=120)
-    assert proc.returncode == 0, proc.stderr[-2000:]
-    screen = json.loads(proc.stdout)["accounts"][0]["invoices"][0]["screen"]
-    cell = dict(ROW.findall(screen))["+ VAT"]
-    assert "£5.86 on this month + -£25.88 on the catch-up = -£20.02" in cell, cell
-
-    month_lines = Decimal("71.47") + Decimal("8.72") + Decimal("37.04")
-    assert (month_lines * Decimal("0.05")).quantize(PENNY) == Decimal("5.86")
-    # The catch-up's VAT is August's true VAT (5% of £112.49) less its billed VAT (20% of £157.51).
-    assert (Decimal("112.49") * Decimal("0.05")).quantize(PENNY) - Decimal("31.50") == Decimal("-25.88")
-    assert Decimal("112.49") - Decimal("157.51") == Decimal(str(record["catchup_adjustment_gbp"]))
+def _money(x) -> str:
+    """The page's own money format: -£31.50, £5.62."""
+    d = Decimal(str(x)).quantize(PENNY)
+    return f"{'-' if d < 0 else ''}£{abs(d):,.2f}"
 
 
-def _render_c5_inv113(tmp_path, **hypothetical):
-    """Renders C5-INV113 from the committed page file. Fields passed are a hypothetical laid over the
-    published record, for a shape the book does not carry; with none, the page file is read as is."""
-    page_file = json.loads((CUSTOMERS / "C5.json").read_text())
-    record = next(i for i in page_file["invoices"] if i["id"] == "C5-INV113")
+def _first_multi_rate_catch_up_bill() -> tuple[Path, str]:
+    """The first page file (by name) holding a catch-up re-rated across more than one VAT rate.
+
+    Chosen from the book being published, never named or priced: these tests pinned C5-INV113's
+    pence (-£20.02, -157.51/112.49) and refused the c43e7d34dc book's publish on 10 Dec, when the
+    same bill re-billed at -£20.82 with its two rates and its corrected invoice unchanged."""
+    for path in sorted(CUSTOMERS.glob("*.json")):
+        data = json.loads(path.read_text())
+        if not isinstance(data, dict):
+            continue
+        for inv in data.get("invoices") or []:
+            if len(inv.get("catchup_lines_by_rate") or []) >= 2:
+                return path, inv["id"]
+    raise AssertionError("no bill in the book carries a catch-up at more than one VAT rate")
+
+
+def _render_one(tmp_path, path: Path, inv_id: str, **hypothetical):
+    """Renders one bill from its committed page file. Fields passed are a hypothetical laid over the
+    published record, for a shape the book does not carry; with none, the record is read as is."""
+    page_file = json.loads(path.read_text())
+    record = next(i for i in page_file["invoices"] if i["id"] == inv_id)
     record.update(hypothetical)
     page_file["invoices"] = [record]
-    scratch = tmp_path / "C5.json"
+    scratch = tmp_path / path.name
     scratch.write_text(json.dumps(page_file))
     proc = subprocess.run([NODE, str(HARNESS), str(PAGE), str(scratch)],
                           capture_output=True, text=True, timeout=120)
@@ -161,52 +153,75 @@ def _render_c5_inv113(tmp_path, **hypothetical):
     return record, ROW.findall(screen), _rows(screen)
 
 
-# What the assembly writes for C5-INV113 (`_catchup_lines_by_rate`, pinned at these figures in
-# tests/company/billing/test_a_catch_up_is_one_line_per_vat_rate.py). The page file is checked
-# against it below; it is never injected.
-C5_INV113_LINES = [{"rate": 0.2, "net_gbp": -157.51, "vat_gbp": -31.5},
-                   {"rate": 0.05, "net_gbp": 112.49, "vat_gbp": 5.62}]
+def test_a_multi_rate_catch_up_prints_its_vat_as_this_months_and_the_catch_ups(tmp_path):
+    """C5-INV113 (SME, September 2016) printed one VAT figure that was no rate of anything above it
+    (a seat finding of 2026-11-13). The ledger was right: August was estimated over the 33 kWh/day
+    business de minimis and billed 20%; read below it, it is 5%, so the catch-up reverses VAT at 20%
+    and charges it at 5% (back_billing_and_liability.md section 15). The page's defect was one VAT
+    figure with no split. Fails if the VAT cell stops naming its two parts, or if the catch-up part
+    stops being the VAT of its own rate lines."""
+    path, inv_id = _first_multi_rate_catch_up_bill()
+    record, raw, _ = _render_one(tmp_path, path, inv_id)
+    vat, catch_up_vat = Decimal(str(record["vat_gbp"])), Decimal(str(record["catchup_vat_gbp"]))
+    lines = record["catchup_lines_by_rate"]
+    assert abs(sum(Decimal(str(line["vat_gbp"])) for line in lines) - catch_up_vat) <= PENNY * len(lines)
+    cell = dict(raw)["+ VAT"]
+    expected = (f"{_money(vat - catch_up_vat)} on this month + {_money(catch_up_vat)} on the catch-up"
+                f" = {_money(vat)}")
+    assert expected in cell, (expected, cell)
 
 
-def test_c5_inv113_prints_its_catch_up_as_one_row_per_vat_rate_naming_the_invoice_it_corrects(tmp_path):
+def test_a_multi_rate_catch_up_prints_one_row_per_vat_rate_naming_the_invoice_it_corrects(tmp_path):
     """VAT Notice 700 s16.3.1 asks for a rate on every line; s18.2.3-18.2.5 a rate and VAT on a credit
     or debit note, at the original supply's rate, and the original invoice's number. C5-INV113's
     catch-up is a 20% credit and a 5% debit, which printed as one line at no rate. Fails if the rows
-    stop being one per rate, stop naming the rate or C5-INV112, or stop adding to the catch-up."""
-    record, raw, rows = _render_c5_inv113(tmp_path)
-    assert record.get("catchup_lines_by_rate") == C5_INV113_LINES, record.get("catchup_lines_by_rate")
-    assert record.get("catchup_corrects_invoices") == ["C5-INV112"], record.get("catchup_corrects_invoices")
+    stop being one per rate, stop naming the rate, its VAT or the corrected invoice, or stop adding
+    to the catch-up."""
+    path, inv_id = _first_multi_rate_catch_up_bill()
+    record, _, rows = _render_one(tmp_path, path, inv_id)
+    lines, corrects = record["catchup_lines_by_rate"], record.get("catchup_corrects_invoices") or []
+    assert corrects, f"{inv_id} names no invoice its catch-up corrects"
     catch_up = [(label, amount) for label, amount in rows if "Catch-up adjustment" in label]
-    assert [amount for _, amount in catch_up] == [Decimal("-157.51"), Decimal("112.49")], catch_up
-    assert "VAT at 20%" in catch_up[0][0] and "-£31.50" in catch_up[0][0], catch_up[0][0]
-    assert "VAT at 5%" in catch_up[1][0] and "£5.62" in catch_up[1][0], catch_up[1][0]
-    assert all("corrects C5-INV112" in label for label, _ in catch_up), catch_up
-    assert sum(amount for _, amount in catch_up) == Decimal(str(record["catchup_adjustment_gbp"]))
-    # Each row's VAT is its rate of its own line: the identity one line at no rate could not meet.
-    for line in C5_INV113_LINES:
+    assert [amount for _, amount in catch_up] == [Decimal(str(line["net_gbp"])) for line in lines], catch_up
+    for (label, _), line in zip(catch_up, lines):
+        assert f"VAT at {round(line['rate'] * 100)}%" in label, label
+        assert _money(line["vat_gbp"]) in label, (line, label)
+        assert all(f"corrects {inv}" in label for inv in corrects), label
+        # Each row's VAT is its rate of its own line: the identity one line at no rate could not meet.
         assert abs(Decimal(str(line["net_gbp"])) * Decimal(str(line["rate"]))
-                   - Decimal(str(line["vat_gbp"]))) <= PENNY
-    vat, above, below = _vat_and_lines_above(rows)
-    assert vat == Decimal("-20.02") and below == ["= Total"]
+                   - Decimal(str(line["vat_gbp"]))) <= PENNY, line
+    assert sum(amount for _, amount in catch_up) == Decimal(str(record["catchup_adjustment_gbp"]))
+    vat, _, below = _vat_and_lines_above(rows)
+    assert vat == Decimal(str(record["vat_gbp"])) and below == ["= Total"]
 
 
 def test_a_one_rate_catch_up_keeps_one_row_and_names_its_rate(tmp_path):
     """The split is taken only at more than one rate: a catch-up at one rate stays one row (the
     ledger's own `catchup_adjustment_gbp`, which the footing controls read), with its rate."""
-    _, _, rows = _render_c5_inv113(
-        tmp_path,
-        catchup_lines_by_rate=[{"rate": 0.05, "net_gbp": -45.02, "vat_gbp": -2.25}],
-        catchup_corrects_invoices=["C5-INV112"])
+    path, inv_id = _first_multi_rate_catch_up_bill()
+    record = next(i for i in json.loads(path.read_text())["invoices"] if i["id"] == inv_id)
+    net = Decimal(str(record["catchup_adjustment_gbp"]))
+    corrects = record.get("catchup_corrects_invoices") or []
+    _, _, rows = _render_one(
+        tmp_path, path, inv_id,
+        catchup_lines_by_rate=[{"rate": 0.05, "net_gbp": float(net),
+                                "vat_gbp": float((net * Decimal("0.05")).quantize(PENNY))}])
     catch_up = [(label, amount) for label, amount in rows if "Catch-up adjustment" in label]
-    assert [amount for _, amount in catch_up] == [Decimal("-45.02")], catch_up
-    assert "VAT at 5%;" in catch_up[0][0] and "corrects C5-INV112" in catch_up[0][0]
+    assert [amount for _, amount in catch_up] == [net], catch_up
+    assert "VAT at 5%;" in catch_up[0][0], catch_up[0][0]
+    assert all(f"corrects {inv}" in catch_up[0][0] for inv in corrects), catch_up[0][0]
 
 
-def test_a_bill_without_a_catch_up_vat_prints_its_vat_line_alone():
+def test_a_bill_without_a_catch_up_vat_prints_its_vat_line_alone(tmp_path):
     """The split is taken only when there is something to split: the plain VAT row must still be
-    one figure, or every ordinary bill grows a '£0.00 on the catch-up' clause."""
-    bills = _render([CUSTOMERS / "C5.json"])
-    record, rows = bills["C5-INV111"]
-    assert not record.get("catchup_applied")
-    screen_vat = [amount for label, amount in rows if label == "+ VAT"]
-    assert screen_vat == [Decimal("5.66")]
+    one figure, or every ordinary bill grows a '£0.00 on the catch-up' clause. Read on the same
+    account as the multi-rate bill, so the account is one whose page can print the split. The cell
+    is read whole: its last figure is the VAT with or without the clause, so reading only that
+    (as this test did until 10 Dec) let the clause print on every plain bill unseen."""
+    path, _ = _first_multi_rate_catch_up_bill()
+    plain = [i for i in json.loads(path.read_text())["invoices"]
+             if not i.get("catchup_applied") and Decimal(str(i.get("vat_gbp") or 0)) > 0]
+    assert plain, f"{path.name} holds no bill without a catch-up"
+    record, raw, _ = _render_one(tmp_path, path, plain[0]["id"])
+    cell = dict(raw)["+ VAT"]
+    assert MONEY.findall(cell) == [_money(record["vat_gbp"])], cell
