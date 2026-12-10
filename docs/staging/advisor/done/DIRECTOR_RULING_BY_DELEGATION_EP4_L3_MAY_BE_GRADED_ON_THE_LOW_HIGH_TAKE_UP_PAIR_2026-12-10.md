@@ -31,4 +31,8 @@ The two rows the advisor did not answer by delegation, `i-am-reading-m3-14-nov-a
 `the-forward-year-backtest-failed-fit-to`, stay open in `for_the_director` on their holding
 positions.
 
-Decision: strategy yes
+Correction (10 Dec, delivery seat): this line first read `strategy yes`, which copied the row's routing
+`kind`. The row's `decision_kind` is `curriculum` (DIRECTION.yaml), and DECISION_KINDS.md places it there
+too: the pair picks which already-faithful worlds the level is judged in, and leaves the company's aim untouched.
+
+Decision: curriculum yes
