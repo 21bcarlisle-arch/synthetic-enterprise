@@ -423,6 +423,56 @@ bill as issued? Is the split published for any year in 2016–2025, by fuel or i
   about 20% under the household reading, swept and never picked. Until then the "bill" population is
   understated by an unknown amount up to that bound, and the page says so.
 
+### G10. Willingness to pay by band, for green supply and for service (depth: detailed for carbon, aggregated for service; held)
+
+Taken from the queue on 9 Dec (drawn item `knowledge-queue-the-customer-needs-framework`). The needs-framework
+page's residual: willingness to pay is read in CIM Waves 3-5 only, and only as a stated agree-share to "pay slightly
+more" (green 28.5% → 28.1% → 26.0%, service 25.1% → 23.3% → 21.2%). That share is stable by age and trust, never
+separated by arrears, and its income gradient falls inside its interval by Wave 5
+(`revealed_switching_by_age_and_arrears_and_the_needs_tables_in_cim_waves_4_6_2026-11-02.md` §4). It has no £
+amount and nothing revealed. This is behaviour (grade B).
+
+**Q. Three things kept apart.** (a) *Stated £:* does any GB source put a £ (or % of bill) figure on household
+willingness to pay for green supply or for better service, cut by income, age or bill difficulty? (b) *Revealed:* does
+any GB source show who actually takes, and keeps, a green tariff (or a dearer, better-rated supplier), by the same
+bands? (c) *Shape:* where (a) or (b) exists only abroad, does willingness to pay rise with income in proportion, less
+than in proportion, or not at all? (c) is what the weights build needs: today's weights page sweeps the carbon £
+scale from 0 to 0.135 £/kg and keys it on `green_stance`, with no income term
+(`how_gb_households_weigh_price_against_hassle_certainty_control_and_carbon_2026-12-09.md`, N6 row).
+
+**Held** under the just-in-time rule. The carbon side is read when the hidden household weights build (world-side,
+default off, not yet minted) comes up, because it decides whether N6 carries an income or age term. The service side
+has no build. It informs thinking only and is read at aggregated depth.
+
+| Candidate | Year · countries | Grade · transferability | Verdict | What it bears on |
+|---|---|---|---|---|
+| Ofgem, *Consumer Impacts of Market Conditions* Waves 3-6, D8_5 and D8_6 | 2022-2025 · GB | stated survey (D) · UK | READ (page evidence) | (a) as a share, not £. Already on the page. The ceiling of what is held |
+| MacPherson and Lange, *Determinants of green electricity tariff uptake in the UK* (*Energy Policy*, 10.1016/j.enpol.2013.07.089) | 2013 · GB | OBS · UK | LISTED (no abstract in OpenAlex) | (b): the only GB revealed-uptake study the index returned. Read first: which survey, which bands, and whether income or attitude carries uptake |
+| Akcura, *Mandatory versus voluntary payment for green electricity* (*Ecological Economics*, 10.1016/j.ecolecon.2015.02.027) | 2015 · GB | stated, by title (grade unconfirmed) · UK | LISTED (no abstract) | (a): a GB stated figure, and whether it changes when payment is compulsory rather than chosen |
+| MacDonald, *The growth, regulation and environmental impact of green electricity tariffs* (DPhil, Oxford, 10.5287/ora-5zpdyagrv) | 2018 · GB | OBS and survey · UK | ABSTRACT | (b): enrolment across markets, and a consumer survey on how much of a tariff's environmental benefit buyers believe in. Whether it cuts by band is not stated in the abstract |
+| Andor, Frondel and Sommer, *Equity and the willingness to pay for green electricity in Germany* (*Nature Energy*, 10.1038/s41560-018-0233-x) | 2018 · DE | large survey (OBS) · B | LISTED (no abstract) | (c): the closest by title to "by income band". Transfers partly: Germany's EEG levy put the cost of renewables on bills, a different market design, so it bears on the shape and not on a GB level |
+| Sundt and Rehdanz, *Consumers' willingness to pay for green electricity: a meta-analysis* (*Energy Economics*, 10.1016/j.eneco.2015.06.005) | 2015 · DE (pools many) | meta-analysis · B | LISTED (no abstract) | (a) and (c): the pooled level and whether income moderates it. Whether it pools any UK study is to be checked |
+| Oerlemans, Chan and Volschenk, *WTP for green electricity: a review of the contingent valuation literature and its sources of error* (*RSER*, 10.1016/j.rser.2016.08.054) | 2016 · NL, ZA | REV · B | LISTED | How far stated WTP overstates revealed WTP. Bears on F11: every stated figure here is an upper-biased anchor |
+| He and Reiner, *Why consumers switch energy suppliers: the role of individual attitudes* (*Energy Journal*, 10.5547/01956574.38.6.hxia) | 2017 · GB | OBS · UK | ABSTRACT | Service side, indirectly. In a GB national survey few demographic factors predicted switching once attitudes were controlled for, education and payment pattern aside. No WTP figure |
+| Watson, Huebner, Fell and Shipworth, *Two energy suppliers are better than one: survey experiments on consumer engagement with local energy in GB* (*Energy Policy*, 10.1016/j.enpol.2020.111891) | 2020 · GB | survey experiment · UK | LISTED | (a): a GB stated preference for local or green supply in an experimental frame |
+| Ofgem's green-tariff publications; DESNZ Public Attitudes Tracker; Which? and Citizens Advice supplier ratings | 2016-2025 · GB | regulator, government and consumer-body grey literature · UK | LISTED, not yet searched directly | (b): green-tariff take-up and supplier service rankings. OpenAlex does not index them, so absences below stay provisional until they are searched |
+
+**ABSENCE (provisional) for (a) and (b) by band: no GB source the index returned puts a £ figure on, or shows
+revealed uptake of, green supply or better service by income, age or bill difficulty.**
+- *Searched:* OpenAlex on 9 Dec, "willingness to pay green electricity", "willingness to pay renewable electricity
+  tariff income", "green electricity tariff premium households" and "willingness to pay energy supplier service
+  quality", UK-only (7,811, 1,480, 750 and 7,806 hits) and unrestricted (84,530, 14,315, 8,744 and 84,777), top 12 by
+  relevance each. The GB hits on point are the five GB-authored rows above. The unrestricted top results were mostly national
+  contingent-valuation studies from elsewhere (Slovenia, Italy, Poland, China, Lithuania) and developing-country
+  reliability studies, which do not bear on a GB band.
+- *Closest:* CIM's stated agree-share (GB, no £) and Andor et al. (by income, Germany).
+- *Why they fall short:* the first has no amount. The second sits in a market where the green levy was on every bill.
+- *Service side:* nothing on point. No study returned a £ figure for supplier service quality in GB, by band or in
+  total. He and Reiner is the nearest, and it is about switching.
+- *If it holds:* N6 stays keyed on `green_stance` with no income term, and the carbon £ scale stays swept. That is the
+  safer direction (F11): an income term would assume, without GB evidence, that wealthier households' carbon gains
+  count for more. The service premium stays unmodelled, and it is recorded as such (K2: not zero, unknown).
+
 ## The steer's GLM question: do our world checks test against data held back from fitting?
 
 First pass, 11 Nov. It is mixed, and this is not yet a census of every world check.
@@ -453,7 +503,6 @@ recorded as such.
 
 - what a customer is worth: the discount rate (a placeholder of 8%)
 - who lives where: the direct-debit payment gap (selection or cause)
-- the customer-needs framework: willingness to pay by band
 - unbilled energy, back-billing and payments: the reaction GAPs in each pain-point table
 
 The **Z.ai entry** (11 Nov) is software practice, so it is in part one.
