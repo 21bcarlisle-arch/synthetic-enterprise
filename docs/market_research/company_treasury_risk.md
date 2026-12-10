@@ -43,6 +43,7 @@ Three-tier model (SEC/FERC governance standard, adopted by UK consultancies):
 **Exchange-cleared futures (ICE/EEX):**
 - Initial margin: 4–15% of notional in normal conditions
 - 2022 crisis peak: **60–80% of notional** (ICE rose 6× between Jan–Apr 2022)
+  - *Correction 2026-12-09:* BIS Bulletin 77 (p 4) gives the IM ratio as ~60% for gas and ~50% for power in March 2022, and "rarely exceeded 20%" before September 2021. TTF IM went from ~EUR 5/MWh (early 2021) to peaks of EUR 145 (EEX) and EUR 79 (ICE). The 80% and the 6x are unsourced. See `collateral_and_margin_calls_bis_oxera_2026-12-09.md`.
 - Variation margin: cash-settled daily (sometimes intraday)
 - EEX peak: ~60% of notional
 

@@ -2161,6 +2161,22 @@
       ],
       "theme": "markets",
       "why": "The simulation's forward years are its first world that is not the record. A generator fitted only up to 2018 has to produce 2019-2025, 2022 included, before any forward figure is published."
+    },
+    {
+      "id": "collateral-and-margin-calls",
+      "title": "Collateral and margin calls: how a hedge book asks for cash, and which way the price has to move",
+      "kind": "page",
+      "blurb": "Margin calls settle a hedge's paper gain or loss in cash within about a day. Variation margin flows to whoever the price moved towards; initial margin is asked of both sides and rises with volatility. In 2022 the calls fell on short sellers, while GB's 2021 supplier failures were cost and capital failures.",
+      "rate_of_change": "slow",
+      "reviewed": {
+        "last_verified": "2026-12-09",
+        "source": "see the page's own sources"
+      },
+      "atoms": [
+        "B6_collateral_cash_death_loop"
+      ],
+      "theme": "markets",
+      "why": "A supplier that hedges can run out of cash while its accounts show a profit. The company raises margin calls but never pays them, and its cash is the running sum of its profit, so that death cannot happen in the simulation yet."
     }
   ],
   "edges": [
@@ -2828,6 +2844,16 @@
       "from": "how-gb-gas-and-power-prices-move",
       "type": "prerequisite-for",
       "to": "generating-weather-and-price-years"
+    },
+    {
+      "from": "hedging-forward-market",
+      "type": "prerequisite-for",
+      "to": "collateral-and-margin-calls"
+    },
+    {
+      "from": "collateral-and-margin-calls",
+      "type": "prerequisite-for",
+      "to": "suppliers-accounts-and-capital"
     }
   ],
   "review_policy": {
