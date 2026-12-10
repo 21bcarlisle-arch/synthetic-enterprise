@@ -2113,3 +2113,40 @@ Read through the repo pages named in E.1 and E.2. Search summaries only, so not 
 - EEX licensing: https://eex.com/en/market-data/licensing-policies
 - Named and not read: Gneiting & Raftery 2007 (CRPS); Gneiting et al. 2008 (energy score); Scheuerer & Hamill 2015 (variogram score).
 
+---
+
+## F. A second, independent pass (10 Dec), and where it agrees with A to E
+
+A second session ran the same steer the same afternoon, without sight of A to E. It used five parallel passes
+with the same eleven starting pages, the same crisis exclusion and the same record files. Its sections are kept
+whole in `a_stochastic_model_second_pass_2026-12-10.md`. Two independent fits of one record are the best
+evidence this page has of which numbers are robust. **[measured]** on both sides unless marked.
+
+| Quantity | A to E (this page) | Second pass | Reading |
+|---|---|---|---|
+| Gas short-factor half-life | 3.8 d (CI 3.0-4.8) | 3.8 d (CI 2.9-5.6) | **agrees** |
+| Gas half-life, deviation from the month's mean (E's stylised fact) | 2.7 d | 2.7 d (2.4-3.1) | **agrees** |
+| Gas GARCH persistence | α+β 0.99; prefers a Markov vol state | 0.99 (vol half-life 40-90 d); kept GARCH-t | agrees on the number; the model choice is open (stochastic vol / MRS against GARCH, settled by the backtest) |
+| Power residual half-life | about 1-2 d | 1.7 d (MID, CI 1.5-1.9); Engle-Granger residual 0.9-1.1 d | **agrees** |
+| Pass-through from the clean-gas floor | slope 1.06 (2018 to mid-2021) | 1.00 pre, 0.88 post (SSP on SRMC) | agrees pre-crisis; the second pass finds it lower after |
+| Gas weakly exogenous | from the literature: Mjelde-Bessler 2009, US weekly [snippet] | **measured**: VECM α on gas −0.008 (0.014) pre and −0.006 (0.004) post; power −0.53 (0.05); power does not Granger-cause gas (p 0.35 pre, 0.63 post) | the second pass measures what §0 item 3 assumes |
+| Carbon-gas shock correlation | belief 0 to 0.3; monthly 0.13-0.18, not significant (GAP C-g2) | UKA auction-to-auction Δln against SAP over the same interval, post-crisis, n = 62: **Pearson 0.35, Spearman 0.26** | **narrows C-g2 at the fortnightly scale.** The positive sign and a value inside 0 to 0.3 are now measured, not only believed. Below a fortnight it is still unmeasured |
+| 12-month forward error (log, calm) | sd about 0.24 for both | RMSE 0.27 gas, 0.24 power (about two independent delivery years) | **agrees** within the sample's resolution |
+| Gas 12-month strip vol, ex-crisis | 0.20-0.45 a year | **0.47 (se 0.03) pooled**; by year 0.34, 0.42, 0.43, 0.33, 0.81 | bears on §0's open disagreement: the pooled strip vol sits at the low end of A's spot long-factor 0.54-0.63, and the by-year spread is wide. That favours explanations (b) and (c) over (a), but does not settle them |
+| Weather trend | Normal(0.30, 0.065) °C/decade | 0.27 (s.e. 0.045), 1980-2025; 0.24 on 1980-2018 | **agrees** |
+| Temperature AR(3) | 0.971, −0.297, 0.119 | 0.972, −0.297, 0.119 | **agrees** |
+| Year-to-year HDD spread (sd) | record 173; 7-14 day blocks give 109 | record 167; a plain daily AR(3) gives about 133 | **agrees in kind**: both block resampling and a plain daily AR under-disperse. The second pass adds a slow monthly factor (sd about 0.4 °C) to restore it |
+
+**Where the second pass differs in recommendation, not in measurement: weather.** §0 item 1 resamples whole
+years from 1980-2025 and adds the trend. The second pass recommends a stochastic daily generator (AR(3), the slow
+factor, a seasonally coupled wind AR, and a non-Gaussian cold-and-still tail with a lift of about 2.0, where a
+Gaussian model gives 3.4). It keeps whole-year resampling as the benchmark, because resampling cannot produce a
+winter colder than 1980-2025 holds. Both are measured positions. The choice belongs with the design proposal's
+weather layer, and the backtest decides between them. It is not settled here.
+
+**Also measured only in the second pass:**
+- the cold-and-still DJF joint lift (2.0 at the 10% tails);
+- cross-cell correlation lengths (temperature about 1,180 km, wind about 520 km, from 1,248 cells);
+- a Forbes-Rigobon-corrected stress correlation, which shows no strengthening of gas-power dependence outside
+  the crisis;
+- power's wind sensitivity of −1.3 £/MWh per GW pre-crisis and −2.5 to −3.6 post.
