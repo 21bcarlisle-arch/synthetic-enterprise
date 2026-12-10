@@ -1,0 +1,140 @@
+{
+ "artefact": "neso_tnuos_hh_demand_tariff_zone12",
+ "version": 1,
+ "published_by": "National Grid ESO / NESO, Final TNUoS Tariffs (one report per charging year) and the NESO data portal's TNUoS HH demand tariff dataset",
+ "what_this_is": "The final half-hourly (HH) TNUoS demand tariff for demand zone 12 (London), GBP per kW of Triad demand, one row per charging year. This is the rate an HH-settled site in London paid on its average demand across the three Triads of the winter inside that charging year.",
+ "basis": {
+  "charging_year": "1 April to 31 March. winter_start_year is the year of the November that opens the Triad season inside the charging year: winter 2022-23 is charging year 2022/23.",
+  "the_tcr_step": "From 2023/24, CMP343 (Ofgem's Targeted Charging Review) took the demand residual off Triad for HH and NHH sites alike. The HH tariff from then on is the locational element only (peak plus year-round), floored at zero. The fall from 63.69 to 4.37 is that step, not a typo.",
+  "zone": "Zone 12 is London. Zone 14 is South Western. The table this pins once labelled zone 14 as London.",
+  "precision": "2015/16 and 2017/18 are as NESO printed them, to 2dp, in a later document's comparison table. Every other row is to the 6dp of NESO's own tariff table."
+ },
+ "provenance_legend": {
+  "primary": "read from the NESO publication itself, file hash recorded"
+ },
+ "knowledge": "docs/market_research/network_charges_uk_2016_2024.md",
+ "source_check": {
+  "publication": "NESO TNUoS demand tariffs dataset, resource 'Half-Hourly (HH) Demand Tariffs' (tnuos_demand_hh.csv), plus the final tariff reports named per row",
+  "url": "https://api.neso.energy/api/3/action/package_show?id=eaef4708-1100-4ad9-98d5-d892f3c9a56c",
+  "fetched": "2026-12-10",
+  "version_token": "2026-12-02T10:24:14.299205",
+  "version_token_is": "publisher_api_timestamp",
+  "derived": "2026-12-10. Every PDF row was read from the report, and every CSV row was read from the CSV with Publication=Final, Zone_No=12. Where both cover a year (2023/24, 2024/25, 2025/26) they agree to 6dp.",
+  "how_to_recheck": "GET the package_show URL and compare result.metadata_modified with version_token. If it has moved, re-fetch tnuos_demand_hh.csv and compare its Final rows for zone 12 with `tariffs`. A Final row for a year held here that differs from what is held means NESO re-issued it. A new Year_FY is a new winter, and it changes nothing held. The 2015/16-2019/20 rows are not in the CSV; NESO does not revise a final tariff report after the charging year opens.",
+  "checked_for_supersession": {
+   "on": "2026-12-10",
+   "found": "current",
+   "note": "Read the same day it was fetched. The dataset was last modified 2026-12-02, and its Final zone 12 rows equal those held."
+  }
+ },
+ "tariffs": [
+  {
+   "charging_year": "2015/16",
+   "winter_start_year": 2015,
+   "gbp_per_kw": 46.24,
+   "source": "Final TNUoS tariffs for 2016/17 (29 Jan 2016), Table 15 'Change in HH Demand Tariffs', column '2015/16 Final Tariffs'",
+   "url": "https://neso.energy/document/50211/download",
+   "sha256": "8383df9d5cde5690ebcc7ad4f19e68aca389392abfdf959674cca8ebd2f67ffa",
+   "provenance": "primary"
+  },
+  {
+   "charging_year": "2016/17",
+   "winter_start_year": 2016,
+   "gbp_per_kw": 51.870233,
+   "source": "Final TNUoS tariffs for 2016/17 (29 Jan 2016), Table 5 'Demand Tariffs', HH Demand Tariff",
+   "url": "https://neso.energy/document/50211/download",
+   "sha256": "8383df9d5cde5690ebcc7ad4f19e68aca389392abfdf959674cca8ebd2f67ffa",
+   "provenance": "primary"
+  },
+  {
+   "charging_year": "2017/18",
+   "winter_start_year": 2017,
+   "gbp_per_kw": 54.97,
+   "source": "Forecast TNUoS tariffs from 2018/19 to 2021/22 (28 Feb 2017), Table 10 'Half Hour Demand Tariffs', column 17/18 -- stated in the paper as the final tariffs for 2017/18",
+   "url": "https://neso.energy/document/50356/download",
+   "sha256": "0b938765733b4cdaf2e1806eca1342f5fd9f87b6aa722561cab4773925f67483",
+   "provenance": "primary"
+  },
+  {
+   "charging_year": "2018/19",
+   "winter_start_year": 2018,
+   "gbp_per_kw": 54.906683,
+   "source": "Final TNUoS Tariffs for 2018/19 (January 2018), Table 2 'Demand tariffs by zone', HH Demand Tariff",
+   "url": "https://neso.energy/document/106726/download",
+   "sha256": "9711dc8698e15fa6d0aea934366d9730e3fe18b4b1929e9cd15d370bcbcdf604",
+   "provenance": "primary"
+  },
+  {
+   "charging_year": "2019/20",
+   "winter_start_year": 2019,
+   "gbp_per_kw": 59.175788,
+   "source": "Final TNUoS Tariffs for 2019/20 (January 2019), section B 'Demand tariffs', HH Demand Tariff",
+   "url": "https://neso.energy/document/137351/download",
+   "sha256": "511f6a5f66bed4dbfdb4b88578480d32d8bd6d6c87d82d9fc6da71ccbbbeb0e2",
+   "provenance": "primary"
+  },
+  {
+   "charging_year": "2020/21",
+   "winter_start_year": 2020,
+   "gbp_per_kw": 59.267002,
+   "source": "NESO data portal, tnuos_demand_hh.csv, row Publication=Final, Year_FY=2021, Zone_No=12, column 'HHTariff Floored GBP per kW'",
+   "url": "https://api.neso.energy/dataset/eaef4708-1100-4ad9-98d5-d892f3c9a56c/resource/6abe8416-149c-4c78-b65b-059eea19957a/download/tnuos_demand_hh.csv",
+   "sha256": "69d24de29ff95cda5b40e295c7022905ee214ec80fcf2ca151413e97d30e3c29",
+   "provenance": "primary"
+  },
+  {
+   "charging_year": "2021/22",
+   "winter_start_year": 2021,
+   "gbp_per_kw": 59.18635,
+   "source": "NESO data portal, tnuos_demand_hh.csv, Final, Year_FY=2022, Zone_No=12",
+   "url": "https://api.neso.energy/dataset/eaef4708-1100-4ad9-98d5-d892f3c9a56c/resource/6abe8416-149c-4c78-b65b-059eea19957a/download/tnuos_demand_hh.csv",
+   "sha256": "69d24de29ff95cda5b40e295c7022905ee214ec80fcf2ca151413e97d30e3c29",
+   "provenance": "primary"
+  },
+  {
+   "charging_year": "2022/23",
+   "winter_start_year": 2022,
+   "gbp_per_kw": 63.687789,
+   "source": "NESO data portal, tnuos_demand_hh.csv, Final, Year_FY=2023, Zone_No=12 (agrees with network_charges_uk_2016_2024.md section 6a, 63.69)",
+   "url": "https://api.neso.energy/dataset/eaef4708-1100-4ad9-98d5-d892f3c9a56c/resource/6abe8416-149c-4c78-b65b-059eea19957a/download/tnuos_demand_hh.csv",
+   "sha256": "69d24de29ff95cda5b40e295c7022905ee214ec80fcf2ca151413e97d30e3c29",
+   "provenance": "primary"
+  },
+  {
+   "charging_year": "2023/24",
+   "winter_start_year": 2023,
+   "gbp_per_kw": 4.374542,
+   "source": "Final TNUoS Tariffs for 2023/24 (January 2023), Table 9 'Demand tariffs'; equals the CSV's Final Year_FY=2024 row",
+   "url": "https://neso.energy/document/275736/download",
+   "sha256": "c6b110b092d443946721d436894f8bee573180750321f6b6f2e2c00be4114ae1",
+   "provenance": "primary"
+  },
+  {
+   "charging_year": "2024/25",
+   "winter_start_year": 2024,
+   "gbp_per_kw": 5.732674,
+   "source": "Final TNUoS Tariffs for 2024/25 (January 2024, v2.0), Table 24: peak 4.593481 + year-round 1.139193; equals the CSV's Final Year_FY=2025 row",
+   "url": "https://neso.energy/document/301741/download",
+   "sha256": "8153067a66879bcaaa64c8c86862fde04f198a29af82d8c4f71b9c5ad765834e",
+   "provenance": "primary"
+  },
+  {
+   "charging_year": "2025/26",
+   "winter_start_year": 2025,
+   "gbp_per_kw": 7.405345,
+   "source": "Final TNUoS Tariffs for 2025/26 (January 2025), Table 9 'Demand Tariffs'; equals the CSV's Final Year_FY=2026 row",
+   "url": "https://neso.energy/document/353086/download",
+   "sha256": "0444991990e2851fd2a1ffcf8b17d18a5ed9b724a9bcc1cea43ffd3f01628d59",
+   "provenance": "primary"
+  },
+  {
+   "charging_year": "2026/27",
+   "winter_start_year": 2026,
+   "gbp_per_kw": 6.453239,
+   "source": "NESO data portal, tnuos_demand_hh.csv, Final (published 30 Jan 2026), Year_FY=2027, Zone_No=12",
+   "url": "https://api.neso.energy/dataset/eaef4708-1100-4ad9-98d5-d892f3c9a56c/resource/6abe8416-149c-4c78-b65b-059eea19957a/download/tnuos_demand_hh.csv",
+   "sha256": "69d24de29ff95cda5b40e295c7022905ee214ec80fcf2ca151413e97d30e3c29",
+   "provenance": "primary"
+  }
+ ]
+}

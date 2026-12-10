@@ -266,6 +266,31 @@ For 2023/24 that is an average of £5.59/kW, £0/kW in zones 1–7, and £7.65/k
 against about £63.75/kW above. NESO *Final TNUoS Tariffs for 2023/24*, §8 and Table 9; see
 `four_front_door_domain_points_from_the_energy_cold_read_2026-10-22.md` §2.
 
+**The zone 12 (London) series, read 10 Dec 2026** from NESO's final tariff reports and its HH
+demand tariff CSV. Each row's document, table and file hash are in
+`docs/domain_artefact_library/regulatory/neso_tnuos_hh_demand_tariff_zone12.json`.
+
+| Charging year | HH £/kW | Charging year | HH £/kW |
+|---|---|---|---|
+| 2015/16 | 46.24 | 2021/22 | 59.186350 |
+| 2016/17 | 51.870233 | 2022/23 | 63.687789 |
+| 2017/18 | 54.97 | 2023/24 | 4.374542 |
+| 2018/19 | 54.906683 | 2024/25 | 5.732674 |
+| 2019/20 | 59.175788 | 2025/26 | 7.405345 |
+| 2020/21 | 59.267002 | 2026/27 | 6.453239 |
+
+The world's table (`simulation/triad.py`) now carries exactly these and is pinned to the artefact
+by `tests/architecture/test_year_keyed_rate_table_census.py`. Until 10 Dec it ran one charging year
+behind before 2023 (its 2016 row, 46.23, was the 2015/16 final). From 2023 it carried the pre-TCR
+charge on (61.47, then 63.82 held for every later year), about ten times what was published. It
+also labelled zone 14 as London: zone 14 is South Western. A winter outside 2015–2026 is now
+refused, not carried. The supplier-side tables named in the 22 Oct finding were archived unread on
+8 Nov (archive increment 2).
+
+**GAP:** zone 12 is the only zone the world holds. The real record is zonal, from £0 in zones 1–7
+to £10.12/kW in zone 14 for 2025/26. A world with I&C sites in more than one region needs the zone
+column, and that is the CSV's whole table.
+
 ### 6b. HH-Metered I&C Customers — DUoS
 
 I&C customers at HV connection points pay lower DUoS than LV domestic:

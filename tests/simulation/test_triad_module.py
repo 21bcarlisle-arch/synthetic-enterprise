@@ -3,8 +3,8 @@
 import pytest
 
 from simulation.triad import (
-    _TRIAD_ALERT_SSP_THRESHOLD,
     _IC_TRIAD_RESPONSE_REDUCTION,
+    _TRIAD_ALERT_SSP_THRESHOLD,
     _triad_year,
     build_triad_alert_set,
     compute_triad_exposure,
@@ -12,7 +12,6 @@ from simulation.triad import (
     identify_triad_candidates,
     make_triad_aware_shape_fn,
 )
-
 
 # --- _triad_year ---
 
@@ -36,15 +35,28 @@ def test_triad_year_february():
 # --- get_tnuos_tariff ---
 
 def test_get_tnuos_tariff_2022():
-    assert get_tnuos_tariff(2022) == pytest.approx(58.93)
+    # NESO final 2022/23 HH demand tariff, zone 12 (London).
+    assert get_tnuos_tariff(2022) == pytest.approx(63.687789)
 
 
-def test_get_tnuos_tariff_future_falls_back_to_max():
-    assert get_tnuos_tariff(2030) == pytest.approx(get_tnuos_tariff(2024))
+def test_the_triad_charge_falls_by_an_order_of_magnitude_at_the_tcr():
+    """CMP343 took the residual off Triad from April 2023. A table that carries the pre-TCR
+    charge through 2023 (the defect this replaced) fails here."""
+    assert get_tnuos_tariff(2023) < get_tnuos_tariff(2022) / 10
+    assert all(get_tnuos_tariff(y) > 40 for y in range(2015, 2023))
+    assert all(get_tnuos_tariff(y) < 10 for y in range(2023, 2027))
 
 
-def test_get_tnuos_tariff_past_falls_back_to_min():
-    assert get_tnuos_tariff(2010) == pytest.approx(get_tnuos_tariff(2016))
+def test_an_unpublished_winter_is_refused_not_carried():
+    for year in (2010, 2030):
+        with pytest.raises(ValueError, match="no final NESO HH TNUoS tariff"):
+            get_tnuos_tariff(year)
+
+
+def test_every_winter_the_run_can_reach_has_a_tariff():
+    """The run's record starts 2016-01 (winter 2015) and ends 2025-12 (winter 2025)."""
+    for year in range(2015, 2026):
+        assert get_tnuos_tariff(year) > 0.0
 
 
 # --- build_triad_alert_set ---

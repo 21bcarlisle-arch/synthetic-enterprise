@@ -1,5 +1,6 @@
 """Phase 27d: Triad risk tracking for I&C electricity customers."""
 import pytest
+
 from simulation.triad import (
     _MIN_TRIAD_SEPARATION_DAYS,
     _N_TRIADS,
@@ -39,11 +40,7 @@ def test_triad_year_february():
 
 
 def test_tnuos_tariff_2021():
-    assert get_tnuos_tariff(2021) == pytest.approx(56.41)
-
-
-def test_tnuos_tariff_clamps_to_max():
-    assert get_tnuos_tariff(2030) == get_tnuos_tariff(2024)
+    assert get_tnuos_tariff(2021) == pytest.approx(59.186350)
 
 
 def _make_price_records(dates_ssp: list[tuple[str, float]]) -> list[dict]:
@@ -112,8 +109,8 @@ def test_compute_triad_exposure_calculates_tnuos():
     result = compute_triad_exposure("C_IC1", triad_periods, settlement_records, triad_year=2021)
     assert result["customer_id"] == "C_IC1"
     assert result["avg_triad_kw"] == pytest.approx(200.0)  # 100 kWh × 2 = 200 kW
-    # 200 kW × £56.41/kW = £11,282
-    assert result["estimated_tnuos_gbp"] == pytest.approx(200.0 * 56.41, rel=1e-4)
+    # 200 kW × £59.186350/kW (NESO final 2021/22, zone 12)
+    assert result["estimated_tnuos_gbp"] == pytest.approx(200.0 * 59.186350, rel=1e-4)
     assert len(result["triad_periods"]) == 3
 
 

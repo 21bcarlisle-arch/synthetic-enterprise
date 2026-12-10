@@ -11,9 +11,10 @@ apart and occur in the November-February window.
 
 A Triad charge is applied by the supplier after the winter ends, based on
 the customer's actual consumption at those 3 periods × the applicable
-TNUoS Triad tariff (£/kW/year). For large I&C customers, this can be
-£50-£100k+ per year, making Triad avoidance significant (demand management,
-battery storage, shift to off-peak operation during likely Triad windows).
+TNUoS Triad tariff (£/kW/year). Until March 2023 that was ~£50-64/kW in London,
+so a large I&C site paid £50-£100k+ a year and Triad avoidance mattered. From
+April 2023 (CMP343) only the locational element is charged on Triad demand,
+£4-7/kW in London and zero in zones 1-7, and avoidance is worth about a tenth.
 
 This module:
   - Identifies candidate Triad periods from national system prices (high SSP
@@ -28,22 +29,32 @@ a real supplier would take.
 """
 
 from __future__ import annotations
+
 from datetime import date
 from typing import Callable
 
-# TNUoS Triad tariff (£/kW/year) for HV-connected demand (large I&C, Zone 14 London).
-# Source: National Grid ESO TNUoS tariff statements.
-# Using a representative Zone 14 (London) HV connected figure.
+# Final HH TNUoS demand tariff, GBP/kW of Triad demand, zone 12 (London), keyed by the year of
+# the November that opens the winter (winter 2022-23 -> 2022, charging year 2022/23). Every row
+# is NESO's own final figure: docs/domain_artefact_library/regulatory/
+# neso_tnuos_hh_demand_tariff_zone12.json holds the document, table and hash for each, and
+# tests/architecture/test_year_keyed_rate_table_census.py pins this table to it.
+# The fall at 2023 is CMP343 (the Targeted Charging Review): from April 2023 the residual is a
+# per-site daily charge and only the locational element is still charged on Triad demand.
+# (Corrected 2026-12-10. The table this replaced ran one charging year behind before 2023 and
+# carried the pre-TCR ~GBP 60/kW through 2024, roughly ten times what was charged.)
 _TNUOS_TRIAD_TARIFF_BY_YEAR: dict[int, float] = {
-    2016: 46.23,
-    2017: 47.80,
-    2018: 50.14,
-    2019: 52.36,
-    2020: 55.18,
-    2021: 56.41,
-    2022: 58.93,
-    2023: 61.47,
-    2024: 63.82,
+    2015: 46.24,
+    2016: 51.870233,
+    2017: 54.97,
+    2018: 54.906683,
+    2019: 59.175788,
+    2020: 59.267002,
+    2021: 59.186350,
+    2022: 63.687789,
+    2023: 4.374542,
+    2024: 5.732674,
+    2025: 7.405345,
+    2026: 6.453239,
 }
 
 
@@ -127,12 +138,19 @@ def _triad_year(date_str: str) -> int:
 
 
 def get_tnuos_tariff(triad_year: int) -> float:
-    """TNUoS Triad tariff (£/kW/year) for the given winter start year."""
-    if triad_year in _TNUOS_TRIAD_TARIFF_BY_YEAR:
-        return _TNUOS_TRIAD_TARIFF_BY_YEAR[triad_year]
-    if triad_year < min(_TNUOS_TRIAD_TARIFF_BY_YEAR):
-        return _TNUOS_TRIAD_TARIFF_BY_YEAR[min(_TNUOS_TRIAD_TARIFF_BY_YEAR)]
-    return _TNUOS_TRIAD_TARIFF_BY_YEAR[max(_TNUOS_TRIAD_TARIFF_BY_YEAR)]
+    """Final HH TNUoS tariff (GBP/kW) for the winter starting in `triad_year`.
+
+    Refuses a winter NESO has not published a final tariff for, rather than carrying the
+    nearest one: across 2023 the nearest year is wrong by an order of magnitude.
+    """
+    if triad_year not in _TNUOS_TRIAD_TARIFF_BY_YEAR:
+        raise ValueError(
+            f"no final NESO HH TNUoS tariff is held for the winter starting {triad_year}; the "
+            f"table covers {min(_TNUOS_TRIAD_TARIFF_BY_YEAR)}-{max(_TNUOS_TRIAD_TARIFF_BY_YEAR)}. "
+            "Add the year from NESO's final tariff report to the commons artefact "
+            "neso_tnuos_hh_demand_tariff_zone12.json and this table together."
+        )
+    return _TNUOS_TRIAD_TARIFF_BY_YEAR[triad_year]
 
 
 def identify_triad_candidates(

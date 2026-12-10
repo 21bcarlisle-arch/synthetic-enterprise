@@ -69,6 +69,7 @@ TD_LOSSES_COMMONS = COMMONS_DIR / "desnz_td_losses_conversion_factor.json"
 BREATHING_SPACE_COMMONS = COMMONS_DIR / "insolvency_service_breathing_space_registrations.json"
 INDEBTED_ACCOUNTS_COMMONS = COMMONS_DIR / "ofgem_domestic_electricity_indebted_accounts.json"
 ASHE_CALL_CENTRE_COMMONS = COMMONS_DIR / "ons_ashe_call_centre_median_hourly_pay.json"
+TNUOS_HH_COMMONS = COMMONS_DIR / "neso_tnuos_hh_demand_tariff_zone12.json"
 
 _MIN_YEAR, _MAX_YEAR = 1990, 2100
 _MIN_ENTRIES = 3
@@ -180,10 +181,18 @@ _PINNED: dict[str, str] = {
     # were re-fetched and their zip hashes equal the K8 page's.
     "company/crm/contact_centre_staffing.py::ASHE_CALL_CENTRE_MEDIAN_GBP_PER_HOUR":
         "ons_ashe_soc7211_median_gbp_per_hour",
+    # Moved from published_unpinned 2026-12-10: every row read from NESO's final tariff reports
+    # and HH CSV, hashes in the artefact. The pin found the table a year behind before 2023 and
+    # carrying the pre-TCR charge after it.
+    "simulation/triad.py::_TNUOS_TRIAD_TARIFF_BY_YEAR": "neso_tnuos_hh_zone12_gbp_per_kw",
 }
 
 # status "published_unpinned": a real publication exists; no commons pin yet. RATCHETED DOWN.
 _PUBLISHED_UNPINNED: dict[str, str] = {
+    "simulation/household_demand.py::CONDENSING_BOILER_GAS_SAVING_BY_INSTALL_YEAR":
+        "NEED's England and Wales median condensing-boiler saving by install year (DESNZ, NEED "
+        "impact-of-measures tables, 2026 edition); 2024-2025 hold 2023. Landed unclassified by "
+        "07f80190a5; the pin is a commons artefact of the NEED table.",
     "simulation/household_budget.py::_BASKET_EX_ENERGY_FACTOR":
         "ONS MM23 CPIH divisions ex-energy, rebased to 2026/27 = 1, transcribed from "
         "docs/market_research/household_budget_w2_4.md. The pin is the index series in the commons.",
@@ -229,9 +238,6 @@ _PUBLISHED_UNPINNED: dict[str, str] = {
         "Green Gas Levy is published GBP/meter/DAY by DESNZ in statutory instruments; this "
         "table spells the annualisation in its own values (0.576 * 365 / 100), which is why "
         "discovery has to read arithmetic. A genuinely cheap pin, and the next one to do.",
-    "simulation/triad.py::_TNUOS_TRIAD_TARIFF_BY_YEAR":
-        "NGESO/NESO publish TNUoS Triad tariffs per zone; this table names Zone 14 (London) as "
-        "representative, so the pin is the zone row and the representativeness is the reading.",
     # `company/regulatory/capacity_market.py::_CM_OBLIGATION_RATE_BY_YEAR` CAME OFF on 2026-09-07
     # (a51), and this edit is the record the work happened. Its entry said the supplier obligation
     # rate "is a derived ALLOCATION of those across supplied volume, not a clearing price", and
@@ -406,7 +412,9 @@ _BAND_PINNED: dict[str, str] = {
 # are published series with no commons pin, so this is the true bucket; pinning them pays it back.
 # 39 -> 37 on 2026-10-27, paid: both standing-charge tables are gone, the readers serve the
 # commons' cap periods directly (tests/simulation/test_standing_charge_reproduces_the_cap_model.py).
-_MAX_PUBLISHED_UNPINNED = 20  # 38 -> 37 on 2026-09-07 (a51): the CM supplier
+_MAX_PUBLISHED_UNPINNED = 20  # 2026-12-10: held at 20, not lowered -- the Triad tariff table was
+# pinned to NESO the same day 07f80190a5's unclassified NEED boiler table was charged here.
+# 38 -> 37 on 2026-09-07 (a51): the CM supplier
 # obligation rate came off, re-founded on Ofgem Annex 9 in the commons. The ratchet coming down is
 # the point -- pinning a table is the only sanctioned way to move this number.
 #
@@ -554,6 +562,10 @@ def _expected_for(conversion: str, asserted_only: bool = True) -> tuple[dict[int
         return {int(e["year"]): float(e["median_gbp_per_hour"])
                 for e in _load_commons(ASHE_CALL_CENTRE_COMMONS, "editions")
                 if not asserted_only or e["provenance"] == "primary"}, 0.0
+    if conversion == "neso_tnuos_hh_zone12_gbp_per_kw":
+        return {int(e["winter_start_year"]): float(e["gbp_per_kw"])
+                for e in _load_commons(TNUOS_HH_COMMONS, "tariffs")
+                if not asserted_only or e["provenance"] == "primary"}, 0.0
     raise ValueError(f"unknown conversion: {conversion!r}")
 
 
@@ -571,9 +583,9 @@ def test_every_pinned_table_equals_its_publication():
                 f"{value} under conversion {conversion}"
             )
             checked += 1
-    # NON-VACUITY: this leg must actually have compared something. 44 pairs at the time of
-    # writing; the floor sits just under it so a shrinking register is loud.
-    assert checked >= 44, f"only {checked} (table, year) pairs compared — did the register shrink?"
+    # NON-VACUITY: this leg must actually have compared something. 107 pairs on 2026-12-10 (44
+    # when written); the floor sits just under it so a shrinking register is loud.
+    assert checked >= 105, f"only {checked} (table, year) pairs compared — did the register shrink?"
 
 
 # ═══════════════════════════════════════════════════════════════════════════════════════════
