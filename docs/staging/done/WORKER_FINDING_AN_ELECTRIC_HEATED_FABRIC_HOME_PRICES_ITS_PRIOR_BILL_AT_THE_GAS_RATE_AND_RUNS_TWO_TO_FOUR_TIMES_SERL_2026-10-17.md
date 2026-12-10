@@ -206,3 +206,54 @@ the book's homes do not reach `draw_premise(meter_first=True)`, and the path mus
 
 **GAP, not taken.** P(heating | no meter) is still one table for every dwelling. A detached home with
 no meter is more often oil, and EHS AT3.5 is not split by type.
+
+## The grade of Q1–Q4 (worker, 2026-12-10, read from `/var/tmp/se-elecheat/readout.json`)
+
+Both arms ran the default book and seed through `run.sh`. The pre arm's stamped `producing_commit`
+is `5c15aa5ad3`, which is `857de9a4e7^`; the post arm's is `857de9a4e7`. The diff between them is
+`simulation/premise_population.py` plus a test and two documents, so this is a one-variable pair.
+
+| Quantity | Pre (`857de9a4e7^`) | Post (`857de9a4e7`) | Move |
+|---|---|---|---|
+| Flat share, fabric storage with a 2022 year (n) | 0.583 (12) | 0.667 (12) | +8 pts |
+| Flat share, fabric direct with a 2022 year (n) | 0.25 (4) | 0.333 (3) | — |
+| Flat share, storage and direct together | 8 of 16 = 50% | 9 of 15 = 60% | +10 pts |
+| Fabric storage, 2022 median kWh/day | 15.91 | 13.73 | −13.7% |
+| Fabric storage, 2023 median kWh/day | 12.46 | 11.83 | −5.1% |
+| Fabric direct, 2022 median kWh/day (n) | 21.38 (4) | 21.07 (3) | −1.4% |
+| Gas fabric, 2022 median electricity kWh/day (n) | 6.52 (93) | 6.83 (94) | +4.8% |
+| Gas fabric, 2023 median electricity kWh/day (n) | 7.07 (88) | 7.00 (90) | −1.0% |
+| Occupied own-reads flags under 0.65 per 10k premise-years | 2,928.2 | 2,450.0 | **−16.3%** |
+| Empty-period row | none | none | — |
+
+**Verdicts, as the 8 Dec design fixed them:**
+- **Q1: PASSES.** The flat share rises, to 60% (at least 50% was asked). Over n = 15, that is one
+  home more than the pre arm's 50%.
+- **Q2: PASSES.** Storage falls 15.91 → 13.73 and lands inside 10–18, against SERL's 12.5 (p75 17.5).
+  The 2023 figure of 11.83 is SERL's 11.9. Direct electric moves down (direction only, n = 3).
+- **Q3: PASSES on its letter** (+4.8%, inside 0–5%), at the edge. The 2023 figure moved −1.0%, so
+  the composition effect is no bigger than year-to-year noise in a class of ~90.
+- **Q4: PASSES.** The occupied flags fall 16.3%, and the empty-period row stays at 0. At about 55%
+  confidence, this was my least certain call. On 1 Dec, lowering the level of the same homes RAISED
+  the flags. Here, swapping houses for flats lowered them. That fits the 1 Dec hypothesis that the
+  screen reacts to a year-on-year drop, not to the level: a flat's heating is small enough that a
+  crisis-year drop stays small. That is consistent with the hypothesis. It is not a test of it.
+
+**Not pre-registered, so read it as an observation only:** the top ten flaggers' median DJ/JJA rose
+from 2.74 to 3.99. The ten changed membership: five of the post ten are new, including
+`SYN-2016-125` at 10.3 and a `legacy_pc1_rescaled` storage home at 5.5. So this compares two
+different sets of homes, and it measures no change in any one home.
+
+**What I cannot attribute.** The pre arm is already far below the 1 Dec post arm (storage 2022:
+24.73 at `89b48166d` against 15.91 at `5c15aa5ad3`). Between them sit at least thirteen world
+commits that touch demand, gas, the boiler and settlement (among them `c68e5d6f01`, which settles
+gas homes at their own dwelling's level, and `c99ccf8927`, the clock-change fix). I cannot yet say
+which of them moved electric storage. The pair above does not depend on that.
+
+**Fate.** The defect as filed is no longer present. Electric storage was two to four times SERL; it
+is now 1.10× SERL in 2022 and 0.99× in 2023, and the gas-rate prior bill was fixed by `89b48166d`.
+Closed as done on this grade. **Residual, not filed:** direct electric sits at 21 kWh/day against
+SERL's 10.6, but n = 3 cannot carry a band. The 1 Dec refutation clause still names its candidate,
+the per-dwelling fabric of a resistively heated house. It becomes a finding when a book has enough
+direct-electric homes to grade it. The GAP on P(heating | no meter) by dwelling type stands, as
+written above.
