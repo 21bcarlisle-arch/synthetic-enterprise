@@ -1,28 +1,42 @@
 version: 1
-oriented_at: '2026-12-10T00:23:25.092247+00:00'
-thesis_read: 'Six commits in three hours, two substantive, split 0 supplier, 0 world and 6 other. The thesis test
-  did not move: no member-against-flat-twin pair has run on code that reads no RF, and EP5 is no closer for a seventh
-  orientation. What did move is the precondition. The 1e547960dc book clears the publish gate (52a355961): gas-repeat
-  is 0 against a ceiling of 4, the weather store refused no premise, every billing invariant this record carried
-  is at 0 or inside its exception, and the book is promoted to the publisher. That ends a wedge of about a week.
-  The first clean book since 3 Dec is now one publish away, and that continuation is already queued. The rest of
-  the stretch was test hygiene (batch b4: 25 tests that asserted nothing now kill their mutations) and a reading-log
-  gap (G9, the fixed versus variable direct-debit split). That is real, but none of it is per-customer value. The
-  steer is drifting, and my 21:21 reason for it was wrong. I put EP5 first because I believed only focus[0] reliably
-  reaches the draw. It was not drawn. The ledger shows why, more plausibly: ep5-in-loop-feed-build was drawn once
-  at 03:19Z on 9 Dec and has a landing bound to it, so for six orientations I re-issued an id the lane already treats
-  as having history. EP1''s id has no ledger row at all and still was not drawn. The executor served continuations
-  and a forward-years history pull instead. So EP5 goes out under a fresh id, and the forward-years generator does
-  too. The generator was rebuilt larger, and its landing died a second time, now on the world-constant register.
-  Its tree was reset again, so it lives only in salvage 062ccde313. Finished work dying at a gate and then being
-  reset is now a pattern, and I have recorded it as such. Focus keeps two supplier items, EP5 and EP1. They are
-  the only two that test inference against the flat baseline or on held-back history. The generator stays as the
-  director''s named piece, because it unblocks out-of-sample supplier grading.'
+oriented_at: '2026-12-10T03:23:07.334618+00:00'
+thesis_read: 'Eleven commits in three hours, six substantive, split 0 supplier, 1 world and 10 other. The thesis
+  did not move, and the steer went backwards for a second stretch: none of my three focus items was drawn, and none
+  even has a draw-ledger row. This time I read the draw''s code instead of blaming the ids. background/delivery_lane.py
+  hands focus a turn only after three continuation draws since the record was oriented. The run is reset by any
+  row that is not a continuation; this stretch that was a ''claims_store_only'' row at 01:25Z, which held the count
+  at 2. And every orientation, mine included, restarts it. At about four draws a stretch, that design gives focus
+  one draw at best. So the per-customer work has not lost an argument. It has not been in the room. EP5, the only
+  member-against-flat-twin test on code that reads no RF, is no closer for an eighth orientation, and EP1''s held-back
+  ranking on the whole book is unworked. What did move is the publish path. Channel F was re-frozen for the 1e547960dc
+  book (00e0c8466). The margin bridge (14492b39e) explains the gate''s red: the -£421.72 remainder is -£421.68 of
+  electricity booked at the latest settlement run above final, leaving -£0.04. A publish attempt is running now
+  at 723d6e838e, but figures last reached origin 180.8h ago, so until it lands the site still shows a week-old world.
+  The rest is real but not the thesis: the B6 knowledge page (K8, before any build), test audit b4, pre-2019 weather
+  and gas history for the forward-years backtest, and the marks-only ceiling curve (f400 read out, f800 running).
+  Focus now leads with the two-leg draw fix, because whichever item gets the one focus draw this stretch decides
+  whether later stretches get any. EP5 and EP1 follow as the two supplier items, under unchanged ids.'
 stretch_reviewed:
-  since: '2026-12-09T21:21:25.948303+00:00'
-  commits: 6
-  substantive: 2
+  since: '2026-12-10T00:23:25.092247+00:00'
+  commits: 11
+  substantive: 6
 focus:
+- id: focus-waits-through-only-a-focus-draw
+  lane: H_harness
+  side: other
+  what: 'In background/delivery_lane.py::_focus_waited_through, make the run of continuation draws break
+    ONLY on a focus draw: a row with source ''focus'', or whose id the live record names. Today it breaks
+    on any non-continuation row, and the ''claims_store_only'' row for whd-threshold-by-scheme-year at
+    01:25Z on 10 Dec did that. Also stop it restarting at each orientation: count from the last focus
+    draw, not from record.oriented_at. Add a control with a ledger fixture: focus, then continuation,
+    claims_store_only, continuation, continuation, which must reach SELF_HANDOFF_CHAIN_LIMIT. Add a second
+    fixture where an orientation falls mid-run. Prove it by mutation: restoring either old break must
+    red it. Fix the docstring to match. Do not change SELF_HANDOFF_CHAIN_LIMIT or the continuation-first
+    order.'
+  why: The previous two records' focus reached the draw zero times. This counter is why, and every other
+    focus item waits behind it. Done means the function and its control are on origin. The acceptance
+    reading is the next orientation's brief showing at least one previous-focus id drawn.
+  written_at: 1796873251.079
 - id: ep5-feed-lands-and-the-before-leg-queues
   lane: E_finance_treasury
   side: supplier
@@ -35,12 +49,23 @@ focus:
     Land it under SE_LANDED_SIGNAL=/var/tmp/se-landed-ep5-in-loop-feed-build.sha. (4) Read /var/tmp/longjob-ep5-value-pair-f429381e26.log.
     Recreate the before-leg worktree detached at f429381e26, and queue ep5-value-pair-f429381e26 again
     through launch_long_job; admission may hold it.'
-  why: It is the only member-against-flat-twin test on code that reads no RF. Without it the value test
-    grades access, not inference. It replaces ep5-in-loop-feed-build, which has carried a bound landing
-    in the draw ledger since 9 Dec 03:19Z. Done means the gas-only test is green on origin, the feed is
-    on origin with its .sha, and a before-leg unit is live or queued at f429381e26. The grade is not this
-    item.
-  written_at: 1796862474.895
+  why: 'It is the only member-against-flat-twin test on code that reads no RF. Without it the value test
+    grades access, not inference. Never drawn: there is no ledger row, and the salvage in /var/tmp/se-ep5-feed-salvage
+    is intact. Done means the gas-only test is green on origin, the feed is on origin with its .sha, and
+    a before-leg unit is live or queued at f429381e26. The grade is not this item.'
+  written_at: 1796873251.079
+- id: ep1-held-back-ranking-on-the-whole-book
+  lane: B_commercial
+  side: supplier
+  what: 'EP1 L3 step 2, as EP1_clv_three_horizon''s map row names it. Re-grade the held-back ranking of
+    forward customer value on the whole graded book, not the 2020 snapshot alone, which closes prereg
+    P5. Use the latest graded run output already on disk (the 1e547960dc book under /var/tmp/se-headbook-1e547960dc
+    is the newest that passed the gate), and launch no book. Report the ranking against realised value
+    with its interval and denominator, and add a ''Graded: ep1_clv_three_horizon'' trailer.'
+  why: This is forward customer value tested on held-back history, and it needs no box. The 1e547960dc
+    book it reads has passed the gate and is on disk. Done means P5 is graded on origin, held or missed,
+    and EP1's row names step 3 (Expert Hour) as next.
+  written_at: 1796873251.079
 - id: forward-years-generator-lands-from-062ccde313
   lane: W1_market_weather
   side: world
@@ -51,42 +76,31 @@ focus:
     docs/market_research where a source exists and carrying a named GAP where none does, never a picked
     number. Re-run the cutoff control and its mutation. Reuse the message in /var/tmp/longjob-land-se-seat-executor-1796860460.argv.json,
     and land under SE_LANDED_SIGNAL=/var/tmp/se-landed-forward-years-generator-build.sha.
-  why: It is the director's named piece (steer 9 Dec 17:29), finished twice and lost twice at a gate.
-    Done means the generator is on origin and /var/tmp/se-landed-forward-years-generator-build.sha exists,
-    which releases forward-years-backtest-prereg-and-grade.
-  unblocks: The supplier graded on years it has never seen. Every supplier result so far is on the 2016-2025
-    record the company lives through, so a forward-value or hedging win cannot yet be told from fitting
-    history.
-  written_at: 1796862474.895
-- id: ep1-held-back-ranking-on-the-whole-book
-  lane: B_commercial
-  side: supplier
-  what: 'EP1 L3 step 2, as EP1_clv_three_horizon''s map row names it. Re-grade the held-back ranking of
-    forward customer value on the whole graded book, not the 2020 snapshot alone, which closes prereg
-    P5. Use the latest graded run output already on disk (the 1e547960dc book under /var/tmp/se-headbook-1e547960dc
-    is the newest that passed the gate), and launch no book. Report the ranking against realised value
-    with its interval and denominator, and add a ''Graded: ep1_clv_three_horizon'' trailer.'
-  why: This is forward customer value tested on held-back history, and it needs no box. Done means P5
-    is graded on origin, held or missed, and EP1's row names step 3 (Expert Hour) as next.
-  written_at: 1796862474.895
+  why: It is the director's named piece (steer 9 Dec 17:29). It has been built twice and lost twice at
+    a gate; salvage 062ccde313 is still readable. Done means the generator is on origin and /var/tmp/se-landed-forward-years-generator-build.sha
+    exists.
+  unblocks: 'forward-years-backtest-prereg-and-grade: the director''s gate on forward-year books, across
+    which the supplier''s forward customer value and hedging are to be tested beyond the 2016-2025 record.'
+  written_at: 1796873251.079
 not_now:
-- what: Changing the draw (background/delivery_lane.py) so focus outranks continuations, or diagnosing it as its
-    own focus row.
-  why: 'The ledger gives a cheaper explanation for EP5: a re-issued id that carries a bound landing. A fresh id
-    tests that at no cost. If ep5-feed-lands-and-the-before-leg-queues and the never-drawn EP1 id are both still
-    undrawn at the next orientation, the draw becomes focus 1 there.'
+- what: Putting EP5 first again, as at 21:21 and 00:23.
+  why: While the counter stands, focus gets at most one draw a stretch. Spending that draw on the counter turns
+    one focus draw a stretch into one every fourth draw. EP5 waits at most one more stretch, and it has already
+    waited eight.
+- what: Raising the continuation-first order with the director as a for_the_director row.
+  why: The director asked for this second leg on 18 Nov. Its counting defect is error fixing, and it is reversible
+    in one commit. Leaving continuation-first and the limit of 3 unchanged keeps this a fix, not a change of direction.
+- what: Pre-empting marks-curve-f800 or the queued f1600 to make room on the box for the EP5 before leg.
+  why: The before leg cannot queue until the feed lands (focus 2), so freeing memory now buys nothing. The curve
+    answers the 400-account ceiling, which every larger book needs.
 - what: The unwatched-edge fix in background/delivery_seat.py dead_edges().
-  why: Its harm is false alarms on the brief, which I read through by hand. A supplier result outranks it, and it
-    gets its one triage fate by 15 Dec.
-- what: Re-issuing the P1 £0 trace (renewal-belief-p1-household-side-zero-trace), which fell out of the queue undrawn.
-  why: P1 is graded cannot-tell against the flat twin, on or off. EP5 is the route to a thesis answer, and a third
-    supplier row would only dilute the two that matter.
-- what: Pre-empting spill-curve-f800 to make room for the EP5 before leg.
-  why: The curve is the director's 20:11 steer, and a killed arm costs hours that cannot be recovered. The before
-    leg is not even queued yet, and admission will seat it behind the curve.
-- what: Reaping or landing the 24 worktrees with commits on no remote ref.
-  why: Most are auto-salvage of forks or are locked by historic runs, and a reap cannot be undone. The one that
-    matters, 062ccde313, is in the executor's reflog, not on that list, and focus 2 lands it.
+  why: It is a false alarm in the brief, not a lost result; I read the queue directly. It gets its one fate in wrong_triage.yaml
+    by 15 Dec.
+- what: Re-issuing the P1 £0 trace (renewal-belief-p1-household-side-zero-trace).
+  why: P1 is graded cannot-tell and default-off. The value test runs through EP5, not P1.
+- what: Reaping or landing the 11 worktrees whose commits no remote ref holds.
+  why: All but one are locked salvage from October and November that nothing reads. Reaping is irreversible, and
+    it unblocks nothing in focus.
 wrong:
 - what: 'THE COMPANY''S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC
     0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged in default
@@ -116,14 +130,15 @@ wrong:
     (read only). 21:21 9 Dec -- unchanged in default code. The P1 £0 trace (renewal-belief-p1-household-side-zero-trace)
     is queued, not drawn. 00:23 10 Dec -- unchanged in default code. The P1 £0 trace (renewal-belief-p1-household-side-zero-trace)
     is no longer in the live continuation queue and was never drawn, so it fell out unworked. I am not re-issuing
-    it this stretch (not_now): EP5 is the route to the value test, and P1 is graded cannot-tell.'
+    it this stretch (not_now): EP5 is the route to the value test, and P1 is graded cannot-tell. 10 Dec 03:23 --
+    unchanged in default code. Not worked this stretch, by choice: EP5 is the route to the value test.'
   corrected: false
 - what: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median
     same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged.
     09:24 8 Dec -- unchanged. 12:20 8 Dec -- unchanged. 15:22 8 Dec -- unchanged. 18:22 8 Dec -- unchanged. 21:22
     8 Dec -- unchanged. 00:21 9 Dec -- unchanged. 03:22 9 Dec -- unchanged. 06:24 9 Dec -- unchanged. 09:22 9 Dec
     -- unchanged. 12:24 9 Dec -- unchanged. 15:21 9 Dec -- unchanged. 18:23 9 Dec -- unchanged. 21:21 9 Dec -- unchanged.
-    00:23 10 Dec -- unchanged.
+    00:23 10 Dec -- unchanged. 10 Dec 03:23 -- unchanged.
   corrected: false
 - what: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges
     one. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged; latent. 09:24 8 Dec -- unchanged; latent.
@@ -131,6 +146,7 @@ wrong:
     8 Dec -- unchanged; latent. 00:21 9 Dec -- unchanged; latent. 03:22 9 Dec -- unchanged; latent. 06:24 9 Dec
     -- unchanged; latent. 09:22 9 Dec -- unchanged; latent. 12:24 9 Dec -- unchanged; latent. 15:21 9 Dec -- unchanged;
     latent. 18:23 9 Dec -- unchanged; latent. 21:21 9 Dec -- unchanged; latent. 00:23 10 Dec -- unchanged; latent.
+    10 Dec 03:23 -- unchanged; latent.
   corrected: false
 - what: 'THE COMPANY''S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules
     twin. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged in value. P1''s pair was admitted at
@@ -180,7 +196,12 @@ wrong:
     nor the feed''s .sha exists, /var/tmp/se-valuepair-EP5/ is empty, and no before-leg unit is live. Focus[0] ep5-in-loop-feed-build
     was not drawn. The likelier cause is the id, not the position: the draw ledger holds a row for it from 03:19Z
     9 Dec with a landing already bound (docs/market_research/elexon_settlement_run_timetable_verified.md), so every
-    re-issue since has carried that history. Re-issued as focus 1 under a fresh id, ep5-feed-lands-and-the-before-leg-queues.'
+    re-issue since has carried that history. Re-issued as focus 1 under a fresh id, ep5-feed-lands-and-the-before-leg-queues.
+    10 Dec 03:23 -- unchanged in value, and no closer for an eighth orientation. Neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha
+    nor the feed''s .sha exists and /var/tmp/se-valuepair-EP5/ is empty. The before leg''s log still ends at its
+    pin refusal (worktree HEAD is not f429381e26), and the salvage (msg_finding.txt, feed_on_5412bb428e.patch) is
+    intact. ep5-feed-lands-and-the-before-leg-queues has no draw-ledger row, so it was never drawn. The cause is
+    the draw count, not the id (see the new draw row). It stays focus under the same id, now second.'
   corrected: false
 - what: 'THE MACHINE''S, NEW. The shared tree carries another lane''s uncommitted edit to tests/tools/test_site1_proof_crawlability.py,
     and it reds tests/architecture/test_a_control_reads_python_as_code.py::test_the_floor_holds_and_no_row_is_stale.
@@ -207,7 +228,8 @@ wrong:
     and 1796849322 died at the orphan ratchet. Its 7-day triage line is 14 Dec. 00:23 10 Dec -- still modified in
     the tree (13+/11-). No landing died on it this stretch: 1796850637 died on two hunks in tests/simulation/test_phase24a_ic_customer.py,
     1796857197 on uncommitted test edits in the executor worktree, and 1796860460 on the world-constant register.
-    Its 7-day triage line is 14 Dec.'
+    Its 7-day triage line is 14 Dec. 10 Dec 03:23 -- still modified in the tree. No landing died on it this stretch:
+    the three executor landings that ended this stretch all succeeded. Its 7-day triage line is 14 Dec.'
   corrected: false
 - what: 'THE MACHINE''S, NEW. The brief prints the HEAD book''s artefact (/var/tmp/se-headbook-9e6de12398/book_done.txt)
     as an UNWATCHED EDGE with ''no launched job names it'', for three continuations, while longjob-e7-gas-head-book-9e6de12398-queued
@@ -243,7 +265,9 @@ wrong:
     moved it out of focus to not_now rather than list it fifth again. Its 7-day triage line is 15 Dec, and it gets
     its one fate in wrong_triage.yaml then. 00:23 10 Dec -- unchanged in code. The brief still prints six continuations
     UNWATCHED, ep5-after-leg-grade among them. Left in not_now by choice; it gets its one fate in wrong_triage.yaml
-    by its 15 Dec line.'
+    by its 15 Dec line. 10 Dec 03:23 -- unchanged in code. The brief still prints six continuations UNWATCHED, with
+    no live writer, ep5-after-leg-grade and forward-years-backtest-prereg-and-grade among them. Left in not_now
+    by choice; its fate goes in wrong_triage.yaml by its 15 Dec line.'
   corrected: false
 - what: 'THE SEAT''S, NEW. At 06:24 I wrote the feed''s landing as ''one triage away''. The triage was done (origin''s
     red, the feed default-off and identical when off) but its finding was never landed, and I re-handed the feed
@@ -254,7 +278,8 @@ wrong:
     first step so nothing waits on itself. 15:21 9 Dec -- NOT corrected: neither .sha exists and no before leg is
     live (see the 0.12-cut row). 18:23 9 Dec -- NOT corrected: neither .sha exists and no before leg is live. 21:21
     9 Dec -- NOT corrected: neither .sha exists and no before leg is live. 00:23 10 Dec -- NOT corrected: neither
-    .sha exists and no before leg is live. Focus 1 now carries it under a fresh id (see the 0.12-cut row).'
+    .sha exists and no before leg is live. Focus 1 now carries it under a fresh id (see the 0.12-cut row). 10 Dec
+    03:23 -- NOT corrected: neither .sha exists and no before leg is live.'
   corrected: false
 - what: 'THE SEAT''S, NEW. At 09:22 I re-issued EP1 step 2 under its atom id, EP1_clv_three_horizon. That repeats
     my 18:22 8 Dec error: an atom id only biases the ordinary draw, which has stopped taking EP1 (2,165 unchanged
@@ -264,24 +289,9 @@ wrong:
     was not drawn this stretch either. It stays focus 3 under that id. 21:21 9 Dec -- NOT corrected: ep1-held-back-ranking-on-the-whole-book
     was not drawn this stretch either. It stays focus 3 under that id. 00:23 10 Dec -- NOT corrected: ep1-held-back-ranking-on-the-whole-book
     has no draw-ledger row at all, so it was never drawn. It has no history to blame, so it keeps its id as focus
-    3.'
+    3. 10 Dec 03:23 -- NOT corrected: ep1-held-back-ranking-on-the-whole-book still has no draw-ledger row. The
+    id was never the problem (see the new draw row). It keeps its id as focus 3.'
   corrected: false
-- what: 'THE MACHINE''S, NEW. origin-red-b7-has-no-plain-pair-name is still offered as a live continuation after
-    a58d17d56 landed it and /var/tmp/se-landed-origin-red-b7-has-no-plain-pair-name.sha was written, so a tick that
-    draws it will spend a turn finding the premise spent. It was a focus row promoted to a continuation while an
-    interactive seat was live (16:27Z), and the landing that finished it did not retire the promoted row. 21:21
-    9 Dec -- unchanged: the brief still offers it as live. 00:23 10 Dec -- CORRECTED: the brief lists it retired
-    at 22:17:06Z on 9 Dec, and it is absent from the live queue.'
-  corrected: true
-- what: 'THE WORLD''S, NEW. The publish gate still refuses the HEAD book, on gas-repeat (6 against a ceiling of
-    4). All five legs are on the 19 premises the weather store refused (the W2_30 gap). The fix, dda0636a73, landed
-    40 minutes after the f371a8c924 book''s base. headbook-1e547960dc, which carries it, is running (driver pid
-    685790, 50m, 3.2 GB). Corrected when that book reads out through the publisher with gas-repeat inside its ceiling
-    (continuation grade-the-1e547960dc-head-book-through-the-publisher). 00:23 10 Dec -- CORRECTED by 52a355961:
-    the 1e547960dc book reads gas-repeat 0 breached (ceiling 4), with no premise refused by the weather store, and
-    it is promoted to the publisher (run_complete_20261209T224942Z.md). The publish itself waits on publish-the-1e547960dc-book-once-the-shared-tree-levels
-    (not before 01:30).'
-  corrected: true
 - what: 'THE MACHINE''S, NEW. The forward-year generator was built (sim/forward_year_generator.py +208 and its cutoff
     control, +93), and its landing land-se-seat-executor-1796849322 died at 20:54Z at the orphan ratchet: the new
     module has no caller, and it was not frozen as deliberately dormant. The executor worktree was then reset for
@@ -291,19 +301,34 @@ wrong:
     and lost a second time. The 23:54Z landing (land-se-seat-executor-1796860460) of a larger build (sim/forward_year_generator.py
     +336, tests/sim/test_forward_year_generator.py +99) died at 23:59Z on tests/architecture/test_a_world_constant_cites_its_anchor_or_is_a_labelled_range.py::test_the_register_is_EXACTLY_the_bare_world_constants
     (1 failed, 926 passed). The executor tree was reset at 00:05Z, so this build too lives only in salvage 062ccde313
-    in /var/tmp/se-seat-executor''s reflog. Focus 2 under a fresh id.'
+    in /var/tmp/se-seat-executor''s reflog. Focus 2 under a fresh id. 10 Dec 03:23 -- NOT corrected. Salvage 062ccde313
+    is still a readable commit in /var/tmp/se-seat-executor, and /var/tmp/se-landed-forward-years-generator-build.sha
+    does not exist. forward-years-generator-lands-from-062ccde313 was never drawn. Focus 4 under the same id.'
   corrected: false
 - what: 'THE SEAT''S, NEW. At 21:21 I put EP5 first on the theory that only focus[0] reliably reaches the draw.
     That was refuted this stretch: focus[0] was not drawn, and the draw instead served continuations and a direction
     id (forward-years-pre2019-history-for-the-backtest) that is not in my focus. I re-issued a drawn id with a bound
     landing for six orientations without reading its ledger row. Corrected when ep5-feed-lands-and-the-before-leg-queues
-    is drawn.'
+    is drawn. 10 Dec 03:23 -- NOT corrected, and my 00:23 explanation was wrong too. I blamed the id''s ledger history.
+    But none of my three fresh ids was drawn either, and none has a ledger row. The cause is the draw''s count of
+    how long focus has waited (see the new draw row). Corrected when a previous-focus id is drawn.'
   corrected: false
 - what: 'THE MACHINE''S, NEW. The forward-years generator''s two landings died at two different gates: the orphan
     ratchet at 20:54Z, then the world-constant register at 23:59Z. Each time the executor reset its tree for the
     next item and the build survived only as an auto-salvage commit (25d8b7aa13, then 062ccde313) on no remote ref.
     A finished build that dies at a gate is reset before anything reads why. Corrected when a failed executor landing
-    leaves its build on a ref a later turn can find, or this is folded into a class register.'
+    leaves its build on a ref a later turn can find, or this is folded into a class register. 10 Dec 03:23 -- unchanged:
+    no executor landing died this stretch, so no new instance. The mechanism is unchanged.'
+  corrected: false
+- what: 'THE MACHINE''S, NEW. For two stretches running, no item in the seat''s focus has been drawn. Across the
+    last ten hours of the draw ledger there was one focus draw (forward-years-generator-build, 20:43Z 9 Dec) against
+    eleven other draws. The mechanism is background/delivery_lane.py::_focus_waited_through. Its docstring says
+    the run of continuation draws is broken by a focus draw. The code breaks it on ANY row whose source is not ''continuation'':
+    whd-threshold-by-scheme-year was recorded as source ''claims_store_only'' at 01:25Z, and that reset the count
+    at 2 of 3. The count also restarts at every orientation (oriented_at). With about four draws in a three-hour
+    stretch and a limit of 3 (SELF_HANDOFF_CHAIN_LIMIT), focus gets at most one draw a stretch, and none when an
+    odd row intervenes. My 00:23 not_now rejected changing the draw; that was the wrong call. Corrected when that
+    function breaks only on a focus draw and counts across orientations, and a previous-focus id is drawn.'
   corrected: false
 for_the_director:
 - id: outside-the-23-oct-ruling-this-does
