@@ -195,6 +195,9 @@ charge is weighed far above its expected cost. It is not a θ.
 
 ### 1.5 Time (N5): a GB money rate exists, but for travel time
 
+**Corrected 10 Dec (§9):** the director does not want the DfT rate as the time scale. Its income gradient stays as
+evidence; its £ rate does not set the weight.
+
 - **DfT national value of travel time study (Arup, ITS Leeds and Accent for DfT, 2015; n ≈ 11,500; P).** Other
   non-work (leisure etc.) **£5.12 an hour**, commute £11.21, in 2014 perceived prices. VTT "increasing with income ...
   in all mode/purpose segments except for bus and 'other PT' commuting". "Time use (i.e. the traveller's ability to do
@@ -272,6 +275,9 @@ bands are published, the middle bands are interpolated linearly, so that row is 
 
 ## 3. The utility's unit, decided: compensating variation in household-valued £, with the rank beside it as a guard
 
+**Corrected 10 Dec, by the director's ruling (§9):** the currency is utility, not household-valued £. The floor-first
+rule, the vector, the rank and the verdict rule below stand. hv£ survives only as a labelled money-metric view.
+
 **The form.** For household h, U_h = −cost_h + Σ_k v_hk · x_hk over k ∈ {cash flow, certainty, control, time,
 carbon}. Here x is the need in its own unit (§0.1), signed so that more is better, and v_hk is h's own MRS in £ per
 unit (§0.2 W-a). The gain from an arm is ΔU_h, which is h's **compensating variation (CV)**: the money h itself would
@@ -331,7 +337,7 @@ v_hk = s_k × g_k(z_hk) (+ a structural term where stated).
 - **s_k** is the population scale in £ per unit: P/A where published, **None plus a sweep** where it is a GAP.
 - Weights are world truth. They go in a new world-side module beside `simulation/household_budget.py`, on its own
   substream keyed by `customer_id` (C-S2 discipline), and never cross `company/interfaces/sim_interface.py`. They
-  enter **scoring only** at first. Behaviour (switching, payment method, fix uptake) stays on its current parameters
+  enter **scoring only** at first (**superseded 10 Dec, §9: the weights must drive behaviour**). Behaviour (switching, payment method, fix uptake) stays on its current parameters
   until a later one-variable change couples them (R5; two changes in one run cannot be attributed).
 
 ### 4.2 Per weight
@@ -465,6 +471,140 @@ Income and age are not, unless the customer gives them. That is consistent with 
 9. Residual correlation between the weights (set to 0).
 10. Forward validation of any of the above against a supplier record (GAP-SR2 and GAP-SG1 stand).
 
+## 9. Added 10 Dec: the director's ruling, and the four evidence strands it asked for
+
+**The ruling** (chat, 10 Dec 15:23 GMT, quoted in full in
+`docs/staging/advisor/done/DIRECTOR_RULING_UTILITY_NOT_MONEY_IS_THE_COMMON_CURRENCY_AND_THE_HIDDEN_WEIGHTS_MUST_DRIVE_BEHAVIOUR_2026-12-10.md`):
+"I don't know if money is the right currency. Maybe it's just utility ... if this is hidden, it must affect behavior
+... some of it is just a bit random, that you can't see. But maybe you can discover from behavior, from A/B testing,
+from observed behavior, even from just asking ... people will always say price ... even if that's not really how they
+behave."
+
+**What it overturns on this page, corrected beside each claim:**
+- §3's unit. Household-valued £ is no longer the currency. Utility is, and a £ figure is at most a derived
+  money-metric view, labelled as such. §3's floor-first rule, the vector beside the utility, and the verdict rule all
+  stand.
+- §4.1's "scoring only at first". A weight that changes nothing the household does is decoration. The weights must
+  drive behaviour. One-variable coupling (R5) still holds, as the order of the build, not as a reason to leave the
+  weights out of behaviour.
+- §1.5's DfT anchor. It does not set a money rate for time. DfT's finding that value of time rises with income stays
+  as evidence of the *gradient*, nothing more.
+
+The design that follows from the ruling is `docs/design/HOUSEHOLD_UTILITY_DRIVES_BEHAVIOUR_DESIGN_2026-12-10.md`.
+Nothing is built until the director answers (G9).
+
+### 9.1 Conjoint and discrete-choice evidence: part-worths and latent classes
+
+| Study | Where, n | What it gives | Grade |
+|---|---|---|---|
+| Ofgem and BMG, *Understanding Consumers' Energy Tariff Choices* (fieldwork 2024) | GB, 3,235 | Importances: savings 41%, service rating 32%, exit fee 22%, tariff type 5% (W-b, so not weights; §0.2). One MRS: a £38 cut in savings equals a £50 rise in exit fee. 17% weight exit fees above savings. Savings importance is flat across financial-vulnerability groups (42% against 41%) | P (§1.1, §1.3) |
+| Richter and Pollitt (2018) | GB 2015, 1,892 | Mixed logit in WTP space: continuous heterogeneity, with 73% of the variation in the certainty-like term between people (§1.3) | P |
+| Ndebele, Marsh and Scarpa (2019), *Energy Economics* 83, 88-103 | New Zealand, 224 bill payers, 2,688 choices | **Three latent classes.** 40% bill-focused, with a status-quo effect: they switch only for at least NZ$125 a year. 46% value every attribute including renewables, show no status-quo effect, and dislike entrants from other sectors (about NZ$135 a year needed to win half of them). 14% captive and loyal: no realistic saving moves them | S (abstract and thesis summary, read via search; full paper not read) |
+| Ofgem/Ipsos Consumer Survey 2021, six segments (sister page `segmentation_and_how_well_it_predicts_engagement_ofgem_2021_2026-11-02.md`) | GB | Not a choice model. Three engagement tiers: about 80% engaged (41% of households), about 58% (39%), about 40% (20%) | P shares, D rates |
+
+**Reading (D across studies, A for GB).** The same three tiers recur in two unrelated instruments: a large
+bill-driven but inert group, a large multi-attribute group, and a captive fifth or less (14% in NZ; 20% in Ofgem's
+lowest tier). That supports drawing preference *heterogeneity* as a mixture of a few types plus continuous
+dispersion, rather than one lognormal per weight. It does not give GB class shares.
+
+**Rules carried from §0.2.** A class share can set the mixture. A part-worth is usable only as a ratio inside its own
+study (an MRS). An importance is never a weight.
+
+- **GAP-C1:** a GB latent-class DCE on tariff choice that reports class shares and part-worths for price, contract
+  length, green content, service and switching effort. Not found this pass. The 2024 Ofgem/BMG technical annex may
+  report heterogeneity, and it was not read.
+- **GAP-C2:** switching effort priced as an attribute in any GB DCE. §1.5 shows the switching barrier is about fifty
+  times the minutes valued at a travel-time rate, so this part-worth is the one that matters most and is missing.
+
+### 9.2 How attitudes correlate with who the household is
+
+**Green and climate.**
+- DESNZ PAT, Summer 2025 (§1.6): concern is higher for women (+8 points) and with a degree (very concerned 48%
+  against 30-32%), with "no clear age differences" (P).
+- British Social Attitudes: education and party identification are strongly related to stated concern (Johnston and
+  Deeming 2016, on BSA). Scepticism fell between 2011 and 2019, faster among the more educated, and about 9% of
+  over-70s did not believe climate change was happening (WISERD on BSA 2011-19) (S; the source tables were not read).
+- CIM's green-willingness item has a 21-point age gap (§1.6). Concern and willingness to pay are different items.
+- **GAP-A1:** party-level figures in a table this pass could read. The world also has **no political field**, so a
+  politics correlation has nothing to attach to. The proposal is to carry it only through education (proxy
+  `Cohort.nssec`) and the residual.
+
+**Haggling.**
+- Which? (2017, n = 2,000): 42% had not haggled with *any* service provider in the past 12 months, so about 58% had
+  haggled with at least one (S, press report). GoCompare: 38% haggling on bills (S, commercial PR, date not read).
+- Citizens Advice, *Hidden deals* (telecoms): haggling is harder for people with mental-health problems. This gives
+  a direction only (S).
+- **GAP-A2:** the share of GB households that haggle with their *energy* supplier, and the success rate.
+- **GAP-A3:** haggling by age, income or education.
+- Two pages already record the Which?/Citizens Advice energy-haggling guidance as not retrieved
+  (`a_save_offer_against_the_switching_rules_and_the_seam.md`; `how_a_supplier_prices_a_share_...` §6). That still
+  stands.
+
+**Engagement and attention to detail.**
+- Ofgem 2021: one confidence question alone spans 44% to 74% engaged (sister page, P/D).
+- Ofgem Consumer Engagement Survey 2018, reasons for not switching: 35% inertia or satisfied, 25% "too much hassle",
+  22% "wouldn't save enough" (S via search; not re-read).
+- **GAP-A4:** a GB measure of attention to detail (reading bills or terms) by demographic.
+- **Note:** the world's `engagement_propensity_for_customer` is uniform and correlated with nothing (§4.3). That is
+  honest about the gap, and the ruling's "might have correlations with age or education" is not yet evidenced for it.
+
+**What the design takes from this.** The attitudinal component carries a correlation only where a published
+direction exists: education (as `nssec`) and sex for green, education for engagement. It carries none for haggling,
+because GAP-A3 holds. Every other correlation is 0 with its GAP named.
+
+### 9.3 The stated-versus-revealed gap
+
+- **Already on file** (sister page `stated_against_revealed_preference_and_defaults_2026-11-02.md`):
+  - a stated uptake overstates actual uptake by an *offset* of 28-36 points, not a multiplier (Nicolson et al. 2018);
+  - a contrast between groups survives into behaviour at about a fifth (age) to a half (arrears) of its stated size;
+  - intention explains 27% of the variance in behaviour (Armitage and Conner 2001).
+- **Green tariffs (S/P).**
+  - Around 2001, US market research found large pluralities stating willingness to pay for renewables. The best
+    utility green-pricing programmes enrolled 3-4% of customers, and one more than 7% (NREL 29831).
+  - In 2022 the top programme (Portland General Electric) reached 28.5%, after two decades of marketing (NREL top-10
+    list, residential only per its own caveat). Across US areas, higher stated WTP goes with higher participation
+    (OSTI 1604615).
+  - So the *level* is overstated and the *ranking* partly survives.
+- **Hypothetical bias, general (S).**
+  - Hypothetical valuations are commonly read as overstating by a factor of two to three (Murphy et al. 2005,
+    28 studies; results sensitive to specification).
+  - Carson et al. (1996) report a correlation of 0.89 between hypothetical and actual values *across studies*. That
+    is an upper bound on how well a household's statement ranks its own weight, not an estimate of it.
+- **"People will always say price" (D from P).**
+  - Savings carry 41% importance in Ofgem/BMG and are flat across groups.
+  - Yet in 2017-2020, when the fix was both cheaper and certain, about half of households stayed on the default
+    (§1.3). The stated priority on price does not show in the behaviour of half the market.
+  - A survey answer of "price" therefore carries little information about which households act on price.
+- **GAP-S1:** a GB study that pairs a household's stated priority with *its own* later tariff behaviour (a G2-type
+  measure for energy weights). Without it, the say-do correlation the world draws is A, bounded by the 0.2-0.5
+  contrast survival above and Carson's 0.89.
+
+### 9.4 What published A/B tests in GB retail energy have revealed
+
+| Trial | Design | Result | What it reveals about weights |
+|---|---|---|---|
+| Ofgem CMOL (Jun-Aug 2017) | three-arm RCT, n = 137,876, two suppliers | 30-day switching: control 1%, Ofgem-branded letter 2.4%, supplier-branded 3.4% (P) | The messenger moves behaviour more than the saving shown: trust and attention, not a need weight |
+| Ofgem Collective Switch (2018-19) | five RCTs on disengaged customers | Trial 2: 2.6% to 22.4% (P; sister page `the_gb_natural_experiments_...` §1) | Removing effort moves an order of magnitude more than information: the switching barrier is effort and activation, not price weight (§1.5) |
+| Octopus Saving Sessions (winter 2022-23) | randomised encouragement, 2.6 million customers; Bernard, Metcalfe and Schein (NBER w35485; two authors are Octopus employees) | About 10% demand cut across those invited, about 40% among those who opted in (LATE). Shorter notice cut the response by 25% (S, abstract and summary) | Response to a paid, varied offer, with notice acting like a time and control cost. The only GB supplier-side experiment on record with a per-household response |
+
+- **GAP-T1:** no published GB supplier A/B test varies the *price* of a fix, a green premium, a DD-date option or a
+  self-set DD amount. Those are exactly the experiments §6 names as identifying the weights. The record does not
+  hold them, so in the world they have to be run by the supplier and answered by the world. They cannot be
+  calibrated to a published result.
+- **What all three trials share:** the response to an offer that *varied* is what identified anything (§6). Passive
+  observation is confounded by inertia every time.
+
+### 9.5 New GAPs (added to §8)
+
+11. GAP-C1, GAP-C2: GB latent-class shares and part-worths; switching effort's part-worth.
+12. GAP-A1 to GAP-A4: party figures and the world's missing political field; energy haggling share and its
+    correlates; attention to detail.
+13. GAP-S1: a same-household stated-against-revealed measure for energy weights.
+14. GAP-T1: GB supplier A/B tests on the prices that identify the weights.
+15. The split of a weight's variance into structural, attitudinal and noise parts. No source decomposes it. The
+    nearest figure is Richter and Pollitt's 73% between-person share, which is the whole heterogeneity, not its
+    parts.
+
 ## Sources
 
 - Ofgem and BMG, *Understanding Consumers' Energy Tariff Choices: Summary of Findings*, fieldwork 29 Mar-9 Apr 2024,
@@ -488,3 +628,20 @@ Income and age are not, unless the customer gives them. That is consistent with 
 - Burlinson, Giulietti, Waterson and Ajayi, CAGE WP 727 (2024, rev. 2025): read and set aside. It measures the
   consumption response to being moved off a fix, not a value of certainty.
 - Sister pages as named at the top; CIM Waves 3-6 and WAS/Understanding Society aggregates as graded there.
+- Ndebele, T., Marsh, D. and Scarpa, R. (2019), Consumer switching in retail electricity markets: is price all that
+  matters?, *Energy Economics* 83, 88-103; abstract via https://econpapers.repec.org/RePEc:eee:eneeco:v:83:y:2019:i:c:p:88-103 (S).
+- Ofgem (2017), Cheaper Market Offers Letter trial report, https://www.ofgem.gov.uk/sites/default/files/docs/cmol_report_0.pdf (P, via search).
+- Ofgem (2019), Collective Switch trials final report, https://www.ofgem.gov.uk/system/files/docs/2019/09/collective_switch_trials_final_report_final.pdf.
+- Bernard, Metcalfe and Schein, NBER w35485, https://www.nber.org/system/files/working_papers/w35485/w35485.pdf (S, abstract).
+- NREL (2001) report 29831, https://webarchive.library.unt.edu/web/20130216234727/http://www.nrel.gov/docs/fy01osti/29831.pdf;
+  NREL green pricing top-10 2022, https://nrel.gov/analysis/assets/pdfs/green-pricing-top-10-2022-data-plus-archives.pdf;
+  OSTI 1604615, https://www.osti.gov/biblio/1604615 (S/P via search).
+- Murphy, Allen, Stevens and Weatherhead (2005), A meta-analysis of hypothetical bias in stated preference valuation,
+  *Environmental and Resource Economics* 30; Carson et al. (1996), *Land Economics* 72 (S, as cited in the green-electricity CV literature).
+- Johnston and Deeming (2016), British political values and attitudes to climate change, *Policy and Politics*,
+  https://strathprints.strath.ac.uk/56462/1/Johnston_Deeming_PP_2016_British_political_values_attitudes_to_climate_change.pdf;
+  WISERD on BSA 2011-19, https://wiserd.ac.uk/?p=27503 (S).
+- Which? (2017) loyalty and haggling survey, reported at https://www.pressreader.com/uk/daily-mail/20171214/281848643950037;
+  GoCompare, https://gocompare-newsroom.prgloo.com/news/38-percent-of-brits-are-haggling-on-their-bills-new-research-suggests;
+  Citizens Advice, *Hidden deals*, https://citizensadvice.org.uk/policy/publications/hidden-deals-haggling-and-mental-health-in-the-telecoms-market (S).
+- Ofgem Consumer Engagement Survey 2018, https://www.ofgem.gov.uk/system/files/docs/2018/10/consumer_engagement_survey_2018_report_0.pdf (S via search).

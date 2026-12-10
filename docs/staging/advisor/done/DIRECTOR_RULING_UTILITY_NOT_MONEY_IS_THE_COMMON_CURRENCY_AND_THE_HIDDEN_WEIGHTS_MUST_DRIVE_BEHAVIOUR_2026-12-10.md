@@ -51,3 +51,22 @@ This keeps his intent and avoids adding up incomparable utils.
    - the say–do gap;
    - the reporting described in the flag above.
 3. **Keep `household_need_weights` default OFF until then.** Close the row `i-am-reading-m3-14-nov-as` with this file as its resolution.
+
+## Done
+
+Actioned 2026-12-10 by the delivery lane (work id `utility-not-money-ruling-k8-and-design`).
+
+- **K8 page amended:** `docs/market_research/how_gb_households_weigh_price_against_hassle_certainty_control_and_carbon_2026-12-09.md`
+  §9 carries the four strands, each unknown labelled GAP: conjoint and latent classes (GAP-C1, C2); attitudes against
+  demographics (GAP-A1 to A4); stated against revealed (GAP-S1); GB retail A/B results (GAP-T1). §3, §4.1 and §1.5
+  carry corrections beside the claims the ruling overturns.
+- **Design:** `docs/design/HOUSEHOLD_UTILITY_DRIVES_BEHAVIOUR_DESIGN_2026-12-10.md`. It covers utils pinned per
+  household, the floor-then-affordability hierarchy, the structural, attitudinal and noise draw, the behaviours that
+  read the weights (they change who acts, never how many), what the supplier may observe, test and ask, the say-do
+  function, and per-household reporting with no summed utils.
+- **Raised (G9, holding wait):** `for_the_director` row `your-10-dec-ruling-utility-not-money`. Row
+  `i-am-reading-m3-14-nov-as` is closed as answered `changed`, with this file as its resolution.
+- `simulation/household_need_weights.py` stays default off. Nothing was built.
+- The draw asked for `Decision: canon_intent changed`, but canon_intent is the row's kind, not a decision_kind. The row he answered, `i-am-reading-m3-14-nov-as`, is decision_kind measurement, so the line codes measurement.
+
+Decision: measurement changed

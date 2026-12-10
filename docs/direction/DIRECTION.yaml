@@ -387,3 +387,26 @@ for_the_director:
   resolution: ''
   evidence: docs/market_research/a_stochastic_model_of_gb_gas_power_carbon_and_weather_and_their_forward_curves_2026-12-10.md;
     docs/staging/records/SEAT_PREREG_STYLISED_FACTS_THE_STOCHASTIC_WORLD_MUST_REPRODUCE_2026-12-10.md
+- id: your-10-dec-ruling-utility-not-money
+  raised: '2026-12-10'
+  kind: canon_intent
+  decision_kind: measurement
+  what: 'Your 10 Dec ruling (utility, not money; the hidden weights must drive behaviour; the supplier
+    discovers them from behaviour, tests and asking, with a say-do gap) is designed and waiting for your
+    go. The design makes each household''s utility its own: utils pinned per household, cost one drawn
+    weight among six, no DfT rate, and no total in utils.'
+  proposal: 'Build in five steps, each separately graded. (1) Rework the draw and scorer to per-household
+    utils, still off. (2) Make renewal shopping read the weights, so they change WHO switches but not
+    how many. (3) Couple retention haggling, DD-change response, payment method and advice one at a time.
+    (4) A biased asking channel. (5) Supplier-side discovery. Three GAP values are swept until evidence
+    comes: how far money pressure mutes attitudes, the noise share, and the say-do correlation.'
+  recommendation: I recommend yes as written. Reporting leads with new floor breaches, the vector and
+    the share of households better off by segment. Any £ figure is a per-household derived view and is
+    never summed, so no comparison across households rests on a scale we chose.
+  holding: wait
+  based_on: 337f8298b9
+  status: open
+  resolution: ''
+  wait_reason: g9_he_asked_to_see_it_first
+  evidence: docs/design/HOUSEHOLD_UTILITY_DRIVES_BEHAVIOUR_DESIGN_2026-12-10.md; docs/market_research/how_gb_households_weigh_price_against_hassle_certainty_control_and_carbon_2026-12-09.md
+    section 9
