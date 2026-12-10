@@ -180,3 +180,41 @@ graded change:
 
 If he changes any of the three proposals marked GAP in §1.1, §2 and §5 (the attenuation, the noise share, the say-do
 correlation), the sweep ranges move and nothing else does.
+
+## 9. A second, blind design for the same ruling, and where it agrees with this one
+
+*Added 10 Dec, the evening of the ruling.* A second session designed for the same ruling the same afternoon, without
+sight of this page or the landed K8 §9. Its work was never landed and survived only as salvage `07b5d4a7bb`. It is
+kept whole as `HOUSEHOLD_UTILITY_AS_THE_COMMON_CURRENCY_DESIGN_PROPOSAL_2026-12-10.md`, with its evidence in
+`docs/market_research/how_gb_households_weigh_their_needs_second_pass_2026-12-10.md` (cited [2:9.x] below). Two
+designs reached blind are the best evidence this page has of which choices are forced by the ruling and the record,
+and which are one author's taste.
+
+**Agreed independently, so the ruling and the record force them:** utils rather than a £ rate, with β_cost drawn as
+one weight among six; the DfT time rate dropped; the floor lexicographic, before any utility; money pressure raises
+the cost weight; log β = structural + attitudinal + noise, with noise the largest part; switching coupled first,
+then one behaviour at a time, each graded before the next; green uptake waits for a product; the supplier observes,
+tests and asks, and asking is biased and only weakly tied to the true weight; and reporting in the order floor,
+vector, share better off by segment, then a per-household money-metric view (ΔU over the household's own utility of
+a pound, shown as a distribution) that is **never summed**, with the transfer part shown apart.
+
+**Where they differ, and what I recommend.** Each row is a change to this design only if he says yes.
+
+| # | This design | The second design | Reading and recommendation |
+|---|---|---|---|
+| 1 | The weights change **who** acts, never **how many**: each behaviour keeps its published marginal rate (§3) | Fit each part-worth's scale so that switching **reproduces the GB trial contrasts**: CMOL 1.0% → 3.4%; Collective Switch 3% → 27%; the Big Switch at 27.1%, +1.4 points per £10 of saving [2:9.3, 9.4] | **Both, at different levels. This is the most important difference.** Taken literally for a supplier's offers, the §3 rule fixes the switching rate whatever the offer. A better offer could then never win more households, the world could not press back, and value created could not be told from value transferred. Recommend: hold the published marginal rate for the **untreated baseline** only, and grade the **response to an offer** against the second pass's randomised contrasts and the Big Switch saving gradient. Step 2 of §8 is preregistered against both. |
+| 2 | Mixture types keyed on the existing `engagement_propensity_for_customer` | That field is uniform and uncorrelated with anything, and the record contradicts it: Ofgem's 2019 Consumer Engagement Survey (n = 4,001) finds the unengaged older (34% aged 65+ against 24%) and more C2DE (52% against 36%) [2:9.5]. Fix it first, as a world fidelity change. | **Adopt the second.** The landed K8 page said the age and grade gradient was "not yet evidenced". The second pass had read the evidence (corrected beside that note). Keying the mixture on an uncorrelated field would build the defect into every engagement type. The world holds social grade (`nssec`) and pensioner-present, and no age band (GAP 8), so the fix correlates with those. It is decided blind to company results. |
+| 3 | The barrier (inertia, activation energy) sits **outside** U, drawn apart (§1) | No separate barrier: time and hassle part-worths carry it | **Keep this design's.** K8 §1.5: the barrier is about fifty times the minutes it costs. Calibrating β_time from switching would commit the error K8 warns against. |
+| 4 | Each weight is fixed for the household's life; only money pressure moves it | A **state** sits on top of the fixed taste. Big Switch: "a very busy period" −25.1 points; Ofgem Reengagement: non-switchers switched at 14% six months later [2:9.3, 9.4, 9.7(4)] | **Adopt the second, placed in the barrier**, not in β. A monthly time-pressure state lowers the chance of acting this month. The evidence is a timing effect on acting, which is what §1's barrier governs. This is what lets a well-timed offer find a household that an earlier one missed. |
+| 5 | No trust term | Trust in the seller is attitudinal: the incumbent's brand beat Ofgem's by 9-12 points on the same letter; small-supplier tariffs drew 26% of switchers against 68-70% for a known brand [2:9.4] | **Adopt, as a third disposition beside haggling and detail**: it gates how far h credits an offer from a given seller, and it does not enter U as a need. Its spread is a GAP; the 9-12 point messenger contrast is its grading target. |
+| 6 | Haggling and detail are dispositions outside U | Haggling is an attitudinal part of the weights | **Keep this design's.** Haggling is how h acts, not what h values. Both pages agree that no GB energy haggling rate is published (GAP-A2 = U2). |
+| 7 | Consumption response stays on SERL's elasticity (physics) | `price_response` reads β_cost, β_cert, β_ctrl | **Keep this design's.** The elasticity is graded against the record and is not a preference. The second design's DD-change row agrees with this design's `dd_shock_response` coupling. |
+| 8 | Noise is 50% of the **non-structural** variance, swept {30%, 70%} | Noise is **at least half of the total** variance of each log weight, swept {0.5, 0.7}: weak published correlates, a German random-parameter SD 2.5× its mean, and BSA's regression placing willingness on attitude, not demography [2:9.2, 9.5, 9.7(1)] | **Adopt the second's floor.** Neither split is published (GAP 15 = U4). More noise makes the weights harder to discover, so it errs against our own thesis (F11). The 30% end of this design's sweep lets observables explain most of a weight, which the record contradicts. |
+| 9 | Green correlates with education and sex; pensioner-present on carbon **−0.10** (0 to −0.20), K8 §4.3 | The sign of the age correlation is **uncertain**: BSA 39 has concern higher with age (45% against 35%), DESNZ PAT finds no clear difference, and CIM has stated green WTP higher among the young by 21 points. Carry 0, swept ±0.10 [2:9.5] | **Adopt the second.** Three sources disagree on the sign, so the sign is swept. |
+| 10 | Say-do: ρ_say 0.4; bias_cost large and **uncorrelated** with β_cost | A GB measurement on the same people: naming "a large enough saving" as a top persuader predicted **4.9 points less** switching [2:9.3] | **Grade this design's §5 against the second's measurement.** It is the only same-household stated-against-revealed reading in GB energy and narrows GAP-S1. Its sign says the stated cost priority runs slightly *against* behaviour, not merely beside it. |
+| 11 | A three-type mixture (bill-driven inert, multi-attribute, captive) from NZ and Ofgem 2021 | No mixture | **Keep this design's**, keyed on the corrected propensity (row 2). |
+
+**What the replication changes in §8's build order:** step 1 adds the `engagement_propensity` fidelity fix (row 2)
+and the time-pressure state (row 4). Step 2 is graded against the trial contrasts as well as the uncoupled twin
+(row 1). The noise sweep becomes {50%, 70%} of the total (row 8). Nothing else in §8 moves. The second design's own
+asks (its §7) are covered by his yes to this page with these rows. It is not a second request.

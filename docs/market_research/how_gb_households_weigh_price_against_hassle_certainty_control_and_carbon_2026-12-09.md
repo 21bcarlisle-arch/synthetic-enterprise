@@ -547,6 +547,10 @@ study (an MRS). An importance is never a weight.
 - **GAP-A4:** a GB measure of attention to detail (reading bills or terms) by demographic.
 - **Note:** the world's `engagement_propensity_for_customer` is uniform and correlated with nothing (§4.3). That is
   honest about the gap, and the ruling's "might have correlations with age or education" is not yet evidenced for it.
+  **Corrected beside the claim (10 Dec, evening):** it is evidenced. Ofgem's Consumer Engagement Survey 2019 (Ipsos MORI,
+  n = 4,001) finds the unengaged older (34% aged 65+ against 24% of the engaged) and more C2DE (52% against 36%). A
+  second, blind pass read it: `how_gb_households_weigh_their_needs_second_pass_2026-12-10.md` §9.5. The uniform
+  field is therefore a fidelity defect, not only a gap (design §9 row 2).
 
 **What the design takes from this.** The attitudinal component carries a correlation only where a published
 direction exists: education (as `nssec`) and sex for green, education for engagement. It carries none for haggling,
