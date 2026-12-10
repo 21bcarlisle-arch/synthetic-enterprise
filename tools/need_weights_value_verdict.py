@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Score a value run's arms through each household's hidden need weights (canon M3, 14 Nov).
+"""Score a value run's arms household by household through the hidden need weights (canon M3, ruled 10 Dec).
 
 Reads a three-arm artefact (`docs/observability/value_cycle_ab_s1_three_arm_*.json`, written by
 `tools/run_value_cycle_ab.py`) and gives the verdict `simulation.household_need_weights.verdict`
 returns on the arm-minus-control vector of every household the two arms can be compared on.
+
+WHAT IS REPORTED (design §6, `docs/design/HOUSEHOLD_UTILITY_DRIVES_BEHAVIOUR_DESIGN_2026-12-10.md`): floor
+breaches first, then per sweep world the share of households better, unchanged and worse, overall and by
+precarity band and payment channel, then the median and quartiles of the money-metric view (each
+household's ΔU over its own utility of £1, derived). Utils are pinned per household and never summed.
 
 WHAT IS COMPARED. A household-year enters only where both arms settled it over the same volume
 (`household_paid_by_customer_year`, equal MWh to 1e-6 relative). Equal volume is the fingerprint of
@@ -129,13 +134,17 @@ def verdict_for(artefact: dict, arm: str, base_seed: int = 0) -> dict:
         "cost_delta_gbp_sum": round(sum(deltas.values()), 2),
         "worlds": [{
             "world": {k: getattr(r.world, k) for k in r.world.__dataclass_fields__},
-            "mean_cv_hv_gbp": r.mean_cv_hv_gbp,
             "share_better": r.share_better, "share_equal": r.share_equal, "share_worse": r.share_worse,
-            "precarity_equal_weight_mean_hv_gbp": r.precarity_equal_weight_mean_hv_gbp,
+            "by_segment": {seg: {k: vars(sh) for k, sh in groups.items()}
+                           for seg, groups in r.by_segment.items()},
+            "median_money_metric_gbp": r.median_money_metric_gbp,
+            "quartiles_money_metric_gbp": r.quartiles_money_metric_gbp,
+            "transfer_component_gbp": r.transfer_component_gbp,
             "unmeasured_needs": list(r.unmeasured_needs), "unpriced_needs": list(r.unpriced_needs),
         } for r in v.worlds],
         "what_this_is_not": ("NOT a published figure and NOT value created: cost is the only need "
-                             "measured, so the floor and five needs are named unmeasured, never 0."),
+                             "measured, so the floor and five needs are named unmeasured, never 0. "
+                             "No total of utils is formed: each household's utils are its own."),
     }
 
 

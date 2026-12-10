@@ -4,6 +4,13 @@
 Nothing below is built. `simulation/household_need_weights.py` stays default off: nothing in the value run or on the
 site reads it.
 
+**Corrected beside the claim (10 Dec, evening):** he approved it at 17:45 on 10 Dec, with the §9 rows. **Step 1 of §8 is
+built:** the scorer reports per household in utils pinned per household (sign, shares by segment, and the money-metric
+view as a median and quartiles, never summed). The §1.1 attenuation is swept {1, 0.5, 0}, time has no £ rate, and the
+three-part split is drawn with noise at {0.5, 0.7} of the total. It is still default off. Pre-registration and results:
+`docs/staging/records/SEAT_PREREG_HOUSEHOLD_UTILITY_STEP_1_WHAT_THE_REWORKED_SCORER_READS_2026-12-10.md`. Step 1b (the
+engagement fidelity fix and the type mixture) and steps 2-5 are not built.
+
 **Knowledge first (K8):**
 - `docs/market_research/how_gb_households_weigh_price_against_hassle_certainty_control_and_carbon_2026-12-09.md`,
   §§0-8 for the needs, units and distributions, and §9 for the ruling's four evidence strands;

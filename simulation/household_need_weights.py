@@ -1,29 +1,34 @@
-"""Each household's hidden weights on the six needs, and the scorer that reads them (canon M3, 14 Nov).
+"""Each household's hidden weights on the six needs, and the scorer that reads them (canon M3, ruled 10 Dec).
 
 SPEC: `docs/market_research/how_gb_households_weigh_price_against_hassle_certainty_control_and_carbon_2026-12-09.md`
-(the K8 page; section numbers below are that page's). Every number here is the page's, a sister page's,
-or an existing world constant reused; where the page says GAP the code carries `None` with its reason or
-the page's swept range.
+(the K8 page; bare section numbers below are that page's) and the design the director approved at 17:45 on
+10 Dec, `docs/design/HOUSEHOLD_UTILITY_DRIVES_BEHAVIOUR_DESIGN_2026-12-10.md` ("design §"). This file is
+step 1 of that design's §8. Where a page says GAP the code carries `None` with its reason or the swept range.
 
-WHAT THIS IS. M3: "Each household also weighs these needs by its own weights, hidden in the world as part
-of its life: the value created for it is its gain in that weighted utility, which the supplier never sees
-and must discover." Cost is the numeraire (weight 1). The other five weights -- cash flow, certainty,
-control, time, carbon -- are marginal rates of substitution in the household's OWN pounds per unit of the
-need (§0.2 W-a). The gain from an arm is the household's compensating variation, published as
-"household-valued £" (hv£), never "£" (§3).
+WHAT THIS IS. M3: "the value created for it is its gain in that weighted utility, which the supplier never
+sees". His ruling (10 Dec, K8 §9): utility, not money, is the common currency. A util is pinned PER
+HOUSEHOLD (one unit of h's own choice noise, design §1), so two households' utils are never added or
+compared. What is published per household is the SIGN of ΔU_h and its size in the money-metric view:
+ΔU_h over h's own utility of a pound, labelled derived, never summed (design §6). The level of β_cost on
+the logit scale is a GAP that step 2 fits (`BETA_COST_LOGIT_SCALE`); until then every weight is read
+relative to h's own unpressured utility of £1, and neither the sign nor the money-metric view depends on it.
+
+THE HIERARCHY (design §1.1). The floor is lexicographic: a new breach gets no utility. Affordability
+binds before attitude: a household under money pressure has its carbon weight and the taste part of its
+control weight scaled by `SweepWorld.affordability_attenuation`, swept {1, 0.5, 0}. Certainty is not
+attenuated. The cost-weight rise m_h is a GAP carried as 1.
+
+THE DRAW (§4.1, design §2). Each weight's log-scale latent is structural + attitudinal + noise. Structural
+parts follow from who h is: the cash-flow source, the income gradient of time and the money pressure.
+The attitudinal part is the Gaussian copula on the world fields of §4.3 plus a disposition uncorrelated
+with them, and noise is the rest. The noise share of the total is swept (design §9 row 8). The split
+leaves each latent unchanged, so no scoring output depends on it. It is drawn now for steps 2-5, where
+behaviour and discovery read the parts. Everything is drawn ONCE per household, on substreams keyed by
+customer_id (C-S2, `simulation.rng_substream`).
 
 WORLD TRUTH. Nothing here may cross `company/interfaces/sim_interface.py`; nothing in `company/` or
 `saas/` may import or name this module (`tests/simulation/test_household_need_weights.py` holds that wall).
-The weights enter SCORING ONLY (§4.1). No behaviour reads them: coupling switching, payment method or fix
-uptake to them is a later one-variable change (R5).
-
-THE DRAW (§4.1). v_hk = s_k x g_k(z_hk). Each household draws its latent z ONCE, on its own substreams
-keyed by customer_id (C-S2, `simulation.rng_substream`). z is a Gaussian copula on the named attributes
-(§4.3): each attribute is given a latent normal score (drawn inside the attribute's band of the world's
-own marginal), and z_k loads on those scores so that its correlation with each equals the page's
-Spearman centre. The scale s_k and the dispersions are NOT drawn: they belong to a `SweepWorld`, because
-three scales are GAPs (certainty, control, carbon) and the verdict must survive their sweep (§4.4). So a
-household's latent position is fixed and each sweep world reads its £ weights off it.
+No behaviour reads the weights yet: coupling renewal shopping is step 2, one variable at a time (R5).
 
 THE SWITCH. `NEED_WEIGHTS_SCORED_IN_RUNS` is False: no run scores against these weights and no run's
 output changes. `score_for_run` returns None while it is off. Library calls (draw, score) work either way
@@ -36,22 +41,19 @@ import functools
 import hashlib
 import itertools
 import math
+import statistics
 from dataclasses import dataclass, field, replace
 from statistics import NormalDist
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
 import numpy as np
 
-from simulation.household_budget import (
-    _AWE_FACTOR,
-    MONTHLY_DISPOSABLE_INCOME_BY_DECILE,
-    _factor,
-)
+from simulation.household_budget import MONTHLY_DISPOSABLE_INCOME_BY_DECILE
 from simulation.rng_substream import substream
 from simulation.segment_debt_obligation import LPCDCA_MARGIN, statutory_interest_rate
 
 #: Off: nothing in any run reads this module, so nothing in any run changes. On would mean a value run
-#: publishes the hv£ utility beside its vector. Turning it on is a curriculum-visible change, not a tweak.
+#: publishes the per-household utility verdict beside its vector. Turning it on is a curriculum-visible change, not a tweak.
 NEED_WEIGHTS_SCORED_IN_RUNS = False
 
 SPEC_PAGE = ("docs/market_research/how_gb_households_weigh_price_against_hassle_certainty_control_and_"
@@ -111,13 +113,13 @@ def bank_rate_mid_year(year: int) -> Optional[float]:
 # ---------------------------------------------------------------------------------------------------
 # N5 time (§1.5, §4.2).
 # ---------------------------------------------------------------------------------------------------
-#: DfT national value of travel time study (Arup, ITS Leeds, Accent, 2015): other non-work £5.12 an hour
-#: in 2014 perceived prices, i.e. 8.53p a minute. Applying it to admin minutes is an A by analogy (§1.5).
-TIME_GBP_PER_MINUTE_2014 = 5.12 / 60.0
-#: NAMED SIMPLIFICATION: the world's AWE path (`household_budget._AWE_FACTOR`, KAB9) starts in 2016, so the
-#: 2014 -> 2016 earnings step is not applied; the 2014 value is read as 2016 prices. The error runs LOW
-#: (by two years' earnings growth). To do it properly, transcribe KAB9 2014-15 into the budget page.
-TIME_PRICE_BASE_YEAR_USED = 2016
+#: The ruling (K8 §9): DfT's travel-time value "does not set a money rate for time"; its finding that the
+#: value of time rises with income stays as the GRADIENT only. So time's level against cost is a GAP, carried
+#: as None: a measured nonzero time delta is named unpriced and can never read as "better". The relative
+#: weight (income gradient x dispersion) is still drawn, for step 2 to fit against switching-effort evidence
+#: (GAP-C2) without ever calibrating it from inertia (§1.5).
+TIME_LEVEL_GAP = ("GAP (K8 §9, GAP-C2): the ruling drops the DfT travel-time rate; time's weight against cost "
+                  "has no published GB source, so it is unpriced until step 2")
 #: GAP (page §4.2, §8.5): per-class multipliers T1 shopping, T2 servicing, T3 recovery, T4 admin are not
 #: published. Carried as 1 for every class, with this reason, never silently.
 #: docs/market_research/how_gb_households_weigh_price_against_hassle_certainty_control_and_carbon_2026-12-09.md §4.2, §8.5 (GAP carried as 1)
@@ -187,6 +189,37 @@ def spearman_to_pearson(rho_s: float) -> float:
 
 
 # ---------------------------------------------------------------------------------------------------
+# The utility layer (design §1, §1.1, §2), added by step 1.
+# ---------------------------------------------------------------------------------------------------
+#: GAP: β_cost in utils per £ on the logit scale. It is pinned per household and step 2 fits it against the Big
+#: Switch saving gradient (+1.4 points per £10, design §9 row 1). Nothing in step 1 reads it: the sign of ΔU_h
+#: and the money-metric view are both invariant to it.
+BETA_COST_LOGIT_SCALE = None
+BETA_COST_LOGIT_SCALE_GAP = ("GAP (design §1, §9 row 1): the logit scale of β_cost is fitted in step 2 "
+                             "against the Big Switch saving gradient; step 1 publishes nothing that reads it")
+#: GAP (design §1.1 item 3): m_h, the rise of the cost weight under money pressure. Carried as 1. Sweeping it
+#: would attenuate every other weight, certainty included, which the design rejects (worry rises with
+#: bill difficulty, +0.50, K8 §1.3).
+#: docs/design/HOUSEHOLD_UTILITY_DRIVES_BEHAVIOUR_DESIGN_2026-12-10.md §1.1 (GAP carried as 1)
+COST_WEIGHT_PRESSURE_MULTIPLIER = 1.0
+#: a_h at the pressured end, for carbon and the taste part of control (design §1.1 item 3). The evidence
+#: is mixed: CIM shows no arrears contrast in green willingness (−1.7 ± 6), so 1 is a live reading.
+#: docs/design/HOUSEHOLD_UTILITY_DRIVES_BEHAVIOUR_DESIGN_2026-12-10.md §1.1; EVIDENCE RANGE, swept
+AFFORDABILITY_ATTENUATION_SWEEP = (1.0, 0.5, 0.0)
+#: Noise as a share of the TOTAL variance of each log weight: at least half, swept {0.5, 0.7}. No source
+#: decomposes it (GAP 15). More noise is harder to discover, so it errs against the thesis (F11).
+#: docs/design/HOUSEHOLD_UTILITY_DRIVES_BEHAVIOUR_DESIGN_2026-12-10.md §9 row 8; EVIDENCE RANGE, swept
+NOISE_SHARE_OF_TOTAL_SWEEP = (0.5, 0.7)
+
+
+def under_money_pressure(structurally_negative: bool, savings_buffer: float) -> bool:
+    """Design §1.1 item 2: a negative discretionary margin, or a buffer under the WAS thin line. NAMED
+    SIMPLIFICATION: pressure is binary, so a_h steps rather than falls smoothly. To do it properly a_h
+    would read the margin's depth, which no source sizes."""
+    return structurally_negative or savings_buffer < THIN_BUFFER_GBP
+
+
+# ---------------------------------------------------------------------------------------------------
 # Sweep worlds (§4.4).
 # ---------------------------------------------------------------------------------------------------
 @dataclass(frozen=True)
@@ -204,6 +237,8 @@ class SweepWorld:
     time_income_elasticity: float          # A, 0.5 (0.2-1.0)
     carbon_sigma_log: float                # NOT GIVEN by the page; see CARBON_SIGMA_LOG_SWEEP
     carbon_neutral_share_of_engaged: float  # `neutral` stance; GAP, swept {0, 0.25}
+    affordability_attenuation: float       # a_h under money pressure; GAP, swept {1, 0.5, 0} (design §1.1)
+    noise_share_of_total: float            # GAP 15, swept {0.5, 0.7}; moves no score (design §9 row 8)
 
 
 #: docs/market_research/how_gb_households_weigh_price_against_hassle_certainty_control_and_carbon_2026-12-09.md §4.4; EVIDENCE RANGE, GAP-6 swept
@@ -246,25 +281,28 @@ _DISPERSION_CENTRE = dict(
     time_income_elasticity=TIME_INCOME_ELASTICITY_CENTRE,
     carbon_sigma_log=_mid(CARBON_SIGMA_LOG_SWEEP),
     carbon_neutral_share_of_engaged=_mid(CARBON_NEUTRAL_SHARE_SWEEP),
+    noise_share_of_total=NOISE_SHARE_OF_TOTAL_SWEEP[0],   # the floor the record supports (design §9 row 8)
 )
 
-#: The page's centre: certainty 0.5, control £50, carbon 0, time sigma 0.
+#: The page's centre: certainty 0.5, control £50, carbon 0, time sigma 0; attenuation at its middle, 0.5.
 CENTRE_WORLD = SweepWorld(name="centre", certainty_scale=0.5, control_scale_gbp_per_year=50.0,
-                          carbon_scale_gbp_per_kg=0.0, **_DISPERSION_CENTRE)
+                          carbon_scale_gbp_per_kg=0.0, affordability_attenuation=AFFORDABILITY_ATTENUATION_SWEEP[1],
+                          **_DISPERSION_CENTRE)
 
 
 def _corner_worlds() -> Tuple[SweepWorld, ...]:
     out = []
-    for c, k, b in itertools.product((CERTAINTY_SCALE_SWEEP[0], CERTAINTY_SCALE_SWEEP[-1]),
-                                     (CONTROL_SCALE_SWEEP[0], CONTROL_SCALE_SWEEP[-1]),
-                                     CARBON_SCALE_SWEEP):
-        out.append(SweepWorld(name=f"corner_certainty{c:g}_control{k:g}_carbon{b:g}",
+    for c, k, b, a in itertools.product((CERTAINTY_SCALE_SWEEP[0], CERTAINTY_SCALE_SWEEP[-1]),
+                                        (CONTROL_SCALE_SWEEP[0], CONTROL_SCALE_SWEEP[-1]),
+                                        CARBON_SCALE_SWEEP,
+                                        (AFFORDABILITY_ATTENUATION_SWEEP[0], AFFORDABILITY_ATTENUATION_SWEEP[-1])):
+        out.append(SweepWorld(name=f"corner_certainty{c:g}_control{k:g}_carbon{b:g}_afford{a:g}",
                               certainty_scale=c, control_scale_gbp_per_year=k,
-                              carbon_scale_gbp_per_kg=b, **_DISPERSION_CENTRE))
+                              carbon_scale_gbp_per_kg=b, affordability_attenuation=a, **_DISPERSION_CENTRE))
     return tuple(out)
 
 
-#: Centre plus the 2^3 corners of the three GAP scales: the nine worlds the verdict rule reads (§4.4).
+#: Centre plus the 2^4 corners of the three GAP scales and the attenuation: the 17 worlds the verdict reads.
 SWEEP_WORLDS: Tuple[SweepWorld, ...] = (CENTRE_WORLD,) + _corner_worlds()
 
 #: Which SweepWorld field belongs to which weight, so a flipped verdict can name its weight.
@@ -274,18 +312,20 @@ _FIELD_WEIGHT = {
     "time_sigma_log": "time", "time_income_elasticity": "time",
     "carbon_scale_gbp_per_kg": "carbon", "carbon_sigma_log": "carbon",
     "carbon_neutral_share_of_engaged": "carbon",
+    "affordability_attenuation": "affordability", "noise_share_of_total": "noise",
 }
 
 
 def extended_sweep_worlds() -> Tuple[SweepWorld, ...]:
-    """The nine scale worlds, each at every end of every dispersion's swept pair (9 x 2^7)."""
+    """The 17 scale worlds, each at every end of every dispersion's swept pair (17 x 2^8)."""
     dims = dict(certainty_zero_share=CERTAINTY_ZERO_SHARE_SWEEP,
                 certainty_sigma_log=CERTAINTY_SIGMA_LOG_SWEEP,
                 control_sigma_log=CONTROL_SIGMA_LOG_SWEEP,
                 time_sigma_log=TIME_SIGMA_LOG_SWEEP,
                 time_income_elasticity=TIME_INCOME_ELASTICITY_RANGE,
                 carbon_sigma_log=CARBON_SIGMA_LOG_SWEEP,
-                carbon_neutral_share_of_engaged=CARBON_NEUTRAL_SHARE_SWEEP)
+                carbon_neutral_share_of_engaged=CARBON_NEUTRAL_SHARE_SWEEP,
+                noise_share_of_total=NOISE_SHARE_OF_TOTAL_SWEEP)
     keys = list(dims)
     out = []
     for base in SWEEP_WORLDS:
@@ -446,23 +486,64 @@ class HouseholdNeedDraw:
     z: Mapping[str, float]                 # certainty, control, time, carbon latent normals
     knowing_sc_payer: bool                 # carries the revealed control floor in every world
     cash_flow_source: str                  # own_savings / arranged_overdraft / payday_cap
+    z_explained: Mapping[str, float] = field(default_factory=dict)   # the copula part, beta . scores
+    residual: Mapping[str, float] = field(default_factory=dict)      # unit-normal, scaled by sqrt(resid)
+    split_draw: Mapping[str, float] = field(default_factory=dict)    # independent normal for the A/noise split
     data_regime: str = DATA_REGIME
 
     @property
     def precarity_band(self) -> str:
         return self.attributes.precarity_band
 
+    @property
+    def under_money_pressure(self) -> bool:
+        return under_money_pressure(self.attributes.is_structurally_negative, self.attributes.savings_buffer)
+
+    def attenuation(self, world: SweepWorld) -> float:
+        """a_h (design §1.1): the world's attenuation under pressure, 1 otherwise."""
+        return world.affordability_attenuation if self.under_money_pressure else 1.0
+
     def weights(self, world: SweepWorld, year: int) -> Dict[str, Optional[float]]:
-        """£ per unit of each need in `world` in `year`. None is a GAP, never a zero."""
+        """Each need's weight relative to h's own unpressured utility of £1, in `world` in `year`, so
+        cost is m_h and the rest are h's £ per unit before the money-metric division. None is a GAP,
+        never a zero."""
+        a = self.attenuation(world)
         return {
-            "cost": 1.0,
+            "cost": COST_WEIGHT_PRESSURE_MULTIPLIER if self.under_money_pressure else 1.0,
             "cash_flow": self._cash_flow(year),
             "certainty": self._zero_inflated(self.z["certainty"], world.certainty_zero_share,
                                              world.certainty_scale, world.certainty_sigma_log),
-            "control": self._control(world),
-            "time": self._time(world, year),
-            "carbon": self._carbon(world),
+            "control": self._control(world, a),
+            "time": None,                                  # TIME_LEVEL_GAP
+            "carbon": a * self._carbon(world),
         }
+
+    def parts(self, world: SweepWorld) -> Dict[str, Dict[str, float]]:
+        """The three parts of each latent (design §2): structural, attitudinal, noise. Their sum is z
+        for every noise share: the residual eps is split as A = (1-q)eps + sqrt(q(1-q))w and N = eps - A,
+        which are uncorrelated with variances (1-q) and q. q is set so that noise is
+        `world.noise_share_of_total` of z's unit variance. Structural parts that act on the weight
+        rather than on z (the cash-flow source, time's income gradient, pressure) are named, not
+        added: `structural` here is the part of z fixed by the household's attributes, which is 0
+        while every copula loading is attitudinal."""
+        out = {}
+        loadings = _loadings()
+        for need in self.z:
+            explained = self.z_explained[need]
+            resid_var = loadings[need][1]
+            resid_sd = math.sqrt(resid_var)
+            q = min(1.0, world.noise_share_of_total / resid_var)
+            eps, w = self.residual[need], self.split_draw[need]
+            att = (1.0 - q) * eps + math.sqrt(q * (1.0 - q)) * w
+            out[need] = {"structural": 0.0, "attitudinal": explained + resid_sd * att,
+                         "noise": resid_sd * (eps - att)}
+        return out
+
+    def relative_time_weight(self, world: SweepWorld) -> float:
+        """Time's weight up to its unknown level: the income gradient (direction from DfT, K8 §9) times
+        the dispersion. Read by nothing in step 1; for step 2 to fit a level to."""
+        ratio = self.attributes.monthly_disposable_income / MEDIAN_MONTHLY_DISPOSABLE_INCOME
+        return ratio ** world.time_income_elasticity * math.exp(world.time_sigma_log * self.z["time"])
 
     def _cash_flow(self, year: int) -> Optional[float]:
         if self.cash_flow_source == "payday_cap":
@@ -480,16 +561,12 @@ class HouseholdNeedDraw:
         u_pos = _clip_u((u - zero_share) / (1.0 - zero_share))
         return scale * math.exp(sigma * _N.inv_cdf(u_pos))
 
-    def _control(self, world: SweepWorld) -> float:
-        v = self._zero_inflated(self.z["control"], 1.0 - CONTROL_POSITIVE_SHARE,
-                                world.control_scale_gbp_per_year, world.control_sigma_log)
+    def _control(self, world: SweepWorld, attenuation: float = 1.0) -> float:
+        """The taste part is attenuated under pressure; the revealed floor is behaviour already paid for
+        (a knowing SC payer pays £135 a year for it), so it is not."""
+        v = attenuation * self._zero_inflated(self.z["control"], 1.0 - CONTROL_POSITIVE_SHARE,
+                                              world.control_scale_gbp_per_year, world.control_sigma_log)
         return max(v, CONTROL_REVEALED_FLOOR_GBP_PER_YEAR) if self.knowing_sc_payer else v
-
-    def _time(self, world: SweepWorld, year: int) -> float:
-        uprate = _factor(_AWE_FACTOR, year) / _factor(_AWE_FACTOR, TIME_PRICE_BASE_YEAR_USED)
-        ratio = self.attributes.monthly_disposable_income / MEDIAN_MONTHLY_DISPOSABLE_INCOME
-        return (TIME_GBP_PER_MINUTE_2014 * uprate * ratio ** world.time_income_elasticity
-                * math.exp(world.time_sigma_log * self.z["time"]))
 
     def _carbon(self, world: SweepWorld) -> float:
         stance = self.attributes.green_stance
@@ -504,10 +581,13 @@ def draw_need_weights(attrs: NeedWeightAttributes, base_seed: Optional[int] = No
     """Draw one household's latent weights, deterministic in (customer_id, base_seed)."""
     marginals, _R = _reference()
     scores = np.array([_attribute_score(attrs, a, marginals, base_seed) for a in COPULA_ATTRIBUTES])
-    z = {}
+    z, explained, residual, split = {}, {}, {}, {}
     for need, (beta, resid) in _loadings().items():
         eps = _N.inv_cdf(_clip_u(_u(attrs.customer_id, f"residual:{need}", base_seed)))
-        z[need] = float(beta @ scores) + math.sqrt(resid) * eps
+        explained[need] = float(beta @ scores)
+        residual[need] = eps
+        split[need] = _N.inv_cdf(_clip_u(_u(attrs.customer_id, f"split:{need}", base_seed)))
+        z[need] = explained[need] + math.sqrt(resid) * eps
     knowing = (attrs.payment_channel == "standard_credit"
                and _u(attrs.customer_id, "knowing_sc_payer", base_seed) < KNOWING_SC_PAYER_SHARE_OF_SC)
     if attrs.is_structurally_negative:
@@ -517,11 +597,12 @@ def draw_need_weights(attrs: NeedWeightAttributes, base_seed: Optional[int] = No
     else:
         source = "arranged_overdraft"
     return HouseholdNeedDraw(customer_id=attrs.customer_id, attributes=attrs, z=z,
-                             knowing_sc_payer=knowing, cash_flow_source=source)
+                             knowing_sc_payer=knowing, cash_flow_source=source,
+                             z_explained=explained, residual=residual, split_draw=split)
 
 
 # ---------------------------------------------------------------------------------------------------
-# The scorer (§3): floor first, then the CV in hv£, then the published-beside set, per sweep world.
+# The scorer (design §6): floor first, then each household's ΔU sign and money-metric view, per sweep world.
 # ---------------------------------------------------------------------------------------------------
 TimeDelta = Union[float, Mapping[str, float], None]
 
@@ -567,23 +648,33 @@ def _deltas(o: HouseholdArmOutcome) -> Dict[str, Optional[float]]:
 
 @dataclass
 class HouseholdScore:
+    """One household's result in one world. `delta_u` is in h's own utils, with h's unpressured utility
+    of £1 as the unit until step 2 fits BETA_COST_LOGIT_SCALE. It is never added to another household's."""
+
     customer_id: str
     breach: bool
-    cv_hv_gbp: Optional[float]                       # None when breached (no utility for a breach)
+    delta_u: Optional[float]                         # None when breached (no utility for a breach)
+    money_metric_gbp: Optional[float]                # ΔU over h's own utility of £1: derived, never summed
     unmeasured_needs: Tuple[str, ...] = ()           # weight nonzero, delta None
     unpriced_needs: Tuple[str, ...] = ()             # weight None (GAP), delta not known to be 0
 
+    @property
+    def sign(self) -> Optional[int]:
+        if self.delta_u is None:
+            return None
+        return (self.delta_u > 0) - (self.delta_u < 0)
+
 
 def score_household(o: HouseholdArmOutcome, world: SweepWorld) -> HouseholdScore:
-    """Floor FIRST: a new breach gets no CV. Otherwise ΔU = Σ sign_k v_k Δx_k over the measured needs,
-    with every need that could not be priced or measured named beside it."""
+    """Floor FIRST: a new breach gets no utility. Otherwise ΔU_h = Σ sign_k β_hk Δx_k over the measured
+    needs, with every need that could not be priced or measured named beside it."""
     if o.new_floor_breach:
-        return HouseholdScore(o.draw.customer_id, True, None)
+        return HouseholdScore(o.draw.customer_id, True, None, None)
     w = o.draw.weights(world, o.year)
-    # An unmeasured floor cannot be read as no breach (K2): the CV is still computed, but "floor" is
+    # An unmeasured floor cannot be read as no breach (K2): ΔU is still computed, but "floor" is
     # named as unmeasured, so the verdict can never be "better" on it. It can still be "worse".
     unmeasured, unpriced = (["floor"] if o.new_floor_breach is None else []), []
-    cv = 0.0
+    du = 0.0
     for need, d in _deltas(o).items():
         v = w[need]
         if v is None:
@@ -594,10 +685,34 @@ def score_household(o: HouseholdArmOutcome, world: SweepWorld) -> HouseholdScore
             if v != 0.0:
                 unmeasured.append(need)
             continue
-        cv += _SIGN[need] * v * d
+        du += _SIGN[need] * v * d
     if o.missed_dd_events is None or o.missed_dd_events != 0.0:
         unpriced.append("missed_dd_events")
-    return HouseholdScore(o.draw.customer_id, False, cv, tuple(unmeasured), tuple(unpriced))
+    return HouseholdScore(o.draw.customer_id, False, du, du / w["cost"], tuple(unmeasured), tuple(unpriced))
+
+
+@dataclass(frozen=True)
+class Shares:
+    n: int
+    better: float
+    equal: float
+    worse: float
+
+
+def _shares(signs: Sequence[int]) -> Shares:
+    n = len(signs)
+    if not n:
+        return Shares(0, 0.0, 0.0, 0.0)
+    return Shares(n, sum(s > 0 for s in signs) / n, sum(s == 0 for s in signs) / n, sum(s < 0 for s in signs) / n)
+
+
+#: The segments design §6 item 3 asks for that the world holds today. Engagement type arrives with step 1b
+#: (the engagement_propensity fidelity fix, design §9 row 2).
+SEGMENTS = ("precarity_band", "payment_channel")
+
+
+def _segment_of(o: HouseholdArmOutcome, segment: str) -> str:
+    return o.draw.precarity_band if segment == "precarity_band" else o.draw.attributes.payment_channel
 
 
 @dataclass
@@ -609,17 +724,17 @@ class WorldResult:
     share_better: float
     share_equal: float
     share_worse: float
-    mean_cv_hv_gbp: Optional[float]
-    transfer_component_hv_gbp: Optional[float]
+    by_segment: Dict[str, Dict[str, Shares]]
+    median_money_metric_gbp: Optional[float]
+    quartiles_money_metric_gbp: Optional[Tuple[float, float]]
+    transfer_component_gbp: Optional[float]          # real £ of the vector per household, not utils (M2)
     transfer_component_reason: Optional[str]
-    precarity_equal_weight_mean_hv_gbp: Optional[float]
-    precarity_bands_present: Tuple[str, ...]
     unmeasured_needs: Tuple[str, ...]
     unpriced_needs: Tuple[str, ...]
 
     @property
-    def mean_sign(self) -> int:
-        m = self.mean_cv_hv_gbp or 0.0
+    def median_sign(self) -> int:
+        m = self.median_money_metric_gbp or 0.0
         return (m > 0) - (m < 0)
 
     @property
@@ -634,32 +749,40 @@ class WorldResult:
 def score_world(outcomes: Sequence[HouseholdArmOutcome], world: SweepWorld) -> WorldResult:
     scores = [(o, score_household(o, world)) for o in outcomes]
     live = [(o, s) for o, s in scores if not s.breach]
-    cvs = [s.cv_hv_gbp for _o, s in live]
-    n = len(cvs)
+    mm = sorted(s.money_metric_gbp for _o, s in live)
+    n = len(live)
     if any(o.cost_transfer_gbp is None for o, _s in live):
         transfer, transfer_reason = None, "unmeasured: a scored household carries no transfer split (M2)"
     else:
         transfer = -sum(o.cost_transfer_gbp for o, _s in live) / n if n else None
         transfer_reason = None if n else "no household scored"
-    bands: Dict[str, List[float]] = {}
-    for o, s in live:
-        bands.setdefault(o.draw.precarity_band, []).append(s.cv_hv_gbp)
-    band_means = [sum(v) / len(v) for v in bands.values()]
+    overall = _shares([s.sign for _o, s in live])
+    by_segment: Dict[str, Dict[str, Shares]] = {}
+    for seg in SEGMENTS:
+        groups: Dict[str, List[int]] = {}
+        for o, s in live:
+            groups.setdefault(_segment_of(o, seg), []).append(s.sign)
+        by_segment[seg] = {k: _shares(v) for k, v in sorted(groups.items())}
+    quartiles = None
+    if n >= 2:
+        q = statistics.quantiles(mm, n=4, method="inclusive")
+        quartiles = (q[0], q[2])
     return WorldResult(
         world=world, households=len(scores), breaches=len(scores) - n, scored=n,
-        share_better=sum(c > 0 for c in cvs) / n if n else 0.0,
-        share_equal=sum(c == 0 for c in cvs) / n if n else 0.0,
-        share_worse=sum(c < 0 for c in cvs) / n if n else 0.0,
-        mean_cv_hv_gbp=sum(cvs) / n if n else None,
-        transfer_component_hv_gbp=transfer, transfer_component_reason=transfer_reason,
-        precarity_equal_weight_mean_hv_gbp=sum(band_means) / len(band_means) if band_means else None,
-        precarity_bands_present=tuple(b for b in PRECARITY_BANDS if b in bands),
+        share_better=overall.better, share_equal=overall.equal, share_worse=overall.worse,
+        by_segment=by_segment,
+        median_money_metric_gbp=statistics.median(mm) if n else None,
+        quartiles_money_metric_gbp=quartiles,
+        transfer_component_gbp=transfer, transfer_component_reason=transfer_reason,
         unmeasured_needs=tuple(sorted({x for _o, s in live for x in s.unmeasured_needs})),
         unpriced_needs=tuple(sorted({x for _o, s in live for x in s.unpriced_needs})),
     )
 
 
 BETTER, CANNOT_TELL, WORSE = "better", "we cannot tell", "worse"
+
+UNIT = ("utils pinned per household, never summed; size shown as the money-metric view (ΔU over the "
+        "household's own utility of £1), derived")
 
 
 @dataclass
@@ -669,47 +792,47 @@ class Verdict:
     breaches: int
     flipped_by: Tuple[str, ...]
     worlds: Tuple[WorldResult, ...] = field(default_factory=tuple)
-    unit: str = "household-valued £ (hv£)"
+    unit: str = UNIT
 
 
 def _flipping_weights(results: Sequence[WorldResult]) -> Tuple[str, ...]:
-    """Weights whose sweep alone changes the (mean sign, majority sign) pair: two worlds that differ in
+    """Weights whose sweep alone changes the (median sign, majority sign) pair: two worlds that differ in
     exactly one field and disagree name that field's weight."""
     fields = list(_FIELD_WEIGHT)
     named = set()
     for a, b in itertools.combinations(results, 2):
         diff = [f for f in fields if getattr(a.world, f) != getattr(b.world, f)]
-        if len(diff) == 1 and (a.mean_sign, a.majority_sign) != (b.mean_sign, b.majority_sign):
+        if len(diff) == 1 and (a.median_sign, a.majority_sign) != (b.median_sign, b.majority_sign):
             named.add(_FIELD_WEIGHT[diff[0]])
     return tuple(sorted(named))
 
 
 def verdict(outcomes: Sequence[HouseholdArmOutcome],
             worlds: Sequence[SweepWorld] = SWEEP_WORLDS) -> Verdict:
-    """The verdict rule (§3), fail closed. Floor first: any new breach and the arm is worse whatever its
-    utility. Then "better" only if the mean CV and the majority keep a positive sign in EVERY world and
-    no weighted need is unmeasured or unpriced; "worse" if both keep a negative sign everywhere; else
-    "we cannot tell", naming the weight whose sweep flipped it."""
+    """The verdict rule (design §6), fail closed. Floor first: any new breach and the arm is worse whatever
+    its utility. Then "better" only if the median household's ΔU and the majority keep a positive sign in
+    EVERY world and no weighted need is unmeasured or unpriced; "worse" if both keep a negative sign
+    everywhere; else "we cannot tell", naming the sweep that flipped it. No sum of utils is read."""
     results = tuple(score_world(outcomes, w) for w in worlds)
     breaches = results[0].breaches if results else 0
     if breaches:
         return Verdict(WORSE, f"floor: {breaches} household(s) with a new breach; no gain in any need, "
                               "and no gain in utility, justifies a breach (M3)", breaches, (), results)
-    if all(r.mean_sign > 0 and r.majority_sign > 0 for r in results):
+    if all(r.median_sign > 0 and r.majority_sign > 0 for r in results):
         gaps = sorted({x for r in results for x in r.unmeasured_needs + r.unpriced_needs})
         if gaps:
             return Verdict(CANNOT_TELL, "positive in every sweep world, but not 'better': weighted needs "
                                         f"unmeasured or unpriced: {', '.join(gaps)} (K2: unmeasured is not 0)",
                            0, (), results)
-        return Verdict(BETTER, "mean CV and majority positive in every sweep world", 0, (), results)
-    if all(r.mean_sign < 0 and r.majority_sign < 0 for r in results):
-        return Verdict(WORSE, "mean CV and majority negative in every sweep world", 0, (), results)
+        return Verdict(BETTER, "median household and majority better off in every sweep world", 0, (), results)
+    if all(r.median_sign < 0 and r.majority_sign < 0 for r in results):
+        return Verdict(WORSE, "median household and majority worse off in every sweep world", 0, (), results)
     flipped = _flipping_weights(results)
     if flipped:
         reason = f"the sign changes across the sweep of: {', '.join(flipped)}"
     else:
-        reason = ("mean CV and majority do not share one sign even where no single weight's sweep "
-                  "separates the worlds (the rank and the mean disagree)")
+        reason = ("the median household and the majority do not share one sign even where no single "
+                  "sweep separates the worlds")
     return Verdict(CANNOT_TELL, reason, 0, flipped, results)
 
 
