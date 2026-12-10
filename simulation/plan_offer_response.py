@@ -372,6 +372,10 @@ def _own_instalment(debt_gbp: float, basis: PlanResponseBasis) -> float:
     return max(debt_gbp / _months_to_recover(basis.weeks_to_recover), 0.01)  # one penny
 
 
+#: Why a repayment-plan offer was not answered: it named no debt to repay.
+NOTHING_OWED = "a repayment plan offered against no debt: there is nothing to agree an instalment for"
+
+
 def answer_plan_offer(account_id: str, offered_on: dt.date, debt_gbp: float, *,
                       offer: Optional[dict] = None,
                       base_seed: int = 0,
@@ -389,6 +393,10 @@ def answer_plan_offer(account_id: str, offered_on: dt.date, debt_gbp: float, *,
     kind = offer.get("kind", REPAYMENT_PLAN)
     if kind not in OFFER_KINDS:
         raise ValueError(f"unknown offer kind {kind!r}: one of {OFFER_KINDS}")
+    if kind == REPAYMENT_PLAN and round(debt_gbp or 0.0, 2) <= 0:
+        # Refused, not agreed: a repayment plan against nothing is a GBP 0.00 instalment that never
+        # repays (EP4 L3 books, plans 245 and 291, 10 Dec 2026). No household is asked, no draw made.
+        return PlanOfferAnswer(None, None, NOTHING_OWED)
     gap = basis.first_gap()
     if gap is not None:
         answer = PlanOfferAnswer(None, None, gap)

@@ -617,6 +617,20 @@ class _Journey:
                 "stages": list(self.stages), "exit": self.exit}
 
 
+#: Why a plan-offer step offered no plan: nothing undisputed is owed and no level shortfall stands.
+NOTHING_TO_ARRANGE = ("no arrangement offered: nothing undisputed is overdue and no level DD "
+                      "shortfall stands, so there is no sum to spread")
+
+
+def _level_owed(ledger: Optional[AccountLedger], level: Optional[Any], on: dt.date
+                ) -> Optional[float]:
+    """A level DD account's shortfall against its schedule on `on`, or None off level DD."""
+    if ledger is None or level is None:
+        return None
+    short = level_shortfall(ledger, level, on)
+    return None if short is None else short.outstanding_gbp
+
+
 def _arrangement_answered(journey) -> bool:
     """Whether the household answered an arrangement offer on this journey: agreed or declined.
     An unanswered offer carries no instalment, so no ability-to-pay sum was ever put (27.8)."""
@@ -931,7 +945,7 @@ class CollectionsJourneyDesk:
         if action is not None and action != journey.current_step:
             journey.enter(action, on, f"{action} by {view.get('dunning_channel')}", view)
             if action == PLAN_OFFER_STEP:
-                self._offer_arrangement(journey, on, view)
+                self._offer_arrangement(journey, on, view, _level_owed(ledger, level, on))
             elif action == PREPAYMENT_STEP:
                 self._offer_prepayment(journey, on, view)
         elif (bill_missed and action is not None and action == journey.current_step
@@ -939,7 +953,7 @@ class CollectionsJourneyDesk:
             journey.enter(PLAN_REOFFER_STEP, on,
                           "a further bill missed once the plan was offered: the SLC 27.6 offer again",
                           view)
-            self._offer_arrangement(journey, on, view)
+            self._offer_arrangement(journey, on, view, _level_owed(ledger, level, on))
             # At the 90-day rung the Consent decision was taken before this answer existed: a journey
             # first seen past day 28 reaches the rung with no plan offered, so 27.8 withheld it. A
             # declined offer is an answered one, so the rung is decided again now. 5 of the 6 rung
@@ -1198,13 +1212,24 @@ class CollectionsJourneyDesk:
             held = held or plan.status == PaymentPlanStatus.ACTIVE
         return held
 
-    def _offer_arrangement(self, journey: _Journey, on: dt.date, view: dict) -> None:
+    def _offer_arrangement(self, journey: _Journey, on: dt.date, view: dict,
+                           level_owed: Optional[float] = None) -> None:
         """SLC 27.8: the plan-offer step makes an offer, and the offer goes on the plan book.
 
         What the company knows here is what it did: the date, the overdue sum it offered against,
         the plan id. The instalment and the household's answer are carried as None with the reason
-        -- they are the household's, and nothing brings them back across the wall today."""
-        debt = view.get("undisputed_overdue_gbp") or 0.0
+        -- they are the household's, and nothing brings them back across the wall today.
+
+        The sum is the undisputed overdue, or on a level DD account its shortfall against the
+        schedule (`level_owed`): that is what holds a level journey open while the view's overdue
+        reads 0. With neither, no plan is offered -- a plan against nothing is agreed at GBP 0.00 and
+        never repays (both EP4 L3 books died on one, plan 245 and plan 291, 10 Dec 2026)."""
+        debt = round(view.get("undisputed_overdue_gbp") or 0.0, 2)
+        if debt <= 0 and level_owed is not None:
+            debt = round(level_owed, 2)
+        if debt <= 0:
+            journey.stages[-1]["arrangement_withheld"] = NOTHING_TO_ARRANGE
+            return
         plan = self.arrangements.offer_plan(journey.account_id, debt, on)
         if self._plan_offers is None:
             answer = {"accepted": None, "instalment": None,
