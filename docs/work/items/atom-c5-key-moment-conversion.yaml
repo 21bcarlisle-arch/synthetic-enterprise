@@ -1,0 +1,33 @@
+id: atom-c5-key-moment-conversion
+title: 'C5_key_moment_conversion: level 0 -> 2 (idle) -- DISCOVER/FRAME only: BUILD
+  is epoch-gated, do NOT write BUILD code'
+lane: supplier
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#C5_key_moment_conversion
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: C5_key_moment_conversion
+blocked_by: []
+occurrences: 1
+state: parked
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked:
+  reason: DISCOVER/FRAME complete and corrected against today's tree (91f567ab1);
+    BUILD is epoch-gated and waits on C4_adoption_physics (L0, idle) reaching a built
+    trait state
+  revisit: '2027-01-15'
+obsolete: null
+finding_lane: C_customer_ops
+held: 'pass ceiling (idle): past its passes since the level last moved; land the level,
+  retarget it or close it (`python3 -m tools.discovery_pass_ceiling`)'
