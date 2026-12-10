@@ -213,6 +213,65 @@ seasonality at all in the synthetic gas generator, and any mechanism by which a 
 This matches BOARD_SPEC_004 battery item 6 (**ABSENT**) and finding **F4** exactly, verified independently against
 disk rather than inherited from that document.
 
+### 1.9 Re-check, 2026-12-10: the world's gas record changed under this frame, and two acceptance legs moved with it
+
+*What follows corrects §1.1, §1.3 and §1.7, and the targets in §2.4. The text above is kept as it was written
+so the original prediction stays visible beside the correction.*
+
+**What changed since 29 Jul** (`observed-with-evidence`):
+- `sim/gas_prices_history.py:126` `WORLD_GAS_RECORD_IS_SPLICED_SAP = True`. The world's baseline is now the
+  real GB daily SAP (ONS edition of 12 Nov 2026, `sim/gas_data/sap_daily.csv`, 2018-01-01 → 2025-12-31, £/MWh)
+  from 2018 onwards, with the TTF proxy before that date (commit f865b903f1, 18 Nov; K8 page
+  `docs/market_research/the_worlds_gas_price_record_splices_daily_sap_from_2018_2026-11-18.md`). From 2018,
+  §1.1's "zero intra-month structure" no longer applies.
+- §1.3 is half stale. `sim/scenario/gas_scenario_generator.py:260` now reads `spine.paths_as_of(day)["gas_trend"]`
+  (commit 3ef0f6ecc7, 29 Aug), so the spine has a consumer. `storage_capacity` is still read by nothing outside
+  `spine.py`.
+- SPINE_1 closed at L2 (`maturity_map_closed.yaml`), so `depends_on` is satisfied.
+- `sim/forward_year_generator.py` (forward years, default OFF) builds gas by block-resampling the record's daily
+  SAP log-deviations. Its seasonal shape is therefore whatever the drawn source blocks had, and it has no storage
+  state. `inferred`: a forward year can **replay** an inversion only by drawing 2022 blocks into the right
+  season. It cannot **form** one, so SPINE_3 is the only planned route to a storage-driven crisis in a year the
+  record does not contain.
+
+**The §1.7 computation re-run on the world's record (daily SAP, monthly means, this pass):**
+
+| | TTF proxy (§1.7, as written) | **GB SAP (the world now)** |
+|---|---|---|
+| 2022 detrended shape spread W−S | −0.387 | **−0.085** |
+| 2021 / 2023 shape spread | +0.394 / +0.300 | +0.404 / +0.338 |
+| other years' range | +0.009 … +0.605 (2016-24) | +0.055 … +0.620 (2018-25) |
+| W2021/22 − S2022, trading definition | −£34.44 | **+£2.82** |
+| W2020/21 − S2021 | −£18.45 | −£15.53 |
+| 2022-08 → 2022-10 | −70.3% | −70.8% (£128.83 → £37.56) |
+
+**Consequence for §2.4** (`observed` against each leg's own stated threshold):
+- Leg A (sign < 0): **holds, only just.** 2022 is still the only negative year, at −0.085.
+- **Leg B (band −0.55 … −0.20): the real GB record fails it.** A correct GB world would be refused.
+- **Leg B′ (−£20 … −£70): the real GB record fails it, with the wrong sign.** On GB gas there was no Win-21/22
+  over Sum-22 inversion under the trading definition.
+- Leg C (transience) and leg D (collapse ≤ −50%): hold.
+
+**Why the hubs differ** (`observed`, from the K8 page above at lines 24-25 and 36-42): GB had LNG it could not
+export. NBP traded up to $23.29/MMBtu below TTF in July 2022, and the proxy overstates GB 2022 by about 29%
+(£58/MWh in August). The summer-2022 premium that inverted the continental spread was largely **not** passed
+through to GB. `inferred`: a storage stock-and-flow fitted to continental fundamentals, with no GB
+export-capacity ceiling between it and NBP, would put an inversion into GB that GB did not have. In practice it
+would re-import the proxy's error through the mechanism.
+
+**What this changes for BUILD. No values are set here: each item below goes to the director or the knowledge
+layer.**
+1. Legs B and B′ cannot remain as written. Before any BUILD, their targets must be re-derived on the world's own
+   record (GB SAP), or the atom must state that it is modelling the continental hub and then add the basis
+   explicitly. Q1 below (whether tolerance is baseline or curriculum) now matters more, because the TTF band
+   would have refused the real GB event.
+2. §2.2's transmission needs a named **GB export-constraint / NBP–TTF basis** term, or an explicit GAP stating
+   that it is missing. The relevant capacities (IUK/BBL export capacity in 2022) are not in the knowledge layer:
+   **GAP**, to be fetched before the K8 page for this BUILD is written. They must not be recalled.
+3. `inferred`: GB's realised event is a summer-2021 run-up (W20/21 − S21 = −£15.53), followed by a level spike and
+   then a collapse. It is not a clean Win/Sum inversion. That fits B6's driver better than the inversion does:
+   §2.7 needs the collapse leg (D), and D survives the correction intact.
+
 ---
 
 ## 2. FRAME (design — nothing built)
@@ -379,6 +438,10 @@ an honestly-sourced shock produces a spread outside the acceptance band, **that 
 and triggers R4 (diagnose), never a cue to retune the shock.** Tuning the shock until the spread lands in the band
 is goal-seeking dressed as calibration and would make the acceptance test a tautology at the parameter level —
 subtler than, and just as fatal as, the code-level tautology in §2.8.
+
+> **Corrected 2026-12-10 (§1.9):** these targets were computed on the TTF proxy, and the world now runs on GB
+> daily SAP. On that record, the real 2022 event fails leg B (−0.085) and leg B′ (+£2.82). Legs A, C and D hold.
+> Do not BUILD against B or B′ as written.
 
 **Acceptance criteria.** Three legs, in priority order. All are evaluated on the world's **own emitted** gas price
 series; all targets come from §1.7, computed from the real on-disk record.
