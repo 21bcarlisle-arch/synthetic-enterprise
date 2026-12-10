@@ -145,3 +145,13 @@ pre-registration, and the premise failed. No run was launched.
 - **My error, for the next session.** I read the L2 commit's title as the mechanism and did not ask
   which commit carried the code. Before claiming that a run predates a fix, check the ancestry of the
   commit that changed the code path, not the commit that moved the level.
+
+## Disposition of the prior-only question, 2026-12-10 late
+
+This does not go to the director. No ruling covers `retention_nets_bad_debt`: it is default-off, and
+it stays default-off. **The exemption is rejected, on K2.** It would value 12 withdrawn legs at zero
+bad debt. One of them is a `worsening` leg (SYN-2016-529, 2017-11-21) that sat at the prior only
+because the cell was unresolved. The successor is a prior per arrears state. It needs a sourced
+rate first (GAP), and its pre-registration is fixed by the per-leg break-even table, before any rate
+is chosen. Both are in `docs/market_research/should_the_retention_guard_spare_legs_its_bad_debt_belief_has_not_resolved_2026-12-10.md`.
+(a) against (b) is still unattributed. That page's Q3 is the arm that separates them.
