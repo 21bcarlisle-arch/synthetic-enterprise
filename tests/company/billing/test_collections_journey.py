@@ -36,6 +36,7 @@ from company.billing.collections_journey import (
     ARRANGEMENT_ACCEPTANCE_GAP,
     ARRANGEMENT_OFFERED,
     CURED,
+    HELD_SUPPLY_ENDED,
     MISSED_PAYMENT,
     NO_SELF_DISCONNECTION_WATCH,
     NO_SUITABILITY_FINDING,
@@ -515,13 +516,24 @@ def _offers_after_the_household_left(run):
 def test_every_live_consent_offer_goes_to_an_account_still_supplied(answered_live_run):
     """Defect: the desk asks a household that has left, by Consent, to take a prepayment meter at a
     premise the company no longer supplies (ACC-SYN-2016-005 on 2016-10-26, closed in June). The
-    branch it guards is reached: some leaver's journey stands at the 90-day rung in this window."""
+    branch it guards is reached: some leaver's journey comes to the Consent rung in this window
+    and is refused it -- by the Consent gate (PREPAYMENT_WITHHELD), or, since EH-M5 (24a3e1f222),
+    earlier, by the hold that keeps a closed account off the on-supply ladder (ground
+    supply_ended). EH-M5 moved every leaver to the second route, so a leg reading only the first
+    went red while the property held. The hold lands at the final notice, the rung before Consent
+    (1 of 70 leavers in the 2017 answered window, probed 10 Dec), so a leg reading it only at the
+    Consent rung stayed red too."""
     assert answered_live_run["final_month_nets"]["rows"], "no leaver's final month -- untested"
     leavers = {r["account_id"] for r in answered_live_run["final_month_nets"]["rows"]}
-    assert any(j["account_id"] in leavers and any(s["stage"] == PREPAYMENT_WITHHELD
-                                                  for s in j["stages"])
-               for j in answered_live_run["collections_journeys"]), (
-        "no leaver reached the Consent rung -- the closed-account refusal is untested here")
+    refused_at_the_gate = any(
+        j["account_id"] in leavers and any(s["stage"] == PREPAYMENT_WITHHELD for s in j["stages"])
+        for j in answered_live_run["collections_journeys"])
+    held_off_the_ladder = any(
+        r["account_id"] in leavers and r["rung"] in ("final_notice", PREPAYMENT_STEP)
+        and r["ground"] == HELD_SUPPLY_ENDED
+        for r in answered_live_run["collections_escalations_held"])
+    assert refused_at_the_gate or held_off_the_ladder, (
+        "no leaver came to the Consent rung -- the closed-account refusal is untested here")
     gone = _offers_after_the_household_left(answered_live_run)
     assert not gone, f"Consent offers to households that had left: {gone}"
 
