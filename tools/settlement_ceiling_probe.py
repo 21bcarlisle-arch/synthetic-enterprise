@@ -225,7 +225,7 @@ def _start_heap_sampler(nframes: int = HEAP_NFRAMES):
 
 def run_point(budget: float, out_path: Path, heap: bool = False,
               end_year: int | None = None, heap_frames: int = HEAP_NFRAMES,
-              census: bool = False, founders: int | None = None) -> int:
+              census: bool = False, founders: int | None = None, marks: bool = False) -> int:
     """IN THE CHILD. Set the ceiling, run the live path's compute, report what it committed.
 
     THE CAMPAIGN IS READ IN-PROCESS, AND THE FIRST DRAFT READ IT FROM DISK. That draft is the
@@ -264,8 +264,8 @@ def run_point(budget: float, out_path: Path, heap: bool = False,
     producer_at_start = a_run_is_in_flight()
     heap_finish = _start_heap_sampler(heap_frames) if heap else None
     census_rows: list = []
-    if census:
-        _install_census(census_rows, spill=out_path.with_suffix(".census.json"))
+    if census or marks:
+        _install_census(census_rows, spill=out_path.with_suffix(".census.json"), walk=census)
     t0 = time.monotonic()
     data = rar._run_and_extract(report_end=f"{end_year}-12-31" if end_year else None)
     elapsed = time.monotonic() - t0
@@ -469,10 +469,14 @@ def _census_soft(rows: list, label: str, roots_fn, seen: set | None = None,
         spill.write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
 
 
-def _install_census(rows: list, spill: Path | None = None) -> None:
+def _install_census(rows: list, spill: Path | None = None, walk: bool = True) -> None:
     """Hook phase 2b's per-term fold (which `_main` calls once per settled term) to census
     `_main`'s own locals whenever RSS has grown `CENSUS_RESNAP_RATIO` past the last census, and
-    phase 4c's call of phase 2b to census its result and the module roots when it returns."""
+    phase 4c's call of phase 2b to census its result and the module roots when it returns.
+
+    `walk=False` keeps only the per-fold RSS/VmHWM marks. A census walk SETS the peak it sits
+    beside: at 400 founders every in-loop VmHWM step (435 to 1,902 MB) fell on the fold after a
+    census and on no other fold, in both spill arms. Read a peak or a slope with marks only."""
     import simulation.run_phase2b as rp
     import simulation.run_phase4c_on_phase2b as r4c
 
@@ -490,7 +494,7 @@ def _install_census(rows: list, spill: Path | None = None) -> None:
         marks.append([len(marks), round(kb / 1024, 1), round(_vm_kb("VmHWM") / 1024, 1)])
         if marks_path is not None:
             marks_path.write_text(json.dumps(marks) + "\n", encoding="utf-8")
-        if kb >= max(512 * 1024, state["last_kb"] * CENSUS_RESNAP_RATIO):
+        if walk and kb >= max(512 * 1024, state["last_kb"] * CENSUS_RESNAP_RATIO):
             frame = sys._getframe(1)
             if frame.f_code.co_name == "_main":
                 local = dict(frame.f_locals)
@@ -502,6 +506,8 @@ def _install_census(rows: list, spill: Path | None = None) -> None:
         return out
 
     rp.fold_to_days = fold
+    if not walk:
+        return
     real_2b = r4c.run_phase2b
 
     def run_2b(*a, **kw):
@@ -518,7 +524,7 @@ def _install_census(rows: list, spill: Path | None = None) -> None:
 
 def measure(budget: float, scratch: Path, heap: bool = False,
             end_year: int | None = None, heap_frames: int = HEAP_NFRAMES,
-            census: bool = False, founders: int | None = None) -> dict:
+            census: bool = False, founders: int | None = None, marks: bool = False) -> dict:
     """Run one point in a child and return wall clock, peak RSS and what it committed."""
     out = scratch / f"point_{int(budget)}.json"
     argv = [sys.executable, "-m", "tools.settlement_ceiling_probe",
@@ -529,6 +535,8 @@ def measure(budget: float, scratch: Path, heap: bool = False,
         argv += ["--end-year", str(end_year)]
     if census:
         argv += ["--census"]
+    if marks:
+        argv += ["--marks"]
     if founders is not None:
         argv += ["--founders", str(founders)]
     err_path = scratch / f"point_{int(budget)}.stderr"
@@ -847,6 +855,9 @@ def main() -> int:
                     help="truncate the window here (names holders cheaply; does not size them)")
     ap.add_argument("--census", action="store_true",
                     help="deep-size the run's named holders as RSS grows (no tracer)")
+    ap.add_argument("--marks", action="store_true",
+                    help="RSS and VmHWM at every term fold, with no census walk (the walk sets "
+                         "the peak it sits beside); read peaks and slopes with this")
     ap.add_argument("--founders", type=int, default=None,
                     help="draw a book of this many founders instead of FOUNDER_BOOK.yaml's "
                          "(a measurement sample; budget 0 keeps the live budget)")
@@ -859,7 +870,7 @@ def main() -> int:
             ap.error("--run-point requires --out")
         return run_point(args.run_point, args.out, heap=args.heap,
                          end_year=args.end_year, heap_frames=args.heap_frames,
-                         census=args.census, founders=args.founders)
+                         census=args.census, founders=args.founders, marks=args.marks)
 
     from background.resource_headroom import sample
     from tools.settlement_footprint_probe import a_run_is_in_flight
@@ -904,7 +915,7 @@ def main() -> int:
             print(f"[run ] budget {budget} ...", flush=True)
             row = measure(budget, scratch, heap=args.heap,
                           end_year=args.end_year, heap_frames=args.heap_frames,
-                          census=args.census, founders=args.founders)
+                          census=args.census, founders=args.founders, marks=args.marks)
             rows.append(row)
             print(f"[done] budget {budget}: {row.get('wall_s')}s  {row.get('peak_rss_mb')}MB  "
                   f"cy={row.get('customer_years_committed')}  wins={row.get('wins')}  "

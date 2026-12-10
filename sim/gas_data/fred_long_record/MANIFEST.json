@@ -1,0 +1,17 @@
+{
+ "what": "FRED monthly series for a pre-2019 gas fit: the full PNGASEUUSDM history (the world's nbp_sap.csv is a clip of it from 2015-10) and the monthly USD per GBP rate to convert it month by month. World side only (W6).",
+ "files": {
+  "PNGASEUUSDM.csv": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PNGASEUUSDM",
+   "source": "IMF Primary Commodity Prices via FRED, 'Global price of Natural gas, EU', USD/MMBtu, nominal, monthly period averages. FRED: 'Copyright 2016, International Monetary Fund. Reprinted with permission.' Terms: http://www.imf.org/external/terms.htm",
+   "sha256": "d6a1aca486d8a22e0b843e4656200d4b128715f0bf99d094e1c68f9d8db1f44b"
+  },
+  "EXUSUK.csv": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXUSUK",
+   "source": "Federal Reserve Board H.10 via FRED, US dollars to one British pound, monthly average (public domain)",
+   "sha256": "4f0c0006678014910ca75f5f3e77f8a3721fcc203a462c3b17dfccf15ed8d336"
+  }
+ },
+ "pulled": "2026-12-10, by the delivery seat executor (draw forward-years-pre2019-history-for-the-backtest)",
+ "basis_warning": "NOT a GB spot price before 2010. From 1992 to early 2010 the series holds one value per calendar quarter in 63 quarters and rises smoothly into a late-2008 peak (16.02 USD/MMBtu, Oct 2008-Jan 2009), the shape of an oil-indexed long-term contract price, not of NBP spot. The 2005-06 NBP winter spikes are not in it: it reads 6.96 USD/MMBtu flat for Oct-Dec 2005 and 7.66 for Jan-Mar 2006. Its pre-2019 maximum is GBP 37.8/MWh (Jan 2009, converted at that month's EXUSUK), against 2022's annual mean of GBP 100.3/MWh on the world's SAP. A gas fit may use the monthly variation only from 2010 onward; before that it is a level, not a volatility."
+}

@@ -343,3 +343,80 @@ wall clocks are not compared. Peak RSS and VmHWM are each arm's own.
     because there the peak was set after phase 2b. If the gap is under 0.3 GB, the ceiling is not set
     by the traces at 400 either, and the next census targets the post-phase-2b peak and the 1.9 GB
     transient (the steer's step 3).
+
+## The 400 pair, graded (10 Dec ~00:58Z): the transient is the census, and the curve reruns without it
+
+Raw: `/var/tmp/se-spill-curve-out/f400.json` (on) and `f400_off.json` (off, `SE_TRACE_SPILL=0`), with
+`s400{,_off}/point_5000.{census,folds}.json`. Both arms ran on 62754ccb9a plus the spill, on the same
+book (400 founders, budget 5,000, 4,999.6 customer-years, 232 wins, 853 accounts). Both are marked
+unclean, because a producer (pid 446174) was in flight at their start. That costs the wall clocks,
+not the peaks: each peak is the arm's own `ru_maxrss`. The 30 Nov off point is
+`/var/tmp/se-ceiling-census/f400.json` on 66aa21fb7e.
+
+| | on | off, same tree | off, 30 Nov tree |
+|---|---|---|---|
+| Output keys, sha256 equal | 142 | 142 (none differs) | not recorded |
+| Peak RSS / peak RssAnon (MB) | 5,493 / 5,432 | 7,144 / 7,131 | 5,491 / 5,458 |
+| First census: RSS / VmHWM / named (MB) | 1,640 / 2,075 / 666 | 3,139 / 4,213 / 2,147 | 2,862 / 3,943 / 2,093 |
+| VmHWM at fold 0, before any census walk | 1,640 (gap 0) | 3,146 (gap 8) | not marked |
+| Largest RSS at any fold mark (MB) | 3,384 | 4,986 | not marked |
+
+**What the fold marks show.** The run writes RSS and VmHWM at all 11,589 term folds. VmHWM rose at
+exactly 4 folds in the on arm (+435, +1,077, +576 and +1,766 MB, at folds 1, 2,021, 5,571 and 10,923)
+and at 3 folds in the off arm (+1,067, +1,902 and +1,029 MB, at folds 1, 3,884 and 11,162). Each one
+is the fold right after a census fired. The census rows' RSS equals the preceding mark's RSS, to
+0.1 MB. Those steps add up to the whole in-loop rise in VmHWM: 3,853 MB on and 3,998 MB off. No
+other fold of either arm moved VmHWM at all.
+
+So **the transient is the census itself.** `deep_sizes` holds a `seen` set over millions of objects,
+plus `getsizeof` and traversal state, and it walks for 4 to 25 s. The 1.1 GB and 1.9 GB "gaps"
+the 30 Nov point reported were its own walks, and so was every peak this prereg has graded at 400.
+The parent's 0.5 s RssAnon sampler cannot avoid it, because the walks last seconds. Neither rival
+(a) nor (b) was right. The instrument I wrote did not occur to me as a rival.
+
+So the run's own peak at 400 with spill on is **not measured**. The fold marks put a floor of
+3,384 MB on it (the largest in-loop RSS), and the census sets a ceiling of 5,493 MB. Post-loop RSS
+(3,654 / 4,031 MB) was read after two census walks, so it is no cleaner.
+
+Grading:
+- **P16 / P18 split.** The named leg holds: first-census named bytes fall from 2,093 to 666 MB
+  (−1,427; −1,480 against the same-tree off arm), past the 1.2 GB asked. The peak leg is
+  **refuted as measured**: 5,493 MB against ≤ 4,300. It was a census's peak, so it is asked again,
+  without the census, as P24.
+- **P19 is refuted in its inference.** The gap at the first census is 435 MB, under 0.5 GB, and by
+  its own rule that would make (b), the fabric build, the transient. The marks refute that: VmHWM
+  equals RSS at fold 0 in the on arm and is 8 MB above it in the off arm. So neither arm had a
+  pre-loop transient, and the 435 MB is census #0's walk.
+- **P20 holds on "one term" and is refuted on "first three".** The largest step is a single fold,
+  but it is fold 10,923 on and fold 3,884 off. The term is incidental: the step is the census.
+- **P22 holds.** All 142 keys (141 at 40 founders, plus one the tree has added since) have equal
+  digests. `SPILL_BY_DEFAULT` stays `True`.
+- **P23 holds, on both readings.** Peak RssAnon on is 1,699 MB below off, though both peaks are
+  census peaks. The run's own largest in-loop RSS is 1,603 MB lower (3,384 against 4,986), and that
+  reading contains no census.
+- **P21 is not graded, and the curve as queued would have measured the census.** f800 was
+  stopped at fold 2,651 (2,392 MB RSS), and the queued f1600 launcher with it, at 22:29:28Z. It was
+  not an OOM. The user manager stopped every unit at that second, seat-executor and worker-tick
+  included. The worktree they ran in (`/var/tmp/se-spill-curve`) has since been reaped. With
+  `--census`, each point's peak is the largest walk, which grows with the heap walked. A slope over
+  those points would be the instrument's slope.
+
+**The instrument change.** `settlement_ceiling_probe --marks` writes the fold marks and never walks
+(`tests/tools/test_the_ceiling_probe_reads_a_peak_without_its_census.py`, mutation-proven: with the
+walk guard removed, the marks-only arm censuses and the test goes red). The holders are already
+named at 400. From here, peaks and slopes are read on marks-only points, and a census runs only
+when a holder is the question.
+
+**Predictions, written before any marks-only point has run:**
+
+24. (P18's peak leg, asked again) At 400 founders, spill on and marks only, peak RSS is ≤ 4.3 GB.
+    I expect 3.4 to 4.2 GB: the in-loop floor of 3,384 MB plus phase 4c's own post-loop working set.
+    If it is above 4.3 GB, something other than the census and the traces sets the peak, and the
+    marks say whether that is in the loop or after it.
+25. At 400 founders, marks only, no single fold raises VmHWM by more than 300 MB. If one does, that
+    fold is a real in-loop transient, and its index is the next census's single target.
+26. (P21 restated on the new instrument) Over 400, 800 and 1,600 founders (budgets 5,000, 10,000 and
+    20,000), marks only and spill on, peak RSS is linear in customer-years, with a slope of
+    ≤ 0.55 MB per customer-year. The in-loop RSS at the 400 marks rises 1,744 MB over 5,000
+    customer-years, which is ≈ 0.35 MB per customer-year once the loop is running. The 3,200 point
+    (budget 40,000) is queued only after this slope is read, and its declared peak is projected from it.

@@ -172,6 +172,16 @@ backtest. The forward runs keep the ruled 2016-2025 fit.
    (its documented start year was not read here; GAP 1); ingesting 1980-2018 through the same pipe is a fidelity change on
    the world side (W6: fetched bytes become the world's record, never a runtime input the company
    reads). The backtest still uses nothing after 31 Dec 2018.
+   **Done for the four sites, 10 Dec 2026 [measured]:** `sim/weather_long_record/C1-C4.csv.gz`
+   hold 1980-01-01 to 2025-12-31 (16,802 days per site) from the archive with
+   `models=era5_seamless` pinned, sha256 in its `MANIFEST.json`. Open-Meteo's archive reaches 1980
+   (checked by request, not by documentation). **The file is one instrument for the fit years and the
+   held-out years. Do not splice it onto `sim/weather_data/C*.csv`.** The default model moved between
+   September and December: over 2016-2018 only 2-53% of values are identical by variable, mean
+   temperature differs by -0.26 to +0.25 C by site (r >= 0.997) and wind by -0.32 to +0.21 m/s
+   (r >= 0.979). These four sites are what the price chain reads
+   (`sim.weather_tail_demonstration.load_national_daily` is their mean), so the gas and power side of
+   the backtest has its decades. Cell-level history before 2016 is still a GAP (§5, GAP 1).
 3. **Gas is a model, conditioned on weather.** It is a mean-reverting log price with a weather term
    (the day's heating-degree-day anomaly), fitted to pre-2019 data. The steer wants a cold still
    winter to carry the record's gas response. On the record that response is a short spike (§2.4),
@@ -210,6 +220,18 @@ needs its own regime.
    days or wind output. Daily wind before 2016 needs ERA5 for the same cells. (Pointed out by a peer
    session's draft, `/var/tmp/se-seat-executor-forward-years-research-draft.md`, which also cites
    ERAA 2024's use of WMO's "no less than 20 years" rule [not read here].)
+   **Closed for the four sites, open for the cells (10 Dec 2026).** All variables, every month,
+   1980-2025, are now pinned at the four sites (§4 item 2). Measured on that record [measured]: the
+   coldest Dec-Feb is 2009-10 (4-site mean 1.74 C), then 1981-82 (2.10), 1984-85 (2.51) and 2010-11
+   (2.61). The coldest winter the world held before 2019 is 2017-18 at 3.73 C, so the pool gains 2.0 C at the
+   cold end. Cold, still winter days (4-site mean temperature below 3 C and wind below 3 m/s) reach 27 in
+   the 1990-91 winter, 24 in 1991-92 and 23 in 2009-10, against 9 in 2016-17 and 6 in 2017-18.
+   The 1,248 cells were not pulled. At one request per cell-year (a floor: Open-Meteo also weights a
+   request by its length), 1980-2018 is 48,672 requests, about five days of its free daily limit of
+   10,000 [not re-read here]. The paid tier is real money (G5), and the Copernicus CDS needs an account,
+   which is a real-world sign-up that is not ours to make. Winter cell temperature from
+   1991 is on this machine already (HadUK, above). What is missing is cell wind, cloud and
+   summer temperature before 2016. That matters for household demand, not for the price chain.
 2. **Daily gas before 2018.** The world has one year of daily SAP before the cutoff. NBP daily
    history before 2018 is paywalled (ICE) or not yet located as an open series. The monthly IMF
    proxy the world already uses (FRED PNGASEUUSDM, USD/MMBtu, nominal) starts in January 1992
@@ -217,6 +239,26 @@ needs its own regime.
    see 27 years, including 2005-06 and 2008, instead of 3. Its pre-2019 maximum was not read here.
    It is TTF-based and monthly
    (`how-gb-gas-and-power-prices-move` gap 9).
+   **Narrowed, not closed (10 Dec 2026), and the fallback is weaker than this page assumed.** The
+   full FRED series (1992-01 to 2026-10) and the monthly USD/GBP rate (FRED EXUSUK) are pinned under
+   `sim/gas_data/fred_long_record/` with sha256 [read]. **Before 2010 it is not a spot price**
+   [measured]: from 1992 to early 2010 it holds one value per calendar quarter in 63 quarters, and it
+   rises smoothly into a late-2008 peak of 16.02 USD/MMBtu. That is the shape of an oil-indexed
+   contract price. **The 2005-06 NBP episodes are not in it**: it reads 6.96 flat for Oct-Dec 2005
+   and 7.66 for Jan-Mar 2006. Its pre-2019 maximum is GBP 37.8/MWh (Jan 2009, at that month's
+   rate), against 2022's GBP 100.3/MWh. So a pre-2019 gas fit gets monthly *variation* from 2010 to
+   2018 (9 years) and only a *level* before that. The open daily candidates do not reach before 2018:
+   - The National Gas data portal returned empty bodies for SAP (PUBOB603) at every date tried,
+     2018 included, so it gives no route without a login. This repeats the 2026 finding in
+     `docs/data-sources/gas-nbp.md`.
+   - Ofgem's wholesale market indicators offer only a monthly average of day-ahead prices. The page
+     names no data source and says the data is "not intended for use or to be relied on for any
+     commercial purposes". Its copyright page carves third-party material out of the OGL. So it
+     cannot go into the repository [read, via a fetch agent; the chart's start date was not
+     visible].
+   What remains GAP: a daily, or at least genuinely monthly, GB gas spot series for 2005-2009
+   that may be committed. If none exists, the backtest's gas statistics are graded on a fit that
+   never saw a spike, and that has to be said beside the result.
 3. **A base rate for gas supply crises.** No published probability or return period for a
    2022-scale event was found. Candidates to read: OIES and ACER retrospectives on 2021-22.
 4. **Published pass criteria for energy-year generators.** None found; this page's coverage rule is
@@ -228,6 +270,14 @@ needs its own regime.
 
 - The steer's fit window becomes "weather from at least 1980 to 31 Dec 2018; gas and power to 31
   Dec 2018 on whatever depth the world holds". The backtest cannot see 2019 onward either way.
+- **Amended 10 Dec 2026, with the depths now pinned.** Weather: 1980-2018 at the four sites
+  (39 winters, one instrument, `sim/weather_long_record/`). Grade the held-out years 2019-2025
+  against the same file, not against `sim/weather_data/`. Gas: daily SAP for 2018 only, genuinely
+  monthly FRED 2010-2018, and a quarterly oil-indexed level for 1992-2009. The steer's "2005-06 gas
+  episodes" are therefore NOT in the fit. The prediction in §4 (under 1% of draws reach 2022's
+  mean) is made more likely by this, not less: the fit's own maximum month is 38% of the 2022 mean.
+  A fail on the 2022 question will be partly a statement about the data, so the backtest result
+  must carry that.
 - The 2022 question is a question about the gas model.
 - Nothing from the generator is published until the coverage prereg passes (the steer, step 3).
 
@@ -238,6 +288,13 @@ Read on 9 Dec 2026:
 - NESO, *Winter Outlook 2026/27 Technical Workbook and Methodology*, October 2026: https://www.neso.energy/document/388731/download
 - IEA, *What drives natural gas price volatility in Europe and beyond?*, 21 Jul 2025: https://www.iea.org/commentaries/what-drives-natural-gas-price-volatility-in-europe-and-beyond
 - FRED, PNGASEUUSDM: https://fred.stlouisfed.org/data/PNGASEUUSDM
+
+Read on 10 Dec 2026:
+- Open-Meteo, licence ("API data are offered under Attribution 4.0 International (CC BY 4.0)";
+  reanalysis from Copernicus C3S): https://open-meteo.com/en/licence
+- FRED, PNGASEUUSDM notes (IMF, "Reprinted with permission"): https://fred.stlouisfed.org/series/PNGASEUUSDM
+- FRED, EXUSUK: https://fred.stlouisfed.org/series/EXUSUK
+- Ofgem, wholesale market indicators and its copyright page: https://www.ofgem.gov.uk/energy-data-and-research/data-portal/wholesale-market-indicators
 
 Seen only in search summaries, so not claims:
 - ERAA 2023 methodology slides (ESIG, Pfeiffer 2024; 403): https://www.esig.energy/attachment/serve/european-resource-adequacy-assessment-eraa-2023-methodology-and-results-ralph-pfeiffer
