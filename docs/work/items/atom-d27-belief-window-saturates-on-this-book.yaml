@@ -15,12 +15,12 @@ director_rank: null
 atom: D27_belief_window_saturates_on_this_book
 blocked_by: []
 occurrences: 1
-state: parked
+state: done
 opened_at: '2026-07-10T00:00:00+00:00'
 chosen_at: null
-closed_at: null
+closed_at: '2026-12-10T17:02:28+00:00'
 chosen_by: null
-done_evidence: null
+done_evidence: 9c2148354
 parked:
   reason: steps 1-3 of FRAME s31 landed 00f8ca86b; L1->L2 needs only a run_phase2b
     re-take of the W2_11 row (the reconciler lists it stale) and a read of its caveat
