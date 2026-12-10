@@ -563,6 +563,55 @@ treat 8% as central.
 (`annual_margin × years`) by a single end-of-term factor. That is not a discounted sum of yearly margins. Read at
 the build. It is recorded here and not fixed.
 
+### G13. Does paying by direct debit cause lower arrears, or do households that would pay anyway choose it (depth: detailed, held)
+
+Taken from the queue on 10 Dec (drawn item `knowledge-queue-who-lives-where`). The page *Who lives where* states the
+gap: payment method marks money risk (prepayment households are fuel poor at 2.5 times the direct-debit rate), and
+"nothing published says how much of that association the method causes and how much comes from which households
+choose it". The knowledge-map row on bad debt by payment method already says the cap's per-method allowance is
+selection-confounded. The world carries the split as director-curriculum diagnostics
+(`simulation/dd_attribution.py`; `docs/market_research/dd_attribution_confound_w2_10.md` records "no published
+decomposition"). This entry checks that absence and lists what bears on it.
+
+**What the quantity is.** Two things, measured apart. (a) The causal effect of moving a given household onto DD on
+its missed payments and arrears (the treatment). (b) The share of the observed DD-against-the-rest arrears gap
+that is that effect, the rest being who selects in plus who is moved OFF DD after failing (reverse causation:
+suppliers move failing payers to prepayment). A third, separate effect runs the other way: automatic payment may
+raise USE, because the bill is not looked at.
+
+**Q.** Is there a published estimate of (a) or (b) for GB domestic energy, or for any recurring automatic payment
+whose behaviour transfers?
+
+| Candidate | Year · countries | Grade · transferability | Verdict | What it bears on |
+|---|---|---|---|---|
+| Guttman-Kenney, Adams, Hunt, Laibson, Stewart, *The semblance of success in nudging consumers to pay down credit card debt* (NBER w31926) | 2023 · GB, US | RCT · B | ABSTRACT | **The nearest causal evidence for (a).** A UK field experiment cut Autopay enrolment from 36.9% to 9.6%, and "the nudge lowers Autopay enrollment resulting in increasing missed payments". The treatment exists and has the expected sign. It is credit cards, not a utility bill, and the effect size is not in the abstract |
+| Gathergood, Sakaguchi, Stewart, Weber, *How do consumers avoid penalty fees? Evidence from credit cards* (Management Science) | 2020 · GB | OBS (UK card panel) · B | ABSTRACT | Late fees fall over card life "wholly due to some consumers adopting automatic payments after a late payment event". Non-adopters keep a high fee rate "despite exhibiting ample levels of available liquidity". **Selection runs both ways**: adoption follows a failure, so a cross-section of autopay against manual understates the treatment for adopters and mixes in who adopts |
+| Sakaguchi, Stewart, Gathergood, Adams, Guttman-Kenney, *Default effects of credit card minimum payments* (J. Marketing Research) | 2022 · GB, US | OBS + experiment · B | ABSTRACT | Automatic payment set at the minimum displaces larger manual payments. **An automatic amount anchors what is paid**: bears on a fixed DD set too low, not on arrears directly |
+| Sexton, *Automatic bill payment and salience effects: evidence from electricity consumption* (REStat) | 2014 · US | OBS (utility panel, within-customer) · B | ABSTRACT | Enrolment raises residential electricity use by 4.0%, and by 6.7% on bill-smoothing programmes for low-income customers. **Automatic payment has a treatment effect on use, in the direction that raises the bill.** US billing and price salience differ from GB DD, so it is an analogue only |
+| Burlinson, Giulietti, Law, Liu, *Fuel poverty and financial distress* (Energy Economics) | 2021 · GB | OBS (survey panel, by its authors' field) · B | LISTED (no abstract in the index) | May carry payment method beside financial distress in a GB household panel. Not read |
+| Bonan, D'Adda, Mahmud, Said, *Nudging payment behavior: PAYG off-grid electricity* (World Bank Econ. Review) | 2023 · PK (GB, IT authors) | RCT · B, weak | ABSTRACT | Disclosing payment flexibility raised cancellation and planning help offset it. Inattention and commitment drive payment outcomes. Far from GB DD |
+| Kosse, *An empirical analysis of bill payment choices* (Bank of Canada) | 2021 · CA | OBS (survey) · B | ABSTRACT | Who chooses automatic payment varies with demographics, finances and attitudes. **Evidence of selection into the method**, with no outcome measured |
+| Ofgem, price-cap debt-related cost allowance by payment method (Dec 2024, appendix 2) | 2024 · GB | regulator · UK | READ (knowledge map) | DD 1.4%, standard credit 6.5%, PPM 0.6%. Averaged over who pays that way, so selection and treatment together. It sets the gap's size, not its split |
+| Ofgem, *Direct Debit Arrangements* (Ref 26/09, 2009) and the "shift to direct debit has reduced the numbers of customers who fell into arrears" remark | 2008–09 · GB | regulator · UK | READ (W2_10) | The surface correlation, stated by the regulator without a decomposition |
+| OpenAlex, four queries (below) | 2012– · GB and all | — | SEARCHED | Nothing on GB energy |
+
+**ABSENCE (provisional): no published estimate, for GB energy, of how much of the DD arrears gap DD causes.**
+- *Searched:* OpenAlex on 10 Dec, each query UK-restricted and unrestricted, from 2012: "direct debit arrears
+  energy selection" (GB 34, all 448), "automatic bill payment electricity" (GB 2,037, all 26,942), "payment method
+  energy debt causal" (noise), "autopay default arrears" (GB 6, all 8). The direct sources were W2_10's Ofgem pages.
+- *Closest:* the UK credit-card work above. It shows the treatment is real and has the expected sign (an RCT), and
+  that adoption follows failure (a panel). Neither is a utility bill, and neither decomposes a cross-sectional gap.
+- *Why they fall short:* the outcome is a card's missed payment, not energy arrears. The amount is chosen by the
+  cardholder, where a fixed DD is set by the supplier. And a GB energy population is moved off DD by its supplier
+  after failure, a selection route that card data does not have.
+- *Still to read:* Burlinson et al. (2021) in full. The CREDS, Citizens Advice and BIT seeds for any GB DD trial.
+  Ofgem's debt and payment-method consultations for any split they estimated and did not headline.
+- *If it holds:* the split stays a curriculum diagnostic, as W2_10 carries it, and is never claimed as measured.
+  Two things change from this search. First, the world's non-zero treatment (`_DD_TREATMENT_MULT = 0.85`,
+  `simulation/dd_attribution.py:176`) has the sign the UK RCT shows, so **zero treatment is not the safe reading**
+  (K2). Its size is still not sourced, and a sweep should keep it above zero. Second, Sexton's 4% says automatic payment can raise use. A DD business case then has a cost side the
+  world does not carry today. That is recorded here and is not built.
+
 ## The steer's GLM question: do our world checks test against data held back from fitting?
 
 First pass, 11 Nov. It is mixed, and this is not yet a census of every world check.
@@ -591,6 +640,6 @@ These GAPs are stated on the published knowledge pages (`site/data/knowledge_top
 supplier operations (grade R), where scholarly search will find little, and the absence should be
 recorded as such.
 
-- who lives where: the direct-debit payment gap (selection or cause)
+- (empty: the last entry, who lives where, became G13 on 10 Dec)
 
 The **Z.ai entry** (11 Nov) is software practice, so it is in part one.
