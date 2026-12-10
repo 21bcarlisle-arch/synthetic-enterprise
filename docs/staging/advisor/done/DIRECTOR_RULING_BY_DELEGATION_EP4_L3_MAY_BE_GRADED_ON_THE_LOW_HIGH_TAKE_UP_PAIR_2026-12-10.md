@@ -16,3 +16,19 @@
 - `the-forward-year-backtest-failed-fit-to`, because its crisis-regime entry probability is a curriculum value.
 
 Both proceed on their holding positions in the meantime. `eh-m4-no-licence-condition-or-published` keeps its current order until he gives a practitioner line.
+
+## Done
+
+Actioned 2026-12-10. The row `outside-the-23-oct-ruling-this-does` is recorded as answered YES by the
+advisor under the 9 Dec delegation. The answer and its resolution text are in
+`docs/direction/DIRECTION.yaml` and `decisions.jsonl` at `299d23be19`. The delivery seat made
+`ep4-l3-graded-on-the-low-high-take-up-pair` a focus item for the next stretch. As the ruling says,
+the pair is queued behind the publish wedge's HEAD book. The shipped world keeps its `None` with its
+reason, and the L3 claim will be "the desk works across the take-up range". The site must name the
+books it rests on.
+
+The two rows the advisor did not answer by delegation, `i-am-reading-m3-14-nov-as` and
+`the-forward-year-backtest-failed-fit-to`, stay open in `for_the_director` on their holding
+positions.
+
+Decision: strategy yes
