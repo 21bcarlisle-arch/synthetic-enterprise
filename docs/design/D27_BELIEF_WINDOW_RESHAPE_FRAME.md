@@ -2211,3 +2211,43 @@ mutation that reads the reference at the scored window makes it fail.
 `test_q3_EVERY_PUBLISHED_FIGURE_IS_UNCHANGED_BY_THE_NEW_LEGS` pins a history of world changes. It
 is now held at the never-forgets company, so those pins keep testing world changes and not this
 company change.
+
+## 33. Step (4) read — 2026-12-10 (worker tick): L1 → L2
+
+**The re-take had already happened.** The park on 2 Dec said step (4) needed a `run_phase2b`
+re-take of the W2_11 row. That run happened the same evening. The W2_11 row in
+`docs/observability/coupled_gap_ledger.json` (at HEAD) was written at `2026-12-02T19:37` by run
+`bd144a372`, and `git merge-base --is-ancestor 00f8ca86b bd144a372` holds. So the row was written
+by the 90d company. The same figures reach the published feed: `site/data/proof.json`
+(4c8ec0c73, 10 Dec) carries `belief_recency_contribution`.
+
+**The caveat, read.** "111 observed failure events, oldest 500d before `as_of`, against a company
+window of 90d -- NOT saturated, so a memory error in either direction can move this figure by a
+day." The census caveat says the scored company "sits inside" the band, 417d short of its top. On
+26 Nov the same row read SATURATED, with a 6000d window and 5312d of headroom.
+
+**The §31 prediction, tested.** The filed prediction was that live `belief` moves by more than
+the offline +0.006 to +0.019, and that it moves up.
+
+| dimension | recency_contribution (90d minus never-forgets, re-read at 500d) |
+|---|---|
+| `belief` | +0.3938 |
+| `belief_population_mix` | +0.0588 |
+
+Both dimensions move up, and both move by more than the offline range. The prediction holds. The
+`belief` figure is about 20x the offline top and close to the test book's +0.328 (§32). That fits
+§31's reason: here 111 failures span 38–500d against a 90d window, where the offline book had 3
+periods.
+
+**Level.** L2 ("passed VERIFY") is earned. The live artefact no longer shows the defect this atom
+names, and the published caveat says which branch it is on. The atom is at its target.
+
+**What this does not establish.** The size of the contribution belongs to the 90d company window,
+and nothing records where 90 comes from. It is the default in the
+`PaymentObservationConsumer` signature. No origin for it is listed in
+`tools/domain_constant_origins.py`, and no market-research page names a lookback for arrears-risk
+belief. The nearest published anchor is the <30 / 30–90 / >90 day receivables ageing in Centrica
+ARA 2025 Note 17 (`dd_failure_basis_and_live_arrears_provision_rates.md`). That is an ageing
+bucket, not a memory length. So the published +0.394 is "what this company's memory costs". It is
+not a measure of what a real collections team's memory costs. Filed as
+`supplier-finding-the-arrears-belief-window-of-90d-has-no-origin`.

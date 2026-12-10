@@ -1,0 +1,35 @@
+id: supplier-finding-the-arrears-belief-window-of-90d-has-no-origin
+title: The company's arrears-risk memory (dd_failure_window_days=90) has no recorded origin, and
+  the live W2_11 belief figure now moves +0.394 with it
+lane: supplier
+kind: feature
+affects: null
+class: standard
+severity: LATENT
+source: finding
+evidence:
+- docs/design/D27_BELIEF_WINDOW_RESHAPE_FRAME.md
+- company/billing/payment_observation_consumer.py
+knowledge_gap: null
+insight: 'D27 moved the scored company from a 6000d memory to the organ''s own 90d default. The
+  live belief figure now reads +0.394 against a company that never forgets (FRAME s33). That is
+  this company''s figure, and its size rests on 90, which is a signature default with no entry in
+  tools/domain_constant_origins.py and no market-research page behind it. The nearest anchor, the
+  <30/30-90/>90 day receivables ageing in Centrica ARA 2025 Note 17, is an ageing bucket, not a
+  memory length. Next: research how a GB collections team ages a returned DD out of its risk
+  view (Bacs re-presentation within 30 days, SLC 27 payment-difficulty steps, published
+  practice). Then either cite the source for 90, or carry the gap as a declared origin.'
+decider: machine
+director_rank: null
+atom: D27_belief_window_saturates_on_this_book
+blocked_by: []
+occurrences: 1
+state: open
+opened_at: '2026-12-10T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked: null
+obsolete: null
+finding_lane: D_billing_metering
