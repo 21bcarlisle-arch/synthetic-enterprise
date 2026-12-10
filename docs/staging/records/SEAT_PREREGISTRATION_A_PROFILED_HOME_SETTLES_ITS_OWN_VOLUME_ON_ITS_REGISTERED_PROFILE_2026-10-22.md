@@ -87,3 +87,19 @@ the shared tree carrying the build:
   hedge fractions, is **ungraded**: it needs a published run.
 - **P15d holds** as stated. The two electric subgroups move in opposite directions and largely
   cancel (−£721 net).
+
+## P15c, run level: stated ungraded under its own rule (10 Dec 2026)
+
+The rule above was "graded on the first run published after the build lands, against a control at
+the parent commit if one is run, else stated as ungraded". No control run at `ed07172465^` was
+made, and every run published since carries other changes as well: the loss gross-up (S3,
+27 Nov) and the 46/50-period clock-change fix (2 Dec), among others. A published run cannot
+separate this build's share, so **P15c's run-level figure is ungraded, and it stays ungraded.**
+Running a parent-commit control now would measure a seven-week-old tree, not today's.
+
+Size is bounded without it. Each group's run-level move is its gross move × (1 − h) with
+0 ≤ h ≤ 1. The positive groups sum to at most about +£6,100 gross and the negative one to about
+−£3,050, so the run-level move lies between −£3,100 and +£6,100, under 0.5% of the £1.306m book
+SSP cost. That is immaterial at book level, which was the reason to measure it. The per-home
+moves graded in P15b (+£16.9, −£37.3, +£1.5 per full home-year) are the result that matters for
+the per-customer engine, and they held.

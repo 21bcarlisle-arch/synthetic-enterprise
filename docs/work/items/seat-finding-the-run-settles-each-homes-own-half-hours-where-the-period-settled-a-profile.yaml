@@ -7,7 +7,7 @@ class: standard
 severity: LATENT
 source: finding
 evidence:
-- docs/staging/SEAT_FINDING_THE_RUN_SETTLES_EACH_HOMES_OWN_HALF_HOURS_WHERE_THE_PERIOD_SETTLED_A_PROFILE_2026-10-22.md
+- docs/staging/done/SEAT_FINDING_THE_RUN_SETTLES_EACH_HOMES_OWN_HALF_HOURS_WHERE_THE_PERIOD_SETTLED_A_PROFILE_2026-10-22.md
 knowledge_gap: null
 insight: null
 decider: machine
@@ -15,12 +15,12 @@ director_rank: null
 atom: null
 blocked_by: []
 occurrences: 1
-state: open
+state: done
 opened_at: '2026-10-22T00:00:00+00:00'
 chosen_at: null
-closed_at: null
+closed_at: '2026-12-10T22:30:02+00:00'
 chosen_by: null
-done_evidence: null
+done_evidence: ed07172465
 parked: null
 obsolete: null
 finding_lane: W3_industry_systems

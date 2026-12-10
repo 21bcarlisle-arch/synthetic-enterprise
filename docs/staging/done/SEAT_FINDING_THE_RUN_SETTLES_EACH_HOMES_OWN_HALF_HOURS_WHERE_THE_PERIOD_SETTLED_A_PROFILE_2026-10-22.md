@@ -107,3 +107,10 @@ P15a and P15b held at full book. The run-level effect after hedging is ungraded 
 publishes. The PC3 SMEs' +£100 a year does not move: it is the weather adjustment against the raw
 1997 table, which the profile's missing temperature regression leaves as a GAP. This finding's
 done-means is met. It stays open only until that run is graded.
+
+## Closed (10 Dec 2026)
+
+The run-level grade is stated ungraded under the pre-registration's own rule. No control run at
+the parent commit was made, and later changes (losses, clock-change periods) mix into every run
+since. The bound is −£3,100 to +£6,100, under 0.5% of book SSP cost. See the P15c section of the
+pre-registration record. Closed on `ed07172465`.
