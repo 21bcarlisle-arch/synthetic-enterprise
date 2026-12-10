@@ -2896,6 +2896,26 @@ def test_the_route_attribution_partitions_the_level_it_attributes():
         )
 
 
+def _attribution_disagreements(declared: dict, live: dict) -> list[str]:
+    """Every way the committed route attribution and a fresh one differ, as `_rung1_disagreements`."""
+    out: list[str] = []
+    if declared["years"] != live["years"]:
+        out.append(f"years: declared {declared['years']}, live {live['years']}")
+    for name in sorted(set(declared["routes"]) | set(live["routes"])):
+        was, now = declared["routes"].get(name), live["routes"].get(name)
+        if was is None or now is None:
+            out.append(f"{name}: present in one reading and not the other")
+            continue
+        for key in ("relative_slope", "pp_of_book", "decisions", "interval_95"):
+            if was.get(key) != now.get(key):
+                out.append(f"{name}.{key}: declared {was.get(key)!r}, live {now.get(key)!r}")
+    for key in ("ladder", "ceiling_rung"):
+        if declared["household_amplification_counterfactual"][key] != \
+                live["household_amplification_counterfactual"][key]:
+            out.append(f"the amplification {key} no longer reproduces")
+    return out
+
+
 def test_the_committed_route_attribution_still_reproduces_on_the_live_world():
     """MUTATION: perturb the declared file, or move the world under it, and this fires.
 
@@ -2917,25 +2937,7 @@ def test_the_committed_route_attribution_still_reproduces_on_the_live_world():
     live = fitter.route_amplitude_attribution(
         json.loads(instrument.DEFAULT_TABLE.read_text()), svt_rows
     )
-    disagreements: list[str] = []
-    if declared["years"] != live["years"]:
-        disagreements.append(
-            f"years: declared {declared['years']}, live {live['years']}"
-        )
-    for name in sorted(set(declared["routes"]) | set(live["routes"])):
-        was, now = declared["routes"].get(name), live["routes"].get(name)
-        if was is None or now is None:
-            disagreements.append(f"{name}: present in one reading and not the other")
-            continue
-        for key in ("relative_slope", "pp_of_book", "decisions", "interval_95"):
-            if was.get(key) != now.get(key):
-                disagreements.append(f"{name}.{key}: declared {was.get(key)!r}, live {now.get(key)!r}")
-    if declared["household_amplification_counterfactual"]["ladder"] != \
-            live["household_amplification_counterfactual"]["ladder"]:
-        disagreements.append("the amplification ladder no longer reproduces")
-    if declared["household_amplification_counterfactual"]["ceiling_rung"] != \
-            live["household_amplification_counterfactual"]["ceiling_rung"]:
-        disagreements.append("the ceiling rung no longer reproduces")
+    disagreements = _attribution_disagreements(declared, live)
     assert not disagreements, (
         "the committed route attribution no longer reproduces on the live world:\n  "
         + "\n  ".join(disagreements)
@@ -3012,18 +3014,18 @@ def test_mutation_n_a_stale_or_edited_attribution_is_caught():
     """
     declared = _declared_attribution()
     same = json.loads(json.dumps(declared))
-    assert same["routes"] == declared["routes"], "the comparator disagrees with itself"
+    assert not _attribution_disagreements(declared, same), "the comparator disagrees with itself"
 
     flattered = json.loads(json.dumps(declared))
     flattered["routes"]["renewal_route"]["relative_slope"] = 1.0
-    assert flattered["routes"] != declared["routes"], (
+    assert _attribution_disagreements(declared, flattered), (
         "the renewal route's slope moved from flat to record-proportional and the comparison "
         "reads as unchanged -- which is the finding's refuted guess reinstated by hand"
     )
 
     widened = json.loads(json.dumps(declared))
     widened["routes"]["renewal_route"]["interval_95"]["hi"] = 2.0
-    assert widened["routes"] != declared["routes"], (
+    assert _attribution_disagreements(declared, widened), (
         "an interval widened past 1.0 reads as unchanged, so the claim that it EXCLUDES "
         "record-proportionality is not held by anything"
     )
@@ -3262,6 +3264,18 @@ def test_the_published_rate_comparison_is_restricted_to_the_window_where_it_is_a
         )
 
 
+def _shortfall_disagreements(declared: dict, live: dict) -> list[str]:
+    """Every way the committed SVT shortfall and a fresh one differ, as `_rung1_disagreements`."""
+    out: list[str] = []
+    if declared["years"] != live["years"]:
+        out.append(f"years: declared {declared['years']}, live {live['years']}")
+    for key in ("years_a_factor_could_close_alone", "bounded_factor_saturation",
+                "base_window_comparison", "per_year", "ceilings"):
+        if declared.get(key) != live.get(key):
+            out.append(f"{key} no longer reproduces")
+    return out
+
+
 def test_the_committed_shortfall_still_reproduces_on_the_live_world():
     """MUTATION: perturb the declared file, or move the world under it, and this fires.
 
@@ -3279,13 +3293,7 @@ def test_the_committed_shortfall_still_reproduces_on_the_live_world():
     live = fitter.svt_route_shortfall_decomposition(
         json.loads(instrument.DEFAULT_TABLE.read_text()), svt_rows
     )
-    disagreements: list[str] = []
-    if declared["years"] != live["years"]:
-        disagreements.append(f"years: declared {declared['years']}, live {live['years']}")
-    for key in ("years_a_factor_could_close_alone", "bounded_factor_saturation",
-                "base_window_comparison", "per_year", "ceilings"):
-        if declared.get(key) != live.get(key):
-            disagreements.append(f"{key} no longer reproduces")
+    disagreements = _shortfall_disagreements(declared, live)
     assert not disagreements, (
         "the committed SVT shortfall decomposition no longer reproduces on the live world:\n  "
         + "\n  ".join(disagreements)
@@ -3340,14 +3348,11 @@ def test_mutation_p_a_stale_or_edited_shortfall_is_caught():
     """
     declared = _declared_shortfall()
     same = json.loads(json.dumps(declared))
-    assert same["years_a_factor_could_close_alone"] == declared["years_a_factor_could_close_alone"], (
-        "the comparator disagrees with itself"
-    )
+    assert not _shortfall_disagreements(declared, same), "the comparator disagrees with itself"
 
     flattered = json.loads(json.dumps(declared))
     flattered["years_a_factor_could_close_alone"]["reach"]["years"] = declared["years"]
-    assert flattered["years_a_factor_could_close_alone"] != \
-        declared["years_a_factor_could_close_alone"], (
+    assert _shortfall_disagreements(declared, flattered), (
         "reach was credited with every year and the comparison reads as unchanged -- which is the "
         "bound this reading exists to state, reversed by hand"
     )
@@ -3355,7 +3360,7 @@ def test_mutation_p_a_stale_or_edited_shortfall_is_caught():
     starved = json.loads(json.dumps(declared))
     first = declared["years"][0]
     starved["per_year"][first]["headroom_to_ceiling"]["hazard"] = 1.0
-    assert starved["per_year"] != declared["per_year"], (
+    assert _shortfall_disagreements(declared, starved), (
         "the hazard's headroom was cut to nothing and the comparison reads as unchanged, so the "
         "claim that it is the only factor with room is not held by anything"
     )

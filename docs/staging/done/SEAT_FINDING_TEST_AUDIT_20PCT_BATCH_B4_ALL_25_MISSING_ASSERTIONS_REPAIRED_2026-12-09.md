@@ -145,3 +145,34 @@ These are handed on as `test-audit-20pct-b4-guards-nothing`.
 - Two skip in a linked worktree: 60 and 460.
 - Two are red at baseline in the worktree: 133 and 544.
 - Two are not tests: 509 and 589.
+
+## Addendum, 2026-12-10: the dispositions are acted on
+
+Each row now carries `disposition_applied`, and the guards_a_control rows also carry `proves_sibling`.
+
+- **12, the tautology (repaired, not deleted).** The two drift comparators were lifted into
+  `_attribution_disagreements` and `_shortfall_disagreements`, and the drift legs call them.
+  `test_mutation_n` and `test_mutation_p` now feed their edited copies to those comparators.
+  - Proof: emptying the compared keys in either comparator reds n and p. The old
+    dict-inequality form stayed green under that mutation.
+  - **The disposition was partly wrong about `test_mutation_k`.** It already called
+    `_rung1_disagreements`, so it was always the sound shape, and it is unchanged.
+- **448, the gas roll (repaired).** The leg now also requires a schedule that opens fixed and
+  later reaches SVT.
+  - Proof: with the C1b roll disabled, the leg goes red on that assertion alone. `svt in labels`
+    stays green under the same mutation, because the move-in legs open on SVT.
+- **guards_a_control (8, kept).** Each row names the sibling it proves. Two of those siblings are
+  themselves in this batch: 292 proves 293, the live scan graded data at rest. 454 is a property
+  of the tests tree and has no scanner sibling, so its row names its partner instead.
+- **data_at_rest (12).**
+  - **Renamed (2):** 3 and 613, whose names did not say they read a committed artefact. Their
+    rows keep the audited name and add `renamed_to`.
+  - **Docstring only (2):** 4 and 587 now say "data at rest" in the docstring. They are not
+    renamed, because records cite them by name (587 is cited about ten times).
+  - **No change (8):** the other eight already name a committed subject: "published", "declared",
+    "frozen census", "LIVE page", "every record", "headline they ship". For these the rename half
+    of the disposition is already met.
+  - **No generator was run on a fixture for any of the twelve.** That half is not done. Whether
+    any of them deserves a generator-on-fixture twin is a separate question, and nothing here
+    shows it is worth the cost.
+- **296, the xfail pin:** no action, by design.

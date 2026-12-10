@@ -96,7 +96,8 @@
    "verdict": "guards_nothing",
    "equivalence_or_missing": "asserts on the committed page data json (claim_freshness) only; no production code runs",
    "runtime_s": null,
-   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check"
+   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check",
+   "disposition_applied": "docstring now says data at rest; not renamed because SEAT_RESULT_SIX_PAGES_... (2026-09-09) cites the name (2026-12-10)"
   },
   {
    "file": "site/knowledge/test_the_knowledge_tab_takes_the_maps_shape.py",
@@ -109,7 +110,9 @@
    "runtime_s": null,
    "near_duplicate_of": "",
    "shard": "b4_3",
-   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check"
+   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check",
+   "disposition_applied": "renamed test_the_committed_pages_filter_script_parses, with a data-at-rest docstring (2026-12-10)",
+   "renamed_to": "test_the_committed_pages_filter_script_parses"
   },
   {
    "file": "site/knowledge/test_the_what_we_think_door.py",
@@ -188,7 +191,8 @@
    "verdict": "guards_nothing",
    "equivalence_or_missing": "asserts only on the committed artefact docs/reports/c2_reason_mix_interval.json (read from disk); no production code executes, regeneration by tools/fit_departure_hazards is not exercised",
    "runtime_s": null,
-   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check"
+   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check",
+   "disposition_applied": "no change: the name already says 'the published reason mix'"
   },
   {
    "file": "tests/architecture/test_default_incidence_is_the_worlds.py",
@@ -213,7 +217,9 @@
    "verdict": "guards_nothing",
    "equivalence_or_missing": "asserts on _clauses/_tokens_in helpers defined in the test file itself",
    "runtime_s": null,
-   "disposition": "guards_a_control: exercises a control defined on the test side (its own file or tests/system), the R15 shape of proving a sibling scanner can fail; keep, and name the sibling"
+   "disposition": "guards_a_control: exercises a control defined on the test side (its own file or tests/system), the R15 shape of proving a sibling scanner can fail; keep, and name the sibling",
+   "proves_sibling": "tests/architecture/test_no_committed_store_claims_an_unlanded_falsifier.py::test_no_committed_store_credits_a_falsifier_the_repository_does_not_have (its _read walks every store through _clauses/_tokens_in)",
+   "disposition_applied": "kept; sibling named (2026-12-10)"
   },
   {
    "file": "tests/architecture/test_static_quality_ratchet.py",
@@ -238,7 +244,8 @@
    "verdict": "guards_nothing",
    "equivalence_or_missing": "mutates its own deep-copied dicts and asserts they differ; no production code in the loop beyond reading the commons",
    "runtime_s": null,
-   "disposition": "tautology: edits a deep copy and asserts the copy differs, so only dict equality is tested; its siblings test_mutation_k and test_mutation_n share the shape. Delete, or call the drift comparator in test_the_svt_shortfall... with the edited copy"
+   "disposition": "tautology: edits a deep copy and asserts the copy differs, so only dict equality is tested; its siblings test_mutation_k and test_mutation_n share the shape. Delete, or call the drift comparator in test_the_svt_shortfall... with the edited copy",
+   "disposition_applied": "repaired 2026-12-10: the drift comparators were lifted into _attribution_disagreements and _shortfall_disagreements, the drift legs call them, and mutation_n and mutation_p now feed their edited copies to them. Proven: emptying the compared keys in either comparator reds n and p, which the dict-inequality form could not. test_mutation_k was already the sound shape (it calls _rung1_disagreements) and is unchanged."
   },
   {
    "file": "tests/architecture/test_switching_rate_commons.py",
@@ -1127,7 +1134,9 @@
    "verdict": "guards_nothing",
    "equivalence_or_missing": "tests module_is_compliant, a predicate defined in the test file, against synthetic source strings",
    "runtime_s": null,
-   "disposition": "guards_a_control: exercises a control defined on the test side (its own file or tests/system), the R15 shape of proving a sibling scanner can fail; keep, and name the sibling"
+   "disposition": "guards_a_control: exercises a control defined on the test side (its own file or tests/system), the R15 shape of proving a sibling scanner can fail; keep, and name the sibling",
+   "proves_sibling": "tests/background/test_publish_gate_stub_roots_are_repo_shaped.py::test_every_module_that_drives_the_gate_uses_the_shared_root_shape (module_is_compliant over the live modules)",
+   "disposition_applied": "kept; sibling named (2026-12-10)"
   },
   {
    "file": "tests/background/test_publish_gate_subject_is_head.py",
@@ -1422,7 +1431,8 @@
    "verdict": "guards_nothing",
    "equivalence_or_missing": "asserts the committed process_manifest.yaml states; no production logic could change the outcome",
    "runtime_s": null,
-   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check"
+   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check",
+   "disposition_applied": "no change: the name already says 'declared posture'; the subject is the committed manifest"
   },
   {
    "file": "tests/background/test_suite_duration_watch.py",
@@ -3631,7 +3641,9 @@
    "verdict": "guards_nothing",
    "equivalence_or_missing": "is_in_some_commit/unlanded_claims are helpers defined in the test file; it checks its own git probe",
    "runtime_s": null,
-   "disposition": "guards_a_control: exercises a control defined on the test side (its own file or tests/system), the R15 shape of proving a sibling scanner can fail; keep, and name the sibling"
+   "disposition": "guards_a_control: exercises a control defined on the test side (its own file or tests/system), the R15 shape of proving a sibling scanner can fail; keep, and name the sibling",
+   "proves_sibling": "tests/design/test_a_landed_claim_names_an_artefact_that_is_in_a_commit.py::test_no_record_claims_an_artefact_landed_while_it_is_in_no_commit (idx 293, the live scan through unlanded_claims/is_in_some_commit)",
+   "disposition_applied": "kept; sibling named (2026-12-10)"
   },
   {
    "file": "tests/design/test_a_landed_claim_names_an_artefact_that_is_in_a_commit.py",
@@ -3644,7 +3656,8 @@
    "runtime_s": null,
    "near_duplicate_of": "",
    "shard": "b4_1",
-   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check"
+   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check",
+   "disposition_applied": "no change: the name already says every record; it is the live scan idx 292 proves, over committed docs/staging records"
   },
   {
    "file": "tests/domain/test_battery_register_integrity.py",
@@ -3729,7 +3742,8 @@
    "verdict": "guards_nothing",
    "equivalence_or_missing": "xfail(strict) pinning a known world defect; the comparator is in the test file and it can only go red by the defect being fixed (XPASS)",
    "runtime_s": null,
-   "disposition": "xfail_pin: strict xfail on a known world defect; it reds only when the defect is fixed, by design"
+   "disposition": "xfail_pin: strict xfail on a known world defect; it reds only when the defect is fixed, by design",
+   "disposition_applied": "no action, by design"
   },
   {
    "file": "tests/harness/test_premise_two_level.py",
@@ -3802,7 +3816,8 @@
    "runtime_s": null,
    "near_duplicate_of": "",
    "shard": "b4_3",
-   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check"
+   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check",
+   "disposition_applied": "no change: the name already says 'the published run'"
   },
   {
    "file": "tests/saas/reporting/test_a_rendered_shock_figure_is_in_the_units_of_its_own_percent_sign.py",
@@ -4241,7 +4256,9 @@
    "verdict": "guards_nothing",
    "equivalence_or_missing": "asserts only on `_cost_to_serve_view_reads`, a helper defined in its own test file, fed string literals; no production code is exercised",
    "runtime_s": null,
-   "disposition": "guards_a_control: exercises a control defined on the test side (its own file or tests/system), the R15 shape of proving a sibling scanner can fail; keep, and name the sibling"
+   "disposition": "guards_a_control: exercises a control defined on the test side (its own file or tests/system), the R15 shape of proving a sibling scanner can fail; keep, and name the sibling",
+   "proves_sibling": "tests/saas/test_net_after_cts_and_blindfold_arithmetic.py::TestNoModuleReadsTheDeletedCostToServeMarginLine::test_no_module_reads_net_margin_gbp_off_a_cost_to_serve_view (_cost_to_serve_view_reads over every module)",
+   "disposition_applied": "kept; sibling named (2026-12-10)"
   },
   {
    "file": "tests/saas/test_opex_ledger.py",
@@ -5514,7 +5531,8 @@
    "verdict": "survived",
    "equivalence_or_missing": "equivalent: forcing resolved_tariff_type to 'fixed' changes only the OPENING term; the gas roll, which is what this test claims, still produces svt terms, and the per-leg opening-term sibling owns this mutation. Seat note, not graded (a second mutation is outside the method): disabling the roll also stays green here, because move-in legs are labelled svt",
    "runtime_s": 23.2,
-   "seat_regraded": true
+   "seat_regraded": true,
+   "disposition_applied": "repaired 2026-12-10: the leg also requires a schedule that opens fixed and later reaches svt. Proven: the C1b roll disabled (`if False and ...`) reds it on that assertion alone, while `svt in labels` stays green from the move-in legs."
   },
   {
    "file": "tests/simulation/test_the_seam_follows_the_stopped_mandate.py",
@@ -5647,7 +5665,9 @@
    "verdict": "guards_nothing",
    "equivalence_or_missing": "asserts a property of the tests/ tree (module-level pytest marks); no production code could make it fail",
    "runtime_s": null,
-   "disposition": "guards_a_control: a property of the tests/ tree (report-only marks confined to the system tier); keep"
+   "disposition": "guards_a_control: a property of the tests/ tree (report-only marks confined to the system tier); keep",
+   "proves_sibling": "tests-tree property, no scanner sibling; its partner is tests/system/test_report_only_landing.py::test_every_join_module_actually_carries_the_marker (confined there, and present everywhere it must be)",
+   "disposition_applied": "kept; sibling named (2026-12-10)"
   },
   {
    "file": "tests/system/test_scale_constraints.py",
@@ -5660,7 +5680,9 @@
    "runtime_s": null,
    "near_duplicate_of": "",
    "shard": "b4_1",
-   "disposition": "guards_a_control: exercises a control defined on the test side (its own file or tests/system), the R15 shape of proving a sibling scanner can fail; keep, and name the sibling"
+   "disposition": "guards_a_control: exercises a control defined on the test side (its own file or tests/system), the R15 shape of proving a sibling scanner can fail; keep, and name the sibling",
+   "proves_sibling": "tests/system/test_scale_constraints.py::test_cs2_no_subsystem_draws_from_the_process_global_random_stream (probe_global_rng_users feeds assert_no_global_rng_draws)",
+   "disposition_applied": "kept; sibling named (2026-12-10)"
   },
   {
    "file": "tests/tools/test_a_derived_artefact_is_regenerated_when_its_producer_changes.py",
@@ -5871,7 +5893,9 @@
    "verdict": "guards_nothing",
    "equivalence_or_missing": "asserts on `billed_total_by_customer_year`, a helper defined in its own test file, fed a literal ledger dict; no production code is exercised",
    "runtime_s": null,
-   "disposition": "guards_a_control: exercises a control defined on the test side (its own file or tests/system), the R15 shape of proving a sibling scanner can fail; keep, and name the sibling"
+   "disposition": "guards_a_control: exercises a control defined on the test side (its own file or tests/system), the R15 shape of proving a sibling scanner can fail; keep, and name the sibling",
+   "proves_sibling": "tests/tools/test_bill_correctness_addendum_defect4.py::test_billed_total_never_less_than_gross_margin_for_any_real_customer_year (billed_total_by_customer_year(net_of_catchup=True) over the real ledger)",
+   "disposition_applied": "kept; sibling named (2026-12-10)"
   },
   {
    "file": "tests/tools/test_build_projections.py",
@@ -5956,7 +5980,8 @@
    "runtime_s": null,
    "near_duplicate_of": "",
    "shard": "b4_1",
-   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check"
+   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check",
+   "disposition_applied": "no change: the name already says 'the headline they ship'"
   },
   {
    "file": "tests/tools/test_claude_hooks.py",
@@ -6251,7 +6276,8 @@
    "runtime_s": null,
    "near_duplicate_of": "",
    "shard": "b4_1",
-   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check"
+   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check",
+   "disposition_applied": "no change: the name already says 'claimed ... exists on disk'; it is the independent oracle over the published evidence page"
   },
   {
    "file": "tests/tools/test_fetch_weather_data.py",
@@ -6600,7 +6626,8 @@
    "runtime_s": null,
    "near_duplicate_of": "",
    "shard": "b4_3",
-   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check"
+   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check",
+   "disposition_applied": "no change: the name already says 'the LIVE page'"
   },
   {
    "file": "tests/tools/test_half_hourly_dependency_ratchet.py",
@@ -6613,7 +6640,8 @@
    "runtime_s": null,
    "near_duplicate_of": "",
    "shard": "b4_3",
-   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check"
+   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check",
+   "disposition_applied": "no change: the name already says 'the frozen census'"
   },
   {
    "file": "tests/tools/test_head_green_census.py",
@@ -6650,7 +6678,9 @@
    "verdict": "guards_nothing",
    "equivalence_or_missing": "asserts that `_assert_the_join_lost_nothing`, a helper defined in its own test file, raises on a literal dict; no production code is exercised",
    "runtime_s": null,
-   "disposition": "guards_a_control: exercises a control defined on the test side (its own file or tests/system), the R15 shape of proving a sibling scanner can fail; keep, and name the sibling"
+   "disposition": "guards_a_control: exercises a control defined on the test side (its own file or tests/system), the R15 shape of proving a sibling scanner can fail; keep, and name the sibling",
+   "proves_sibling": "tests/tools/test_household_siting_frame.py::test_THE_LABELLER_NAMES_EVERY_OUTPUT_AREA_THE_CENSUS_JOIN_COUNTED (_assert_the_join_lost_nothing over the committed FRAME_MANIFEST)",
+   "disposition_applied": "kept; sibling named (2026-12-10)"
   },
   {
    "file": "tests/tools/test_invoice_generation.py",
@@ -7137,7 +7167,9 @@
    "runtime_s": null,
    "near_duplicate_of": "",
    "shard": "b4_1",
-   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check"
+   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check",
+   "disposition_applied": "renamed test_the_committed_sim_data_has_annual, with a data-at-rest docstring (2026-12-10)",
+   "renamed_to": "test_the_committed_sim_data_has_annual"
   },
   {
    "file": "tests/tools/test_site_lane_gate.py",
@@ -7674,7 +7706,8 @@
    "runtime_s": null,
    "near_duplicate_of": "",
    "shard": "b4_3",
-   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check"
+   "disposition": "data_at_rest: reads a committed artefact and never runs its generator; run the generator on a fixture where one exists, else rename it as a data-at-rest check",
+   "disposition_applied": "docstring now says data at rest; not renamed because about ten records (D3, W2_5, decisions.jsonl) cite the name (2026-12-10)"
   }
  ],
  "guards_nothing_dispositions": {

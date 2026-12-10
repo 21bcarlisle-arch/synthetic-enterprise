@@ -80,6 +80,9 @@ def test_claim_classes_present_everywhere():
 def test_both_staleness_dimensions_present():
     """Both dimensions must be ANSWERED. Answered is not the same as answered with a date.
 
+    DATA AT REST: this reads the committed page data and runs no generator (b4 audit, idx 4).
+    The name stays because the 2026-09-09 record cites it.
+
     This asserted `claim_freshness["last_verified"]` was truthy until 2026-09-09, which made it
     a control pinned to today's answer rather than to the property: it demanded the page claim a
     check, and would have gone RED the moment the page became more honest and admitted it had

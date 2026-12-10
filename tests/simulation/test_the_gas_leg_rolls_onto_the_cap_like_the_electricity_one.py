@@ -186,6 +186,16 @@ def test_the_gas_book_is_not_all_fixed_which_is_what_the_determination_refused(b
         "no gas term anywhere is fixed -- SVT has become absorbing or the roll always rolls "
         "passive, and the published share is a minority in every year but never nothing")
 
+    # THE ROLL ITSELF, NOT ONLY THE LABEL. Move-in legs OPEN on SVT, so `SVT in labels` above
+    # stays green with the roll deleted (b4 audit, idx 448). Only a term that opened fixed and
+    # later reached SVT is the roll's own work.
+    rolled = [cid for cid, schedule in book.items()
+              if schedule and schedule[0]["tariff_type"] == "fixed"
+              and any(t["tariff_type"] == SVT_TARIFF_TYPE for t in schedule[1:])]
+    assert rolled, (
+        "no gas leg that opened on a fixed term ever rolls onto the SVT product: the only SVT in "
+        "the book is the move-in legs' opening term, so the roll is absent")
+
 
 def test_both_answers_of_the_gas_roll_are_attained_on_the_live_roster(book):
     """One control over the whole partition, because a roll that always says the same thing

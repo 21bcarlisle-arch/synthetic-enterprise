@@ -59,7 +59,8 @@ def test_generate_sim_data_module():
     assert callable(generate)
 
 
-def test_sim_data_has_annual():
+def test_the_committed_sim_data_has_annual():
+    """DATA AT REST: reads the committed sim_data.json, and no generator runs here (b4 audit, idx 613)."""
     d = json.loads((DATA / "sim_data.json").read_text())
     assert "annual" in d
     assert len(d["annual"]) > 0

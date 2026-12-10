@@ -155,7 +155,8 @@ def test_every_topic_card_carries_the_layer_slot_the_learned_filter_reads(record
     assert learned, "no page is insight or mixed, so the learned filter can never show anything"
 
 
-def test_the_filter_script_parses(markup):
+def test_the_committed_pages_filter_script_parses(markup):
+    """DATA AT REST: parses the committed index.html, and no generator runs here (b4 audit, idx 3)."""
     scripts = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)</script>", markup)
     js = "\n".join(scripts)
     assert "function applyFilter(" in js

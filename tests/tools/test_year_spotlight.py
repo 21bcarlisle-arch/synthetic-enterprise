@@ -38,7 +38,10 @@ def test_trading_hedge_annual_has_all_years(dash):
 
 
 def test_crisis_year_2022_worse_than_2020(dash):
-    """D3 Expert-Hour finding (2026-07-12): compares ORGANIC (market/
+    """DATA AT REST: compares two rows of the committed dashboard.json and runs no generator
+    (b4 audit, idx 587). The name stays because a decade of records cite it.
+
+    D3 Expert-Hour finding (2026-07-12): compares ORGANIC (market/
     consumption-driven) shocks, not the raw bill_shock_count -- a real
     account-closure catch-up correction is a genuine shock but lands in
     whatever year that customer happens to churn, independent of whether the
