@@ -104,7 +104,19 @@ def compute_bridge(data: dict) -> dict:
     )
     item3_confirmed = abs(item3 - item3_catchup_adjustment_total) <= 1.0
 
-    explained = _round2(item1 + item2 + item3)
+    # Item 4: since EP5 step 2 (0b679c3db7) the close books each month's electricity cost at the
+    # latest Elexon run published by the close, so months not yet at RF carry the run's figure,
+    # not the records' final cost. The ledger's wholesale then differs from settlement's by that
+    # booked-minus-final amount. Taken from the close's OWN published figure, never from the
+    # wholesale difference itself: deriving it from the difference would make the bridge an
+    # identity that cannot fail, and any other wholesale divergence must still land in the
+    # remainder. Absent on a run that predates the position: 0, and said so.
+    position = (data.get("ledger_meta") or {}).get("settlement_position") or {}
+    booked, final = position.get("booked_cost_gbp"), position.get("total_cost_gbp")
+    item4_recorded = booked is not None and final is not None
+    item4 = _round2(-(booked - final)) if item4_recorded else 0.0
+
+    explained = _round2(item1 + item2 + item3 + item4)
     unexplained_remainder = _round2(total_gap - explained)
 
     items = [
@@ -158,6 +170,25 @@ def compute_bridge(data: dict) -> dict:
                 "total outside the four category fields."
             ),
             "status": "explained" if item3_confirmed else "open_item",
+        },
+        {
+            "id": "electricity_booked_at_published_settlement_run",
+            "label": "Electricity cost booked at the latest published settlement run, not final",
+            "amount_gbp": item4,
+            "mechanism": (
+                "The close books each month's electricity cost at the latest Elexon run "
+                "published by the close date (EP5 step 2, company/regulatory/"
+                "settlement_reconciliation.py); the settlement P&L carries the records' final "
+                "cost. Over the months not yet at RF the ledger's wholesale is the booked figure, "
+                "so ledger net moves by -(booked - final). Taken from "
+                "ledger_meta.settlement_position"
+                + (f" (booked {booked}, final {final}, "
+                   f"{position.get('provisional_months')} provisional month(s))."
+                   if item4_recorded else
+                   ", which this run does not publish, so the item is 0 and not measured.")
+                + " Gas is not booked this way (UNC), so it is not in this item."
+            ),
+            "status": "explained" if item4_recorded else "not_recorded",
         },
     ]
 

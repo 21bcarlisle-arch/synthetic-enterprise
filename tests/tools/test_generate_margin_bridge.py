@@ -188,3 +188,35 @@ def test_one_bill_worked_example_is_json_serializable():
     )
     example = compute_one_bill_worked_example(data, customer_id="C1")
     json.dumps(example)  # must not raise
+
+
+def _booked_above_final(position):
+    # The ledger books 10.0 more electricity than settlement's final cost: wholesale and gross
+    # move together, so the catch-up residual is unchanged and only net moves by -10.
+    return _base_data(
+        ledger_pnl={
+            "net_margin_gbp": 340.0,
+            "wholesale_cost_gbp": 610.0,
+            "gross_margin_gbp": 350.0,
+            "non_commodity_cost_gbp": 200.0,
+        },
+        **({"ledger_meta": {"settlement_position": position}} if position is not None else {}),
+    )
+
+
+def test_cost_booked_at_a_published_run_is_read_from_the_close_and_explains_the_gap():
+    bridge = compute_bridge(_booked_above_final(
+        {"booked_cost_gbp": 110.0, "total_cost_gbp": 100.0, "provisional_months": 3}))
+    item = next(i for i in bridge["items"]
+                if i["id"] == "electricity_booked_at_published_settlement_run")
+    assert item["amount_gbp"] == -10.0 and item["status"] == "explained"
+    assert bridge["fully_explained"] is True
+
+
+def test_a_wholesale_divergence_the_close_does_not_publish_stays_unexplained():
+    """The item comes from the close's own figure, never from the wholesale difference: without
+    the position (or with one that disagrees) the same 10.0 must still red the bridge."""
+    for position in (None, {"booked_cost_gbp": 100.0, "total_cost_gbp": 100.0}):
+        bridge = compute_bridge(_booked_above_final(position))
+        assert abs(bridge["unexplained_remainder_gbp"] + 10.0) < 0.01
+        assert bridge["fully_explained"] is False
