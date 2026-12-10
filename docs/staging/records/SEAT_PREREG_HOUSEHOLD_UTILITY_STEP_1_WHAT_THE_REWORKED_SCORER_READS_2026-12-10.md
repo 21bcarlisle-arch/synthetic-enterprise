@@ -127,3 +127,19 @@ electricity it is bounded by a few half-hours' consumption.
   a year has uncomparable rows, and on any such year carbon is None.
 
 If P6 fails while P5 holds, the scorer is reading carbon somewhere it should not.
+
+**What increment 1 (86c028d8a) did not do, for whoever draws the item next:**
+
+- **DD and payment method.** These are per household and month, and every supplier-initiated DD change
+  has a notice date. The state lives in `_payment_triad` (`LivePaymentTriad`) and `_level_in_loop` in
+  `simulation/run_phase2b.py`. Neither is on the result per household. Writing it there would let
+  `outcomes_for` build `control_years`, `cash_flow_gbp_months` (against `savings_buffer`) and
+  `downside_surprise_gbp`.
+- **The floor.** This needs a world build before any harness can emit it. `simulation/self_rationing.py`
+  is imported only by `tools/couple_w2_8_c10.py`, not by the run loop. `prepayment_supply_events` is
+  published as counts only.
+- **C31 minutes.** Not yet located on the run. Time stays unpriced (`TIME_LEVEL_GAP`) once it is.
+- **Publication.** `site/data/value_arms.json` has no M3 vector to sit beside. The block belongs next to
+  `household_side` (`tools/generate_value_arms_data.py` ~L10006) with a door test. On 20261201a it
+  reads `available: false`, "predates the column".
+- **A value run on 86c028d8a or later,** scored against P5-P7.
