@@ -914,6 +914,7 @@ items:
     match: ["The brief prints the HEAD book's artefact (/var/tmp/se-headbook-9e6de12398/book_done.txt) as an UNWATCHED EDGE"]
     first_seen: "2026-12-08"
     fate: fix
-    status: open
+    status: already_fixed
+    fixed_by: "the commit adding tests/background/test_a_queued_units_artefact_is_a_live_writer.py (launch_long_job.queued_writers fed to dead_edges); replayed 10 Dec: retnet1114/net.json and EP5-after pair_done.txt print WAITING"
     owner: "focus id the-brief-reads-a-queued-units-artefact-as-a-writer (DIRECTION.yaml 2026-12-10 12:2xZ), background/delivery_seat.py dead_edges()"
     reason: "Triaged 2026-12-10 by the delivery seat. The 10 Dec usage reading runs the week wider, so this no longer competes with the died-landing class for the one machine slot. It still hides real dead edges: this stretch the retention-netting pair (pid 2991002) and the EP5 after leg (pid 2416076) both print UNWATCHED while live."

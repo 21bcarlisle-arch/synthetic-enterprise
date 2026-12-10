@@ -1776,7 +1776,8 @@ def _drawn_never_landed(now: datetime) -> list[dict]:
     return delivery_lane.drawn_without_landing(now=now.timestamp())
 
 
-def dead_edges(waits_for: list, register: list, verdict: str, unit_active=None) -> list[dict]:
+def dead_edges(waits_for: list, register: list, verdict: str, unit_active=None,
+               queued: dict | None = None) -> list[dict]:
     """The awaited files no live writer will ever produce: the dead edges of the continuation queue.
 
     A continuation held on a file waits for ever when the job meant to write it has died, and every
@@ -1789,6 +1790,10 @@ def dead_edges(waits_for: list, register: list, verdict: str, unit_active=None) 
     A DIED row whose job unit or `-queued` twin is active (`declared_wait.writer_live`) is a
     relaunch waiting for room, not a dead writer: it is returned with `waiting` set to the unit
     so the brief says "do not relaunch" instead of inviting a second launch on top of the queue.
+
+    `queued` is `launch_long_job.queued_writers()`: {artefact: active queue unit}. A queued launch
+    has no register row until admitted, so without it every never-admitted writer read UNWATCHED
+    (10 Dec: about half the queue, for three days). An awaited file named there is WAITING.
     """
     from background import declared_wait, launch_liveness
     from background.episode_prior import READABLE
@@ -1798,7 +1803,12 @@ def dead_edges(waits_for: list, register: list, verdict: str, unit_active=None) 
     if verdict != READABLE:
         return []
     out = []
+    queued = queued or {}
     for path in waits_for or []:
+        if path in queued:
+            out.append({"file": path, "job": None, "log": None, "waiting": queued[path],
+                        "queued": True})
+            continue
         writers = sorted((r for r in register if r.get("artefact") == path),
                          key=lambda r: str(r.get("launched_at") or ""))
         if not writers:
@@ -1814,6 +1824,9 @@ def dead_edges(waits_for: list, register: list, verdict: str, unit_active=None) 
 def _dead_edge_line(cid: str, edge: dict) -> str:
     # Not "DEAD": at real inputs on 3 Dec, 6 of 7 such rows had a writer running unregistered under
     # that name (a landing's .sha, a chain's later output), so "dead" would have been wrong 6 times.
+    if edge.get("queued"):
+        return ("WAITING EDGE: {} waits on {}; {} is queued to write it (not yet admitted, so no "
+                "launch-register row) -- do not relaunch").format(cid, edge["file"], edge["waiting"])
     if edge["job"] is None:
         return ("UNWATCHED EDGE: {} waits on {}; no launched job names it as its artefact, so "
                 "nothing can say whether it is coming").format(cid, edge["file"])
@@ -1849,13 +1862,17 @@ def _continuation_queue(now: datetime, since: datetime) -> dict:
     from background import launch_liveness
 
     register, register_verdict = launch_liveness.load_register()
+    from background.launch_long_job import queued_writers
+
+    queued = queued_writers()
     stretch_start = since.timestamp()
     return {
         "readable": True,
         "offered": [{"id": i.get("id"), "what": str(i.get("what") or "")[:200],
                      "hours_old": round((t - float(i.get("written_at") or 0.0)) / 3600.0, 1),
                      "waits_for": awaited_paths(i),
-                     "dead_edges": dead_edges(awaited_paths(i), register, register_verdict)}
+                     "dead_edges": dead_edges(awaited_paths(i), register, register_verdict,
+                                              queued=queued)}
                     for i in offered],
         # A RETIREMENT IS A FINISH, not a queue entry. Scoped to the stretch because an older one
         # is history; tombstones are kept and labelled, since a focus row finished this stretch is

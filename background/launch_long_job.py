@@ -1053,6 +1053,38 @@ def queued_ahead(job: str, *, runner=subprocess.run, front: bool = False) -> dic
     return ahead
 
 
+def queued_writers(*, runner=subprocess.run) -> dict:
+    """{artefact path: queue unit} for every ACTIVE `longjob-*-queued` unit, read off its argv.
+
+    A queued launch has no launch-register row until it is admitted, so a reader keyed on the
+    register sees its artefact as having no writer at all (10 Dec: about half the continuation
+    queue read UNWATCHED for three days while their writers sat here). Only `--artefact` before
+    `--` counts: the job's own command may carry any token. A failed or exited queue unit is not
+    listed, so it writes nothing; cannot tell is an empty census, never an invented writer.
+    """
+    try:
+        res = runner(["systemctl", "--user", "list-units", "--plain", "--no-legend",
+                      "--state=active,activating", "longjob-*-queued*"],
+                     capture_output=True, text=True, timeout=30)
+    except Exception:  # noqa: BLE001 -- cannot tell is its own answer
+        return {}
+    if res.returncode != 0:
+        return {}
+    out = {}
+    for line in (res.stdout or "").splitlines():
+        if not line.strip():
+            continue
+        unit = line.split()[0]
+        tokens = _exec_tokens(unit, runner) or []
+        head = tokens[:tokens.index("--")] if "--" in tokens else tokens
+        for i, t in enumerate(head):
+            if t == "--artefact" and i + 1 < len(head):
+                out[head[i + 1]] = unit.removesuffix(".service")
+            elif t.startswith("--artefact="):
+                out[t.split("=", 1)[1]] = unit.removesuffix(".service")
+    return out
+
+
 def hand_off_queue(argv: list, job: str, *, cwd: str | None = None, runner=subprocess.run,
                    launcher_cgroup: str | None = None, holds=()) -> str:
     """Move a launch that has to WAIT into a transient unit of its own, and return that unit.
