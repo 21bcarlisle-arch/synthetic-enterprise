@@ -310,14 +310,14 @@ class RecordedSimInterface(SimInterface):
         return self._as_of if self._as_of is not None else dt.datetime.min
 
     # ---- EXOGENOUS: pure replay (blindfold-gated) ------------------------
-    def get_forward_price(self, fuel: str, delivery_date: str, term_months: int = 12) -> float:
+    def get_forward_price(self, fuel: str, as_of: str, term_months: int = 12) -> float:
         key = canonical_request_key(
-            _EXOGENOUS_REQUEST_TYPES["get_forward_price"], fuel, delivery_date, term_months
+            _EXOGENOUS_REQUEST_TYPES["get_forward_price"], fuel, as_of, term_months
         )
-        as_of = self._resolve_as_of()
-        rec = self._trace.replay(key, as_of)
+        clock = self._resolve_as_of()
+        rec = self._trace.replay(key, clock)
         if rec.status is ReplayStatus.NOT_KNOWABLE_YET:
-            raise NotKnowableYet(key, as_of)
+            raise NotKnowableYet(key, clock)
         if rec.status is ReplayStatus.ERROR:
             raise RuntimeError(f"recorded ERROR for {key!r}: {rec.payload!r}")
         return float(rec.payload)

@@ -428,7 +428,7 @@ class CompanyTariffEngine:
     def get_forward_price(
         self,
         fuel: str,
-        delivery_date: str,
+        as_of: str,
         price_records: list[dict],
         lookback_days: int = COMPANY_LOOKBACK_DAYS,
         risk_premium: float | None = None,
@@ -440,10 +440,12 @@ class CompanyTariffEngine:
         """Estimate forward price from observable spot history.
 
         fuel: 'electricity' or 'gas' (seasonal adjustment applies to both).
-        delivery_date: ISO date string for the contract start (Point-in-Time:
-            only records BEFORE this date are used).
+        as_of: ISO date the estimate is made on. It is the INFORMATION CUTOFF: only records BEFORE
+            it are read. It was named `delivery_date` until 10 Dec 2026, and a caller passing a real
+            future delivery start would have read the spot between its decision and that start.
+            Pass the decision day, never the delivery day.
         price_records: list of {'settlementDate': str, 'systemSellPrice': float}.
-        lookback_days: base days back from delivery_date to look (default 120).
+        lookback_days: base days back from as_of to look (default 120).
             Overridden by adaptive_lookback when enabled.
         risk_premium: fraction above EWMA base to charge. Defaults to
             GAS_RISK_PREMIUM_FRACTION for gas, COMPANY_RISK_PREMIUM_FRACTION
@@ -462,9 +464,9 @@ class CompanyTariffEngine:
         if risk_premium is None:
             risk_premium = GAS_RISK_PREMIUM_FRACTION if fuel == "gas" else COMPANY_RISK_PREMIUM_FRACTION
         if adaptive_lookback:
-            lookback_days = _compute_adaptive_lookback(delivery_date, price_records, lookback_days)
+            lookback_days = _compute_adaptive_lookback(as_of, price_records, lookback_days)
 
-        start_date = date.fromisoformat(delivery_date)
+        start_date = date.fromisoformat(as_of)
         end_lookback = start_date - timedelta(days=1)
         start_lookback = start_date - timedelta(days=lookback_days)
 
@@ -481,7 +483,7 @@ class CompanyTariffEngine:
 
         if found < MIN_RECORDS_FOR_ESTIMATE:
             raise ValueError(
-                f"Insufficient price records for company estimate at {delivery_date}: "
+                f"Insufficient price records for company estimate at {as_of}: "
                 f"found {found}, need at least {MIN_RECORDS_FOR_ESTIMATE}"
             )
 
@@ -507,7 +509,7 @@ class CompanyTariffEngine:
 
         # Phase 18a: apply regime premium before final risk premium
         if regime_detect:
-            regime_prem = _compute_regime_premium(delivery_date, price_records)
+            regime_prem = _compute_regime_premium(as_of, price_records)
             base *= (1.0 + regime_prem)
 
         # Phase 48a: structural term-length premium — longer contracts command higher margin.
@@ -516,7 +518,7 @@ class CompanyTariffEngine:
 
         # Phase 49: dynamic term structure slope — contango adds premium per tenor year,
         # backwardation reduces it. Observed from short vs long EWMA of spot prices.
-        slope = _estimate_term_structure_slope(delivery_date, price_records)
+        slope = _estimate_term_structure_slope(as_of, price_records)
         tenor_years = term_months / 12.0
         dynamic_slope_premium = slope * tenor_years
 

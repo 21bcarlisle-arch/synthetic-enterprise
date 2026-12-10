@@ -179,9 +179,29 @@ def test_every_hedge_the_run_books_is_struck_at_the_markets_forward_quote():
     assert prices, "the run books no hedge: re-point this control at the booking call"
     for v in prices:
         assert isinstance(v, ast.Name), ast.unparse(v)
-        sources = _assigned_from(tree, v.id)
-        assert sources and all(
-            isinstance(e, ast.Subscript) and isinstance(e.slice, ast.Constant)
-            and e.slice.value == "forward_price_gbp_per_mwh" for e in sources), (
-            f"`forward_price_gbp_per_mwh={v.id}` is assigned from "
-            f"{[ast.unparse(e) for e in sources]}: a hedge books at the market's quote")
+        leaves = _market_quote_leaves(tree, v)
+        assert leaves and all(_is_a_market_quote(e) for e in leaves), (
+            f"`forward_price_gbp_per_mwh={v.id}` resolves to "
+            f"{[ast.unparse(e) for e in leaves]}: a hedge books at the market's quote")
+
+
+def _market_quote_leaves(tree: ast.Module, expr: ast.expr, seen: frozenset = frozenset()) -> list:
+    """What a booking price is finally made of: names are followed to their assignments and a
+    conditional to both its branches. G15 (4f9da23163, 23 Nov) added Ofgem's published forward as
+    the first source and the term's PIT forward as the fallback. The control was keyed to the one
+    source it knew, so it went red on a change that kept the property."""
+    if isinstance(expr, ast.Name):
+        if expr.id in seen:
+            return []
+        return [leaf for src in _assigned_from(tree, expr.id)
+                for leaf in _market_quote_leaves(tree, src, seen | {expr.id})]
+    if isinstance(expr, ast.IfExp):
+        return (_market_quote_leaves(tree, expr.body, seen)
+                + _market_quote_leaves(tree, expr.orelse, seen))
+    return [expr]
+
+
+def _is_a_market_quote(e: ast.expr) -> bool:
+    term_forward = (isinstance(e, ast.Subscript) and isinstance(e.slice, ast.Constant)
+                    and e.slice.value == "forward_price_gbp_per_mwh")
+    return term_forward or _called(e) == "published_forward_quote"

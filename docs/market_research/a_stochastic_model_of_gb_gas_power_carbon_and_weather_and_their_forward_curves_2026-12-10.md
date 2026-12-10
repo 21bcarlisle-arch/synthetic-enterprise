@@ -97,7 +97,8 @@ to the real record ending 2025-06-07, so in a generated year it would see no wor
 reaches the company. Each is filed with the design, not fixed here.
 
 **Several citations were read only as abstracts** and are tagged [snippet]. Carmona-Coulon and Börger et al. are
-open access and should be read in full before the build starts [C GAP 6].
+open access and should be read in full before the build starts [C GAP 6]. *Both read in full, 10 Dec: C.8. Neither
+changes the design. Börger et al. carry no gas in their joint set, so the gas-carbon belief stands unmeasured.*
 
 ## A. Spot price dynamics and the shapes of volatility
 
@@ -1311,7 +1312,7 @@ The causal structure is not in doubt. The published mechanism (C.1) and the stru
 - Student-t copula: symmetric tail dependence, which rises as ν falls.
 - Clayton (lower tail) and Gumbel (upper tail): asymmetric.
 - Published energy work:
-  - Börger, Cartea, Kiesel and Schindlmayr (2009, *J. Futures Markets* 29(3), 197-217) fit multivariate generalised hyperbolic distributions to joint power, gas, coal, oil and carbon futures returns. They find normal-based risk estimates statistically improved on [snippet: abstract; open full text at e-archivo.uc3m.es, not read].
+  - Börger, Cartea, Kiesel and Schindlmayr (2009, *J. Futures Markets* 29(3), 197-217) fit multivariate generalised hyperbolic distributions to joint power, gas, coal, oil and carbon futures returns. They find normal-based risk estimates statistically improved on. *Corrected 10 Dec, read in full (C.8): the joint set is power, coal, oil and carbon. Gas is fitted alone and left out of it, so the paper gives no gas-power or gas-carbon correlation.*
   - Benth and Kettler (2010/11, *Quantitative Finance* 11(3), 407-421) build a dynamic copula for gas and power and find spark-spread option values are "significantly influenced by the copula" [snippet].
 
 **Structural, reduced-form and hybrid models.**
@@ -1319,7 +1320,7 @@ The causal structure is not in doubt. The published mechanism (C.1) and the stru
 - *Structural*: power = bid-stack(fuel, carbon, demand, capacity), with stochastic drivers.
   - Burger, Klar, Müller and Schindlmayr (2004, *Quantitative Finance* 4(1), 109-122) fit a spot model to EEX data and use it for Monte Carlo pricing [snippet: abstract]. The steer describes it as using stochastic load and fuel; this session did not read that part of the paper (GAP C-g6).
   - Coulon and Howison drive a bid stack from fuel prices, demand and capacity [snippet].
-  - Carmona and Coulon's survey (in *Quantitative Energy Finance*, Springer, 2013/14, pp. 41-83) argues for structural over reduced-form models for power [snippet: abstract; PDF at carmona.princeton.edu, not read].
+  - Carmona and Coulon's survey (in *Quantitative Energy Finance*, Springer, 2013/14, pp. 41-83) argues for structural over reduced-form models for power. *Read in full 10 Dec, in the 2012 WPI version, "A Survey of Commodity Markets and Structural Approaches to Modeling Electricity" (C.8). It is a survey with no fitted values.*
 - *Hybrid*, which is what the world already half-is: stochastic fuel and carbon, plus stochastic weather, feeding a fitted structural price function, plus a residual noise term for what the stack does not explain.
   - `derive_price` is exactly that price function: the floor times a calibrated multiplier in residual demand.
   - **What is missing is the stochastic layer under it, and the residual.**
@@ -1447,8 +1448,83 @@ All figures are [measured] with the script in C.7.
 - **C-g3.** Daily gas before 2018. The monthly proxy cannot measure daily dependence, so PRE is 3.5 years.
 - **C-g4.** No GB cointegration or copula estimate for 2016-2025 was found in the literature. Ours is the only one, on SSP.
 - **C-g5.** A proper DCC-GARCH and a Johansen test need `arch` or `statsmodels`, which are not installed. Rolling and EWMA correlation stood in.
-- **C-g6.** Papers cited from abstracts only [snippet]: Burger et al. 2004, Carmona-Coulon, Coulon-Howison, Börger et al. 2009, Bosco et al. 2010, Asche et al. 2006, Emery-Liu 2002, Mjelde-Bessler 2009, Mansanet-Bataller et al. 2007, Benth-Kettler. Reading Carmona-Coulon (open PDF at carmona.princeton.edu) and Börger et al. (open at e-archivo.uc3m.es) is the next step before the design reaches the director.
+- **C-g6.** *Settled for the two that mattered, 10 Dec (C.8). The rest stay [snippet].* Papers cited from abstracts only [snippet]: Burger et al. 2004, Carmona-Coulon, Coulon-Howison, Börger et al. 2009, Bosco et al. 2010, Asche et al. 2006, Emery-Liu 2002, Mjelde-Bessler 2009, Mansanet-Bataller et al. 2007, Benth-Kettler. Reading Carmona-Coulon (open PDF at carmona.princeton.edu) and Börger et al. (open at e-archivo.uc3m.es) is the next step before the design reaches the director.
 - **C-g7.** Why POST gas-power dependence is weaker at every horizon. Candidates: low gas variance after 2023, or gas off the margin more often. Not attributed; it needs a one-variable run.
+
+### C.8 C GAP 6: Carmona-Coulon and Börger et al., read in full [read, 10 Dec]
+
+Both texts were fetched as PDFs and extracted with `pdftotext`, then read from first line to bibliography.
+- Carmona and Coulon, "A Survey of Commodity Markets and Structural Approaches to Modeling Electricity". This is the
+  42-page 2012 WPI version (ed. Benth), from `carmona.princeton.edu/document/81`; the 2014 *Quantitative Energy
+  Finance* chapter is the same survey.
+- Börger, Cartea, Kiesel and Schindlmayr, Birkbeck working paper BWPEF 0709 (May 2007), from
+  `eprints.bbk.ac.uk/id/eprint/26911`. This is the working-paper version of *J. Futures Markets* 29(3), 2009; the
+  e-archivo copy returns 403 to a fetch.
+
+**Carmona-Coulon: the layer-4 structure is the one the survey recommends, and it gives no numbers to replace ours.**
+- *Fuel enters multiplicatively.* Their per-fuel bid curve is b_j = S^j exp(α_j + β_j D) (eq. 20), and
+  Pirrong-Jermakyan's S = G·φ(ln D) is read as "a 'heat rate' curve" when γ = 1 (§4.3). That is `derive_price`'s floor
+  × f(residual demand). Zero-bid plant enters through residual demand (§5.1), as ours does. **No change.**
+- *The residual is a latent capacity process in the exponent.* Version B, eq. (15), is
+  S = (S^g)^δ exp(α + βD − γC). Here C is "an unobserved residual noise process, backed-out from prices and
+  implicitly capturing ... outages, reserves, maintenance, market constraints, and imports or exports". That is our ε,
+  a log-additive latent AR(1). It supports fitting ε on the chain's residual (A.8), not on raw price.
+- *The paper's own caution backs our PRE/POST split.* "Structural or regulatory changes can make market price
+  histories unreliable" for a residual backed out of history. One ε sd across 2016-2025 would be exactly that
+  error, so the 0.28 PRE / 0.48 POST split stays.
+- *Spikes come from a regime mixture whose odds rise with demand.* p_i(D) = p_i + p̄_i Φ((D − μ_d)/σ_d)
+  (eqs. 10-12, after Coulon-Powell-Sircar), with negative-price regimes included and the fuel link switched off in
+  them (δ = 0).
+  - This is the design's three-regime layer, and it fixes the form: **linear in the residual-demand quantile,
+    bounded by Σ(p_i + p̄_i) < 1**.
+  - ERCOT spikes happen "even at low load". The down regime rising with renewables (A.8) is the GB analogue.
+  - It gives no intensities, so ours stay the A.8 measurements.
+- *The forward is the risk-neutral expectation of the stack, written in fuel forwards* (§5.3). "No assumption
+  regarding risk premia is needed" for fuel, because it sits in the observed fuel forwards.
+  - The power premium can be "absorbed into the mean level μ_d", which the authors say "may simply sweep the issue
+    under the carpet".
+  - Layer 5 keeps the premium as a stated belief with a range (E.3 rule 2), not absorbed into demand. That is the
+    honest version of the same choice.
+- *Carbon is "an additional fuel"* (§2.6.2), an extra production cost per fuel at its emissions rate. The survey
+  leaves it out of its own framework "for simplicity". Ours enters through the floor, which is the cited form.
+- *Weaknesses that apply to us.*
+  - With only prices, "we only observe one point on the curve each hour", so rarely marginal regions of the stack are
+    poorly identified. Our multiplier's top end is one of these: there are few days at the highest residual demand.
+  - Capping demand at the top of the stack can pile spikes at the price cap.
+  - "The fitting procedure for structural models is typically a fine art."
+
+**Börger et al.: a study of power, coal, oil and carbon. It establishes nothing about gas dependence.**
+- *Data.* Daily EEX power, Rotterdam coal (EnBW forwards), constructed Brent and EEX/OTC CO2. The joint set D4 is the
+  year-2007 contract, 314-317 days from 2006. "We do not include natural gas in the analysis": ICE UK gas is fitted
+  on its own (D3) and left out of the joint set. **The page's earlier description listed gas among the joint
+  returns, which was wrong. It is corrected above.**
+- *Correlation, year-2007 log returns (Table 1, Pearson).* Power-carbon 0.67, power-coal −0.03, power-oil 0.06,
+  coal-carbon 0.11, oil-carbon 0.07, coal-oil 0.15. Kendall's τ for power-carbon is 0.40.
+  - This is German power on a contract a year out, before the 2008 EU ETS phase II and on 1-1.5 years of data. It
+    is not a GB number and not a parameter.
+  - **Use: an output check.** Our carbon enters power only through the floor, so the world's year-ahead power-carbon
+    return correlation should come out clearly positive. A value near zero would mean the floor's carbon term is not
+    moving power.
+- *Distribution.* Mardia's test rejects joint normality for every set (p = 0.000). Likelihood ratios reject the
+  Normal against every alternative. On the short D4 set, Student-t cannot be rejected against the skewed GH members,
+  and the authors recommend a low-parameter family such as t. **This supports the Student-t copula of C.5 item 5.**
+  NIG against HYP "cannot [be] recommend[ed] one over the other".
+- *Risk.* For a coal plant, Normal ES is "sometimes up to 30% less" than the GH figures: 2.06 against NIG 3.10,
+  €m one-day at 99%. At 95%, Normal VaR is close to or above NIG's. The Normal understates the far tail and not the
+  body. That is what the prereg's tail facts test.
+- *Not studied.* There is no time-varying correlation (named as future work) and no tail-dependence estimate. One
+  common mixing variable gives every marginal the same tail weight, which the authors call a compromise.
+
+**What this settles.**
+1. The layer-4 form (multiplicative floor × demand function × exp(ε), with demand-dependent regime odds) is the
+   published structural-hybrid form. Nothing in the design changes.
+2. The regime odds take the Coulon-Powell-Sircar form, linear in the demand quantile and bounded. The build uses
+   that form, not a free one.
+3. The gas-carbon shock correlation (C.5 item 4) **stays a stated belief, 0 to 0.3**. Neither paper measures it.
+   GAP C-g2 (daily UKA) is still the only route to it.
+4. The world's power-carbon return correlation is added as an output check (positive, with Börger's 0.67 on
+   German year-ahead as the one published reading). It is not a target.
+5. The other [snippet] citations in C-g6 are not load-bearing for the build and stay as abstracts.
 
 ### C.7 The measurement script
 
@@ -2190,8 +2266,12 @@ first. Beyond about two weeks, skill must decay to climatology. The horizon wher
 2. **A latent hazard:** the parameter is named `delivery_date` but works as the information cutoff. A caller that
    passes a real future delivery start would leak the spot between the decision and that start. It should be
    renamed `as_of`, or asserted to be no later than the decision clock.
+   *Fixed 10 Dec: renamed `as_of` through `SimInterface`, its stub, live and recorded forms, and
+   `CompanyTariffEngine.get_forward_price`. Every caller passed it positionally, so no call site changed.*
 3. **`monthly_wholesale_prices(fuel)` has no as-of** and returns the whole history. Its only consumer found is the
    retrospective `company/analytics/forward_clv.py` backtest, so it is latent, not live.
+   *Fixed 10 Dec: `as_of` is now a required keyword, and only months that ended before it are returned.
+   Control: `tests/company/interfaces/test_monthly_wholesale_prices_stop_at_the_decision_day.py`.*
 4. **The company's price history is hard-coded to the record.** `_load_price_records` reads 2015-11-07 to
    2025-06-07 of the real series. In a generated year the company would see no world spot at all. A stochastic world
    needs one seam method that publishes the world's realised spot, bounded at as-of (the `PointInTimeView` /

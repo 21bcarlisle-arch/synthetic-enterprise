@@ -9,6 +9,8 @@ The bills a stop is decided on are assembled after `run_phase2b` (in `run_phase4
 the run cannot ask the money side's register. `StopNoticeBoard` asks the same question of the
 records the run has settled so far, by the same route, cut at the date.
 """
+from datetime import date, timedelta
+
 import pytest
 
 import simulation.dd_collection_book as dcb
@@ -150,7 +152,7 @@ def test_the_gas_question_finds_the_stop_on_the_leg_the_run_billed(monkeypatch, 
     board = dcb.StopNoticeBoard(lambda sp: behavioral[sp]["income_stress_trajectory"])
     board.observe([{**b, "settlement_date": b["period_end"]} for b in bills])
     seam = LiveSimInterface()
-    day_before = (dcb.date.fromisoformat(notice) - dcb.timedelta(days=1)).isoformat()
+    day_before = (date.fromisoformat(notice) - timedelta(days=1)).isoformat()
     dcb.install_stop_notice_board(board)
     try:
         after = seam.get_payment_method(cid, "gas", as_of=notice)

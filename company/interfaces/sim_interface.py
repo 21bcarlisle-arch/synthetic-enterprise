@@ -227,11 +227,13 @@ class SimInterface:
         """
         raise NotImplementedError
 
-    def get_forward_price(self, fuel: str, delivery_date: str, term_months: int = 12) -> float:
-        """What is the forward price for this fuel on the delivery date?
+    def get_forward_price(self, fuel: str, as_of: str, term_months: int = 12) -> float:
+        """What forward price would the company estimate for this fuel, on the day `as_of`?
 
         fuel: 'electricity' or 'gas'
-        delivery_date: ISO date string
+        as_of: ISO date of the DECISION. It is the information cutoff: nothing on or after it is
+            read. Named `delivery_date` until 10 Dec 2026, which invited a caller to pass a future
+            delivery start and read the spot in between (stochastic-model page E.3, point 2).
         term_months: contract duration (default 12); longer terms command a term-structure premium
         Returns: forward price in £/MWh
         """
@@ -483,7 +485,7 @@ class StubSimInterface(SimInterface):
     def get_settlement_data(self, book_id: str, period: str, as_of=None) -> dict[str, Any]:
         return _settlement_read(self._settlement_runs, book_id, period, as_of)
 
-    def get_forward_price(self, fuel: str, delivery_date: str, term_months: int = 12) -> float:
+    def get_forward_price(self, fuel: str, as_of: str, term_months: int = 12) -> float:
         defaults = {"electricity": 120.0, "gas": 50.0}
         return defaults.get(fuel, 100.0)
 
@@ -623,15 +625,15 @@ class LiveSimInterface(SimInterface):
 
     Observability audit (Phase 12e) — every value the company receives:
 
-    get_forward_price(fuel, delivery_date, term_months=12)
+    get_forward_price(fuel, as_of, term_months=12)
         OBSERVABLE. Calls CompanyTariffEngine which reads Elexon spot price
         history and NBP TTF proxy — both available to any market participant.
         Uses a 120-day rolling mean + risk premium + term-length premium (Phase 48a).
         No SIM forward curve internals accessed.
 
-    monthly_wholesale_prices(fuel)
+    monthly_wholesale_prices(fuel, *, as_of)
         OBSERVABLE. The same published price history `get_forward_price` reads, as one mean
-        per calendar month. Any market participant can download it.
+        per calendar month, for the months complete before `as_of` only.
 
     get_settlement_data(book_id, period, as_of)
         OBSERVABLE — the runs Elexon had published for the book by `as_of`, from the
@@ -707,16 +709,25 @@ class LiveSimInterface(SimInterface):
                 raise ValueError(f"Unknown fuel: {fuel}")
         return self._price_cache[fuel]
 
-    def monthly_wholesale_prices(self, fuel: str) -> dict[str, float]:
-        """`{"YYYY-MM": mean price that month}` over the whole published history."""
+    def monthly_wholesale_prices(self, fuel: str, *, as_of: str) -> dict[str, float]:
+        """`{"YYYY-MM": mean price that month}` for every month that ENDED before `as_of`.
+
+        `as_of` is required (stochastic-model page E.3, point 3): with none, this returned the
+        whole history, which in a generated world would include the world's future. The month
+        holding `as_of` is left out rather than averaged to date, because a part-month mean is a
+        different quantity from a month's mean and a caller differencing the two would not know.
+        """
+        cutoff = as_of[:7]
         by_month: dict[str, list[float]] = {}
         for r in self._load_price_records(fuel):
-            by_month.setdefault(r["settlementDate"][:7], []).append(float(r["systemSellPrice"]))
+            month = r["settlementDate"][:7]
+            if month < cutoff:
+                by_month.setdefault(month, []).append(float(r["systemSellPrice"]))
         return {ym: sum(v) / len(v) for ym, v in sorted(by_month.items())}
 
-    def get_forward_price(self, fuel: str, delivery_date: str, term_months: int = 12) -> float:
+    def get_forward_price(self, fuel: str, as_of: str, term_months: int = 12) -> float:
         records = self._load_price_records(fuel)
-        return self._engine.get_forward_price(fuel, delivery_date, records, term_months=term_months)
+        return self._engine.get_forward_price(fuel, as_of, records, term_months=term_months)
 
     def get_settlement_data(self, book_id: str, period: str, as_of=None) -> dict[str, Any]:
         return _settlement_read(self._settlement_runs, book_id, period, as_of)
