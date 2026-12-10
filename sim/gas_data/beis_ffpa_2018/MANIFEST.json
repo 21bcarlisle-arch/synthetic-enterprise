@@ -1,0 +1,22 @@
+{
+ "what": "The ex-ante gas level band a 2018 forecaster had, for the forward-year generator's backtest on 2019-2025 (level model L3), and the outturn deflator that puts the observed nominal SAP on the band's real-2018 base. World side only (W6): a grading input, never a runtime input the company reads.",
+ "files": {
+  "gas_p_per_therm_real2018.csv": {
+   "source": "BEIS, 'Fossil Fuel Price Assumptions: 2018', published 14 December 2018, workbook Fossil_Fuel_Price_Assumptions_BEIS_FFPA18.xlsx, sheet 'Gas', Table 1 '2018 BEIS Gas fossil fuel price assumptions', p/therm, 'Real 2018 Prices', Low / Central / High, 2010-2040 (2010-2017 are ICIS history, one value). Transcribed cell for cell.",
+   "url": "https://assets.publishing.service.gov.uk/media/5c122b3eed915d0c3d63f62a/Fossil_Fuel_Price_Assumptions_BEIS_FFPA18.xlsx",
+   "page": "https://www.gov.uk/government/publications/fossil-fuel-price-assumptions-2018",
+   "source_sha256": "ba0ff7009de9abd853a071c79e130906c1251728723d297aad8b64034b222052",
+   "licence": "Open Government Licence v3.0 (gov.uk default)",
+   "sha256": "0c3f1f3a29310f2486237d163f6f3736afbd48186c2771da1e3fe6ed30871481"
+  },
+  "ons_ybgb_gdp_deflator.csv": {
+   "source": "ONS series YBGB, 'Gross domestic product at market prices: Implied deflator: SA', dataset QNA, annual, index last full year = 100 (2024 = 100), release 30-09-2026. BEIS deflated with the HMT GDP deflator (the workbook's 'UK GDP Deflator' sheet); YBGB is its outturn. 2010-2025 rows kept.",
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/ybgb/qna",
+   "source_sha256": "466de2db3d114fd2b88fda8e21630bd6a0fa21c1648376603b973914e90fe475",
+   "licence": "Open Government Licence v3.0",
+   "sha256": "7cf50f9bf52df27642368c083d8bddd837077a2a976d4d9ef211ad001eb081be"
+  }
+ },
+ "pulled": "2026-12-10, by the delivery seat (forward-years-backtest-prereg-and-grade)",
+ "caveat": "The workbook's range is the document's own low-high assumption set; what it is meant to represent (a plausible range, not a confidence interval) was not read from the PDF text this pass (GAP). The low-high band is drawn uniform, as the ruled forward design draws the DESNZ 2025 band."
+}
