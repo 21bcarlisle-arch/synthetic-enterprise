@@ -54,6 +54,39 @@ directly against real code, not assumed):
 | Bill shock | large actual-vs-expected bill delta | The bill itself + any resulting inbound contact/complaint | `simulation/bill_shock_tracker.py` (real, separate, already-existing mechanism) |
 | Renewal | contract-end date reached | Renewal notice sent/received; tariff-comparison contact; retention-offer response | `simulation/renewals.py` (real, separate, already-existing mechanism) |
 
+**CORRECTION, 2026-12-10 (DISCOVER refresh against today's tree; the table above is the July
+reading and is kept as it was written).** Three of the six rows are no longer true:
+
+- **House move is no longer unmodelled.** The world moves households (`sim/customer_state_layer.py`,
+  `HomeMove`); a moving household tells us on a framed move-out notice two working days ahead
+  (`simulation/move_out_notice_feed.py`, seam `interface/contracts/move_out_notice_seam.py`); the
+  destination home is drawn (`simulation/move_destination.py`); a move-with-us offer is answered by
+  the world (`simulation/move_with_us_answer.py`, with `take_up_scale` a labelled sensitivity). The
+  knowledge is `docs/market_research/home_moves.md` (§8; gaps G8.1–G8.8, the take-up rate G8.4
+  among them). **C5 consumes this moment; it must not author a second house-move event.**
+- **Smart-meter install is emitted.** `life_events.smart_meter_installed_event` (premise-keyed,
+  own `rng_substream` stream, `SMART_METER_EXCHANGE_STREAM`) is called from
+  `simulation/meter_reads.py`. The "defined but never emitted" gap is closed.
+- **Bill shock now has a definition, and it is two moments, not one.**
+  `docs/market_research/what_bill_shock_is.md` (2026-09-01): for the ~74% on a level direct debit it
+  is a material change in the PAYMENT; for the ~13% on standard credit it is the bill itself.
+  `simulation/bill_shock_tracker.py` still counts a >20% term-on-term unit-rate rise on the charged
+  rate. That is the company's observable for a rate change, not either of those two experiences. A
+  C5 window keyed on it would be keyed to the undefined concept. The amplitude of a shock EVENT on
+  the odds of shopping is a searched GAP
+  (`does_a_bill_shock_event_raise_the_odds_a_household_shops.md`, 2026-09-29), and the world side
+  carries it as an honest `None` (`household_segments.BILL_SHOCK_ENGAGEMENT_MULTIPLIER`).
+
+**And the knowledge the July FRAME lacked now exists for the two moments that matter most.**
+`docs/market_research/next_best_action_and_cross_sell.md`: the end of a fixed term is the moment
+with the largest published effect from one supplier message (Ofgem EFTC prompt, +9 pp), and that
+prompt moves households in both directions; adoption events are exogenous and never a response to
+an offer; the recommended FIRST value lever is the EV/smart-ToU tariff offer at the `ev_acquired`
+moment (sourced take-up and a sourced churn cost of not offering). So §2's mechanism, "a key moment
+lowers C4's bother threshold", is only one reading. The cited evidence is about **timing and
+salience at a moment the world already generates**, and it has to be framed as that before any
+build assumes a trait shift.
+
 **Consolidated correction carried forward from the map's own 2026-07-13 note:** "consume
 `W2_5`, do not spin up a parallel event stream" is correct only for the adoption-type moments
 (EV/boiler/solar/insulation); a full C5 BUILD needs **three separate real sources**
@@ -161,12 +194,10 @@ invented.
 
 ## 7. Known simplifications (R10)
 
-- The house-move event has **zero existing representation** — this FRAME does not invent one;
-  BUILD must author it as new, named work, not retrofit an adjacent event.
+- ~~The house-move event has **zero existing representation** — this FRAME does not invent one; BUILD must author it as new, named work, not retrofit an adjacent event.~~ **Wrong since the house-move build: see the 2026-12-10 correction in §1.**
 - `boiler_replaced` is a **replacement** event, not a semantically exact **failure** trigger —
   carried forward as a named imprecision, not corrected here.
-- `smart_meter_installed` is defined but never emitted — a real, pre-existing gap this atom
-  inherits rather than causes; fixing emission is BUILD-time scope, not FRAME scope.
+- ~~`smart_meter_installed` is defined but never emitted — a real, pre-existing gap this atom inherits rather than causes; fixing emission is BUILD-time scope, not FRAME scope.~~ **Closed: `smart_meter_installed_event` emits it (2026-12-10 correction, §1).**
 - No numeric conversion-window width/decay shape is asserted — C4's own DISCOVER pass found
   real shape anchors (segment-varying adoption, friction sources) but no ready-to-encode
   parameter values; the same honesty applies here by extension.
@@ -178,7 +209,7 @@ invented.
 
 | Atom | Epoch | Level (held) | Single BUILD-unblock gate | Gate class |
 |------|-------|---------------|---------------------------|------------|
-| `C5_key_moment_conversion` | 4 | **0 (→2)** | (1) `C4_adoption_physics` reaches a built, L-usable hidden-trait state (bother-threshold/friction-sensitivity/trust/reward-responsiveness populated and observable-side lift-measurement wired, per C4's own FRAME) — C5's conversion-window mechanism (§2) has nothing to modulate until C4 exists; (2) `W1_reveal_over_time` stays met (already L3/3, idle/hardened — trivially satisfied, confirmed against the map's own dependency-met rule); (3) **Epoch-4 BUILD-open** (director/TWIN, within the open epoch, per `EPOCH_GATING_AND_ATOM_AUTHORSHIP.md` Rule 1). Then BUILD wires the three real sources (`W2_5_life_event_stream`, `bill_shock_tracker.py`, `renewals.py`), fixes the smart-meter-install emission gap, authors the new house-move event with its own RNG substream, and registers the C5 coupled pair in `background/coupled_triad.py::_AUTHORITATIVE_COUPLING`. | DIAL (depends_on + epoch sequencing) |
+| `C5_key_moment_conversion` | 4 | **0 (→2)** | (1) `C4_adoption_physics` reaches a built, L-usable hidden-trait state (bother-threshold/friction-sensitivity/trust/reward-responsiveness populated and observable-side lift-measurement wired, per C4's own FRAME) — C5's conversion-window mechanism (§2) has nothing to modulate until C4 exists; (2) `W1_reveal_over_time` stays met (already L3/3, idle/hardened — trivially satisfied, confirmed against the map's own dependency-met rule); (3) **Epoch-4 BUILD-open** (director/TWIN, within the open epoch, per `EPOCH_GATING_AND_ATOM_AUTHORSHIP.md` Rule 1). Then BUILD wires the three real sources (`W2_5_life_event_stream`, `bill_shock_tracker.py`, `renewals.py`), ~~fixes the smart-meter-install emission gap, authors the new house-move event with its own RNG substream,~~ (both done in the world since July: 2026-12-10 correction, §1; BUILD consumes the move-out notice and the emitted install event instead, and keys bill shock to `what_bill_shock_is.md`'s two definitions, not to `bill_shock_tracker`'s rate count), and registers the C5 coupled pair in `background/coupled_triad.py::_AUTHORITATIVE_COUPLING`. | DIAL (depends_on + epoch sequencing) |
 
 **Disposition:** level **HELD at 0** (`loop_stage: idle`; FRAME complete ≠ built; BUILD-gated,
 EPOCH_GATING Rule 1). This FRAME is C5's canonical terminus; the next idle draw reads C5 as
