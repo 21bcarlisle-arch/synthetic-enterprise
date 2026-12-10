@@ -1,0 +1,32 @@
+id: atom-c29-decisions-stop-being-lookup-tables
+title: 'C29_decisions_stop_being_lookup_tables: level 1 -> 3 (build)'
+lane: supplier
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#C29_decisions_stop_being_lookup_tables
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: C29_decisions_stop_being_lookup_tables
+blocked_by: []
+occurrences: 1
+state: parked
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked:
+  reason: 'held on one queued run: the retention-netting pair (prereg 460c370441)
+    launched 10 Dec at e24a5725d2 behind the f1600 probe, ~8 h serial; continuation
+    grade-the-retention-netting-arms-on-the-vintage-belief grades it, and the build
+    step reads that grade'
+  revisit: '2026-12-12'
+obsolete: null
+finding_lane: C_customer_ops
+held: null

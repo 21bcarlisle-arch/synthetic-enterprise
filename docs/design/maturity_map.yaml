@@ -1371,7 +1371,7 @@
   loop_stage: build
   dial_inherited: 45    # R2 -- DIRECTOR_CANON_RERANKING_THE_ARC_2026-09-04 §2/§5.
   provenance: director_ruling
-  block_reason: "CORRECTED 2026-11-20 (supplier triage batch 2): not held on the director; his row does-a-retention-discount-offered-to-a was withdrawn by the seat 2026-10-10 (decisions.jsonl). The hold is the machine queue: the engagement-weighted guard arm (retention_weighs_engagement off) and the retention-netting arm (prereg 460c370441) run after churn_roll, candidate A and B11 M7 (81042a7c3c)."
+  block_reason: "Held on one run, not the director. The retention-netting pair (prereg 460c370441) has its three gates read (churn_roll, candidate A, B11 M7 all graded) and was queued 10 Dec at e24a5725d2 behind the f1600 probe; continuation grade-the-retention-netting-arms-on-the-vintage-belief grades it. The 61113 sign pair is owed an instrument book switch."
   blocked_on: null
   depends_on: [B10_competitor_switching_response, PB4_engagement_separated_from_elasticity, PB5_pounds_or_percent_resolved]
   couples_with: [B8_discovered_price_sensitivity_holdout]

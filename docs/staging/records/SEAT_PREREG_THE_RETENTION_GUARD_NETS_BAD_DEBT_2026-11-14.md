@@ -216,3 +216,37 @@ re-offer is therefore held with the delivery lane's path embargo on `/var/tmp/b1
 untimed. That directory can only appear after the first two gates have cleared (M7's own launch
 condition). Its existence does not mean M7 has exited. The next draw still re-reads gate 3 and
 launches only after M7's last member is done.
+
+## 10 Dec: the three gates are read, and the primary pair launches
+
+All three have cleared on origin. Each is read for the output the Sequence section names, before
+any arm runs.
+
+1. **`churn_roll`, graded `ed371fa35d` (15 Nov), redesign §10.** The choosing (selection) leg runs
+   £2,960 to £17,036 a book across the 12 re-rolls, a **half-range of £7,038**. That is wider than
+   £500, so by the rule above **P5's `total_net` range widens to −£7,038 to +£7,038**. The
+   \|Δ total_net\| > £3,000 re-read trigger stands as written: above it, path divergence is read
+   before anything is concluded. **This widening weakens P5, and that should be said.** The family's
+   half-range is noise from re-drawing the dice. This pair shares its dice, so its own noise is path
+   divergence alone, which is much smaller. As widened, P5 can only refute a move larger than any
+   the guard could plausibly make, so the field's valuation call (decided "on P5 alone") will in
+   practice rest on the sign and size of `total_net` against the £3,000 trigger. I recorded that
+   before the run, not after it. The family's draws also re-draw offers: since `a189c2824f`
+   (25 Nov), `retention_offer` reads `churn_roll_for_renewal` at call time. So P1's matched count is
+   read against a floor that includes offers, as the Sequence asked.
+2. **Candidate A, graded `33a0fb04c3`.** The desk belief ranks leavers at 0.819 against 0.361,
+   and the money cannot tell it from zero. At launch (origin `e24a5725d2`),
+   `renewal_belief_by_ending_term` is **False** in `CURRENT_POLICY`, and `retention_nets_bad_debt`
+   is False. So the denominator is the same guard population as the 14 Nov smoke, and the flag rides
+   both arms off.
+3. **B11 M7, graded `95cec7822b` (25 Nov).** All six members exited (`/var/tmp/b11m7/order.log`,
+   readout 02:50Z). Member 61113 is a 40-founder book with 518 homes, 47 retention offers and 138
+   rolls redrawn, at 44 min wall and a 5.4 GB peak. **The replication pair R is not in this
+   launch.** M7 reached its book through `tools/seed_family.py`, and this instrument calls
+   `run_phase2b.main` directly. R is owed until the instrument takes the seed-family book switch.
+   With 47 offers on that book, R still reads the sign only.
+
+**Launch.** `/var/tmp/retnet1114/driver.sh e24a5725d2`: a locked worktree at origin, off then net,
+serial, through `background.launch_long_job` with a 7,000 MB peak and 480 min expected. The grade
+continuation `grade-the-retention-netting-arms-on-the-vintage-belief` is filed when it ends. Box at
+launch: 15.6 GB available of 24.0 GB, and one 5.4 GB settlement-ceiling probe running.
