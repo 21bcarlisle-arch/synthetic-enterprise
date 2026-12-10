@@ -3,13 +3,14 @@
 The first leg (`_self_issued_chain`) arms only on a lane feeding itself. Continuations written by
 an interactive session holding no claim never arm it, so the live record's focus went undrawn
 through four records (17-18 Nov). `_focus_waited_through` counts continuation draws since the
-record's `oriented_at` and its last focus draw, whoever wrote them.
+last focus draw, whoever wrote them; only a focus draw ends the run, and an orientation does not.
 
 MUTATION: `_focus_waited_through` returning 0 (the leg off) turns the partition control red --
 the fourth draw is a fourth continuation.
 """
 from __future__ import annotations
 
+import json
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -85,16 +86,60 @@ def test_a_FOCUS_DRAW_resets_the_run_and_continuation_first_returns(lane):
     assert dl.next_item(now=T0 + 1000.0, path=lane["claims"])["id"].startswith("session-wrote-")
 
 
-def test_a_FRESH_RECORD_starts_the_count_at_zero(lane):
-    """Keyed to `oriented_at`: draws under an earlier record are not this record's wait."""
+def _ledger(lane, rows):
+    """Write the draw ledger directly: `rows` is [(id, source, last_drawn_at)], oldest first."""
+    ledger = {k: {"first_drawn_at": t, "last_drawn_at": t, "source": src} for k, src, t in rows}
+    dl._ledger_path(lane["claims"]).write_text(json.dumps(ledger), encoding="utf-8")
+
+
+def _the_10_dec_shape(start, step=100.0):
+    """focus, continuation, claims_store_only, then continuations until `limit` have been drawn --
+    the ledger that read 2 on 10 Dec because the `claims_store_only` row broke the run."""
     limit = dl.SELF_HANDOFF_CHAIN_LIMIT
+    rows = [("an-old-focus-item", "focus", start),
+            ("cont-0", "continuation", start + step),
+            ("whd-threshold-by-scheme-year", "claims_store_only", start + 2 * step)]
+    rows += [(f"cont-{i}", "continuation", start + (2 + i) * step) for i in range(1, limit)]
+    return rows
+
+
+def test_ONLY_A_FOCUS_DRAW_breaks_the_run_and_a_claims_store_only_row_does_not(lane):
+    """ONE CONTROL OVER THE PARTITION: the run reaches the limit through a non-focus,
+    non-continuation row, AND one focus draw on top takes it back to 0.
+
+    MUTATION: restoring `if row.get("source") != "continuation" ... : break` reads limit - 1 here."""
+    limit = dl.SELF_HANDOFF_CHAIN_LIMIT
+    rows = _the_10_dec_shape(T0)
+    _ledger(lane, rows)
+    waited = dl._focus_waited_through(lane["claims"])
+    _ledger(lane, rows + [("another-focus-item", "focus", T0 + 10_000.0)])
+    after_focus = dl._focus_waited_through(lane["claims"])
+    assert waited == limit and after_focus == 0, (
+        f"read {waited} through a claims_store_only row (want {limit}) and {after_focus} after a "
+        f"focus draw (want 0): only a focus draw may end focus's wait, and one must")
+
+
+def test_an_ORIENTATION_MID_RUN_does_not_restart_the_count(lane):
+    """Re-stating direction is not drawing it. The run starts under the previous record and the
+    live record oriented part-way through it; every continuation since the last focus draw counts.
+
+    MUTATION: restoring the `last_drawn_at >= record.oriented_at` window reads 1 here."""
+    limit = dl.SELF_HANDOFF_CHAIN_LIMIT
+    oriented = ORIENTED.timestamp()
+    rows = [("an-old-focus-item", "focus", oriented - 100.0 * limit)]
+    rows += [(f"cont-{i}", "continuation", oriented - 100.0 * (limit - 1 - i))
+             for i in range(limit - 1)]                      # drawn under the PREVIOUS record
+    rows += [("cont-after", "continuation", oriented + 60.0)]   # drawn under the live one
+    assert sum(t < oriented for _, s, t in rows if s == "continuation") == limit - 1
+    _ledger(lane, rows)
+    assert dl._focus_waited_through(lane["claims"]) == limit, (
+        "an orientation zeroed focus's wait: two records' focus reached the draw zero times "
+        "this way (10 Dec)")
+
+
+def test_NO_LIVE_RECORD_reads_zero(lane):
     lane["focus"]([])
-    _batch_then_draws(lane, limit)
-    assert dl._focus_waited_through(lane["claims"]) == 0          # no focus -> no live record
-    lane["focus"](["the-seats-own-ranked-item"])
-    assert dl._focus_waited_through(lane["claims"]) == limit
-    lane["focus"](["the-seats-own-ranked-item"],
-                  oriented=datetime.fromtimestamp(T0 + 100.0 * limit + 1, timezone.utc))
+    _ledger(lane, _the_10_dec_shape(T0))
     assert dl._focus_waited_through(lane["claims"]) == 0
 
 
