@@ -89,3 +89,28 @@ For each, give what it captures, what it misses, how it is fitted, and the data 
 3. **The stylised-facts prereg** the build will be graded against.
 
 **No build until he says yes to the design (G9).** The 9 Dec generator stays default OFF. The 400-account scaling work and the hidden-weights value run continue in parallel.
+
+## Done
+
+Delivery seat, 10 Dec 2026.
+
+- **His answer is recorded** on `the-forward-year-backtest-failed-fit-to` as *changed*: crisis entry 1 in 20 years
+  but OFF for the next period; the 2021-23 crisis left out of every fit; the band-tails fix replaced by a coherent
+  stochastic model. The focus row that would have built the band tails and swept the crisis regime is retired to
+  `not_now`, with this steer as its reason.
+- **The research ran as five parallel Opus sections**, each starting from the eleven existing pages, and is on one
+  page: `docs/market_research/a_stochastic_model_of_gb_gas_power_carbon_and_weather_and_their_forward_curves_2026-12-10.md`.
+  Its §0 says where the sections agree, where two of them disagree (the gas long factor's volatility on spot
+  against the 12-month forward) and the GAPs in build order.
+- **The one-page design proposal:** `docs/design/STOCHASTIC_MARKET_AND_WEATHER_MODEL_DESIGN_PROPOSAL_2026-12-10.md`.
+  Weather is the root (whole years resampled from 1980-2025 with a hidden warming trend); gas is a two-factor process
+  with a hidden volatility state and a weather term; carbon is a slow separate factor; power stays derived through
+  `derive_price` with a stochastic residual and spike layer; forwards are priced from the same hidden factors plus
+  a premium.
+- **The stylised-facts prereg**, landed before any build:
+  `docs/staging/records/SEAT_PREREG_STYLISED_FACTS_THE_STOCHASTIC_WORLD_MUST_REPRODUCE_2026-12-10.md`.
+  It has 15 core facts at most one of which may miss, a leak control, and a too-predictable fail.
+- **The design is with him** on a new `for_the_director` row (G9). Nothing is built until he approves it. The one
+  measurement that needs no approval (`derive_price`'s residual against the record) is handed on.
+
+Decision: curriculum changed

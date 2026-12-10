@@ -1591,6 +1591,18 @@
       "question": "How far are we away from being stable and accurate enough to start simulating new years of weather and prices and not just history?",
       "status": "answered",
       "disposition": "ANSWERED (2026-12-09), as a measurement still to run. The K8 page (27134be66, docs/market_research/generating_weather_and_price_years_and_backtesting_them_2026-12-09.md) states what the pre-2019 record holds and predicts a pre-2019 fit puts under 1% of draws at 2022's gas level. 'Accurate enough' is decided by the steer's step 2: a coverage backtest of 2019-2024, its pass rule preregistered before the run. Until it passes nothing forward is published."
+    },
+    "e8cab834d656": {
+      "ruling": "DIRECTOR_STEER_RESEARCH_A_REAL_STOCHASTIC_MODEL_OF_GAS_POWER_CARBON_WEATHER_AND_THEIR_FORWARD_CURVES_2026-12-10.md",
+      "question": "Is that what's being built?",
+      "status": "answered",
+      "disposition": "ANSWERED (2026-12-10). No, it was not. The 9 Dec forward-year generator fixed the gas level as a uniform draw inside the DESNZ band (the 25 Oct design) and resampled weather in 7-14 day blocks; gas did not drive power through a stochastic layer and nothing linked forwards to spot. The coherent model he describes is now researched on the K8 page (docs/market_research/a_stochastic_model_of_gb_gas_power_carbon_and_weather_and_their_forward_curves_2026-12-10.md) and designed in docs/design/STOCHASTIC_MARKET_AND_WEATHER_MODEL_DESIGN_PROPOSAL_2026-12-10.md, which waits for his yes (G9) on for_the_director row your-10-dec-steer-asked-for-a before any build."
+    },
+    "d087db69591c": {
+      "ruling": "DIRECTOR_STEER_RESEARCH_A_REAL_STOCHASTIC_MODEL_OF_GAS_POWER_CARBON_WEATHER_AND_THEIR_FORWARD_CURVES_2026-12-10.md",
+      "question": "Yeah, do a really good research and knowledge job first, and look at the existing knowledge that we've got, right?",
+      "status": "answered",
+      "disposition": "ANSWERED (2026-12-10). Yes, done first. Five research sections, each starting from the eleven existing pages the steer lists and saying what each settles and leaves open, are on one K8 page (docs/market_research/a_stochastic_model_of_gb_gas_power_carbon_and_weather_and_their_forward_curves_2026-12-10.md), with every fit excluding the Jul 2021-Jun 2023 crisis. Its section 0 names where the sections disagree and the GAPs. No build precedes his answer on the design."
     }
   }
 }
