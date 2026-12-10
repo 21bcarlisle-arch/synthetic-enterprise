@@ -124,6 +124,14 @@ def test_the_points_conversion_counts_subagents_and_sessions_started_before_the_
     assert B.usd_per_point(pair, tmp_path, since="2026-10-12T14:00") is None
 
 
+def test_a_window_whose_transcripts_have_aged_out_is_no_conversion_not_a_zero_price(tmp_path):
+    """Fires on usd_per_point returning 0.0 for readings whose transcripts are gone: the cost
+    forecast divided by it and raised ZeroDivisionError on every publish from 10 Dec."""
+    pair = (("2026-10-24T21:12", 35.0), ("2026-10-25T06:35", 44.0))
+    assert B.weighted_usd_between(pair[0][0], pair[1][0], tmp_path) == 0.0
+    assert B.usd_per_point(pair, tmp_path, since="") is None
+
+
 def test_spend_is_split_by_route_with_forks_under_their_parent_and_advisor_draws_apart(tmp_path):
     """Fires if a subagent's spend is filed under no route or under the wrong one, if an advisor
     draw is not told from a map draw, or if an unpriced model reads as zero spend rather than

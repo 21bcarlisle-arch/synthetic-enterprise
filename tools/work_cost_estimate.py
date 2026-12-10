@@ -406,7 +406,8 @@ def forecast(days: float = 30.0, now: float | None = None, write_fit: bool = Tru
     now = now or time.time()
     per = burn.usd_per_point()
     if per is None:
-        return {"refused": "no point conversion: fewer than two of the director's readings on this tier"}
+        return {"refused": ("no point conversion: fewer than two of the director's readings on this tier, "
+                            "or no transcript spend survives between the last two")}
     cutoff = now - days * 86400
     every, total_usd = landed_sessions(days, now)
     sessions = [s for s in every if s["shas"]]
@@ -637,7 +638,8 @@ def cost_per_result(weeks: int = 4, now: float | None = None) -> dict:
     now = now or time.time()
     per = burn.usd_per_point()
     if per is None:
-        return {"refused": "no point conversion: fewer than two of the director's readings on this tier"}
+        return {"refused": ("no point conversion: fewer than two of the director's readings on this tier, "
+                            "or no transcript spend survives between the last two")}
     since = now - 7 * 86400 * weeks
     usd, last, stamped = _spend_once(since)
     totals = [0.0] * weeks
