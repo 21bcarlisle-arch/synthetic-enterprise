@@ -1,9 +1,99 @@
 {
- "generated_at": "2026-12-10T06:27:35.758511+00:00",
+ "generated_at": "2026-12-10T09:27:42.973974+00:00",
  "seat": "delivery",
  "what_it_did": {
   "available": true,
   "commits": [
+   {
+    "sha": "d50a89fc7",
+    "at": "2026-12-10T09:24:00Z",
+    "subject": "Dispose ep1-held-back-ranking-on-the-whole-book as premise-spent: a201a2f100 graded P5 on the whole book and the EP1 row names step 3; ep1-expert-hour-on-the-published-table carries the rest",
+    "substantive": false
+   },
+   {
+    "sha": "29354faa4",
+    "at": "2026-12-10T09:21:52Z",
+    "subject": "The forward-year generator is built in sim/, default OFF, with a hard fit cutoff (director steer 9 Dec, step 1): a fit to 31 Dec 2018 over a record whose every 2019+ value raises when read never reaches one, and the same fit with the cutoff filter removed does. Weather comes in 7-14 day blocks from the same calendar date +-15 days. Each day's gas is the year level times the source day's own deviation, so a cold still block carries its own gas response (a 2018 fit replays the Beast from the East: max GBP127 on a GBP21 level). Forward years are priced through derive_price on one FES case. A 2018 cutoff pools ONE year of blocks, not three, because a block needs daily SAP; the finding names that and three other things the backtest prereg must carry.",
+    "substantive": true
+   },
+   {
+    "sha": "d98444f46",
+    "at": "2026-12-10T08:54:31Z",
+    "subject": "Close the continuation-naming finding: 3b35575d23 built the landing-in-flight leg and its control passes; the origin-commit leg stays refuted",
+    "substantive": false
+   },
+   {
+    "sha": "5d5bacf07",
+    "at": "2026-12-10T08:51:55Z",
+    "subject": "Close the gas-only win control finding: 0aadeb64e makes the gas-only branch reachable by construction, and the whole-run control is green on its own window",
+    "substantive": false
+   },
+   {
+    "sha": "c5ff58eef",
+    "at": "2026-12-10T08:50:23Z",
+    "subject": "EP5 item 3: the prior-term margin a renewal is handed can read each electricity month at the settlement run published by the renewal, not RF; a world-side in-loop feed built from the supplier's own bills, default off for the before/after pair, and the after leg pre-registered",
+    "substantive": true
+   },
+   {
+    "sha": "a201a2f10",
+    "at": "2026-12-10T08:16:10Z",
+    "subject": "EP1 ranks the whole graded book: on the six e630e6ae7f books no account is left unvalued, and I1's within-segment term is +0.138 [+0.109, +0.167] at 2020 (n=671) and +0.179 [+0.155, +0.202] at 2023 (n=984), flat at 2022; P5 closed, the scope caveat now keyed to the unvalued count",
+    "substantive": true
+   },
+   {
+    "sha": "0aadeb64e",
+    "at": "2026-12-10T08:07:45Z",
+    "subject": "A gas-only won switch is supplied as gas by construction: the fuel dispatch is module-level with a unit case, and the whole-run control wins every attempt in its own window instead of waiting for the seed to win one",
+    "substantive": true
+   },
+   {
+    "sha": "5880cc73e",
+    "at": "2026-12-10T07:27:21Z",
+    "subject": "Origin is red on the gas-only win control: the 2016-2018 window now holds 4 wins and none from a gas-only household, so every landing that selects test_run_phase2b is refused, the EP5 in-loop feed's included",
+    "substantive": false
+   },
+   {
+    "sha": "7a0b0c025",
+    "at": "2026-12-10T07:08:37Z",
+    "subject": "Dispose confirm-1e547960dc-publish-after-channel-f-refreeze as premise-spent: 4c8ec0c73c published c43e7d34dc and c858eea49f recorded it",
+    "substantive": false
+   },
+   {
+    "sha": "ef81be165",
+    "at": "2026-12-10T07:06:37Z",
+    "subject": "Dispose focus-waits-through-only-a-focus-draw as premise-spent: 569c58596 already landed it",
+    "substantive": false
+   },
+   {
+    "sha": "534a6e895",
+    "at": "2026-12-10T07:03:40Z",
+    "subject": "Weather cell store: the ERA5 columns are one instrument across cells and two across time, so best_match is ERA5 for 2016 and ECMWF IFS from 1 Jan 2017 in every cell",
+    "substantive": true
+   },
+   {
+    "sha": "c858eea49",
+    "at": "2026-12-10T07:01:08Z",
+    "subject": "The cost-of-work-to-come re-fit stops dividing by zero, and the 1e547960dc publish wait closes: c43e7d34dc's book reached origin (4c8ec0c73c) and is live, banner verified",
+    "substantive": true
+   },
+   {
+    "sha": "1f28b3747",
+    "at": "2026-12-10T06:51:34Z",
+    "subject": "delivery seat: merge origin/main into the direction landing (upstream does not touch its paths)",
+    "substantive": false
+   },
+   {
+    "sha": "874fd74ce",
+    "at": "2026-12-10T06:49:36Z",
+    "subject": "delivery seat: direction for the next stretch",
+    "substantive": false
+   },
+   {
+    "sha": "569c58596",
+    "at": "2026-12-10T06:30:04Z",
+    "subject": "Focus waits through continuations until a FOCUS draw only, and an orientation no longer zeroes the wait",
+    "substantive": true
+   },
    {
     "sha": "390df0427",
     "at": "2026-12-10T06:00:35Z",
@@ -153,160 +243,65 @@
     "at": "2026-12-09T20:40:20Z",
     "subject": "While a publish episode is open, the publishing book no longer yields to a queued experiment. From 8 to 9 Dec the fix for the refusing row (35f24e2010) had landed, and queued long jobs still held the book for about 30 h. Each retries every 60 s against sim-runner's 300 s cycle, so each wins the room the last one frees.",
     "substantive": true
-   },
-   {
-    "sha": "1e547960d",
-    "at": "2026-12-09T20:20:14Z",
-    "subject": "The 400-supply-point spill pair is running on one tree (director steer 9 Dec, step 1): the on arm is the curve's f400 point, and an off arm (SE_TRACE_SPILL=0) was launched beside it. Two predictions are filed before either arm finishes. P22: all output keys are sha256-equal, and if any key differs the default goes back off. P23: peak RssAnon falls by at least 1.0 GB with the spill on.",
-    "substantive": false
-   },
-   {
-    "sha": "ae009a7d4",
-    "at": "2026-12-09T20:11:10Z",
-    "subject": "advisor: steer - the spill pair at 400 and the scaling curve are the next runs; full week to Sun 03:00",
-    "substantive": false
-   },
-   {
-    "sha": "a2cc10cc4",
-    "at": "2026-12-09T20:11:01Z",
-    "subject": "G8: how fast a live account's credit refund must be has no published number of days (SLC 27.16 says \"timely\" and Ofgem's 2021 bulletin restates it without one), while two suppliers publish practice inside the closing-account clock: British Gas 5-8 working days, Octopus 7-10 working days until Dec 2025 and about 4 days after",
-    "substantive": false
-   },
-   {
-    "sha": "226ce2988",
-    "at": "2026-12-09T20:09:44Z",
-    "subject": "The WHD section tests each year against the compulsory-supplier threshold in force that year, not 150,000 for 2016-2025: 250,000 to Mar 2019, 200,000 for SY9, 150,000 for SY10-SY11, 50,000 for SY12 (2022/23), 1,000 from Apr 2023 (SI 2011/1033; SI 2022/772 reg 6(5); \"Gap 4 settled\"). The flat figure was wrong for 2016-2019 and 2022-2025, and the test class held its own copy of 150,000 so it could never disagree. A year over the threshold no longer prints every domestic customer times the rebate as its liability: the obligation is per eligible recipient, which the section does not count, so it says \"not computed\". NIL is printed only when every year is under. The new tests go red (4 of 20) with the flat 150,000 restored.",
-    "substantive": true
-   },
-   {
-    "sha": "5aed77ac4",
-    "at": "2026-12-09T19:53:52Z",
-    "subject": "The reading log's last queue bullet becomes G7: three knowledge-map GAPs, each with its own search question and candidates, and all three are provisional absences. Operational carbon: no energy-per-token figure is published for the model the company runs on. Google measured 0.24 Wh for its median Gemini prompt (arXiv 2508.15734) and a modelled range runs 0.42 to 29 Wh (Jegham 2025), both on someone else's fleet, so E5 SPENT stays an omitted term. Bad debt: nothing defines Energy UK's recovery rate or states a close-to-write-off clock, so the clock stays None until suppliers' policy notes are read. 2016-2018 active renewal: no published expiry-cohort flow exists, only stock shares and a 15-17% all-household internal tariff change, so 35/65 stays inferred (M). OpenAlex was searched on 9 Dec, UK-only and unrestricted. G7 is held until each build comes up.",
-    "substantive": false
-   },
-   {
-    "sha": "175545ddb",
-    "at": "2026-12-09T19:48:22Z",
-    "subject": "merge origin/main: fold b669df6a9 under the landing that lost its promotion race",
-    "substantive": false
-   },
-   {
-    "sha": "0f25adefd",
-    "at": "2026-12-09T19:46:34Z",
-    "subject": "The ECO section tests each year against the customer threshold in force that year, not 150,000 for 2016-2025: 250,000 to 2018, 200,000 from Apr 2019, 150,000 from Apr 2020 (SI 2018/1183 art 3(5), read today, has FOUR ECO3 phases where the knowledge row said three; corrected beside the claim). A count under the lowest threshold of the year is exempt; over it is only over the customer half (the supply-volume test is not read), and \"Actual liability: NIL\" is now printed only when every year is under. The flat figure read a 200,000-customer supplier as MANDATORY in 2017. The new test goes red with the flat 150,000 restored.",
-    "substantive": true
-   },
-   {
-    "sha": "c33eadb95",
-    "at": "2026-12-09T19:37:29Z",
-    "subject": "advisor: the forward-years steer is archived with its Decision line (curriculum yes), and his two questions in it carry dispositions: the big piece is forward years gated by a backtest (focus row forward-years-generator-build), and \"how far away\" is answered by the preregistered 2019-2024 coverage backtest, not yet run",
-    "substantive": false
-   },
-   {
-    "sha": "b669df6a9",
-    "at": "2026-12-09T19:26:54Z",
-    "subject": "The household need weights are reached by a value-run reader, so the cited-constant red on origin clears. The reader compares a household only over days both arms settled, and an unmeasured comfort floor is no longer read as \"no breach\".",
-    "substantive": true
-   },
-   {
-    "sha": "e27846c16",
-    "at": "2026-12-09T19:24:36Z",
-    "subject": "The fabric trace spill is on by default: at 40 founders, spill off and spill on give the same sha256 for all 141 output keys, and the traces fall from 157 MB to 1.8 MB in the loop (prereg P14 holds)",
-    "substantive": true
-   },
-   {
-    "sha": "f3ed09381",
-    "at": "2026-12-09T19:04:35Z",
-    "subject": "delivery seat: merge origin/main into the direction landing (upstream does not touch its paths)",
-    "substantive": false
-   },
-   {
-    "sha": "d1ae19be6",
-    "at": "2026-12-09T18:54:06Z",
-    "subject": "[FOR-THE-DIRECTOR] i-am-reading-m3-14-nov-as: delivery seat: direction for the next stretch",
-    "substantive": false
-   },
-   {
-    "sha": "62754ccb9",
-    "at": "2026-12-09T18:34:47Z",
-    "subject": "The crisis shape is read at HEAD (f9fd26c18, two dice pooled): Q4 2023 GBP index x1.37 [0.69-3.17] against Ofgem's x1.87, so the 20 Oct NOT MET is not shown and no cure or driver change is made on it. The 2019 level rose from GBP 81 to 152 per behind account (about 3.6x low, not 7x), and 2024 still retreats (x1.09). The pre-registered prediction was wrong on the 2023 point and the lower bound and right on the retreat. The cause cannot be attributed across 36 simulation commits.",
-    "substantive": true
-   },
-   {
-    "sha": "27134be66",
-    "at": "2026-12-09T18:17:09Z",
-    "subject": "The forward-years page is published (K8, before any build, step 0 of the director's 9 Dec steer): published practice resamples whole historical weather years (NESO uses 34, 1984-2018, with demand and wind kept paired), nobody publishes a pass rule for a weather-and-price generator, and the record the world holds before 2019 has three winters, one year of daily SAP and a highest monthly gas price of \u00a325.4/MWh against 2022's annual mean of \u00a3100.3, so a pre-2019 fit is predicted to put under 1% of draws at 2022's gas level.",
-    "substantive": true
-   },
-   {
-    "sha": "93ef0419c",
-    "at": "2026-12-09T17:50:25Z",
-    "subject": "The leaver-hold book is graded (EH-M5): no closed account is issued a final notice, an agency rung or a withheld prepayment after its leave, and the hold fires 118 times, not about 75",
-    "substantive": false
    }
   ],
-  "substantive": 17,
-  "mechanical": 23,
+  "substantive": 18,
+  "mechanical": 22,
   "what_the_split_means": "A mechanical commit republishes an unchanged net -- the report, the dashboard, the state files. Counting those as work would make a quiet day look busy, so they are separated rather than filtered: they happened, they are just not progress."
  },
  "what_it_decided": {
   "available": true,
-  "oriented_at": "2026-12-10T06:23:29.329272+00:00",
+  "oriented_at": "2026-12-10T09:22:42.333324+00:00",
   "age_hours": 0.1,
   "expires_after_hours": 12.0,
   "live": true,
-  "thesis_read": "Five commits in three hours, two substantive, split 0 supplier, 0 world and 5 other. The thesis did not move. No previous-focus id was drawn, for a third stretch, but this time the cause is being removed rather than re-diagnosed: the executor drew focus-waits-through-only-a-focus-draw as a continuation, built the fix to background/delivery_lane.py::_focus_waited_through with its control, and its landing (land-se-seat-executor-1796883590) is in its gates now. Its message reads the live ledger at 6 against the limit of 3, so once it lands the next draw goes to focus. That item leaves focus because it is in hand, not because it is finished; the wrong row stays open until a focus id is actually drawn. What did move is the publish path: the c43e7d34dc book reached origin at 05:50 (4c8ec0c73) after the wedge was read as three site controls keyed to the last book (9958f2c9e), so the site no longer shows a week-old world. The marks-only ceiling curve graded its 400-founder point (390df0427: the peak, 5,018 MB, is set after the last fold), and f1600 runs. None of that is the thesis. The supplier's case still stands where it did: the per-customer arm does not beat the flat-rules twin at any interval that can tell, and the one test on code that reads no RF, EP5, is no closer for a ninth orientation. Its salvage is intact. So focus is the same three pieces of work, re-ordered for a draw that will now reach them: EP5 first, EP1's held-back ranking second (it needs no box), and the forward-years generator third, from salvage, because the director asked for it and nothing else unblocks his gate.",
+  "thesis_read": "This is the first stretch in three where the steer reached the work. All three previous focus ids were drawn, and all three landed. The draw fix (569c58596) did what it said. Fourteen commits, seven substantive, split 0 supplier, 2 world, 1 both and 11 other. The split understates the supplier: a201a2f10 (EP1) and c5ff58eef (EP5) are supplier work, filed as other and both. Against the thesis, it moved in two places and the verdict did not. First, held-back forward value now ranks the whole graded book with no account unvalued. I1's within-segment term is +0.138 [+0.109, +0.167] at 2020 (n=671) and +0.179 [+0.155, +0.202] at 2023 (n=984), and it is flat at 2022. That is inference showing up on history the model did not see, except in the year the market broke. Second, the EP5 feed is on origin: the prior-term margin a renewal sees can read the settlement run published by the renewal, not RF. So the member-against-flat-twin pair can, for the first time, test inference and not access. But the verdict is unchanged: the per-customer arm still does not beat the flat twin at any interval that can tell. The EP5 before leg is queued at f429381e26 behind the box, not behind any work, and its after leg waits on it. The weakest link is now the one that keeps eating finished work. EP1's Expert Hour was done: F1 and F2 are major, because the published report carries no I1 grade and prints legacy CLV unbridged, and F3 and F4 are fixed. It then died at the stale-copy door and was reset into salvage 47899894d7. That is the third finished build in fourteen hours lost this way, and the continuation that would re-draw it would redo the walk from scratch. Separately, D48's second blind Expert Hour has been waiting since 1 Dec for a published book that carries the meter-exchange flip. The c43e7d34dc book published at 05:50 does carry it (41edb5fcd5 is an ancestor), so billing accuracy's L3 step is drawable today and nothing has noticed.",
   "focus": [
    {
-    "id": "ep5-feed-lands-and-the-before-leg-queues",
-    "lane": "E_finance_treasury",
-    "side": "supplier",
-    "what": "Unstick the EP5 value test as one slice. Wait on no other item's file, and write each .sha yourself. (1) Land /var/tmp/se-ep5-feed-salvage/msg_finding.txt as a finding: tests/simulation/test_run_phase2b.py::test_a_win_from_a_gas_only_household_is_supplied_as_gas is red on clean origin (suspect 857de9a4e7). Then write /var/tmp/se-landed-ep5-gas-only-red-finding.sha. (2) Make the gas-only branch reachable by construction, with a unit-level gas-only case of _supply_won_switch, and never by weakening the reachability leg. (3) On a tree refreshed to origin, apply /var/tmp/se-ep5-feed-salvage/feed_on_5412bb428e.patch (simulation/settlement_run_series.py, simulation/run_phase2b.py, tests/simulation/test_a_renewal_before_rf_cannot_see_rf.py). Land it under SE_LANDED_SIGNAL=/var/tmp/se-landed-ep5-in-loop-feed-build.sha. (4) Read /var/tmp/longjob-ep5-value-pair-f429381e26.log. Recreate the before-leg worktree detached at f429381e26, and queue ep5-value-pair-f429381e26 again through launch_long_job; admission may hold it.",
-    "why": "It is the only member-against-flat-twin test on code that reads no RF; without it the value test grades access, not inference. Not drawn in nine orientations because the draw never reached focus, and the salvage in /var/tmp/se-ep5-feed-salvage is intact. Done means the gas-only test is green on origin, the feed is on origin with its .sha, and a before-leg unit is live or queued at f429381e26. The grade is not this item.",
-    "written_at": 1796884030.207
-   },
-   {
-    "id": "ep1-held-back-ranking-on-the-whole-book",
+    "id": "ep1-expert-hour-lands-from-47899894d7",
     "lane": "B_commercial",
     "side": "supplier",
-    "what": "EP1 L3 step 2, as EP1_clv_three_horizon's map row names it. Re-grade the held-back ranking of forward customer value on the whole graded book, not the 2020 snapshot alone, which closes prereg P5. Use the latest graded run output already on disk (the c43e7d34dc book published at 05:50 as docs/reports/run_output_latest.json.gz is the newest; /var/tmp/se-headbook-1e547960dc is the one before), and launch no book. Report the ranking against realised value with its interval and denominator, and add a 'Graded: ep1_clv_three_horizon' trailer.",
-    "why": "This is forward customer value tested on held-back history, and it needs no box. Done means P5 is graded on origin, held or missed, and EP1's row names step 3 (Expert Hour) as next.",
-    "written_at": 1796884030.207
+    "what": "Do NOT redo the Expert Hour: it is done, and salvage commit 47899894d7 in /var/tmp/se-seat-executor holds it (docs/staging/SEAT_FINDING_EP1_EXPERT_HOUR_THE_PUBLISHED_TABLE_DOES_NOT_CARRY_THE_RANKING_2026-12-10.md, docs/design/maturity_map.yaml, saas/reporting/annual_report.py, tests/saas/reporting/test_the_held_back_grade_door.py, tests/saas/reporting/test_three_horizon_clv_section.py). On a tree refreshed to origin, take the finding, the map row and the two test files as they are. For saas/reporting/annual_report.py, start from HEAD (keep LIMITATION_SWITCH_LEVEL_IS_THE_REGIME from c5ff58eef) and re-apply only the F3 (_margin_basis_line unwrap) and F4 (caveat printed once) hunks. Re-run both tests and their mutations. Reuse the message in /var/tmp/longjob-land-se-seat-executor-1796891722.argv.json, and land under SE_LANDED_SIGNAL=/var/tmp/se-landed-ep1-expert-hour-on-the-published-table.sha. Then dispose of continuation ep1-expert-hour-on-the-published-table as landed under this commit.",
+    "why": "This is EP1's L3 step 3, forward value tested on held-back history and hardened. The work is finished and is one stale file from origin. Until that .sha exists, ep1-publish-the-i1-ranking-in-the-report (F1/F2: the I1 grade on the page, legacy CLV bridged) cannot be drawn, and the live continuation would redo the walk. Done means the finding and fixes are on origin, the .sha exists, and the publish continuation is released.",
+    "written_at": 1796894829.401
    },
    {
-    "id": "forward-years-generator-lands-from-062ccde313",
-    "lane": "W1_market_weather",
-    "side": "world",
-    "what": "The generator is already built; do not rebuild it. Take sim/forward_year_generator.py, tests/sim/test_forward_year_generator.py and any curriculum/orphan-ratchet paths from salvage commit 062ccde313 in /var/tmp/se-seat-executor, and no observability churn. Put them on a tree refreshed to origin. Run tests/architecture/test_a_world_constant_cites_its_anchor_or_is_a_labelled_range.py. Give every new bare world constant it names an anchor or a labelled range in that register, citing docs/market_research where a source exists and carrying a named GAP where none does, never a picked number. Re-run the cutoff control and its mutation. Reuse the message in /var/tmp/longjob-land-se-seat-executor-1796860460.argv.json, and land under SE_LANDED_SIGNAL=/var/tmp/se-landed-forward-years-generator-build.sha.",
-    "why": "It is the director's named piece (steer 9 Dec 17:29). It has been built twice and lost twice at a gate; salvage 062ccde313 is still readable. Done means the generator is on origin and /var/tmp/se-landed-forward-years-generator-build.sha exists.",
-    "unblocks": "forward-years-backtest-prereg-and-grade: the director's gate on forward-year books, across which the supplier's forward customer value and hedging are to be tested beyond the 2016-2025 record.",
-    "written_at": 1796873251.079
+    "id": "d48-second-blind-expert-hour-on-the-c43e7d34dc-book",
+    "lane": "D_billing_metering",
+    "side": "supplier",
+    "what": "Run D48_billing_accuracy_the_company_measures_what_it_billed_against_what_was_used's second blind Expert Hour (cold-eyes-walk skill). Use the c43e7d34dc book published at 05:50 today; its producing commit carries the 1 Dec SMART_METER_EXCHANGE flip, since 41edb5fcd5 is an ancestor. Read the D48 figures as published: estimated against actual reads, true-ups, back-billing limits and the unbilled accrual. Score them as a revenue-assurance head would, with priors written before the pixels. Read the 1 Dec section of docs/staging/records/SEAT_PREREG_THE_SMART_METER_EXCHANGE_SWITCH_FOR_D48_2026-11-15.md and the 14 Oct FAIL's finding first. File the result. Then move D48's map row to L3 if it passes, or file the majors and keep it at 2.",
+    "why": "Billing accuracy heads the supplier priority order. Since 1 Dec this has been D48's only named L3 blocker, and that premise was met at 05:50 without any draw noticing. A pass also gives the B7-to-D48 pair a belief to measure in the gap ledger, which B7's L3 wall waits on. Done means the walk is filed on origin and D48's row records the outcome either way.",
+    "written_at": 1796894829.401
+   },
+   {
+    "id": "a-died-executor-landing-leaves-a-continuation-naming-its-salvage",
+    "lane": "H_harness",
+    "side": "other",
+    "what": "In background/seat_executor.py: when an executor landing exits non-zero (bounded_landing), write a seat_continuation row before the worktree is reset. The row names the died job, the salvage sha that background/fork_salvage.py preserved, the refused paths and the refusal line read from the landing log. Its what is 'land from salvage <sha>; do not rebuild'. Add a control that fails a died landing whose salvage no continuation names, with mutation proof. Prove it on today's case: 1796891722 should yield a row naming 47899894d7.",
+    "why": "Three finished builds in fourteen hours have died at a gate and been reset into salvage on no remote ref: 25d8b7aa13, 062ccde313 and 47899894d7. Each cost a seat orientation to find, or a rebuild. This is the open 'two different gates' wrong row. Done means the control is on origin and the next died landing appears in the continuation queue with its salvage, without a seat reading a log.",
+    "written_at": 1796894829.401
    }
   ],
   "not_now": [
    {
-    "what": "Keeping focus-waits-through-only-a-focus-draw in focus until it lands.",
-    "why": "It is drawn and its landing (1796883590) is in its gates. Listing it again would make it the first focus id the fixed draw serves, and it would spend that draw on finished work. If the landing dies, the next orientation re-issues it under a fresh id."
+    "what": "Pre-empting marks-curve-f1600 or the head-green census so the EP5 before leg gets the box.",
+    "why": "f1600 is the director's own ceiling steer. It waited eight hours and started at about 09:20, so killing it throws that away. EP5 needs no further work, only room, and admission orders that, not this record. EP1 and D48 need no box meanwhile."
    },
    {
-    "what": "Re-issuing EP5, EP1 and the generator under fresh ids.",
-    "why": "The draw count was the cause, not the ids (the 03:23 finding still holds: none of these has a ledger row). Fresh ids would orphan the history the director reviews."
+    "what": "A focus item for the forward-years backtest prereg.",
+    "why": "Its continuation (forward-years-backtest-prereg-and-grade) is released now that /var/tmp/se-landed-forward-years-generator-build.sha exists, so the draw offers it unaided. Repeating it in focus would spend a focus slot on queued work, and it is world-side while two supplier items are drawable."
+   },
+   {
+    "what": "A read-only diagnosis of why the live renewal belief ranks leavers backwards.",
+    "why": "wrong_triage already owns it as a fix: the corrected belief exists default-off, and the policy that carries it waits on a clean-book grade, which EP5's pair is. Diagnosing it again would re-derive a known answer."
    },
    {
     "what": "The unwatched-edge fix in background/delivery_seat.py dead_edges().",
-    "why": "It is a false alarm in the brief, not a lost result. With the draw only now opening to focus, the slot goes to supplier work. Its fate goes in wrong_triage.yaml by its 15 Dec line."
-   },
-   {
-    "what": "Re-issuing the P1 \u00a30 trace (renewal-belief-p1-household-side-zero-trace).",
-    "why": "P1 is graded cannot-tell against the flat twin either way (b7fbdd12d). EP5 is the honest value test, and a trace of a default-off belief loses to it."
-   },
-   {
-    "what": "Pre-empting marks-curve-f1600 to make room on the box for the EP5 before leg.",
-    "why": "The box has about 13.7 GB available, and admission already holds long jobs. EP5's first three steps are landings that need no book. Only step 4 queues a run, and admission decides that, not this record."
+    "why": "It is a false alarm in the brief, not a lost result. The died-landing class loses real work, so it takes the one machine slot. Its fate goes in wrong_triage.yaml by 15 Dec."
    },
    {
     "what": "Reaping or landing the 12 worktrees whose commits no remote ref holds.",
-    "why": "Most are October salvage of finished or abandoned runs. /var/tmp/w238-validator-wt (06:19 today) is a live lane's. None blocks a supplier result."
+    "why": "Most are October salvage of finished or abandoned runs. /var/tmp/se-marks-curve (06:44 today) is a live lane's. None blocks a supplier result. EP1's salvage sits in /var/tmp/se-seat-executor's reflog and is focus 1."
    }
   ],
   "for_the_director": [
@@ -361,9 +356,9 @@
   "problems": [
    {
     "key": "triage:the-live-renewal-belief-ranks-leavers-backwards",
-    "what": "THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged in default code; the own-book probe is focus 3. P1's pair is running. 09:24 8 Dec -- unchanged in default code. The own-book probe was graded (b45dd5adb): it moves 2024-25 P(leave) by -0.09 to -0.105, away from the world, so no build. The fix-ender half is parked on the fixed-account series GAP. P1 is still running and grades the 2019-23 half. 12:20 8 Dec -- unchanged; P1 still running. 15:22 8 Dec -- unchanged in default code. P1's cut_off half has read out (member and control files exist), and cut_on has been running 2h33m. There is no grade yet. 18:22 8 Dec -- unchanged in default code. P1's cut_on half is still running (5h33m, 7.3 GB); cut_on has written no file yet, so there is no grade. 21:22 8 Dec -- unchanged in default code. P1's cut_on half is still running (8h33m, 10.2 GB) and has written no file yet, so there is no grade. 00:21 9 Dec -- unchanged in default code. P1's cut_on half is still running (twin_off child up 2h46m at 6.1 GB); cut_on has still written no file, so there is no grade. 03:22 9 Dec -- unchanged in default code. CORRECTION to my 00:21 line: cut_on had already written member and control files at 21:35 on 8 Dec, so 'cut_on has still written no file' was wrong when I wrote it. P1 is on its third configuration, twin_off (child up 5h46m at 7.0 GB); there is still no grade. 06:24 9 Dec -- unchanged in default code. P1 is still on twin_off (child up 8h48m at 9.6 GB) and has written no grade. 09:22 9 Dec -- unchanged in default code. P1 is on its fourth configuration, twin_on (child up 2h39m at 6.9 GB), and has written no grade. 12:24 9 Dec -- unchanged in default code. P1 has written twin_off's member and control files and is on twin_on, its fourth and last configuration (child up 5h41m at 6.8 GB). No grade yet. 15:21 9 Dec -- unchanged in default code. P1 has written twin_off and is on twin_on, its last configuration (child up 8h37m at 9.4 GB); twin_on has written no file and there is no grade. The earlier configurations took about 9-15h each, so I cannot yet say when it reads out. 18:23 9 Dec -- unchanged in default code. P1 read out and is graded (b7fbdd12d): not void, and it lifts the 2019-20 believed P(leave) from 0.35/0.33 to 0.51/0.49 against a world of 0.68/0.67, but about half of that gap's shrink is the lower offer moving the world toward the belief, G1 (household gain) is about \u00a30 against +\u00a32 predicted, and the 2021 row is refuted. P1 stays default-off, so the live belief that ranks leavers backwards is unchanged. The \u00a30 is traced by continuation renewal-belief-p1-household-side-zero-trace (read only). 21:21 9 Dec -- unchanged in default code. The P1 \u00a30 trace (renewal-belief-p1-household-side-zero-trace) is queued, not drawn. 00:23 10 Dec -- unchanged in default code. The P1 \u00a30 trace (renewal-belief-p1-household-side-zero-trace) is no longer in the live continuation queue and was never drawn, so it fell out unworked. I am not re-issuing it this stretch (not_now): EP5 is the route to the value test, and P1 is graded cannot-tell. 10 Dec 03:23 -- unchanged in default code. Not worked this stretch, by choice: EP5 is the route to the value test. 10 Dec 06:23 -- unchanged in default code. Not worked this stretch, by choice: EP5 is the route to the value test.",
-    "last_at": "2026-12-10T06:23:29.329272+00:00",
-    "first_at": "2026-12-06T00:20:29.084923+00:00",
+    "what": "THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged in default code; the own-book probe is focus 3. P1's pair is running. 09:24 8 Dec -- unchanged in default code. The own-book probe was graded (b45dd5adb): it moves 2024-25 P(leave) by -0.09 to -0.105, away from the world, so no build. The fix-ender half is parked on the fixed-account series GAP. P1 is still running and grades the 2019-23 half. 12:20 8 Dec -- unchanged; P1 still running. 15:22 8 Dec -- unchanged in default code. P1's cut_off half has read out (member and control files exist), and cut_on has been running 2h33m. There is no grade yet. 18:22 8 Dec -- unchanged in default code. P1's cut_on half is still running (5h33m, 7.3 GB); cut_on has written no file yet, so there is no grade. 21:22 8 Dec -- unchanged in default code. P1's cut_on half is still running (8h33m, 10.2 GB) and has written no file yet, so there is no grade. 00:21 9 Dec -- unchanged in default code. P1's cut_on half is still running (twin_off child up 2h46m at 6.1 GB); cut_on has still written no file, so there is no grade. 03:22 9 Dec -- unchanged in default code. CORRECTION to my 00:21 line: cut_on had already written member and control files at 21:35 on 8 Dec, so 'cut_on has still written no file' was wrong when I wrote it. P1 is on its third configuration, twin_off (child up 5h46m at 7.0 GB); there is still no grade. 06:24 9 Dec -- unchanged in default code. P1 is still on twin_off (child up 8h48m at 9.6 GB) and has written no grade. 09:22 9 Dec -- unchanged in default code. P1 is on its fourth configuration, twin_on (child up 2h39m at 6.9 GB), and has written no grade. 12:24 9 Dec -- unchanged in default code. P1 has written twin_off's member and control files and is on twin_on, its fourth and last configuration (child up 5h41m at 6.8 GB). No grade yet. 15:21 9 Dec -- unchanged in default code. P1 has written twin_off and is on twin_on, its last configuration (child up 8h37m at 9.4 GB); twin_on has written no file and there is no grade. The earlier configurations took about 9-15h each, so I cannot yet say when it reads out. 18:23 9 Dec -- unchanged in default code. P1 read out and is graded (b7fbdd12d): not void, and it lifts the 2019-20 believed P(leave) from 0.35/0.33 to 0.51/0.49 against a world of 0.68/0.67, but about half of that gap's shrink is the lower offer moving the world toward the belief, G1 (household gain) is about \u00a30 against +\u00a32 predicted, and the 2021 row is refuted. P1 stays default-off, so the live belief that ranks leavers backwards is unchanged. The \u00a30 is traced by continuation renewal-belief-p1-household-side-zero-trace (read only). 21:21 9 Dec -- unchanged in default code. The P1 \u00a30 trace (renewal-belief-p1-household-side-zero-trace) is queued, not drawn. 00:23 10 Dec -- unchanged in default code. The P1 \u00a30 trace (renewal-belief-p1-household-side-zero-trace) is no longer in the live continuation queue and was never drawn, so it fell out unworked. I am not re-issuing it this stretch (not_now): EP5 is the route to the value test, and P1 is graded cannot-tell. 10 Dec 03:23 -- unchanged in default code. Not worked this stretch, by choice: EP5 is the route to the value test. 10 Dec 06:23 -- unchanged in default code. Not worked this stretch, by choice: EP5 is the route to the value test. 10 Dec 09:22 -- unchanged in default code. Not worked this stretch, by choice: EP5's before leg is queued, and the corrected belief's route stays the one wrong_triage owns.",
+    "last_at": "2026-12-10T09:22:42.333324+00:00",
+    "first_at": "2026-12-06T12:22:18.864425+00:00",
     "times_listed": 33,
     "corrected": false,
     "fate": "fix",
@@ -374,9 +369,9 @@
    },
    {
     "key": "triage:metered-electricity-barely-moves-year-to-year",
-    "what": "THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged. 09:24 8 Dec -- unchanged. 12:20 8 Dec -- unchanged. 15:22 8 Dec -- unchanged. 18:22 8 Dec -- unchanged. 21:22 8 Dec -- unchanged. 00:21 9 Dec -- unchanged. 03:22 9 Dec -- unchanged. 06:24 9 Dec -- unchanged. 09:22 9 Dec -- unchanged. 12:24 9 Dec -- unchanged. 15:21 9 Dec -- unchanged. 18:23 9 Dec -- unchanged. 21:21 9 Dec -- unchanged. 00:23 10 Dec -- unchanged. 10 Dec 03:23 -- unchanged. 10 Dec 06:23 -- unchanged.",
-    "last_at": "2026-12-10T06:23:29.329272+00:00",
-    "first_at": "2026-12-06T00:20:29.084923+00:00",
+    "what": "THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged. 09:24 8 Dec -- unchanged. 12:20 8 Dec -- unchanged. 15:22 8 Dec -- unchanged. 18:22 8 Dec -- unchanged. 21:22 8 Dec -- unchanged. 00:21 9 Dec -- unchanged. 03:22 9 Dec -- unchanged. 06:24 9 Dec -- unchanged. 09:22 9 Dec -- unchanged. 12:24 9 Dec -- unchanged. 15:21 9 Dec -- unchanged. 18:23 9 Dec -- unchanged. 21:21 9 Dec -- unchanged. 00:23 10 Dec -- unchanged. 10 Dec 03:23 -- unchanged. 10 Dec 06:23 -- unchanged. 10 Dec 09:22 -- unchanged.",
+    "last_at": "2026-12-10T09:22:42.333324+00:00",
+    "first_at": "2026-12-06T12:22:18.864425+00:00",
     "times_listed": 33,
     "corrected": false,
     "fate": "fix",
@@ -387,9 +382,9 @@
    },
    {
     "key": "triage:settlement-books-no-standing-charge-the-bill-charges",
-    "what": "THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged; latent. 09:24 8 Dec -- unchanged; latent. 12:20 8 Dec -- unchanged; latent. 15:22 8 Dec -- unchanged; latent. 18:22 8 Dec -- unchanged; latent. 21:22 8 Dec -- unchanged; latent. 00:21 9 Dec -- unchanged; latent. 03:22 9 Dec -- unchanged; latent. 06:24 9 Dec -- unchanged; latent. 09:22 9 Dec -- unchanged; latent. 12:24 9 Dec -- unchanged; latent. 15:21 9 Dec -- unchanged; latent. 18:23 9 Dec -- unchanged; latent. 21:21 9 Dec -- unchanged; latent. 00:23 10 Dec -- unchanged; latent. 10 Dec 03:23 -- unchanged; latent. 10 Dec 06:23 -- unchanged; latent.",
-    "last_at": "2026-12-10T06:23:29.329272+00:00",
-    "first_at": "2026-12-06T00:20:29.084923+00:00",
+    "what": "THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged; latent. 09:24 8 Dec -- unchanged; latent. 12:20 8 Dec -- unchanged; latent. 15:22 8 Dec -- unchanged; latent. 18:22 8 Dec -- unchanged; latent. 21:22 8 Dec -- unchanged; latent. 00:21 9 Dec -- unchanged; latent. 03:22 9 Dec -- unchanged; latent. 06:24 9 Dec -- unchanged; latent. 09:22 9 Dec -- unchanged; latent. 12:24 9 Dec -- unchanged; latent. 15:21 9 Dec -- unchanged; latent. 18:23 9 Dec -- unchanged; latent. 21:21 9 Dec -- unchanged; latent. 00:23 10 Dec -- unchanged; latent. 10 Dec 03:23 -- unchanged; latent. 10 Dec 06:23 -- unchanged; latent. 10 Dec 09:22 -- unchanged; latent.",
+    "last_at": "2026-12-10T09:22:42.333324+00:00",
+    "first_at": "2026-12-06T12:22:18.864425+00:00",
     "times_listed": 33,
     "corrected": false,
     "fate": "fix",
@@ -400,9 +395,9 @@
    },
    {
     "key": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief",
-    "what": "THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged in value. P1's pair was admitted at 03:31:28Z, and cut_off is running. 09:24 8 Dec -- unchanged in value. cut_off has reached June 2025 after six hours, with three configurations still to go, so the grade is most of a day away. EP5 step 3 (focus 1) removes the RF access the value arm still reads. 12:20 8 Dec -- unchanged in value. EP5 step 3 landed (bbd08da3f, 81dca03e9), so the arm no longer reads RF in code, but P1 predates it. cut_off's log now prints late December 2024, so the June 2025 reading above may have been wrong; I cannot yet say. 15:22 8 Dec -- unchanged in value. On the June 2025 question: cut_off has finished and written member_13131_14141.json and control_13131_14141.json, and cut_on is now running, so the configuration did finish. Whether the earlier log reading was wrong no longer matters to the grade. 18:22 8 Dec -- unchanged in value. P1 still runs and still predates bbd08da3f5. Focus 2 now queues the first member/flat-twin pair on code that reads no RF. 21:22 8 Dec -- unchanged in value. P1 still predates bbd08da3f5, and NOT CORRECTED on my side: the pair on code that reads no RF, my focus 2 at 18:22, was never drawn. /var/tmp/se-valuepair-EP5 does not exist and no queued unit names it. Focus 1 now re-hands it as a Lane 0 slice. 00:21 9 Dec -- unchanged in value. The pair at f429381e26 is pre-registered (717d9b6f4) and queued (longjob-ep5-value-pair-f429381e26-queued, live), but its own prereg says the in-loop prior-term margin still reads RF (run_phase2b.py:6555), so it is the BEFORE leg, not the honest test. The after leg waits on the in-loop settlement-run feed (focus 3). 03:22 9 Dec -- unchanged in value. The before leg is still queued; the in-loop feed (focus 3) was drawn as ep5-in-loop-prior-term-margin-reads-the-booked-run and landed nothing, and its own paths are clean. 06:24 9 Dec -- unchanged in value. The feed is BUILT but not landed: /var/tmp/se-seat-executor holds it (settlement_run_series.py +91, run_phase2b.py +41, control tests/simulation/test_a_renewal_before_rf_cannot_see_rf.py, after-leg prereg), and its landing 1796794272 died at the test gate on tests/simulation/test_run_phase2b.py::test_a_win_from_a_gas_only_household_is_supplied_as_gas (1 failed of 1,232). I cannot yet say whether that red is the feed's own or origin's. The after leg is queued (ep5-value-pair-after-feed, pid 1909861) and waits on the feed's .sha. Focus 1. 09:22 9 Dec -- unchanged in value, and further from a grade than I said. The BEFORE leg (ep5-value-pair-f429381e26) died at 06:48Z at its own pin check ('worktree HEAD is not f429381e26'), so /var/tmp/se-valuepair-EP5/default/* will never exist and the after leg has nothing to be graded against. The feed is still unlanded: the gas-only red was triaged as ORIGIN's (clean 33076b7c7c, the test alone, 803 s; suspect 857de9a4e7), but that finding was written to /var/tmp/se-ep5-feed-salvage/msg_finding.txt and never landed, and the feed's continuation waits on /var/tmp/se-landed-ep5-gas-only-red-finding.sha, which only that landing writes. Focus 1 unsticks both. 12:24 9 Dec -- unchanged in value, and no closer. My 09:22 focus 1 was not drawn. /var/tmp/se-landed-ep5-gas-only-red-finding.sha and the feed's .sha do not exist, /var/tmp/se-valuepair-EP5/ is still empty, and no before-leg unit is live. The after leg's queue unit (pid 2179304) is live but has no before leg to be graded against. It is re-issued as focus 1. 15:21 9 Dec -- unchanged in value, and no closer, for the fourth orientation. My 12:24 focus 1 was not drawn: /var/tmp/se-landed-ep5-gas-only-red-finding.sha and /var/tmp/se-landed-ep5-in-loop-feed-build.sha do not exist, /var/tmp/se-valuepair-EP5/ is still empty, and no before-leg unit is live. The salvage (msg_finding.txt, feed_on_5412bb428e.patch) is still in /var/tmp/se-ep5-feed-salvage. It stays focus, behind the one-line origin red that refuses this record. 18:23 9 Dec -- unchanged in value. P1's grade (b7fbdd12d) reads the arm against the flat twin at cannot tell with P1 off (-\u00a30.14 [-0.69, +0.21]) and on (+\u00a30.06 [-0.06, +0.24]), so P1 is not the route. EP5 is no closer for a fifth orientation: neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists, /var/tmp/se-valuepair-EP5/ holds only its README, and no before-leg unit is live, while the after leg's queue unit (pid 2179304, 10h45m) waits with nothing to be graded against. My 15:21 focus 2 was not drawn; the executor served continuations first. Focus 2 again. 21:21 9 Dec -- unchanged in value, and no closer for a sixth orientation. Neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists, /var/tmp/se-valuepair-EP5/ is empty, and no before-leg unit is live; the after leg's queue unit (pid 2179304, 13h40m) still waits. My 18:23 focus 2 was not drawn: the one focus draw this stretch went to focus 1. It is focus 1 now. 00:23 10 Dec -- unchanged in value, and no closer for a seventh orientation: neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists, /var/tmp/se-valuepair-EP5/ is empty, and no before-leg unit is live. Focus[0] ep5-in-loop-feed-build was not drawn. The likelier cause is the id, not the position: the draw ledger holds a row for it from 03:19Z 9 Dec with a landing already bound (docs/market_research/elexon_settlement_run_timetable_verified.md), so every re-issue since has carried that history. Re-issued as focus 1 under a fresh id, ep5-feed-lands-and-the-before-leg-queues. 10 Dec 03:23 -- unchanged in value, and no closer for an eighth orientation. Neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists and /var/tmp/se-valuepair-EP5/ is empty. The before leg's log still ends at its pin refusal (worktree HEAD is not f429381e26), and the salvage (msg_finding.txt, feed_on_5412bb428e.patch) is intact. ep5-feed-lands-and-the-before-leg-queues has no draw-ledger row, so it was never drawn. The cause is the draw count, not the id (see the new draw row). It stays focus under the same id, now second. 10 Dec 06:23 -- unchanged in value, and no closer for a ninth orientation: neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists, and /var/tmp/se-valuepair-EP5/ is empty. ep5-feed-lands-and-the-before-leg-queues still has no draw-ledger row. The salvage in /var/tmp/se-ep5-feed-salvage is intact. The draw fix is landing now (see the draw row), so this is focus 1.",
-    "last_at": "2026-12-10T06:23:29.329272+00:00",
-    "first_at": "2026-12-06T00:20:29.084923+00:00",
+    "what": "THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged in value. P1's pair was admitted at 03:31:28Z, and cut_off is running. 09:24 8 Dec -- unchanged in value. cut_off has reached June 2025 after six hours, with three configurations still to go, so the grade is most of a day away. EP5 step 3 (focus 1) removes the RF access the value arm still reads. 12:20 8 Dec -- unchanged in value. EP5 step 3 landed (bbd08da3f, 81dca03e9), so the arm no longer reads RF in code, but P1 predates it. cut_off's log now prints late December 2024, so the June 2025 reading above may have been wrong; I cannot yet say. 15:22 8 Dec -- unchanged in value. On the June 2025 question: cut_off has finished and written member_13131_14141.json and control_13131_14141.json, and cut_on is now running, so the configuration did finish. Whether the earlier log reading was wrong no longer matters to the grade. 18:22 8 Dec -- unchanged in value. P1 still runs and still predates bbd08da3f5. Focus 2 now queues the first member/flat-twin pair on code that reads no RF. 21:22 8 Dec -- unchanged in value. P1 still predates bbd08da3f5, and NOT CORRECTED on my side: the pair on code that reads no RF, my focus 2 at 18:22, was never drawn. /var/tmp/se-valuepair-EP5 does not exist and no queued unit names it. Focus 1 now re-hands it as a Lane 0 slice. 00:21 9 Dec -- unchanged in value. The pair at f429381e26 is pre-registered (717d9b6f4) and queued (longjob-ep5-value-pair-f429381e26-queued, live), but its own prereg says the in-loop prior-term margin still reads RF (run_phase2b.py:6555), so it is the BEFORE leg, not the honest test. The after leg waits on the in-loop settlement-run feed (focus 3). 03:22 9 Dec -- unchanged in value. The before leg is still queued; the in-loop feed (focus 3) was drawn as ep5-in-loop-prior-term-margin-reads-the-booked-run and landed nothing, and its own paths are clean. 06:24 9 Dec -- unchanged in value. The feed is BUILT but not landed: /var/tmp/se-seat-executor holds it (settlement_run_series.py +91, run_phase2b.py +41, control tests/simulation/test_a_renewal_before_rf_cannot_see_rf.py, after-leg prereg), and its landing 1796794272 died at the test gate on tests/simulation/test_run_phase2b.py::test_a_win_from_a_gas_only_household_is_supplied_as_gas (1 failed of 1,232). I cannot yet say whether that red is the feed's own or origin's. The after leg is queued (ep5-value-pair-after-feed, pid 1909861) and waits on the feed's .sha. Focus 1. 09:22 9 Dec -- unchanged in value, and further from a grade than I said. The BEFORE leg (ep5-value-pair-f429381e26) died at 06:48Z at its own pin check ('worktree HEAD is not f429381e26'), so /var/tmp/se-valuepair-EP5/default/* will never exist and the after leg has nothing to be graded against. The feed is still unlanded: the gas-only red was triaged as ORIGIN's (clean 33076b7c7c, the test alone, 803 s; suspect 857de9a4e7), but that finding was written to /var/tmp/se-ep5-feed-salvage/msg_finding.txt and never landed, and the feed's continuation waits on /var/tmp/se-landed-ep5-gas-only-red-finding.sha, which only that landing writes. Focus 1 unsticks both. 12:24 9 Dec -- unchanged in value, and no closer. My 09:22 focus 1 was not drawn. /var/tmp/se-landed-ep5-gas-only-red-finding.sha and the feed's .sha do not exist, /var/tmp/se-valuepair-EP5/ is still empty, and no before-leg unit is live. The after leg's queue unit (pid 2179304) is live but has no before leg to be graded against. It is re-issued as focus 1. 15:21 9 Dec -- unchanged in value, and no closer, for the fourth orientation. My 12:24 focus 1 was not drawn: /var/tmp/se-landed-ep5-gas-only-red-finding.sha and /var/tmp/se-landed-ep5-in-loop-feed-build.sha do not exist, /var/tmp/se-valuepair-EP5/ is still empty, and no before-leg unit is live. The salvage (msg_finding.txt, feed_on_5412bb428e.patch) is still in /var/tmp/se-ep5-feed-salvage. It stays focus, behind the one-line origin red that refuses this record. 18:23 9 Dec -- unchanged in value. P1's grade (b7fbdd12d) reads the arm against the flat twin at cannot tell with P1 off (-\u00a30.14 [-0.69, +0.21]) and on (+\u00a30.06 [-0.06, +0.24]), so P1 is not the route. EP5 is no closer for a fifth orientation: neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists, /var/tmp/se-valuepair-EP5/ holds only its README, and no before-leg unit is live, while the after leg's queue unit (pid 2179304, 10h45m) waits with nothing to be graded against. My 15:21 focus 2 was not drawn; the executor served continuations first. Focus 2 again. 21:21 9 Dec -- unchanged in value, and no closer for a sixth orientation. Neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists, /var/tmp/se-valuepair-EP5/ is empty, and no before-leg unit is live; the after leg's queue unit (pid 2179304, 13h40m) still waits. My 18:23 focus 2 was not drawn: the one focus draw this stretch went to focus 1. It is focus 1 now. 00:23 10 Dec -- unchanged in value, and no closer for a seventh orientation: neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists, /var/tmp/se-valuepair-EP5/ is empty, and no before-leg unit is live. Focus[0] ep5-in-loop-feed-build was not drawn. The likelier cause is the id, not the position: the draw ledger holds a row for it from 03:19Z 9 Dec with a landing already bound (docs/market_research/elexon_settlement_run_timetable_verified.md), so every re-issue since has carried that history. Re-issued as focus 1 under a fresh id, ep5-feed-lands-and-the-before-leg-queues. 10 Dec 03:23 -- unchanged in value, and no closer for an eighth orientation. Neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists and /var/tmp/se-valuepair-EP5/ is empty. The before leg's log still ends at its pin refusal (worktree HEAD is not f429381e26), and the salvage (msg_finding.txt, feed_on_5412bb428e.patch) is intact. ep5-feed-lands-and-the-before-leg-queues has no draw-ledger row, so it was never drawn. The cause is the draw count, not the id (see the new draw row). It stays focus under the same id, now second. 10 Dec 06:23 -- unchanged in value, and no closer for a ninth orientation: neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists, and /var/tmp/se-valuepair-EP5/ is empty. ep5-feed-lands-and-the-before-leg-queues still has no draw-ledger row. The salvage in /var/tmp/se-ep5-feed-salvage is intact. The draw fix is landing now (see the draw row), so this is focus 1. 10 Dec 09:22 -- unchanged in value, but every code step is now done. The feed landed (c5ff58eef, /var/tmp/se-landed-ep5-in-loop-feed-build.sha 08:50), the gas-only control is green by construction (0aadeb64e), and /var/tmp/se-valuepair-EP5-wt is at f429381e26. The before leg is queued (pid 2306712) and held only by memory: marks-curve-f1600 started at about 09:20 (14 GB declared) and the head-green census holds about 12 GB. The after leg (pid 2416076) waits on it. No grade yet.",
+    "last_at": "2026-12-10T09:22:42.333324+00:00",
+    "first_at": "2026-12-06T12:22:18.864425+00:00",
     "times_listed": 33,
     "corrected": false,
     "fate": "fix",
@@ -413,10 +408,10 @@
    },
    {
     "key": "text:the shared tree carries another lane's uncommitted edit to tests/tools/test_site1_proof_crawlability.py, and it reds tests/architecture/test_a_control_reads_python_as_code.py::test_the_floor_holds_and_no_row_is_stale",
-    "what": "THE MACHINE'S, NEW. The shared tree carries another lane's uncommitted edit to tests/tools/test_site1_proof_crawlability.py, and it reds tests/architecture/test_a_control_reads_python_as_code.py::test_the_floor_holds_and_no_row_is_stale. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged (13+/11-). 09:24 8 Dec -- unchanged; no landing died on it this stretch. 12:20 8 Dec -- still modified in the tree; no landing died on it. 15:22 8 Dec -- still modified in the tree. No landing died on it; 1796734671 died on a different red. 18:22 8 Dec -- still modified in the tree. No landing died on it this stretch. 21:22 8 Dec -- still modified in the tree. No landing died on it this stretch. 00:21 9 Dec -- still modified in the tree. No landing died on it this stretch. Its 7-day triage line is 14 Dec. 03:22 9 Dec -- still modified in the tree. No landing died on it this stretch; 1796784902 died on test_every_settling_domestic_premise_reads_a_complete_stored_cell. Its 7-day triage line is 14 Dec. 06:24 9 Dec -- still modified in the tree. No landing died on it this stretch: 1796794272 died on the gas-only-win test, and 1796787107 died after landing 84f6a318d, at the promotion step. Its 7-day triage line is 14 Dec. 09:22 9 Dec -- still modified in the tree. No landing died on it this stretch: 1796797801, 1796799241 and 1796804087 died for other reasons (1796804087 at promotion, on three uncommitted test edits in the executor worktree). Its 7-day triage line is 14 Dec. 12:24 9 Dec -- still modified in the tree (13+/11-), and a landing DID die partly on it this stretch: 1796812062 (the need-weights build) died at 10:52Z on three reds, this one plus test_harness_page_figures (B7 has no plain pair name) and the world-constant register. Its successor landed it as 7fd725e49 at 11:36. Its 7-day triage line is 14 Dec. 15:21 9 Dec -- still modified in the tree (13+/11-). No landing died on it this stretch. 1796825085 died on the same control, but for a new row: tools/need_weighted_value_verdict.py build_outcomes reads Python as text. Its 7-day triage line is 14 Dec. 18:23 9 Dec -- still modified in the tree (13+/11-). No landing died on it this stretch: three executor landings died on the stale-copy door and one on the archive-question gate. Its 7-day triage line is 14 Dec. 21:21 9 Dec -- still modified in the tree. No landing died on it this stretch: 1796844394 died at promotion on the ECO edits in the executor worktree (landed after as 0f25adefd), and 1796849322 died at the orphan ratchet. Its 7-day triage line is 14 Dec. 00:23 10 Dec -- still modified in the tree (13+/11-). No landing died on it this stretch: 1796850637 died on two hunks in tests/simulation/test_phase24a_ic_customer.py, 1796857197 on uncommitted test edits in the executor worktree, and 1796860460 on the world-constant register. Its 7-day triage line is 14 Dec. 10 Dec 03:23 -- still modified in the tree. No landing died on it this stretch: the three executor landings that ended this stretch all succeeded. Its 7-day triage line is 14 Dec. 10 Dec 06:23 -- still modified in the tree. No landing died on it this stretch: 1796882293 landed 390df0427, and 1796883590 is still in its gates. Its 7-day triage line is 14 Dec.",
-    "last_at": "2026-12-10T06:23:29.329272+00:00",
+    "what": "THE MACHINE'S, NEW. The shared tree carries another lane's uncommitted edit to tests/tools/test_site1_proof_crawlability.py, and it reds tests/architecture/test_a_control_reads_python_as_code.py::test_the_floor_holds_and_no_row_is_stale. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged (13+/11-). 09:24 8 Dec -- unchanged; no landing died on it this stretch. 12:20 8 Dec -- still modified in the tree; no landing died on it. 15:22 8 Dec -- still modified in the tree. No landing died on it; 1796734671 died on a different red. 18:22 8 Dec -- still modified in the tree. No landing died on it this stretch. 21:22 8 Dec -- still modified in the tree. No landing died on it this stretch. 00:21 9 Dec -- still modified in the tree. No landing died on it this stretch. Its 7-day triage line is 14 Dec. 03:22 9 Dec -- still modified in the tree. No landing died on it this stretch; 1796784902 died on test_every_settling_domestic_premise_reads_a_complete_stored_cell. Its 7-day triage line is 14 Dec. 06:24 9 Dec -- still modified in the tree. No landing died on it this stretch: 1796794272 died on the gas-only-win test, and 1796787107 died after landing 84f6a318d, at the promotion step. Its 7-day triage line is 14 Dec. 09:22 9 Dec -- still modified in the tree. No landing died on it this stretch: 1796797801, 1796799241 and 1796804087 died for other reasons (1796804087 at promotion, on three uncommitted test edits in the executor worktree). Its 7-day triage line is 14 Dec. 12:24 9 Dec -- still modified in the tree (13+/11-), and a landing DID die partly on it this stretch: 1796812062 (the need-weights build) died at 10:52Z on three reds, this one plus test_harness_page_figures (B7 has no plain pair name) and the world-constant register. Its successor landed it as 7fd725e49 at 11:36. Its 7-day triage line is 14 Dec. 15:21 9 Dec -- still modified in the tree (13+/11-). No landing died on it this stretch. 1796825085 died on the same control, but for a new row: tools/need_weighted_value_verdict.py build_outcomes reads Python as text. Its 7-day triage line is 14 Dec. 18:23 9 Dec -- still modified in the tree (13+/11-). No landing died on it this stretch: three executor landings died on the stale-copy door and one on the archive-question gate. Its 7-day triage line is 14 Dec. 21:21 9 Dec -- still modified in the tree. No landing died on it this stretch: 1796844394 died at promotion on the ECO edits in the executor worktree (landed after as 0f25adefd), and 1796849322 died at the orphan ratchet. Its 7-day triage line is 14 Dec. 00:23 10 Dec -- still modified in the tree (13+/11-). No landing died on it this stretch: 1796850637 died on two hunks in tests/simulation/test_phase24a_ic_customer.py, 1796857197 on uncommitted test edits in the executor worktree, and 1796860460 on the world-constant register. Its 7-day triage line is 14 Dec. 10 Dec 03:23 -- still modified in the tree. No landing died on it this stretch: the three executor landings that ended this stretch all succeeded. Its 7-day triage line is 14 Dec. 10 Dec 06:23 -- still modified in the tree. No landing died on it this stretch: 1796882293 landed 390df0427, and 1796883590 is still in its gates. Its 7-day triage line is 14 Dec. 10 Dec 09:22 -- still modified in the tree (13+/11-). No landing died on it this stretch: 1796891722 died on the stale-copy door (saas/reporting/annual_report.py). Its 7-day triage line is 14 Dec.",
+    "last_at": "2026-12-10T09:22:42.333324+00:00",
     "first_at": "2026-12-08T03:22:13.784888+00:00",
-    "times_listed": 26,
+    "times_listed": 27,
     "corrected": false,
     "fate": null,
     "status": null,
@@ -426,10 +421,10 @@
    },
    {
     "key": "text:the brief prints the head book's artefact (/var/tmp/se-headbook-9e6de12398/book_done.txt) as an unwatched edge with 'no launched job names it', for three continuations, while longjob-e7-gas-head-book-9e6de12398-queued is active and names exactly that file with --artefact",
-    "what": "THE MACHINE'S, NEW. The brief prints the HEAD book's artefact (/var/tmp/se-headbook-9e6de12398/book_done.txt) as an UNWATCHED EDGE with 'no launched job names it', for three continuations, while longjob-e7-gas-head-book-9e6de12398-queued is active and names exactly that file with --artefact. A job that has never been admitted has no register row at all, so its queue unit is still invisible. 09:24 8 Dec -- unchanged; the queue unit is live (pid 1242146). Left by choice in not_now. 12:20 8 Dec -- unchanged, now on four continuations; still left by choice. 15:22 8 Dec -- unchanged, now on five continuations. I am still leaving it by choice. 18:22 8 Dec -- unchanged, now on six continuations, and a second instance: /var/tmp/psr_hold_probe/out.json prints UNWATCHED while psr-hold-book-2017h1-queued (pid 3829877) is live and names it with --artefact. It is the same blind spot, a never-admitted job's -queued unit. I am still leaving it by choice, and it reaches its 7-day triage line on 14 Dec. 21:22 8 Dec -- unchanged, now on seven continuations across five held edges: the leaver-hold book and the W2_38 shape job print UNWATCHED too, with their -queued units live (pids 4158388, 216759). Same blind spot. I am still leaving it by choice; its 7-day triage line is 14 Dec. 00:21 9 Dec -- unchanged, the same five held edges. Still left by choice; its 7-day triage line is 15 Dec. 03:22 9 Dec -- unchanged, the same five held edges plus a sixth: /var/tmp/se-spill-pair/f40_on.json prints UNWATCHED while spill-pair-f40-on (pid 1171378) is live and names it. Still left by choice; its 7-day triage line is 15 Dec. 06:24 9 Dec -- now nine of 19 continuations print UNWATCHED while their -queued units are live; headbook10 (pid 1805273) and the EP5 after leg (pid 1909861) are new. With half the queue raising a false alarm, a real dead edge would be lost among them, so I am no longer leaving it by choice: it is focus 3 (background/delivery_seat.py dead_edges). 09:22 9 Dec -- unchanged in code: focus 3 at 06:24 was not drawn, and background/delivery_seat.py is identical to origin. Eleven of 33 continuations now print UNWATCHED while their -queued units are live (pids 2179304, 2179427, 2179458, 2179589 among them). It stays in focus, as item 4. Its 7-day triage line is 15 Dec. 12:24 9 Dec -- unchanged in code, because focus 4 at 09:22 was not drawn. Eight of the held edges still print UNWATCHED while their -queued units are live. The HEAD book's edge is now CORRECTLY unwatched, because its -queued unit failed at 04:18Z. That is the case the fix must keep: a FAILED -queued unit is no writer. It is focus 4. Its 7-day triage line is 15 Dec. 15:21 9 Dec -- unchanged in code, because the 12:24 focus 4 was not drawn. The brief still prints eight held edges UNWATCHED while their -queued units are live (2179304, 2179427, 2179458, 2179589, 3437282 among them). It stays focus. Its 7-day triage line is 15 Dec. 18:23 9 Dec -- unchanged in code, because the 15:21 focus 4 was not drawn. The brief still prints ep5-after-leg-grade UNWATCHED while its -queued unit (pid 2179304) is live. The f371a8c924 head book is now admitted, so its two graders read correctly. Focus 4. Its 7-day triage line is 15 Dec. 21:21 9 Dec -- unchanged in code (background/delivery_seat.py is identical to origin). The brief still prints ep5-after-leg-grade UNWATCHED while its -queued unit (pid 2179304) is live. Only one focus item a stretch is reaching the draw, so I have moved it out of focus to not_now rather than list it fifth again. Its 7-day triage line is 15 Dec, and it gets its one fate in wrong_triage.yaml then. 00:23 10 Dec -- unchanged in code. The brief still prints six continuations UNWATCHED, ep5-after-leg-grade among them. Left in not_now by choice; it gets its one fate in wrong_triage.yaml by its 15 Dec line. 10 Dec 03:23 -- unchanged in code. The brief still prints six continuations UNWATCHED, with no live writer, ep5-after-leg-grade and forward-years-backtest-prereg-and-grade among them. Left in not_now by choice; its fate goes in wrong_triage.yaml by its 15 Dec line. 10 Dec 06:23 -- unchanged in code. The brief still prints the same blind spot (ep5-after-leg-grade, forward-years-backtest-prereg-and-grade and the marks f1600 graders UNWATCHED, though launch_long_job for marks-curve-f1600, pid 1085875, is live and names /var/tmp/se-marks-curve-out/f1600.json). Left in not_now by choice; its fate goes in wrong_triage.yaml by its 15 Dec line.",
-    "last_at": "2026-12-10T06:23:29.329272+00:00",
+    "what": "THE MACHINE'S, NEW. The brief prints the HEAD book's artefact (/var/tmp/se-headbook-9e6de12398/book_done.txt) as an UNWATCHED EDGE with 'no launched job names it', for three continuations, while longjob-e7-gas-head-book-9e6de12398-queued is active and names exactly that file with --artefact. A job that has never been admitted has no register row at all, so its queue unit is still invisible. 09:24 8 Dec -- unchanged; the queue unit is live (pid 1242146). Left by choice in not_now. 12:20 8 Dec -- unchanged, now on four continuations; still left by choice. 15:22 8 Dec -- unchanged, now on five continuations. I am still leaving it by choice. 18:22 8 Dec -- unchanged, now on six continuations, and a second instance: /var/tmp/psr_hold_probe/out.json prints UNWATCHED while psr-hold-book-2017h1-queued (pid 3829877) is live and names it with --artefact. It is the same blind spot, a never-admitted job's -queued unit. I am still leaving it by choice, and it reaches its 7-day triage line on 14 Dec. 21:22 8 Dec -- unchanged, now on seven continuations across five held edges: the leaver-hold book and the W2_38 shape job print UNWATCHED too, with their -queued units live (pids 4158388, 216759). Same blind spot. I am still leaving it by choice; its 7-day triage line is 14 Dec. 00:21 9 Dec -- unchanged, the same five held edges. Still left by choice; its 7-day triage line is 15 Dec. 03:22 9 Dec -- unchanged, the same five held edges plus a sixth: /var/tmp/se-spill-pair/f40_on.json prints UNWATCHED while spill-pair-f40-on (pid 1171378) is live and names it. Still left by choice; its 7-day triage line is 15 Dec. 06:24 9 Dec -- now nine of 19 continuations print UNWATCHED while their -queued units are live; headbook10 (pid 1805273) and the EP5 after leg (pid 1909861) are new. With half the queue raising a false alarm, a real dead edge would be lost among them, so I am no longer leaving it by choice: it is focus 3 (background/delivery_seat.py dead_edges). 09:22 9 Dec -- unchanged in code: focus 3 at 06:24 was not drawn, and background/delivery_seat.py is identical to origin. Eleven of 33 continuations now print UNWATCHED while their -queued units are live (pids 2179304, 2179427, 2179458, 2179589 among them). It stays in focus, as item 4. Its 7-day triage line is 15 Dec. 12:24 9 Dec -- unchanged in code, because focus 4 at 09:22 was not drawn. Eight of the held edges still print UNWATCHED while their -queued units are live. The HEAD book's edge is now CORRECTLY unwatched, because its -queued unit failed at 04:18Z. That is the case the fix must keep: a FAILED -queued unit is no writer. It is focus 4. Its 7-day triage line is 15 Dec. 15:21 9 Dec -- unchanged in code, because the 12:24 focus 4 was not drawn. The brief still prints eight held edges UNWATCHED while their -queued units are live (2179304, 2179427, 2179458, 2179589, 3437282 among them). It stays focus. Its 7-day triage line is 15 Dec. 18:23 9 Dec -- unchanged in code, because the 15:21 focus 4 was not drawn. The brief still prints ep5-after-leg-grade UNWATCHED while its -queued unit (pid 2179304) is live. The f371a8c924 head book is now admitted, so its two graders read correctly. Focus 4. Its 7-day triage line is 15 Dec. 21:21 9 Dec -- unchanged in code (background/delivery_seat.py is identical to origin). The brief still prints ep5-after-leg-grade UNWATCHED while its -queued unit (pid 2179304) is live. Only one focus item a stretch is reaching the draw, so I have moved it out of focus to not_now rather than list it fifth again. Its 7-day triage line is 15 Dec, and it gets its one fate in wrong_triage.yaml then. 00:23 10 Dec -- unchanged in code. The brief still prints six continuations UNWATCHED, ep5-after-leg-grade among them. Left in not_now by choice; it gets its one fate in wrong_triage.yaml by its 15 Dec line. 10 Dec 03:23 -- unchanged in code. The brief still prints six continuations UNWATCHED, with no live writer, ep5-after-leg-grade and forward-years-backtest-prereg-and-grade among them. Left in not_now by choice; its fate goes in wrong_triage.yaml by its 15 Dec line. 10 Dec 06:23 -- unchanged in code. The brief still prints the same blind spot (ep5-after-leg-grade, forward-years-backtest-prereg-and-grade and the marks f1600 graders UNWATCHED, though launch_long_job for marks-curve-f1600, pid 1085875, is live and names /var/tmp/se-marks-curve-out/f1600.json). Left in not_now by choice; its fate goes in wrong_triage.yaml by its 15 Dec line. 10 Dec 09:22 -- unchanged in code. The brief prints both marks f1600 graders UNWATCHED while the f1600 probe is running (pid 2588288). Left in not_now by choice; its fate goes in wrong_triage.yaml by its 15 Dec line.",
+    "last_at": "2026-12-10T09:22:42.333324+00:00",
     "first_at": "2026-12-08T06:21:39.785216+00:00",
-    "times_listed": 24,
+    "times_listed": 25,
     "corrected": false,
     "fate": null,
     "status": null,
@@ -439,11 +434,11 @@
    },
    {
     "key": "text:at 06:24 i wrote the feed's landing as 'one triage away'",
-    "what": "THE SEAT'S, NEW. At 06:24 I wrote the feed's landing as 'one triage away'. The triage was done (origin's red, the feed default-off and identical when off) but its finding was never landed, and I re-handed the feed as a continuation held on that finding's .sha. Nothing was queued to write the .sha, so I built a deadlock out of a finished diagnosis. The same stretch, the before leg died at its pin check and nothing relaunched it. Corrected when the feed's .sha exists and a before leg is running at f429381e26. 12:24 9 Dec -- NOT corrected: neither the finding's .sha nor a before leg exists. Re-issued as focus 1, with the finding's landing as its first step so nothing waits on itself. 15:21 9 Dec -- NOT corrected: neither .sha exists and no before leg is live (see the 0.12-cut row). 18:23 9 Dec -- NOT corrected: neither .sha exists and no before leg is live. 21:21 9 Dec -- NOT corrected: neither .sha exists and no before leg is live. 00:23 10 Dec -- NOT corrected: neither .sha exists and no before leg is live. Focus 1 now carries it under a fresh id (see the 0.12-cut row). 10 Dec 03:23 -- NOT corrected: neither .sha exists and no before leg is live. 10 Dec 06:23 -- NOT corrected: neither .sha exists and no before leg is live.",
-    "last_at": "2026-12-10T06:23:29.329272+00:00",
+    "what": "THE SEAT'S, NEW. At 06:24 I wrote the feed's landing as 'one triage away'. The triage was done (origin's red, the feed default-off and identical when off) but its finding was never landed, and I re-handed the feed as a continuation held on that finding's .sha. Nothing was queued to write the .sha, so I built a deadlock out of a finished diagnosis. The same stretch, the before leg died at its pin check and nothing relaunched it. Corrected when the feed's .sha exists and a before leg is running at f429381e26. 12:24 9 Dec -- NOT corrected: neither the finding's .sha nor a before leg exists. Re-issued as focus 1, with the finding's landing as its first step so nothing waits on itself. 15:21 9 Dec -- NOT corrected: neither .sha exists and no before leg is live (see the 0.12-cut row). 18:23 9 Dec -- NOT corrected: neither .sha exists and no before leg is live. 21:21 9 Dec -- NOT corrected: neither .sha exists and no before leg is live. 00:23 10 Dec -- NOT corrected: neither .sha exists and no before leg is live. Focus 1 now carries it under a fresh id (see the 0.12-cut row). 10 Dec 03:23 -- NOT corrected: neither .sha exists and no before leg is live. 10 Dec 06:23 -- NOT corrected: neither .sha exists and no before leg is live. 10 Dec 09:22 -- CORRECTED. Both .sha files exist (gas-only finding 07:27, feed 08:50), and the before leg is queued again at f429381e26. Nothing now waits on itself. The before leg waits only for box room, and the 0.12-cut row carries that.",
+    "last_at": "2026-12-10T09:22:42.333324+00:00",
     "first_at": "2026-12-09T09:22:38.869062+00:00",
-    "times_listed": 11,
-    "corrected": false,
+    "times_listed": 12,
+    "corrected": true,
     "fate": null,
     "status": null,
     "retired": false,
@@ -452,11 +447,11 @@
    },
    {
     "key": "text:at 09:22 i re-issued ep1 step 2 under its atom id, ep1_clv_three_horizon",
-    "what": "THE SEAT'S, NEW. At 09:22 I re-issued EP1 step 2 under its atom id, EP1_clv_three_horizon. That repeats my 18:22 8 Dec error: an atom id only biases the ordinary draw, which has stopped taking EP1 (2,165 unchanged draws), and it is never a Lane 0 hand-off. This record re-issues it as ep1-held-back-ranking-on-the-whole-book with lane B_commercial. Corrected when that id is drawn. 15:21 9 Dec -- NOT corrected: ep1-held-back-ranking-on-the-whole-book was not drawn this stretch either. It stays focus under that id. 18:23 9 Dec -- NOT corrected: ep1-held-back-ranking-on-the-whole-book was not drawn this stretch either. It stays focus 3 under that id. 21:21 9 Dec -- NOT corrected: ep1-held-back-ranking-on-the-whole-book was not drawn this stretch either. It stays focus 3 under that id. 00:23 10 Dec -- NOT corrected: ep1-held-back-ranking-on-the-whole-book has no draw-ledger row at all, so it was never drawn. It has no history to blame, so it keeps its id as focus 3. 10 Dec 03:23 -- NOT corrected: ep1-held-back-ranking-on-the-whole-book still has no draw-ledger row. The id was never the problem (see the new draw row). It keeps its id as focus 3. 10 Dec 06:23 -- NOT corrected: ep1-held-back-ranking-on-the-whole-book still has no draw-ledger row. It keeps its id as focus 2.",
-    "last_at": "2026-12-10T06:23:29.329272+00:00",
+    "what": "THE SEAT'S, NEW. At 09:22 I re-issued EP1 step 2 under its atom id, EP1_clv_three_horizon. That repeats my 18:22 8 Dec error: an atom id only biases the ordinary draw, which has stopped taking EP1 (2,165 unchanged draws), and it is never a Lane 0 hand-off. This record re-issues it as ep1-held-back-ranking-on-the-whole-book with lane B_commercial. Corrected when that id is drawn. 15:21 9 Dec -- NOT corrected: ep1-held-back-ranking-on-the-whole-book was not drawn this stretch either. It stays focus under that id. 18:23 9 Dec -- NOT corrected: ep1-held-back-ranking-on-the-whole-book was not drawn this stretch either. It stays focus 3 under that id. 21:21 9 Dec -- NOT corrected: ep1-held-back-ranking-on-the-whole-book was not drawn this stretch either. It stays focus 3 under that id. 00:23 10 Dec -- NOT corrected: ep1-held-back-ranking-on-the-whole-book has no draw-ledger row at all, so it was never drawn. It has no history to blame, so it keeps its id as focus 3. 10 Dec 03:23 -- NOT corrected: ep1-held-back-ranking-on-the-whole-book still has no draw-ledger row. The id was never the problem (see the new draw row). It keeps its id as focus 3. 10 Dec 06:23 -- NOT corrected: ep1-held-back-ranking-on-the-whole-book still has no draw-ledger row. It keeps its id as focus 2. 10 Dec 09:22 -- CORRECTED. ep1-held-back-ranking-on-the-whole-book was drawn and landed: a201a2f10 graded P5 on the whole book, and /var/tmp/se-landed-ep1-held-back-ranking-on-the-whole-book.sha holds d50a89fc7.",
+    "last_at": "2026-12-10T09:22:42.333324+00:00",
     "first_at": "2026-12-09T12:24:34.856310+00:00",
-    "times_listed": 9,
-    "corrected": false,
+    "times_listed": 10,
+    "corrected": true,
     "fate": null,
     "status": null,
     "retired": false,
@@ -465,9 +460,35 @@
    },
    {
     "key": "text:the forward-year generator was built (sim/forward_year_generator.py +208 and its cutoff control, +93), and its landing land-se-seat-executor-1796849322 died at 20:54z at the orphan ratchet: the new module has no caller, and it was not frozen as deliberately dormant",
-    "what": "THE MACHINE'S, NEW. The forward-year generator was built (sim/forward_year_generator.py +208 and its cutoff control, +93), and its landing land-se-seat-executor-1796849322 died at 20:54Z at the orphan ratchet: the new module has no caller, and it was not frozen as deliberately dormant. The executor worktree was then reset for the next item, so the build exists only as salvage commit 25d8b7aa13 in /var/tmp/se-seat-executor's reflog. No remote ref holds it, and the brief's unkept-commits list does not show it. Corrected when the generator is on origin and /var/tmp/se-landed-forward-years-generator-build.sha exists. 00:23 10 Dec -- NOT corrected, and lost a second time. The 23:54Z landing (land-se-seat-executor-1796860460) of a larger build (sim/forward_year_generator.py +336, tests/sim/test_forward_year_generator.py +99) died at 23:59Z on tests/architecture/test_a_world_constant_cites_its_anchor_or_is_a_labelled_range.py::test_the_register_is_EXACTLY_the_bare_world_constants (1 failed, 926 passed). The executor tree was reset at 00:05Z, so this build too lives only in salvage 062ccde313 in /var/tmp/se-seat-executor's reflog. Focus 2 under a fresh id. 10 Dec 03:23 -- NOT corrected. Salvage 062ccde313 is still a readable commit in /var/tmp/se-seat-executor, and /var/tmp/se-landed-forward-years-generator-build.sha does not exist. forward-years-generator-lands-from-062ccde313 was never drawn. Focus 4 under the same id. 10 Dec 06:23 -- NOT corrected. Salvage 062ccde313 is still a readable commit in /var/tmp/se-seat-executor, and /var/tmp/se-landed-forward-years-generator-build.sha does not exist. forward-years-generator-lands-from-062ccde313 was never drawn. Focus 3 under the same id.",
-    "last_at": "2026-12-10T06:23:29.329272+00:00",
+    "what": "THE MACHINE'S, NEW. The forward-year generator was built (sim/forward_year_generator.py +208 and its cutoff control, +93), and its landing land-se-seat-executor-1796849322 died at 20:54Z at the orphan ratchet: the new module has no caller, and it was not frozen as deliberately dormant. The executor worktree was then reset for the next item, so the build exists only as salvage commit 25d8b7aa13 in /var/tmp/se-seat-executor's reflog. No remote ref holds it, and the brief's unkept-commits list does not show it. Corrected when the generator is on origin and /var/tmp/se-landed-forward-years-generator-build.sha exists. 00:23 10 Dec -- NOT corrected, and lost a second time. The 23:54Z landing (land-se-seat-executor-1796860460) of a larger build (sim/forward_year_generator.py +336, tests/sim/test_forward_year_generator.py +99) died at 23:59Z on tests/architecture/test_a_world_constant_cites_its_anchor_or_is_a_labelled_range.py::test_the_register_is_EXACTLY_the_bare_world_constants (1 failed, 926 passed). The executor tree was reset at 00:05Z, so this build too lives only in salvage 062ccde313 in /var/tmp/se-seat-executor's reflog. Focus 2 under a fresh id. 10 Dec 03:23 -- NOT corrected. Salvage 062ccde313 is still a readable commit in /var/tmp/se-seat-executor, and /var/tmp/se-landed-forward-years-generator-build.sha does not exist. forward-years-generator-lands-from-062ccde313 was never drawn. Focus 4 under the same id. 10 Dec 06:23 -- NOT corrected. Salvage 062ccde313 is still a readable commit in /var/tmp/se-seat-executor, and /var/tmp/se-landed-forward-years-generator-build.sha does not exist. forward-years-generator-lands-from-062ccde313 was never drawn. Focus 3 under the same id. 10 Dec 09:22 -- CORRECTED. The generator is on origin (29354faa4), and /var/tmp/se-landed-forward-years-generator-build.sha exists (09:22).",
+    "last_at": "2026-12-10T09:22:42.333324+00:00",
     "first_at": "2026-12-09T21:21:25.948303+00:00",
+    "times_listed": 5,
+    "corrected": true,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "text:at 21:21 i put ep5 first on the theory that only focus[0] reliably reaches the draw",
+    "what": "THE SEAT'S, NEW. At 21:21 I put EP5 first on the theory that only focus[0] reliably reaches the draw. That was refuted this stretch: focus[0] was not drawn, and the draw instead served continuations and a direction id (forward-years-pre2019-history-for-the-backtest) that is not in my focus. I re-issued a drawn id with a bound landing for six orientations without reading its ledger row. Corrected when ep5-feed-lands-and-the-before-leg-queues is drawn. 10 Dec 03:23 -- NOT corrected, and my 00:23 explanation was wrong too. I blamed the id's ledger history. But none of my three fresh ids was drawn either, and none has a ledger row. The cause is the draw's count of how long focus has waited (see the new draw row). Corrected when a previous-focus id is drawn. 10 Dec 06:23 -- NOT corrected: no previous-focus id has a draw-ledger row. The fix is in hand: the executor drew focus-waits-through-only-a-focus-draw as a continuation and its landing, land-se-seat-executor-1796883590, is in its gates now. 10 Dec 09:22 -- CORRECTED. All three previous focus ids were drawn this stretch, and all three landed.",
+    "last_at": "2026-12-10T09:22:42.333324+00:00",
+    "first_at": "2026-12-10T00:23:25.092247+00:00",
+    "times_listed": 4,
+    "corrected": true,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "text:the forward-years generator's two landings died at two different gates: the orphan ratchet at 20:54z, then the world-constant register at 23:59z",
+    "what": "THE MACHINE'S, NEW. The forward-years generator's two landings died at two different gates: the orphan ratchet at 20:54Z, then the world-constant register at 23:59Z. Each time the executor reset its tree for the next item and the build survived only as an auto-salvage commit (25d8b7aa13, then 062ccde313) on no remote ref. A finished build that dies at a gate is reset before anything reads why. Corrected when a failed executor landing leaves its build on a ref a later turn can find, or this is folded into a class register. 10 Dec 03:23 -- unchanged: no executor landing died this stretch, so no new instance. The mechanism is unchanged. 10 Dec 06:23 -- unchanged: no executor landing died this stretch, so no new instance. The mechanism is unchanged. 10 Dec 09:22 -- NOT corrected, and a third instance. land-se-seat-executor-1796891722 (EP1's Expert Hour finding, plus fixes F3 and F4) died at 08:50Z on the stale-copy door: its annual_report.py predated LIMITATION_SWITCH_LEVEL_IS_THE_REGIME from c5ff58eef. The executor reset at 09:16, and the work survives only as salvage 47899894d7 in /var/tmp/se-seat-executor. Focus 1 lands it, and focus 3 is the class.",
+    "last_at": "2026-12-10T09:22:42.333324+00:00",
+    "first_at": "2026-12-10T00:23:25.092247+00:00",
     "times_listed": 4,
     "corrected": false,
     "fate": null,
@@ -477,38 +498,12 @@
     "reason": null
    },
    {
-    "key": "text:at 21:21 i put ep5 first on the theory that only focus[0] reliably reaches the draw",
-    "what": "THE SEAT'S, NEW. At 21:21 I put EP5 first on the theory that only focus[0] reliably reaches the draw. That was refuted this stretch: focus[0] was not drawn, and the draw instead served continuations and a direction id (forward-years-pre2019-history-for-the-backtest) that is not in my focus. I re-issued a drawn id with a bound landing for six orientations without reading its ledger row. Corrected when ep5-feed-lands-and-the-before-leg-queues is drawn. 10 Dec 03:23 -- NOT corrected, and my 00:23 explanation was wrong too. I blamed the id's ledger history. But none of my three fresh ids was drawn either, and none has a ledger row. The cause is the draw's count of how long focus has waited (see the new draw row). Corrected when a previous-focus id is drawn. 10 Dec 06:23 -- NOT corrected: no previous-focus id has a draw-ledger row. The fix is in hand: the executor drew focus-waits-through-only-a-focus-draw as a continuation and its landing, land-se-seat-executor-1796883590, is in its gates now.",
-    "last_at": "2026-12-10T06:23:29.329272+00:00",
-    "first_at": "2026-12-10T00:23:25.092247+00:00",
-    "times_listed": 3,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the forward-years generator's two landings died at two different gates: the orphan ratchet at 20:54z, then the world-constant register at 23:59z",
-    "what": "THE MACHINE'S, NEW. The forward-years generator's two landings died at two different gates: the orphan ratchet at 20:54Z, then the world-constant register at 23:59Z. Each time the executor reset its tree for the next item and the build survived only as an auto-salvage commit (25d8b7aa13, then 062ccde313) on no remote ref. A finished build that dies at a gate is reset before anything reads why. Corrected when a failed executor landing leaves its build on a ref a later turn can find, or this is folded into a class register. 10 Dec 03:23 -- unchanged: no executor landing died this stretch, so no new instance. The mechanism is unchanged. 10 Dec 06:23 -- unchanged: no executor landing died this stretch, so no new instance. The mechanism is unchanged.",
-    "last_at": "2026-12-10T06:23:29.329272+00:00",
-    "first_at": "2026-12-10T00:23:25.092247+00:00",
-    "times_listed": 3,
-    "corrected": false,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
     "key": "text:for two stretches running, no item in the seat's focus has been drawn",
-    "what": "THE MACHINE'S, NEW. For two stretches running, no item in the seat's focus has been drawn. Across the last ten hours of the draw ledger there was one focus draw (forward-years-generator-build, 20:43Z 9 Dec) against eleven other draws. The mechanism is background/delivery_lane.py::_focus_waited_through. Its docstring says the run of continuation draws is broken by a focus draw. The code breaks it on ANY row whose source is not 'continuation': whd-threshold-by-scheme-year was recorded as source 'claims_store_only' at 01:25Z, and that reset the count at 2 of 3. The count also restarts at every orientation (oriented_at). With about four draws in a three-hour stretch and a limit of 3 (SELF_HANDOFF_CHAIN_LIMIT), focus gets at most one draw a stretch, and none when an odd row intervenes. My 00:23 not_now rejected changing the draw; that was the wrong call. Corrected when that function breaks only on a focus draw and counts across orientations, and a previous-focus id is drawn. 10 Dec 06:23 -- NOT corrected yet, but in hand. The draws since 03:23 were two continuations (steer-break-the-400-account-ceiling-marks-400-grade at 05:56Z, then focus-waits-through-only-a-focus-draw). The fix to _focus_waited_through is built in /var/tmp/se-seat-executor (background/delivery_lane.py, tests/background/test_focus_outranks_a_continuation_chain_of_any_author.py), and its landing 1796883590 launched at 06:19Z. Its own message says the live ledger reads 6 against the limit of 3, so the next draw is focus. Corrected when that landing is on origin and a previous-focus id is drawn.",
-    "last_at": "2026-12-10T06:23:29.329272+00:00",
+    "what": "THE MACHINE'S, NEW. For two stretches running, no item in the seat's focus has been drawn. Across the last ten hours of the draw ledger there was one focus draw (forward-years-generator-build, 20:43Z 9 Dec) against eleven other draws. The mechanism is background/delivery_lane.py::_focus_waited_through. Its docstring says the run of continuation draws is broken by a focus draw. The code breaks it on ANY row whose source is not 'continuation': whd-threshold-by-scheme-year was recorded as source 'claims_store_only' at 01:25Z, and that reset the count at 2 of 3. The count also restarts at every orientation (oriented_at). With about four draws in a three-hour stretch and a limit of 3 (SELF_HANDOFF_CHAIN_LIMIT), focus gets at most one draw a stretch, and none when an odd row intervenes. My 00:23 not_now rejected changing the draw; that was the wrong call. Corrected when that function breaks only on a focus draw and counts across orientations, and a previous-focus id is drawn. 10 Dec 06:23 -- NOT corrected yet, but in hand. The draws since 03:23 were two continuations (steer-break-the-400-account-ceiling-marks-400-grade at 05:56Z, then focus-waits-through-only-a-focus-draw). The fix to _focus_waited_through is built in /var/tmp/se-seat-executor (background/delivery_lane.py, tests/background/test_focus_outranks_a_continuation_chain_of_any_author.py), and its landing 1796883590 launched at 06:19Z. Its own message says the live ledger reads 6 against the limit of 3, so the next draw is focus. Corrected when that landing is on origin and a previous-focus id is drawn. 10 Dec 09:22 -- CORRECTED. 569c58596 is on origin, and all three previous-focus ids were drawn this stretch.",
+    "last_at": "2026-12-10T09:22:42.333324+00:00",
     "first_at": "2026-12-10T03:23:07.334618+00:00",
-    "times_listed": 2,
-    "corrected": false,
+    "times_listed": 3,
+    "corrected": true,
     "fate": null,
     "status": null,
     "retired": false,
@@ -701,8 +696,8 @@
     "key": "triage:a-queued-job-waits-forever-on-a-dead-writers-artefact",
     "what": "THE MACHINE'S, NEW. A queued long job waits on another job's SUCCESS artefact, so it deadlocks when that job dies. [Earlier tails are in decisions.jsonl.] 00:21 8 Dec -- no deadlock this stretch. The class is unchanged in code. 03:22 8 Dec -- no deadlock this stretch. The reporter now names a queued writer correctly (6394032dc), but a waiter can still wait forever on a dead writer's artefact. The class is unchanged in code. 06:21 8 Dec -- no deadlock this stretch. The class is unchanged in code.",
     "last_at": "2026-12-08T06:21:39.785216+00:00",
-    "first_at": "2026-12-06T00:20:29.084923+00:00",
-    "times_listed": 10,
+    "first_at": "2026-12-06T12:22:18.864425+00:00",
+    "times_listed": 9,
     "corrected": false,
     "fate": "accept",
     "status": null,
@@ -766,8 +761,8 @@
     "key": "text:salvage(auto) committed a symlink, sim/cache, to the trunk (7a8aea435, 10:39z 5 dec)",
     "what": "THE MACHINE'S, THIS STRETCH. SALVAGE(auto) committed a symlink, sim/cache, to the trunk (7a8aea435, 10:39Z 5 Dec). The wall-crossing walker refuses any tree carrying a link, so every landing touching company/ or saas/ was gated red until 424a994fd removed it at 23:15Z. The salvage path still runs `git add -A` in a fork worktree with no link check (background/fork_salvage.py), so it can recur. 12:22 6 Dec -- no recurrence; unguarded. 00:23 7 Dec -- no recurrence; origin's fork_salvage.py still has no link check. 03:22 7 Dec -- unchanged. 06:23 7 Dec -- unchanged; no recurrence. 12:24 7 Dec -- no recurrence. The one salvage this stretch (6c1b045f4 in /var/tmp/p1book-wt) holds only two observability JSONs, read. 21:57 7 Dec -- no symlink recurrence. But the salvage I called benign at 12:24 is what killed P1's book pair (row below), so the module's danger is wider than links. Focus 4. 00:21 8 Dec -- CORRECTED in code: 4ef92c69c makes salvage never stage a symlink, with its control in tests/background/test_salvage_never_commits_into_a_pinned_tree.py.",
     "last_at": "2026-12-08T00:21:29.539658+00:00",
-    "first_at": "2026-12-06T00:20:29.084923+00:00",
-    "times_listed": 8,
+    "first_at": "2026-12-06T12:22:18.864425+00:00",
+    "times_listed": 7,
     "corrected": true,
     "fate": null,
     "status": null,
@@ -870,8 +865,8 @@
     "key": "triage:a-losing-lanes-copy-of-a-landed-build-sits-untracked",
     "what": "THE MACHINE'S, NEW. Two lanes built the director's time-convention steer in parallel. The loser's copy (sim/settlement_time.py, with settlement hunks that would revert c99ccf892) sits uncommitted in the shared tree (40a827fbf). The draw refused the item as held, and a second lane built it anyway. 00:20 6 Dec -- still untracked; not_now. 12:22 6 Dec -- unchanged. 00:23 7 Dec -- still untracked; focus 4's census names it. 03:22 7 Dec -- unchanged; the census was not drawn, and it is focus 3 now. 06:23 7 Dec -- the checkout rejoined origin around it; sim/settlement_time.py is still untracked; not_now.",
     "last_at": "2026-12-07T06:23:04.738884+00:00",
-    "first_at": "2026-12-06T00:20:29.084923+00:00",
-    "times_listed": 5,
+    "first_at": "2026-12-06T12:22:18.864425+00:00",
+    "times_listed": 4,
     "corrected": false,
     "fate": "fold",
     "status": null,
@@ -935,8 +930,8 @@
     "key": "triage:the-executor-arms-a-landing-into-a-known-red",
     "what": "THE MACHINE'S, NEW. The executor armed the D48 three-way split landing while origin was known red on the tests it would select, although focus said not to. It was refused at 15:15Z, and the work is gone from the shared tree. One minute later a second landing (RANKQ_ADMITTED_AHEAD_OF_C30_DISPOSITION) died on a severity header of 'info', a cheap gate that a pre-run would have caught. 00:20 6 Dec -- neither form recurred for a second stretch; the guard is unbuilt. 12:22 6 Dec -- no recurrence for a third stretch. One landing died (1796519393, 01:10Z, 17 s) and its successor landed at 05:24Z. 00:23 7 Dec -- no recurrence for a fourth stretch; three landings this stretch all succeeded.",
     "last_at": "2026-12-07T00:23:32.076591+00:00",
-    "first_at": "2026-12-06T00:20:29.084923+00:00",
-    "times_listed": 3,
+    "first_at": "2026-12-06T12:22:18.864425+00:00",
+    "times_listed": 2,
     "corrected": false,
     "fate": "accept",
     "status": null,
@@ -969,72 +964,80 @@
     "retired": false,
     "owner": null,
     "reason": null
-   },
-   {
-    "key": "text:rankq was launched with a declared peak of 11.8 gb, peaked at 20.8 gb on the 24 gb guest, and was oom-killed at 04:11z after 13h37m",
-    "what": "THE MACHINE'S, NEW. rankq was launched with a declared peak of 11.8 GB, peaked at 20.8 GB on the 24 GB guest, and was OOM-killed at 04:11Z after 13h37m. That lost the run that grades two open thesis rows. The queued EP1-A4 job declares --peak-mb 1, so admission would start it beside anything. 00:20 6 Dec -- corrected: fork_map prices a worker at the parent's RSS+swap (f33b3e54b), rankq finished serially and was graded (7e139a06a), and EP1-A4 is running at 9.6 GB with no OOM.",
-    "last_at": "2026-12-06T00:20:29.084923+00:00",
-    "first_at": "2026-12-06T00:20:29.084923+00:00",
-    "times_listed": 1,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:the bus-matrix landing carried docs/direction/direction.yaml, a file the seat owns",
-    "what": "THE MACHINE'S, NEW. The bus-matrix landing carried docs/direction/DIRECTION.yaml, a file the seat owns. It lost its fast-forward to the seat's own direction landing (19:01Z), and its merge then conflicted on that file (22:18Z), so the director's v1 and the dead-edge reporter are still off origin 14h after his yes. 00:20 6 Dec -- corrected: both landed without the file (c35bc2c72, 02:46Z 5 Dec), and the steer is in done/.",
-    "last_at": "2026-12-06T00:20:29.084923+00:00",
-    "first_at": "2026-12-06T00:20:29.084923+00:00",
-    "times_listed": 1,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:i diagnosed the first rankq oom as a declared peak 9 gb too low, and i directed a relaunch \"alone at its measured peak\"",
-    "what": "THE SEAT'S, THIS STRETCH. I diagnosed the first rankq OOM as a declared peak 9 GB too low, and I directed a relaunch \"alone at its measured peak\". The real cause was fork_map's per-worker price. Running it alone gave the pool more room to fork, and the relaunch OOM'd at 21.4G after 5h40m. 00:20 6 Dec -- corrected by f33b3e54b, which fixed the price itself rather than the declaration.",
-    "last_at": "2026-12-06T00:20:29.084923+00:00",
-    "first_at": "2026-12-06T00:20:29.084923+00:00",
-    "times_listed": 1,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
-   },
-   {
-    "key": "text:my claude.md-cut focus item named background/claude_md_integrity.py and background/one_way_door.py as its paths, never claude.md itself, so the landing door read it as \"nothing to land\" and the director's third item went undrawn",
-    "what": "THE SEAT'S, THIS STRETCH. My CLAUDE.md-cut focus item named background/claude_md_integrity.py and background/one_way_door.py as its paths, never CLAUDE.md itself, so the landing door read it as \"nothing to land\" and the director's third item went undrawn. Rewritten in this record with CLAUDE.md as its subject.",
-    "last_at": "2026-12-06T00:20:29.084923+00:00",
-    "first_at": "2026-12-06T00:20:29.084923+00:00",
-    "times_listed": 1,
-    "corrected": true,
-    "fate": null,
-    "status": null,
-    "retired": false,
-    "owner": null,
-    "reason": null
    }
   ],
-  "distinct": 51,
+  "distinct": 47,
   "triaged": 9,
   "triaged_by_fate": {
    "fix": 4,
    "fold": 3,
    "accept": 2
   },
-  "untriaged": 42,
-  "distinct_open": 17,
+  "untriaged": 38,
+  "distinct_open": 12,
   "rows": 346,
   "triage_register": "read",
   "entries": [
+   {
+    "at": "2026-12-10T09:22:42.333324+00:00",
+    "corrected": false,
+    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
+   },
+   {
+    "at": "2026-12-10T09:22:42.333324+00:00",
+    "corrected": false,
+    "problem": "triage:metered-electricity-barely-moves-year-to-year"
+   },
+   {
+    "at": "2026-12-10T09:22:42.333324+00:00",
+    "corrected": false,
+    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
+   },
+   {
+    "at": "2026-12-10T09:22:42.333324+00:00",
+    "corrected": false,
+    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
+   },
+   {
+    "at": "2026-12-10T09:22:42.333324+00:00",
+    "corrected": false,
+    "problem": "text:the shared tree carries another lane's uncommitted edit to tests/tools/test_site1_proof_crawlability.py, and it reds tests/architecture/test_a_control_reads_python_as_code.py::test_the_floor_holds_and_no_row_is_stale"
+   },
+   {
+    "at": "2026-12-10T09:22:42.333324+00:00",
+    "corrected": false,
+    "problem": "text:the brief prints the head book's artefact (/var/tmp/se-headbook-9e6de12398/book_done.txt) as an unwatched edge with 'no launched job names it', for three continuations, while longjob-e7-gas-head-book-9e6de12398-queued is active and names exactly that file with --artefact"
+   },
+   {
+    "at": "2026-12-10T09:22:42.333324+00:00",
+    "corrected": true,
+    "problem": "text:at 06:24 i wrote the feed's landing as 'one triage away'"
+   },
+   {
+    "at": "2026-12-10T09:22:42.333324+00:00",
+    "corrected": true,
+    "problem": "text:at 09:22 i re-issued ep1 step 2 under its atom id, ep1_clv_three_horizon"
+   },
+   {
+    "at": "2026-12-10T09:22:42.333324+00:00",
+    "corrected": true,
+    "problem": "text:the forward-year generator was built (sim/forward_year_generator.py +208 and its cutoff control, +93), and its landing land-se-seat-executor-1796849322 died at 20:54z at the orphan ratchet: the new module has no caller, and it was not frozen as deliberately dormant"
+   },
+   {
+    "at": "2026-12-10T09:22:42.333324+00:00",
+    "corrected": true,
+    "problem": "text:at 21:21 i put ep5 first on the theory that only focus[0] reliably reaches the draw"
+   },
+   {
+    "at": "2026-12-10T09:22:42.333324+00:00",
+    "corrected": false,
+    "problem": "text:the forward-years generator's two landings died at two different gates: the orphan ratchet at 20:54z, then the world-constant register at 23:59z"
+   },
+   {
+    "at": "2026-12-10T09:22:42.333324+00:00",
+    "corrected": true,
+    "problem": "text:for two stretches running, no item in the seat's focus has been drawn"
+   },
    {
     "at": "2026-12-10T06:23:29.329272+00:00",
     "corrected": false,
@@ -2704,66 +2707,6 @@
     "at": "2026-12-06T12:22:18.864425+00:00",
     "corrected": true,
     "problem": "text:i gave three supplier focus items maturity-map atom ids (b8, ep1, pb5)"
-   },
-   {
-    "at": "2026-12-06T00:20:29.084923+00:00",
-    "corrected": false,
-    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
-   },
-   {
-    "at": "2026-12-06T00:20:29.084923+00:00",
-    "corrected": false,
-    "problem": "triage:metered-electricity-barely-moves-year-to-year"
-   },
-   {
-    "at": "2026-12-06T00:20:29.084923+00:00",
-    "corrected": false,
-    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
-   },
-   {
-    "at": "2026-12-06T00:20:29.084923+00:00",
-    "corrected": false,
-    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
-   },
-   {
-    "at": "2026-12-06T00:20:29.084923+00:00",
-    "corrected": false,
-    "problem": "triage:a-losing-lanes-copy-of-a-landed-build-sits-untracked"
-   },
-   {
-    "at": "2026-12-06T00:20:29.084923+00:00",
-    "corrected": false,
-    "problem": "triage:a-queued-job-waits-forever-on-a-dead-writers-artefact"
-   },
-   {
-    "at": "2026-12-06T00:20:29.084923+00:00",
-    "corrected": false,
-    "problem": "triage:the-executor-arms-a-landing-into-a-known-red"
-   },
-   {
-    "at": "2026-12-06T00:20:29.084923+00:00",
-    "corrected": true,
-    "problem": "text:rankq was launched with a declared peak of 11.8 gb, peaked at 20.8 gb on the 24 gb guest, and was oom-killed at 04:11z after 13h37m"
-   },
-   {
-    "at": "2026-12-06T00:20:29.084923+00:00",
-    "corrected": true,
-    "problem": "text:the bus-matrix landing carried docs/direction/direction.yaml, a file the seat owns"
-   },
-   {
-    "at": "2026-12-06T00:20:29.084923+00:00",
-    "corrected": true,
-    "problem": "text:i diagnosed the first rankq oom as a declared peak 9 gb too low, and i directed a relaunch \"alone at its measured peak\""
-   },
-   {
-    "at": "2026-12-06T00:20:29.084923+00:00",
-    "corrected": false,
-    "problem": "text:salvage(auto) committed a symlink, sim/cache, to the trunk (7a8aea435, 10:39z 5 dec)"
-   },
-   {
-    "at": "2026-12-06T00:20:29.084923+00:00",
-    "corrected": true,
-    "problem": "text:my claude.md-cut focus item named background/claude_md_integrity.py and background/one_way_door.py as its paths, never claude.md itself, so the landing door read it as \"nothing to land\" and the director's third item went undrawn"
    }
   ],
   "refused_own_records": [
@@ -2803,18 +2746,48 @@
     ]
    }
   ],
-  "outstanding": 306,
-  "corrected": 40,
+  "outstanding": 305,
+  "corrected": 41,
   "correction_not_recorded": 0,
   "empty_means": ""
  },
  "what_next": {
   "focus": [
-   "ep5-feed-lands-and-the-before-leg-queues",
-   "ep1-held-back-ranking-on-the-whole-book",
-   "forward-years-generator-lands-from-062ccde313"
+   "ep1-expert-hour-lands-from-47899894d7",
+   "d48-second-blind-expert-hour-on-the-c43e7d34dc-book",
+   "a-died-executor-landing-leaves-a-continuation-naming-its-salvage"
   ],
   "steer_checks": [
+   {
+    "by_class": {
+     "lane_0": {
+      "drawn": [
+       "ep5-feed-lands-and-the-before-leg-queues",
+       "ep1-held-back-ranking-on-the-whole-book",
+       "forward-years-generator-lands-from-062ccde313"
+      ],
+      "focus": [
+       "ep5-feed-lands-and-the-before-leg-queues",
+       "ep1-held-back-ranking-on-the-whole-book",
+       "forward-years-generator-lands-from-062ccde313"
+      ],
+      "steered": true
+     }
+    },
+    "drawn": [
+     "ep5-feed-lands-and-the-before-leg-queues",
+     "ep1-held-back-ranking-on-the-whole-book",
+     "forward-years-generator-lands-from-062ccde313"
+    ],
+    "focus": [
+     "ep5-feed-lands-and-the-before-leg-queues",
+     "ep1-held-back-ranking-on-the-whole-book",
+     "forward-years-generator-lands-from-062ccde313"
+    ],
+    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 3.0h since 2026-12-10T06:23:29.329272+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
+    "steered": true,
+    "window": "this stretch only -- the 3.0h since 2026-12-10T06:23:29.329272+00:00"
+   },
    {
     "by_class": {
      "lane_0": {
@@ -2918,34 +2891,6 @@
     "note": "the previous direction named work the draw then took (measured over this stretch only -- the 3.0h since 2026-12-09T18:23:28.381949+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
     "steered": true,
     "window": "this stretch only -- the 3.0h since 2026-12-09T18:23:28.381949+00:00"
-   },
-   {
-    "by_class": {
-     "lane_0": {
-      "drawn": [
-       "origin-red-b7-has-no-plain-pair-name"
-      ],
-      "focus": [
-       "origin-red-b7-has-no-plain-pair-name",
-       "ep5-in-loop-feed-build",
-       "ep1-held-back-ranking-on-the-whole-book",
-       "unwatched-edge-sees-a-queued-unit"
-      ],
-      "steered": true
-     }
-    },
-    "drawn": [
-     "origin-red-b7-has-no-plain-pair-name"
-    ],
-    "focus": [
-     "origin-red-b7-has-no-plain-pair-name",
-     "ep5-in-loop-feed-build",
-     "ep1-held-back-ranking-on-the-whole-book",
-     "unwatched-edge-sees-a-queued-unit"
-    ],
-    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 3.0h since 2026-12-09T15:21:31.879363+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
-    "steered": true,
-    "window": "this stretch only -- the 3.0h since 2026-12-09T15:21:31.879363+00:00"
    }
   ],
   "steered_recently": true,
@@ -2953,15 +2898,15 @@
  },
  "the_queues_link_to_the_map": {
   "available": true,
-  "population": 250,
-  "chained": 248,
-  "minted": 99,
-  "unminted": 149,
+  "population": 254,
+  "chained": 252,
+  "minted": 102,
+  "unminted": 150,
   "unminted_by_kind": {
    "alarm": 1,
    "directive": 2,
    "finding": 128,
-   "unknown": 18
+   "unknown": 19
   },
   "unresolved": [],
   "epoch_contradicted": [
@@ -3025,8 +2970,8 @@
    }
   ],
   "by_epoch": {
-   "2": 23,
-   "3": 43,
+   "2": 24,
+   "3": 45,
    "4": 33
   },
   "unchained": [
@@ -3080,6 +3025,7 @@
     "SEAT_FINDING_EP5_THE_CLOSE_BOOKS_THE_PUBLISHED_SETTLEMENT_RUN_AND_THE_PER_CUSTOMER_ARM_STILL_READS_RF_2026-12-08.md",
     "SEAT_FINDING_HALF_THE_REDRAWN_BOOK_LEFT_THE_WEATHER_STORE_AND_SETTLED_ON_THE_NATIONAL_SHAPE_IN_SILENCE_2026-10-11.md",
     "SEAT_FINDING_ORIGIN_IS_RED_ON_THE_ANSWERED_LIVE_CONSENT_RUN_AND_IT_REFUSES_BILLING_LANDINGS_2026-12-03.md",
+    "SEAT_FINDING_ORIGIN_IS_RED_ON_THE_GAS_ONLY_WIN_CONTROL_SINCE_THE_GAS_METER_REDRAW_2026-12-10.md",
     "SEAT_FINDING_ORIGIN_IS_RED_ON_THE_STORED_CELL_CONTROL_AND_THE_CAMPAIGN_PINS_BEFORE_PB5_2026-12-03.md",
     "SEAT_FINDING_PB5_HOLDS_AT_L1_BECAUSE_NO_BOOK_HAS_RUN_THE_WIN_LEG_IN_POUNDS_2026-12-07.md",
     "SEAT_FINDING_PEAKINESS_EXPLAINS_THE_NULL_AGAIN_UNDER_THE_PER_HOME_KETTLE_FACTOR_2026-12-08.md",
@@ -3096,6 +3042,7 @@
     "SEAT_FINDING_THE_ESTIMATE_AGAINST_THE_METER_ON_F2C6979D01_IS_7_OF_4250_AND_ONE_IS_A_GAS_AQ_EIGHT_TIMES_ITS_METER_2026-11-25.md",
     "SEAT_FINDING_THE_FLAT_SUPPLIER_RUN_TEST_IS_RED_ON_ORIGIN_PAST_THE_CUT_5_2026-12-07.md",
     "SEAT_FINDING_THE_FORWARD_GAS_DRAW_IS_INDEPENDENT_DAILY_NOISE_WITH_NO_SEASON_OR_PERSISTENCE_2026-11-24.md",
+    "SEAT_FINDING_THE_FORWARD_YEAR_GENERATOR_IS_BUILT_AND_A_2018_CUTOFF_POOLS_ONE_YEAR_2026-12-09.md",
     "SEAT_FINDING_THE_FOUR_PRACTITIONER_POINTS_CONTRADICT_FOUR_LEVERS_2026-10-08.md",
     "SEAT_FINDING_THE_GAS_AQ_FIX_CLEARS_ITS_ROW_AND_TIPS_NEW_GAS_ACCOUNTS_TO_OVER_BILLING_2026-11-26.md",
     "SEAT_FINDING_THE_HEADBOOK_TEN_PERCENT_SAMPLE_READS_THE_FOUR_INVARIANTS_2026-12-09.md",
@@ -3114,6 +3061,7 @@
     "SEAT_FINDING_THE_TRIAD_RATE_TABLES_CARRY_THE_PRE_TCR_CHARGE_PAST_APRIL_2023_2026-10-22.md",
     "SEAT_FINDING_THE_TWO_READ_DUTY_INVARIANTS_ON_THE_TEN_PERCENT_SAMPLE_ARE_A_STALE_PANEL_AND_A_SMALL_BOOK_2026-12-09.md",
     "SEAT_FINDING_THE_W3_3_BOOK_CANNOT_CARRY_THE_SPLIT_ALONE_2026-11-19.md",
+    "SEAT_FINDING_THE_WEATHER_CELL_STORE_CHANGES_INSTRUMENT_ON_1_JAN_2017_2026-12-10.md",
     "SEAT_FINDING_THE_WORLDS_ARREARS_RUN_OFF_INCOME_STRESS_NOT_THE_FINANCIAL_STATE_AND_SIT_FAR_ABOVE_THE_SURVEY_2026-10-08.md",
     "SEAT_FINDING_THE_WORLDS_CLOSING_READ_IS_ALWAYS_ACTUAL_2026-10-17.md",
     "SEAT_FINDING_THE_WORLDS_GAS_LEVEL_IS_A_TDCV_BAND_DRAW_AND_THE_FABRIC_TRACE_ONLY_SHAPES_IT_2026-12-01.md",
@@ -3228,12 +3176,12 @@
     },
     {
      "date": "2026-12-10",
-     "commit": "390df0427",
-     "population": 251,
-     "chained": 249,
-     "minted": 99,
-     "unminted": 150,
-     "unread": 98
+     "commit": "d50a89fc7",
+     "population": 255,
+     "chained": 253,
+     "minted": 102,
+     "unminted": 151,
+     "unread": 101
     }
    ]
   },
