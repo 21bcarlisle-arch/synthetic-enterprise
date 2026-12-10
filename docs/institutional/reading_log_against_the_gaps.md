@@ -473,6 +473,59 @@ revealed uptake of, green supply or better service by income, age or bill diffic
   safer direction (F11): an income term would assume, without GB evidence, that wealthier households' carbon gains
   count for more. The service premium stays unmodelled, and it is recorded as such (K2: not zero, unknown).
 
+### G11. How customers react to unbilled energy, back bills and payment friction: the ten assumption-graded reaction GAPs (depth: detailed, held)
+
+Taken from the queue on 10 Dec (drawn item `knowledge-queue-unbilled-energy-back-billing-and-payments`). Three
+published pages carry pain-point tables: *unbilled-energy-and-revenue-assurance* (UB), *back-billing-and-liability*
+(BB) and *payments-and-direct-debit* (FM). Each row ends in a reaction GAP with a low, central and high. Rows whose
+basis is already "published bound" or "derived" (UB4, BB1, FM1, FM2, FM3) are not reworked here. The ten graded
+"assumption", and the two graded "published bound + assumption" (UB5, BB2), are the gap. All are supplier
+operations and customer response in GB (grade R for rates, B for reactions). The page ranges stand until a row is
+read. This entry lists each row's question and where an answer could be.
+
+**Held** under the just-in-time rule. A row is read when its build comes up (the reaction it sizes becomes a world
+response or a company signal).
+
+| Row | Question (the page's quantity) | Where an answer could be | Verdict |
+|---|---|---|---|
+| UB1 | Share of read requests that get a read | Supplier read-chase practice; Ofgem's *Domestic billing performance assessment* (Jul 2026) | Assessment READ for actual-read shares (81% at first issue, 89% after reconciliation). **No response rate.** Context only, on the page: about 6% of customers a quarter contact to give a read |
+| UB2 | Complaint rate, estimated-bill customer with a non-communicating smart meter, against a traditional meter | Citizens Advice smart-meter casework; Ofgem *State of the Market* smart-mode series | LISTED. The 49% smart share among CA billing cases has no base rate beside it, so no ratio follows |
+| UB3 | Probability a bill three or more months late leads to a complaint | Ofgem billing assessment; npower 2011–13 migration enforcement notice | READ (page evidence). npower's 3.7× complaint rise is book-wide. **Still to read:** the notice, for the book size, which would turn it into a derived bound |
+| UB5 | Share of eligible unresolved complainants who go to the Ombudsman | Energy Ombudsman annual data 2025 | READ (page). The low end is published. The high end is a belief |
+| UB6 | Read-visit success rate | Ofgem billing assessment, where the page reports Ofgem saying it is working with suppliers on visit success rates | READ. **Ofgem collects it and does not publish it.** That is a finding: a later Ofgem publication may close it |
+| BB2 | Share billed beyond twelve months who go to the Ombudsman | Ombudsman annual data; the billing assessment's £172m across almost 1 million customers | READ (page). Back-billing is about 5% of referrals, with no count of eligible customers beside it |
+| BB3 | Share of former customers with no final bill after six weeks who complain | E.ON Next, Octopus and ScottishPower redress cases | READ (page). Each case gives the affected count and not a complaint count. **Still to read:** Ofgem's final orders and redress notices, which sometimes state the complaints that triggered the case |
+| BB4 | Annual failure probability of a plan set without an ability-to-pay check | Ofgem, *Improving debt standards in the domestic retail market* (Dec 2024) §3.13; Ofgem's Social Obligations Reporting (SOR) debt and arrears series | READ §3.13 (10 Dec, text extracted at source): "around 66,000 failed electricity debt repayment arrangements in Q3 2024 across all payment methods, the most since we started collecting these data in 2016", and "57% of domestic accounts in debt or arrears were not on a repayment plan". **The count of live plans is not stated beside it.** The SOR series should hold it, but both guessed indicator URLs return 404, so it was not read |
+| FM4 | Annual refund-request rate of a customer in credit by more than one month's DD | Which? 2021 complaints survey; supplier refund pages (G8) | READ (G8). 9% of payment complainants struggled to get a refund. **No request rate** |
+| FM7 | Share of switches whose opening read is disputed | REC switch-meter-reading schedule; Elexon and Xoserve dispute volumes | LISTED. The 2018 REC draft gives the rule, not a volume. **Still to read:** Xoserve's published read-dispute (shipper agreed read) volumes for gas |
+| FM8 | First-year loss rate of a deemed new tenant | Citizens Advice moving-home pages; `first_renewal_departure_rate_small_gb_supplier.md` | READ (page). No GB figure |
+| FM9 | Share of new accounts whose first DD is set from a default usage band | Comparison-site methodology pages; Ofgem TDCV decision (May 2026) | READ (TDCV, page). How comparison sites default usage is not published |
+| OpenAlex, six queries (below) | — | — | SEARCHED, none on point |
+
+**ABSENCE (provisional): no published GB rate sizes any of the ten assumption-graded reactions.**
+- *Searched:* OpenAlex on 10 Dec, both UK-only and unrestricted from 2012. The queries were "estimated bills meter
+  reading customer response energy supplier" (512 and 4,742 hits), "smart meter not communicating complaints
+  estimated bills" (125 and 1,990), "back billing energy customers complaints ombudsman" (86 and 781), "debt
+  repayment plan failure energy arrears" (176 and 2,503), "deemed contract tenants energy supplier switching" (171
+  and 1,201) and "change of supplier meter reading dispute" (359 and 4,203). No result in the top five of any
+  query was on point. The nearest were *An Overall Customer Satisfaction score for GB energy suppliers* (2020) and
+  *Post-Installation Smart Meter and Billing Service Quality Assessments* (2023), both listed and not read.
+  Ofgem's retail market indicators page (read 10 Dec) has no debt section.
+- *Closest:* BB4 is the one row where a derived rate is within reach. Divide 66,000 failed plans in the quarter by
+  the live electricity plans that quarter. The numerator counts failures. The denominator counts plans in force.
+  Their ratio is a quarterly failure hazard across all plans, whether or not an ability-to-pay check was made. It
+  would bound the page's quantity, not equal it.
+- *Why they fall short:* each published figure is either a count with no population beside it (failed plans,
+  redress cases, Ombudsman shares) or a population with no reaction counted (actual-read shares, smart-mode
+  shares). Ofgem collects at least one of these rates (visit success) and does not publish it.
+- *Still to read:* Ofgem's SOR debt and arrears series, for live electricity plans in Q3 2024 (BB4). The npower
+  migration notice, for book size (UB3). Xoserve's read-dispute volumes (FM7). Ofgem's redress notices, for
+  triggering complaint counts (BB3).
+- *If it holds:* every row keeps its wide labelled belief, carried as a range and swept, never tuned (K2: none of
+  these reactions is zero). These are where a supplier's own data would be the first measurement anywhere (M4).
+  The practitioner (K4) is the likely source for read-request response and visit success, which every supplier
+  measures and none publishes.
+
 ## The steer's GLM question: do our world checks test against data held back from fitting?
 
 First pass, 11 Nov. It is mixed, and this is not yet a census of every world check.
@@ -503,6 +556,5 @@ recorded as such.
 
 - what a customer is worth: the discount rate (a placeholder of 8%)
 - who lives where: the direct-debit payment gap (selection or cause)
-- unbilled energy, back-billing and payments: the reaction GAPs in each pain-point table
 
 The **Z.ai entry** (11 Nov) is software practice, so it is in part one.
