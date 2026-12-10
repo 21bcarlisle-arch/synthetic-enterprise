@@ -30,7 +30,9 @@ will read. Both go on; this one is the generator's input, not its code.
    `sim/weather_data/C*.csv`. Over 2016-2018, only 2-53% of values are identical by variable. By
    site, mean temperature differs by -0.26 to +0.25 C (r >= 0.997) and wind by -0.32 to +0.21 m/s
    (r >= 0.979). No named model (era5, era5_land, era5_seamless, best_match) gave the stored row for
-   1 Jan 2016. Today's `best_match` equals `era5_seamless`. So `models=era5_seamless` is pinned, and
+   1 Jan 2016. Today's `best_match` equals `era5_seamless`. *(Corrected 10 Dec, later: true at the cells only for
+   2016. From 2017-01-01 `best_match` is ECMWF IFS. The C1-C4 bytes date from 8 June 2026, not September. See
+   `SEAT_PREREG_THE_WEATHER_CELL_STORE_ERA5_COLUMNS_AGAINST_A_PINNED_INSTRUMENT_2026-12-10.md`.)* So `models=era5_seamless` is pinned, and
    the pull covers 1980-2025, so the fit and the held-out years come from one instrument
    (`sim/weather_long_record/`, sha256 in its `MANIFEST.json`). Consequence for every other reader:
    `sim/weather_ingestor.get_daily_weather` sends no `models`, so a re-pull of the world's four

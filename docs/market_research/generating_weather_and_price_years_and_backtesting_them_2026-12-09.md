@@ -176,8 +176,10 @@ backtest. The forward runs keep the ruled 2016-2025 fit.
    hold 1980-01-01 to 2025-12-31 (16,802 days per site) from the archive with
    `models=era5_seamless` pinned, sha256 in its `MANIFEST.json`. Open-Meteo's archive reaches 1980
    (checked by request, not by documentation). **The file is one instrument for the fit years and the
-   held-out years. Do not splice it onto `sim/weather_data/C*.csv`.** The default model moved between
-   September and December: over 2016-2018 only 2-53% of values are identical by variable, mean
+   held-out years. Do not splice it onto `sim/weather_data/C*.csv`.** Those four files were pulled on
+   8 June 2026 (`ddd6888969`), and the archive no longer reproduces them. *(Corrected 10 Dec: this first
+   said "the default model moved between September and December". At the cell store, the default did not
+   move between 17 Sep and 10 Dec. See §5 GAP 6.)* Over 2016-2018 only 2-53% of values are identical by variable, mean
    temperature differs by -0.26 to +0.25 C by site (r >= 0.997) and wind by -0.32 to +0.21 m/s
    (r >= 0.979). These four sites are what the price chain reads
    (`sim.weather_tail_demonstration.load_national_daily` is their mean), so the gas and power side of
@@ -265,6 +267,17 @@ needs its own regime.
    this project's design choice, stated as one.
 5. **NBP mean reversion and jump parameters.** Unchanged from `how-gb-gas-and-power-prices-move`
    gap 2; the Comillas thesis fitting Schwartz models to NBP is located and not read.
+6. **The cell store's wind, cloud and precipitation are two instruments in time [measured 10 Dec].**
+   Open-Meteo's default (`best_match`) at the cells is ERA5 for 2016 and ECMWF IFS 9 km from
+   2017-01-01. 14 sampled cells: store equals `ecmwf_ifs` on 100% of 2017-2025 days and equals
+   `era5_seamless` only in 2016. Against `era5_seamless`, the 2017+ wind step is -2.0..+0.4 m/s by
+   cell. So the world's settlement weather and the price chain's long record (`era5_seamless`) are
+   different instruments from 2017 on. Unknown: which is closer to observed station wind at cell scale
+   (MIDAS, not compared). Choice, recommended and filed as
+   `SEAT_FINDING_THE_WEATHER_CELL_STORE_CHANGES_INSTRUMENT_ON_1_JAN_2017_2026-12-10.md`: rebuild the
+   store on `era5_seamless` with the ingestor pin in the same commit, trading resolution for one
+   instrument. Record:
+   `docs/staging/records/SEAT_PREREG_THE_WEATHER_CELL_STORE_ERA5_COLUMNS_AGAINST_A_PINNED_INSTRUMENT_2026-12-10.md`.
 
 ## 6. What this changes downstream
 
