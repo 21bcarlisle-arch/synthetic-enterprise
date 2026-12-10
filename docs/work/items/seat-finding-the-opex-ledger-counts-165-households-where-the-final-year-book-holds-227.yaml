@@ -7,7 +7,7 @@ class: standard
 severity: LATENT
 source: finding
 evidence:
-- docs/staging/SEAT_FINDING_THE_OPEX_LEDGER_COUNTS_165_HOUSEHOLDS_WHERE_THE_FINAL_YEAR_BOOK_HOLDS_227_2026-10-22.md
+- docs/staging/done/SEAT_FINDING_THE_OPEX_LEDGER_COUNTS_165_HOUSEHOLDS_WHERE_THE_FINAL_YEAR_BOOK_HOLDS_227_2026-10-22.md
 knowledge_gap: null
 insight: null
 decider: machine
@@ -15,12 +15,12 @@ director_rank: null
 atom: null
 blocked_by: []
 occurrences: 1
-state: open
+state: done
 opened_at: '2026-10-22T00:00:00+00:00'
 chosen_at: null
-closed_at: null
+closed_at: '2026-12-10T20:50:25+00:00'
 chosen_by: null
-done_evidence: null
+done_evidence: ab63f52f3
 parked: null
 obsolete: null
 finding_lane: E_finance_treasury
