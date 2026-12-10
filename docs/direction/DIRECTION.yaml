@@ -245,31 +245,32 @@ for_the_director:
   raised: '2026-12-08'
   kind: strategy
   decision_kind: curriculum
-  what: 'Outside the 23 Oct ruling: this does not ask to turn the plan-offer switch on in the shipped world -- it
-    asks whether a level may be earned on sensitivity books, which your 2026-10-11 ruling (household-chosen levers
-    with no published take-up run only as sensitivities across a range, never as findings) governs, and the switch''s
-    world was last looked at after supplier results were seen. EP4 collections journey cannot reach L3 on the shipped
-    world: across 557 live journeys no account on supply reaches a plan, a prepayment meter or an agency, because
-    the world answers every repayment-plan offer None (no published GB take-up or keep rate). The world mechanism
-    is already built, frozen and graded at its low and high ends (take-up 0.32-0.53, break 0.45-0.65; WORLD_FREEZE_HOUSEHOLD_PAYMENT_BEHAVIOUR_2026-10-12).'
-  proposal: 'Grade EP4''s L3 on a pair of books at the plan toggles'' low and high ends: the journey must be recognisable
-    to a collections head at both (plans agreed, kept and broken; the road past day 28 reached), and the published
-    site keeps the shipped world''s None with its reason, labelled as such. The level would claim the desk works
-    across the take-up range, not any rate.'
-  recommendation: 'I recommend the low/high pair: it is your own sensitivity rule applied to a level, it needs no
-    invented rate, and the shipped world stays honest. Trade-off: L3 then rests on books the public site does not
-    show. Holding position: EP4 stays at 2; the undeclared MAJORs (small-balance level, PSR hold, the closed account''s
-    two books, write-off before agency) carry on now, and the pair is queued only after the publish wedge''s HEAD
-    book has run, so it never competes for the box. A ''no'' would leave EP4 at 2 until a curriculum world with
-    a named take-up exists; say which you prefer.'
+  what: 'Outside the 23 Oct ruling: this does not ask to turn the plan-offer switch on in the shipped
+    world -- it asks whether a level may be earned on sensitivity books, which your 2026-10-11 ruling
+    (household-chosen levers with no published take-up run only as sensitivities across a range, never
+    as findings) governs, and the switch''s world was last looked at after supplier results were seen.
+    EP4 collections journey cannot reach L3 on the shipped world: across 557 live journeys no account
+    on supply reaches a plan, a prepayment meter or an agency, because the world answers every repayment-plan
+    offer None (no published GB take-up or keep rate). The world mechanism is already built, frozen and
+    graded at its low and high ends (take-up 0.32-0.53, break 0.45-0.65; WORLD_FREEZE_HOUSEHOLD_PAYMENT_BEHAVIOUR_2026-10-12).'
+  proposal: 'Grade EP4''s L3 on a pair of books at the plan toggles'' low and high ends: the journey must
+    be recognisable to a collections head at both (plans agreed, kept and broken; the road past day 28
+    reached), and the published site keeps the shipped world''s None with its reason, labelled as such.
+    The level would claim the desk works across the take-up range, not any rate.'
+  recommendation: 'I recommend the low/high pair: it is your own sensitivity rule applied to a level,
+    it needs no invented rate, and the shipped world stays honest. Trade-off: L3 then rests on books the
+    public site does not show. Holding position: EP4 stays at 2; the undeclared MAJORs (small-balance
+    level, PSR hold, the closed account''s two books, write-off before agency) carry on now, and the pair
+    is queued only after the publish wedge''s HEAD book has run, so it never competes for the box. A ''no''
+    would leave EP4 at 2 until a curriculum world with a named take-up exists; say which you prefer.'
   holding: proceed
   based_on: fb6f558251
   status: answered
-  resolution: 'Answered YES by the advisor under the director''s standing delegation (his words, 9 Dec 00:30 GMT:
-    "I meant if it asks for a decision, you give it. Most of the time I go with your recommendation anyway"), 10
-    Dec 12:07, in docs/staging/advisor/DIRECTOR_RULING_BY_DELEGATION_EP4_L3_MAY_BE_GRADED_ON_THE_LOW_HIGH_TAKE_UP_PAIR_2026-12-10.md:
-    the low/high pair, as recommended. The level claims only that the desk works across the take-up range, and the
-    site says which books L3 rests on.'
+  resolution: 'Answered YES by the advisor under the director''s standing delegation (his words, 9 Dec
+    00:30 GMT: "I meant if it asks for a decision, you give it. Most of the time I go with your recommendation
+    anyway"), 10 Dec 12:07, in docs/staging/advisor/DIRECTOR_RULING_BY_DELEGATION_EP4_L3_MAY_BE_GRADED_ON_THE_LOW_HIGH_TAKE_UP_PAIR_2026-12-10.md:
+    the low/high pair, as recommended. The level claims only that the desk works across the take-up range,
+    and the site says which books L3 rests on.'
   evidence: fb6f558251 (Expert Hour FAIL, EH-B1); docs/market_research/domestic_repayment_plan_take_up_and_keep_rates.md;
     docs/direction/decisions.jsonl row c34-s-debt-decision-cannot-be-graded
   resolved: '2026-12-10'
@@ -282,111 +283,131 @@ for_the_director:
   raised: '2026-12-08'
   kind: strategy
   decision_kind: outside_source
-  what: 'EH-M4: no licence condition or published source sets when a GB supplier places a closed account''s debt
-    with an agency, or whether before or after write-off. Ofgem describes recovery before write-off, Centrica enforcement
-    after it. I am keeping the desk''s order: written off at 365 days after the final bill, placed with an agency
-    30 days later.'
-  proposal: Keep the current order, carried as a named GAP. If your practice differs (e.g. placed at about 60-90
-    days, written off later), one line from you becomes the K4 starting point, and I key placement to the final
-    bill instead.
+  what: 'EH-M4: no licence condition or published source sets when a GB supplier places a closed account''s
+    debt with an agency, or whether before or after write-off. Ofgem describes recovery before write-off,
+    Centrica enforcement after it. I am keeping the desk''s order: written off at 365 days after the final
+    bill, placed with an agency 30 days later.'
+  proposal: Keep the current order, carried as a named GAP. If your practice differs (e.g. placed at about
+    60-90 days, written off later), one line from you becomes the K4 starting point, and I key placement
+    to the final bill instead.
   recommendation: 'I recommend keeping write-off at 365 days then placement at +30 until you give a practitioner
     order: if it is wrong, recovery lands about a year late and CLV is understated, not flattered (F11).'
   holding: proceed
   based_on: 6decee030b
   status: open
   resolution: ''
-  evidence: 'docs/market_research/company_debt_management.md section ''A leaver''s debt: placed with an agency before
-    or after it is written off?'' (2026-12-08)'
+  evidence: 'docs/market_research/company_debt_management.md section ''A leaver''s debt: placed with an
+    agency before or after it is written off?'' (2026-12-08)'
 - id: i-am-reading-m3-14-nov-as
   raised: '2026-12-09'
   kind: canon_intent
   decision_kind: measurement
-  what: I am reading M3 (14 Nov) as letting the hidden household utility value each household's time at that household's
-    own drawn £-per-minute rate. The 12 Oct ruling (decision 3) said time takes no £ conversion, and my reading
-    narrows it to the published vector.
-  proposal: 'What I am doing unless you object: minutes stay the unit of time in the vector, everywhere. Only inside
-    the hidden utility, each household''s minutes are valued at its own drawn rate (a published UK value of time,
-    scaled by its income), and the result is published as ''household-valued £'' beside the vector. No time-in-£
-    figure is ever published on its own.'
-  recommendation: I recommend keeping minutes in the vector and allowing the household's own rate only inside the
-    utility, never publishing time in £ alone. The build is default-off, so nothing is published before you object
-    or stay silent.
+  what: I am reading M3 (14 Nov) as letting the hidden household utility value each household's time at
+    that household's own drawn £-per-minute rate. The 12 Oct ruling (decision 3) said time takes no £
+    conversion, and my reading narrows it to the published vector.
+  proposal: 'What I am doing unless you object: minutes stay the unit of time in the vector, everywhere.
+    Only inside the hidden utility, each household''s minutes are valued at its own drawn rate (a published
+    UK value of time, scaled by its income), and the result is published as ''household-valued £'' beside
+    the vector. No time-in-£ figure is ever published on its own.'
+  recommendation: I recommend keeping minutes in the vector and allowing the household's own rate only
+    inside the utility, never publishing time in £ alone. The build is default-off, so nothing is published
+    before you object or stay silent.
   holding: proceed
   based_on: 79c5039b0a
   status: answered
   resolution: 'Director, chat, Thu 10 Dec 15:23 GMT (docs/staging/advisor/DIRECTOR_RULING_UTILITY_NOT_MONEY_IS_THE_COMMON_CURRENCY_AND_THE_HIDDEN_WEIGHTS_MUST_DRIVE_BEHAVIOUR_2026-12-10.md):
-    "I don''t particularly think you want to use the department for transfer ... I don''t know if money is the right
-    currency. Maybe it''s just utility ... the whole point is that for different people, it matters differently
-    ... if this is hidden, it must affect behavior ... some of it is just a bit random, that you can''t see. But
-    maybe you can discover from behavior, from A/B testing, from observed behavior, even from just asking ... people
-    will always say price ... even if that''s not really how they behave." So minutes stay minutes; no DfT £-per-minute;
-    utility is the common currency; the weights drive behaviour and carry a say-do gap.'
+    "I don''t particularly think you want to use the department for transfer ... I don''t know if money
+    is the right currency. Maybe it''s just utility ... the whole point is that for different people,
+    it matters differently ... if this is hidden, it must affect behavior ... some of it is just a bit
+    random, that you can''t see. But maybe you can discover from behavior, from A/B testing, from observed
+    behavior, even from just asking ... people will always say price ... even if that''s not really how
+    they behave." So minutes stay minutes; no DfT £-per-minute; utility is the common currency; the weights
+    drive behaviour and carry a say-do gap.'
   evidence: docs/market_research/how_gb_households_weigh_price_against_hassle_certainty_control_and_carbon_2026-12-09.md
-    section 3. M3 forbids a rate 'the company or the scorer chooses'; a household's own drawn rate is neither.
+    section 3. M3 forbids a rate 'the company or the scorer chooses'; a household's own drawn rate is
+    neither.
   answer_code: changed
   resolved: '2026-12-10'
   commitment:
     work_id: utility-not-money-ruling-k8-and-design
-    done_means: the household-weights knowledge page amended with conjoint, attitude, say-do and A/B evidence, and
-      a utility design (three-part draw, behaviours that read the weights, supplier observables, per-household reporting)
-      raised to him as a new for_the_director row, with household_need_weights still default off
+    done_means: the household-weights knowledge page amended with conjoint, attitude, say-do and A/B evidence,
+      and a utility design (three-part draw, behaviours that read the weights, supplier observables, per-household
+      reporting) raised to him as a new for_the_director row, with household_need_weights still default
+      off
     due: '2026-12-13'
 - id: the-forward-year-backtest-failed-fit-to
   raised: '2026-12-10'
   kind: strategy
   decision_kind: curriculum
-  what: The forward-year backtest failed (fit to 2018, graded on 2019-2025). The gas level for forward years is
-    drawn uniform inside DESNZ's A-C band, as you ruled on 25 Oct. Applied at the 2018 vintage (BEIS's 2018 band),
-    that design held 2 of 7 years, missing 2019-20 below and 2021-23 above, and put 0 draws at 2022. Weather also
-    missed warm in 5 of 7 years because the pool has no trend.
-  proposal: 'Two changes to the ruled forward design, each regraded against the same landed prereg before any forward
-    figure is published. (1) Weather: shift each pooled day by the record''s fitted temperature trend to the target
-    year (measured 82 HDD/decade over 1980-2018). (2) Gas: keep the DESNZ band as the central range, give it tails
-    from the record''s own year-to-year log dispersion (0.27-0.29/yr, pre-2019), and add a labelled crisis regime
-    whose entry probability is your curriculum value, swept (no published base rate exists, K8 GAP 3).'
-  recommendation: 'I recommend you say yes to both: I build the weather trend and the band tails as fidelity changes
-    and regrade them, and I run the crisis regime at three labelled entry probabilities (0, 1 in 20 years, 1 in
-    10 years) until you pick one. Nothing forward is published until the regrade passes.'
+  what: The forward-year backtest failed (fit to 2018, graded on 2019-2025). The gas level for forward
+    years is drawn uniform inside DESNZ's A-C band, as you ruled on 25 Oct. Applied at the 2018 vintage
+    (BEIS's 2018 band), that design held 2 of 7 years, missing 2019-20 below and 2021-23 above, and put
+    0 draws at 2022. Weather also missed warm in 5 of 7 years because the pool has no trend.
+  proposal: 'Two changes to the ruled forward design, each regraded against the same landed prereg before
+    any forward figure is published. (1) Weather: shift each pooled day by the record''s fitted temperature
+    trend to the target year (measured 82 HDD/decade over 1980-2018). (2) Gas: keep the DESNZ band as
+    the central range, give it tails from the record''s own year-to-year log dispersion (0.27-0.29/yr,
+    pre-2019), and add a labelled crisis regime whose entry probability is your curriculum value, swept
+    (no published base rate exists, K8 GAP 3).'
+  recommendation: 'I recommend you say yes to both: I build the weather trend and the band tails as fidelity
+    changes and regrade them, and I run the crisis regime at three labelled entry probabilities (0, 1
+    in 20 years, 1 in 10 years) until you pick one. Nothing forward is published until the regrade passes.'
   holding: proceed
   based_on: 0f1a9a9bb5
   status: answered
   resolution: 'Director in chat, 10 Dec 12:11 and 14:18 (advisor file DIRECTOR_STEER_RESEARCH_A_REAL_STOCHASTIC_MODEL_OF_GAS_POWER_CARBON_WEATHER_AND_THEIR_FORWARD_CURVES_2026-12-10.md):
-    crisis entry 1 in 20 years, but OFF for the next period; the 2021-23 crisis is left out of the fit as a one-off;
-    the band-tails fix is replaced by a coherent stochastic gas, power, carbon, wind and temperature model with
-    forward curves, knowledge first, design back to him before any build (G9).'
+    crisis entry 1 in 20 years, but OFF for the next period; the 2021-23 crisis is left out of the fit
+    as a one-off; the band-tails fix is replaced by a coherent stochastic gas, power, carbon, wind and
+    temperature model with forward curves, knowledge first, design back to him before any build (G9).'
   evidence: docs/staging/records/SEAT_RESULT_THE_FORWARD_YEAR_BACKTEST_FAILS_ON_A_WARMING_RECORD_AND_A_ONE_YEAR_GAS_POOL_2026-12-10.md;
     docs/staging/SEAT_FINDING_A_UNIFORM_DRAW_IN_AN_OFFICIAL_GAS_BAND_COVERED_TWO_OF_SEVEN_YEARS_2026-12-10.md
   resolved: '2026-12-10'
   answer_code: changed
   commitment:
     work_id: research-a-stochastic-model-of-gas-power-carbon-weather
-    done_means: the five-section research page, the one-page design proposal and the stylised-facts prereg are on
-      origin, and a new for_the_director row asks him to approve the design
+    done_means: the five-section research page, the one-page design proposal and the stylised-facts prereg
+      are on origin, and a new for_the_director row asks him to approve the design
     due: '2026-12-12'
 - id: your-10-dec-steer-asked-for-a
   raised: '2026-12-10'
   kind: strategy
   decision_kind: curriculum
-  what: 'Your 10 Dec steer asked for a coherent stochastic gas, power, carbon, wind and temperature model with linked
-    forward curves, knowledge first. The research page is done (five sections, crisis excluded). It changes your
-    25 Oct ruling: gas stops being a uniform draw in the DESNZ band and becomes a two-factor process with a hidden
-    volatility state and a weather term.'
-  proposal: 'Weather is the root: whole years resampled from 1980-2025 with a hidden warming trend (0.30 C/decade,
-    drawn per run), replacing the 7-14 day block that cut year-to-year spread by a third. Gas is a two-factor process
-    (short shocks halve in about 4 days, the long level a random walk) with a hidden calm/turbulent state. Carbon
-    is a slow separate factor. Power stays derived through the merit order, plus a stochastic residual and spike
-    layer. Every forward is priced from the same hidden factors plus a premium, never from the world''s future.
-    Graded on a landed prereg of 15 stylised facts, with a fail for a world that is too predictable. Design: docs/design/STOCHASTIC_MARKET_AND_WEATHER_MODEL_DESIGN_PROPOSAL_2026-12-10.md.'
-  recommendation: 'I recommend yes to the structure, with your DESNZ central projection kept as the level gas''s
-    long factor reverts to and the reversion speed run at three labelled values (none, 5-year and 2-year half-lives)
-    as a sweep, because the record cannot say whether gas''s long level reverts at all. Holding position: nothing
-    is built; I measure the merit order''s residual against the record now, since every option needs it.'
+  what: 'Your 10 Dec steer asked for a coherent stochastic gas, power, carbon, wind and temperature model
+    with linked forward curves, knowledge first. The research page is done (five sections, crisis excluded).
+    It changes your 25 Oct ruling: gas stops being a uniform draw in the DESNZ band and becomes a two-factor
+    process with a hidden volatility state and a weather term.'
+  proposal: 'Weather is the root: whole years resampled from 1980-2025 with a hidden warming trend (0.30
+    C/decade, drawn per run), replacing the 7-14 day block that cut year-to-year spread by a third. Gas
+    is a two-factor process (short shocks halve in about 4 days, the long level a random walk) with a
+    hidden calm/turbulent state. Carbon is a slow separate factor. Power stays derived through the merit
+    order, plus a stochastic residual and spike layer. Every forward is priced from the same hidden factors
+    plus a premium, never from the world''s future. Graded on a landed prereg of 15 stylised facts, with
+    a fail for a world that is too predictable. Design: docs/design/STOCHASTIC_MARKET_AND_WEATHER_MODEL_DESIGN_PROPOSAL_2026-12-10.md.'
+  recommendation: 'I recommend yes to the structure, with your DESNZ central projection kept as the level
+    gas''s long factor reverts to and the reversion speed run at three labelled values (none, 5-year and
+    2-year half-lives) as a sweep, because the record cannot say whether gas''s long level reverts at
+    all. Holding position: nothing is built; I measure the merit order''s residual against the record
+    now, since every option needs it.'
   holding: proceed
   based_on: 58f673e8e1
-  status: open
-  resolution: ''
+  status: answered
+  resolution: 'Director, chat 10 Dec 17:45 GMT, via the advisor channel: "Yes to both." Yes to the design
+    as recommended: DESNZ central projection is the long-factor reversion level; reversion speed a labelled
+    sweep (none, 5-year, 2-year half-lives); graded on the landed 15-fact prereg including the too-predictable
+    fail. Crisis regime stays OFF (entry 1 in 20 years when on). Read Carmona-Coulon and Borger et al.
+    in full before the build (C GAP 6); the four section-E seam weaknesses are fixed before any generated
+    year reaches the company. Record: docs/staging/advisor/done/DIRECTOR_RULING_YES_TO_THE_STOCHASTIC_MARKET_MODEL_AND_THE_UTILITY_DESIGN_2026-12-10.md'
   evidence: docs/market_research/a_stochastic_model_of_gb_gas_power_carbon_and_weather_and_their_forward_curves_2026-12-10.md;
     docs/staging/records/SEAT_PREREG_STYLISED_FACTS_THE_STOCHASTIC_WORLD_MUST_REPRODUCE_2026-12-10.md
+  resolved: '2026-12-10'
+  answer_code: 'yes'
+  commitment:
+    work_id: stochastic-market-model-build
+    done_means: 'Build step one on origin: Carmona-Coulon and Borger et al. read in full and C GAP 6 settled
+      on the research page, the four section-E seam weaknesses fixed, and the first generated world years
+      graded against the landed 15-fact prereg with crisis OFF and the reversion sweep labelled (none,
+      5y, 2y)'
+    due: '2026-12-13'
 - id: your-10-dec-ruling-utility-not-money
   raised: '2026-12-10'
   kind: canon_intent
@@ -405,9 +426,22 @@ for_the_director:
     never summed, so no comparison across households rests on a scale we chose.
   holding: wait
   based_on: 337f8298b9
-  status: open
-  resolution: ''
+  status: answered
+  resolution: 'Director, chat 10 Dec 17:45 GMT, via the advisor channel: "Yes to both." Yes to the five-step
+    build as written. The three GAP values (money-pressure muting, noise share, say-do correlation) are
+    swept. Reporting leads with new floor breaches, the vector and the share better off by segment; never
+    a total in utils; any GBP figure is a per-household derived view, never summed. Both builds run in
+    parallel forks with disjoint scopes, P28 continues beside them. Record: docs/staging/advisor/done/DIRECTOR_RULING_YES_TO_THE_STOCHASTIC_MARKET_MODEL_AND_THE_UTILITY_DESIGN_2026-12-10.md'
   wait_reason: g9_he_asked_to_see_it_first
   evidence: docs/design/HOUSEHOLD_UTILITY_DRIVES_BEHAVIOUR_DESIGN_2026-12-10.md; docs/market_research/how_gb_households_weigh_price_against_hassle_certainty_control_and_carbon_2026-12-09.md
     section 9; the design's section 9 compares a second design reached blind (salvage 07b5d4a7bb), with
     eleven rows that agree or differ, each carrying a recommendation
+  resolved: '2026-12-10'
+  answer_code: 'yes'
+  commitment:
+    work_id: household-utility-build
+    done_means: 'Step 1 of 5 on origin and graded on its own: the draw and scorer reworked to per-household
+      utils with household_need_weights still default off; steps 2-5 (renewal shopping reads the weights;
+      haggling, DD-change response, payment method and advice one at a time; a biased asking channel;
+      supplier-side discovery) follow, each separately graded'
+    due: '2026-12-13'
