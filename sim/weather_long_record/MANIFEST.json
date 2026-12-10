@@ -1,0 +1,36 @@
+{
+ "what": "Daily weather at the world's four archive sites (C1 London, C2 Manchester, C3 Glasgow, C4 Cotswolds; same coordinates as sim/weather_data/C*.csv), 1980-01-01..2025-12-31, one instrument end to end, for the forward-years backtest fit (fit to 2018-12-31) and its held-out grading (2019-2025). World side only (W6): never a runtime input the company reads.",
+ "source": "Open-Meteo Historical Weather API, https://archive-api.open-meteo.com/v1/archive, models=era5_seamless (ERA5-Land where it has the variable, ERA5 otherwise). Terms: Open-Meteo data is CC BY 4.0; ERA5 is Copernicus Climate Change Service (contains modified Copernicus information).",
+ "call": {
+  "daily": "temperature_2m_max,temperature_2m_min,temperature_2m_mean,wind_speed_10m_mean,cloud_cover_mean,precipitation_sum",
+  "wind_speed_unit": "ms",
+  "timezone": "Europe/London",
+  "models": "era5_seamless",
+  "chunk": "one calendar year per request"
+ },
+ "pulled": "2026-12-10, by the delivery seat executor (draw forward-years-pre2019-history-for-the-backtest)",
+ "why_models_is_pinned": "sim/weather_ingestor.get_daily_weather sends no models parameter, so it gets Open-Meteo's best_match. On 10 Dec 2026 best_match equalled era5_seamless on the days tried, and neither reproduces the September 2026 bytes in sim/weather_data/C*.csv: over 2016-2018 only 2-53% of values are identical by variable, daily mean temperature differs by -0.26..+0.25 C on average by site (r >= 0.997), wind by -0.32..+0.21 m/s (r >= 0.979). The default moves, so it is not an instrument. Do not splice these files with sim/weather_data/C*.csv; use this record for both the fit and the held-out years.",
+ "columns": "date,location_id,temperature_max_c,temperature_min_c,temperature_mean_c,wind_speed_mean_ms,cloud_cover_pct,precipitation_mm (sim/weather_data schema)",
+ "files": {
+  "C1.csv.gz": {
+   "sha256_gz": "7213e06da128acbe2b65c95812022234cbb905c5b4797a77fdc7bc4709a99885",
+   "sha256_csv": "1723716e60c21ab59203e1cfb19056f3db6cb904f57770d06fc130d842b6e612",
+   "rows": 16802
+  },
+  "C2.csv.gz": {
+   "sha256_gz": "767ca4c55e514d5cd52ad8bbf927ead2661f905d02eb5b2fa92d80eacb9a92dd",
+   "sha256_csv": "cd4a26fe9157e5505d33b7546dc1f0a45cda93b7198ed4419a3047e333084193",
+   "rows": 16802
+  },
+  "C3.csv.gz": {
+   "sha256_gz": "cd32b0e27ccc0ed5bc89af05d9acce5da3e9596c61e892788eadbe98a1e26a64",
+   "sha256_csv": "75b7151a600ced5bf9d43df19e6fae00c416964118bb71056eb1193d8e1e36ca",
+   "rows": 16802
+  },
+  "C4.csv.gz": {
+   "sha256_gz": "2ac518640cf0ff2f39e746c0dcdc191cb2467f3f6b5a7ef9e9f3b905673c7fdf",
+   "sha256_csv": "46b8a17d6a6b263799ce1a5cc657637ed9e8432898c5737ca32e253e349f2383",
+   "rows": 16802
+  }
+ }
+}
