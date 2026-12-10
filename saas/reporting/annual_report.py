@@ -361,6 +361,8 @@ PHASE2B_KEYS_NOT_PUBLISHED: dict[str, str] = {
                                            "operating_net_margin_gbp"),
     # Read by an experiment tool from its own run.
     "value_arm_log": _OWN_RUN.format("tools/run_value_cycle_ab.py and run_price_ladder.py"),
+    # Empty unless run_phase2b.PRIOR_TERM_MARGIN_AT_PUBLISHED_RUNS is on; read by the EP5 after leg.
+    "prior_term_margin_log": _OWN_RUN.format("the EP5 before/after pair's driver"),
     "value_arm_funnel_log": _OWN_RUN.format("tools/run_value_cycle_ab.py"),
     "move_out_notices_filed": _OWN_RUN.format("tools/move_with_us_arms.py"),
     "move_with_us_log": _OWN_RUN.format("tools/move_with_us_arms.py"),

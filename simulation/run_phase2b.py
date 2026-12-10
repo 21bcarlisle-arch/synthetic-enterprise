@@ -334,6 +334,7 @@ from simulation.segment_vocabulary import is_business
 from simulation.settlement import CONTRACT_LENGTH_DAYS
 from simulation.settlement_daily import PeriodRegisters, TreasuryDrawdown, fold_to_days
 from simulation.settlement_fold import SettlementFold
+from simulation.settlement_run_series import InLoopSettlementRuns
 from simulation.sim_satisfaction import sim_satisfaction_score as _sim_satisfaction_score
 from simulation.svt_product import (
     SVT_TARIFF_TYPE,
@@ -738,6 +739,12 @@ _AQ_STATION_UNREAD: dict[str, str] = {}
 #: Baseline fidelity (R13), graded on SERL Figs 44/45: docs/market_research/a_gas_heated_homes_
 #: annual_level_is_its_dwellings_serl_figs_44_45_2026-12-02.md. False is the TDCV draw, for the pair.
 GAS_LEVEL_FROM_THE_FABRIC_TRACE = True
+
+#: EP5 item 3: the prior-term margin a renewal is handed reads each electricity month's cost at the
+#: settlement run published by the renewal (`InLoopSettlementRuns`), not the term's final (RF) cost,
+#: which no month of a just-ended term has reached. False is the RF read, for the before/after pair
+#: (docs/market_research/elexon_settlement_run_timetable_verified.md, "What a supplier holds").
+PRIOR_TERM_MARGIN_AT_PUBLISHED_RUNS = False
 
 
 def _gas_world_base_from_trace(split, multiplier_on_trace_day: float) -> float | None:
@@ -2889,6 +2896,26 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
     # Gas customers use separate CIDs (C1g, C2g, etc.) so this dict works for both.
     prev_term_margin: dict[str, float] = {}
     prev_term_revenue: dict[str, float] = {}
+    # EP5 item 3, read once per run: the runs held at a renewal, and each electricity term's cost by month.
+    _in_loop_runs = InLoopSettlementRuns() if PRIOR_TERM_MARGIN_AT_PUBLISHED_RUNS else None
+    prev_term_cost_by_month: dict[str, dict[str, float]] = {}
+    # One row per renewal that read it: the RF margin, the booked one, and the run each month stood on.
+    prior_term_margin_log: list[dict] = []
+
+    def _prior_term_margin_for(cid: str, term_start_str: str) -> float | None:
+        """What the renewal is handed: the RF margin, or with the switch on, the booked one."""
+        if _in_loop_runs is None or cid not in prev_term_cost_by_month:
+            return prev_term_margin.get(cid)
+        as_at = date.fromisoformat(term_start_str)
+        cost_by_month = prev_term_cost_by_month[cid]
+        booked = _in_loop_runs.booked_margin(prev_term_margin[cid], cost_by_month, as_at)
+        prior_term_margin_log.append({
+            "customer_id": cid, "term_start": term_start_str,
+            "rf_margin_gbp": prev_term_margin[cid], "booked_margin_gbp": booked,
+            "revenue_gbp": prev_term_revenue.get(cid, 0.0),
+            "run_by_month": {m: str(_in_loop_runs.run_held(m, as_at).run) for m in cost_by_month},
+        })
+        return booked
     margin_feedback_log: list[dict] = []
     profitability_uplift_log: list[dict] = []
     # WRITER 3b's log (2026-08-26, the value cycle). Empty on every run of the control arm, which
@@ -4081,7 +4108,7 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
             struck_unit_rate_per_mwh=unit_rate,
             portfolio_margin_rates=_portfolio_margins.rates(commodity),
             portfolio_priced_for_rates=_portfolio_margins.priced_for(commodity),
-            prior_term_margin=prev_term_margin.get(cid),
+            prior_term_margin=_prior_term_margin_for(cid, term_start_str),
             prior_term_revenue=prev_term_revenue.get(cid, 0.0),
             is_domestic=_is_domestic_leg(cid),
             # `_SEGMENT_OF` already exists here for the Triad carve-out, so the fact the
@@ -6570,6 +6597,17 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
 
         # Phase 16c + 17a + 19a: record term margin + revenue for all commodities
         prev_term_margin[cid] = actual_net
+        if _in_loop_runs is not None and commodity == "electricity":
+            # The supplier's bills over this account's rows so far, by the board's door: the same
+            # estimates the post-run feed reads. Asked at the first of the month after the term.
+            _last_day = max(r["settlement_date"] for r in settled_this_term)[:10]
+            _y, _m = int(_last_day[:4]), int(_last_day[5:7])
+            _in_loop_runs.observe(cid, _folded_this_term, _dd_stop_board.bills_before(
+                cid, f"{_y + _m // 12:04d}-{_m % 12 + 1:02d}-01"))
+            _cost_by_month: dict[str, float] = defaultdict(float)
+            for r in settled_this_term:
+                _cost_by_month[r["settlement_date"][:7]] += float(r.get("wholesale_cost_gbp") or 0.0)
+            prev_term_cost_by_month[cid] = dict(_cost_by_month)
         term_revenue = sum(r["revenue_gbp"] for r in settled_this_term)
         prev_term_revenue[cid] = term_revenue
         # Phase 22a: trigger post-crisis hangover when electricity term suffers >20% net loss.
@@ -7292,6 +7330,7 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
         "volume_tolerance_log": volume_tolerance_log,
         "triad_log": triad_log,
         "margin_feedback_log": margin_feedback_log,
+        "prior_term_margin_log": prior_term_margin_log,
         "profitability_uplift_log": profitability_uplift_log,
         "value_arm_log": value_arm_log,   # the value cycle's per-renewal decisions
         # ...and the population those decisions were drawn FROM. See the list's own note.

@@ -225,7 +225,7 @@ three ways to build one, and two of them are refused:
   the bill estimate, and it would disagree with the close whenever a billing policy arm differs.
 - *Two passes: build the feed from a first run, then re-run with it.* Refused: the feed would carry the first pass's
   book, not this run's.
-- **Chosen design (proposed, not built):** a world-side in-loop feed, built month by month as the
+- **Chosen design (built 2026-12-09, see below):** a world-side in-loop feed, built month by month as the
   loop closes each month (`_months_closed_this_term`), from the book's records so far and the per-month read events
   that `SimulatedReadFeed.read_for` already decides in-loop (`_company_held_register_reads`). The estimate for an unread month is
   taken from the same company estimator the post-run bills call, called once per month and kept, so the
@@ -254,6 +254,32 @@ three ways to build one, and two of them are refused:
 - *A post-run step the loop cannot copy.* `rebill_catchups_off_direct_debit` (`run_phase4c_on_phase2b.py:297`) re-bills
   after the run, and the SLC 21B final-read override applies only at billing. So the in-loop feed and the post-run
   feed can differ on those months. Measure that gap at the one-account table rather than assume it is zero (GAP).
+
+**What was built (2026-12-09), and where it departs from the design above.**
+- *No step object was needed.* The feed needs one number per book-month, the estimate-to-true consumption
+  ratio, because the initial run is `true x ratio` and R1/R2/R3 move linearly to RF. Every run's figure
+  over RF therefore depends on the ratio alone. The estimates are read off the supplier's own bills over
+  the account's rows so far, through the door the DD stop board already uses in-loop
+  (`StopNoticeBoard.bills_before`). That door calls the same assembly the post-run bills call, and the
+  read feed seeds on (customer, period end), so a prefix of the walk is the walk
+  (`simulation/dd_review_in_loop.py` relies on the same fact). There is one estimator and it is called
+  over a prefix. The refactor in the bullet above is withdrawn as unnecessary.
+- `simulation/settlement_run_series.InLoopSettlementRuns` observes each electricity term at its end. A
+  month's ratio is pooled over the accounts settled by then and kept from its first read.
+- **Route 1 only.** `prev_term_margin` is handed to the renewal as the term's net margin, with each
+  month's electricity cost at the run published by the renewal's term start. Routes 2 to 4 above
+  (the portfolio premium, writer 3 and the crisis hangover) still read RF. GAP, named here, not built.
+- **The decision date is the next term's start**, the date the run decides on. A real renewal is
+  decided some weeks earlier, so this is the generous end: it gives the last month its initial run,
+  where an earlier decision would hold no figure for it at all.
+- **Before any run is published, the initial.** The supplier holds its own billed volume, which is
+  what the initial run settles on. RF is never the fallback.
+- **Default off** (`run_phase2b.PRIOR_TERM_MARGIN_AT_PUBLISHED_RUNS`). Off is the RF read, so the
+  before leg's code is unchanged. The after leg turns it on over the same tree, which makes the pair
+  differ in this read alone. Whether it becomes the default waits on that pair.
+- At real inputs, with a decision on 1 Jan 2023 after a 2022 term, the open share is 0.45, as
+  computed above. At a ratio of 1.0085 and GBP 66.7 of cost a month, the booked margin is GBP 3.06 below
+  RF. At 1.110 it is GBP 39.63 below, and at 0.927 it is GBP 26.30 above.
 
 ## Sources
 

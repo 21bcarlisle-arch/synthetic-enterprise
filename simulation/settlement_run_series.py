@@ -290,3 +290,94 @@ def bills_from_settled_records(
                 bucket["period_end"] = sdate
     # Chronological per customer (meter_reads.py threads trailing history in order).
     return sorted(by_cust_month.values(), key=lambda b: (b["customer_id"], b["period_end"]))
+
+
+class InLoopSettlementRuns:
+    """The settlement runs a supplier holds at a renewal, built as the run settles (EP5 item 3).
+
+    The post-run feed (`build_settlement_revision_log`) needs the whole book and the whole meter-read
+    log, so it cannot exist while the loop runs. This holds the one quantity that feed derives per
+    book-month, the estimate-to-true consumption ratio, from what has settled so far. A term's
+    electricity rows and the supplier's own bills over that account's rows to date are observed at
+    term end, and a month's ratio is kept the first time a renewal reads it.
+
+    Why the ratio is enough: the initial run is `true x ratio` and R1/R2/R3 move linearly to RF, so
+    every run's figure over RF depends on the ratio alone. The estimates are the same bills the
+    post-run feed is built from, assembled by the same door (`StopNoticeBoard.bills_before`), so
+    there is no second estimator.
+
+    The loop settles terms in term-start order, so a month's ratio here is read on the accounts
+    settled by then, not the month's whole book. It is kept on first read, and its drift from the
+    post-run figure is a measured gap. Knowledge: `docs/market_research/
+    elexon_settlement_run_timetable_verified.md`, "What a supplier holds at a renewal".
+    """
+
+    def __init__(self, meter_type: MeterType = "non_HH") -> None:
+        self._meter_type = meter_type
+        # (customer, month) -> (true kWh, delivery-time kWh) as last observed for that account.
+        self._held: dict[tuple[str, str], tuple[float, float]] = {}
+        self._true: dict[str, float] = defaultdict(float)
+        self._est: dict[str, float] = defaultdict(float)
+        self._anchor: dict[str, str] = {}
+        self._kept: dict[str, list[SettlementRunEvent]] = {}
+
+    def observe(self, customer_id: str, term_records: list[dict], bills: list[dict]) -> None:
+        """A term's electricity rows for one account, and the supplier's bills over its rows so far.
+
+        A month split across two terms is observed twice: the second observation holds both
+        parts and the bill over both, and replaces the first.
+        """
+        true_by_month: dict[str, float] = defaultdict(float)
+        for rec in term_records:
+            mkey = _month_key(rec["settlement_date"])
+            true_by_month[mkey] += float(rec["consumption_kwh"])
+            if rec["settlement_date"] > self._anchor.get(mkey, ""):
+                self._anchor[mkey] = rec["settlement_date"][:10]
+        # The bill's own delivery-time figure, read as the post-run log reads it.
+        est_by_month = {
+            _month_key(b["period_end"]): float(b["estimated_consumption_kwh"])
+            for b in bills
+            if b.get("billing_basis") == "estimated" and b.get("estimated_consumption_kwh") is not None
+        }
+        for mkey, true_kwh in true_by_month.items():
+            prior_true, prior_est = self._held.get((customer_id, mkey), (0.0, 0.0))
+            held_true = prior_true + true_kwh
+            held_est = est_by_month.get(mkey, held_true)
+            self._held[(customer_id, mkey)] = (held_true, held_est)
+            self._true[mkey] += held_true - prior_true
+            self._est[mkey] += held_est - prior_est
+
+    def runs_for(self, month: str) -> list[SettlementRunEvent]:
+        """The month's runs as fractions of its final (RF) figure, kept from the first read."""
+        runs = self._kept.get(month)
+        if runs is None:
+            if month not in self._anchor:
+                raise KeyError(f"no electricity settled for {month} yet: nothing to publish")
+            book_true = self._true[month]
+            ratio = self._est[month] / book_true if book_true else 1.0
+            runs = sorted(emit_settlement_timetable(
+                BitemporalEventLog(), entity_id="book", fact_type="settlement_fraction_of_rf",
+                delivery_date=dt.date.fromisoformat(self._anchor[month]),
+                initial_value=ratio, true_final_value=1.0, meter_type=self._meter_type,
+                allow_out_of_band=True,
+            ), key=lambda e: e.publication_date)
+            self._kept[month] = runs
+        return runs
+
+    def run_held(self, month: str, as_at: dt.date) -> SettlementRunEvent:
+        """The latest run published by `as_at`. Before any run, the initial (the supplier's own
+        billed volume is all it holds), never RF."""
+        runs = self.runs_for(month)
+        published = [e for e in runs if e.publication_date <= as_at]
+        return published[-1] if published else runs[0]
+
+    def booked_fraction(self, month: str, as_at: dt.date) -> float:
+        """The run held at `as_at`, over RF."""
+        return self.run_held(month, as_at).value
+
+    def booked_margin(self, net_margin: float, cost_by_month: dict[str, float],
+                      as_at: dt.date) -> float:
+        """A term's net margin with each month's electricity cost at the run published by `as_at`."""
+        return net_margin - sum(
+            cost * (self.booked_fraction(month, as_at) - 1.0)
+            for month, cost in cost_by_month.items())
