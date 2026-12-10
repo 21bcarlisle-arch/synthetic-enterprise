@@ -522,6 +522,43 @@ def test_extract_opex_ledger_ai_compute_not_yet_populated():
     assert result["true_ai_compute_cost_gbp"] == 0.0
 
 
+def test_extract_opex_ledger_counts_an_account_only_the_run_records():
+    """Seat finding, 22 Oct: the won and incoming-occupant books are filled inside the run,
+    so in the dashboard process `get_customer` resolves none of them, and the ledger counted
+    165 households where the book held 227. An account the registry cannot name but the run's
+    own per_customer_lifetime row does is a household, and its meter type is read from there."""
+    data = _opex_run_data(["OCC-x1", "OCC-x1g", "C2", "C2g"])
+    data["per_customer_lifetime"] = {
+        "OCC-x1": {"segment": "resi", "commodity": "electricity", "smart_meter": True},
+        "OCC-x1g": {"segment": "resi", "commodity": "gas", "smart_meter": True},
+    }
+    result = extract_opex_ledger(data)
+    assert result["household_count"] == 2
+    assert result["unresolved_account_count"] == 0
+    # The smart OCC legs carry a DCC charge only because the run's row said they are smart.
+    data_dumb = _opex_run_data(["OCC-x1", "OCC-x1g", "C2", "C2g"])
+    data_dumb["per_customer_lifetime"] = {
+        cid: dict(row, smart_meter=False) for cid, row in data["per_customer_lifetime"].items()}
+    assert result["true_third_party_cost_gbp"] > extract_opex_ledger(data_dumb)["true_third_party_cost_gbp"]
+
+
+def test_population_gate_refuses_a_final_year_account_nothing_names():
+    """The check compared the ledger's count with a count made through the SAME registry
+    filter, so a filter dropping accounts dropped them from both sides and stayed green. An
+    account in the book that neither the run nor the registry names is now its own refusal.
+    Control over the partition: the same run with the account named passes."""
+    from tools.generate_dashboard_data import _check_population_consistency
+    active = ["C2", "C2g", "OCC-nobody"]
+    data = _opex_run_data(active)
+    dashboard = _dashboard_for_population_gate(active, None, None)
+    dashboard["opex_ledger"] = extract_opex_ledger(data)
+    assert dashboard["opex_ledger"]["unresolved_account_count"] == 1
+    assert _check_population_consistency(data, dashboard) is False
+    data["per_customer_lifetime"] = {"OCC-nobody": {"segment": "resi", "commodity": "electricity"}}
+    dashboard["opex_ledger"] = extract_opex_ledger(data)
+    assert _check_population_consistency(data, dashboard) is True
+
+
 # -- Population consistency gate (R10 class fix, defect 3) --
 
 def _dashboard_for_population_gate(active_ids, book_legs, opex_household_count):

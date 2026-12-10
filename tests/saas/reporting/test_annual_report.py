@@ -789,6 +789,17 @@ def test_avg_hedge_fraction_none_when_zero_consumption():
     assert data["per_customer_lifetime"]["C1"]["avg_hedge_fraction"] is None
 
 
+def test_the_lifetime_row_carries_the_account_meter_type_from_its_book():
+    """The opex ledger's DCC charge reads `smart_meter` from this row, because in the dashboard
+    process the won and incoming-occupant books are empty. Keyed to the property: each row's
+    value is its own account's, whatever that is."""
+    from saas.customers import get_customer
+    data = extract_report_data(_run_output())
+    assert data["per_customer_lifetime"]
+    for cid, row in data["per_customer_lifetime"].items():
+        assert row["smart_meter"] == (get_customer(cid) or {}).get("smart_meter")
+
+
 def test_extract_report_data_includes_revenue_gbp_per_customer():
     data = extract_report_data(_run_output())
     # C1 has records with revenue = margin + 100: (10+100) + (12+100) + (-5+100) = 317

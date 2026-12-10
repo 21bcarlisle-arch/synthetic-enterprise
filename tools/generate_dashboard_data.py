@@ -140,8 +140,8 @@ def _resolve_book():
     HONEST SCOPE (asserted, not hidden): this replaces ONLY the two sites in
     this module that read the ``CUSTOMERS`` acquisition literal directly as a
     list (``extract_customers`` tariff map, ``extract_nudge_discovery`` lift
-    table). The ``get_customer(cid)`` lookups in ``extract_opex_ledger`` /
-    ``_resi_household_ids_from_active`` are deliberately NOT routed here: that
+    table). The opex ledger's account lookups (``_account_record_for_opex``: the run's
+    own ``per_customer_lifetime`` row, then ``get_customer``) are deliberately NOT routed here: that
     helper unions ``CUSTOMERS + SUCCESSOR_CUSTOMERS + ACQUIRED_CUSTOMERS``, so
     routing it through ``live_population()`` (a CUSTOMERS-only + SYN book)
     would DROP the successor/acquired records — the opposite of byte-identical.
@@ -1306,17 +1306,39 @@ def _final_year_active_ids(data):
     return list(years[last_yr].get("active_customer_ids", []))
 
 
-def _resi_household_ids_from_active(active_ids):
+def _account_record_for_opex(cid, lifetime):
+    """One final-year account as the opex ledger needs it, or None if nothing names it.
+
+    The run's own `per_customer_lifetime` row first, the registry second. The registry alone is
+    not enough: the won and incoming-occupant books are filled inside the run, so in this process
+    `get_customer` resolves none of those accounts, and the ledger counted 165 households where
+    the book held 227 (seat finding, 22 Oct). `smart_meter` is None when neither source records
+    it; the DCC charge then counts nothing for that account, and the ledger says how many."""
+    from saas.customers import get_customer
+    row = (lifetime or {}).get(cid)
+    registered = get_customer(cid)
+    if row is None and registered is None:
+        return None
+    row, registered = row or {}, registered or {}
+    smart = row["smart_meter"] if "smart_meter" in row else registered.get("smart_meter")
+    return {
+        "customer_id": cid,
+        "segment": row.get("segment") or registered.get("segment"),
+        "commodity": row.get("commodity") or registered.get("commodity", "electricity"),
+        "smart_meter": smart,
+    }
+
+
+def _resi_household_ids_from_active(active_ids, lifetime=None):
     """Resi-only, deduplicated household base-IDs from a set of active account
     legs. Resi filter fixes defect 2 (SME/I&C accounts have no valid DOMESTIC
     Ofgem allowance and must never load the benchmark); dedup collapses a
     dual-fuel household's two legs (e.g. C2 + C2g) into one household, since the
     Ofgem allowance is per dual-fuel household, not per fuel account."""
-    from saas.customers import get_customer
     from saas.opex_ledger import _household_base_id
     resi = [
         cid for cid in active_ids
-        if (get_customer(cid) or {}).get("segment") == "resi"
+        if (_account_record_for_opex(cid, lifetime) or {}).get("segment") == "resi"
     ]
     return sorted({_household_base_id(cid) for cid in resi})
 
@@ -1335,18 +1357,17 @@ def extract_opex_ledger(data):
     benchmark with SME/I&C accounts that have no valid domestic allowance
     (inflating the benchmark) and (b) counted a different population from the
     Book Size (the reader-visible 11-vs-13 mismatch)."""
-    from saas.customers import get_customer
     from saas.opex_ledger import build_opex_ledger
     from simulation.household_segments import payment_channel_for_customer
 
     active_ids = _final_year_active_ids(data)
-    resi_active_ids = [
-        cid for cid in active_ids
-        if (get_customer(cid) or {}).get("segment") == "resi"
-    ]
-    resi_records = [get_customer(cid) for cid in resi_active_ids if get_customer(cid)]
+    lifetime = data.get("per_customer_lifetime") or {}
+    records = {cid: _account_record_for_opex(cid, lifetime) for cid in active_ids}
+    unresolved_accounts = sorted(cid for cid, r in records.items() if r is None)
+    resi_records = [r for r in records.values() if r and r["segment"] == "resi"]
+    meter_unknown = sum(1 for r in resi_records if r["smart_meter"] is None)
 
-    households = _resi_household_ids_from_active(active_ids)
+    households = _resi_household_ids_from_active(active_ids, lifetime)
     channels = {}
     for household in households:
         try:
@@ -1364,6 +1385,13 @@ def extract_opex_ledger(data):
         "investor_thesis_gap_gbp": ledger["investor_thesis_gap_gbp"],
         "household_count": ledger["household_count"],
         "unresolved_household_count": ledger["unresolved_household_count"],
+        # Final-year accounts neither the run's record nor the registry names: they are in the
+        # book and out of this ledger. `_check_population_consistency` refuses any.
+        "unresolved_account_count": len(unresolved_accounts),
+        "unresolved_account_ids": unresolved_accounts[:20],
+        # Resi accounts whose meter type neither source records (a run before the lifetime row
+        # carried it). The DCC charge counts nothing for them, so the TRUE side is a floor.
+        "meter_type_unknown_account_count": meter_unknown,
         "benchmark_opex_per_household_gbp": ledger["benchmark_opex_per_household_gbp"],
         "true_opex_per_household_gbp": ledger["true_opex_per_household_gbp"],
         "population_basis": "resi households active in the final simulation year",
@@ -3582,7 +3610,13 @@ def _check_population_consistency(data, dashboard):
                 )
             )
 
-    resi_hh = _resi_household_ids_from_active(active_ids)
+    resi_hh = _resi_household_ids_from_active(active_ids, data.get("per_customer_lifetime"))
+    unresolved = dashboard.get("opex_ledger", {}).get("unresolved_account_count") or 0
+    if unresolved:
+        mismatches.append(
+            "{} final-year account(s) resolve in neither the run's per_customer_lifetime nor "
+            "the registry, so the opex ledger leaves them out: {}".format(
+                unresolved, dashboard["opex_ledger"].get("unresolved_account_ids")))
     opex_hh = dashboard.get("opex_ledger", {}).get("household_count")
     if opex_hh is not None and opex_hh != len(resi_hh):
         mismatches.append(

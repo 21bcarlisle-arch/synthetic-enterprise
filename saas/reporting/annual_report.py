@@ -839,6 +839,11 @@ def extract_report_data(run_output: dict) -> dict:
         per_customer_lifetime[cid] = {
             "commodity": c["commodity"],
             "segment": c["segment"],
+            # The meter type the account is registered on, as the book holds it at the run's end.
+            # The opex ledger's DCC charge reads it, and a reader in another process cannot: the
+            # won and incoming-occupant books are filled inside the run, so there `get_customer`
+            # resolves none of those accounts.
+            "smart_meter": c.get("smart_meter"),
             "acquisition_date": c["acquisition_date"],
             "revenue_gbp": revenue_gbp,
             "gross_gbp": sum(r["margin_gbp"] for r in recs),
