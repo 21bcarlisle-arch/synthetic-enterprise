@@ -1110,6 +1110,32 @@ def strike_gas_fixed_term(
     }
 
 
+def won_switch_schedule(
+    record: dict, premise: str, *, gas_records: list[dict], elec_records: list[dict],
+    report_end: str, eac_kwh: float | None, lookback_temps_fn,
+    gas_splits: dict, gas_refusals: list,
+) -> list[dict]:
+    """The terms a won switch is supplied on, struck by its own fuel's builder.
+
+    WON FROM A GAS-ONLY HOUSEHOLD (from 22 Nov 2026; 2 of 16 wins on the 20 Nov run were refused
+    before): a gas point at the same premise, its seasonal split the premise's as for an incoming
+    occupant, its terms struck by the gas builder as every gas leg's are. Module-level so the gas
+    case is tested by construction: whether a window happens to win a gas-only household moves with
+    every redraw of the book (none in 2016-2018 after 857de9a4e7)."""
+    leg = record["customer_id"]
+    if record.get("commodity", "electricity") == "gas":
+        carry_premise_split_to_occupier(premise, leg, gas_splits, gas_refusals)
+        return _build_gas_renewal_schedule(
+            record, gas_records, lookback_temps_fn=lookback_temps_fn,
+            report_end=report_end, tariff_type=resolved_tariff_type(record))
+    return build_renewal_schedule(
+        leg, record["acquisition_date"], report_end, elec_records,
+        eac_kwh, lookback_temps_fn=lookback_temps_fn,
+        segment=record.get("segment", "resi"),
+        # A win took the quote the gate priced, so its opening term is a fix.
+        tariff_type=resolved_tariff_type(record))
+
+
 def _build_gas_renewal_schedule(
     customer: dict, gas_records: list[dict], lookback_temps_fn=None,
     report_end: str = REPORT_END, tariff_type: str = "fixed",
@@ -3451,23 +3477,14 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
         evolution_logs[leg] = []
         commodity = record.get("commodity", "electricity")
         _fuels_of_household.setdefault(household_of(leg), set()).add(commodity)
-        if commodity == "gas":
-            # WON FROM A GAS-ONLY HOUSEHOLD (from 22 Nov 2026; 2 of 16 wins on the 20 Nov run were
-            # refused before): a gas point at the same premise, its seasonal split the premise's as
-            # for an incoming occupant, its terms struck by the gas builder as every gas leg's are.
-            carry_premise_split_to_occupier(
-                premise, leg, gas_heating_fraction_by_customer, gas_shape_refusals)
-            _schedule = _build_gas_renewal_schedule(
-                record, gas_records, lookback_temps_fn=_lookback_temps_fn(leg),
-                report_end=effective_end, tariff_type=resolved_tariff_type(record))
-        else:
+        if commodity != "gas":
             _accounts_with_an_electricity_leg.add(household_of(leg))
-            _schedule = build_renewal_schedule(
-                leg, record["acquisition_date"], effective_end, elec_records,
-                EFFECTIVE_EAC_KWH[leg], lookback_temps_fn=_lookback_temps_fn(leg),
-                segment=record.get("segment", "resi"),
-                # A win took the quote the gate priced, so its opening term is a fix.
-                tariff_type=resolved_tariff_type(record))
+        _schedule = won_switch_schedule(
+            record, premise, gas_records=gas_records, elec_records=elec_records,
+            report_end=effective_end,
+            eac_kwh=None if commodity == "gas" else EFFECTIVE_EAC_KWH[leg],
+            lookback_temps_fn=_lookback_temps_fn(leg),
+            gas_splits=gas_heating_fraction_by_customer, gas_refusals=gas_shape_refusals)
         for _term in _schedule:
             _push_term(_term["acquisition_date"], leg, commodity, _term)
 

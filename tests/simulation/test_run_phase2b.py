@@ -336,14 +336,38 @@ def test_a_won_switch_is_settled_from_its_win(_phase2b_result_2017):
     assert not unsettled, f"won switches with no settled day: {unsettled}"
 
 
-def test_a_win_from_a_gas_only_household_is_supplied_as_gas(_phase2b_result_2017):
+@pytest.fixture(scope="module")
+def _phase2b_every_attempt_won(tmp_path_factory):
+    """The 2016-2017 window with every acquisition attempt won, so a gas-only household that
+    churns into the funnel is won by construction. At the drawn odds the window's gas-only wins
+    come and go with the book: after 857de9a4e7 the 2016-2018 run's funnel met two gas-only
+    accounts (SYN-2016-515, PROS-2016-0383) and lost both at application, 4 of 32 attempts won
+    (SEAT_FINDING_ORIGIN_IS_RED_ON_THE_GAS_ONLY_WIN_CONTROL_SINCE_THE_GAS_METER_REDRAW_2026-12-10).
+    The unit-level case is tests/simulation/test_a_won_switch_is_supplied_on_its_own_fuel.py."""
+    import dataclasses
+
+    import simulation.run_phase2b as p2b
+    real = p2b.run_acquisition_funnel
+
+    def every_attempt_won(*args, **kwargs):
+        return dataclasses.replace(real(*args, **kwargs), won=True, stage_reached="cooling_off")
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(p2b, "run_acquisition_funnel", every_attempt_won)
+        return _run_phase2b_main(
+            report_end="2017-12-31",
+            gap_ledger_path=tmp_path_factory.mktemp("gaswin") / "coupled_gap_ledger.json",
+        )
+
+
+def test_a_win_from_a_gas_only_household_is_supplied_as_gas(_phase2b_every_attempt_won):
     """A win from a gas-only household was refused supply: it was registered electricity and its
     premise holds no electricity data (2 of 16 wins on the 20 Nov run). Defect named: a gas win
     kept off supply, or settled on the electricity branch."""
-    result = _phase2b_result_2017
+    result = _phase2b_every_attempt_won
     on_gas = {r["customer_id"] for r in result["all_records"] if r.get("commodity") == "gas"}
     gas_wins = [c for c in result["acquired_customers"] if c in on_gas]
-    # The branch must be taken: the 2016-2018 window holds a win from a gas-only household.
+    # The branch must be taken: with every attempt won, the window holds a gas-only win.
     assert gas_wins, f"no gas-only win in the window: {result['acquired_customers']}"
     assert not result["won_switches_not_supplied"], result["won_switches_not_supplied"]
     fuel_of = {}
