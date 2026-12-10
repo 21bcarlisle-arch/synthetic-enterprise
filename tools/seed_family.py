@@ -636,6 +636,15 @@ def ep1_rate_outside_shock(records: list[dict], customers: list[dict], cut: int,
 #: (AUC - 0.5 = -0.068 [-0.118, -0.016]; about -0.2 at 2022 and 2023).
 EP1_RANKING_SCOPE = ("graded on the accounts EP1 scored, which realise more than the ones it "
                      "left unvalued: the term orders the valued accounts, not the book (P5)")
+#: e630e6ae7f values the first-year accounts that were every unvalued one; on its six books none is
+#: left at 2020/2022/2023 (SEAT_FINDING_EP1_RANKS_THE_WHOLE_BOOK_2026-12-10). The caveat is keyed to
+#: the count, not retired: a cell that leaves any account unvalued still carries P5.
+EP1_RANKING_SCOPE_WHOLE_BOOK = ("graded on every account the backtest graded: EP1 left none "
+                                "unvalued, so the term orders the book (P5 closed)")
+
+
+def ep1_ranking_scope(unvalued: int) -> str:
+    return EP1_RANKING_SCOPE_WHOLE_BOOK if unvalued == 0 else EP1_RANKING_SCOPE
 
 
 def _concordance_within_segment(rows) -> dict:
@@ -728,7 +737,7 @@ def ep1_ranking(run: dict, customers: list[dict], cuts=EP1_CUTS) -> dict:
             [(f.segment, s, f.flat_margin_gbp, f.realised_margin_gbp) for f, s in kept])
         out[str(cut)] = {
             "graded": len(kept), "ep1_unvalued": bt.accounts_graded - len(kept), **cell,
-            "scope": EP1_RANKING_SCOPE,
+            "scope": ep1_ranking_scope(bt.accounts_graded - len(kept)),
             # account, segment, L, I1, flat margin, realised held-back margin, then R1: I1 on
             # the months outside the shock window (None: no such month, so R1 falls back to I1)
             "accounts": [[f.account_id, f.segment, s[0], round(s[1], 4),
@@ -1212,7 +1221,9 @@ def main(argv: list[str] | None = None) -> int:
                       "b11_within_segment": pool_b11(pooled),
                       "ep1_within_segment": pool_b11(pooled, EP1_CUTS, "ep1_ranking",
                                                      ("EP1", "flat")),
-                      "ep1_scope": EP1_RANKING_SCOPE}, indent=1))
+                      "ep1_scope": ep1_ranking_scope(sum(
+                          c.get("ep1_unvalued", 1) for m in pooled
+                          for c in (m.get("ep1_ranking") or {"": {}}).values()))}, indent=1))
     return 0
 
 

@@ -705,6 +705,18 @@ def test_the_stamp_carries_r1_on_every_scored_row_and_the_unvalued_rows_apart(mo
     assert cell["scope"] == sf.EP1_RANKING_SCOPE and "P5" in cell["scope"]
 
 
+def test_the_scope_says_whole_book_only_when_no_graded_account_is_left_unvalued():
+    """DEFECT: P5 retired by a fixed string, so a cell that drops accounts again claims the book;
+    or the caveat pinned forever, so the whole-book grade can never reach the page.
+    Both branches first, then the boundary."""
+    assert {sf.ep1_ranking_scope(0), sf.ep1_ranking_scope(1)} == {
+        sf.EP1_RANKING_SCOPE_WHOLE_BOOK, sf.EP1_RANKING_SCOPE}
+    assert "P5 closed" in sf.ep1_ranking_scope(0) and "not the book" in sf.ep1_ranking_scope(1)
+    run, cust = _ep1_run(future_bump=7.0)
+    cell = sf.ep1_ranking(run, cust, cuts=(2021,))["2021"]
+    assert cell["ep1_unvalued"] == 0 and cell["scope"] == sf.EP1_RANKING_SCOPE_WHOLE_BOOK
+
+
 def test_every_within_segment_verdict_is_reachable_and_a_thin_segment_is_counted_out():
     """The partition first: a term that could only say "cannot tell" passes every other leg."""
     up = [("s", i, 0.0, i) for i in range(8)]

@@ -61,3 +61,32 @@ refuses a tree without the fix. Job `ep1-whole-book-first-year-fix`, artefact
 ## Result
 
 *Appended below after the read. No line above is to be edited.*
+
+Graded 2026-12-10 by the seat on the six books the driver wrote on 2026-12-08 (`/var/tmp/se-ep1whole/books`,
+pinned tree `e630e6ae7f`, all six members rc=0, readout rc=0). `grade.py` was run unchanged
+(sha256 prefix `4f1dc3129686675f` matches the filed one). Within-segment C − 0.5 of I1 against
+realised held-back margin, pairs pooled over six books, 2,000-draw account bootstrap, 95%:
+
+| cut | graded (first-year) | unvalued | W, whole book | O, old subset | O0, c1cee268d | W − O, same run |
+|---|---|---|---|---|---|---|
+| 2020 | 671 (294) | 0 | +0.138 [+0.109, +0.167] | +0.160 [+0.121, +0.200] | +0.136 [+0.092, +0.181] | −0.022 [−0.050, +0.006] |
+| 2022 | 742 (116) | 0 | −0.001 [−0.031, +0.027] | −0.054 [−0.085, −0.024] | −0.041 [−0.071, −0.010] | +0.053 [+0.036, +0.072] |
+| 2023 | 984 (315) | 0 | +0.179 [+0.155, +0.202] | +0.197 [+0.166, +0.226] | +0.188 [+0.160, +0.217] | −0.017 [−0.037, +0.003] |
+
+- **P1 held.** 0 of 671, 742 and 984 graded accounts left unvalued.
+- **P2 held.** 2020 W +0.138, interval excludes 0.
+- **P3 held.** 2023 W +0.179, interval excludes 0.
+- **P4 held.** 2022 W's interval includes 0.
+- **P5 split.** The point leg held: W − O < 0 at 2020 (−0.022) and 2023 (−0.017). The interval leg
+  missed: 2023's interval [−0.037, +0.003] includes 0. Dilution is the sign the data lean to, but it
+  cannot be told from none.
+- **P6 held.** |O − O0| = 0.025, 0.013 and 0.009.
+
+**Not predicted:** at 2022 the first-year accounts *repair* the crisis-year reversal, by +0.053
+[+0.036, +0.072] within one run. The old subset stays reversed (−0.054). The whole book goes to flat,
+not to positive, so P4 still held. A first-year account at 2022 has only shock-year margin, so I1 and
+realised margin share a regime. That is a hypothesis, not tested here.
+
+**Rule fired.** P1 held and W excludes 0 at 2020 and 2023, so the caveat is replaced. It is keyed to
+the count (`tools/seed_family.py::ep1_ranking_scope`), not retired: a cell that leaves any account
+unvalued still prints the P5 caveat.
