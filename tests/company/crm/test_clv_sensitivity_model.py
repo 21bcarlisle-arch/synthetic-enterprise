@@ -115,5 +115,7 @@ class TestCLVSensitivityModel:
 
     def test_constants(self):
         assert _BASE_CHURN_RATE == pytest.approx(0.18)
-        assert _BASE_DISCOUNT_RATE == pytest.approx(0.08)
+        # The sensitivity model has no rate of its own: it is the sourced CLV rate.
+        from company.analytics.clv_three_horizon import DISCOUNT_RATE
+        assert _BASE_DISCOUNT_RATE == DISCOUNT_RATE
         assert _CAC_TO_CLV_FLOOR == pytest.approx(3.0)

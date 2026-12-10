@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import List
 
+from company.analytics.clv_three_horizon import DISCOUNT_RATE
+
 
 class RetentionDecision(str, Enum):
     RETAIN_WITH_OFFER = "retain_with_offer"
@@ -29,7 +31,7 @@ class SwitchingCostBenefitAnalysis:
     perceived_saving_gbp: float
     retention_offer_gbp: float
     replacement_cac_gbp: float
-    discount_rate: float = 0.08
+    discount_rate: float = DISCOUNT_RATE  # the sourced CLV rate, not a local 8%
 
     @property
     def future_clv_if_retained_gbp(self) -> float:

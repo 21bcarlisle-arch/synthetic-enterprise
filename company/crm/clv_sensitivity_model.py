@@ -25,8 +25,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Dict, List, Optional
 
+from company.analytics.clv_three_horizon import DISCOUNT_RATE
 
-_BASE_DISCOUNT_RATE = 0.08          # 8% WACC / cost of capital
+# The sourced rate (clv_three_horizon: CMA 2016 / CEPA 2022, 10% to Sep 2023), not a local pick.
+# A sensitivity run has no valuation date, so it takes the undated rate; see EP1's DIFFERS row.
+_BASE_DISCOUNT_RATE = DISCOUNT_RATE
 _BASE_CHURN_RATE = 0.18             # 18% annual churn (UK energy 2022-23)
 _CAC_TO_CLV_FLOOR = 3.0            # CAC should not exceed CLV/3
 
