@@ -377,6 +377,10 @@ def household_side(result: dict) -> dict:
         # column above cannot say which those are; equal settled volume in a year can.
         "household_paid_by_customer_year": _paid_by_customer_year(view),
         "segment_by_customer": _segment_by_customer(records),
+        # KG CO2 PER CUSTOMER-YEAR over ALL settled rows, with that row set's own volume so the
+        # scorer can pair it on the same days, and the kWh no factor priced. Household carbon is a
+        # world measurement scored by a harness reader; it is never read by the supplier.
+        "household_kg_co2_by_customer_year": _kg_co2_by_customer_year(records),
         "what_this_is_not": (
             "NOT value created. Creation is a comparison of COSTS and the counterfactual "
             "supplier's cost is not observable to us; this is how a surplus whose size we "
@@ -648,6 +652,61 @@ def _paid_by_customer_year(view) -> dict[str, dict[str, list[float]]]:
             out.setdefault(customer, {})[str(period)] = [round(float(row.paid_gbp), 6),
                                                          round(float(row.consumption_mwh), 9)]
     return out
+
+
+def _kg_co2_by_customer_year(records, intensity_at=None, gas_factor=None) -> dict[str, dict[str, list[float]]]:
+    """customer -> {year: [kg_co2, consumption_mwh, unpriced_kwh]} over every settled row.
+
+    Electricity: kWh x NESO's gCO2/kWh for that settlement period (`sim.grid_carbon_history`,
+    generation basis). Gas: kWh x DESNZ's factor for that year. A row with no value adds its kWh to
+    `unpriced_kwh` and no kg; the scorer refuses a year with any, so a gap is never a nearer value.
+    """
+    if intensity_at is None:
+        from sim.grid_carbon_history import intensity_at as _hh
+
+        def intensity_at(day, period):
+            return _hh(day, period)[0]
+    if gas_factor is None:
+        from company.regulatory.carbon_emissions import (
+            GasFactorUnavailable,
+            gas_factor_kg_co2e_per_kwh,
+        )
+
+        def gas_factor(year):
+            try:
+                return gas_factor_kg_co2e_per_kwh(year)
+            except GasFactorUnavailable:
+                return None
+    gas_cache: dict[int, float | None] = {}
+    out: dict[str, dict[str, list[float]]] = {}
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        cid, day, kwh = record.get("customer_id"), record.get("settlement_date"), record.get("consumption_kwh")
+        if cid is None or not day or kwh is None:
+            continue
+        kwh = float(kwh)
+        year = str(day)[:4]
+        row = out.setdefault(cid, {}).setdefault(year, [0.0, 0.0, 0.0])
+        row[1] += kwh / 1000.0
+        commodity = record.get("commodity") or "electricity"
+        if commodity == "gas":
+            y = int(year)
+            if y not in gas_cache:
+                gas_cache[y] = gas_factor(y)
+            factor = gas_cache[y]
+            kg = None if factor is None else kwh * factor
+        elif commodity == "electricity" and record.get("settlement_period") is not None:
+            g = intensity_at(str(day), int(record["settlement_period"]))
+            kg = None if g is None else kwh * g / 1000.0
+        else:
+            kg = None
+        if kg is None:
+            row[2] += kwh
+        else:
+            row[0] += kg
+    return {cid: {y: [round(v[0], 6), round(v[1], 9), round(v[2], 6)] for y, v in years.items()}
+            for cid, years in out.items()}
 
 
 def _segment_by_customer(records) -> dict[str, str]:

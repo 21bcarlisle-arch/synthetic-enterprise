@@ -17,11 +17,12 @@ different volume, and differencing what it paid would be a coverage gap wearing 
 Excluded household-years are counted by reason, never dropped silently. Only `resi` accounts are
 households; an account whose settled rows carry no segment is excluded and counted.
 
-WHAT IS MEASURED. Cost only: `cost_gbp` = paid in the arm minus paid under control, same days.
-Cash flow, certainty, control, time and carbon are not on the artefact, and the comfort/health
-floor is not either, so each is None, which the scorer names as unmeasured (K2: never 0). So the
-verdict cannot be "better" on this reader; it can be "worse", or "we cannot tell" with the gaps
-named. That is the result until the run writes the other needs.
+WHAT IS MEASURED. Cost: `cost_gbp` = paid in the arm minus paid under control, same days. Carbon,
+where the run wrote `household_kg_co2_by_customer_year`: control kg minus arm kg over the same
+volume with the same kWh unpriced (`paired_carbon_saved`). Cash flow, certainty, control, time and the
+comfort/health floor are not on the artefact, so each is None, which the scorer names as unmeasured
+(K2: never 0). So the verdict cannot be "better" on this reader; it can be "worse", or "we cannot
+tell" with the gaps named. That is the result until the run writes the other needs.
 
 NOTHING HERE IS PUBLISHED ON THE SITE. The output goes to `docs/observability/` as a diagnostic
 (R12), and `NEED_WEIGHTS_SCORED_IN_RUNS` stays off: no run's own output changes.
@@ -96,8 +97,42 @@ def paired_cost_deltas(side: dict, arm: str) -> Tuple[Dict[Tuple[str, int], floa
     return out, excluded
 
 
-def outcomes_for(deltas: Dict[Tuple[str, int], float], base_seed: int = 0) -> List[H.HouseholdArmOutcome]:
+def paired_carbon_saved(side: dict, arm: str, paired: Dict[Tuple[str, int], float]
+                        ) -> Tuple[Dict[Tuple[str, int], float], Dict[str, int]]:
+    """(customer, year) -> control kg CO2 minus arm kg CO2, for household-years `paired` on cost.
+
+    Measured only where both arms carry the column, settled the same volume in it (its own rows are
+    all settled rows, not only the comparable ones `paid` reads) and left the SAME kWh unpriced.
+    Equal unpriced kWh on the same days is the same gap half-hours and the same 2022 gas (one annual
+    factor, so its share of the difference is exactly 0); refusing every year with any gap would
+    leave carbon unmeasured in six of ten years, where NESO's series misses 1-5 half-hours a year.
+    Unequal unpriced kWh is refused, never summed partially. Everything absent is counted by reason.
+    """
+    ck = (side.get(CONTROL) or {}).get("household_kg_co2_by_customer_year")
+    ak = (side.get(arm) or {}).get("household_kg_co2_by_customer_year")
+    excluded = {"column_absent": 0, "in_one_arm_only": 0, "different_days": 0,
+                "unpriced_kwh_differs": 0}
+    if ck is None or ak is None:
+        excluded["column_absent"] = len(paired)
+        return {}, excluded
+    out: Dict[Tuple[str, int], float] = {}
+    for cid, year in sorted(paired):
+        c, a = ck.get(cid, {}).get(str(year)), ak.get(cid, {}).get(str(year))
+        if c is None or a is None:
+            excluded["in_one_arm_only"] += 1
+        elif not _same_days(c[1], a[1]):
+            excluded["different_days"] += 1
+        elif not _same_days(c[2], a[2]):
+            excluded["unpriced_kwh_differs"] += 1
+        else:
+            out[(cid, year)] = c[0] - a[0]
+    return out, excluded
+
+
+def outcomes_for(deltas: Dict[Tuple[str, int], float], base_seed: int = 0,
+                 carbon: Optional[Dict[Tuple[str, int], float]] = None) -> List[H.HouseholdArmOutcome]:
     draws: Dict[str, H.HouseholdNeedDraw] = {}
+    carbon = carbon or {}
     out = []
     for (cid, year), cost in sorted(deltas.items()):
         if cid not in draws:
@@ -105,7 +140,7 @@ def outcomes_for(deltas: Dict[Tuple[str, int], float], base_seed: int = 0) -> Li
         out.append(H.HouseholdArmOutcome(
             draw=draws[cid], year=year, new_floor_breach=None, cost_gbp=cost,
             cash_flow_gbp_months=None, downside_surprise_gbp=None, control_years=None,
-            time_minutes=None, carbon_kg_saved=None))
+            time_minutes=None, carbon_kg_saved=carbon.get((cid, year))))
     return out
 
 
@@ -118,7 +153,8 @@ def verdict_for(artefact: dict, arm: str, base_seed: int = 0) -> dict:
     if not deltas:
         return {"available": False, "arm": arm, "against": CONTROL, "excluded_household_years": excluded,
                 "reason": "no household-year was settled over the same days in both arms"}
-    v = H.verdict(outcomes_for(deltas, base_seed))
+    carbon, carbon_excluded = paired_carbon_saved(side, arm, deltas)
+    v = H.verdict(outcomes_for(deltas, base_seed, carbon))
     return {
         "available": True,
         "arm": arm,
@@ -132,6 +168,10 @@ def verdict_for(artefact: dict, arm: str, base_seed: int = 0) -> dict:
         "households_compared": len({c for c, _y in deltas}),
         "excluded_household_years": excluded,
         "cost_delta_gbp_sum": round(sum(deltas.values()), 2),
+        "carbon_household_years_measured": len(carbon),
+        "carbon_excluded_household_years": carbon_excluded,
+        "carbon_kg_saved_nonzero_household_years": sum(
+            1 for k in carbon.values() if abs(k) > SAME_DAYS_REL_TOL * max(1.0, abs(k))),
         "worlds": [{
             "world": {k: getattr(r.world, k) for k in r.world.__dataclass_fields__},
             "share_better": r.share_better, "share_equal": r.share_equal, "share_worse": r.share_worse,
@@ -142,8 +182,8 @@ def verdict_for(artefact: dict, arm: str, base_seed: int = 0) -> dict:
             "transfer_component_gbp": r.transfer_component_gbp,
             "unmeasured_needs": list(r.unmeasured_needs), "unpriced_needs": list(r.unpriced_needs),
         } for r in v.worlds],
-        "what_this_is_not": ("NOT a published figure and NOT value created: cost is the only need "
-                             "measured, so the floor and five needs are named unmeasured, never 0. "
+        "what_this_is_not": ("NOT a published figure and NOT value created: cost and carbon are the "
+                             "only needs measured, so the floor and four needs are named unmeasured, never 0. "
                              "No total of utils is formed: each household's utils are its own."),
     }
 

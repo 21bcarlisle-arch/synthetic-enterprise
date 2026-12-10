@@ -68,3 +68,62 @@ weight is £0.0169/kg at a=1, £0.0084 at a=0.5 and 0 at a=0. Their mean control
 **What step 1 did not do:** the engagement-propensity fidelity fix and the engagement-type mixture are step 1b
 (`household-utility-step-1b-engagement-fidelity`). The time-pressure state (§9 row 4) goes in the barrier, which
 step 2 builds. No behaviour reads any weight. `NEED_WEIGHTS_SCORED_IN_RUNS` is still False.
+
+---
+
+## Continuation: what the scorer reads on the first book carrying the per-household columns
+
+*Written 2026-12-10 for `value-run-emits-the-per-household-need-records`, before any book carries the
+columns and before the reader below has been run on one. P1-P4 and their Results above stand unedited.*
+
+**What a value run now writes, per arm, in `household_side`** (`tools/run_price_ladder.household_side`):
+
+- `household_paid_by_customer_year`: already on origin since b669df6a93. The 20261201a book predates it,
+  so this is the first book that will carry it, not a new column.
+- `household_kg_co2_by_customer_year` (new): customer -> year -> `[kg CO2, MWh, unpriced kWh]` over all
+  settled rows. Electricity is kWh x NESO's half-hourly intensity for that settlement period
+  (`sim.grid_carbon_history`, generation basis, outturn with hindsight). Gas is kWh x the DESNZ factor
+  for that year (`company.regulatory.carbon_emissions`). A row with no intensity, or a gas year with no
+  factor (2022), adds its kWh to "unpriced kWh" and adds no kg. The column never takes a nearest value.
+
+**What the reader takes from it.** `carbon_kg_saved` = control kg minus arm kg for a household-year.
+It is measured only where three things hold: both arms settled the year over the same volume (the
+pairing test `paid` already uses, applied to this column's own MWh), both arms left the same kWh
+unpriced, and the pair also passed the `paid` pairing. Otherwise it is None, and the exclusion is counted
+by reason.
+
+*Corrected before any book was read.* The first draft refused a year with any unpriced kWh. A census of
+the series showed that NESO's series lacks 1-5 half-hours in 2016, 2018, 2019, 2021, 2023 and 2025 (20
+in all), and all 2022 gas has no DESNZ factor. Under the first draft, carbon would have been unmeasured
+for nearly every household in six of ten years. Equal unpriced kWh on the same days means the same gap
+periods. For 2022 gas it contributes exactly 0 to the difference, because the factor is annual. For
+electricity it is bounded by a few half-hours' consumption.
+
+**Still None after this increment, with reasons.** These are named and never written as 0:
+
+- `cash_flow`, `certainty`, `control`: the run's DD and payment-method state is not on the artefact per
+  household and month. That is the next increment.
+- `time`: C31 minutes are not on the artefact. Even when they are measured, time stays unpriced
+  (`TIME_LEVEL_GAP`).
+- `floor`: `simulation/self_rationing.py` is not wired into the run loop, and
+  `prepayment_supply_events` is published as counts only. So no per-household floor flag can be
+  written yet.
+
+## Predictions for the first book carrying the columns, before running
+
+- **P5.** On every household-year that passes the pairing, `carbon_kg_saved` is 0 to within 1e-6
+  relative. The world draws each household's half-hourly consumption from its premise and weather, not
+  from the arm's price. Two arms that supplied the same days therefore emit the same kg. The only route
+  to a non-zero value is a time-of-use offer or demand-response shift that one arm made and the other
+  did not (`run_phase2b` ~6139-6158). So **if P5 fails, each non-zero year should carry a TOU/DR
+  difference**. A non-zero year without one means the world has a price response to consumption that
+  this note did not find.
+- **P6.** The verdict on any arm cannot be "better". With carbon measured, the needs named unmeasured
+  become `cash_flow`, `certainty`, `control`, `time` and `floor`. Carbon no longer appears among them.
+  Because of P5, carbon moves no household's ΔU, so the shares better, unchanged and worse equal those
+  from the cost-only reading in every sweep world.
+- **P7.** The carbon pairing excludes at least as many household-years as the paid pairing. It reads
+  all settled rows, while `paid` reads only rows with a counterfactual. Its fingerprint can differ where
+  a year has uncomparable rows, and on any such year carbon is None.
+
+If P6 fails while P5 holds, the scorer is reading carbon somewhere it should not.

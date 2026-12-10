@@ -64,3 +64,71 @@ def test_a_measured_floor_and_full_vector_can_still_be_better():
                                   cost_transfer_gbp=0.0) for d in draws]
     assert H.verdict(full).verdict == H.BETTER
     assert H.verdict([replace(o, new_floor_breach=None) for o in full]).verdict == H.CANNOT_TELL
+
+
+def _carbon_side(control_kg: dict, value_kg: dict) -> dict:
+    paid = {"A": {"2020": [500.0, 3.0]}, "B": {"2020": [500.0, 3.0]}, "C": {"2020": [500.0, 3.0]}}
+    side = _side(paid, {k: {"2020": [490.0, 3.0]} for k in paid}, {k: "resi" for k in paid})
+    side["control_arm"]["household_kg_co2_by_customer_year"] = control_kg
+    side["value_arm"]["household_kg_co2_by_customer_year"] = value_kg
+    return side
+
+
+def test_carbon_is_read_only_on_the_same_days_with_nothing_unpriced():
+    """A: same volume and the same gap kWh in both arms, read. B: one arm left more kWh unpriced,
+    refused, never a partial sum. C: different volume, refused. The measured leg must exist -- a
+    reader that refused every year would pass the two refusals alone."""
+    side = _carbon_side({"A": {"2020": [800.0, 3.5, 2.0]}, "B": {"2020": [700.0, 3.5, 0.0]},
+                         "C": {"2020": [700.0, 3.5, 0.0]}},
+                        {"A": {"2020": [790.0, 3.5, 2.0]}, "B": {"2020": [600.0, 3.5, 120.0]},
+                         "C": {"2020": [650.0, 3.2, 0.0]}})
+    deltas, _ = R.paired_cost_deltas(side, "value_arm")
+    carbon, excluded = R.paired_carbon_saved(side, "value_arm", deltas)
+    assert carbon == {("A", 2020): 10.0}
+    assert excluded["unpriced_kwh_differs"] == 1 and excluded["different_days"] == 1
+    out = R.verdict_for({"household_side": side}, "value_arm")
+    assert out["carbon_household_years_measured"] == 1
+    outcomes = R.outcomes_for(deltas, 0, carbon)
+    assert sorted((o.carbon_kg_saved for o in outcomes), key=lambda v: v is None) == [10.0, None, None]
+
+
+def test_an_artefact_without_the_carbon_column_leaves_carbon_unmeasured_not_zero():
+    side = _side({"A": {"2020": [500.0, 3.0]}}, {"A": {"2020": [490.0, 3.0]}}, {"A": "resi"})
+    deltas, _ = R.paired_cost_deltas(side, "value_arm")
+    carbon, excluded = R.paired_carbon_saved(side, "value_arm", deltas)
+    assert carbon == {} and excluded["column_absent"] == 1
+    assert all(o.carbon_kg_saved is None for o in R.outcomes_for(deltas, 0, carbon))
+
+
+def test_the_run_emits_kg_per_customer_year_and_names_the_kwh_no_factor_priced():
+    from tools.run_price_ladder import _kg_co2_by_customer_year
+    records = [
+        {"customer_id": "A", "settlement_date": "2020-01-01", "settlement_period": 1,
+         "commodity": "electricity", "consumption_kwh": 2.0},
+        {"customer_id": "A", "settlement_date": "2020-01-01", "settlement_period": 2,
+         "commodity": "electricity", "consumption_kwh": 1.0},
+        {"customer_id": "A", "settlement_date": "2020-01-01", "settlement_period": 3,
+         "commodity": "electricity", "consumption_kwh": 4.0},   # no intensity: unpriced
+        {"customer_id": "A", "settlement_date": "2022-03-01", "settlement_period": 1,
+         "commodity": "gas", "consumption_kwh": 10.0},          # no 2022 factor: unpriced
+        {"customer_id": "A", "settlement_date": "2021-03-01", "settlement_period": 1,
+         "commodity": "gas", "consumption_kwh": 10.0},
+    ]
+    g = {1: 200.0, 2: 100.0, 3: None}
+    out = _kg_co2_by_customer_year(records, intensity_at=lambda d, p: g[p],
+                                   gas_factor=lambda y: None if y == 2022 else 0.2)
+    assert out["A"]["2020"] == [0.5, 0.007, 4.0]
+    assert out["A"]["2022"] == [0.0, 0.01, 10.0]
+    assert out["A"]["2021"] == [2.0, 0.01, 0.0]
+
+
+def test_the_run_s_default_lookups_price_a_real_period_and_refuse_2022_gas():
+    from tools.run_price_ladder import _kg_co2_by_customer_year
+    out = _kg_co2_by_customer_year([
+        {"customer_id": "A", "settlement_date": "2023-06-01", "settlement_period": 24,
+         "commodity": "electricity", "consumption_kwh": 1.0},
+        {"customer_id": "A", "settlement_date": "2022-06-01", "settlement_period": 24,
+         "commodity": "gas", "consumption_kwh": 1.0}])
+    kg, _mwh, unpriced = out["A"]["2023"]
+    assert 0.0 < kg < 1.0 and unpriced == 0.0
+    assert out["A"]["2022"][2] == 1.0
