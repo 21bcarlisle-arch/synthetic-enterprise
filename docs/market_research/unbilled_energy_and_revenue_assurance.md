@@ -133,6 +133,36 @@ Citizens Advice hold smart customers to a shorter standard (6 months, against 12
   ACCOUNTS on a traditional meter, counted at each account's last bill of the year, is set beside
   DESNZ's end-2024 share of METERS. A bill with no meter type on record is
   "unknown", never guessed.
+- **Design choice, the "unread for a year" comparison is graded on the unreadable cell only
+  (2026-12-10, K8 for D48, `d48-the-unread-verdict-is-narrowed-to-the-unreadable-cell`).** A meter
+  read remotely is read every month whatever the supplier does. So a book's pooled share with no
+  read bill in 12 months moves with how many of its meters are smart, and a "fewer than the median
+  supplier" verdict over the pooled share credits the supplier with reads the meter supplied.
+  `billing_accuracy.published_view` now publishes the snapshot split into accounts whose meter at
+  their last bill was read remotely, could not be, or is not known. It grades only the
+  could-not-be-read-remotely cell, and gives no verdict over all accounts. An unknown meter stops
+  the grade.
+  - **The comparator, and why it is not 15%.** The median supplier's 5.2–5.6% [H] (2017 Q1/Q2)
+    counts all of that supplier's accounts. If every unread account is on a meter that could not be
+    read remotely, the rate among those meters is the median ÷ the 2017 unreadable share. DESNZ puts
+    smart meters (either mode) at 10.6% (electricity) / 9.4% (gas) of domestic meters at end 2016 and
+    30.7% / 27.8% at end 2018 [H] (`HUMAN_SIMULATION_RESEARCH.md`). The rollout only rose, so in
+    H1 2017 the unreadable share lay between 69.3% and 100% (electricity) and between 72.2% and 100%
+    (gas). The implied rate is therefore **5.2–8.1% (electricity) and 5.2–7.8% (gas)** [D].
+    - The 10 Dec figure reveal first divided the 2017 median by the **end-2024** unreadable share
+      (35.8% / 45.3%) and got 15% / 12%. That divides one population by another and overstates the
+      rate about twofold. Corrected there, beside the claim.
+    - Assumptions in the band: one median across fuels, applied to each; a meter read remotely never
+      goes a year unread (CA's 2.9% of smart customers over 6 months unread [H] would lower the
+      implied rate slightly); and the median **predates 21BA** (2018), which raised the incentive
+      to read. So the band is, if anything, high for a post-2018 book.
+  - **GAP:** no published "no read bill in 12 months" figure for dumb meters only was found. The
+    Citizens Advice star-rating CSVs carry a traditional-meter billing-accuracy series per supplier
+    (§K2 above), and they are the obvious read. Until then, the band above is derived, not
+    published.
+  - **On the c43e7d34dc book (snapshot 2025-06):** electricity 2 of 75 unreadable accounts are unread,
+    95% CI [0.7%, 9.2%]; gas 3 of 61, [1.7%, 13.5%]. Both overlap the band: **we cannot tell.** The
+    read-remotely cells are 0 of 107 and 0 of 73.
 - **Correction (2026-12-03, D48 blind pass Q1): the two shares above are NOT a like count.** The
   sentence above originally called them one. DESNZ's 35.8% / 45.3% counts dumb meters **plus** smart
   meters in traditional mode (1.4 of 20.5 million electricity smart meters, 6.8%, and 2.2 of 15.5

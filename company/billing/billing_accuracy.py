@@ -86,7 +86,7 @@ __all__ = [
     "KINDS", "NO_READ_BILL_RUN", "PUBLISHED_MEDIAN_SUPPLIER_SHARE_NO_READ_BILL_IN_12",
     "account_billing_accuracy", "billing_accuracy_summary", "dd_review_arms", "direct_debit_money_line",
     "estimated_billing_outstanding_grade", "estimated_share_by_year_and_meter",
-    "move_out_final_bills", "published_view", "unbilled_accrual",
+    "move_out_final_bills", "national_implied_unread_rate", "published_view", "unbilled_accrual",
 ]
 
 #: The kinds this module measures, keyed to the knowledge note's ids.
@@ -132,6 +132,13 @@ PUBLISHED_MEDIAN_SUPPLIER_SHARE_NO_READ_BILL_IN_12 = (1 - 0.9480, 1 - 0.9440)
 #: estimate rate, and it is the national stock: set beside the book's own traditional share only so
 #: a reader can see whether the estimated share is the book's meters or its reading.
 PUBLISHED_TRADITIONAL_SHARE_OF_DOMESTIC_METERS_END_2024 = {"electricity": 0.358, "gas": 0.453}
+
+#: Smart meters (in smart or traditional mode) as a share of domestic meters at end 2016 and end
+#: 2018, the DESNZ year ends either side of the 2017 Q1/Q2 median above. DESNZ, *Smart Meter
+#: Statistics in Great Britain: Q4 2024*, read in `docs/market_research/HUMAN_SIMULATION_RESEARCH.md`.
+#: The rollout only rose, so the stock behind the 2017 median sat between the two.
+PUBLISHED_SMART_SHARE_OF_DOMESTIC_METERS_END_2016_AND_END_2018 = {
+    "electricity": (0.106, 0.307), "gas": (0.094, 0.278)}
 
 _Z95 = 1.959964
 
@@ -672,16 +679,80 @@ def _wilson(hits: int, n: int) -> list[float] | None:
     return [0.0 if hits == 0 else centre - half, 1.0 if hits == n else centre + half]
 
 
-def _against_published(interval: list[float] | None) -> str:
-    """Where the published median band sits relative to this book's 95% interval."""
+def national_implied_unread_rate(fuel: str) -> dict:
+    """The share of remotely-unreadable accounts that go a year without a bill on a read, as implied
+    by the 2017 median supplier. The median counts every account, and a meter read remotely is read
+    every month, so the unread accounts are all among the meters that could not be read remotely.
+
+    The bounds take the two extremes for how many meters that was. At most it was every meter (no
+    smart meter read remotely), which gives the median itself. At least it was the meters that were
+    not smart at end 2018, the latest year end that can still have held the 2017 stock, which gives
+    the median's high end over that share. Dividing a 2017 median by the 2024 stock (35.8% / 45.3%)
+    counts two different populations and overstates the rate about twofold.
+    SEAT_FINDING_D48_THE_FIGURE_REVEAL_* did exactly that (15% / 12%), and was corrected on 2026-12-10."""
+    low, high = sorted(PUBLISHED_MEDIAN_SUPPLIER_SHARE_NO_READ_BILL_IN_12)
+    smart_2018 = PUBLISHED_SMART_SHARE_OF_DOMESTIC_METERS_END_2016_AND_END_2018[fuel][1]
+    band = [low, high / (1 - smart_2018)]
+    return {"band": band, "derivation": (
+        f"median supplier 2017 (Ofgem 2018, citing Citizens Advice) {low:.1%} to {high:.1%} of all "
+        f"accounts unread for a year. All of them are taken to be on meters that could not be read "
+        f"remotely. That stock was at most every meter, which gives {band[0]:.1%}. It was at least the "
+        f"{1 - smart_2018:.1%} of {fuel} meters not smart at end 2018 (DESNZ), which gives {band[1]:.1%}. "
+        f"The median is one figure across fuels and is applied to each. It predates the 2018 "
+        f"back-billing limit, which raised the incentive to read.")}
+
+
+def _against_implied(interval: list[float] | None, band: list[float]) -> str:
+    """Where the cell's 95% interval sits relative to the national-implied band."""
     if interval is None:
         return "no_accounts"
-    low, high = sorted(PUBLISHED_MEDIAN_SUPPLIER_SHARE_NO_READ_BILL_IN_12)
-    if interval[1] < low:
-        return "fewer_unread_than_the_median_supplier"
-    if interval[0] > high:
-        return "more_unread_than_the_median_supplier"
-    return "cannot_be_told_apart_from_the_median_supplier"
+    if interval[1] < band[0]:
+        return "fewer_unread_than_the_national_implied_rate"
+    if interval[0] > band[1]:
+        return "more_unread_than_the_national_implied_rate"
+    return "we_cannot_tell"
+
+
+def _snapshot_by_remote_readability(rows: list[dict], snapshot_month: str | None, fuel: str,
+                                    pooled_accounts: int,
+                                    meter_types: dict[tuple[str, str], str] | None) -> dict:
+    """The snapshot split into accounts whose meter at their last bill was read remotely and those
+    whose meter could not be. Only the second cell is graded: a meter read remotely is read every
+    month, so pooling it in credits the company with reads the meter supplied, not reads it got.
+    An account whose meter or mode is not on record stops the grade, because an unknown is not a
+    remote read."""
+    if meter_types is None:
+        return {"available": False, "reason": (
+            "the publish was handed no meter type per bill, so the snapshot cannot be split and "
+            "no comparative verdict is given")}
+    cells = {"read_remotely": [0, 0], "could_not_be_read_remotely": [0, 0], "not_known": [0, 0]}
+    for row in rows:
+        if (row.get("fuel") != fuel or row.get("last_period_end", "")[:7] != snapshot_month
+                or row.get("no_read_bill_in_last_12") is None):
+            continue
+        kind = meter_types.get((row["account_id"], row["last_period_end"]), "unknown")
+        name = ("read_remotely" if kind == "smart" else "could_not_be_read_remotely"
+                if kind in COULD_NOT_BE_READ_REMOTELY_KINDS else "not_known")
+        cells[name][0] += 1
+        cells[name][1] += int(row["no_read_bill_in_last_12"])
+    if sum(c[0] for c in cells.values()) != pooled_accounts:
+        return {"available": False, "reason": (
+            "the per-account rows do not add up to the snapshot's accounts, so the split cannot "
+            "be formed from them and no comparative verdict is given")}
+    implied = national_implied_unread_rate(fuel)
+    out: dict = {"available": True, "national_implied_rate": implied["band"],
+                 "national_implied_rate_derivation": implied["derivation"]}
+    for name, (n, unread) in cells.items():
+        out[name] = {"accounts": n, "no_read_bill_in_12": unread,
+                     "share": unread / n if n else None, "ci95": _wilson(unread, n)}
+    cell = out["could_not_be_read_remotely"]
+    if cells["not_known"][0]:
+        cell["against_national_implied"] = "we_cannot_tell"
+        cell["why"] = (f"{cells['not_known'][0]} account(s) in the snapshot have no meter type or "
+                       "mode on record, so the cell that could not be read remotely is incomplete")
+    else:
+        cell["against_national_implied"] = _against_implied(cell["ci95"], implied["band"])
+    return out
 
 
 def published_view(summary: dict | None, source: str | None = None,
@@ -725,7 +796,11 @@ def published_view(summary: dict | None, source: str | None = None,
             "snapshot": {
                 "accounts": f["snapshot_accounts"], "no_read_bill_in_12": f["snapshot_no_read_bill_in_12"],
                 "share": f["K2_snapshot_share_no_read_bill_in_12"], "ci95": interval,
-                "against_published": _against_published(interval),
+                # No comparative verdict over the pooled accounts: its meters read remotely are read
+                # every month whatever the company does. The verdict is the unreadable cell's.
+                "by_remote_readability": _snapshot_by_remote_readability(
+                    summary.get("accounts") or [], summary.get("snapshot_month"), fuel,
+                    f["snapshot_accounts"], meter_types if bills else None),
             },
             "K1_year_end_grades": [
                 {k: g.get(k) for k in ("as_of", "outstanding_gbp", "outstanding_bills", "graded_runs",

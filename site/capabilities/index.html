@@ -5109,12 +5109,13 @@ details.evidence > summary { cursor: pointer; }
       return '<td style="padding:4px 8px;text-align:' + (i ? "right" : "left") + ';">' + c + '</td>';
     }).join("") + '</tr>';
   };
+  /* Graded on the meters that could not be read remotely only: a meter read remotely is read every
+     month, so a pooled verdict credits the company with reads the meter supplied (D48, 10 Dec). */
   var VERDICT = {
-    fewer_unread_than_the_median_supplier: "fewer unread accounts than the median supplier",
-    more_unread_than_the_median_supplier: "more unread accounts than the median supplier",
-    cannot_be_told_apart_from_the_median_supplier:
-      "cannot be told apart from the median supplier at this sample size",
-    no_accounts: "no account on supply had twelve bills, so this cannot be measured"
+    fewer_unread_than_the_national_implied_rate: "fewer unread than the national figure implies",
+    more_unread_than_the_national_implied_rate: "more unread than the national figure implies",
+    we_cannot_tell: "we cannot tell, at this sample size, whether it is fewer or more than the national figure implies",
+    no_accounts: "no such account on supply had twelve bills, so this cannot be measured"
   };
 
   fetch("../data/billing_accuracy.json?t=" + Date.now())
@@ -5263,17 +5264,38 @@ details.evidence > summary { cursor: pointer; }
           + 'trade: the supplier keeps money it would otherwise lose, and the household pays '
           + 'it back through a higher debit. Amounts include VAT.</p>';
       var band = d.published_median_supplier_share_no_read_bill_in_12 || [];
+      var interval = function (ci) {
+        return ci && ci.length ? " (95% " + pct(ci[0]) + " to " + pct(ci[1]) + ")" : "";
+      };
+      var derivations = [];
       $("billacc-snapshot").innerHTML = "<strong>Accounts with no bill on a read in the last "
         + "12 months, at " + esc(d.snapshot_month) + ".</strong> "
         + fuels.map(function (f) {
           var s = d.by_fuel[f].snapshot;
-          var ci = s.ci95 || [];
-          return esc(f) + ": " + esc(s.no_read_bill_in_12) + " of " + esc(s.accounts) + ", "
-            + pct(s.share) + (ci.length ? " (95% " + pct(ci[0]) + " to " + pct(ci[1]) + ")" : "")
-            + " &mdash; " + esc(VERDICT[s.against_published] || s.against_published);
+          var r = s.by_remote_readability || {};
+          var all = esc(f) + ": " + esc(s.no_read_bill_in_12) + " of " + esc(s.accounts) + ", "
+            + pct(s.share) + interval(s.ci95) + " of all accounts";
+          if (!r.available) {
+            return all + " &mdash; no comparison is given, because "
+              + esc(r.reason || "the snapshot is not split by whether the meter could be read remotely");
+          }
+          var c = r.could_not_be_read_remotely;
+          var verdict = VERDICT[c.against_national_implied] || c.against_national_implied;
+          derivations.push(esc(f) + ": " + pct(r.national_implied_rate[0]) + " to "
+            + pct(r.national_implied_rate[1]) + ". " + esc(r.national_implied_rate_derivation));
+          return all + ". Of the meters that could not be read remotely, " + esc(c.no_read_bill_in_12)
+            + " of " + esc(c.accounts) + ", " + pct(c.share) + interval(c.ci95) + " &mdash; "
+            + esc(verdict) + (c.why ? " (" + esc(c.why) + ")" : "")
+            + ". Read remotely: " + esc(r.read_remotely.no_read_bill_in_12) + " of "
+            + esc(r.read_remotely.accounts);
         }).join("; ")
         + ". Published median supplier (Ofgem 2018, citing Citizens Advice, 2017): "
-        + pct(band[0]) + " to " + pct(band[1]) + ". Accounts with fewer than twelve bills are left "
+        + pct(band[0]) + " to " + pct(band[1]) + " of all accounts. That figure is not compared with "
+        + "all of ours: a meter read remotely is read every month whatever the supplier does, so "
+        + "only the meters that could not be read remotely are graded. "
+        + (derivations.length ? "<br>What the national figure implies for those meters, and how: "
+          + derivations.join(" ") + " " : "")
+        + "Accounts with fewer than twelve bills are left "
         + "out, because a twelve-month window cannot be read on them.";
       /* The snapshot asks of one month; the SLC 21B.4 register counts every year that passed. */
       var rd = d.read_duty_register || {};

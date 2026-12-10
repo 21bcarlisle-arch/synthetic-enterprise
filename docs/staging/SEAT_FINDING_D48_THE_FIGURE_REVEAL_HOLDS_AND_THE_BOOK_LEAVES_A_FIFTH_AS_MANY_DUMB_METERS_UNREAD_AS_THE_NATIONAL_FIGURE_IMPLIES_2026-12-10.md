@@ -72,6 +72,24 @@ should have caught that before filing it. Kept as written; the substance is belo
   - Every 21B.4 read visit already reads nothing (`q6_read_visit_access_failure_rate` is null, which is the no-access end).
   - So the thin tail is not generous visits. It comes from the reads the world draws without a visit.
 
+**Correction (2026-12-10, later the same day, while building remedy 1): the 15% / 12% above is
+wrong, and the finding's headline goes with it.** It divides the 2017 median (5.2–5.6%) by the
+**end-2024** unreadable share. In H1 2017 smart meters were 10.6–30.7% of domestic electricity
+meters (DESNZ end 2016 and end 2018), so the 2017 unreadable share lay between 69.3% and 100%. The
+implied rate is **5.2–8.1%** for electricity and **5.2–7.8%** for gas, not 15% / 12%. Against that
+band the book is not thin:
+- electricity: 2 of 75 unreadable accounts unread, 95% CI [0.7%, 9.2%]. P(≤ 2 | 8.1%, n = 75) ≈ 0.05,
+  and P(≤ 2 | 5.2%) ≈ 0.25.
+- gas: 3 of 61, CI [1.7%, 13.5%].
+- The world's own 2024 tail, 10 of 116 full-year traditional account-fuels with no actual read
+  (8.6%), sits at the top of the band.
+
+So the evidence for remedy 2 (a thin world tail) is gone. Remedy 1 still stands, for a different
+reason: a pooled verdict credits the company with reads its smart meters supply, whatever the rate.
+On the narrowed cell the honest verdict is "we cannot tell". The knowledge page carries the
+derivation (`unbilled_energy_and_revenue_assurance.md` §2 K2, 2026-12-10). The original reasoning is
+left as written above.
+
 **What the page then says.** `_against_published` labels electricity "fewer unread accounts than the
 median supplier". A reader takes that as the company's read performance. A revenue-assurance head
 would not believe it from a book that is 40% dumb meters and whose read visits never succeed.

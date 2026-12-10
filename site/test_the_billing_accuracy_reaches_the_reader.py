@@ -9,7 +9,8 @@ in `test_the_opening_direct_debit_comparison_reaches_the_reader.py`.
 
 R15 -- the mutations, each run and reverted:
   * render the snapshot share without its interval -> `test_the_snapshot_reaches_the_reader_with_its_bound_and_verdict` reds.
-  * drop the verdict text -> the same test reds.
+  * drop the verdict text, or the band's derivation -> the same test reds.
+  * print a comparative verdict over all accounts -> `test_no_comparative_verdict_reaches_the_reader_over_all_accounts` reds.
   * drop the `billacc-yearend` render -> `test_the_year_end_grades_reach_the_reader` reds.
   * drop the largest-run or the net-without-it column -> `test_the_year_end_net_reaches_the_reader_with_the_run_that_sets_it` reds.
   * drop the `billacc-example` render -> `test_one_named_account_reaches_the_reader` reds.
@@ -174,7 +175,7 @@ def _meter_split(modes=(("S", "smart", "eaaa"), ("M", "smart_traditional_mode", 
 
 
 def _feed(dd_line: dict | None = _DD_LINE, read_duty: bool = True,
-          arms: dict | None = None, accrual: bool = True) -> dict:
+          arms: dict | None = None, accrual: bool = True, split: bool = True) -> dict:
     """An available feed in the shape `published_view` writes: the decade capture's electricity
     snapshot (2 of 48) and one year-end grade."""
     from company.billing.billing_accuracy import published_view
@@ -209,6 +210,19 @@ def _feed(dd_line: dict | None = _DD_LINE, read_duty: bool = True,
     if accrual:
         view["K1_unbilled_accrual"] = _accrual()
     view["K2_by_year_and_meter_type"] = _meter_split()
+    if split:
+        # The c43e7d34dc book's electricity cells: 0 of 107 read remotely, 2 of 75 that could not be.
+        from company.billing.billing_accuracy import _snapshot_by_remote_readability
+        rows = [{"account_id": f"{k}{i}", "fuel": "electricity", "last_period_end": "2025-06-30",
+                 "no_read_bill_in_last_12": k == "T" and i < 2}
+                for k, n in (("S", 107), ("T", 75)) for i in range(n)]
+        types = {(r["account_id"], "2025-06-30"): "smart" if r["account_id"][0] == "S"
+                 else "traditional" for r in rows}
+        snap = view["by_fuel"]["electricity"]["snapshot"]
+        snap.update(accounts=182, no_read_bill_in_12=2, share=2 / 182)
+        snap["ci95"] = [0.0030187743486268827, 0.03917557199636515]
+        snap["by_remote_readability"] = _snapshot_by_remote_readability(
+            rows, "2025-06", "electricity", 182, types)
     if read_duty:
         # Set beside the view rather than handed in as `bills`, which would re-grade K1 above.
         summary = read_duty_summary(
@@ -225,10 +239,24 @@ def shown() -> dict:
 
 
 def test_the_snapshot_reaches_the_reader_with_its_bound_and_verdict(shown):
+    """The verdict is the unreadable cell's, and its band's derivation is printed beside it."""
     text = shown["billacc-snapshot"]
-    assert "2 of 48, 4.2% (95% 1.2% to 14.0%)" in text
-    assert "cannot be told apart from the median supplier" in text
-    assert "5.2% to 5.6%" in text
+    assert "2 of 182, 1.1% (95% 0.3% to 3.9%) of all accounts" in text
+    assert "could not be read remotely, 2 of 75, 2.7% (95% 0.7% to 9.2%)" in text
+    assert "we cannot tell" in text
+    assert "Read remotely: 0 of 107" in text
+    assert "5.2% to 5.6%" in text and "electricity: 5.2% to 8.1%" in text
+    assert "not smart at end 2018 (DESNZ)" in text
+
+
+def test_no_comparative_verdict_reaches_the_reader_over_all_accounts():
+    """D48, 10 Dec. Defect caught: the page printed "fewer unread accounts than the median
+    supplier" over a pooled book whose remotely-read meters are read every month whatever the
+    company does. Without a split, the page says why it gives no comparison."""
+    text = _render(_feed(split=False))["billacc-snapshot"]
+    assert "median supplier at this sample size" not in text
+    assert "fewer unread" not in text and "more unread" not in text and "cannot tell" not in text
+    assert "no comparison is given" in text
 
 
 def test_the_estimated_share_and_barred_energy_reach_the_reader(shown):

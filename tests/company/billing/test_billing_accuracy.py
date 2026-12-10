@@ -16,6 +16,7 @@ import pytest
 
 from company.billing.billing_accuracy import (
     PUBLISHED_MEDIAN_SUPPLIER_SHARE_NO_READ_BILL_IN_12,
+    _snapshot_by_remote_readability,
     account_billing_accuracy,
     billing_accuracy_summary,
     direct_debit_money_line,
@@ -23,6 +24,7 @@ from company.billing.billing_accuracy import (
     estimated_share_by_year_and_meter,
     meter_kind_from_read_log,
     move_out_final_bills,
+    national_implied_unread_rate,
     published_view,
     unbilled_accrual,
 )
@@ -421,24 +423,95 @@ def _snapshot_summary(unread: int, accounts: int) -> dict:
     return summary
 
 
-def test_the_published_snapshot_takes_every_verdict_and_its_interval_holds_the_share():
-    """The partition first: a view that always said "cannot be told apart" would pass every leg
-    below. 0 of 2000 sits under the published band, 400 of 2000 over it, 2 of 48 (the decade
-    capture's electricity) straddles it."""
-    verdicts = {}
+def test_the_published_snapshot_interval_holds_the_share():
     for unread, accounts in ((0, 2000), (400, 2000), (2, 48), (0, 0)):
         snap = published_view(_snapshot_summary(unread, accounts))["by_fuel"]["electricity"]["snapshot"]
-        verdicts[(unread, accounts)] = snap["against_published"]
         if accounts:
             assert snap["ci95"][0] <= snap["share"] <= snap["ci95"][1]
         else:
             assert snap["ci95"] is None and snap["share"] is None
+
+
+def _readability_rows(cells: dict[str, tuple[int, int]]) -> tuple[list[dict], dict]:
+    """Snapshot rows per meter kind: kind -> (accounts, of which unread)."""
+    rows, types = [], {}
+    for kind, (n, unread) in cells.items():
+        for i in range(n):
+            cid = f"{kind}-{i}"
+            rows.append({"account_id": cid, "fuel": "electricity", "last_period_end": "2025-06-30",
+                         "no_read_bill_in_last_12": i < unread})
+            if kind != "unknown":
+                types[(cid, "2025-06-30")] = kind
+    return rows, types
+
+
+def _split(cells: dict[str, tuple[int, int]]) -> dict:
+    rows, types = _readability_rows(cells)
+    return _snapshot_by_remote_readability(rows, "2025-06", "electricity", len(rows), types)
+
+
+def test_the_unreadable_cell_takes_every_verdict_against_the_national_implied_rate():
+    """The partition first: a grade that always said "we cannot tell" would pass every other leg.
+    0 of 2000 sits under the 5.2%-8.1% band, 400 of 2000 over it, 2 of 75 (the c43e7d34dc book's
+    electricity) straddles it."""
+    verdicts = {
+        key: _split({"traditional": key[::-1], "smart": (100, 0)})["could_not_be_read_remotely"][
+            "against_national_implied"]
+        for key in ((0, 2000), (400, 2000), (2, 75), (0, 0))}
     assert verdicts == {
-        (0, 2000): "fewer_unread_than_the_median_supplier",
-        (400, 2000): "more_unread_than_the_median_supplier",
-        (2, 48): "cannot_be_told_apart_from_the_median_supplier",
+        (0, 2000): "fewer_unread_than_the_national_implied_rate",
+        (400, 2000): "more_unread_than_the_national_implied_rate",
+        (2, 75): "we_cannot_tell",
         (0, 0): "no_accounts",
     }
+
+
+def test_a_meter_read_remotely_never_enters_the_graded_cell():
+    """D48 figure reveal, 2026-12-10: pooled, 0 of 8000 remotely-read meters beside 150 of 1000
+    unreadable ones reads as 1.7%, under the median supplier's 5.2%. The unreadable cell alone is 15%,
+    above the band. Defect caught: grading the pooled share, which credits the company with reads
+    the meter supplied."""
+    split = _split({"smart": (8000, 0), "traditional": (600, 90), "smart_traditional_mode": (400, 60)})
+    cell = split["could_not_be_read_remotely"]
+    assert (cell["accounts"], cell["no_read_bill_in_12"]) == (1000, 150)
+    assert split["read_remotely"]["accounts"] == 8000
+    assert cell["against_national_implied"] == "more_unread_than_the_national_implied_rate"
+
+
+def test_a_snapshot_account_with_no_meter_on_record_stops_the_grade_and_says_why():
+    split = _split({"traditional": (2000, 0), "unknown": (1, 0)})
+    cell = split["could_not_be_read_remotely"]
+    assert cell["against_national_implied"] == "we_cannot_tell"
+    assert "1 account(s)" in cell["why"]
+    assert split["not_known"]["accounts"] == 1
+
+
+def test_no_comparative_unread_verdict_is_ever_printed_over_the_pooled_snapshot():
+    """The control. Whatever the pooled share, the pooled snapshot carries no verdict, and the
+    only verdict anywhere in it is the unreadable cell's. Mutation, run and reverted 2026-12-10:
+    putting `"against_published": _against_implied(interval, ...)` back on the pooled snapshot
+    reds this test."""
+    for unread, accounts in ((0, 2000), (400, 2000), (2, 48)):
+        snap = published_view(_snapshot_summary(unread, accounts))["by_fuel"]["electricity"]["snapshot"]
+        pooled = {k: v for k, v in snap.items() if k != "by_remote_readability"}
+        assert not any(isinstance(v, str) and ("than_the" in v or "cannot" in v or "tell" in v)
+                       for v in pooled.values()), pooled
+        assert set(pooled) == {"accounts", "no_read_bill_in_12", "share", "ci95"}
+
+
+def test_without_meter_types_the_split_is_an_absence_and_gives_no_verdict():
+    split = published_view(_snapshot_summary(0, 2000))["by_fuel"]["electricity"]["snapshot"][
+        "by_remote_readability"]
+    assert split["available"] is False and "no comparative verdict" in split["reason"]
+
+
+def test_the_national_implied_rate_is_the_2017_median_over_the_2017_stock_not_the_2024_one():
+    """Defect caught: dividing the 2017 median by the end-2024 unreadable share (35.8%) gives 15%,
+    as the 10 Dec figure reveal first did. The 2017 stock was at least 69.3% unreadable."""
+    elec = national_implied_unread_rate("electricity")["band"]
+    gas = national_implied_unread_rate("gas")["band"]
+    assert [round(x, 4) for x in elec] == [0.052, 0.0808]
+    assert [round(x, 4) for x in gas] == [0.052, 0.0776]
 
 
 def test_the_published_comparator_is_the_share_without_a_read_bill():
