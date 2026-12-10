@@ -15,9 +15,15 @@ deliberately later rather than drifting into it."*
 |---|---|
 | Production importers reading a COMPUTATION | **0** (was 1, moved out) |
 | Production importers frozen with a stated reason | **2** (the renderer's own runner; a publisher importing two path constants) |
-| Test files importing the report | **99** |
+| Test files importing the report | **100** |
 | ...of which reach into private `_section_*` functions | **83** |
 | `saas/reporting/annual_report.py` | **11079 lines** |
+
+Importer count re-measured 2026-12-10 (`--write`'s count, the file restored by hand): **100**. The new
+one is `tests/saas/reporting/test_the_report_publishes_ep1s_value_ranking.py` (EP1 Expert Hour F1,
+F2). It reaches the private `_ep1_held_back_ranking`, `_ep1_ranking_lines`,
+`_section_held_back_grade` and the CLV section renderers, because the saved reduced run carries no
+settled records to compute I1 from.
 
 Importer count re-measured 2026-12-08: **99**. The new one is
 `tests/company/finance/test_the_per_customer_arm_reads_the_booked_run.py` (EP5 step 3), which calls

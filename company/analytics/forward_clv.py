@@ -125,10 +125,17 @@ from saas.customer_reaction import _billing_account_id
 __all__ = [
     "CAP_ERA_START",
     "DEFAULT_CUT_YEAR",
+    "EP1_RANKING_SCOPE",
+    "EP1_RANKING_SCOPE_WHOLE_BOOK",
+    "concordance_within_segment",
+    "ep1_held_back_ranking",
+    "ep1_ranking_scope",
+    "ep1_scores",
     "HELD_BACK_OUTCOMES",
     "LIMITATION_DEPARTURE_CAUSE",
     "LIMITATION_NO_MOVE_REGISTER",
     "LIMITATION_SWITCH_LEVEL_IS_THE_REGIME",
+    "move_term_clause",
     "AccountHistory",
     "OBSERVABLE_PRIORS",
     "ObservableMultiplier",
@@ -179,11 +186,27 @@ LIMITATION_NO_MOVE_REGISTER = (
 # zero) while the switch term over-predicted at all three (+0.24, +0.14, +0.05), shrinking only as
 # the collapse entered the fit window. Fitting the switch level to a held-back rate is fitting to
 # the answer, so it is published with this instead of a calibrated constant.
+# Whether the MOVE term held is this book's measurement, not slice 5's: c43e7d34dc's move miss was
+# -0.060 [-0.119, -0.001] while the caveat said it held (Expert Hour F5, 2026-12-10). So the
+# caveat ends in `move_term_clause`, read off the run's own move interval.
 LIMITATION_SWITCH_LEVEL_IS_THE_REGIME = (
     "the switch term's level is the fit window's switching regime, not a property of the "
     "customer: it cannot see a regime change after the cut (switching collapsed in the 2021-23 "
-    "crisis); the move term is the part of the departure level that held across it"
+    "crisis)"
 )
+
+
+def move_term_clause(move_level: tuple[float, tuple[float, float] | None]) -> str:
+    """The caveat's last clause, keyed to this book's move-term level miss and its 95% interval."""
+    point, interval = move_level
+    if interval is None:
+        return "; the move term's level has no interval on this book, so whether it held is untold"
+    lo, hi = interval
+    if lo <= 0.0 <= hi:
+        return (f"; on this book the move term's level held across the cut ({point:+.3f} "
+                f"[{lo:+.3f}, {hi:+.3f}] holds zero)")
+    return (f"; on this book the move term's level did not hold either ({point:+.3f} "
+            f"[{lo:+.3f}, {hi:+.3f}] excludes zero), so neither term carries across the cut")
 
 _TWO_SIDED_95 = NormalDist().inv_cdf(0.975)
 _MONTHS_PER_CONTRACT_YEAR = 12
@@ -1286,6 +1309,7 @@ def run_backtest(
                 c: (sum(predicted[c]) / len(forecasts), len(partition[o]) / len(forecasts))
                 for c, o in causes}
         calibration_by_cause = {c: _mean_with_interval(e) for c, e in errors.items()}
+        limitations[0] += move_term_clause(calibration_by_cause["move"])
     by_year: dict[int, dict[str, int]] = defaultdict(
         lambda: {"months_at_risk": 0, "departures": 0}
         | ({} if moved is None else {"switch": 0, "move": 0}))
@@ -1425,3 +1449,160 @@ if __name__ == "__main__":  # pragma: no cover - a reading aid, not a door
         print(f"{outcome}: {g.accounts} account(s), bias {g.margin_bias}")
         print(f"  {g.margin_error}")
         print(f"  {g.ranking_against_stayers}")
+
+
+# ---------------------------------------------------------------------------------------------
+# EP1's held-back ranking (I1). Moved here from `tools/seed_family` on 2026-12-10 so the annual
+# report can grade the run it publishes: the report is saas and may not reach a tools module whose
+# member path imports the world. `tools.seed_family` re-exports every name, so the six-book
+# stamps are computed by the same code the report prints.
+# ---------------------------------------------------------------------------------------------
+
+#: P5, published beside every EP1 ranking term (design note EP1_A_CRISIS_ROBUST_RATE_2026-12-02 §2):
+#: at 2020 the accounts EP1 left unvalued realised less, within segment, than the ones it scored
+#: (AUC - 0.5 = -0.068 [-0.118, -0.016]; about -0.2 at 2022 and 2023).
+EP1_RANKING_SCOPE = ("graded on the accounts EP1 scored, which realise more than the ones it "
+                     "left unvalued: the term orders the valued accounts, not the book (P5)")
+#: e630e6ae7f values the first-year accounts that were every unvalued one; on its six books none is
+#: left at 2020/2022/2023 (SEAT_FINDING_EP1_RANKS_THE_WHOLE_BOOK_2026-12-10). The caveat is keyed to
+#: the count, not retired: a cell that leaves any account unvalued still carries P5.
+EP1_RANKING_SCOPE_WHOLE_BOOK = ("graded on every account the backtest graded: EP1 left none "
+                                "unvalued, so the term orders the book (P5 closed)")
+
+
+def ep1_ranking_scope(unvalued: int) -> str:
+    return EP1_RANKING_SCOPE_WHOLE_BOOK if unvalued == 0 else EP1_RANKING_SCOPE
+
+
+def _json_difference(diff) -> list:
+    """`(point, (lo, hi))` as JSON: NaN and a missing interval become None, never a number."""
+    point, interval = diff
+    lo, hi = interval or (None, None)
+    return [None if point is None or math.isnan(point) else round(point, 6),
+            None if lo is None else round(lo, 6), None if hi is None else round(hi, 6)]
+
+
+def ep1_scores(records: list[dict], customers: list[dict], cut: int,
+               price_differential_pct: float) -> dict[str, tuple[int, float]]:
+    """Each billing account's LEX(L, I1) score at `cut`, from the records settled by its 31 Dec.
+
+    L is the fuel legs the account had settled by then. I1 is EP1's own rate: `settled_year_margins`,
+    the `annual_margin_gbp` its tenure-expected value multiplies, which ranks identically to the
+    m_b = B / L_b the legs-then-rate finding graded (within-cutoff Spearman 1.000). Only accounts
+    EP1 VALUED in its own snapshot at the cut score; an account it left blank is not given a
+    number here either. The bound is applied to the input, once, here: nothing settled after the
+    cut reaches either term (the control perturbs the future and requires identical scores)."""
+    from company.analytics.customer_value_view import (
+        build_cost_to_serve,
+        build_three_horizon_clv_snapshots,
+        settled_year_margins,
+    )
+    cutoff = f"{cut}-12-31"
+    seen = [r for r in records if str(r["settlement_date"])[:10] <= cutoff]
+    if not seen:
+        return {}
+    snap = build_three_horizon_clv_snapshots(seen, customers, price_differential_pct,
+                                             years=[str(cut)])["years"][str(cut)]["accounts"]
+    rate = settled_year_margins(build_cost_to_serve(seen, customers), seen)
+    legs: dict[str, set] = {}
+    for r in seen:
+        legs.setdefault(_billing_account_id(r["customer_id"]), set()).add(
+            r.get("commodity", "electricity"))
+    return {a: (len(legs[a]), rate[a]) for a, v in snap.items()
+            if (v.get("tenure_expected") or {}).get("value_gbp") is not None
+            and rate.get(a) is not None and a in legs}
+
+
+def concordance_within_segment(rows) -> dict:
+    """Paired Harrell's C of two scores against one realised outcome, over same-segment pairs.
+
+    `rows` are (segment, score_a, score_b, outcome). A pair counts where the outcomes differ; a
+    score tie is a half. Per segment, the difference a minus b is the mean over its pairs and its
+    variance the leave-one-account-out jackknife (accounts, not pairs, are the independent unit);
+    segments are disjoint, so they combine pair-weighted as `WithinSegmentRanking` does. A segment
+    of fewer than three accounts with a pair has no jackknife; its pairs are counted out."""
+    by_seg: dict[str, list] = {}
+    for seg, a, b, y in rows:
+        by_seg.setdefault(seg, []).append((a, b, y))
+
+    def k(si, sj, yi, yj):
+        return 0.5 if si == sj else 1.0 if (si > sj) == (yi > yj) else 0.0
+
+    parts, excluded, dropped = [], {}, 0
+    for seg, xs in sorted(by_seg.items()):
+        n = len(xs)
+        per = [[0.0, 0.0, 0] for _ in xs]  # each account's sum of a-kernels, b-kernels, pairs
+        for i in range(n):
+            for j in range(i + 1, n):
+                (ai, bi, yi), (aj, bj, yj) = xs[i], xs[j]
+                if yi == yj:
+                    continue
+                ka, kb = k(ai, aj, yi, yj), k(bi, bj, yi, yj)
+                for t in (i, j):
+                    per[t][0] += ka
+                    per[t][1] += kb
+                    per[t][2] += 1
+        pairs = sum(p[2] for p in per) // 2
+        sa, sb = sum(p[0] for p in per) / 2, sum(p[1] for p in per) / 2
+        live = [p for p in per if p[2]]
+        if len(live) < 3 or pairs - max(p[2] for p in live) < 1:
+            dropped += pairs
+            excluded[seg] = f"{len(live)} account(s) in {pairs} pair(s), a jackknife needs three"
+            continue
+        d = (sa - sb) / pairs
+        loo = [((sa - p[0]) - (sb - p[1])) / (pairs - p[2]) for p in live]
+        m = len(loo)
+        mean = sum(loo) / m
+        var = (m - 1) / m * sum((x - mean) ** 2 for x in loo)
+        parts.append((pairs, sa / pairs, sb / pairs, d, var))
+    total = sum(w for w, *_ in parts)
+    if not total:
+        return {"within": None, "within_pairs": 0, "pairs_excluded": dropped,
+                "segments_excluded": excluded}
+    point = sum(w * d for w, _, _, d, _ in parts) / total
+    half = _TWO_SIDED_95 * math.sqrt(sum(w * w * v for w, *_, v in parts)) / total
+    return {"ep1_c": round(sum(w * a for w, a, *_ in parts) / total, 6),
+            "flat_c": round(sum(w * b for w, _, b, *_ in parts) / total, 6),
+            "within": _json_difference((point, (point - half, point + half))),
+            "within_pairs": total, "pairs_excluded": dropped, "segments_excluded": excluded}
+
+
+def ep1_held_back_ranking(records: list[dict], customers: list[dict], book, moves,
+                          price_differential_pct: float, cuts: Sequence[int],
+                          scores_at=None, **backtest_key) -> dict:
+    """Per cut, EP1's LEX(L, I1) ranking minus the flat twin's, against each account's REALISED
+    held-back margin (every month after the cut to the book's end), over same-segment pairs.
+
+    `book` is `book_from_run_output`'s (accounts, book_end) and `moves` its move-out register. The
+    flat margin is one figure per segment, so within a segment it ties every pair and scores 0.5:
+    the term is EP1's within-segment C minus 0.5, how far it orders a segment's accounts by what
+    they went on to earn. The graded accounts, their segments, the flat margin and the realised
+    margin do not read `backtest_key` (it keys only the per-customer departure hazard), so the
+    report's default backtest and the seed family's B11 key grade one population. Each cell keeps
+    its per-account rows (account, segment, L, I1, flat, realised) and the graded accounts EP1
+    left unvalued (account, segment, flat, realised). A cut the book cannot grade keeps its
+    reason. `scores_at` replaces `ep1_scores` (same signature) for a caller that withholds one."""
+    scores_at = scores_at or ep1_scores
+    out: dict[str, dict] = {}
+    for cut in cuts:
+        try:
+            bt = run_backtest(*book, cut, move_out_month_by_account=moves, **backtest_key)
+        except ValueError as exc:
+            out[str(cut)] = {"refused": str(exc)}
+            continue
+        scores = scores_at(records, customers, cut, price_differential_pct)
+        kept = [(f, scores[f.account_id]) for f in bt.forecasts if f.account_id in scores]
+        cell = concordance_within_segment(
+            [(f.segment, s, f.flat_margin_gbp, f.realised_margin_gbp) for f, s in kept])
+        out[str(cut)] = {
+            "graded": len(kept), "ep1_unvalued": bt.accounts_graded - len(kept), **cell,
+            "scope": ep1_ranking_scope(bt.accounts_graded - len(kept)),
+            "held_back_months": list(bt.held_back_months),
+            "accounts": [[f.account_id, f.segment, s[0], round(s[1], 4),
+                          round(f.flat_margin_gbp, 4), round(f.realised_margin_gbp, 4)]
+                         for f, s in kept],
+            "unvalued": [[f.account_id, f.segment, round(f.flat_margin_gbp, 4),
+                          round(f.realised_margin_gbp, 4)]
+                         for f in bt.forecasts if f.account_id not in scores],
+        }
+    return out
