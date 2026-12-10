@@ -526,6 +526,41 @@ response or a company signal).
   The practitioner (K4) is the likely source for read-request response and visit success, which every supplier
   measures and none publishes.
 
+### G12. What a customer is worth: the supplier's discount rate (depth: detailed, held)
+
+Taken from the queue on 10 Dec (drawn item `knowledge-queue-what-a-customer-is-worth`). This is GB supplier finance
+(grade R).
+
+**What the quantity is.** It is the rate at which the SUPPLIER discounts a kept customer's future margin: its cost
+of capital, applied to a customer lifetime value. It is not the household's own discount rate. That is a different
+quantity, the implicit rate a household applies to an efficiency investment or a fixed-term saving, and it is
+measured separately or not at all. Today one placeholder of 8% stands in for the supplier rate in three places:
+`company/crm/switching_cba.py` (`discount_rate`), `company/crm/clv_sensitivity_model.py` (`_BASE_DISCOUNT_RATE`,
+commented "8% WACC / cost of capital") and `company/core/commitment_actual_forecast.py` (twice). The published page
+(*what a kept household is worth beyond one term*) carries the gap as "a placeholder at 8% ... no source here".
+
+**The question.** What nominal pre-tax cost of capital does a GB domestic energy supplier carry, and how far did it
+move after the 2021–22 failures? The answer has two parts: a level, and a spread across supplier types (incumbent
+against independent).
+
+| Candidate | What it should give | Status |
+|---|---|---|
+| CMA, Energy Market Investigation (2016), Appendix 10.4 *The cost of capital* | Nominal pre-tax WACC per part of the GB value chain, averaged over Jan 2007 to Mar 2014 and looking backwards | LISTED. A 2022 report for Ofgem (next row) says the CMA concluded **10%** for retail supply. **Not yet read at source** |
+| CEPA for Ofgem, *Default tariff cap: cost of capital* (24 Aug 2022) | An update of the CMA figure after the supplier failures | LISTED. The search snippet says the cost "could be as high as 12–15%" (pre-tax nominal). **Not yet read at source** |
+| Ofgem, *Decision on amending the methodology for setting the EBIT allowance* (Aug 2023), and the EBIT methodology update (Aug 2026, for caps from 1 Oct 2026) | The return on SALES the cap allows (a hybrid of fixed and variable parts), and the capital-employed reasoning behind it | LISTED. This is a margin, not a cost of capital, and Ofgem's 2018 consultation draws the same line. A WACC can only come from it with the capital-employed base stated beside it |
+| Ofgem, financial resilience and capital adequacy decisions (2023 onwards) | How much capital a supplier must hold per customer, which is the base a WACC is charged on | LISTED |
+| HM Treasury Green Book, social time preference rate | A social rate | **Not a candidate for this quantity.** Listed only so nobody borrows it: a firm's cost of capital is not a social discount rate |
+| The practitioner (K4) | The hurdle rate a GB supplier actually uses on retention spend | The likely source of the operating number. Every supplier sets one and none publishes it |
+
+**Held** under the just-in-time rule. The rate is read when a CLV or retention build reads it. Until then the 8% stays
+a labelled placeholder. Note that the only published figures listed (10%, and 12–15%) both sit above it, and a lower
+rate inflates a kept customer's worth. Under F11 a sweep should therefore run 8% against 10% and 15%, rather than
+treat 8% as central.
+
+**Found in passing.** `switching_cba.py`'s `future_clv_if_retained_gbp` multiplies the whole stream
+(`annual_margin × years`) by a single end-of-term factor. That is not a discounted sum of yearly margins. Read at
+the build. It is recorded here and not fixed.
+
 ## The steer's GLM question: do our world checks test against data held back from fitting?
 
 First pass, 11 Nov. It is mixed, and this is not yet a census of every world check.
@@ -554,7 +589,6 @@ These GAPs are stated on the published knowledge pages (`site/data/knowledge_top
 supplier operations (grade R), where scholarly search will find little, and the absence should be
 recorded as such.
 
-- what a customer is worth: the discount rate (a placeholder of 8%)
 - who lives where: the direct-debit payment gap (selection or cause)
 
 The **Z.ai entry** (11 Nov) is software practice, so it is in part one.
