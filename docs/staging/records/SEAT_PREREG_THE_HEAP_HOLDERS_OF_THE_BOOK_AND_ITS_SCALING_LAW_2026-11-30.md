@@ -516,3 +516,38 @@ prediction before any such run.
   would roughly halve the slope, and the 3,200 point would then fit with room to spare
   (≈ 2,033 + 0.27 × 40,000 ≈ 12.8 GB, if the post-loop phase were flat). That is the next increment,
   ahead of any 3,200 run.
+
+## P28, filed 10 Dec 16:27Z before the 800 point reruns: which post-loop phase holds the transient
+
+The instrument is landed beside this section: `--marks` now also writes `point_*.phases.json`, with
+RSS, VmHWM and seconds at 4c start, 2b start and return, the start and end of each `build_*`,
+`generate_*`, `compute_*`, `close_*` and `emergent_*` step phase 4c calls by module name, 4c end,
+and extraction start and end. That is two /proc reads per boundary and no walk. The run is 800
+founders at budget 10,000, marks only, spill on, on origin `13eb15b835` plus the probe change.
+It runs in the worktree `/var/tmp/se-phase-marks`, and its output goes to
+`/var/tmp/se-phase-marks-out/f800.json`. The comparison is f800 under P26: peak 7,914 MB, last-fold
+VmHWM 4,826 MB, and a post-loop rise of 3,088 MB.
+
+The rise is graded as interval shares of (peak VmHWM − last-fold VmHWM). An interval is charged
+with the VmHWM it adds between its two marks.
+
+- **P28a. The instrument does not move the peak.** Peak RSS is 7,100 to 8,700 MB, which is f800
+  ±10%. The band is wider than the instrument warrants because the tree has moved 5+ commits
+  since 62777489eb.
+- **P28b. 2b's own post-loop tail is small.** VmHWM at 2b return is within 300 MB of the last
+  fold's VmHWM.
+- **P28c. Phase 4c holds the transient.** The interval from 2b return to 4c end adds at least 60%
+  of the post-loop rise, and extraction adds less than 30%. My reasoning: 4c holds `all_records`,
+  every bill and every DD book at once. Extraction reduces from those same objects, so it adds
+  copies of reduced data but no second book.
+- **P28d. Within 4c, the largest single step is `build_monthly_bills`,** measured as VmHWM added
+  between its own start and end marks. If the largest step is instead in an unmarked stretch between
+  two marks, that is reported as a miss of the instrument, not of the prediction.
+- **P28e. The run's peak lies inside the marked span.** The highest VmHWM by extraction end is
+  within 2% of the parent's `peak_rss_mb`. If it is not, the peak was set after extraction (in
+  `run_point`'s own write), and that phase is unmarked.
+
+**What each outcome changes.** If 4c holds the transient, the work is to free `all_records` or the
+bills before the step that peaks, and the slope target is the loop's 0.27 MB/cy. If extraction
+holds it, the work is to drop `run_output`'s large keys as extraction consumes them. Either way,
+3,200 founders stays refused until a rerun shows the post-loop slope below 0.15 MB/cy.

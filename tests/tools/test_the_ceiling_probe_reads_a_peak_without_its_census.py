@@ -70,3 +70,39 @@ def test_the_child_is_told_marks_only(monkeypatch, tmp_path):
     except _Stop:
         pass
     assert "--marks" in seen["argv"] and "--census" not in seen["argv"]
+
+
+def test_each_post_loop_phase_boundary_is_marked_in_call_order(monkeypatch, tmp_path):
+    """Defect named: a boundary the marks miss leaves the post-loop transient (P26: 0.31 MB/cy,
+    after the last fold) with no phase to be charged to."""
+    calls = []
+    r4c = types.ModuleType("simulation.run_phase4c_on_phase2b")
+    r4c.run_phase2b = lambda *a, **kw: calls.append("2b") or {}
+    r4c.build_monthly_bills = lambda *a, **kw: calls.append("bills") or []
+    r4c.helper_not_a_step = lambda: None
+
+    def run_4c(**kw):
+        r4c.run_phase2b()
+        r4c.build_monthly_bills()
+        r4c.helper_not_a_step()
+        return {}
+    rar = types.ModuleType("tools.run_annual_report")
+    rar.run_phase4c_on_phase2b = run_4c
+    rar.extract_report_data = lambda out: calls.append("extract") or {}
+    monkeypatch.setitem(sys.modules, "simulation.run_phase4c_on_phase2b", r4c)
+    monkeypatch.setitem(sys.modules, "tools.run_annual_report", rar)
+    import simulation
+    import tools
+    monkeypatch.setattr(simulation, "run_phase4c_on_phase2b", r4c, raising=False)
+    monkeypatch.setattr(tools, "run_annual_report", rar, raising=False)
+    monkeypatch.setattr(probe, "_vm_kb", lambda field: 1024)
+
+    spill = tmp_path / "point_1.phases.json"
+    probe._install_phase_marks(spill)
+    rar.extract_report_data(rar.run_phase4c_on_phase2b())
+
+    labels = [row[0] for row in json.loads(spill.read_text())]
+    assert calls == ["2b", "bills", "extract"]  # the wrapped steps still ran
+    assert labels == ["4c start", "2b start", "2b end", "4c:build_monthly_bills start",
+                      "4c:build_monthly_bills end", "4c end", "extraction start",
+                      "extraction end"]

@@ -265,6 +265,8 @@ def run_point(budget: float, out_path: Path, heap: bool = False,
     heap_finish = _start_heap_sampler(heap_frames) if heap else None
     census_rows: list = []
     if census or marks:
+        # Before the census, so its 2b-return walk wraps the mark and never sits inside it.
+        _install_phase_marks(out_path.with_suffix(".phases.json"))
         _install_census(census_rows, spill=out_path.with_suffix(".census.json"), walk=census)
     t0 = time.monotonic()
     data = rar._run_and_extract(report_end=f"{end_year}-12-31" if end_year else None)
@@ -520,6 +522,47 @@ def _install_census(rows: list, spill: Path | None = None, walk: bool = True) ->
         return result
 
     r4c.run_phase2b = run_2b
+
+
+PHASE_STEP_PREFIXES = ("build_", "generate_", "compute_", "close_", "emergent_")
+
+
+def _install_phase_marks(spill: Path) -> list:
+    """RSS and VmHWM at each post-loop phase boundary: 4c start/end, 2b start/return,
+    extraction start/end, and each `build_*`/`generate_*`/... step 4c calls by its module name.
+
+    P26 put half the peak slope (0.31 MB/cy) after the last fold, and the fold marks end there.
+    The interval whose VmHWM rises past the last fold's is the phase that holds the transient.
+    Two /proc reads a boundary, no walk. Spilled to `point_*.phases.json` at every mark, so an
+    OOMed point still says which phase it died in."""
+    import simulation.run_phase4c_on_phase2b as r4c
+    import tools.run_annual_report as rar
+
+    t0 = time.monotonic()
+    rows: list = []
+
+    def mark(label: str) -> None:
+        rows.append([label, round(_vm_kb("VmRSS") / 1024, 1), round(_vm_kb("VmHWM") / 1024, 1),
+                     round(time.monotonic() - t0, 1)])
+        spill.write_text(json.dumps(rows) + "\n", encoding="utf-8")
+
+    def wrap(module, name: str, label: str) -> None:
+        real = getattr(module, name)
+
+        def marked(*a, **kw):
+            mark(f"{label} start")
+            out = real(*a, **kw)
+            mark(f"{label} end")
+            return out
+        setattr(module, name, marked)
+
+    for name, fn in list(vars(r4c).items()):
+        if name.startswith(PHASE_STEP_PREFIXES) and callable(fn):
+            wrap(r4c, name, f"4c:{name}")
+    wrap(r4c, "run_phase2b", "2b")
+    wrap(rar, "run_phase4c_on_phase2b", "4c")
+    wrap(rar, "extract_report_data", "extraction")
+    return rows
 
 
 def measure(budget: float, scratch: Path, heap: bool = False,
