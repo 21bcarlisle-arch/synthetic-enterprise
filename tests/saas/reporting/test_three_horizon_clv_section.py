@@ -298,3 +298,15 @@ def test_the_section_dates_the_r1_basis_change_and_names_each_basis():
     assert "not stated" in silent.split(".")[0]
     assert len({r0, r1, silent}) == 3
     assert all(EP1_R1_BASIS_CHANGED_ON in line for line in (r0, r1, silent))
+
+
+def test_the_basis_is_read_through_the_producers_own_wrapper():
+    """DEFECT: the reader took max() over the producer's wrapper, landed on "years", and printed
+    "not stated by this run" on c43e7d34dc's report although every year stated outside_shock.
+    The shape is the one `build_three_horizon_clv_snapshots` documents, not a bare year map."""
+    from saas.reporting.annual_report import _margin_basis_line
+
+    wrapped = {"discount_rate": 0.123, "aggregate_horizon": "tenure_expected",
+               "years": {"2024": {"margin_rate_in_use": "all_months"},
+                         "2025": {"margin_rate_in_use": "outside_shock"}}}
+    assert "(R1)" in _margin_basis_line(wrapped).split(".")[0]

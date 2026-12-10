@@ -2375,6 +2375,10 @@ def _margin_basis_line(snapshots: object) -> str:
     newest snapshot, and the date the published series changed basis. A run that does not
     say is printed as not saying, never assumed to be on either basis."""
     in_use = None
+    # The producer wraps the years beside `discount_rate` and `aggregate_horizon`; max() over
+    # that wrapper is "years", which states no basis, and c43e7d34dc printed "not stated".
+    if isinstance(snapshots, dict) and isinstance(snapshots.get("years"), dict):
+        snapshots = snapshots["years"]
     if isinstance(snapshots, dict) and snapshots:
         newest = snapshots[max(snapshots)]
         if isinstance(newest, dict):
@@ -3602,7 +3606,6 @@ def _section_held_back_grade(data: dict) -> str:
     """
     from company.analytics.forward_clv import (
         DEFAULT_CUT_YEAR,
-        LIMITATION_SWITCH_LEVEL_IS_THE_REGIME,
         book_from_run_output,
         move_outs_from_run_output,
         run_backtest,
@@ -3683,7 +3686,7 @@ def _section_held_back_grade(data: dict) -> str:
         "",
         "**What this cannot see:**",
         "",
-        f"- {LIMITATION_SWITCH_LEVEL_IS_THE_REGIME}.",
+        # The backtest carries the switch-regime caveat exactly when it publishes a switch term.
         *(f"- {lim}." for lim in bt.limitations),
         "",
     ]

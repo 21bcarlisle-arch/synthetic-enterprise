@@ -54,7 +54,7 @@ def test_the_grade_renders_in_the_annual_report_from_the_saved_run(saved_run, tm
     diff, (lo, hi) = rk.difference
     assert f"| Per-customer minus flat (paired) | {diff:+.3f} [{lo:+.3f}, {hi:+.3f}] |" in section
     assert f"Verdict: {rk.verdict}." in section
-    assert LIMITATION_SWITCH_LEVEL_IS_THE_REGIME in section
+    assert section.count(LIMITATION_SWITCH_LEVEL_IS_THE_REGIME) == 1, "printed twice on c43e7d34dc"
 
 
 def test_the_level_splits_by_cause_only_where_the_run_carries_a_register(saved_run):
@@ -72,6 +72,9 @@ def test_the_level_splits_by_cause_only_where_the_run_carries_a_register(saved_r
     assert "cannot be split" in without and "| Move |" not in without
     assert "cannot be split" not in with_register
     assert "| Switch |" in with_register and "| Move |" in with_register
+    # A switch-regime caveat beside a refused split contradicts it; with a split it is said once.
+    assert LIMITATION_SWITCH_LEVEL_IS_THE_REGIME not in without
+    assert with_register.count(LIMITATION_SWITCH_LEVEL_IS_THE_REGIME) == 1
 
 
 def test_a_run_without_a_monthly_ledger_says_so():
