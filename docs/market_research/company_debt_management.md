@@ -1524,3 +1524,47 @@ and the duty to offer stands. The debt then leaves by the closed-account write-o
 the debt. This desk sends none, so the journey reads quieter than practice. It does not threaten
 action at a premise the company has left. Control:
 `tests/company/billing/test_a_closed_account_leaves_the_on_supply_ladder.py`.
+
+## How long a returned direct debit stays in a supplier's risk view (2026-12-10, D27)
+
+**The question.** `PaymentObservationConsumer` counts an observed collection failure towards its
+arrears-risk belief for `dd_failure_window_days` after the failure, default **90**. After D27 the
+scored company runs at that default, and the live W2_11 belief figure moves **+0.394** against a
+company that never forgets (`docs/design/D27_BELIEF_WINDOW_RESHAPE_FRAME.md`). So 90 is
+load-bearing. Where does it come from?
+
+**What it is.** It is a MEMORY LENGTH: how long one failure EVENT keeps raising the supplier's view
+of an account's risk. It is not the age of a balance. The published numbers near 90 are all
+balance ages or scheme deadlines. None of them is this quantity:
+
+| Published figure | What it counts | Why it does not set the memory |
+|---|---|---|
+| Bacs: re-present up to twice within **30 days** of the first presentation | A deadline for retrying one payment (`how_a_gb_supplier_decides_to_write_off_a_failed_payment.md` (a)) | It bounds the retry, not how long the return is remembered after it is cured |
+| Ofgem "in arrears": a bill unpaid **more than 91 days** with no arrangement | The age of an unpaid BALANCE (`gb_domestic_bill_payment_failure_and_arrears_prevalence.md` item 3) | A return cured by re-presentation on day 5 never becomes arrears, but a supplier still saw it fail |
+| Centrica ARA 2025 Note 17: receivables aged **<30 / 30–90 / >90 days** | Buckets of the age of DEBT, for provisioning (`bad_debt_provisioning.md`) | The same: an ageing bucket, not a memory |
+| SLC 14: a debt more than **28 days** old may block a switch | A legal gate on a balance (`domestic_debt_objection_rates_gb.md`) | A balance age again |
+| Limitation Act: **6 years** from the last payment | How long a DEBT can be pursued (§1 above) | An upper bound on the debt, not on a risk signal |
+
+**GAP: no published source says how long a GB supplier's collections or credit-risk view keeps a
+returned DD.** It is internal practice, and it is the kind of thing a practitioner knows and no
+one writes down (K4). Two practitioner hypotheses point opposite ways, and neither is established:
+
+- *Shorter than a year.* Collections teams work recent behaviour. A household that has paid
+  cleanly for a quarter since one return is treated as current.
+- *Much longer.* Credit-reference data on missed payments is commonly held for years, and a
+  supplier that reports to and reads from a CRA sees a returned DD long after its own team stops
+  acting on it. This page has not read a CRA's or the ICO's retention text, so this is not a
+  citation.
+
+**The design's choice.** The company keeps 90 days as its OWN BELIEF, beside the tier thresholds
+(1/2/3+ failures), which the module already declares an invented heuristic. Nothing on this page
+gives a better number. The scored figure is published at 90, and the never-forgets figure stays
+measurable through the public `dd_failure_window_days` parameter, so neither end is hidden. **Which
+way the error runs: unknown.** At 90 the belief forgets a failure that a CRA-reading supplier would
+still see. Against a collections team that works the last quarter, 90 is about right. I cannot yet
+say which, and the +0.394 is the size of the disagreement between the two ends, not a measured
+error.
+
+**What closes the gap:** a practitioner's account of how long a GB collections team keeps a
+returned DD in its risk view, or a CRA retention rule read at source. Asking the director comes
+after the CRA and ICO text has been read and turns out not to answer it (K4).

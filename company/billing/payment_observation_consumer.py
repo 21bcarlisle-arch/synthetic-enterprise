@@ -115,6 +115,13 @@ NAMED SIMPLIFICATIONS (R10):
     externally-calibrated collections-risk model behind it. It exists so
     H27 has a belief surface to score, not because these thresholds are
     claimed realistic.
+  * `dd_failure_window_days=90`, how long one observed failure counts towards
+    that belief, is the COMPANY'S OWN ASSUMPTION of the same status. It is a
+    memory length, and nothing published sets it: the nearby 30d (Bacs
+    re-presentation), 91d (Ofgem arrears) and 30-90d (Centrica Note 17 ageing)
+    figures all age a BALANCE or bound a retry. GAP, which way the error runs
+    unknown: docs/market_research/company_debt_management.md, "How long a
+    returned direct debit stays in a supplier's risk view".
 """
 from __future__ import annotations
 
@@ -925,7 +932,7 @@ class PaymentObservationConsumer:
     def __init__(
         self,
         ledger_book: Optional[LedgerBook] = None,
-        dd_failure_window_days: int = 90,
+        dd_failure_window_days: int = 90,  # company's own assumption; GAP, module docstring
         posture: Any = DECLARED_POSTURE,
         supplied_accounts: Optional[Iterable[str]] = None,
         breathing_space: Optional[BreathingSpaceRegister] = None,
