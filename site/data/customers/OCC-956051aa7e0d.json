@@ -1,0 +1,276 @@
+{
+  "account_id": "OCC-956051aa7e0d",
+  "base_account_id": "OCC-956051aa7e0d",
+  "segment": "resi",
+  "commodity": "electricity",
+  "is_dual_fuel": false,
+  "acquisition_date": "2020-06-15",
+  "tariff_name": "Standard Variable (Electricity)",
+  "meter_type": "Traditional",
+  "profile_class": 1,
+  "mpan": {
+    "top_line": "0100984",
+    "bottom_line": "1772472319995"
+  },
+  "mprn": null,
+  "lifetime_revenue_gbp": 39.49,
+  "lifetime_gross_gbp": 34.44,
+  "lifetime_net_gbp": -19.7,
+  "lifetime_net_after_cts_gbp": -32.89,
+  "cost_to_serve_gbp": 13.19,
+  "pricing_action": {
+    "flag": "NET_NEGATIVE",
+    "recommended_uplift_pct": 83.3
+  },
+  "avg_hedge_fraction": 0.85,
+  "clv_gbp": null,
+  "churn_probability": null,
+  "expected_lifetime_periods": null,
+  "forecast_annual_profit_gbp": null,
+  "forecast_cashflow": [],
+  "forward_looking_basis": "no_billing_account",
+  "forward_looking_account_id": "OCC-956051aa7e0d",
+  "commodity_split": {
+    "electricity": {
+      "net_gbp": -19.7,
+      "revenue_gbp": 39.49
+    },
+    "gas": null
+  },
+  "dual_fuel_combined": null,
+  "annual_pnl": [
+    {
+      "year": 2020,
+      "revenue_gbp": 39.49,
+      "gross_gbp": 34.44,
+      "net_gbp": -19.7,
+      "tariff_min": 169.62,
+      "tariff_max": 169.62
+    }
+  ],
+  "timeline": [
+    {
+      "type": "final_bill",
+      "date": "2020-07-31",
+      "detail": "Final bill",
+      "commodity": "electricity",
+      "effect": "Closing read estimated; billed \u00a345.33"
+    },
+    {
+      "type": "moved_out",
+      "date": "2020-08-01",
+      "detail": "Moved out",
+      "commodity": "electricity"
+    }
+  ],
+  "world_life_events_outside_supply": [],
+  "invoices": [
+    {
+      "id": "OCC-956051aa7e0d-INV4010",
+      "date": "2020-06-30",
+      "period_start": "2020-06-15",
+      "period_end": "2020-06-30",
+      "commodity": "electricity",
+      "consumption_kwh": 0,
+      "unit_rate_p_per_kwh": null,
+      "commodity_amount_gbp": 0.0,
+      "standing_charge_gbp": 3.71,
+      "days_in_period": 16,
+      "standing_charge_gbp_per_day": 0.232,
+      "non_commodity_amount_gbp": 0.0,
+      "vat_gbp": 0.19,
+      "amount_gbp": 3.9,
+      "status": "PAID",
+      "outstanding_gbp": 0.0,
+      "credit_applied_gbp": null,
+      "scheme_credit_gbp": null,
+      "scheme_credit_applied_gbp": null,
+      "epg_discount_gbp": null,
+      "epg_support_gbp": null,
+      "meter_serial": "M9182023799",
+      "mpan": "1772472319995",
+      "mprn": null,
+      "read_type": "A",
+      "opening_read_kwh": 0.0,
+      "closing_read_kwh": 0.0,
+      "read_unit": null,
+      "opening_read_volume": null,
+      "closing_read_volume": null,
+      "volume_advance": null,
+      "calorific_value_mj_per_m3": null,
+      "calorific_value_basis": null,
+      "correction_factor": null,
+      "catchup_kwh": null,
+      "registers": [
+        {
+          "label": "Anytime",
+          "consumption_kwh": 0.0,
+          "amount_gbp": 0.0,
+          "unit_rate_p_per_kwh": null,
+          "register_id": "1"
+        }
+      ],
+      "catchup_applied": false,
+      "term_tariff_type": "svt",
+      "tariff_name": "Standard Variable (Electricity)",
+      "default_tariff_excess_p_per_kwh": null,
+      "catchup_period_start": null,
+      "catchup_period_end": null,
+      "catchup_periods_covered": null,
+      "catchup_direction": null,
+      "catchup_raw_delta_gbp": null,
+      "catchup_adjustment_gbp": null,
+      "catchup_vat_gbp": null,
+      "catchup_lines_by_rate": null,
+      "catchup_corrects_invoices": null,
+      "catchup_written_off_gbp": null,
+      "catchup_back_billing_cap_applied": null,
+      "invoice_number": 4010,
+      "due_date": "2020-07-18",
+      "document_type": "bill"
+    },
+    {
+      "id": "OCC-956051aa7e0d-INV4011",
+      "date": "2020-07-31",
+      "period_start": "2020-07-01",
+      "period_end": "2020-07-31",
+      "commodity": "electricity",
+      "consumption_kwh": 212.1,
+      "unit_rate_p_per_kwh": 11.264,
+      "commodity_amount_gbp": 23.89,
+      "standing_charge_gbp": 7.19,
+      "days_in_period": 31,
+      "standing_charge_gbp_per_day": 0.232,
+      "non_commodity_amount_gbp": 12.09,
+      "vat_gbp": 2.16,
+      "amount_gbp": 45.33,
+      "status": "PAID",
+      "outstanding_gbp": 0.0,
+      "credit_applied_gbp": null,
+      "scheme_credit_gbp": null,
+      "scheme_credit_applied_gbp": null,
+      "epg_discount_gbp": null,
+      "epg_support_gbp": null,
+      "meter_serial": "M9182023799",
+      "mpan": "1772472319995",
+      "mprn": null,
+      "read_type": "E",
+      "opening_read_kwh": 0.0,
+      "closing_read_kwh": 212.1,
+      "read_unit": null,
+      "opening_read_volume": null,
+      "closing_read_volume": null,
+      "volume_advance": null,
+      "calorific_value_mj_per_m3": null,
+      "calorific_value_basis": null,
+      "correction_factor": null,
+      "catchup_kwh": null,
+      "registers": [
+        {
+          "label": "Anytime",
+          "consumption_kwh": 212.1,
+          "amount_gbp": 23.89,
+          "unit_rate_p_per_kwh": 11.264,
+          "register_id": "1"
+        }
+      ],
+      "catchup_applied": false,
+      "term_tariff_type": "svt",
+      "tariff_name": "Standard Variable (Electricity)",
+      "default_tariff_excess_p_per_kwh": 0.0,
+      "catchup_period_start": null,
+      "catchup_period_end": null,
+      "catchup_periods_covered": null,
+      "catchup_direction": null,
+      "catchup_raw_delta_gbp": null,
+      "catchup_adjustment_gbp": null,
+      "catchup_vat_gbp": null,
+      "catchup_lines_by_rate": null,
+      "catchup_corrects_invoices": null,
+      "catchup_written_off_gbp": null,
+      "catchup_back_billing_cap_applied": null,
+      "invoice_number": 4011,
+      "due_date": "2020-08-22",
+      "document_type": "bill"
+    }
+  ],
+  "ledger": {
+    "as_of_date": "2025-06-22",
+    "entries": [
+      {
+        "date": "2020-07-04",
+        "type": "invoice_raised",
+        "invoice_number": 4010,
+        "amount_gbp": 3.9,
+        "info_amount_gbp": null,
+        "method": null,
+        "description": "Invoice INV4010 raised",
+        "running_balance_gbp": 3.9
+      },
+      {
+        "date": "2020-07-04",
+        "type": "deemed_account",
+        "invoice_number": 4010,
+        "amount_gbp": -3.9,
+        "info_amount_gbp": null,
+        "method": null,
+        "description": "Billed to the owner's deemed account",
+        "running_balance_gbp": 0.0
+      },
+      {
+        "date": "2020-08-08",
+        "type": "invoice_raised",
+        "invoice_number": 4011,
+        "amount_gbp": 45.33,
+        "info_amount_gbp": null,
+        "method": null,
+        "description": "Invoice INV4011 raised",
+        "running_balance_gbp": 45.33
+      },
+      {
+        "date": "2020-08-08",
+        "type": "deemed_account",
+        "invoice_number": 4011,
+        "amount_gbp": -45.33,
+        "info_amount_gbp": null,
+        "method": null,
+        "description": "Billed to the occupier's deemed account",
+        "running_balance_gbp": 0.0
+      }
+    ],
+    "current_balance_gbp": 0.0,
+    "total_billed_gbp": 49.23,
+    "total_collected_gbp": 0,
+    "total_written_off_gross_gbp": 0,
+    "total_scheme_credit_gbp": 0,
+    "total_deemed_gbp": 49.23,
+    "total_refunded_gbp": 0,
+    "total_recovered_gbp": 0,
+    "total_epg_support_gbp": 0.0
+  },
+  "payment_record": {
+    "due": 2,
+    "payments": 0,
+    "returned": 0,
+    "missed": 2,
+    "missed_dd": 0,
+    "as_of": "2020-08-23"
+  },
+  "consumption": {
+    "unit": "kWh",
+    "monthly": [
+      {
+        "month": "2020-06",
+        "kwh": 0.0
+      },
+      {
+        "month": "2020-07",
+        "kwh": 212.1
+      }
+    ],
+    "has_hh_data": false
+  },
+  "predecessor_account_id": "OCC-98500b4a4192",
+  "predecessor_unavailable_because": null,
+  "reaction_chain": []
+}

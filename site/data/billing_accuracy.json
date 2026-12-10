@@ -241,445 +241,605 @@
     "by_fuel": {
       "electricity": [
         {
-          "accounts": 246,
-          "billed_kwh": 525740.8131431974,
+          "accounts": 258,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 560804.6618295992,
           "by_meter_type": {
             "smart": {
-              "bill_count": 254,
-              "billed_kwh": 89965.47029976759,
-              "estimated_kwh": 3744.2799999999997,
-              "estimated_share": 0.041619078825731126
+              "bill_count": 180,
+              "billed_kwh": 67211.6185208903,
+              "estimated_kwh": 1597.3799999999999,
+              "estimated_share": 0.023766426626127327
+            },
+            "smart_traditional_mode": {
+              "bill_count": 9,
+              "billed_kwh": 2095.352624991387,
+              "estimated_kwh": 1617.06,
+              "estimated_share": 0.771736451761501
             },
             "traditional": {
-              "bill_count": 1305,
-              "billed_kwh": 435775.3428434298,
-              "estimated_kwh": 330932.7749946066,
-              "estimated_share": 0.759411427079085
+              "bill_count": 1459,
+              "billed_kwh": 491497.6906837175,
+              "estimated_kwh": 354266.6411706726,
+              "estimated_share": 0.7207900421217766
             }
           },
-          "estimated_kwh": 334677.05499460665,
-          "estimated_share": 0.6365818415232103,
-          "traditional_share_of_accounts": 0.8536585365853658,
+          "could_not_be_read_remotely_share_of_accounts": 0.872093023255814,
+          "estimated_kwh": 357481.0811706726,
+          "estimated_share": 0.6374431339504333,
+          "traditional_share_of_accounts": 0.8682170542635659,
           "year": "2016"
         },
         {
-          "accounts": 272,
-          "billed_kwh": 938523.4633990047,
+          "accounts": 279,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 951795.6195574579,
           "by_meter_type": {
             "smart": {
-              "bill_count": 404,
-              "billed_kwh": 153732.00426351634,
-              "estimated_kwh": 6117.83,
-              "estimated_share": 0.03979542210035365
+              "bill_count": 469,
+              "billed_kwh": 159808.38044675824,
+              "estimated_kwh": 4595.780000000001,
+              "estimated_share": 0.028758066298851772
+            },
+            "smart_traditional_mode": {
+              "bill_count": 20,
+              "billed_kwh": 14825.49926469789,
+              "estimated_kwh": 12298.545896570544,
+              "estimated_share": 0.8295535736766407
             },
             "traditional": {
-              "bill_count": 2324,
-              "billed_kwh": 784791.4591354884,
-              "estimated_kwh": 573280.14023293,
-              "estimated_share": 0.7304872314289005
+              "bill_count": 2357,
+              "billed_kwh": 777161.7398460017,
+              "estimated_kwh": 562904.8698716431,
+              "estimated_share": 0.7243085203643522
             }
           },
-          "estimated_kwh": 579397.9702329299,
-          "estimated_share": 0.6173505435171035,
-          "traditional_share_of_accounts": 0.8382352941176471,
+          "could_not_be_read_remotely_share_of_accounts": 0.8136200716845878,
+          "estimated_kwh": 579799.1957682137,
+          "estimated_share": 0.6091635471465967,
+          "traditional_share_of_accounts": 0.8064516129032258,
           "year": "2017"
         },
         {
-          "accounts": 235,
-          "billed_kwh": 801276.1128842669,
+          "accounts": 254,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 827796.3290252073,
           "by_meter_type": {
             "smart": {
-              "bill_count": 347,
-              "billed_kwh": 138326.8341645135,
-              "estimated_kwh": 3316.0099999999998,
-              "estimated_share": 0.023972282890940996
+              "bill_count": 582,
+              "billed_kwh": 220967.02760882856,
+              "estimated_kwh": 4047.371048968103,
+              "estimated_share": 0.01831662892317602
+            },
+            "smart_traditional_mode": {
+              "bill_count": 15,
+              "billed_kwh": 21220.82550002652,
+              "estimated_kwh": 17230.466370448645,
+              "estimated_share": 0.8119602307849481
             },
             "traditional": {
-              "bill_count": 2048,
-              "billed_kwh": 662949.2787197534,
-              "estimated_kwh": 492404.8862975666,
-              "estimated_share": 0.7427489584851324
+              "bill_count": 1959,
+              "billed_kwh": 585608.4759163522,
+              "estimated_kwh": 410850.8026292224,
+              "estimated_share": 0.7015793307744199
             }
           },
-          "estimated_kwh": 495720.8962975666,
-          "estimated_share": 0.6186642635747293,
-          "traditional_share_of_accounts": 0.8553191489361702,
+          "could_not_be_read_remotely_share_of_accounts": 0.7598425196850394,
+          "estimated_kwh": 432128.64004863915,
+          "estimated_share": 0.5220228997119415,
+          "traditional_share_of_accounts": 0.7519685039370079,
           "year": "2018"
         },
         {
-          "accounts": 227,
-          "billed_kwh": 718416.1269991817,
+          "accounts": 223,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 740947.1154252983,
           "by_meter_type": {
             "smart": {
-              "bill_count": 353,
-              "billed_kwh": 130628.63859103847,
-              "estimated_kwh": 1897.9999999999998,
-              "estimated_share": 0.01452973881127326
+              "bill_count": 521,
+              "billed_kwh": 224201.07977257945,
+              "estimated_kwh": 1450.82,
+              "estimated_share": 0.0064710660692252385
+            },
+            "smart_traditional_mode": {
+              "bill_count": 23,
+              "billed_kwh": 21081.55573736084,
+              "estimated_kwh": 18182.844275557894,
+              "estimated_share": 0.8625001163141943
             },
             "traditional": {
-              "bill_count": 1832,
-              "billed_kwh": 587787.4884081433,
-              "estimated_kwh": 440897.741209883,
-              "estimated_share": 0.7500971863214208
+              "bill_count": 1709,
+              "billed_kwh": 495664.479915358,
+              "estimated_kwh": 345267.8045128788,
+              "estimated_share": 0.6965756444194637
             }
           },
-          "estimated_kwh": 442795.741209883,
-          "estimated_share": 0.616349946178738,
-          "traditional_share_of_accounts": 0.8193832599118943,
+          "could_not_be_read_remotely_share_of_accounts": 0.7443946188340808,
+          "estimated_kwh": 364901.46878843673,
+          "estimated_share": 0.4924797751307607,
+          "traditional_share_of_accounts": 0.7354260089686099,
           "year": "2019"
         },
         {
-          "accounts": 214,
-          "billed_kwh": 672487.0085694888,
+          "accounts": 233,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 756346.1869918902,
           "by_meter_type": {
             "smart": {
-              "bill_count": 416,
-              "billed_kwh": 137490.10697584768,
-              "estimated_kwh": 4663.87,
-              "estimated_share": 0.03392149517215288
+              "bill_count": 617,
+              "billed_kwh": 258662.5887859088,
+              "estimated_kwh": 5376.249999999998,
+              "estimated_share": 0.020784799321906737
+            },
+            "smart_traditional_mode": {
+              "bill_count": 43,
+              "billed_kwh": 29442.402195197457,
+              "estimated_kwh": 19689.19988173891,
+              "estimated_share": 0.6687361904508778
             },
             "traditional": {
-              "bill_count": 1693,
-              "billed_kwh": 534996.9015936411,
-              "estimated_kwh": 405712.8879783996,
-              "estimated_share": 0.7583462385854345
+              "bill_count": 1677,
+              "billed_kwh": 468241.19601078395,
+              "estimated_kwh": 326277.2391372668,
+              "estimated_share": 0.6968144663840138
             }
           },
-          "estimated_kwh": 410376.7579783996,
-          "estimated_share": 0.6102374510570117,
-          "traditional_share_of_accounts": 0.7990654205607477,
+          "could_not_be_read_remotely_share_of_accounts": 0.7167381974248928,
+          "estimated_kwh": 351342.68901900575,
+          "estimated_share": 0.46452629108418175,
+          "traditional_share_of_accounts": 0.6952789699570815,
           "year": "2020"
         },
         {
-          "accounts": 201,
-          "billed_kwh": 661006.6499230762,
+          "accounts": 217,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 705751.5848463615,
           "by_meter_type": {
             "smart": {
-              "bill_count": 427,
-              "billed_kwh": 136299.22564700624,
-              "estimated_kwh": 5974.109999999999,
-              "estimated_share": 0.04383084329086368
+              "bill_count": 710,
+              "billed_kwh": 278795.26450461807,
+              "estimated_kwh": 3159.56971,
+              "estimated_share": 0.011332938942180864
+            },
+            "smart_traditional_mode": {
+              "bill_count": 27,
+              "billed_kwh": 29749.572256250565,
+              "estimated_kwh": 15407.36638182241,
+              "estimated_share": 0.5179021146626815
             },
             "traditional": {
-              "bill_count": 1641,
-              "billed_kwh": 524707.4242760699,
-              "estimated_kwh": 386153.5480739437,
-              "estimated_share": 0.7359406980122558
+              "bill_count": 1431,
+              "billed_kwh": 397206.74808549293,
+              "estimated_kwh": 259804.7422265334,
+              "estimated_share": 0.6540793767446625
             }
           },
-          "estimated_kwh": 392127.6580739437,
-          "estimated_share": 0.5932280077962561,
-          "traditional_share_of_accounts": 0.7661691542288557,
+          "could_not_be_read_remotely_share_of_accounts": 0.6497695852534562,
+          "estimated_kwh": 278371.6783183558,
+          "estimated_share": 0.39443294821499536,
+          "traditional_share_of_accounts": 0.6359447004608295,
           "year": "2021"
         },
         {
-          "accounts": 191,
-          "billed_kwh": 652403.4920140582,
+          "accounts": 197,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 668571.2321814249,
           "by_meter_type": {
             "smart": {
-              "bill_count": 493,
-              "billed_kwh": 150172.31995223797,
-              "estimated_kwh": 14805.000000000002,
-              "estimated_share": 0.09858674358036625
+              "bill_count": 858,
+              "billed_kwh": 280553.2540341348,
+              "estimated_kwh": 5809.877629238652,
+              "estimated_share": 0.020708644600257484
+            },
+            "smart_traditional_mode": {
+              "bill_count": 59,
+              "billed_kwh": 44559.148579066765,
+              "estimated_kwh": 29493.173277026195,
+              "estimated_share": 0.6618881692654616
             },
             "traditional": {
-              "bill_count": 1616,
-              "billed_kwh": 502231.17206182017,
-              "estimated_kwh": 382115.7285367235,
-              "estimated_share": 0.7608363434870355
+              "bill_count": 1239,
+              "billed_kwh": 343458.82956822333,
+              "estimated_kwh": 241076.58099088425,
+              "estimated_share": 0.7019082353886544
             }
           },
-          "estimated_kwh": 396920.7285367235,
-          "estimated_share": 0.6083976149658171,
-          "traditional_share_of_accounts": 0.7643979057591623,
+          "could_not_be_read_remotely_share_of_accounts": 0.5786802030456852,
+          "estimated_kwh": 276379.6318971491,
+          "estimated_share": 0.41338845973879734,
+          "traditional_share_of_accounts": 0.5532994923857868,
           "year": "2022"
         },
         {
-          "accounts": 218,
-          "billed_kwh": 669223.8365849571,
+          "accounts": 215,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 683067.6295038427,
           "by_meter_type": {
             "smart": {
-              "bill_count": 608,
-              "billed_kwh": 180846.86488132685,
-              "estimated_kwh": 23360.229414000005,
-              "estimated_share": 0.1291713264110449
+              "bill_count": 1043,
+              "billed_kwh": 330336.3003505574,
+              "estimated_kwh": 6497.90207171801,
+              "estimated_share": 0.01967056622242953
+            },
+            "smart_traditional_mode": {
+              "bill_count": 69,
+              "billed_kwh": 46471.68405496568,
+              "estimated_kwh": 28888.985047113692,
+              "estimated_share": 0.6216470445302659
             },
             "traditional": {
-              "bill_count": 1623,
-              "billed_kwh": 488376.9717036302,
-              "estimated_kwh": 366348.6874530477,
-              "estimated_share": 0.7501350568907764
+              "bill_count": 1141,
+              "billed_kwh": 306259.64509831957,
+              "estimated_kwh": 215817.54731905225,
+              "estimated_share": 0.7046881650038078
             }
           },
-          "estimated_kwh": 389708.9168670477,
-          "estimated_share": 0.5823297013085018,
-          "traditional_share_of_accounts": 0.7018348623853211,
+          "could_not_be_read_remotely_share_of_accounts": 0.5116279069767442,
+          "estimated_kwh": 251204.43443788396,
+          "estimated_share": 0.36775924313724306,
+          "traditional_share_of_accounts": 0.4790697674418605,
           "year": "2023"
         },
         {
-          "accounts": 254,
-          "billed_kwh": 774348.9036788755,
+          "accounts": 252,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 791016.5818429152,
           "by_meter_type": {
             "smart": {
-              "bill_count": 867,
-              "billed_kwh": 254767.37390442274,
-              "estimated_kwh": 18699.239999999998,
-              "estimated_share": 0.07339731031264275
+              "bill_count": 1375,
+              "billed_kwh": 435545.0142475047,
+              "estimated_kwh": 6941.435824,
+              "estimated_share": 0.01593735571969016
+            },
+            "smart_traditional_mode": {
+              "bill_count": 81,
+              "billed_kwh": 44469.087005382484,
+              "estimated_kwh": 21778.313144449254,
+              "estimated_share": 0.48974050539452796
             },
             "traditional": {
-              "bill_count": 1695,
-              "billed_kwh": 519581.5297744528,
-              "estimated_kwh": 383750.23595399974,
-              "estimated_share": 0.7385755920164895
+              "bill_count": 1091,
+              "billed_kwh": 311002.48059002793,
+              "estimated_kwh": 217684.53420302455,
+              "estimated_share": 0.699944687868848
             }
           },
-          "estimated_kwh": 402449.47595399973,
-          "estimated_share": 0.5197262810626985,
-          "traditional_share_of_accounts": 0.6417322834645669,
+          "could_not_be_read_remotely_share_of_accounts": 0.44047619047619047,
+          "estimated_kwh": 246404.2831714738,
+          "estimated_share": 0.3115033095733589,
+          "traditional_share_of_accounts": 0.40476190476190477,
           "year": "2024"
         },
         {
-          "accounts": 248,
-          "billed_kwh": 387916.5851129567,
+          "accounts": 239,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 375919.6011734117,
           "by_meter_type": {
             "smart": {
-              "bill_count": 549,
-              "billed_kwh": 139507.32516806535,
-              "estimated_kwh": 10994.04,
-              "estimated_share": 0.0788061844548694
+              "bill_count": 785,
+              "billed_kwh": 215945.25747430866,
+              "estimated_kwh": 6783.9681190114015,
+              "estimated_share": 0.03141522160920112
+            },
+            "smart_traditional_mode": {
+              "bill_count": 48,
+              "billed_kwh": 17457.678256652012,
+              "estimated_kwh": 8216.98,
+              "estimated_share": 0.47067999989454673
             },
             "traditional": {
-              "bill_count": 870,
-              "billed_kwh": 248409.25994489135,
-              "estimated_kwh": 191002.76851137326,
-              "estimated_share": 0.7689035769187771
+              "bill_count": 538,
+              "billed_kwh": 142516.66544245105,
+              "estimated_kwh": 107100.61870048718,
+              "estimated_share": 0.7514954013833206
             }
           },
-          "estimated_kwh": 201996.80851137327,
-          "estimated_share": 0.5207222796430686,
-          "traditional_share_of_accounts": 0.6008064516129032,
+          "could_not_be_read_remotely_share_of_accounts": 0.4225941422594142,
+          "estimated_kwh": 122101.56681949858,
+          "estimated_share": 0.32480766216596707,
+          "traditional_share_of_accounts": 0.3891213389121339,
           "year": "2025"
         }
       ],
       "gas": [
         {
-          "accounts": 195,
-          "billed_kwh": 1051862.2226999996,
+          "accounts": 202,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 1156205.1911000009,
           "by_meter_type": {
             "smart": {
-              "bill_count": 183,
-              "billed_kwh": 157304.02769999995,
-              "estimated_kwh": 29675.120000000003,
-              "estimated_share": 0.18864818933050126
+              "bill_count": 109,
+              "billed_kwh": 106066.80010000001,
+              "estimated_kwh": 1508.7400000000002,
+              "estimated_share": 0.014224432136894456
+            },
+            "smart_traditional_mode": {
+              "bill_count": 18,
+              "billed_kwh": 8260.9077,
+              "estimated_kwh": 6491.9,
+              "estimated_share": 0.7858579511789001
             },
             "traditional": {
-              "bill_count": 1073,
-              "billed_kwh": 894558.1949999997,
-              "estimated_kwh": 661969.9999999995,
-              "estimated_share": 0.739996574510169
+              "bill_count": 1158,
+              "billed_kwh": 1041877.4833000008,
+              "estimated_kwh": 773870.3800000009,
+              "estimated_share": 0.7427652410232296
             }
           },
-          "estimated_kwh": 691645.1199999995,
-          "estimated_share": 0.6575434549067011,
-          "traditional_share_of_accounts": 0.8615384615384616,
+          "could_not_be_read_remotely_share_of_accounts": 0.8861386138613861,
+          "estimated_kwh": 781871.020000001,
+          "estimated_share": 0.6762389807782626,
+          "traditional_share_of_accounts": 0.8762376237623762,
           "year": "2016"
         },
         {
-          "accounts": 212,
-          "billed_kwh": 1970610.771200004,
+          "accounts": 217,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 2307682.6588000003,
           "by_meter_type": {
             "smart": {
-              "bill_count": 288,
-              "billed_kwh": 257392.81209999986,
-              "estimated_kwh": 41588.969999999994,
-              "estimated_share": 0.1615778220871305
+              "bill_count": 349,
+              "billed_kwh": 316924.6036000001,
+              "estimated_kwh": 12790.360000000002,
+              "estimated_share": 0.04035773762816816
+            },
+            "smart_traditional_mode": {
+              "bill_count": 28,
+              "billed_kwh": 14922.5075,
+              "estimated_kwh": 14443.21,
+              "estimated_share": 0.9678809007132346
             },
             "traditional": {
-              "bill_count": 1858,
-              "billed_kwh": 1713217.959100004,
-              "estimated_kwh": 1288690.4700000018,
-              "estimated_share": 0.7522046235593882
+              "bill_count": 1882,
+              "billed_kwh": 1975835.5477000005,
+              "estimated_kwh": 1429940.720000001,
+              "estimated_share": 0.7237144415508384
             }
           },
-          "estimated_kwh": 1330279.4400000018,
-          "estimated_share": 0.675059458438831,
-          "traditional_share_of_accounts": 0.8537735849056604,
+          "could_not_be_read_remotely_share_of_accounts": 0.8202764976958525,
+          "estimated_kwh": 1457174.290000001,
+          "estimated_share": 0.6314448325220482,
+          "traditional_share_of_accounts": 0.8064516129032258,
           "year": "2017"
         },
         {
-          "accounts": 178,
-          "billed_kwh": 1628064.080800003,
+          "accounts": 199,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 2097700.284399997,
           "by_meter_type": {
             "smart": {
-              "bill_count": 227,
-              "billed_kwh": 207689.23330000008,
-              "estimated_kwh": 30619.41,
-              "estimated_share": 0.14742897122534657
+              "bill_count": 430,
+              "billed_kwh": 444386.7567999999,
+              "estimated_kwh": 9672.22,
+              "estimated_share": 0.02176532007760318
+            },
+            "smart_traditional_mode": {
+              "bill_count": 27,
+              "billed_kwh": 9457.7404,
+              "estimated_kwh": 9162.81,
+              "estimated_share": 0.9688159763826885
             },
             "traditional": {
-              "bill_count": 1588,
-              "billed_kwh": 1420374.8475000027,
-              "estimated_kwh": 1040321.5300000001,
-              "estimated_share": 0.7324274516907046
+              "bill_count": 1550,
+              "billed_kwh": 1643855.787199997,
+              "estimated_kwh": 1181823.3699999994,
+              "estimated_share": 0.71893372837347
             }
           },
-          "estimated_kwh": 1070940.9400000002,
-          "estimated_share": 0.6578002381047299,
-          "traditional_share_of_accounts": 0.8651685393258427,
+          "could_not_be_read_remotely_share_of_accounts": 0.7587939698492462,
+          "estimated_kwh": 1200658.3999999994,
+          "estimated_share": 0.5723688979445519,
+          "traditional_share_of_accounts": 0.7437185929648241,
           "year": "2018"
         },
         {
-          "accounts": 174,
-          "billed_kwh": 1444928.2148000007,
+          "accounts": 173,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 1856313.8095999986,
           "by_meter_type": {
             "smart": {
-              "bill_count": 238,
-              "billed_kwh": 194285.0014,
-              "estimated_kwh": 21585.4,
-              "estimated_share": 0.11110173119107279
+              "bill_count": 387,
+              "billed_kwh": 419366.8801999997,
+              "estimated_kwh": 2117.97,
+              "estimated_share": 0.005050398827370252
+            },
+            "smart_traditional_mode": {
+              "bill_count": 35,
+              "billed_kwh": 6813.089000000002,
+              "estimated_kwh": 5021.75,
+              "estimated_share": 0.7370738882172241
             },
             "traditional": {
-              "bill_count": 1420,
-              "billed_kwh": 1250643.2134000007,
-              "estimated_kwh": 903094.3500000009,
-              "estimated_share": 0.7221039064729318
+              "bill_count": 1311,
+              "billed_kwh": 1430133.840399999,
+              "estimated_kwh": 989054.7999999985,
+              "estimated_share": 0.6915819848884678
             }
           },
-          "estimated_kwh": 924679.7500000009,
-          "estimated_share": 0.6399485735891663,
-          "traditional_share_of_accounts": 0.8390804597701149,
+          "could_not_be_read_remotely_share_of_accounts": 0.7630057803468208,
+          "estimated_kwh": 996194.5199999985,
+          "estimated_share": 0.5366520007814088,
+          "traditional_share_of_accounts": 0.7456647398843931,
           "year": "2019"
         },
         {
-          "accounts": 165,
-          "billed_kwh": 1335090.6155999997,
-          "by_meter_type": {
-            "smart": {
-              "bill_count": 288,
-              "billed_kwh": 205186.1195000001,
-              "estimated_kwh": 31042.26999999999,
-              "estimated_share": 0.1512883526217278
-            },
-            "traditional": {
-              "bill_count": 1346,
-              "billed_kwh": 1129904.4960999996,
-              "estimated_kwh": 823609.7500000002,
-              "estimated_share": 0.728919791754779
-            }
-          },
-          "estimated_kwh": 854652.0200000003,
-          "estimated_share": 0.640145327975295,
-          "traditional_share_of_accounts": 0.8303030303030303,
-          "year": "2020"
-        },
-        {
-          "accounts": 158,
-          "billed_kwh": 1327712.9102,
-          "by_meter_type": {
-            "smart": {
-              "bill_count": 300,
-              "billed_kwh": 234189.37519999992,
-              "estimated_kwh": 34330.19999999999,
-              "estimated_share": 0.14659162043829563
-            },
-            "traditional": {
-              "bill_count": 1270,
-              "billed_kwh": 1093523.5350000001,
-              "estimated_kwh": 768063.5100000002,
-              "estimated_share": 0.7023749241940185
-            }
-          },
-          "estimated_kwh": 802393.7100000002,
-          "estimated_share": 0.6043427791020964,
-          "traditional_share_of_accounts": 0.7721518987341772,
-          "year": "2021"
-        },
-        {
-          "accounts": 149,
-          "billed_kwh": 1293842.0618000005,
-          "by_meter_type": {
-            "smart": {
-              "bill_count": 370,
-              "billed_kwh": 287202.0617,
-              "estimated_kwh": 39223.62,
-              "estimated_share": 0.13657151264105985
-            },
-            "traditional": {
-              "bill_count": 1262,
-              "billed_kwh": 1006640.0001000005,
-              "estimated_kwh": 744719.1000000017,
-              "estimated_share": 0.7398067828876467
-            }
-          },
-          "estimated_kwh": 783942.7200000017,
-          "estimated_share": 0.605902948393389,
-          "traditional_share_of_accounts": 0.7785234899328859,
-          "year": "2022"
-        },
-        {
           "accounts": 171,
-          "billed_kwh": 1344601.843799999,
-          "by_meter_type": {
-            "smart": {
-              "bill_count": 455,
-              "billed_kwh": 345354.6911999996,
-              "estimated_kwh": 63678.03000000002,
-              "estimated_share": 0.1843844361248975
-            },
-            "traditional": {
-              "bill_count": 1300,
-              "billed_kwh": 999247.1525999993,
-              "estimated_kwh": 745532.8799999998,
-              "estimated_share": 0.746094575361215
-            }
-          },
-          "estimated_kwh": 809210.9099999998,
-          "estimated_share": 0.6018219547528486,
-          "traditional_share_of_accounts": 0.7134502923976608,
-          "year": "2023"
-        },
-        {
-          "accounts": 200,
-          "billed_kwh": 1520365.0736000012,
-          "by_meter_type": {
-            "smart": {
-              "bill_count": 664,
-              "billed_kwh": 495620.40229999996,
-              "estimated_kwh": 63319.63999999999,
-              "estimated_share": 0.12775834026637284
-            },
-            "traditional": {
-              "bill_count": 1330,
-              "billed_kwh": 1024744.6713000011,
-              "estimated_kwh": 722995.6600000006,
-              "estimated_share": 0.7055373696969814
-            }
-          },
-          "estimated_kwh": 786315.3000000006,
-          "estimated_share": 0.5171884790395254,
-          "traditional_share_of_accounts": 0.64,
-          "year": "2024"
-        },
-        {
-          "accounts": 193,
-          "billed_kwh": 968101.9593999998,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 1750637.1176999998,
           "by_meter_type": {
             "smart": {
               "bill_count": 424,
-              "billed_kwh": 361185.1809,
-              "estimated_kwh": 39817.21,
-              "estimated_share": 0.11024043096337345
+              "billed_kwh": 415661.5028999999,
+              "estimated_kwh": 16875.92,
+              "estimated_share": 0.04060015152295693
+            },
+            "smart_traditional_mode": {
+              "bill_count": 55,
+              "billed_kwh": 26926.882599999997,
+              "estimated_kwh": 12993.319999999998,
+              "estimated_share": 0.48254081963427875
             },
             "traditional": {
-              "bill_count": 685,
-              "billed_kwh": 606916.7784999999,
-              "estimated_kwh": 437077.95999999985,
-              "estimated_share": 0.7201612733136853
+              "bill_count": 1257,
+              "billed_kwh": 1308048.7322,
+              "estimated_kwh": 917853.1199999993,
+              "estimated_share": 0.7016964256800029
             }
           },
-          "estimated_kwh": 476895.16999999987,
-          "estimated_share": 0.4926084131629741,
-          "traditional_share_of_accounts": 0.6062176165803109,
+          "could_not_be_read_remotely_share_of_accounts": 0.7426900584795322,
+          "estimated_kwh": 947722.3599999993,
+          "estimated_share": 0.5413585433656999,
+          "traditional_share_of_accounts": 0.7017543859649122,
+          "year": "2020"
+        },
+        {
+          "accounts": 156,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 1635236.1827000002,
+          "by_meter_type": {
+            "smart": {
+              "bill_count": 480,
+              "billed_kwh": 495132.05050000024,
+              "estimated_kwh": 3282.6099999999997,
+              "estimated_share": 0.006629766739368043
+            },
+            "smart_traditional_mode": {
+              "bill_count": 33,
+              "billed_kwh": 29122.921499999997,
+              "estimated_kwh": 8375.61,
+              "estimated_share": 0.2875951164446191
+            },
+            "traditional": {
+              "bill_count": 1027,
+              "billed_kwh": 1110981.2107,
+              "estimated_kwh": 743819.9200000003,
+              "estimated_share": 0.6695162013868254
+            }
+          },
+          "could_not_be_read_remotely_share_of_accounts": 0.6666666666666666,
+          "estimated_kwh": 755478.1400000002,
+          "estimated_share": 0.4619994028951841,
+          "traditional_share_of_accounts": 0.6410256410256411,
+          "year": "2021"
+        },
+        {
+          "accounts": 140,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 1551113.9038000014,
+          "by_meter_type": {
+            "smart": {
+              "bill_count": 639,
+              "billed_kwh": 600618.7389000006,
+              "estimated_kwh": 12577.17,
+              "estimated_share": 0.020940355645636996
+            },
+            "smart_traditional_mode": {
+              "bill_count": 48,
+              "billed_kwh": 49840.29839999998,
+              "estimated_kwh": 29996.309999999994,
+              "estimated_share": 0.60184852344303
+            },
+            "traditional": {
+              "bill_count": 857,
+              "billed_kwh": 900654.8665000007,
+              "estimated_kwh": 642033.7000000011,
+              "estimated_share": 0.7128520856107544
+            }
+          },
+          "could_not_be_read_remotely_share_of_accounts": 0.5642857142857143,
+          "estimated_kwh": 684607.1800000011,
+          "estimated_share": 0.44136486580567297,
+          "traditional_share_of_accounts": 0.5357142857142857,
+          "year": "2022"
+        },
+        {
+          "accounts": 156,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 1608036.8049000003,
+          "by_meter_type": {
+            "smart": {
+              "bill_count": 740,
+              "billed_kwh": 725967.6209000009,
+              "estimated_kwh": 12431.0,
+              "estimated_share": 0.01712335322144115
+            },
+            "smart_traditional_mode": {
+              "bill_count": 70,
+              "billed_kwh": 69507.04959999997,
+              "estimated_kwh": 49089.05999999999,
+              "estimated_share": 0.7062457733783598
+            },
+            "traditional": {
+              "bill_count": 820,
+              "billed_kwh": 812562.1343999995,
+              "estimated_kwh": 541638.1000000006,
+              "estimated_share": 0.6665805322074837
+            }
+          },
+          "could_not_be_read_remotely_share_of_accounts": 0.532051282051282,
+          "estimated_kwh": 603158.1600000005,
+          "estimated_share": 0.3750897729219011,
+          "traditional_share_of_accounts": 0.4807692307692308,
+          "year": "2023"
+        },
+        {
+          "accounts": 187,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 1834022.9411999993,
+          "by_meter_type": {
+            "smart": {
+              "bill_count": 945,
+              "billed_kwh": 909720.9159999999,
+              "estimated_kwh": 12945.329999999998,
+              "estimated_share": 0.014230001500811926
+            },
+            "smart_traditional_mode": {
+              "bill_count": 116,
+              "billed_kwh": 137089.379,
+              "estimated_kwh": 74368.06999999998,
+              "estimated_share": 0.5424787138323822
+            },
+            "traditional": {
+              "bill_count": 804,
+              "billed_kwh": 787212.6461999995,
+              "estimated_kwh": 525758.0299999998,
+              "estimated_share": 0.6678729470847773
+            }
+          },
+          "could_not_be_read_remotely_share_of_accounts": 0.47058823529411764,
+          "estimated_kwh": 613071.4299999998,
+          "estimated_share": 0.3342768600260081,
+          "traditional_share_of_accounts": 0.39572192513368987,
+          "year": "2024"
+        },
+        {
+          "accounts": 176,
+          "accounts_mode_not_known": 0,
+          "billed_kwh": 1189702.3476999996,
+          "by_meter_type": {
+            "smart": {
+              "bill_count": 529,
+              "billed_kwh": 621636.2839,
+              "estimated_kwh": 13802.849999999997,
+              "estimated_share": 0.02220406105223485
+            },
+            "smart_traditional_mode": {
+              "bill_count": 76,
+              "billed_kwh": 97725.72579999999,
+              "estimated_kwh": 60869.71000000001,
+              "estimated_share": 0.6228627058198837
+            },
+            "traditional": {
+              "bill_count": 412,
+              "billed_kwh": 470340.3379999995,
+              "estimated_kwh": 316526.1999999997,
+              "estimated_share": 0.6729726847285636
+            }
+          },
+          "could_not_be_read_remotely_share_of_accounts": 0.4772727272727273,
+          "estimated_kwh": 391198.7599999997,
+          "estimated_share": 0.32882070104029587,
+          "traditional_share_of_accounts": 0.4034090909090909,
           "year": "2025"
         }
       ]
@@ -687,7 +847,8 @@
     "published_traditional_share_of_domestic_meters_end_2024": {
       "electricity": 0.358,
       "gas": 0.453
-    }
+    },
+    "split_by_smart_mode": true
   },
   "available": true,
   "by_fuel": {
@@ -695,326 +856,326 @@
       "K1_year_end_grades": [
         {
           "as_of": "2016-12",
-          "closed_on_estimated_final_gbp": 994.5550199938587,
-          "closed_on_estimated_final_runs": 7,
-          "graded_gross_true_up_share": 0.08546820083535416,
-          "graded_largest_run_account": "SYN-2016-116",
-          "graded_largest_run_share_of_net": 1.4075792417532946,
-          "graded_net_true_up_share": 0.010357979152544222,
-          "graded_net_true_up_share_without_largest_run": -0.004282079285261237,
-          "graded_runs": 131,
+          "closed_on_estimated_final_gbp": 944.2367869418426,
+          "closed_on_estimated_final_runs": 8,
+          "graded_gross_true_up_share": 0.06988029397352127,
+          "graded_largest_run_account": "SYN-2016-175",
+          "graded_largest_run_share_of_net": 0.2468067523595137,
+          "graded_net_true_up_share": -0.044720402644472704,
+          "graded_net_true_up_share_without_largest_run": -0.035998808078185764,
+          "graded_runs": 135,
           "never_read_runs": 15,
-          "outstanding_bills": 497,
-          "outstanding_gbp": 26450.35442455154
+          "outstanding_bills": 549,
+          "outstanding_gbp": 29276.239785655518
         },
         {
           "as_of": "2017-12",
-          "closed_on_estimated_final_gbp": 11867.862056883483,
-          "closed_on_estimated_final_runs": 50,
-          "graded_gross_true_up_share": 0.09141771467775482,
-          "graded_largest_run_account": "SYN-2016-116",
-          "graded_largest_run_share_of_net": 0.6683427588549425,
-          "graded_net_true_up_share": 0.033147117827970675,
-          "graded_net_true_up_share_without_largest_run": 0.011528146620426928,
-          "graded_runs": 120,
-          "never_read_runs": 10,
-          "outstanding_bills": 571,
-          "outstanding_gbp": 28411.17962495334
+          "closed_on_estimated_final_gbp": 11479.90577208764,
+          "closed_on_estimated_final_runs": 42,
+          "graded_gross_true_up_share": 0.0835646803297927,
+          "graded_largest_run_account": "SYN-2016-255",
+          "graded_largest_run_share_of_net": -1.2072176380592727,
+          "graded_net_true_up_share": 0.006950891239185437,
+          "graded_net_true_up_share_without_largest_run": 0.016097039917182355,
+          "graded_runs": 118,
+          "never_read_runs": 15,
+          "outstanding_bills": 640,
+          "outstanding_gbp": 33122.87277027769
         },
         {
           "as_of": "2018-12",
-          "closed_on_estimated_final_gbp": 18247.901812920507,
-          "closed_on_estimated_final_runs": 81,
-          "graded_gross_true_up_share": 0.08200035172693625,
-          "graded_largest_run_account": "SYN-2016-116",
-          "graded_largest_run_share_of_net": 1.110422967574555,
-          "graded_net_true_up_share": -0.01205002553516434,
-          "graded_net_true_up_share_without_largest_run": 0.001473356062179409,
-          "graded_runs": 104,
-          "never_read_runs": 9,
-          "outstanding_bills": 512,
-          "outstanding_gbp": 30901.519090924925
+          "closed_on_estimated_final_gbp": 24901.97484811008,
+          "closed_on_estimated_final_runs": 85,
+          "graded_gross_true_up_share": 0.06643627141590489,
+          "graded_largest_run_account": "PROS-2017-0396",
+          "graded_largest_run_share_of_net": -0.4353234889083827,
+          "graded_net_true_up_share": -0.028883671174064283,
+          "graded_net_true_up_share_without_largest_run": -0.042259852293977766,
+          "graded_runs": 87,
+          "never_read_runs": 8,
+          "outstanding_bills": 479,
+          "outstanding_gbp": 25143.383541268548
         },
         {
           "as_of": "2019-12",
-          "closed_on_estimated_final_gbp": 27309.747865446978,
-          "closed_on_estimated_final_runs": 114,
-          "graded_gross_true_up_share": 0.07391347564428936,
+          "closed_on_estimated_final_gbp": 27339.957314432188,
+          "closed_on_estimated_final_runs": 101,
+          "graded_gross_true_up_share": 0.06538730261355886,
           "graded_largest_run_account": "PROS-2016-0203",
-          "graded_largest_run_share_of_net": 0.9580307355594404,
-          "graded_net_true_up_share": 0.010584242650974178,
-          "graded_net_true_up_share_without_largest_run": 0.0004584679088488798,
-          "graded_runs": 101,
-          "never_read_runs": 7,
-          "outstanding_bills": 452,
-          "outstanding_gbp": 27361.651652825454
+          "graded_largest_run_share_of_net": -45.572127393828595,
+          "graded_net_true_up_share": -0.000214684199388215,
+          "graded_net_true_up_share_without_largest_run": -0.010296557775669755,
+          "graded_runs": 91,
+          "never_read_runs": 6,
+          "outstanding_bills": 536,
+          "outstanding_gbp": 28688.90320793978
         },
         {
           "as_of": "2020-12",
-          "closed_on_estimated_final_gbp": 32990.386243414345,
-          "closed_on_estimated_final_runs": 140,
-          "graded_gross_true_up_share": 0.059775890302538486,
+          "closed_on_estimated_final_gbp": 33890.63512311743,
+          "closed_on_estimated_final_runs": 126,
+          "graded_gross_true_up_share": 0.07750736613990122,
           "graded_largest_run_account": "SYN-2016-175_3",
-          "graded_largest_run_share_of_net": -6.173601441078216,
-          "graded_net_true_up_share": -0.0017979437814064562,
-          "graded_net_true_up_share_without_largest_run": -0.01306777734034892,
-          "graded_runs": 93,
-          "never_read_runs": 4,
-          "outstanding_bills": 520,
-          "outstanding_gbp": 28928.4323945624
+          "graded_largest_run_share_of_net": -3.3104091769782182,
+          "graded_net_true_up_share": -0.004732656594155143,
+          "graded_net_true_up_share_without_largest_run": -0.02069286742278577,
+          "graded_runs": 79,
+          "never_read_runs": 9,
+          "outstanding_bills": 469,
+          "outstanding_gbp": 25088.179738599552
         },
         {
           "as_of": "2021-12",
-          "closed_on_estimated_final_gbp": 36377.344548793844,
-          "closed_on_estimated_final_runs": 156,
-          "graded_gross_true_up_share": 0.07594718774682556,
-          "graded_largest_run_account": "SYN-2016-116",
-          "graded_largest_run_share_of_net": 5.967833001912006,
-          "graded_net_true_up_share": 0.0019074375990397571,
-          "graded_net_true_up_share_without_largest_run": -0.009903504342318493,
-          "graded_runs": 100,
+          "closed_on_estimated_final_gbp": 39884.196374217936,
+          "closed_on_estimated_final_runs": 144,
+          "graded_gross_true_up_share": 0.07700448102120931,
+          "graded_largest_run_account": "SYN-2016-175_3",
+          "graded_largest_run_share_of_net": -0.25945899441701403,
+          "graded_net_true_up_share": -0.032309269392524265,
+          "graded_net_true_up_share_without_largest_run": -0.04148274223153368,
+          "graded_runs": 73,
           "never_read_runs": 3,
-          "outstanding_bills": 503,
-          "outstanding_gbp": 34160.49259884727
+          "outstanding_bills": 329,
+          "outstanding_gbp": 20553.337418981966
         },
         {
           "as_of": "2022-12",
-          "closed_on_estimated_final_gbp": 40020.369431130115,
-          "closed_on_estimated_final_runs": 166,
-          "graded_gross_true_up_share": 0.10030768787019552,
-          "graded_largest_run_account": "PROS-2016-0347",
-          "graded_largest_run_share_of_net": -0.2081812711151082,
-          "graded_net_true_up_share": -0.04347702727129108,
-          "graded_net_true_up_share_without_largest_run": -0.05358326135589303,
-          "graded_runs": 94,
-          "never_read_runs": 4,
-          "outstanding_bills": 553,
-          "outstanding_gbp": 54776.1800591521
+          "closed_on_estimated_final_gbp": 42243.30112571793,
+          "closed_on_estimated_final_runs": 153,
+          "graded_gross_true_up_share": 0.09849457180572911,
+          "graded_largest_run_account": "PROS-2019-0302",
+          "graded_largest_run_share_of_net": -0.17252500264739012,
+          "graded_net_true_up_share": -0.06160148166207129,
+          "graded_net_true_up_share_without_largest_run": -0.07428959415073999,
+          "graded_runs": 66,
+          "never_read_runs": 2,
+          "outstanding_bills": 327,
+          "outstanding_gbp": 32138.786881428477
         },
         {
           "as_of": "2023-12",
-          "closed_on_estimated_final_gbp": 48908.1433350051,
-          "closed_on_estimated_final_runs": 181,
-          "graded_gross_true_up_share": 0.10269717179102295,
-          "graded_largest_run_account": "SYN-2016-116",
-          "graded_largest_run_share_of_net": 0.3888578623808313,
-          "graded_net_true_up_share": -0.061741608518239406,
-          "graded_net_true_up_share_without_largest_run": -0.0417492384556317,
-          "graded_runs": 95,
-          "never_read_runs": 5,
-          "outstanding_bills": 588,
-          "outstanding_gbp": 57981.295216969425
+          "closed_on_estimated_final_gbp": 48081.52155253044,
+          "closed_on_estimated_final_runs": 161,
+          "graded_gross_true_up_share": 0.08439597822957162,
+          "graded_largest_run_account": "PROS-2019-0302",
+          "graded_largest_run_share_of_net": -0.2632940338205524,
+          "graded_net_true_up_share": -0.03273221077450953,
+          "graded_net_true_up_share_without_largest_run": -0.042527117985741256,
+          "graded_runs": 67,
+          "never_read_runs": 3,
+          "outstanding_bills": 348,
+          "outstanding_gbp": 33528.662239803605
         },
         {
           "as_of": "2024-12",
-          "closed_on_estimated_final_gbp": 56500.34839935426,
-          "closed_on_estimated_final_runs": 197,
-          "graded_gross_true_up_share": 0.10117307461071835,
+          "closed_on_estimated_final_gbp": 53949.291488435796,
+          "closed_on_estimated_final_runs": 173,
+          "graded_gross_true_up_share": 0.11340119516942049,
           "graded_largest_run_account": "PROS-2024-0065",
-          "graded_largest_run_share_of_net": -185.6767434859008,
-          "graded_net_true_up_share": -0.00013579333180982028,
-          "graded_net_true_up_share_without_largest_run": -0.02594279533361603,
-          "graded_runs": 80,
-          "never_read_runs": 30,
-          "outstanding_bills": 522,
-          "outstanding_gbp": 50635.43141559231
+          "graded_largest_run_share_of_net": 2.332512390535117,
+          "graded_net_true_up_share": 0.016188028446672595,
+          "graded_net_true_up_share_without_largest_run": -0.02234290728809752,
+          "graded_runs": 46,
+          "never_read_runs": 16,
+          "outstanding_bills": 285,
+          "outstanding_gbp": 26522.071226821376
         }
       ],
-      "K2_estimated_share_of_billed_kwh": 0.5949078017726611,
-      "K3_barred_share_of_undercharge_kwh": 0.0017022072221224655,
-      "accounts": 577,
-      "barred_kwh": 321.8489266270841,
-      "barred_true_ups": 13,
-      "billed_kwh": 6801342.992309058,
-      "closed_on_estimated_final_kwh": 293547.35587015946,
-      "estimated_kwh": 4046172.0086564748,
-      "open_estimated_kwh": 181846.0209054964,
-      "overcharge_kwh": 217674.16332801033,
+      "K2_estimated_share_of_billed_kwh": 0.46164075797276816,
+      "K3_barred_share_of_undercharge_kwh": 0.001448013005974391,
+      "accounts": 571,
+      "barred_kwh": 199.8463929182966,
+      "barred_true_ups": 12,
+      "billed_kwh": 7062016.5423774095,
+      "closed_on_estimated_final_kwh": 292381.8939535715,
+      "estimated_kwh": 3260114.669439335,
+      "open_estimated_kwh": 88184.29892532698,
+      "overcharge_kwh": 168546.3958486517,
       "snapshot": {
-        "accounts": 189,
-        "against_published": "cannot_be_told_apart_from_the_median_supplier",
+        "accounts": 182,
+        "against_published": "fewer_unread_than_the_median_supplier",
         "ci95": [
-          0.011351785027367368,
-          0.060424579669272595
+          0.0030187743486268827,
+          0.03917557199636515
         ],
-        "no_read_bill_in_12": 5,
-        "share": 0.026455026455026454
+        "no_read_bill_in_12": 2,
+        "share": 0.01098901098901099
       },
-      "true_ups": 2442,
-      "undercharge_kwh": 189077.40634878393
+      "true_ups": 2238,
+      "undercharge_kwh": 138014.2250751517
     },
     "gas": {
       "K1_year_end_grades": [
         {
           "as_of": "2016-12",
-          "closed_on_estimated_final_gbp": 314.7645210662033,
-          "closed_on_estimated_final_runs": 3,
-          "graded_gross_true_up_share": 0.08485326126176136,
-          "graded_largest_run_account": "SYN-2016-107g",
-          "graded_largest_run_share_of_net": 0.04751101409971041,
-          "graded_net_true_up_share": -0.08288125464083657,
-          "graded_net_true_up_share_without_largest_run": -0.08070879936202476,
-          "graded_runs": 104,
-          "never_read_runs": 15,
-          "outstanding_bills": 410,
-          "outstanding_gbp": 14601.669990082879
+          "closed_on_estimated_final_gbp": 59.04649960518688,
+          "closed_on_estimated_final_runs": 2,
+          "graded_gross_true_up_share": 0.08955012828030295,
+          "graded_largest_run_account": "SYN-2016-070g",
+          "graded_largest_run_share_of_net": 0.09513548737641565,
+          "graded_net_true_up_share": -0.08540135015204682,
+          "graded_net_true_up_share_without_largest_run": -0.08048126262980844,
+          "graded_runs": 110,
+          "never_read_runs": 11,
+          "outstanding_bills": 426,
+          "outstanding_gbp": 16275.886614511248
         },
         {
           "as_of": "2017-12",
-          "closed_on_estimated_final_gbp": 7185.609307477928,
-          "closed_on_estimated_final_runs": 42,
-          "graded_gross_true_up_share": 0.06550982188659465,
-          "graded_largest_run_account": "PROS-2017-0099g",
-          "graded_largest_run_share_of_net": -0.2692885090800419,
-          "graded_net_true_up_share": 0.013400715207621403,
-          "graded_net_true_up_share_without_largest_run": 0.01730768826823987,
-          "graded_runs": 93,
-          "never_read_runs": 10,
-          "outstanding_bills": 509,
-          "outstanding_gbp": 19968.36164562035
+          "closed_on_estimated_final_gbp": 4963.124055618042,
+          "closed_on_estimated_final_runs": 27,
+          "graded_gross_true_up_share": 0.07131904495400672,
+          "graded_largest_run_account": "OCC-52fbc3104c5f",
+          "graded_largest_run_share_of_net": -0.6376057249851105,
+          "graded_net_true_up_share": 0.008594435495221181,
+          "graded_net_true_up_share_without_largest_run": 0.014192232113765513,
+          "graded_runs": 92,
+          "never_read_runs": 12,
+          "outstanding_bills": 497,
+          "outstanding_gbp": 20103.05716502801
         },
         {
           "as_of": "2018-12",
-          "closed_on_estimated_final_gbp": 12990.430458721787,
-          "closed_on_estimated_final_runs": 64,
-          "graded_gross_true_up_share": 0.0802859731323182,
-          "graded_largest_run_account": "OCC-65ba18e30c91g",
-          "graded_largest_run_share_of_net": 0.0875784429809504,
-          "graded_net_true_up_share": -0.06829794637142053,
-          "graded_net_true_up_share_without_largest_run": -0.06318218667228793,
-          "graded_runs": 81,
-          "never_read_runs": 8,
-          "outstanding_bills": 451,
-          "outstanding_gbp": 20496.44307783772
+          "closed_on_estimated_final_gbp": 13535.100534581874,
+          "closed_on_estimated_final_runs": 59,
+          "graded_gross_true_up_share": 0.10390786792704129,
+          "graded_largest_run_account": "PROS-2017-0396g",
+          "graded_largest_run_share_of_net": 0.08873644628483916,
+          "graded_net_true_up_share": -0.08757627011883386,
+          "graded_net_true_up_share_without_largest_run": -0.08049479294024645,
+          "graded_runs": 75,
+          "never_read_runs": 5,
+          "outstanding_bills": 356,
+          "outstanding_gbp": 19095.88343190231
         },
         {
           "as_of": "2019-12",
-          "closed_on_estimated_final_gbp": 18101.03099512876,
-          "closed_on_estimated_final_runs": 87,
-          "graded_gross_true_up_share": 0.07971023051489458,
-          "graded_largest_run_account": "OCC-c01c97fafaa5g",
-          "graded_largest_run_share_of_net": 0.2170901993765459,
-          "graded_net_true_up_share": -0.05106754888983057,
-          "graded_net_true_up_share_without_largest_run": -0.040881456059473804,
-          "graded_runs": 79,
-          "never_read_runs": 6,
-          "outstanding_bills": 368,
-          "outstanding_gbp": 15260.64625102854
+          "closed_on_estimated_final_gbp": 17850.940528183848,
+          "closed_on_estimated_final_runs": 76,
+          "graded_gross_true_up_share": 0.07436450998043904,
+          "graded_largest_run_account": "OCC-33214d16f95cg",
+          "graded_largest_run_share_of_net": 0.18372526743874232,
+          "graded_net_true_up_share": -0.03947246031125864,
+          "graded_net_true_up_share_without_largest_run": -0.03296956822009984,
+          "graded_runs": 74,
+          "never_read_runs": 3,
+          "outstanding_bills": 350,
+          "outstanding_gbp": 17317.198638768776
         },
         {
           "as_of": "2020-12",
-          "closed_on_estimated_final_gbp": 20839.191665232043,
-          "closed_on_estimated_final_runs": 107,
-          "graded_gross_true_up_share": 0.08083009493529938,
-          "graded_largest_run_account": "PROS-2018-0016g",
-          "graded_largest_run_share_of_net": 0.33993469875142646,
-          "graded_net_true_up_share": 0.011517189124122269,
-          "graded_net_true_up_share_without_largest_run": 0.007718539365358656,
-          "graded_runs": 78,
-          "never_read_runs": 4,
-          "outstanding_bills": 441,
-          "outstanding_gbp": 14233.661305433114
+          "closed_on_estimated_final_gbp": 20165.904814758815,
+          "closed_on_estimated_final_runs": 98,
+          "graded_gross_true_up_share": 0.06869181950204638,
+          "graded_largest_run_account": "PROS-2018-0359g",
+          "graded_largest_run_share_of_net": 0.5353145642757354,
+          "graded_net_true_up_share": 0.01594194236273251,
+          "graded_net_true_up_share_without_largest_run": 0.008035358837334779,
+          "graded_runs": 59,
+          "never_read_runs": 5,
+          "outstanding_bills": 311,
+          "outstanding_gbp": 14008.049639116429
         },
         {
           "as_of": "2021-12",
-          "closed_on_estimated_final_gbp": 23986.192640590973,
-          "closed_on_estimated_final_runs": 122,
-          "graded_gross_true_up_share": 0.1254952293687166,
-          "graded_largest_run_account": "OCC-8089f999ec9cg",
-          "graded_largest_run_share_of_net": 0.06648368624771388,
-          "graded_net_true_up_share": -0.10791224491049928,
-          "graded_net_true_up_share_without_largest_run": -0.10209588794735454,
-          "graded_runs": 82,
+          "closed_on_estimated_final_gbp": 22694.242038429453,
+          "closed_on_estimated_final_runs": 112,
+          "graded_gross_true_up_share": 0.14049799678936215,
+          "graded_largest_run_account": "PROS-2021-0236g",
+          "graded_largest_run_share_of_net": 0.1126995560910297,
+          "graded_net_true_up_share": -0.11853404257937113,
+          "graded_net_true_up_share_without_largest_run": -0.11243394671832008,
+          "graded_runs": 53,
           "never_read_runs": 2,
-          "outstanding_bills": 400,
-          "outstanding_gbp": 16876.749326532492
+          "outstanding_bills": 229,
+          "outstanding_gbp": 13001.304086202334
         },
         {
           "as_of": "2022-12",
-          "closed_on_estimated_final_gbp": 25632.886683447006,
-          "closed_on_estimated_final_runs": 132,
-          "graded_gross_true_up_share": 0.09466160455330866,
-          "graded_largest_run_account": "OCC-c253206ff163g",
-          "graded_largest_run_share_of_net": -0.14273229391028708,
-          "graded_net_true_up_share": -0.03844563969469928,
-          "graded_net_true_up_share_without_largest_run": -0.044188326226130614,
-          "graded_runs": 77,
-          "never_read_runs": 5,
-          "outstanding_bills": 478,
-          "outstanding_gbp": 36766.64585731234
+          "closed_on_estimated_final_gbp": 25026.362733069054,
+          "closed_on_estimated_final_runs": 117,
+          "graded_gross_true_up_share": 0.09443373602299611,
+          "graded_largest_run_account": "PROS-2017-0144g",
+          "graded_largest_run_share_of_net": 0.4252987585685991,
+          "graded_net_true_up_share": -0.018995608473735125,
+          "graded_net_true_up_share_without_largest_run": -0.012022556377263391,
+          "graded_runs": 46,
+          "never_read_runs": 3,
+          "outstanding_bills": 254,
+          "outstanding_gbp": 23933.69114445585
         },
         {
           "as_of": "2023-12",
-          "closed_on_estimated_final_gbp": 31188.97188915111,
-          "closed_on_estimated_final_runs": 144,
-          "graded_gross_true_up_share": 0.10351124475094918,
-          "graded_largest_run_account": "OCC-3ceb19fac703g",
-          "graded_largest_run_share_of_net": -0.13914391021975264,
-          "graded_net_true_up_share": -0.057099975464714216,
-          "graded_net_true_up_share_without_largest_run": -0.0657871369127191,
-          "graded_runs": 78,
-          "never_read_runs": 6,
-          "outstanding_bills": 456,
-          "outstanding_gbp": 33556.15797838747
+          "closed_on_estimated_final_gbp": 27771.620291776828,
+          "closed_on_estimated_final_runs": 121,
+          "graded_gross_true_up_share": 0.10955786038053036,
+          "graded_largest_run_account": "OCC-cc0c78690877g",
+          "graded_largest_run_share_of_net": 0.2624127950277728,
+          "graded_net_true_up_share": -0.07005612216278449,
+          "graded_net_true_up_share_without_largest_run": -0.05390191666191484,
+          "graded_runs": 50,
+          "never_read_runs": 4,
+          "outstanding_bills": 331,
+          "outstanding_gbp": 26817.413577141546
         },
         {
           "as_of": "2024-12",
-          "closed_on_estimated_final_gbp": 38840.892873814024,
-          "closed_on_estimated_final_runs": 156,
-          "graded_gross_true_up_share": 0.07641581359963201,
-          "graded_largest_run_account": "OCC-9b46e7833391g",
-          "graded_largest_run_share_of_net": 0.5790917001000317,
-          "graded_net_true_up_share": -0.010464341798841105,
-          "graded_net_true_up_share_without_largest_run": -0.004496568763065011,
-          "graded_runs": 66,
-          "never_read_runs": 26,
-          "outstanding_bills": 377,
-          "outstanding_gbp": 22725.41292453075
+          "closed_on_estimated_final_gbp": 31232.49378109959,
+          "closed_on_estimated_final_runs": 127,
+          "graded_gross_true_up_share": 0.09657381318691292,
+          "graded_largest_run_account": "OCC-cc0c78690877g",
+          "graded_largest_run_share_of_net": 2.7392438678109814,
+          "graded_net_true_up_share": 0.007723230256428046,
+          "graded_net_true_up_share_without_largest_run": -0.015113660404850736,
+          "graded_runs": 40,
+          "never_read_runs": 14,
+          "outstanding_bills": 241,
+          "outstanding_gbp": 19339.28943795766
         }
       ],
-      "K2_estimated_share_of_billed_kwh": 0.6143928441116412,
-      "K3_barred_share_of_undercharge_kwh": 0.0033881205806516367,
-      "accounts": 451,
-      "barred_kwh": 1047.3096762449031,
+      "K2_estimated_share_of_billed_kwh": 0.4963388098063392,
+      "K3_barred_share_of_undercharge_kwh": 0.008257384955011864,
+      "accounts": 424,
+      "barred_kwh": 2709.7000237264306,
       "barred_true_ups": 9,
-      "billed_kwh": 13885179.7539,
-      "closed_on_estimated_final_kwh": 790696.1499999999,
-      "estimated_kwh": 8530955.08,
-      "open_estimated_kwh": 279972.20000000007,
-      "overcharge_kwh": 502487.9837999997,
+      "billed_kwh": 16986651.241899982,
+      "closed_on_estimated_final_kwh": 673076.4699999999,
+      "estimated_kwh": 8431134.260000011,
+      "open_estimated_kwh": 271986.83999999997,
+      "overcharge_kwh": 543181.9092000003,
       "snapshot": {
-        "accounts": 144,
+        "accounts": 134,
         "against_published": "cannot_be_told_apart_from_the_median_supplier",
         "ci95": [
-          0.010854117881035002,
-          0.06924153979780105
+          0.007642738777313085,
+          0.06375420493735771
         ],
-        "no_read_bill_in_12": 4,
-        "share": 0.027777777777777776
+        "no_read_bill_in_12": 3,
+        "share": 0.022388059701492536
       },
-      "true_ups": 1980,
-      "undercharge_kwh": 309112.2796
+      "true_ups": 1709,
+      "undercharge_kwh": 328154.7413
     }
   },
   "direct_debit_money_line": {
-    "accounts_barred": 154,
-    "accounts_met_recovery_action": 602,
+    "accounts_barred": 158,
+    "accounts_met_recovery_action": 583,
     "available": true,
-    "barred_gbp": 14224.34,
-    "dd_accounts": 732,
-    "mean_barred_gbp": 23.628471760797343,
+    "barred_gbp": 14137.11,
+    "dd_accounts": 702,
+    "mean_barred_gbp": 24.248902229845626,
     "mean_barred_gbp_ci95": [
-      17.491649487360185,
-      29.7652940342345
+      18.35419664301851,
+      30.14360781667274
     ],
     "mean_ci_method": "normal_approximation",
-    "open_accounts": 299,
-    "open_exposure_gbp": 316.97,
+    "open_accounts": 268,
+    "open_exposure_gbp": 273.85,
     "seek_balance_at_review": true,
-    "share_barred": 0.2558139534883721,
+    "share_barred": 0.27101200686106347,
     "share_barred_ci95": [
-      0.22258444864468208,
-      0.29214007921632035
+      0.23651787357358992,
+      0.3085040468118821
     ],
     "unit": "gbp_gross_of_vat",
     "unmeasured_accounts": 18
@@ -1022,49 +1183,49 @@
   "direct_debit_review_arms": {
     "arms": {
       "never_seeks": {
-        "accounts_barred": 100,
-        "accounts_met_recovery_action": 433,
+        "accounts_barred": 103,
+        "accounts_met_recovery_action": 434,
         "available": true,
-        "barred_gbp": 12330.17,
-        "barred_plus_open_exposure_gbp": 42746.04,
-        "dd_accounts": 732,
-        "mean_barred_gbp": 28.476143187066974,
+        "barred_gbp": 14082.79,
+        "barred_plus_open_exposure_gbp": 44478.49,
+        "dd_accounts": 702,
+        "mean_barred_gbp": 32.44882488479263,
         "mean_barred_gbp_ci95": [
-          20.728341283272613,
-          36.223945090861335
+          23.824118007003797,
+          41.07353176258146
         ],
         "mean_ci_method": "normal_approximation",
-        "open_accounts": 299,
-        "open_exposure_gbp": 30415.87,
+        "open_accounts": 268,
+        "open_exposure_gbp": 30395.7,
         "seek_balance_at_review": false,
-        "share_barred": 0.23094688221709006,
+        "share_barred": 0.23732718894009217,
         "share_barred_ci95": [
-          0.19372178503865148,
-          0.27290393176788075
+          0.19971481384280307,
+          0.2795487520548853
         ],
         "unit": "gbp_gross_of_vat",
         "unmeasured_accounts": 0
       },
       "seeks": {
-        "accounts_barred": 162,
-        "accounts_met_recovery_action": 602,
+        "accounts_barred": 163,
+        "accounts_met_recovery_action": 583,
         "available": true,
-        "barred_gbp": 14967.4,
-        "barred_plus_open_exposure_gbp": 15309.23,
-        "dd_accounts": 732,
-        "mean_barred_gbp": 24.862790697674416,
+        "barred_gbp": 15058.68,
+        "barred_plus_open_exposure_gbp": 15532.5,
+        "dd_accounts": 702,
+        "mean_barred_gbp": 25.829639794168095,
         "mean_barred_gbp_ci95": [
-          18.671861848371396,
-          31.053719546977437
+          19.80217773620337,
+          31.85710185213282
         ],
         "mean_ci_method": "normal_approximation",
-        "open_accounts": 299,
-        "open_exposure_gbp": 341.83,
+        "open_accounts": 268,
+        "open_exposure_gbp": 473.82,
         "seek_balance_at_review": true,
-        "share_barred": 0.2691029900332226,
+        "share_barred": 0.27958833619210977,
         "share_barred_ci95": [
-          0.23522196888027433,
-          0.3059121084848912
+          0.24469154676776722,
+          0.31737075113135754
         ],
         "unit": "gbp_gross_of_vat",
         "unmeasured_accounts": 0
@@ -1075,100 +1236,100 @@
       {
         "never_seeks_accounts_barred": 0,
         "never_seeks_barred_gbp": 0.0,
-        "reviews_stepped_up": 60,
+        "reviews_stepped_up": 62,
         "seeks_accounts_barred": 0,
         "seeks_barred_gbp": 0.0,
-        "step_up_mean_gbp": 2.4546666666666668,
-        "step_up_median_gbp": 0.9299999999999999,
-        "step_up_p90_gbp": 2.9,
+        "step_up_mean_gbp": 2.287741935483871,
+        "step_up_median_gbp": 0.965,
+        "step_up_p90_gbp": 2.75,
         "year": "2017"
       },
       {
-        "never_seeks_accounts_barred": 7,
-        "never_seeks_barred_gbp": 252.87,
-        "reviews_stepped_up": 186,
-        "seeks_accounts_barred": 6,
-        "seeks_barred_gbp": 87.37,
-        "step_up_mean_gbp": 8.998978494623655,
-        "step_up_median_gbp": 6.79,
-        "step_up_p90_gbp": 17.09,
+        "never_seeks_accounts_barred": 10,
+        "never_seeks_barred_gbp": 275.29,
+        "reviews_stepped_up": 182,
+        "seeks_accounts_barred": 10,
+        "seeks_barred_gbp": 91.45,
+        "step_up_mean_gbp": 8.532582417582418,
+        "step_up_median_gbp": 5.79,
+        "step_up_p90_gbp": 16.6,
         "year": "2018"
       },
       {
-        "never_seeks_accounts_barred": 29,
-        "never_seeks_barred_gbp": 1841.59,
-        "reviews_stepped_up": 127,
-        "seeks_accounts_barred": 60,
-        "seeks_barred_gbp": 2733.19,
-        "step_up_mean_gbp": 4.725354330708662,
-        "step_up_median_gbp": 3.16,
-        "step_up_p90_gbp": 9.07,
+        "never_seeks_accounts_barred": 15,
+        "never_seeks_barred_gbp": 1129.13,
+        "reviews_stepped_up": 124,
+        "seeks_accounts_barred": 57,
+        "seeks_barred_gbp": 1719.07,
+        "step_up_mean_gbp": 3.646370967741935,
+        "step_up_median_gbp": 2.15,
+        "step_up_p90_gbp": 8.1,
         "year": "2019"
       },
       {
         "never_seeks_accounts_barred": 17,
-        "never_seeks_barred_gbp": 1120.83,
-        "reviews_stepped_up": 73,
-        "seeks_accounts_barred": 26,
-        "seeks_barred_gbp": 679.79,
-        "step_up_mean_gbp": 3.7294520547945207,
-        "step_up_median_gbp": 2.43,
-        "step_up_p90_gbp": 7.44,
+        "never_seeks_barred_gbp": 1437.67,
+        "reviews_stepped_up": 81,
+        "seeks_accounts_barred": 29,
+        "seeks_barred_gbp": 308.83,
+        "step_up_mean_gbp": 4.095432098765432,
+        "step_up_median_gbp": 2.91,
+        "step_up_p90_gbp": 9.87,
         "year": "2020"
       },
       {
-        "never_seeks_accounts_barred": 6,
-        "never_seeks_barred_gbp": 252.71,
+        "never_seeks_accounts_barred": 15,
+        "never_seeks_barred_gbp": 997.55,
         "reviews_stepped_up": 42,
-        "seeks_accounts_barred": 3,
-        "seeks_barred_gbp": 124.28,
-        "step_up_mean_gbp": 4.992857142857143,
-        "step_up_median_gbp": 3.2,
-        "step_up_p90_gbp": 8.67,
+        "seeks_accounts_barred": 5,
+        "seeks_barred_gbp": 163.1,
+        "step_up_mean_gbp": 4.995238095238095,
+        "step_up_median_gbp": 2.3449999999999998,
+        "step_up_p90_gbp": 14.74,
         "year": "2021"
       },
       {
-        "never_seeks_accounts_barred": 5,
-        "never_seeks_barred_gbp": 622.04,
-        "reviews_stepped_up": 144,
-        "seeks_accounts_barred": 21,
-        "seeks_barred_gbp": 622.89,
-        "step_up_mean_gbp": 9.134097222222222,
-        "step_up_median_gbp": 7.05,
-        "step_up_p90_gbp": 18.9,
+        "never_seeks_accounts_barred": 9,
+        "never_seeks_barred_gbp": 1130.31,
+        "reviews_stepped_up": 137,
+        "seeks_accounts_barred": 20,
+        "seeks_barred_gbp": 883.78,
+        "step_up_mean_gbp": 11.292481751824816,
+        "step_up_median_gbp": 6.46,
+        "step_up_p90_gbp": 25.7,
         "year": "2022"
       },
       {
-        "never_seeks_accounts_barred": 19,
-        "never_seeks_barred_gbp": 2488.36,
-        "reviews_stepped_up": 179,
-        "seeks_accounts_barred": 99,
-        "seeks_barred_gbp": 8835.88,
-        "step_up_mean_gbp": 28.518156424581004,
-        "step_up_median_gbp": 26.19,
-        "step_up_p90_gbp": 50.32,
+        "never_seeks_accounts_barred": 13,
+        "never_seeks_barred_gbp": 3145.26,
+        "reviews_stepped_up": 164,
+        "seeks_accounts_barred": 95,
+        "seeks_barred_gbp": 10333.64,
+        "step_up_mean_gbp": 31.354024390243904,
+        "step_up_median_gbp": 22.475,
+        "step_up_p90_gbp": 66.72,
         "year": "2023"
       },
       {
-        "never_seeks_accounts_barred": 15,
-        "never_seeks_barred_gbp": 5394.07,
-        "reviews_stepped_up": 28,
-        "seeks_accounts_barred": 26,
-        "seeks_barred_gbp": 1884.01,
-        "step_up_mean_gbp": 4.954285714285715,
-        "step_up_median_gbp": 3.205,
-        "step_up_p90_gbp": 12.81,
+        "never_seeks_accounts_barred": 17,
+        "never_seeks_barred_gbp": 4546.62,
+        "reviews_stepped_up": 21,
+        "seeks_accounts_barred": 27,
+        "seeks_barred_gbp": 1558.81,
+        "step_up_mean_gbp": 7.9176190476190484,
+        "step_up_median_gbp": 4.4,
+        "step_up_p90_gbp": 14.02,
         "year": "2024"
       },
       {
-        "never_seeks_accounts_barred": 2,
-        "never_seeks_barred_gbp": 357.7,
-        "reviews_stepped_up": 3,
+        "never_seeks_accounts_barred": 7,
+        "never_seeks_barred_gbp": 1420.96,
+        "reviews_stepped_up": 8,
         "seeks_accounts_barred": 0,
         "seeks_barred_gbp": 0.0,
-        "step_up_mean_gbp": 2.11,
-        "step_up_median_gbp": 2.16,
-        "step_up_p90_gbp": 3.24,
+        "step_up_mean_gbp": 9.3125,
+        "step_up_median_gbp": 2.9,
+        "step_up_p90_gbp": 55.98,
         "year": "2025"
       }
     ],
@@ -1176,22 +1337,22 @@
   },
   "example_account": {
     "account_id": "OCC-cc0c78690877g",
-    "barred_kwh": 538.594160572687,
+    "barred_kwh": 1683.7595887665188,
     "barred_true_ups": 1,
-    "billed_kwh": 22356.9031,
+    "billed_kwh": 57987.1289,
     "bills": 26,
     "closed_on_estimated_final_kwh": 0.0,
     "estimated_bills": 24,
-    "estimated_kwh": 19895.65,
+    "estimated_kwh": 51319.340000000004,
     "fuel": "gas",
     "last_period_end": "2025-06-07",
     "longest_run_without_read_bill": 15,
     "no_read_bill_in_last_12": false,
-    "open_estimated_kwh": 68.64,
-    "overcharge_kwh": 2650.558000000001,
-    "true_up_kwh": -629.7171000000017,
+    "open_estimated_kwh": 179.16,
+    "overcharge_kwh": 7967.054200000002,
+    "true_up_kwh": -1649.4769000000051,
     "true_ups": 2,
-    "undercharge_kwh": 2020.8408999999992
+    "undercharge_kwh": 6317.577299999997
   },
   "kinds": {
     "K1": "billed on estimate and not yet trued up at a month end, graded by the later read",
@@ -1206,15 +1367,15 @@
   "read_duty_register": {
     "by_fuel": {
       "electricity": {
-        "accounts": 137,
-        "prepayment_rows": 15,
-        "rows": 169,
+        "accounts": 112,
+        "prepayment_rows": 21,
+        "rows": 136,
         "rows_without_step": 0
       },
       "gas": {
-        "accounts": 112,
-        "prepayment_rows": 11,
-        "rows": 137,
+        "accounts": 97,
+        "prepayment_rows": 13,
+        "rows": 116,
         "rows_without_step": 0
       }
     },
@@ -1223,12 +1384,12 @@
       "clean": true,
       "fuels": {
         "electricity": {
-          "rows": 169,
+          "rows": 136,
           "rows_without_step": 0,
           "status": "met"
         },
         "gas": {
-          "rows": 137,
+          "rows": 116,
           "rows_without_step": 0,
           "status": "met"
         }
@@ -1236,15 +1397,15 @@
     },
     "visit_cost": {
       "basis": "an area round per visit, charged; an appointment per visit, the bound (read_access_and_theft_duties.md s.2.9: which a supplier sends is a GAP)",
-      "charged_gbp": 1062.0,
-      "instructions": 432,
+      "charged_gbp": 873.0,
+      "instructions": 368,
       "price_gbp_per_visit": 3.0,
-      "upper_bound_gbp": 6195.0,
+      "upper_bound_gbp": 5092.5,
       "upper_price_gbp_per_visit": 17.5,
-      "visits": 354
+      "visits": 291
     },
     "year_bills": 12
   },
   "snapshot_month": "2025-06",
-  "source": "run_output_372beda92f_20261130T131841Z.json"
+  "source": "run_output_c43e7d34dc_20261210T013805Z.json"
 }

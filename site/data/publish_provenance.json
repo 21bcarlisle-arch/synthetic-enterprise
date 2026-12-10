@@ -13,33 +13,33 @@
   },
   "figures_caveat": null,
   "last_verified": {
-    "generated_at": "2026-12-01T01:49:49Z",
-    "git_commit": "372beda92f",
+    "generated_at": "2026-12-10T05:11:05Z",
+    "git_commit": "c43e7d34dc",
     "population": {
-      "accounts": 1028,
-      "bills": 37934,
-      "total_revenue_gbp": 2321896.63
+      "accounts": 995,
+      "bills": 38753,
+      "total_revenue_gbp": 2550509.25
     },
-    "run_id": "run_output_372beda92f_20261130T131841Z.json",
+    "run_id": "run_output_c43e7d34dc_20261210T013805Z.json",
     "run_retained": true,
-    "verified_at": "2026-12-01T01:49:49Z"
+    "verified_at": "2026-12-10T05:11:05Z"
   },
-  "paused_gate": "Refused by the domain-invariant check: 1 of its rules is broken and no dated exception covers it. A domestic electricity supply point registered on Profile Class 2 (\"Domestic Economy 7\") has a two-rate, switched meter, and its bill identifies a Day rate and a Night rate separately [INV_E7_METER_BILLED_ON_TWO_REGISTERS]: broken on 1 of 20,304 checked (unit: electricity period on profile class 1 or 2).",
-  "paused_reason": "domain-invariant breaches at git=856758c1e9 that no exception covers: INV_E7_METER_BILLED_ON_TWO_REGISTERS 1 (no exception)",
-  "paused_since": "2026-12-07T04:29:29Z",
+  "paused_gate": null,
+  "paused_reason": null,
+  "paused_since": null,
   "schema": 1,
   "showing_run": {
-    "generated_at": "2026-12-01T01:49:49Z",
-    "git_commit": "372beda92f",
+    "generated_at": "2026-12-10T05:11:05Z",
+    "git_commit": "c43e7d34dc",
     "population": {
-      "accounts": 1028,
-      "bills": 37934,
-      "total_revenue_gbp": 2321896.63
+      "accounts": 995,
+      "bills": 38753,
+      "total_revenue_gbp": 2550509.25
     },
-    "run_id": "run_output_372beda92f_20261130T131841Z.json",
+    "run_id": "run_output_c43e7d34dc_20261210T013805Z.json",
     "run_retained": true,
-    "verified_at": "2026-12-01T01:49:49Z"
+    "verified_at": "2026-12-10T05:11:05Z"
   },
-  "verification_state": "paused",
-  "written_at": "2026-12-08T05:05:35Z"
+  "verification_state": "verified",
+  "written_at": "2026-12-10T05:11:05Z"
 }

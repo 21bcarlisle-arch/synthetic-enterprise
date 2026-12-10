@@ -10,14 +10,14 @@
   "profile_class": null,
   "mpan": null,
   "mprn": "8143783327",
-  "lifetime_revenue_gbp": 3.67,
-  "lifetime_gross_gbp": 2.24,
-  "lifetime_net_gbp": 0.55,
-  "lifetime_net_after_cts_gbp": -1.16,
+  "lifetime_revenue_gbp": 5.3,
+  "lifetime_gross_gbp": 2.81,
+  "lifetime_net_gbp": -1.05,
+  "lifetime_net_after_cts_gbp": -2.76,
   "cost_to_serve_gbp": 1.7,
   "pricing_action": {
     "flag": "NET_NEGATIVE",
-    "recommended_uplift_pct": 31.5
+    "recommended_uplift_pct": 52.0
   },
   "avg_hedge_fraction": 0.85,
   "clv_gbp": null,
@@ -30,39 +30,39 @@
   "commodity_split": {
     "electricity": null,
     "gas": {
-      "net_gbp": 0.55,
-      "revenue_gbp": 3.67
+      "net_gbp": -1.05,
+      "revenue_gbp": 5.3
     }
   },
   "dual_fuel_combined": null,
   "annual_pnl": [
     {
       "year": 2025,
-      "revenue_gbp": 3.67,
-      "gross_gbp": 2.24,
-      "net_gbp": 0.55,
-      "tariff_min": 48.6,
-      "tariff_max": 48.6
+      "revenue_gbp": 5.3,
+      "gross_gbp": 2.81,
+      "net_gbp": -1.05,
+      "tariff_min": 48.26,
+      "tariff_max": 48.26
     }
   ],
   "timeline": [],
   "world_life_events_outside_supply": [],
   "invoices": [
     {
-      "id": "PROS-2025-0156g-INV18958",
+      "id": "PROS-2025-0156g-INV19537",
       "date": "2025-06-07",
       "period_start": "2025-06-03",
       "period_end": "2025-06-07",
       "commodity": "gas",
-      "consumption_kwh": 44.3,
-      "unit_rate_p_per_kwh": 3.86,
-      "commodity_amount_gbp": 1.71,
+      "consumption_kwh": 78.3,
+      "unit_rate_p_per_kwh": 3.82,
+      "commodity_amount_gbp": 2.99,
       "standing_charge_gbp": 1.52,
       "days_in_period": 5,
       "standing_charge_gbp_per_day": 0.304,
-      "non_commodity_amount_gbp": 0.44,
-      "vat_gbp": 0.18,
-      "amount_gbp": 3.85,
+      "non_commodity_amount_gbp": 0.78,
+      "vat_gbp": 0.26,
+      "amount_gbp": 5.55,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -75,11 +75,11 @@
       "mprn": "8143783327",
       "read_type": "A",
       "opening_read_kwh": 0.0,
-      "closing_read_kwh": 44.3,
+      "closing_read_kwh": 78.3,
       "read_unit": "m3",
       "opening_read_volume": 0.0,
-      "closing_read_volume": 3.944,
-      "volume_advance": 3.944,
+      "closing_read_volume": 6.974,
+      "volume_advance": 6.974,
       "calorific_value_mj_per_m3": 39.5,
       "calorific_value_basis": "fixed_stand_in",
       "correction_factor": 1.02264,
@@ -87,9 +87,9 @@
       "registers": [
         {
           "label": "Anytime",
-          "consumption_kwh": 44.3,
-          "amount_gbp": 1.71,
-          "unit_rate_p_per_kwh": 3.86,
+          "consumption_kwh": 78.3,
+          "amount_gbp": 2.99,
+          "unit_rate_p_per_kwh": 3.82,
           "register_id": "1"
         }
       ],
@@ -108,27 +108,27 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18958,
+      "invoice_number": 19537,
       "due_date": "2025-06-24",
       "document_type": "bill"
     }
   ],
   "ledger": {
-    "as_of_date": "2025-06-23",
+    "as_of_date": "2025-06-22",
     "entries": [
       {
         "date": "2025-06-10",
         "type": "invoice_raised",
-        "invoice_number": 18958,
-        "amount_gbp": 3.85,
+        "invoice_number": 19537,
+        "amount_gbp": 5.55,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18958 raised",
-        "running_balance_gbp": 3.85
+        "description": "Invoice INV19537 raised",
+        "running_balance_gbp": 5.55
       }
     ],
-    "current_balance_gbp": 3.85,
-    "total_billed_gbp": 3.85,
+    "current_balance_gbp": 5.55,
+    "total_billed_gbp": 5.55,
     "total_collected_gbp": 0,
     "total_written_off_gross_gbp": 0,
     "total_scheme_credit_gbp": 0,
@@ -150,7 +150,7 @@
     "monthly": [
       {
         "month": "2025-06",
-        "kwh": 44.3
+        "kwh": 78.3
       }
     ],
     "has_hh_data": false

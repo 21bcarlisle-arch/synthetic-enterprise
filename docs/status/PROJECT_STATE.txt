@@ -1,22 +1,22 @@
 # PROJECT STATE -- Synthetic Enterprise
-Generated: 2026-12-01T01:45:26Z
+Generated: 2026-12-10T05:06:20Z
 
 ## Summary
 - Current Phase: not stated in CLAUDE.md
-- Test Suite: 39,465 tests passing (unit / fast suite ~10s)
-- Company Modules: 264+ Python modules across company/
+- Test Suite: 35,885 tests passing (unit / fast suite ~10s)
+- Company Modules: 265+ Python modules across company/
 - Simulation Window: 2016-2025 (Elexon HH settlement data)
 - Architecture: sim/ | company/ | saas/ | site/ (dashboard at poesys.net)
 
-## Latest Simulation Results (auto-processed 2026-12-01)
-- Net Margin: GBP430,254 (10-year 2016-2025)
-- Gross Margin: GBP1,262,282
-- Capital at Risk: GBP23,408
-- Treasury: GBP250,000 -> GBP680,254
-- Enterprise Value: GBP169,259 | Net after CTS: GBP109,794
+## Latest Simulation Results (auto-processed 2026-12-10)
+- Net Margin: GBP475,051 (10-year 2016-2025)
+- Gross Margin: GBP1,370,582
+- Capital at Risk: GBP24,066
+- Treasury: GBP250,000 -> GBP725,051
+- Enterprise Value: GBP197,431 | Net after CTS: GBP148,589
 - Risk Committee Interventions: 0
-- Bills Issued: 37,934
-- Retention: 15/23 offers accepted | 75 no-offer churns | 250 total churned
+- Bills Issued: 38,753
+- Retention: 15/20 offers accepted | 76 no-offer churns | 244 total churned
 
 ## Key Files (fetchable without JavaScript)
 # ADVISOR: use the github.io URLs below for verification fetches -- poesys.net (Cloudflare
@@ -49,6 +49,6 @@ Generated: 2026-12-01T01:45:26Z
 - Churn model: bill shock YoY + payment behaviour + satisfaction + market year elasticity
 
 ## Key Metrics
-- Tests at start (Phase 0): 0 | Tests now: 39,465
-- Net margin all-time: GBP430,254 | Crisis survived: 2021-22
-- Retention: 15/23 offers | 75 no-offer churns
+- Tests at start (Phase 0): 0 | Tests now: 35,885
+- Net margin all-time: GBP475,051 | Crisis survived: 2021-22
+- Retention: 15/20 offers | 76 no-offer churns

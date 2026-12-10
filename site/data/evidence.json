@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-01T01:45:23Z",
-  "git_hash": "d13c2d87b",
+  "generated_at": "2026-12-10T05:06:17Z",
+  "git_hash": "f9c0fdcde",
   "published_from": {
-    "commit": "d13c2d87b96552dc61ba23727601fa88d0361e09",
+    "commit": "f9c0fdcde63156b15087f13d45a99a21d5114ec8",
     "tree_was_clean": true,
     "inputs_are_the_committed_bytes": true,
     "inputs": [
@@ -338,11 +338,11 @@
               "resolved_path": "tests/background/test_supervisor.py",
               "raw": "tests/background/test_supervisor.py",
               "is_test": true,
-              "test_functions": 197
+              "test_functions": 163
             }
           ],
           "test_files": 1,
-          "test_functions": 197,
+          "test_functions": 163,
           "ledger": [],
           "missing": [
             "NO_LEDGER_RECORD"
@@ -945,7 +945,7 @@
               "resolved_path": "tests/sim/test_weather_price_chain.py",
               "raw": "tests/sim/test_weather_price_chain.py + tests/company/test_weather_price_belief.py + tests/test_weather_price_triad.py (19 tests, R15 mutation)",
               "is_test": true,
-              "test_functions": 12
+              "test_functions": 18
             },
             {
               "path": "tests/company/test_weather_price_belief.py",
@@ -972,7 +972,7 @@
             }
           ],
           "test_files": 3,
-          "test_functions": 25,
+          "test_functions": 31,
           "ledger": [
             {
               "action": "BUILD_OPEN",
@@ -1609,7 +1609,7 @@
               "resolved_path": "tests/tools/test_meter_read_port.py",
               "raw": "tests/tools/test_meter_read_port.py",
               "is_test": true,
-              "test_functions": 6
+              "test_functions": 7
             },
             {
               "path": "tools/acquisition_funnel_port.py",
@@ -1643,7 +1643,7 @@
             }
           ],
           "test_files": 3,
-          "test_functions": 18,
+          "test_functions": 19,
           "ledger": [],
           "missing": [
             "NO_LEDGER_RECORD"

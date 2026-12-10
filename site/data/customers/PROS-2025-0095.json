@@ -1,0 +1,374 @@
+{
+  "account_id": "PROS-2025-0095",
+  "base_account_id": "PROS-2025-0095",
+  "segment": "resi",
+  "commodity": "electricity",
+  "is_dual_fuel": true,
+  "acquisition_date": "2025-04-08",
+  "tariff_name": "Standard Variable (Electricity)",
+  "meter_type": "Traditional",
+  "profile_class": 1,
+  "mpan": {
+    "top_line": "0100690",
+    "bottom_line": "2057367708507"
+  },
+  "mprn": null,
+  "lifetime_revenue_gbp": 143.41,
+  "lifetime_gross_gbp": 102.79,
+  "lifetime_net_gbp": 40.84,
+  "lifetime_net_after_cts_gbp": 19.67,
+  "cost_to_serve_gbp": 21.17,
+  "pricing_action": {
+    "flag": "OK",
+    "recommended_uplift_pct": null
+  },
+  "avg_hedge_fraction": 0.85,
+  "clv_gbp": null,
+  "churn_probability": null,
+  "expected_lifetime_periods": null,
+  "forecast_annual_profit_gbp": null,
+  "forecast_cashflow": [],
+  "forward_looking_basis": "no_billing_account",
+  "forward_looking_account_id": "PROS-2025-0095",
+  "commodity_split": {
+    "electricity": {
+      "net_gbp": 40.11,
+      "revenue_gbp": 143.41
+    },
+    "gas": null
+  },
+  "dual_fuel_combined": {
+    "gas_account_id": "PROS-2025-0095g",
+    "gas_lifetime_net_gbp": 30.93,
+    "gas_lifetime_revenue_gbp": 72.8,
+    "combined_net_gbp": 71.77,
+    "combined_revenue_gbp": 216.2
+  },
+  "annual_pnl": [
+    {
+      "year": 2025,
+      "revenue_gbp": 143.41,
+      "gross_gbp": 102.79,
+      "net_gbp": 40.84,
+      "tariff_min": 257.43,
+      "tariff_max": 257.43
+    }
+  ],
+  "timeline": [],
+  "world_life_events_outside_supply": [
+    {
+      "date": "2017-09-09",
+      "type": "life_event",
+      "commodity": null,
+      "detail": "Boiler replaced",
+      "seen_by": "world"
+    },
+    {
+      "date": "2018-01-18",
+      "type": "life_event",
+      "commodity": null,
+      "detail": "Insulation upgraded",
+      "seen_by": "world"
+    },
+    {
+      "date": "2025-11-03",
+      "type": "life_event",
+      "commodity": null,
+      "detail": "Boiler replaced",
+      "seen_by": "world"
+    }
+  ],
+  "invoices": [
+    {
+      "id": "PROS-2025-0095-INV19515",
+      "date": "2025-04-30",
+      "period_start": "2025-04-08",
+      "period_end": "2025-04-30",
+      "commodity": "electricity",
+      "consumption_kwh": 168.1,
+      "unit_rate_p_per_kwh": 20.24,
+      "commodity_amount_gbp": 34.02,
+      "standing_charge_gbp": 11.41,
+      "days_in_period": 23,
+      "standing_charge_gbp_per_day": 0.496,
+      "non_commodity_amount_gbp": 9.24,
+      "vat_gbp": 2.73,
+      "amount_gbp": 57.4,
+      "status": "PAID",
+      "outstanding_gbp": 0.0,
+      "credit_applied_gbp": null,
+      "scheme_credit_gbp": null,
+      "scheme_credit_applied_gbp": null,
+      "epg_discount_gbp": null,
+      "epg_support_gbp": null,
+      "meter_serial": "M1355258843",
+      "mpan": "2057367708507",
+      "mprn": null,
+      "read_type": "E",
+      "opening_read_kwh": 0.0,
+      "closing_read_kwh": 168.1,
+      "read_unit": null,
+      "opening_read_volume": null,
+      "closing_read_volume": null,
+      "volume_advance": null,
+      "calorific_value_mj_per_m3": null,
+      "calorific_value_basis": null,
+      "correction_factor": null,
+      "catchup_kwh": null,
+      "registers": [
+        {
+          "label": "Anytime",
+          "consumption_kwh": 168.1,
+          "amount_gbp": 34.02,
+          "unit_rate_p_per_kwh": 20.24,
+          "register_id": "1"
+        }
+      ],
+      "catchup_applied": false,
+      "term_tariff_type": "svt",
+      "tariff_name": "Standard Variable (Electricity)",
+      "default_tariff_excess_p_per_kwh": 0.0,
+      "catchup_period_start": null,
+      "catchup_period_end": null,
+      "catchup_periods_covered": null,
+      "catchup_direction": null,
+      "catchup_raw_delta_gbp": null,
+      "catchup_adjustment_gbp": null,
+      "catchup_vat_gbp": null,
+      "catchup_lines_by_rate": null,
+      "catchup_corrects_invoices": null,
+      "catchup_written_off_gbp": null,
+      "catchup_back_billing_cap_applied": null,
+      "invoice_number": 19515,
+      "due_date": "2025-05-16",
+      "document_type": "bill"
+    },
+    {
+      "id": "PROS-2025-0095-INV19516",
+      "date": "2025-05-31",
+      "period_start": "2025-05-01",
+      "period_end": "2025-05-31",
+      "commodity": "electricity",
+      "consumption_kwh": 225.2,
+      "unit_rate_p_per_kwh": 20.24,
+      "commodity_amount_gbp": 45.58,
+      "standing_charge_gbp": 15.39,
+      "days_in_period": 31,
+      "standing_charge_gbp_per_day": 0.4965,
+      "non_commodity_amount_gbp": 12.38,
+      "vat_gbp": 3.62,
+      "amount_gbp": 75.93,
+      "status": "PAID",
+      "outstanding_gbp": 0.0,
+      "credit_applied_gbp": null,
+      "scheme_credit_gbp": null,
+      "scheme_credit_applied_gbp": null,
+      "epg_discount_gbp": null,
+      "epg_support_gbp": null,
+      "meter_serial": "M1355258843",
+      "mpan": "2057367708507",
+      "mprn": null,
+      "read_type": "A",
+      "opening_read_kwh": 168.1,
+      "closing_read_kwh": 389.2,
+      "read_unit": null,
+      "opening_read_volume": null,
+      "closing_read_volume": null,
+      "volume_advance": null,
+      "calorific_value_mj_per_m3": null,
+      "calorific_value_basis": null,
+      "correction_factor": null,
+      "catchup_kwh": -4.1,
+      "registers": [
+        {
+          "label": "Anytime",
+          "consumption_kwh": 225.2,
+          "amount_gbp": 45.58,
+          "unit_rate_p_per_kwh": 20.24,
+          "register_id": "1"
+        }
+      ],
+      "catchup_applied": true,
+      "term_tariff_type": "svt",
+      "tariff_name": "Standard Variable (Electricity)",
+      "default_tariff_excess_p_per_kwh": null,
+      "catchup_period_start": "2025-04-08",
+      "catchup_period_end": "2025-04-30",
+      "catchup_periods_covered": 1,
+      "catchup_direction": "overcharge",
+      "catchup_raw_delta_gbp": -1.09,
+      "catchup_adjustment_gbp": -1.04,
+      "catchup_vat_gbp": -0.05,
+      "catchup_lines_by_rate": [
+        {
+          "rate": 0.05,
+          "net_gbp": -1.04,
+          "vat_gbp": -0.05
+        }
+      ],
+      "catchup_corrects_invoices": [
+        "PROS-2025-0095-INV19515"
+      ],
+      "catchup_written_off_gbp": 0.0,
+      "catchup_back_billing_cap_applied": false,
+      "invoice_number": 19516,
+      "due_date": "2025-06-14",
+      "document_type": "bill"
+    },
+    {
+      "id": "PROS-2025-0095-INV19517",
+      "date": "2025-06-07",
+      "period_start": "2025-06-01",
+      "period_end": "2025-06-07",
+      "commodity": "electricity",
+      "consumption_kwh": 42.5,
+      "unit_rate_p_per_kwh": 20.24,
+      "commodity_amount_gbp": 8.6,
+      "standing_charge_gbp": 3.47,
+      "days_in_period": 7,
+      "standing_charge_gbp_per_day": 0.496,
+      "non_commodity_amount_gbp": 2.34,
+      "vat_gbp": 0.72,
+      "amount_gbp": 15.13,
+      "status": "PAID",
+      "outstanding_gbp": 0.0,
+      "credit_applied_gbp": null,
+      "scheme_credit_gbp": null,
+      "scheme_credit_applied_gbp": null,
+      "epg_discount_gbp": null,
+      "epg_support_gbp": null,
+      "meter_serial": "M1355258843",
+      "mpan": "2057367708507",
+      "mprn": null,
+      "read_type": "E",
+      "opening_read_kwh": 389.2,
+      "closing_read_kwh": 431.7,
+      "read_unit": null,
+      "opening_read_volume": null,
+      "closing_read_volume": null,
+      "volume_advance": null,
+      "calorific_value_mj_per_m3": null,
+      "calorific_value_basis": null,
+      "correction_factor": null,
+      "catchup_kwh": null,
+      "registers": [
+        {
+          "label": "Anytime",
+          "consumption_kwh": 42.5,
+          "amount_gbp": 8.6,
+          "unit_rate_p_per_kwh": 20.24,
+          "register_id": "1"
+        }
+      ],
+      "catchup_applied": false,
+      "term_tariff_type": "svt",
+      "tariff_name": "Standard Variable (Electricity)",
+      "default_tariff_excess_p_per_kwh": 0.0,
+      "catchup_period_start": null,
+      "catchup_period_end": null,
+      "catchup_periods_covered": null,
+      "catchup_direction": null,
+      "catchup_raw_delta_gbp": null,
+      "catchup_adjustment_gbp": null,
+      "catchup_vat_gbp": null,
+      "catchup_lines_by_rate": null,
+      "catchup_corrects_invoices": null,
+      "catchup_written_off_gbp": null,
+      "catchup_back_billing_cap_applied": null,
+      "invoice_number": 19517,
+      "due_date": "2025-06-24",
+      "document_type": "bill"
+    }
+  ],
+  "ledger": {
+    "as_of_date": "2025-06-22",
+    "entries": [
+      {
+        "date": "2025-05-02",
+        "type": "invoice_raised",
+        "invoice_number": 19515,
+        "amount_gbp": 57.4,
+        "info_amount_gbp": null,
+        "method": null,
+        "description": "Invoice INV19515 raised",
+        "running_balance_gbp": 57.4
+      },
+      {
+        "date": "2025-05-16",
+        "type": "payment_received",
+        "invoice_number": 19515,
+        "amount_gbp": -57.4,
+        "info_amount_gbp": null,
+        "method": "standard_credit",
+        "description": "Payment received",
+        "running_balance_gbp": 0.0
+      },
+      {
+        "date": "2025-05-31",
+        "type": "invoice_raised",
+        "invoice_number": 19516,
+        "amount_gbp": 75.93,
+        "info_amount_gbp": null,
+        "method": null,
+        "description": "Invoice INV19516 raised",
+        "running_balance_gbp": 75.93
+      },
+      {
+        "date": "2025-06-10",
+        "type": "invoice_raised",
+        "invoice_number": 19517,
+        "amount_gbp": 15.13,
+        "info_amount_gbp": null,
+        "method": null,
+        "description": "Invoice INV19517 raised",
+        "running_balance_gbp": 91.06
+      },
+      {
+        "date": "2025-06-14",
+        "type": "payment_received",
+        "invoice_number": 19516,
+        "amount_gbp": -75.93,
+        "info_amount_gbp": null,
+        "method": "standard_credit",
+        "description": "Payment received",
+        "running_balance_gbp": 15.13
+      }
+    ],
+    "current_balance_gbp": 15.13,
+    "total_billed_gbp": 148.46,
+    "total_collected_gbp": 133.33,
+    "total_written_off_gross_gbp": 0,
+    "total_scheme_credit_gbp": 0,
+    "total_deemed_gbp": 0,
+    "total_refunded_gbp": 0,
+    "total_recovered_gbp": 0,
+    "total_epg_support_gbp": 0.0
+  },
+  "payment_record": {
+    "due": 2,
+    "payments": 2,
+    "returned": 0,
+    "missed": 0,
+    "missed_dd": 0,
+    "as_of": "2025-06-15"
+  },
+  "consumption": {
+    "unit": "kWh",
+    "monthly": [
+      {
+        "month": "2025-04",
+        "kwh": 164.0
+      },
+      {
+        "month": "2025-05",
+        "kwh": 225.2
+      },
+      {
+        "month": "2025-06",
+        "kwh": 42.5
+      }
+    ],
+    "has_hh_data": false
+  },
+  "reaction_chain": []
+}

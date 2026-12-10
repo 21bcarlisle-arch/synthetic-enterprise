@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-30T22:45:46.818012+00:00",
+  "generated_at": "2026-12-09T22:39:25.253525+00:00",
   "open_count": 1,
   "items": [
     {
       "item_id": "publish_gate_wedged",
-      "what": "The run-complete PUBLISH GATE has failed 3 time(s) in a row within the last 60 min -- the site/report pipeline is WEDGED and run_complete markers are piling up unpublished. Latest cause: the domain-invariant gate refused the BOOK: it breaches invariants that no named, dated exception covers, so NO test was run. NOT a test failure. The breaches are in the cause evidence and in docs/reports/DOMAIN_INVARIANTS.md; fix their cause in the code, and the next run that grades clean publishes (rc=82, git=4456eac706). EPISODE: wedged since 2026-11-30T19:09 UTC -- 3h35m and 7 consecutive failures in THIS episode (not a fresh hour). Markers pending: 1.",
-      "how": "ATTRIBUTED CAUSE: `domain_invariant_refused` -- breaches no exception covers at git=4456eac706: INV_GAS_MONTHLY_USE_DOES_NOT_REPEAT_LAST_YEAR 9 (9 breaches exceed the exception's max_breached 4). NO TEST WAS JUDGED -- the domain-invariant gate refused the book before the suite ran. Do NOT hunt a red and do NOT run the gate's pytest argv. Read the breaches in docs/reports/DOMAIN_INVARIANTS.md (the ATTRIBUTED CAUSE line names them), fix their cause, and offer a run made at or after the fix: this book will never grade clean. The alarm clears on the next clean publish.",
+      "what": "The run-complete PUBLISH GATE has failed 3 time(s) in a row within the last 60 min -- the site/report pipeline is WEDGED and run_complete markers are piling up unpublished. Latest cause: the domain-invariant gate refused the BOOK: it breaches invariants that no named, dated exception covers, so NO test was run. NOT a test failure. The breaches are in the cause evidence and in docs/reports/DOMAIN_INVARIANTS.md; fix their cause in the code, and the next run that grades clean publishes (rc=82, git=856758c1e9). EPISODE: wedged since 2026-12-07T04:43 UTC -- 41h53m and 42 consecutive failures in THIS episode (not a fresh hour). Markers pending: 2.",
+      "how": "ATTRIBUTED CAUSE: `domain_invariant_refused` -- breaches no exception covers at git=856758c1e9: INV_E7_METER_BILLED_ON_TWO_REGISTERS 1 (no exception). NO TEST WAS JUDGED -- the domain-invariant gate refused the book before the suite ran. Do NOT hunt a red and do NOT run the gate's pytest argv. Read the breaches in docs/reports/DOMAIN_INVARIANTS.md (the ATTRIBUTED CAUSE line names them), fix their cause, and offer a run made at or after the fix: this book will never grade clean. The alarm clears on the next clean publish.",
       "why": "A silently-wedged publish gate stops the live site and report updating with NO other signal -- this is the exact ~45-min silent stall of 2026-07-14 (H15).",
       "first_asked_at": "2026-07-18T15:21:58.968619+00:00"
     }

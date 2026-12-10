@@ -13,14 +13,14 @@
     "bottom_line": "1765091170173"
   },
   "mprn": null,
-  "lifetime_revenue_gbp": 59.77,
-  "lifetime_gross_gbp": 42.63,
-  "lifetime_net_gbp": -29.19,
-  "lifetime_net_after_cts_gbp": -40.3,
+  "lifetime_revenue_gbp": 59.12,
+  "lifetime_gross_gbp": 42.24,
+  "lifetime_net_gbp": -29.08,
+  "lifetime_net_after_cts_gbp": -40.19,
   "cost_to_serve_gbp": 11.11,
   "pricing_action": {
     "flag": "NET_NEGATIVE",
-    "recommended_uplift_pct": 67.4
+    "recommended_uplift_pct": 68.0
   },
   "avg_hedge_fraction": 0.85,
   "clv_gbp": null,
@@ -32,8 +32,8 @@
   "forward_looking_account_id": "PROS-2024-0157",
   "commodity_split": {
     "electricity": {
-      "net_gbp": -29.19,
-      "revenue_gbp": 59.77
+      "net_gbp": -28.99,
+      "revenue_gbp": 59.12
     },
     "gas": null
   },
@@ -41,9 +41,9 @@
   "annual_pnl": [
     {
       "year": 2024,
-      "revenue_gbp": 59.77,
-      "gross_gbp": 42.63,
-      "net_gbp": -29.19,
+      "revenue_gbp": 59.12,
+      "gross_gbp": 42.24,
+      "net_gbp": -29.08,
       "tariff_min": 212.95,
       "tariff_max": 233.33
     }
@@ -54,7 +54,7 @@
       "date": "2024-07-27",
       "detail": "Final bill",
       "commodity": "electricity",
-      "effect": "Closing read actual; billed \u00a348.71"
+      "effect": "Closing read actual; billed \u00a348.46"
     },
     {
       "type": "moved_out",
@@ -66,20 +66,20 @@
   "world_life_events_outside_supply": [],
   "invoices": [
     {
-      "id": "PROS-2024-0157-INV18285",
+      "id": "PROS-2024-0157-INV19008",
       "date": "2024-06-30",
       "period_start": "2024-06-24",
       "period_end": "2024-06-30",
       "commodity": "electricity",
-      "consumption_kwh": 39.8,
-      "unit_rate_p_per_kwh": 15.93,
-      "commodity_amount_gbp": 6.34,
+      "consumption_kwh": 38.0,
+      "unit_rate_p_per_kwh": 15.95,
+      "commodity_amount_gbp": 6.06,
       "standing_charge_gbp": 4.1,
       "days_in_period": 7,
       "standing_charge_gbp_per_day": 0.586,
-      "non_commodity_amount_gbp": 2.94,
-      "vat_gbp": 0.67,
-      "amount_gbp": 14.05,
+      "non_commodity_amount_gbp": 2.81,
+      "vat_gbp": 0.65,
+      "amount_gbp": 13.62,
       "status": "PAID",
       "outstanding_gbp": 0.0,
       "credit_applied_gbp": null,
@@ -92,7 +92,7 @@
       "mprn": null,
       "read_type": "A",
       "opening_read_kwh": 0.0,
-      "closing_read_kwh": 39.8,
+      "closing_read_kwh": 38.0,
       "read_unit": null,
       "opening_read_volume": null,
       "closing_read_volume": null,
@@ -104,9 +104,9 @@
       "registers": [
         {
           "label": "Anytime",
-          "consumption_kwh": 39.8,
-          "amount_gbp": 6.34,
-          "unit_rate_p_per_kwh": 15.93,
+          "consumption_kwh": 38.0,
+          "amount_gbp": 6.06,
+          "unit_rate_p_per_kwh": 15.95,
           "register_id": "1"
         }
       ],
@@ -125,27 +125,27 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18285,
+      "invoice_number": 19008,
       "due_date": "2024-07-16",
       "document_type": "bill"
     },
     {
-      "id": "PROS-2024-0157-INV18286",
+      "id": "PROS-2024-0157-INV19009",
       "date": "2024-07-27",
       "period_start": "2024-07-01",
       "period_end": "2024-07-27",
       "commodity": "electricity",
-      "consumption_kwh": 143.5,
-      "unit_rate_p_per_kwh": 13.895,
-      "commodity_amount_gbp": 19.94,
+      "consumption_kwh": 142.4,
+      "unit_rate_p_per_kwh": 13.9,
+      "commodity_amount_gbp": 19.79,
       "standing_charge_gbp": 15.83,
       "days_in_period": 27,
       "standing_charge_gbp_per_day": 0.5863,
-      "non_commodity_amount_gbp": 10.62,
-      "vat_gbp": 2.32,
-      "amount_gbp": 48.71,
+      "non_commodity_amount_gbp": 10.54,
+      "vat_gbp": 2.31,
+      "amount_gbp": 48.47,
       "status": "UNPAID",
-      "outstanding_gbp": 48.71,
+      "outstanding_gbp": 48.47,
       "credit_applied_gbp": 0.0,
       "scheme_credit_gbp": null,
       "scheme_credit_applied_gbp": null,
@@ -155,8 +155,8 @@
       "mpan": "1765091170173",
       "mprn": null,
       "read_type": "A",
-      "opening_read_kwh": 39.8,
-      "closing_read_kwh": 183.3,
+      "opening_read_kwh": 38.0,
+      "closing_read_kwh": 180.4,
       "read_unit": null,
       "opening_read_volume": null,
       "closing_read_volume": null,
@@ -168,9 +168,9 @@
       "registers": [
         {
           "label": "Anytime",
-          "consumption_kwh": 143.5,
-          "amount_gbp": 19.94,
-          "unit_rate_p_per_kwh": 13.895,
+          "consumption_kwh": 142.4,
+          "amount_gbp": 19.79,
+          "unit_rate_p_per_kwh": 13.9,
           "register_id": "1"
         }
       ],
@@ -189,29 +189,29 @@
       "catchup_corrects_invoices": null,
       "catchup_written_off_gbp": null,
       "catchup_back_billing_cap_applied": null,
-      "invoice_number": 18286,
+      "invoice_number": 19009,
       "due_date": "2024-08-27",
       "document_type": "bill"
     }
   ],
   "ledger": {
-    "as_of_date": "2025-06-23",
+    "as_of_date": "2025-06-22",
     "entries": [
       {
         "date": "2024-07-02",
         "type": "invoice_raised",
-        "invoice_number": 18285,
-        "amount_gbp": 14.05,
+        "invoice_number": 19008,
+        "amount_gbp": 13.62,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18285 raised",
-        "running_balance_gbp": 14.05
+        "description": "Invoice INV19008 raised",
+        "running_balance_gbp": 13.62
       },
       {
         "date": "2024-07-16",
         "type": "payment_received",
-        "invoice_number": 18285,
-        "amount_gbp": -14.05,
+        "invoice_number": 19008,
+        "amount_gbp": -13.62,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Payment received",
@@ -220,27 +220,27 @@
       {
         "date": "2024-08-13",
         "type": "invoice_raised",
-        "invoice_number": 18286,
-        "amount_gbp": 48.71,
+        "invoice_number": 19009,
+        "amount_gbp": 48.47,
         "info_amount_gbp": null,
         "method": null,
-        "description": "Invoice INV18286 raised",
-        "running_balance_gbp": 48.71
+        "description": "Invoice INV19009 raised",
+        "running_balance_gbp": 48.47
       },
       {
         "date": "2024-08-27",
         "type": "payment_failed",
-        "invoice_number": 18286,
+        "invoice_number": 19009,
         "amount_gbp": 0.0,
         "info_amount_gbp": null,
         "method": "direct_debit",
         "description": "Direct debit returned",
-        "running_balance_gbp": 48.71
+        "running_balance_gbp": 48.47
       }
     ],
-    "current_balance_gbp": 48.71,
-    "total_billed_gbp": 62.76,
-    "total_collected_gbp": 14.05,
+    "current_balance_gbp": 48.47,
+    "total_billed_gbp": 62.09,
+    "total_collected_gbp": 13.62,
     "total_written_off_gross_gbp": 0,
     "total_scheme_credit_gbp": 0,
     "total_deemed_gbp": 0,
@@ -261,11 +261,11 @@
     "monthly": [
       {
         "month": "2024-06",
-        "kwh": 39.8
+        "kwh": 38.0
       },
       {
         "month": "2024-07",
-        "kwh": 143.5
+        "kwh": 142.4
       }
     ],
     "has_hh_data": false
@@ -278,7 +278,7 @@
       "description": "Direct debit returned",
       "company_belief": null,
       "sim_truth": null,
-      "amount_gbp": 48.71,
+      "amount_gbp": 48.47,
       "outcome": "DD_FAILED",
       "framing_type": null
     },
@@ -286,10 +286,10 @@
       "customer_id": "PROS-2024-0157",
       "date": "2024-08-28",
       "event_type": "collections_missed_payment",
-      "description": "A bill is unpaid past its due date -- collections journey opened -- GBP48.71 overdue",
+      "description": "A bill is unpaid past its due date -- collections journey opened -- GBP48.47 overdue",
       "company_belief": null,
       "sim_truth": null,
-      "amount_gbp": 48.71,
+      "amount_gbp": 48.47,
       "outcome": null,
       "framing_type": null
     },
@@ -297,10 +297,10 @@
       "customer_id": "PROS-2024-0157",
       "date": "2024-09-03",
       "event_type": "collections_reminder",
-      "description": "Reminder sent -- GBP48.71 overdue",
+      "description": "Reminder sent -- GBP48.47 overdue",
       "company_belief": null,
       "sim_truth": null,
-      "amount_gbp": 48.71,
+      "amount_gbp": 48.47,
       "outcome": null,
       "framing_type": null
     },
@@ -308,10 +308,10 @@
       "customer_id": "PROS-2024-0157",
       "date": "2024-09-10",
       "event_type": "collections_reminder_2",
-      "description": "Second reminder sent -- GBP48.71 overdue",
+      "description": "Second reminder sent -- GBP48.47 overdue",
       "company_belief": null,
       "sim_truth": null,
-      "amount_gbp": 48.71,
+      "amount_gbp": 48.47,
       "outcome": null,
       "framing_type": null
     },
@@ -319,10 +319,10 @@
       "customer_id": "PROS-2024-0157",
       "date": "2024-09-24",
       "event_type": "collections_repayment_plan_offer",
-      "description": "Payment plan offered (SLC 27.8) -- GBP48.71 overdue",
+      "description": "Payment plan offered (SLC 27.8) -- GBP48.47 overdue",
       "company_belief": null,
       "sim_truth": null,
-      "amount_gbp": 48.71,
+      "amount_gbp": 48.47,
       "outcome": null,
       "framing_type": null
     },
@@ -330,43 +330,10 @@
       "customer_id": "PROS-2024-0157",
       "date": "2024-09-24",
       "event_type": "collections_arrangement_offered",
-      "description": "Affordable arrangement put to the household -- GBP48.71 overdue; the household's answer is not known to the company: no published rate of plan take-up among domestic debtors offered one: no published source counts offers, and Ofgem's quarter-end stocks of accounts in arrears and in debt do not bound it (docs/market_research/domestic_repayment_plan_take_up_and_keep_rates.md)",
+      "description": "Affordable arrangement put to the household -- GBP48.47 overdue; the household's answer is not known to the company: no published rate of plan take-up among domestic debtors offered one: no published source counts offers, and Ofgem's quarter-end stocks of accounts in arrears and in debt do not bound it (docs/market_research/domestic_repayment_plan_take_up_and_keep_rates.md)",
       "company_belief": null,
       "sim_truth": null,
-      "amount_gbp": 48.71,
-      "outcome": null,
-      "framing_type": null
-    },
-    {
-      "customer_id": "PROS-2024-0157",
-      "date": "2024-10-22",
-      "event_type": "collections_final_notice",
-      "description": "Final notice sent -- GBP48.71 overdue",
-      "company_belief": null,
-      "sim_truth": null,
-      "amount_gbp": 48.71,
-      "outcome": null,
-      "framing_type": null
-    },
-    {
-      "customer_id": "PROS-2024-0157",
-      "date": "2024-11-25",
-      "event_type": "collections_prepayment_or_debt_agency",
-      "description": "Top rung: prepayment by Consent or a debt agency -- GBP48.71 overdue",
-      "company_belief": null,
-      "sim_truth": null,
-      "amount_gbp": 48.71,
-      "outcome": null,
-      "framing_type": null
-    },
-    {
-      "customer_id": "PROS-2024-0157",
-      "date": "2024-11-25",
-      "event_type": "collections_prepayment_withheld",
-      "description": "Prepayment meter not offered: a protection bars it (no safe-and-reasonably-practicable finding, SLC 27.6(a)(iii); no self-disconnection watch, SLC 27A; or a hold) -- GBP48.71 overdue",
-      "company_belief": null,
-      "sim_truth": null,
-      "amount_gbp": 48.71,
+      "amount_gbp": 48.47,
       "outcome": null,
       "framing_type": null
     }

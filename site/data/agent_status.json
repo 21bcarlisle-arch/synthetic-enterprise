@@ -1,6 +1,6 @@
 {
   "_schema_version": "1",
-  "last_updated": "2026-12-01T01:49:47.049622+00:00",
+  "last_updated": "2026-12-10T05:10:45.987486+00:00",
   "agents": [
     {
       "name": "session-watchdog",
@@ -15,9 +15,9 @@
     {
       "name": "staging-watcher",
       "status": "idle",
-      "last_heartbeat": "2026-12-01T01:49:47.049622+00:00",
+      "last_heartbeat": "2026-12-10T05:10:45.987486+00:00",
       "last_action": "Watcher started",
-      "last_action_ts": "2026-12-01T00:27:15.810322+00:00",
+      "last_action_ts": "2026-12-10T01:28:58.633227+00:00",
       "anomaly": null,
       "role": "Monitors docs/staging/ for new files; sends NTFY to alert CC",
       "produces": "NTFY notifications on new staging files"
@@ -35,9 +35,9 @@
     {
       "name": "sim-runner",
       "status": "idle",
-      "last_heartbeat": "2026-11-30T15:44:29.439803+00:00",
-      "last_action": "Run complete in 8748s \u2014 102743 KB (run_output_372beda92f_20261130T131841Z.json)",
-      "last_action_ts": "2026-11-30T15:44:29.439803+00:00",
+      "last_heartbeat": "2026-12-10T02:57:49.485316+00:00",
+      "last_action": "Run complete in 4784s \u2014 109925 KB (run_output_c43e7d34dc_20261210T013805Z.json)",
+      "last_action_ts": "2026-12-10T02:57:49.485316+00:00",
       "anomaly": null,
       "role": "Runs full 10-year simulation in a loop; writes run_complete markers",
       "produces": "docs/reports/run_output_*.json, docs/staging/run_complete_*.md"
@@ -75,9 +75,9 @@
     {
       "name": "background-worker",
       "status": "idle",
-      "last_heartbeat": "2026-12-01T01:27:36.133780+00:00",
+      "last_heartbeat": "2026-12-10T04:24:55.666089+00:00",
       "last_action": "Worker started",
-      "last_action_ts": "2026-12-01T00:27:07.914602+00:00",
+      "last_action_ts": "2026-12-10T03:09:07.425690+00:00",
       "anomaly": null,
       "role": "Runs background automation tasks via local Qwen; respects 16-19 UTC peak hours",
       "produces": "docs/observability/background-worker-log.md"
@@ -85,9 +85,9 @@
     {
       "name": "epistemic-verifier",
       "status": "idle",
-      "last_heartbeat": "2026-11-30T23:48:06.054906+00:00",
+      "last_heartbeat": "2026-12-09T10:48:27.579721+00:00",
       "last_action": "Scan complete \u2014 PASS (0 violations)",
-      "last_action_ts": "2026-11-30T23:48:06.054906+00:00",
+      "last_action_ts": "2026-12-09T10:48:27.579721+00:00",
       "anomaly": null,
       "role": "Scans phase-close diffs for SIM/company epistemic barrier violations",
       "produces": "PASS/FAIL report to stdout"
@@ -105,9 +105,9 @@
     {
       "name": "supervisor",
       "status": "idle",
-      "last_heartbeat": "2026-12-01T01:47:29.778650+00:00",
+      "last_heartbeat": "2026-12-10T05:09:47.160037+00:00",
       "last_action": "Supervisor started",
-      "last_action_ts": "2026-12-01T00:27:17.778987+00:00",
+      "last_action_ts": "2026-12-10T01:29:00.611841+00:00",
       "anomaly": null,
       "role": "Sole authority for turn-granting: polls every 2min, grants one turn via the locked relay when idle+work exists, escalates if grants stop producing progress",
       "produces": "tmux turn-grants + stuck-state NTFY escalation"
@@ -115,9 +115,9 @@
     {
       "name": "sanity-daemon",
       "status": "idle",
-      "last_heartbeat": "2026-12-01T01:27:18.088518+00:00",
+      "last_heartbeat": "2026-12-10T04:59:09.140689+00:00",
       "last_action": "Cycle complete",
-      "last_action_ts": "2026-12-01T01:27:18.088518+00:00",
+      "last_action_ts": "2026-12-10T04:59:09.140689+00:00",
       "anomaly": null,
       "role": "Detective/sampling control: population-level consumption/unit-rate/estimated-read checks against domain_invariants.py every 30min",
       "produces": "sanity-daemon-log.md entries + one NTFY per new/changed finding set"
@@ -143,7 +143,7 @@
       "produces": "write-landed build turns (origin-verified commit SHAs)"
     }
   ],
-  "treasury_gbp": 680253.51,
-  "net_margin_gbp": 430253.510969,
-  "enterprise_value_gbp": 169258.6075043794
+  "treasury_gbp": 725051.15,
+  "net_margin_gbp": 475051.148415,
+  "enterprise_value_gbp": 197431.3000714554
 }

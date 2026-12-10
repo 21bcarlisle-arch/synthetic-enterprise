@@ -174,27 +174,7 @@
       "chain": null,
       "at_target": false,
       "stalled": true,
-      "stall_consecutive_unchanged": 3601,
-      "forward_attachments": []
-    },
-    {
-      "id": "G3_method_ip_worktree_retro",
-      "name": "Record the worktree-miss retro as durable method IP (5 findings + meta) in the casebook; wire Finding-1 trigger",
-      "lane": "G_data_learning",
-      "value_stream": "close_to_learn",
-      "value_stream_label": "Close to Learn",
-      "epoch": 2,
-      "level_current": 0,
-      "level_target": 2,
-      "loop_stage": "idle",
-      "dial_inherited": 2,
-      "expert_hour_status": "not_attempted",
-      "depends_on": [],
-      "couples_with": [],
-      "chain": null,
-      "at_target": false,
-      "stalled": false,
-      "stall_consecutive_unchanged": null,
+      "stall_consecutive_unchanged": 3643,
       "forward_attachments": []
     },
     {
@@ -268,9 +248,9 @@
       "value_stream": "meter_to_cash",
       "value_stream_label": "Meter to Cash",
       "epoch": 3,
-      "level_current": 0,
+      "level_current": 1,
       "level_target": 2,
-      "loop_stage": "idle",
+      "loop_stage": "build",
       "dial_inherited": 3,
       "expert_hour_status": "not_attempted",
       "depends_on": [
@@ -466,7 +446,7 @@
       "value_stream": "meter_to_cash",
       "value_stream_label": "Meter to Cash",
       "epoch": 3,
-      "level_current": 1,
+      "level_current": 2,
       "level_target": 3,
       "loop_stage": "build",
       "dial_inherited": 100,
@@ -505,7 +485,7 @@
     },
     {
       "id": "B8_discovered_price_sensitivity_holdout",
-      "name": "Price-sensitivity and attitudes DISCOVERED from observed responses to conversations and offers -- never read from a tag -- with a holdout group so 'this segment justifies its treatment' is proven by measured uplift rather than asserted, and misclassification cost is modelled. The company half of the continuous-engagement pair. BACKLOG.md B8 (Wave D).",
+      "name": "Price-sensitivity DISCOVERED from observed responses to renewal offers, never read from a tag. The company learns an offer's effect on the renewal decision from its own coin-drawn holdout, each row scored at RETENTION_OUTCOME_WINDOW_DAYS (35 days, SLC 14A), and decides on expected value under the published switching prior updated by its own closed rows, with deadweight costed in the decision. It does NOT claim a measured uplift: at the founders' scale the prior decides and holdout-off is value-maximising (Q6, EVPI ~GBP 10 a year), so the holdout's interval is a diagnostic and underpowered is a first-class verdict. The company half of the continuous-engagement pair. BACKLOG.md B8 (Wave D).",
       "lane": "B_commercial",
       "value_stream": "price_to_bill",
       "value_stream_label": "Price to Bill",
@@ -626,7 +606,7 @@
       "chain": null,
       "at_target": false,
       "stalled": true,
-      "stall_consecutive_unchanged": 1921,
+      "stall_consecutive_unchanged": 2165,
       "forward_attachments": [
         {
           "source": "docs/staging/done/PLANNER_MINTED_population_and_book_growth_2026-08-11.md",
@@ -689,7 +669,7 @@
       "level_target": 3,
       "loop_stage": "idle",
       "dial_inherited": 50,
-      "expert_hour_status": "not_attempted",
+      "expert_hour_status": "attempted_finding_open",
       "depends_on": [],
       "couples_with": [],
       "chain": null,
@@ -712,7 +692,7 @@
       "value_stream": "wholesale_to_price",
       "value_stream_label": "Wholesale to Price",
       "epoch": 2,
-      "level_current": 0,
+      "level_current": 2,
       "level_target": 3,
       "loop_stage": "idle",
       "dial_inherited": 3,
@@ -1107,7 +1087,7 @@
       "chain": null,
       "at_target": false,
       "stalled": true,
-      "stall_consecutive_unchanged": 3602,
+      "stall_consecutive_unchanged": 3642,
       "forward_attachments": []
     },
     {
@@ -1174,7 +1154,7 @@
       "chain": null,
       "at_target": false,
       "stalled": true,
-      "stall_consecutive_unchanged": 3602,
+      "stall_consecutive_unchanged": 3642,
       "forward_attachments": []
     },
     {
@@ -1196,7 +1176,7 @@
       "chain": null,
       "at_target": false,
       "stalled": true,
-      "stall_consecutive_unchanged": 3601,
+      "stall_consecutive_unchanged": 3642,
       "forward_attachments": []
     },
     {
@@ -1242,7 +1222,7 @@
       "chain": null,
       "at_target": false,
       "stalled": true,
-      "stall_consecutive_unchanged": 3602,
+      "stall_consecutive_unchanged": 3642,
       "forward_attachments": []
     },
     {
@@ -1547,7 +1527,7 @@
       "value_stream": "wholesale_to_price",
       "value_stream_label": "Wholesale to Price",
       "epoch": 3,
-      "level_current": 0,
+      "level_current": 1,
       "level_target": 3,
       "loop_stage": "build",
       "dial_inherited": 45,
@@ -1560,29 +1540,6 @@
       "at_target": false,
       "stalled": true,
       "stall_consecutive_unchanged": 1752,
-      "forward_attachments": []
-    },
-    {
-      "id": "PB5_pounds_or_percent_resolved",
-      "name": "",
-      "lane": "W2_customer_generator",
-      "value_stream": "price_to_bill",
-      "value_stream_label": "Price to Bill",
-      "epoch": 3,
-      "level_current": 0,
-      "level_target": 2,
-      "loop_stage": "build",
-      "dial_inherited": 80,
-      "expert_hour_status": "not_attempted",
-      "depends_on": [],
-      "couples_with": [
-        "PB4_engagement_separated_from_elasticity",
-        "B10_competitor_switching_response"
-      ],
-      "chain": null,
-      "at_target": false,
-      "stalled": true,
-      "stall_consecutive_unchanged": 1883,
       "forward_attachments": []
     },
     {
@@ -1618,7 +1575,7 @@
       "value_stream": "meter_to_cash",
       "value_stream_label": "Meter to Cash",
       "epoch": 4,
-      "level_current": 0,
+      "level_current": 1,
       "level_target": 3,
       "loop_stage": "idle",
       "dial_inherited": 45,
@@ -1822,7 +1779,7 @@
       "chain": null,
       "at_target": false,
       "stalled": true,
-      "stall_consecutive_unchanged": 519,
+      "stall_consecutive_unchanged": 763,
       "forward_attachments": []
     },
     {
@@ -1965,31 +1922,6 @@
       "at_target": false,
       "stalled": true,
       "stall_consecutive_unchanged": 669,
-      "forward_attachments": []
-    },
-    {
-      "id": "B12_writer_one_reads_its_margin_on_the_unit_rate_so_a_renewal_floor_is_its_true_unit_cost",
-      "name": "",
-      "lane": "B_commercial",
-      "value_stream": "price_to_bill",
-      "value_stream_label": "Price to Bill",
-      "epoch": 4,
-      "level_current": 1,
-      "level_target": 2,
-      "loop_stage": "build",
-      "dial_inherited": 90,
-      "expert_hour_status": "not_attempted",
-      "depends_on": [
-        "W3_3_the_network_charge_splits_per_unit_and_per_day"
-      ],
-      "couples_with": [
-        "B8_discovered_price_sensitivity_holdout",
-        "W3_3_the_network_charge_splits_per_unit_and_per_day"
-      ],
-      "chain": null,
-      "at_target": false,
-      "stalled": true,
-      "stall_consecutive_unchanged": 1066,
       "forward_attachments": []
     },
     {
@@ -2153,7 +2085,7 @@
       "chain": null,
       "at_target": false,
       "stalled": true,
-      "stall_consecutive_unchanged": 3601,
+      "stall_consecutive_unchanged": 3642,
       "forward_attachments": []
     },
     {
@@ -8420,6 +8352,74 @@
       "at_target": true,
       "stalled": true,
       "stall_consecutive_unchanged": 22,
+      "forward_attachments": []
+    },
+    {
+      "id": "B12_writer_one_reads_its_margin_on_the_unit_rate_so_a_renewal_floor_is_its_true_unit_cost",
+      "name": "",
+      "lane": "B_commercial",
+      "value_stream": "price_to_bill",
+      "value_stream_label": "Price to Bill",
+      "epoch": 4,
+      "level_current": 2,
+      "level_target": 2,
+      "loop_stage": "build",
+      "dial_inherited": 90,
+      "expert_hour_status": "not_attempted",
+      "depends_on": [
+        "W3_3_the_network_charge_splits_per_unit_and_per_day"
+      ],
+      "couples_with": [
+        "B8_discovered_price_sensitivity_holdout",
+        "W3_3_the_network_charge_splits_per_unit_and_per_day"
+      ],
+      "chain": null,
+      "at_target": true,
+      "stalled": true,
+      "stall_consecutive_unchanged": 1066,
+      "forward_attachments": []
+    },
+    {
+      "id": "PB5_pounds_or_percent_resolved",
+      "name": "",
+      "lane": "W2_customer_generator",
+      "value_stream": "price_to_bill",
+      "value_stream_label": "Price to Bill",
+      "epoch": 3,
+      "level_current": 2,
+      "level_target": 2,
+      "loop_stage": "build",
+      "dial_inherited": 80,
+      "expert_hour_status": "not_attempted",
+      "depends_on": [],
+      "couples_with": [
+        "PB4_engagement_separated_from_elasticity",
+        "B10_competitor_switching_response"
+      ],
+      "chain": null,
+      "at_target": true,
+      "stalled": true,
+      "stall_consecutive_unchanged": 1883,
+      "forward_attachments": []
+    },
+    {
+      "id": "G3_method_ip_worktree_retro",
+      "name": "Record the worktree-miss retro as durable method IP (5 findings + meta) in the casebook; wire Finding-1 trigger",
+      "lane": "G_data_learning",
+      "value_stream": "close_to_learn",
+      "value_stream_label": "Close to Learn",
+      "epoch": 2,
+      "level_current": 0,
+      "level_target": 0,
+      "loop_stage": "idle",
+      "dial_inherited": 2,
+      "expert_hour_status": "not_attempted",
+      "depends_on": [],
+      "couples_with": [],
+      "chain": null,
+      "at_target": true,
+      "stalled": false,
+      "stall_consecutive_unchanged": null,
       "forward_attachments": []
     }
   ],

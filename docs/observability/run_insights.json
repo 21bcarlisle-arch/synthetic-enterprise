@@ -1,34 +1,34 @@
 {
-  "git_hash": "372beda92f",
-  "generated_at": "2026-12-01T01:36:53.913132+00:00",
-  "net_margin_gbp": 430253.51,
-  "executive_summary": "Business survived the full 2016-2025 window including the 2021-22 crisis. Net margin \u00a3430,254 (rate withheld -- we cannot tell what share of revenue it is). Hedging cost \u00a3859,998 vs going naked (85% mandate price). 7775 bill shock events (1836 in crisis years); 15/23 retention offers accepted.",
+  "git_hash": "c43e7d34dc",
+  "generated_at": "2026-12-10T04:55:43.803223+00:00",
+  "net_margin_gbp": 475051.15,
+  "executive_summary": "Business survived the full 2016-2025 window including the 2021-22 crisis. Net margin \u00a3475,051 (rate withheld -- we cannot tell what share of revenue it is). Hedging cost \u00a3978,645 vs going naked (85% mandate price). 7501 bill shock events (1712 in crisis years); 15/20 retention offers accepted.",
   "insights": [
     {
       "area": "trading",
-      "headline": "Hedging cost \u00a3859,998 vs going naked (85% mandate price)",
-      "narrative": "Whole-run commodity basis: actual net \u00a3333,370 vs naked \u00a31,193,369. The 85% minimum hedge mandate cost \u00a3859,998 over the 10-year window. Worst year: 2023 (hedging cost \u00a3185,214 vs naked). Hedging reduces variance (survival objective) at the cost of expected P&L.",
+      "headline": "Hedging cost \u00a3978,645 vs going naked (85% mandate price)",
+      "narrative": "Whole-run commodity basis: actual net \u00a3386,178 vs naked \u00a31,364,822. The 85% minimum hedge mandate cost \u00a3978,645 over the 10-year window. Worst year: 2023 (hedging cost \u00a3194,450 vs naked). Hedging reduces variance (survival objective) at the cost of expected P&L.",
       "key_metrics": {
-        "whole_run_actual_net_gbp": 333370.23,
-        "whole_run_naked_net_gbp": 1193368.69,
-        "hedging_cost_gbp": -859998.47,
+        "whole_run_actual_net_gbp": 386177.62,
+        "whole_run_naked_net_gbp": 1364822.17,
+        "hedging_cost_gbp": -978644.55,
         "worst_year": "2023",
-        "worst_year_cost_gbp": -185214.35
+        "worst_year_cost_gbp": -194450.14
       }
     },
     {
       "area": "customers",
-      "headline": "7775 bill shock events (1836 in crisis years); 15/23 retention offers accepted",
-      "narrative": "Bill shocks across 2016-2025: 7775 events, 1416 extreme (>100%). 2021-22 accounted for 1836 shocks as wholesale prices spiked. Retention: 15/23 offers accepted (65%); 75 customers churned without an offer (margin guard blocked). Enterprise value: \u00a3169,259 across 192 accounts.",
+      "headline": "7501 bill shock events (1712 in crisis years); 15/20 retention offers accepted",
+      "narrative": "Bill shocks across 2016-2025: 7501 events, 1367 extreme (>100%). 2021-22 accounted for 1712 shocks as wholesale prices spiked. Retention: 15/20 offers accepted (75%); 76 customers churned without an offer (margin guard blocked). Enterprise value: \u00a3197,431 across 187 accounts.",
       "key_metrics": {
-        "total_bill_shocks": 7775,
-        "crisis_year_shocks": 1836,
-        "extreme_shocks_over_100pct": 1416,
-        "retention_offers": 23,
+        "total_bill_shocks": 7501,
+        "crisis_year_shocks": 1712,
+        "extreme_shocks_over_100pct": 1367,
+        "retention_offers": 20,
         "retained": 15,
-        "no_offer_churns": 75,
-        "total_churned": 250,
-        "enterprise_value_gbp": 169258.61
+        "no_offer_churns": 76,
+        "total_churned": 244,
+        "enterprise_value_gbp": 197431.3
       }
     },
     {
@@ -44,36 +44,36 @@
     },
     {
       "area": "financial",
-      "headline": "Net margin \u00a3430,254 (rate withheld -- we cannot tell what share of revenue it is)",
-      "narrative": "Gross margin \u00a31,262,282, net \u00a3430,254; the margin rate is withheld because the net and the revenue come from two different books. I&C customers contribute 0% of net margin (\u00a30); residential 100% (\u00a3430,254). Cost to serve: \u00a3320,459; net after CTS: \u00a3109,794.",
+      "headline": "Net margin \u00a3475,051 (rate withheld -- we cannot tell what share of revenue it is)",
+      "narrative": "Gross margin \u00a31,370,582, net \u00a3475,051; the margin rate is withheld because the net and the revenue come from two different books. I&C customers contribute 0% of net margin (\u00a30); residential 100% (\u00a3475,051). Cost to serve: \u00a3326,463; net after CTS: \u00a3148,589.",
       "key_metrics": {
-        "net_margin_gbp": 430253.51,
-        "gross_margin_gbp": 1262282.09,
-        "revenue_gbp": 2325908.26,
+        "net_margin_gbp": 475051.15,
+        "gross_margin_gbp": 1370582.0,
+        "revenue_gbp": 2555127.55,
         "net_margin_pct": null,
         "ic_net_margin_gbp": 0,
         "ic_net_pct_of_total": 0.0,
-        "cost_to_serve_gbp": 320459.23,
-        "net_after_cost_to_serve_gbp": 109794.29
+        "cost_to_serve_gbp": 326462.55,
+        "net_after_cost_to_serve_gbp": 148588.6
       }
     },
     {
       "area": "operations",
-      "headline": "37934 bills issued; service quality 0.913/1.0, clarity 0.809/1.0",
-      "narrative": "37934 bills issued over 2016-2025 (avg 3793/yr). Service quality: 0.913 (excellent). Bill clarity: 0.809 (good). Cost to serve: \u00a3320,459 portfolio total, \u00a31,669/account/run.",
+      "headline": "38753 bills issued; service quality 0.915/1.0, clarity 0.815/1.0",
+      "narrative": "38753 bills issued over 2016-2025 (avg 3875/yr). Service quality: 0.915 (excellent). Bill clarity: 0.815 (good). Cost to serve: \u00a3326,463 portfolio total, \u00a31,746/account/run.",
       "key_metrics": {
-        "bills_total": 37934,
-        "avg_clarity": 0.8092,
-        "service_quality_score": 0.9126,
-        "cost_to_serve_gbp": 320459.23,
-        "cost_to_serve_per_account_gbp": 1669.06
+        "bills_total": 38753,
+        "avg_clarity": 0.8149,
+        "service_quality_score": 0.9148,
+        "cost_to_serve_gbp": 326462.55,
+        "cost_to_serve_per_account_gbp": 1745.79
       }
     }
   ],
-  "coherence_narrative": "The dominant theme is crisis survival. The business survived the full 2016-2025 window including the 2021-22 energy crisis, with the 85% hedge mandate cost \u00a3859,998 vs going naked, 1836 bill shocks in the 2021-22 crisis, and 15/23 retention offers accepted. net margin \u00a3430,254 (rate withheld), with I&C customers contributing 0% of net margin. The hedging mandate limited worst-case downside at the cost of expected P&L in calmer years; the I&C book was the primary profit engine throughout. The book is well-diversified between residential and I&C segments.",
+  "coherence_narrative": "The dominant theme is crisis survival. The business survived the full 2016-2025 window including the 2021-22 energy crisis, with the 85% hedge mandate cost \u00a3978,645 vs going naked, 1712 bill shocks in the 2021-22 crisis, and 15/20 retention offers accepted. net margin \u00a3475,051 (rate withheld), with I&C customers contributing 0% of net margin. The hedging mandate limited worst-case downside at the cost of expected P&L in calmer years; the I&C book was the primary profit engine throughout. The book is well-diversified between residential and I&C segments.",
   "recommended_actions": [
     "I&C margin share 0%: diversified book -- maintain residential acquisition to keep I&C below 70% dependency",
-    "Hedge cost \u00a3859,998 over 10 years -- mandate is a survival insurance premium, not an expected-value strategy",
-    "1836 crisis-year bill shocks: consider tariff smoothing mechanism to spread 2021-22 wholesale spike across 2020-2023 for residential customers"
+    "Hedge cost \u00a3978,645 over 10 years -- mandate is a survival insurance premium, not an expected-value strategy",
+    "1712 crisis-year bill shocks: consider tariff smoothing mechanism to spread 2021-22 wholesale spike across 2020-2023 for residential customers"
   ]
 }

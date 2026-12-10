@@ -1,14 +1,14 @@
 {
   "meta": {
-    "generated_at": "2026-12-01T01:40:02Z",
-    "git_commit": "372beda92f",
-    "household_count": 602,
+    "generated_at": "2026-12-10T04:59:48Z",
+    "git_commit": "c43e7d34dc",
+    "household_count": 594,
     "note": "Auto-curated from real per-household timeline/reaction-chain/churn-accuracy data (WEBSITE_AS_SHOWCASE.md tab 4) -- no household is hand-picked."
   },
   "cases": [
     {
       "category": "Most eventful journey",
-      "headline": "308 timeline + reaction-chain entries on record",
+      "headline": "295 timeline + reaction-chain entries on record",
       "wall_side": "sim",
       "account_id": "SYN-2016-012",
       "base_account_id": "SYN-2016-012",
@@ -37,42 +37,42 @@
       "category": "Retention save, then churned anyway",
       "headline": "The company offered retention and won, then lost the account regardless",
       "wall_side": "company",
-      "account_id": "SYN-2016-332",
-      "base_account_id": "SYN-2016-332",
+      "account_id": "SYN-2016-582",
+      "base_account_id": "SYN-2016-582",
       "segment": "resi",
-      "commodity": "gas",
+      "commodity": "electricity",
       "link": {
-        "acc": "SYN-2016-332",
+        "acc": "SYN-2016-582",
         "tab": "timeline",
-        "year": 2021
+        "year": 2024
       }
     },
     {
       "category": "Heaviest arrears cascade",
-      "headline": "5 debt write-off event(s) in the arrears cascade",
+      "headline": "21 debt write-off event(s) in the arrears cascade",
       "wall_side": "company",
-      "account_id": "SYN-2016-556",
-      "base_account_id": "SYN-2016-556",
+      "account_id": "SYN-2016-518",
+      "base_account_id": "SYN-2016-518",
       "segment": "resi",
       "commodity": "electricity",
       "link": {
-        "acc": "SYN-2016-556",
+        "acc": "SYN-2016-518",
         "tab": "timeline",
-        "year": 2020
+        "year": 2025
       }
     },
     {
       "category": "Notable life event",
-      "headline": "Reemployed (2025) -- Real downstream drift: income stress high -> moderate; late-payment rate 75% -> 57%",
+      "headline": "Boiler replaced (2024) -- Usage moved -1% (avg 660 kWh/mo -> 655 kWh/mo)",
       "wall_side": "sim",
-      "account_id": "SYN-2016-441",
-      "base_account_id": "SYN-2016-441",
+      "account_id": "PROS-2021-0212",
+      "base_account_id": "PROS-2021-0212",
       "segment": "resi",
       "commodity": "electricity",
       "link": {
-        "acc": "SYN-2016-441",
+        "acc": "PROS-2021-0212",
         "tab": "timeline",
-        "year": 2025
+        "year": 2024
       }
     },
     {

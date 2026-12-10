@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T01:40:18.667217+00:00",
+  "generated_at": "2026-12-10T05:00:07.563557+00:00",
   "law_a": "The plan is a diagnostic and a tie-breaker, NEVER a target. Dates are forecasts; exit tests remain the ONLY gate. No atom may be promoted, and no verification shortened, to hit a forecast. Deviation from the plan is ALLOWED and expected -- re-rank on evidence -- but must be logged with a reason. See CLAUDE.md.",
   "confidence_tiers": {
     "1": "HIGH",
@@ -9,12 +9,52 @@
     "5": "COARSE"
   },
   "empirical_cycle_times": {
-    "transition_count": 390,
-    "median_cycle_days": 0.149,
+    "transition_count": 396,
+    "median_cycle_days": 0.157,
     "min_cycle_days": 0.002,
-    "max_cycle_days": 90.912,
+    "max_cycle_days": 121.497,
     "note": "Sub-1-day median across every observed level transition -- reflects dense agent-turn cadence (many turns/day), NOT literal human-scale build difficulty per level. The slowest transitions (up to ~0.9 days) correspond to atoms needing multiple Expert Hour passes (e.g. W5_1_banking_payment_rails' final L2->L3), which is the real signal in this data -- REVIEW ITERATIONS, not raw elapsed time, drive the slow tail.",
     "slowest_transitions": [
+      {
+        "atom_id": "EP5_settlement_true_ups",
+        "lane": "E_finance_treasury",
+        "epoch": 2,
+        "from_level": 0,
+        "to_level": 2,
+        "loop_stage_to": "idle",
+        "date": "2026-12-08T11:03:58Z",
+        "cycle_days": 121.497
+      },
+      {
+        "atom_id": "PB5_pounds_or_percent_resolved",
+        "lane": "W2_customer_generator",
+        "epoch": 3,
+        "from_level": 0,
+        "to_level": 1,
+        "loop_stage_to": "build",
+        "date": "2026-12-02T05:47:58Z",
+        "cycle_days": 95.951
+      },
+      {
+        "atom_id": "C30_advice_reaches_a_household",
+        "lane": "C_customer_ops",
+        "epoch": 4,
+        "from_level": 0,
+        "to_level": 1,
+        "loop_stage_to": "idle",
+        "date": "2026-12-01T18:06:19Z",
+        "cycle_days": 95.319
+      },
+      {
+        "atom_id": "G15_forward_curve_series_to_backtest_hedging_by_physics",
+        "lane": "E_finance_treasury",
+        "epoch": 3,
+        "from_level": 0,
+        "to_level": 1,
+        "loop_stage_to": "build",
+        "date": "2026-12-08T06:49:33Z",
+        "cycle_days": 92.961
+      },
       {
         "atom_id": "OPS6_scoped_publish_path_suite",
         "lane": "H_harness",
@@ -24,52 +64,12 @@
         "loop_stage_to": "build",
         "date": "2026-11-09T08:01:08Z",
         "cycle_days": 90.912
-      },
-      {
-        "atom_id": "B8_discovered_price_sensitivity_holdout",
-        "lane": "B_commercial",
-        "epoch": 3,
-        "from_level": 0,
-        "to_level": 1,
-        "loop_stage_to": "build",
-        "date": "2026-10-07T23:19:00+01:00",
-        "cycle_days": 70.181
-      },
-      {
-        "atom_id": "SP2_1_working_day_calculator",
-        "lane": "D_billing_metering",
-        "epoch": 2,
-        "from_level": 1,
-        "to_level": 2,
-        "loop_stage_to": "build",
-        "date": "2026-10-03T15:54:40+01:00",
-        "cycle_days": 61.174
-      },
-      {
-        "atom_id": "H40_full_suite_pollution_bisect",
-        "lane": "H_harness",
-        "epoch": 2,
-        "from_level": 0,
-        "to_level": 1,
-        "loop_stage_to": "build",
-        "date": "2026-10-07T16:54:38+01:00",
-        "cycle_days": 58.603
-      },
-      {
-        "atom_id": "SP2_2_rng_substream_primitive",
-        "lane": "G_data_learning",
-        "epoch": 2,
-        "from_level": 0,
-        "to_level": 1,
-        "loop_stage_to": "build",
-        "date": "2026-09-28T16:55:25+01:00",
-        "cycle_days": 56.268
       }
     ]
   },
   "critical_path_by_epoch": {
     "4": {
-      "open_atoms": 20,
+      "open_atoms": 19,
       "critical_chain": [
         "A4_sim_approver",
         "A5_tournament_fitness_mortality",
@@ -86,7 +86,7 @@
       "critical_chain_length": 2
     },
     "2": {
-      "open_atoms": 17,
+      "open_atoms": 16,
       "critical_chain": [
         "EP5_settlement_true_ups",
         "EP2_variance_learning_loop"
@@ -94,7 +94,7 @@
       "critical_chain_length": 2
     },
     "3": {
-      "open_atoms": 54,
+      "open_atoms": 53,
       "critical_chain": [
         "SITE6_knowledge_in_nav_glossary_dissolved",
         "SITE8_home_reordered_and_link_labels",
@@ -110,37 +110,37 @@
     }
   },
   "concurrency": {
-    "total_open_atoms": 95,
-    "code_free_discover_frame_atoms": 28,
-    "atoms_with_real_file_scope": 67,
-    "max_concurrent_width_overall": 79,
+    "total_open_atoms": 92,
+    "code_free_discover_frame_atoms": 27,
+    "atoms_with_real_file_scope": 65,
+    "max_concurrent_width_overall": 76,
     "per_epoch": {
       "4": {
-        "open_atoms": 20,
-        "max_concurrent_width": 17
+        "open_atoms": 19,
+        "max_concurrent_width": 16
       },
       "5": {
         "open_atoms": 4,
         "max_concurrent_width": 4
       },
       "2": {
-        "open_atoms": 17,
-        "max_concurrent_width": 16
+        "open_atoms": 16,
+        "max_concurrent_width": 15
       },
       "3": {
-        "open_atoms": 54,
-        "max_concurrent_width": 44
+        "open_atoms": 53,
+        "max_concurrent_width": 43
       }
     },
     "note": "Most open atoms today are DISCOVER/FRAME-stage with empty file_scope (code-free research/design work), which is why the arithmetic max width looks close to the full open-atom count -- this measures 'no file collision', not 'safe to run N engineers building code at once'. Real BUILD-stage file contention only shows up once these atoms declare non-empty file_scope on entering BUILD."
   },
   "director_hours": {
     "window_days": 3.0,
-    "from_rich_touches": 89,
-    "substantive_staged_doc_touches": 2582,
-    "routine_daemon_markers_excluded": 4292,
+    "from_rich_touches": 88,
+    "substantive_staged_doc_touches": 2607,
+    "routine_daemon_markers_excluded": 4293,
     "tier1_gates_closed_all_time": 8,
-    "estimated_director_hours_per_day": 362.57,
+    "estimated_director_hours_per_day": 365.99,
     "methodology": "Counts real artefacts from git history (from_rich_*.md messages + non-routine staged docs closed to docs/staging/done/ in the last 3 days), multiplied by an effort-per-touch ANCHORED to company/governance/decision_rights.py's own registered rate card (analogous tiers, not new invented figures) -- see EFFORT_ANCHOR_MINUTES in this script. This measures artefact COUNT precisely; effort-per-touch is an anchored estimate, not directly observed clock time (R9: label what's measured vs inferred).",
     "caveat": "This window (2026-07-10 to present) is CLAUDE.md's own time-boxed SPIKE_WEEKEND override -- an explicitly unusual high-throughput period, not necessarily the sustained steady-state rate once it reverts at the weekly reset."
   },
