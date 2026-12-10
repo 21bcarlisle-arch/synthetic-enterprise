@@ -201,7 +201,10 @@ backtest. The forward runs keep the ruled 2016-2025 fit.
    6 years fall inside the draws' 5th-95th percentile band. If the generator is right, each year
    lands inside with probability 0.9, so 5 or more of 6 happens 88.6% of the time [derived:
    binomial]; a generator whose band is too narrow fails. The 2022 question is asked separately, as
-   the share of draws whose annual gas mean reaches £100.3/MWh.
+   the share of draws whose annual gas mean reaches £100.3/MWh. *(Corrected 10 Dec: £100.3 is the
+   monthly IMF/TTF proxy's 2022 mean; the generator's daily path is SAP-shaped, and 2022's daily SAP
+   mean is £71.2/MWh (§2's own table). The prereg grades against SAP. Held-out years are 2019-2025,
+   n = 7, all complete, so 5 of 7 is 97.4%.)*
 
 **Prediction, written before any generator exists (9 Dec 2026):** a gas model fitted on any
 window ending 31 Dec 2018 puts **under 1% of draws** at or above 2022's annual gas mean, so the
@@ -209,6 +212,16 @@ generator **fails the 2022 question**. The weather statistics pass coverage once
 back decades. Gas volatility fails coverage for 2022 and possibly 2021. The finding will then be
 the steer's anticipated one: the gas-shock regime lies outside what history to 2018 implies, and
 needs its own regime.
+
+**Backtest result (10 Dec 2026) [measured]: the gate fails, on weather and on gas.** Prereg
+`docs/staging/records/SEAT_PREREG_THE_FORWARD_YEAR_GENERATOR_BACKTEST_ON_2019_2025_2026-12-10.md`, result
+`docs/staging/records/SEAT_RESULT_THE_FORWARD_YEAR_BACKTEST_FAILS_ON_A_WARMING_RECORD_AND_A_ONE_YEAR_GAS_POOL_2026-12-10.md`,
+runner `sim/forward_year_backtest.py`. Heating degree days miss five of seven years, every miss warm: a
+pool with no trend centres 2019-2025 near 1980-2018's mean. On gas, the BEIS 2018 low-high band held
+2 of 7 annual means (2019-20 below it, 2021-23 above); a log random walk from 2018 fitted on FRED
+2010-2018 held 4 of 7 and put 1.4% of draws [95% upper 2.3%] at or above 2022's SAP mean. A one-year
+gas pool cannot carry the seasonal shape or daily spread of other years (G3, G6, G7 fail in almost
+every year). Cold spells, cold still days, low-wind share, peak ratio and the HDD-gas coupling pass.
 
 ## 5. GAPs
 

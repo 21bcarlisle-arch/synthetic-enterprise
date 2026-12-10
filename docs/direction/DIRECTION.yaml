@@ -429,3 +429,26 @@ for_the_director:
   resolution: ''
   evidence: docs/market_research/how_gb_households_weigh_price_against_hassle_certainty_control_and_carbon_2026-12-09.md
     section 3. M3 forbids a rate 'the company or the scorer chooses'; a household's own drawn rate is neither.
+- id: the-forward-year-backtest-failed-fit-to
+  raised: '2026-12-10'
+  kind: strategy
+  decision_kind: curriculum
+  what: The forward-year backtest failed (fit to 2018, graded on 2019-2025). The gas level for forward
+    years is drawn uniform inside DESNZ's A-C band, as you ruled on 25 Oct. Applied at the 2018 vintage
+    (BEIS's 2018 band), that design held 2 of 7 years, missing 2019-20 below and 2021-23 above, and put
+    0 draws at 2022. Weather also missed warm in 5 of 7 years because the pool has no trend.
+  proposal: 'Two changes to the ruled forward design, each regraded against the same landed prereg before
+    any forward figure is published. (1) Weather: shift each pooled day by the record''s fitted temperature
+    trend to the target year (measured 82 HDD/decade over 1980-2018). (2) Gas: keep the DESNZ band as
+    the central range, give it tails from the record''s own year-to-year log dispersion (0.27-0.29/yr,
+    pre-2019), and add a labelled crisis regime whose entry probability is your curriculum value, swept
+    (no published base rate exists, K8 GAP 3).'
+  recommendation: 'I recommend you say yes to both: I build the weather trend and the band tails as fidelity
+    changes and regrade them, and I run the crisis regime at three labelled entry probabilities (0, 1
+    in 20 years, 1 in 10 years) until you pick one. Nothing forward is published until the regrade passes.'
+  holding: proceed
+  based_on: 0f1a9a9bb5
+  status: open
+  resolution: ''
+  evidence: docs/staging/records/SEAT_RESULT_THE_FORWARD_YEAR_BACKTEST_FAILS_ON_A_WARMING_RECORD_AND_A_ONE_YEAR_GAS_POOL_2026-12-10.md;
+    docs/staging/SEAT_FINDING_A_UNIFORM_DRAW_IN_AN_OFFICIAL_GAS_BAND_COVERED_TWO_OF_SEVEN_YEARS_2026-12-10.md
