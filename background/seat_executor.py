@@ -909,7 +909,8 @@ def ensure_worktree(base: str) -> Path:
     else:
         subprocess.run(["git", "fetch", "--quiet", "origin"],
                        cwd=str(WORKTREE), capture_output=True, timeout=300)
-        salvage_worktree({"path": str(WORKTREE), "branch": None})
+        salvaged = salvage_worktree({"path": str(WORKTREE), "branch": None})
+        continue_died_landings(salvaged, WORKTREE)
         subprocess.run(["git", "reset", "--hard", "-q", base],
                        cwd=str(WORKTREE), check=True, capture_output=True, timeout=300)
         subprocess.run(["git", "clean", "-qfd"],
@@ -1249,6 +1250,8 @@ def settle_landing_in_flight(*, running=None) -> str | None:
         moved, why = subject_moved(work_id, rec.get("base") or "", float(rec.get("started") or 0))
         if not moved:
             moved, why = _signal_moved(rec, why)
+        if not moved:
+            record_died_landing(rec)
         how = f"{rec.get('how')}, landing settled after {rec.get('unit')} exited"
         _ran, detail = _conclude(work_id, rec.get("base") or "", float(rec.get("started") or 0),
                                  how, bool(rec.get("tick_released")), moved, why)
@@ -1257,6 +1260,145 @@ def settle_landing_in_flight(*, running=None) -> str | None:
     except Exception as exc:  # noqa: BLE001 - named in the log
         log(f"the landing in flight could not be settled ({exc!r}); {in_flight_file()} is left")
         return None
+
+
+def died_landings_file() -> Path:
+    """Landings that exited without reaching origin, waiting for the salvage that names their work.
+    Outside the shared tree, beside `in_flight_file()`."""
+    from background import bounded_landing as bl
+    return bl.in_flight_dir() / "se-seat-executor-died-landings.json"
+
+
+_REFUSED_PATH_LINE = re.compile(r"^\s+(\S+)\s+\[")
+
+
+def refusal_of(log_text: str, landed_paths: list[str]) -> tuple[str, list[str]]:
+    """The refusal line of a landing's log and the landed paths its refusal block names.
+
+    `surgical_land` prints `[surgical-land] REFUSED: ` and, for a gate refusal, puts the gate's own
+    verdict on the next line, so an empty remainder takes the next non-empty line. A refused path is
+    one the gate prints indented with its tag (`  path  [strict_symbol_subset]`); the hunk-count
+    advice after it names paths that were NOT refused (on 10 Dec, the held-back door test beside the
+    one stale copy) and is not in that shape. A log with no REFUSED line (a kill, a promotion that
+    lost) gives its last line, said as such."""
+    lines = log_text.splitlines()
+    at = next((i for i, ln in enumerate(lines) if "REFUSED" in ln), None)
+    if at is None:
+        tail = next((ln.strip() for ln in reversed(lines) if ln.strip()), "")
+        return f"no REFUSED line; the log ends: {tail or '(empty log)'}", []
+    line = lines[at].strip()
+    if line.endswith(":"):
+        line += " " + next((ln.strip() for ln in lines[at + 1:] if ln.strip()), "")
+    named = {m.group(1) for ln in lines[at + 1:] if (m := _REFUSED_PATH_LINE.match(ln))}
+    return line, [p for p in landed_paths if p in named]
+
+
+def record_died_landing(rec: dict) -> dict | None:
+    """Queue a settled landing that did not reach origin for `continue_died_landings`. Never raises.
+
+    The salvage that keeps its work is made later, by the next turn's `ensure_worktree` (20 minutes
+    later for 1796891722), so the row cannot be written here: this is the half that knows the
+    refusal, that one is the half that knows the sha."""
+    from background import bounded_landing as bl
+    try:
+        unit = rec.get("unit") or ""
+        unit_rec = {}
+        try:
+            unit_rec = json.loads(bl.in_flight_record(unit).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
+        log_path = unit_rec.get("log") or f"/var/tmp/{unit}.log"
+        try:
+            argv = json.loads(Path(f"/var/tmp/{unit}.argv.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            argv = []
+        paths = [a for i, a in enumerate(argv) if isinstance(a, str) and not a.startswith("-")
+                 and (i == 0 or argv[i - 1] != "-m") and "\n" not in a]
+        try:
+            text = Path(log_path).read_text(encoding="utf-8", errors="replace")
+        except OSError as exc:
+            text = f"(the landing's log {log_path} could not be read: {exc})"
+        refusal, refused = refusal_of(text, paths)
+        died = {"work_id": rec.get("work_id") or "", "unit": unit, "log": log_path,
+                "base": rec.get("base") or "", "refusal": refusal, "refused_paths": refused,
+                "landed_paths": paths, "settled_at": time.time()}
+        f = died_landings_file()
+        try:
+            queue = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            queue = []
+        guard_live_ledger_write(f, writer="seat_executor.record_died_landing").write_text(
+            json.dumps([*queue, died]), encoding="utf-8")
+        log(f"DIED LANDING {died['work_id']} in {unit}: {refusal} -- queued for a continuation "
+            "naming its salvage")
+        return died
+    except Exception as exc:  # noqa: BLE001 - named in the log
+        log(f"the died landing of {rec.get('work_id')} could not be queued ({exc!r})")
+        return None
+
+
+def _salvage_sha(salvaged: dict, tree: Path) -> str | None:
+    """The commit holding the worktree's unlanded work: this reset's own salvage, or a HEAD that a
+    `fork_salvage` sweep already committed (then this salvage is a NOOP)."""
+    if salvaged.get("action") == "SALVAGED" and salvaged.get("sha"):
+        return salvaged["sha"]
+    head = subprocess.run(["git", "log", "-1", "--format=%h %s"], cwd=str(tree),
+                          capture_output=True, text=True, timeout=60)
+    sha, _, subject = (head.stdout or "").strip().partition(" ")
+    return sha if head.returncode == 0 and subject.startswith("SALVAGE(auto)") else None
+
+
+def continue_died_landings(salvaged: dict, tree: Path, *, hand_off=None) -> list[dict]:
+    """Write one `seat_continuation` row per queued died landing, naming the salvage that holds its
+    work, before the reset. Returns the rows written. Never raises.
+
+    WHY (10 Dec): three finished builds in fourteen hours died at a gate and were reset into salvage
+    on no remote ref -- 25d8b7aa13, 062ccde313, 47899894d7 -- and each was found by a seat reading
+    this log, or rebuilt. The salvage also gets a local ref, so it outlives the reflog."""
+    try:
+        queue = json.loads(died_landings_file().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    rows = []
+    try:
+        if hand_off is None:
+            from background.seat_continuation import hand_off
+        sha = _salvage_sha(salvaged, tree)
+        if sha:
+            subprocess.run(["git", "update-ref", f"refs/salvage/seat-executor/{sha}", sha],
+                           cwd=str(tree), capture_output=True, timeout=60)
+        for died in queue:
+            wid = died.get("work_id") or "(no claim)"
+            if not sha:
+                log(f"DIED LANDING {wid} ({died.get('unit')}) HAS NO SALVAGE: the worktree was "
+                    f"clean and its HEAD is no salvage commit ({salvaged.get('action')}: "
+                    f"{salvaged.get('reason', '')}); its work is not recoverable from this tree")
+                continue
+            refused = ", ".join(died.get("refused_paths") or []) or "(none named in the log)"
+            row = {
+                "work_id": f"{wid[:80]}-lands-from-{sha}",
+                "what": (f"land from salvage {sha}; do not rebuild. The executor's landing of {wid} "
+                         f"died in {died.get('unit')}: {(died.get('refusal') or '').rstrip('.')}. Refused path(s): "
+                         f"{refused}. `git show --stat {sha}` names the finished work (kept at "
+                         f"refs/salvage/seat-executor/{sha}); remedy the refusal by the door its "
+                         f"log prints ({died.get('log')}), then land the rest from the salvage."),
+                "why": ("A finished build that dies at a gate is reset into salvage on no remote "
+                        "ref; without this row a seat finds it only by reading the executor log, "
+                        "or rebuilds it."),
+                "done_means": (f"the content of salvage {sha} for {wid} is on origin/main, or this "
+                               "row is retired naming why that content is no longer wanted."),
+            }
+            try:
+                hand_off(row["work_id"], row["what"], row["why"], row["done_means"])
+                rows.append(row)
+                log(f"CONTINUATION FROM SALVAGE: {row['work_id']} -- {row['what'][:300]}")
+            except Exception as exc:  # noqa: BLE001 - named in the log
+                log(f"DIED LANDING {wid}: salvage {sha} holds it, but the continuation was "
+                    f"refused ({exc!r})")
+        died_landings_file().unlink(missing_ok=True)
+    except Exception as exc:  # noqa: BLE001 - named in the log; the queue is left for next reset
+        log(f"the died-landing queue could not be continued ({exc!r})")
+    return rows
 
 
 def run_once(*, dry_run: bool = False, now: float | None = None) -> tuple[bool, str]:

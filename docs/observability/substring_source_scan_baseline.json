@@ -1947,6 +1947,18 @@
       "function": "empty_streaks",
       "subject": "unknown",
       "why_frozen": "reads docs/observability/seat-executor-log.md, the executor's markdown log reached through _shared_tree_log, and never Python. The census cannot resolve that path expression, so it grades the subject unknown. The regex is the log's own turn-line pattern, the same one ids_run_since applies. Added by hand, not by --freeze."
+    },
+    {
+      "path": "background/seat_executor.py",
+      "function": "refusal_of",
+      "subject": "unknown",
+      "why_frozen": "reads a landing unit's log (/var/tmp/longjob-land-*.log, the path its in-flight record names) and never Python. The census grades the subject unknown because the path is read from a record. The matches are surgical_land's REFUSED line and the gate's indented `path  [tag]` lines. Added by hand, not by --freeze."
+    },
+    {
+      "path": "background/seat_executor.py",
+      "function": "record_died_landing",
+      "subject": "unknown",
+      "why_frozen": "reads a landing unit's log (/var/tmp/longjob-land-*.log, the path its in-flight record names) and never Python. The census grades the subject unknown because the path is read from a record. The matches are surgical_land's REFUSED line and the gate's indented `path  [tag]` lines. Added by hand, not by --freeze."
     }
   ]
 }
