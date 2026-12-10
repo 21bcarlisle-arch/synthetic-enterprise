@@ -75,6 +75,8 @@ import hashlib
 import math
 import random
 from enum import Enum
+from functools import lru_cache
+from statistics import NormalDist
 
 from simulation.household import household_of
 
@@ -120,7 +122,13 @@ assert set(_ENGAGEMENT_ASCENDING) == set(ENGAGEMENT_POPULATION_SHARE) == set(Eng
 def engagement_level_for_customer(customer_id: str) -> EngagementLevel:
     """Deterministic per-customer engagement archetype, stable for the
     customer's whole tenure (a persistent behavioural trait, not redrawn
-    per renewal)."""
+    per renewal).
+
+    With `ENGAGEMENT_COVARIATE_COUPLING` on, it is the projection of the coupled propensity below
+    (older and C2DE households less often ACTIVE, the ratified shares exact). Off, it is the
+    uncoupled roll, kept as the one-variable twin for the step 1b(a) preregistration."""
+    if ENGAGEMENT_COVARIATE_COUPLING:
+        return engagement_level_from_propensity(_coupled_engagement_propensity(customer_id))
     rng = random.Random(f"engagement_{customer_id}")
     roll = rng.random()
     cumulative = 0.0
@@ -160,9 +168,10 @@ def engagement_level_for_customer(customer_id: str) -> EngagementLevel:
 # evidence, stated as an assumption and NOT presented as anchored. The bin
 # BOUNDARIES are ratified; the density between them is not. A consequence worth
 # stating plainly: with uniform within-bin density the population-level latent
-# is exactly uniform[0,1), i.e. today the propensity reads as a household's
-# engagement PERCENTILE in the book, and carries no more information than the
-# bin it projects to. That is the honest level of this increment.
+# is exactly uniform[0,1), i.e. the propensity reads as a household's
+# engagement PERCENTILE in the book. (Superseded 10 Dec by the coupled latent
+# below, which is still uniform in the population but now carries the age and
+# grade gradient; the substream path is kept for the uncoupled twin.)
 # Also R10/open: whether the construct is truly continuous or a 2-3 component
 # mixture (§3.2 item 2) -- the Ofgem duration split is consistent with both.
 #
@@ -226,10 +235,133 @@ def engagement_propensity_for_customer(customer_id: str) -> float:
     the position WITHIN that bin is drawn, from its own named substream. The
     refinement identity therefore holds by construction for every customer_id
     (see `engagement_level_from_propensity`)."""
+    if ENGAGEMENT_COVARIATE_COUPLING:
+        return _coupled_engagement_propensity(customer_id)
     level = engagement_level_for_customer(customer_id)
     low, high = engagement_propensity_bounds(level)
     position = _engagement_propensity_substream(customer_id).random()
     return low + position * (high - low)
+
+
+# ---------------------------------------------------------------------------
+# Household utility step 1b(a), 10 Dec: WHO is engaged follows age and social grade.
+# K8 page: docs/market_research/how_gb_households_weigh_their_needs_second_pass_2026-12-10.md §9.9.
+#
+# The uncoupled roll put a pensioner-present C2DE household in ACTIVE as often as anyone. Ofgem's
+# 2019 survey finds the unengaged older and more C2DE. The coupling is an ordered probit,
+#     z = b_p * pensioner_present + b_c * C2DE + eps,   eps = PHI^-1(1 - roll on `engagement_{id}`),
+# and the propensity is the POPULATION CDF of z. So the propensity is still uniform on [0, 1), the
+# ratified 20/35/45 cut-points still give the ratified shares exactly, and b = 0 puts every household
+# in the bin it held before. b is fitted at import so that the world's MARGINAL odds ratio, unengaged
+# (DISENGAGED + PASSIVE) against ACTIVE, equals the survey's on each trait. It transfers the odds
+# ratio, not the shares, because the world's base rates are not the survey's (§9.9 choice 3).
+# The survey carries no 65+ for a household, so pensioner-present stands in (GAP 8). Its C2DE is
+# NS-SEC L10-L15 here (GAP-E2). The DISENGAGED/PASSIVE split inside the unengaged is the probit's,
+# not evidenced (GAP-E1).
+# ---------------------------------------------------------------------------
+ENGAGEMENT_COVARIATE_COUPLING = True
+
+#: Ipsos MORI for Ofgem, Consumer Engagement Survey 2019 (Feb 2020), p. 20, "Who's engaging (or not)?".
+#: Bases: 1,924 engaged and 2,077 unengaged of 4,001 (p. 22). Shares of each group aged 65+ and C2DE.
+OFGEM_2019_ENGAGEMENT_PROFILE: dict[str, dict[str, float]] = {
+    "pensioner": {"engaged": 0.24, "unengaged": 0.34},
+    "c2de": {"engaged": 0.36, "unengaged": 0.52},
+}
+#: NS-SEC bands standing in for NRS C2DE: L10-L13 (`routine_semi`) and L14-L15 (`unemployed_student`).
+C2DE_NSSEC_BANDS: frozenset[str] = frozenset({"routine_semi", "unemployed_student"})
+
+_UNIT_NORMAL = NormalDist()
+#: The open interval (0, 1): keeps PHI^-1 finite at a roll of exactly 0.0, and the propensity below 1.0.
+_JUST_ABOVE_ZERO = math.nextafter(0.0, 1.0)
+_JUST_BELOW_ONE = math.nextafter(1.0, 0.0)
+
+
+def _odds_ratio(shares: dict[str, float]) -> float:
+    unengaged, engaged = shares["unengaged"], shares["engaged"]
+    return (unengaged / (1.0 - unengaged)) / (engaged / (1.0 - engaged))
+
+
+@lru_cache(maxsize=1)
+def _covariate_cells() -> tuple[tuple[int, int, float], ...]:
+    """(pensioner, c2de, population weight) for the four cells. The two traits are drawn apart in
+    the world, so the weight is the product of their population shares."""
+    from simulation.demand_model import PENSIONER_PRESENT_POPULATION_SHARE
+    from simulation.population_draw import nssec_band_population_shares
+
+    p_pensioner = PENSIONER_PRESENT_POPULATION_SHARE
+    bands = nssec_band_population_shares()
+    p_c2de = sum(share for band, share in bands.items() if band in C2DE_NSSEC_BANDS) / sum(bands.values())
+    return tuple(
+        (p, c, (p_pensioner if p else 1.0 - p_pensioner) * (p_c2de if c else 1.0 - p_c2de))
+        for p in (0, 1) for c in (0, 1)
+    )
+
+
+def _population_cdf(z: float, shifts: tuple[float, float]) -> float:
+    b_p, b_c = shifts
+    return sum(w * _UNIT_NORMAL.cdf(z - (b_p * p + b_c * c)) for p, c, w in _covariate_cells())
+
+
+def _marginal_odds_ratios(shifts: tuple[float, float]) -> tuple[float, float]:
+    """The world's odds ratio, unengaged against engaged, on pensioner and on C2DE, for given shifts."""
+    from scipy.optimize import brentq
+
+    unengaged_share = 1.0 - ENGAGEMENT_POPULATION_SHARE[EngagementLevel.ACTIVE]
+    cut = brentq(lambda t: _population_cdf(t, shifts) - unengaged_share, -40.0, 40.0)
+    b_p, b_c = shifts
+    ratios = []
+    for index in (0, 1):
+        un = sum(w * _UNIT_NORMAL.cdf(cut - (b_p * p + b_c * c))
+                 for p, c, w in _covariate_cells() if (p, c)[index])
+        en = sum(w * (1.0 - _UNIT_NORMAL.cdf(cut - (b_p * p + b_c * c)))
+                 for p, c, w in _covariate_cells() if (p, c)[index])
+        ratios.append(_odds_ratio({"unengaged": un / unengaged_share,
+                                   "engaged": en / (1.0 - unengaged_share)}))
+    return ratios[0], ratios[1]
+
+
+@lru_cache(maxsize=1)
+def engagement_covariate_shifts() -> tuple[float, float]:
+    """(b_pensioner, b_c2de), fitted to the survey's two odds ratios. Both come out negative:
+    the trait lowers the latent, so the household is less often ACTIVE. Refuses if the fit misses."""
+    from scipy.optimize import fsolve
+
+    targets = (_odds_ratio(OFGEM_2019_ENGAGEMENT_PROFILE["pensioner"]),
+               _odds_ratio(OFGEM_2019_ENGAGEMENT_PROFILE["c2de"]))
+    solution = fsolve(lambda x: [a - b for a, b in zip(_marginal_odds_ratios((x[0], x[1])), targets)],
+                      [-0.3, -0.3], xtol=1e-12)
+    shifts = (float(solution[0]), float(solution[1]))
+    achieved = _marginal_odds_ratios(shifts)
+    if any(abs(a - t) > 1e-6 for a, t in zip(achieved, targets)):
+        raise ValueError(f"engagement shift fit missed: odds ratios {achieved} against {targets}")
+    return shifts
+
+
+@lru_cache(maxsize=None)
+def engagement_covariates(customer_id: str, base_seed: int) -> tuple[bool, bool]:
+    """(pensioner_present, c2de) for the household: the same draws the rest of the world reads."""
+    from simulation.dwelling_records import composition_cuts_for
+    from simulation.population_draw import nssec_band_for_customer
+
+    pensioner, _employed = composition_cuts_for(customer_id)
+    return bool(pensioner), nssec_band_for_customer(customer_id, base_seed) in C2DE_NSSEC_BANDS
+
+
+@lru_cache(maxsize=None)
+def _coupled_propensity_at(customer_id: str, base_seed: int) -> float:
+    roll = random.Random(f"engagement_{customer_id}").random()
+    u = min(max(1.0 - roll, _JUST_ABOVE_ZERO), _JUST_BELOW_ONE)
+    pensioner, c2de = engagement_covariates(customer_id, base_seed)
+    shifts = engagement_covariate_shifts()
+    z = shifts[0] * pensioner + shifts[1] * c2de + _UNIT_NORMAL.inv_cdf(u)
+    return min(_population_cdf(z, shifts), _JUST_BELOW_ONE)
+
+
+def _coupled_engagement_propensity(customer_id: str) -> float:
+    """At the seed the run's book was drawn at, so the C2DE read here is the household's own."""
+    from simulation.live_population import run_base_seed
+
+    return _coupled_propensity_at(customer_id, run_base_seed())
 
 
 def engagement_level_from_propensity(propensity: float) -> EngagementLevel:

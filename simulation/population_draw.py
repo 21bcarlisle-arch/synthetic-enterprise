@@ -1714,6 +1714,38 @@ def low_carbon_adoption_eligibility_multipliers_by_asset(
     }
 
 
+def nssec_band_population_shares() -> Dict[str, float]:
+    """The population share of each NS-SEC band `nssec_band_for_customer` draws: the Census
+    tenure-by-NS-SEC conditional weighted by the world's own tenure marginal, so it is the exact
+    expectation of that draw, not a second source."""
+    from simulation.household_segments import TENURE_POPULATION_SHARE
+
+    tenure_share: Dict[str, float] = {}
+    for base, share in TENURE_POPULATION_SHARE.items():
+        if base in _TENURE_TYPE_TO_COHORT:
+            tenure_share[_TENURE_TYPE_TO_COHORT[base]] = share
+        else:
+            tenure_share["own_outright"] = share * _OWNER_OUTRIGHT_SHARE_WITHIN_OWNERS
+            tenure_share["own_mortgage"] = share * (1.0 - _OWNER_OUTRIGHT_SHARE_WITHIN_OWNERS)
+    shares: Dict[str, float] = {}
+    for tenure, weight in tenure_share.items():
+        conditional = block_weights_for_tenure("nssec", tenure)
+        total = sum(conditional.values())
+        for band, w in conditional.items():
+            shares[band] = shares.get(band, 0.0) + weight * w / total
+    return shares
+
+
+def nssec_band_for_customer(customer_id: str, base_seed: int) -> str:
+    """The household's NS-SEC band, the one `assign_cohort` carries, without drawing the rest of the
+    cohort. Engagement reads it on every renewal (`household_segments`), and the whole cohort costs a
+    curriculum load and a region draw it does not need."""
+    return _weighted_choice(
+        _cohort_substream(customer_id, base_seed, "nssec"),
+        block_weights_for_tenure("nssec", cohort_tenure_for_customer(customer_id, base_seed)),
+    )
+
+
 @dataclass(frozen=True)
 class Cohort:
     """A customer's SIM-truth cohort cell (9 of the schema's 12 axes -- solar_PV/
@@ -1760,10 +1792,7 @@ def assign_cohort(customer_id: str, base_seed: int, *, region: Optional[str] = N
         _cohort_substream(customer_id, base_seed, "cars"),
         block_weights_for_tenure("cars", tenure),
     )
-    nssec = _weighted_choice(
-        _cohort_substream(customer_id, base_seed, "nssec"),
-        block_weights_for_tenure("nssec", tenure),
-    )
+    nssec = nssec_band_for_customer(customer_id, base_seed)
 
     if region is None:
         region = draw_region_for_customer(customer_id, base_seed, c)

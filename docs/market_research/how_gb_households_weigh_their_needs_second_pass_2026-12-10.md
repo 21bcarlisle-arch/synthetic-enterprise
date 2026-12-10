@@ -183,6 +183,86 @@ leaving is itself a supplier policy, so a haggling trait reveals itself only whe
   (noise ≥ about half) but no source decomposes it for energy.
 - **GAP-U5.** A pinned between-household utility scale. No source supplies one; the design must report without one.
 
+### 9.9 How the world's engagement propensity takes the age and grade gradient (K8 for step 1b(a), 10 Dec)
+
+*Written before the build. This is the knowledge page cited by the step 1b(a) commit.*
+
+**Re-read, not transcribed (P).** The §9.5 figures were checked against the primary on 10 Dec: Ipsos MORI for
+Ofgem, *Consumer Engagement Survey 2019* (Feb 2020), p. 20, "Who's engaging (or not)?". Its base is "all
+engaged/unengaged consumers: 1924 ; 2077" of 4,001 (p. 22). The glossary on p. 12 defines **P12M engaged** as
+"switched supplier, tariff, or compared in the past 12 months" and **P12M unengaged** as "none of the above actions
+in the past 12 months". The page gives three profiles:
+
+| | engaged | unengaged |
+|---|---|---|
+| aged 65+ | 24% | 34% (significantly higher, and up between waves) |
+| C2DE | 36% | 52% |
+| owner occupier | 70% | 58% |
+| rent from local authority | 14% | 24% (read from the chart; layout ambiguous to ±1 point) |
+
+So 52% of respondents were unengaged (2,077 / 4,001, unweighted).
+
+**What the rules require.** No regulatory requirement applies. This is a property of the world's households, not of
+any supplier capability.
+
+**What the world held before this change.** `simulation.household_segments.engagement_level_for_customer` put each
+household in ACTIVE, PASSIVE or DISENGAGED (45 / 35 / 20%, R13-ratified, Ofgem RMI Oct 2025) from a uniform roll
+keyed on the id alone. It was independent of every other trait, so a pensioner-present C2DE household was as likely
+to be ACTIVE as anyone else, which the table above contradicts.
+
+**The choices the design makes, and why.**
+
+1. **Only who is engaged moves. How many does not.** The ratified shares stay exact in the population by
+   construction. The latent is an ordered probit, `z = b_p·pensioner_present + b_c·C2DE + ε`, where ε is the
+   standard-normal image of the existing `engagement_{id}` roll. The propensity is the *population* CDF of z, so it
+   stays uniform on [0, 1) and the existing bin cut-points (0.20, 0.55) still give 20 / 35 / 45. With b = 0 every
+   household lands in exactly the bin it held before, so the old world is the b = 0 case, not a different model.
+2. **The covariates are the two the world holds.** Pensioner-present (`dwelling_records.composition_cuts_for`)
+   stands in for "respondent aged 65+", because the world carries no age band (GAP 8). C2DE is the household's NS-SEC
+   band `routine_semi` or `unemployed_student` (L10-L15), drawn at the run's own base seed. **The crosswalk is
+   approximate** (GAP-E2 below): NRS social grade is not NS-SEC. Lower supervisory (L10-L11) sits partly in C1,
+   students (L15) are mostly C1, and retired people are graded on their former occupation in both schemes. The world
+   gives 39.0% C2DE against the survey's ≈44%.
+3. **What transfers is the odds ratio, not the shares.** The world's base rates differ from the survey's: 31.0%
+   pensioner-present against ≈29% of respondents 65+, and 39.0% against ≈44% C2DE. So b is fitted to make the
+   world's *marginal* odds ratio between unengaged and engaged equal the survey's: **1.63** for age
+   ((34/66)/(24/76)) and **1.93** for C2DE ((52/48)/(36/64)). The fit gives **b_p = −0.311, b_c = −0.412**. It is
+   computed at import from the four published percentages. It is not a typed constant.
+4. **Survey "unengaged" maps to DISENGAGED + PASSIVE (55%).** The survey's unengaged are 52%. The fit barely
+   depends on the boundary: across an unengaged share of 50-60%, b_p runs from −0.312 to −0.308 and b_c from −0.414
+   to −0.409.
+5. **One latent orders all three bins.** The survey separates only engaged from unengaged. The split between
+   DISENGAGED and PASSIVE inside the unengaged follows from the ordered probit and is not separately evidenced
+   (GAP-E1).
+6. **The two traits are independent in the world but not in the survey.** In the world pensioner-present and NS-SEC
+   are drawn apart. Fitting marginal odds ratios in such a world reproduces the published marginals, and it puts
+   slightly too much of the gradient on each trait alone. The bias is small and has an unknown sign, and it is
+   named here.
+
+**Resulting bin shares by group (printed before the build).** These are computed from the fitted b. Each row's
+population weight is P(pensioner) × P(C2DE):
+
+| pensioner, C2DE | weight | DISENGAGED | PASSIVE | ACTIVE | mean active-renewal p |
+|---|---|---|---|---|---|
+| no, no | 0.421 | 0.130 | 0.319 | 0.551 | 0.378 |
+| no, yes | 0.269 | 0.238 | 0.374 | 0.388 | 0.331 |
+| yes, no | 0.189 | 0.208 | 0.365 | 0.427 | 0.343 |
+| yes, yes | 0.121 | 0.344 | 0.380 | 0.275 | 0.297 |
+| population | 1.000 | 0.200 | 0.350 | 0.450 | 0.349 (unchanged) |
+
+**An untargeted check.** Tenure was not fitted. The world draws NS-SEC conditional on tenure, so the C2DE coupling
+induces a tenure gradient of its own. The survey's 70% against 58% owner-occupier, and 14% against 24% renting from a
+local authority, is the test this design can fail. The prereg record states the prediction, and the build commit
+reports the reading.
+
+**GAPs added.**
+- **GAP-E1.** How DISENGAGED and PASSIVE split inside the survey's unengaged, by age and grade. The ordered probit
+  assumes the same shift.
+- **GAP-E2.** A published NS-SEC to NRS social grade crosswalk at household level. Until one is read, C2DE is
+  NS-SEC L10-L15.
+- **GAP-E3.** Whether the gradient applies to the RMI stock definition (on a default tariff for 3+ years) as it does
+  to the survey's 12-month action definition. The world's bins are RMI-anchored and the gradient is from the survey.
+
 ## Sources read by this pass and not listed on the first page
 
 - Rommel, J., Sagebiel, J. and Müller, J. R. (2015), *Quality uncertainty and the market for renewable energy:

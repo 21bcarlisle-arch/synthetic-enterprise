@@ -1,18 +1,18 @@
 {
   "available": true,
-  "generated_at": "2026-12-10T04:59:50Z",
+  "generated_at": "2026-12-10T21:36:37Z",
   "published_from": {
-    "commit": "f9c0fdcde63156b15087f13d45a99a21d5114ec8",
+    "commit": "0d1c750ebc5dbadedcdf3eaadd52e7f07430d595",
     "tree_was_clean": false,
-    "inputs_are_the_committed_bytes": true,
+    "inputs_are_the_committed_bytes": false,
     "inputs": [
       {
         "path": "simulation/household_segments.py",
-        "state": "committed"
+        "state": "modified"
       },
       {
         "path": "simulation/population_draw.py",
-        "state": "committed"
+        "state": "modified"
       },
       {
         "path": "simulation/live_population.py",
@@ -27,9 +27,9 @@
         "state": "committed"
       }
     ],
-    "reason": "every input named here matches this commit, but the tree carried other uncommitted changes, and this generator reads more than the paths it names \u2014 so standing at this commit may still not reproduce this feed"
+    "reason": "read off the working tree, not out of this commit: simulation/household_segments.py, simulation/population_draw.py \u2014 standing at this commit will not reproduce this feed"
   },
-  "headline": "Of the 93 disengaged households on the book -- the long-default tail, the least likely to choose at a renewal -- 39 are MORE price-sensitive than the book's average household. Whether a household shops and how far price moves it once it does are two different facts in this world: across 465 households their rank correlation is +0.01, inside the -0.09 to +0.09 that shuffling the pairs produces.",
+  "headline": "Of the 95 disengaged households on the book -- the long-default tail, the least likely to choose at a renewal -- 35 are MORE price-sensitive than the book's average household. Whether a household shops and how far price moves it once it does are two different facts in this world: across 471 households their rank correlation is +0.03, inside the -0.09 to +0.09 that shuffling the pairs produces.",
   "definitions": {
     "engagement": "the probability a household enters a choice at a fixed-term renewal: its persistent disposition to shop, times how much more or less its payment method shops (Ofgem Consumer Impacts of Market Conditions survey, wave 6)",
     "elasticity": "how far a price gap moves a household once it is choosing, as a weight whose average over the book is 1.0"
@@ -49,54 +49,54 @@
     "by_archetype": [
       {
         "archetype": "active",
-        "households": 208,
+        "households": 210,
         "renewal_roll": {
-          "n": 26,
-          "left": 7,
-          "world_probability_mean": 0.3177,
+          "n": 21,
+          "left": 5,
+          "world_probability_mean": 0.3138,
           "left_ci95": [
-            0.137,
-            0.4608
+            0.1063,
+            0.4509
           ]
         },
-        "svt_years": 42.9,
-        "svt_left": 4,
-        "svt_left_per_year": 0.0933,
-        "left_per_household": 0.053,
+        "svt_years": 40.9,
+        "svt_left": 5,
+        "svt_left_per_year": 0.1224,
+        "left_per_household": 0.048,
         "svt_world_probability_mean": 0.0285,
-        "expected_left_per_household": 0.069
+        "expected_left_per_household": 0.059
       },
       {
         "archetype": "passive",
-        "households": 162,
+        "households": 164,
         "renewal_roll": {
-          "n": 4,
-          "left": 0,
+          "n": 9,
+          "left": 2,
           "world_probability_mean": null,
           "left_ci95": null
         },
-        "svt_years": 50.4,
-        "svt_left": 16,
-        "svt_left_per_year": 0.3172,
-        "left_per_household": 0.099,
-        "svt_world_probability_mean": 0.0359,
-        "expected_left_per_household": 0.066
+        "svt_years": 43.6,
+        "svt_left": 13,
+        "svt_left_per_year": 0.2979,
+        "left_per_household": 0.091,
+        "svt_world_probability_mean": 0.0362,
+        "expected_left_per_household": 0.069
       },
       {
         "archetype": "disengaged",
-        "households": 93,
+        "households": 95,
         "renewal_roll": {
           "n": 0,
           "left": 0,
           "world_probability_mean": null,
           "left_ci95": null
         },
-        "svt_years": 35.1,
-        "svt_left": 0,
-        "svt_left_per_year": 0.0,
-        "left_per_household": 0.0,
-        "svt_world_probability_mean": 0.0126,
-        "expected_left_per_household": 0.024
+        "svt_years": 46.0,
+        "svt_left": 3,
+        "svt_left_per_year": 0.0652,
+        "left_per_household": 0.032,
+        "svt_world_probability_mean": 0.0176,
+        "expected_left_per_household": 0.043
       }
     ],
     "looked_by_saving": [
@@ -134,108 +134,108 @@
     ],
     "source": "docs/reports/pb4_departure_factors.json"
   },
-  "households": 465,
+  "households": 471,
   "run_base_seed": 20260724,
-  "book_mean_elasticity": 1.0017,
+  "book_mean_elasticity": 0.9741,
   "by_archetype": [
     {
       "archetype": "active",
-      "n": 210,
-      "engagement_mean": 0.5027,
+      "n": 212,
+      "engagement_mean": 0.4985,
       "elasticity": {
-        "mean": 1.035,
+        "mean": 1.0093,
         "ci95": [
-          0.9487,
-          1.1214
+          0.9298,
+          1.0889
         ],
-        "n": 210
+        "n": 212
       },
-      "above_book_mean_elasticity": 82
+      "above_book_mean_elasticity": 91
     },
     {
       "archetype": "passive",
-      "n": 162,
-      "engagement_mean": 0.2412,
+      "n": 164,
+      "engagement_mean": 0.2407,
       "elasticity": {
-        "mean": 0.9354,
+        "mean": 0.9244,
         "ci95": [
-          0.8489,
-          1.022
+          0.845,
+          1.0037
         ],
-        "n": 162
+        "n": 164
       },
-      "above_book_mean_elasticity": 60
+      "above_book_mean_elasticity": 62
     },
     {
       "archetype": "disengaged",
-      "n": 93,
-      "engagement_mean": 0.1981,
+      "n": 95,
+      "engagement_mean": 0.1984,
       "elasticity": {
-        "mean": 1.0418,
+        "mean": 0.9814,
         "ci95": [
-          0.9298,
-          1.1539
+          0.8747,
+          1.0881
         ],
-        "n": 93
+        "n": 95
       },
-      "above_book_mean_elasticity": 39
+      "above_book_mean_elasticity": 35
     }
   ],
   "by_channel": [
     {
       "channel": "direct_debit",
-      "n": 335,
-      "engagement_mean": 0.3753,
+      "n": 333,
+      "engagement_mean": 0.3724,
       "elasticity": {
-        "mean": 0.9785,
+        "mean": 0.9649,
         "ci95": [
-          0.9186,
-          1.0384
+          0.9058,
+          1.024
         ],
-        "n": 335
+        "n": 333
       },
-      "above_book_mean_elasticity": 125
+      "above_book_mean_elasticity": 129
     },
     {
       "channel": "standard_credit",
-      "n": 67,
-      "engagement_mean": 0.3678,
+      "n": 70,
+      "engagement_mean": 0.3713,
       "elasticity": {
-        "mean": 1.1235,
+        "mean": 1.0373,
         "ci95": [
-          0.9377,
-          1.3094
+          0.8805,
+          1.1941
         ],
-        "n": 67
+        "n": 70
       },
-      "above_book_mean_elasticity": 34
+      "above_book_mean_elasticity": 33
     },
     {
       "channel": "prepayment",
-      "n": 63,
-      "engagement_mean": 0.2013,
+      "n": 68,
+      "engagement_mean": 0.2059,
       "elasticity": {
-        "mean": 0.9957,
+        "mean": 0.9541,
         "ci95": [
-          0.8551,
-          1.1362
+          0.8492,
+          1.059
         ],
-        "n": 63
+        "n": 68
       },
-      "above_book_mean_elasticity": 22
+      "above_book_mean_elasticity": 26
     }
   ],
   "association": {
-    "rho": 0.0127,
-    "n": 465,
-    "null_low": -0.0875,
-    "null_high": 0.0911,
+    "rho": 0.0314,
+    "n": 471,
+    "null_low": -0.0866,
+    "null_high": 0.0918,
     "outside_the_null": false,
     "permutations": 2000
   },
   "disengaged_but_price_sensitive": {
-    "disengaged": 93,
-    "above_book_mean_elasticity": 39,
+    "disengaged": 95,
+    "above_book_mean_elasticity": 35,
     "max_elasticity": 3.0565
   }
 }
