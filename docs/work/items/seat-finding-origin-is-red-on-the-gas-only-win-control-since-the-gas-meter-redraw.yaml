@@ -1,0 +1,26 @@
+id: seat-finding-origin-is-red-on-the-gas-only-win-control-since-the-gas-meter-redraw
+title: Origin is red on the gas-only win control since the gas-meter redraw (2026-12-10)
+lane: supplier
+kind: correctness
+affects: null
+class: standard
+severity: LATENT
+source: finding
+evidence:
+- docs/staging/SEAT_FINDING_ORIGIN_IS_RED_ON_THE_GAS_ONLY_WIN_CONTROL_SINCE_THE_GAS_METER_REDRAW_2026-12-10.md
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: EP5_settlement_true_ups
+blocked_by: []
+occurrences: 1
+state: done
+opened_at: '2026-12-10T00:00:00+00:00'
+chosen_at: null
+closed_at: '2026-12-10T08:50:47+00:00'
+chosen_by: null
+done_evidence: 0aadeb64e6
+parked: null
+obsolete: null
+finding_lane: E_finance_treasury
