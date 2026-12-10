@@ -420,3 +420,44 @@ when a holder is the question.
     ≤ 0.55 MB per customer-year. The in-loop RSS at the 400 marks rises 1,744 MB over 5,000
     customer-years, which is ≈ 0.35 MB per customer-year once the loop is running. The 3,200 point
     (budget 40,000) is queued only after this slope is read, and its declared peak is projected from it.
+
+## P24 and P25, graded (10 Dec ~06:00Z): the loop is clean, and the peak is set after it
+
+Raw: `/var/tmp/se-marks-curve-out/f400.json` and `s400/point_5000.folds.json`, on 62777489eb with
+`--marks` (the walk guard landed; `census` and `heap` are `null` in the point). The book is the same
+as the pair's: 400 founders, budget 5,000, 4,999.6 customer-years, 232 wins, 853 accounts, 11,589
+term folds. The point is marked unclean because a producer (pid 1180853) was in flight at its end.
+That costs the wall clock (4,972 s), not the peak, which is the run's own.
+
+| | marks only | on, with census (pair) |
+|---|---|---|
+| Peak RSS / peak RssAnon (MB) | **5,018 / 4,941** | 5,493 / 5,432 |
+| RSS = VmHWM at fold 0 (MB) | 1,660.5 | 1,640 |
+| Largest RSS at any fold mark (MB) | 3,286 (fold 11,579) | 3,384 |
+| VmHWM at the last fold (MB) | 3,286 | ~5,493 |
+| Largest single-fold VmHWM step (MB) | 55.4 (fold 8,880) | 1,766 (census) |
+| Largest VmHWM − RSS gap at any mark (MB) | 10.2 | up to ~1,900 |
+
+VmHWM rose at 1,733 folds, in steps that add up to 1,635 MB, the whole in-loop rise. None of them was
+above 56 MB. So the loop's growth is a steady accrual, with no transient in it.
+
+- **P25 holds.** No fold raises VmHWM by more than 300 MB. The largest step is 55 MB. There is no
+  in-loop transient for a census to target.
+- **P24 is refuted.** Peak RSS is 5,018 MB, against ≤ 4,300 asked and 3.4 to 4.2 GB expected. **The
+  peak is set after the loop.** VmHWM at the last fold mark is 3,286 MB, so 1,732 MB of the peak
+  came after fold 11,588: phase 2b's return, phase 4c, or the report extraction in
+  `_run_and_extract`. The marks end at the last fold and cannot say which. Before the loop there is
+  nothing: VmHWM equals RSS at fold 0. The parent's 0.5 s RssAnon sampler read a 4,941 MB peak, so
+  the post-loop working set lasted at least about one sample interval. It is not a sub-second blip.
+  My expected range assumed phase 4c adds a few hundred MB. It adds about 1.7 GB, which is 53% of the
+  loop's own end state.
+
+**What this changes.** At 400 founders the book's own peak is about 5.0 GB, of which about 1.7 GB is
+a post-loop transient that the fold marks do not cover. The in-loop slope is (3,286 − 1,660.5) /
+5,000 ≈ **0.33 MB per customer-year**, close to the 0.35 read from the census arm. P26 is graded on
+**peak** RSS. If the post-loop transient scales with the book, the peak slope will exceed the in-loop
+slope and P26 can fail on the post-loop phase alone. So P26 is graded on both figures: the peak, and
+the last fold's VmHWM. The next instrument is a mark at each post-loop phase boundary (2b return,
+4c start/end, extraction start/end). That is one /proc read each and no walk. It is not built in this
+turn: f800 is running in `/var/tmp/se-marks-curve` (fold 22,366 at 4,826 MB when this was written),
+and a probe change now would split the curve across two instruments.
