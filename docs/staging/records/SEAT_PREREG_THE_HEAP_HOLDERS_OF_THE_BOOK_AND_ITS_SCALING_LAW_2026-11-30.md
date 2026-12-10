@@ -461,3 +461,58 @@ the last fold's VmHWM. The next instrument is a mark at each post-loop phase bou
 4c start/end, extraction start/end). That is one /proc read each and no walk. It is not built in this
 turn: f800 is running in `/var/tmp/se-marks-curve` (fold 22,366 at 4,826 MB when this was written),
 and a probe change now would split the curve across two instruments.
+
+## P26, graded (10 Dec ~15:00Z): linear, and just over the slope. The 3,200 point is refused before it runs
+
+Raw: `/var/tmp/se-marks-curve-out/f{400,800,1600}.json` and `s*/point_*.folds.json`. All three are
+`--marks`, spill on (`trace_spill: default`), and `census` is `null`. f800 and f1600 are clean. f400
+is unclean only at its end (a producer was in flight), which costs its wall clock, not its peak.
+
+| Founders (budget) | Customer-years | Accounts at end | Wins | Peak RSS (MB) | VmHWM fold 0 / last fold (MB) | Peak − last fold (MB) | Largest fold step (MB) |
+|---|---|---|---|---|---|---|---|
+| 400 (5,000) | 4,999.6 | 853 | 232 | 5,018 | 1,661 / 3,286 | 1,732 | 55 |
+| 800 (10,000) | 9,885.3 | 1,250 | 446 | 7,914 | 1,872 / 4,826 | 3,088 | 41 |
+| 1,600 (20,000) | 17,335.8 | 1,935 | 331 | 12,113 | 1,976 / 6,624 | 5,489 | 63 |
+
+Least squares over the three points, in MB per customer-year:
+
+| Figure | Slope | Intercept (MB) | Pairwise slopes | Largest residual (MB) |
+|---|---|---|---|---|
+| Peak RSS | **0.574** | 2,182 | 0.593, then 0.564 | 57 |
+| VmHWM at the last fold (the loop) | 0.268 | 2,033 | 0.315, then 0.241 | 144 |
+| Peak − last fold (after the loop) | 0.306 | — | 0.278, then 0.322 | — |
+
+- **P26 is refuted on the slope and holds on linearity.** The peak slope is 0.574 MB per customer-year,
+  against ≤ 0.55 asked. On three points no residual exceeds 57 MB (1.1% of the smallest peak), and the
+  pairwise slopes are within 5% of each other, falling slightly. So the peak is linear in
+  customer-years over 5,000 to 17,300, with no convexity.
+- **Where the slope sits.** The loop contributes 0.27 MB per customer-year. P26's 0.35 assumed the loop
+  is the slope, and the loop slope falls as the book grows. The other 0.31 comes after the last fold,
+  and that slope rises. At 1,600 founders the post-loop transient (5.5 GB) is larger than the loop's
+  whole rise (4.6 GB). As P24 warned, P26 failed on the post-loop phase. The lever is no longer in
+  the loop.
+- **The 1,600 book is smaller than its budget.** It committed 17,336 of 20,000 customer-years, with
+  331 wins against 446 at 800, and `wins_refused_by_settlement_budget` is 0. So something other than
+  the budget limited its acquisition. That is a separate question, and the slope is read on committed
+  customer-years, so it is not affected.
+
+**The 3,200 point is refused (not queued), with the reason.** The projection is filed here as a
+prediction before any such run.
+
+- **P27 (projection):** at 3,200 founders and budget 40,000, marks only, spill on, on this tree, peak
+  RSS = 2,182 + 0.574 × 40,000 ≈ **25,150 MB**. Plus the 15% margin, the declared `--peak-mb` would be
+  **28,900 MB**. If the book commits only 87% of its budget, as 1,600 did (≈ 34,700 cy), the figures
+  are 22,100 MB, or 25,400 MB with the margin.
+- **The guest's `total_mb` from `background.resource_headroom.sample()`** is 24,034 MB (available
+  16,915; read 10 Dec ~15:00Z). Both declared peaks exceed the whole guest, so the job would OOM or
+  push out every other lane. `longjob-marks-curve-f3200` is **not queued**. Refusal: *projected peak
+  with margin (28.9 GB at full budget, 25.4 GB at 87% commit) exceeds the guest's total memory
+  (24.0 GB).*
+- **The largest point that fits** at 0.574 with the 15% margin is (24,034 / 1.15 − 2,182) / 0.574
+  ≈ 32,600 customer-years, about 2,600 founders at this book's commit rate.
+- **What would move it.** The post-loop transient is 0.31 MB per customer-year, about half the slope.
+  The instrument named under P24 (a mark at each post-loop phase boundary: the 2b return, 4c start
+  and end, extraction start and end) names which phase holds it. Freeing that phase's working set
+  would roughly halve the slope, and the 3,200 point would then fit with room to spare
+  (≈ 2,033 + 0.27 × 40,000 ≈ 12.8 GB, if the post-loop phase were flat). That is the next increment,
+  ahead of any 3,200 run.
