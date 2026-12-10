@@ -31,6 +31,7 @@ from company.analytics.forward_clv import (
     exit_cells,
     load_book,
     move_outs_from_run_output,
+    move_term_clause,
     observable_level,
     observable_multipliers,
     pooled_ratio,
@@ -554,11 +555,25 @@ def test_the_level_split_by_cause_sums_to_the_flat_p_and_each_cause_reads_its_ow
     assert inc["move"][1] == grades["mover"].accounts / bt.accounts_graded
     for cause in ("switch", "move"):
         assert cal[cause][0] == pytest.approx(inc[cause][0] - inc[cause][1])
-    assert LIMITATION_SWITCH_LEVEL_IS_THE_REGIME in bt.limitations
+    regime = [lim for lim in bt.limitations if lim.startswith(LIMITATION_SWITCH_LEVEL_IS_THE_REGIME)]
+    assert regime == [LIMITATION_SWITCH_LEVEL_IS_THE_REGIME + move_term_clause(cal["move"])]
     absent = run_backtest(book, end)
     assert absent.departure_incidence_by_cause is None
     assert absent.departure_calibration_by_cause is None
-    assert LIMITATION_SWITCH_LEVEL_IS_THE_REGIME not in absent.limitations
+    assert not any(LIMITATION_SWITCH_LEVEL_IS_THE_REGIME in lim for lim in absent.limitations)
+
+
+def test_the_move_clause_says_held_only_when_this_books_interval_holds_zero():
+    """DEFECT (Expert Hour F5, c43e7d34dc): the caveat said the move term held while that book's
+    move miss was -0.060 [-0.119, -0.001]. Every branch is reachable first, then the boundary."""
+    held = move_term_clause((-0.01, (-0.05, 0.03)))
+    missed = move_term_clause((-0.060, (-0.119, -0.001)))
+    untold = move_term_clause((float("nan"), None))
+    assert "held across the cut" in held and "did not hold" not in held
+    assert "did not hold" in missed and "-0.060 [-0.119, -0.001]" in missed
+    assert "untold" in untold
+    assert "did not hold" in move_term_clause((0.06, (0.001, 0.119)))
+    assert "held across" in move_term_clause((0.0, (0.0, 0.1)))
 
 
 def test_an_oldest_contract_year_fitted_on_one_calendar_year_is_named_and_both_branches_reach():
