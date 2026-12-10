@@ -13,7 +13,7 @@ All fits exclude Jul 2021-Jun 2023. The crisis regime is OFF. When it is on, its
 | 1. Weather (temperature, wind, cloud, every cell) | nothing: it is the root | Whole years resampled from 1980-2025, every cell on the same source day, temperature shifted by a warming trend [D.6] | the trend slope, drawn once per run from Normal(0.30, 0.065) °C/decade; which source year each target year is | the past record, climatology, and published-quality forecasts with the real error by horizon |
 | 2. Gas (NBP) | its own two factors, plus a weather term | Schwartz-Smith two factors in logs, a Fourier seasonal mean, a hidden calm/turbulent volatility state on the short factor, and a weather term on the short factor [A.4, C.5] | the long level, the short factor, the volatility state, every shock | realised day-ahead/SAP prices and the forward curve (layer 5) |
 | 3. Carbon (UKA) | its own slow factor | A slow random walk in monthly steps, with shocks correlated with gas at 0 to 0.3 (a stated belief, not a measurement) [C.5] | the level and shocks | auction and secondary prices |
-| 4. Power | gas, carbon and weather, through the merit order | `derive_price` unchanged, times exp(residual). The residual is a fast factor (half-life about 1-2 days) plus a three-regime spike layer whose odds depend on residual demand and the wind fleet [A.4, C.5] | the residual and its regime | realised prices and the forward curve |
+| 4. Power | gas, carbon and weather, through the merit order | `derive_price` unchanged, times exp(residual). The residual is a fast factor plus a three-regime spike layer whose odds depend on residual demand and the wind fleet [A.4, C.5]. *Corrected 10 Dec: the half-life was "about 1-2 days". Measured on the chain's own residual it is 0.6 d (SSP) and 1.0-1.2 d (MID). The sd is 0.28 PRE / 0.48 POST (SSP) and 0.21 (MID). The down regime rises from 3% to 15% of days with renewables, and up-spikes are 1-5% at daily resolution [A.8]* | the residual and its regime | realised prices and the forward curve |
 | 5. Forward curves | the same hidden factors as layers 2-4 | Every product priced in closed form from the hidden state at the trade date plus a risk premium. A third, medium factor per fuel carries system tightness. A slow factor on the gas winter-summer spread lets it invert [B.4] | the state, the premium (central +3% at 12 months, range -5% to +10%) | the published ladder: day-ahead, months, quarters, seasons, years, baseload and peak |
 
 **What stays as it is.** `derive_price`, the fleet path, and the 9 Dec generator, default OFF until this replaces it.
@@ -35,7 +35,7 @@ fixed seasonal forward table and the always-positive √tenor premium in `genera
 ## Build order after his yes
 
 1. Measure `derive_price`'s residual against the record, so the power layer is fitted on the chain and not on raw
-   price. This is measurement and goes ahead NOW, before his answer.
+   price. This is measurement and goes ahead NOW, before his answer. *Done 10 Dec: page §A.8.*
 2. Weather: whole-year resampling and the hidden trend, replacing the block. Regrade the weather arm on the
    10 Dec prereg.
 3. Gas: the two-factor process with the weather term, fitted jointly to SAP and the 12-month forward. The two

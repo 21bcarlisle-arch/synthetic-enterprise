@@ -78,6 +78,8 @@ The sections below agree on a different structure.
 **The GAPs that matter most for the design, in build order.**
 1. The residual of `derive_price` against the record has not been measured. The power residual's parameters
    must be fitted on it, not on raw price [A GAP 5, C]. This is measurement, not build, and can go ahead now.
+   *Measured 10 Dec [A.8]: sd 0.28 PRE / 0.48 POST on SSP and 0.21 on MID; half-life 0.6-1.2 d; a down regime of
+   3% rising to 15% POST, driven by renewables. It is closed, except that POST has no MID.*
 2. Whether gas's long level reverts at all: the monthly CI runs from 5 months to never [A GAP 1]. A 10-year draw
    needs an anchor. The proposal asks him to choose it (the DESNZ band as the anchor, with the reversion speed swept
    and labelled), because it changes his 25 Oct ruling.
@@ -320,6 +322,8 @@ the residual, and that refit is not done here (GAP).
    is the next step and is cheap.
 5. **The residual of `derive_price` against the record** has not been measured. Its OU, MS and
    spike parameters are the ones the power layer actually needs.
+   *Closed 10 Dec, by A.8: ε sd 0.28 PRE / 0.48 POST (SSP) and 0.21 (MID); half-life 0.6 d (SSP) and 1.0-1.2 d (MID);
+   down regime 3% PRE to 15% POST, with odds rising in renewables. What remains is narrower: no MID after 2020.*
 6. **Published NBP parameters.** No primary source with NBP or TTF half-lives or jump rates was read
    today (still the 25 Oct page's gap 2 for published values). Cartea-Figueroa's E&W 2001-04 power
    values are the only UK published comparator read. Their 2.4 d half-life sits between our SSP
@@ -616,6 +620,308 @@ def asym(name, segs, dow=True):
           f"corr(e_t, e_t+1^2)={np.corrcoef(e[:-1], e[1:]**2)[0,1]:+.3f}")
 asym("GAS SAP", segments(*zip(*gas)))
 asym("POWER SSP", segments(*zip(*ok)))
+```
+
+### A.8 The chain's residual against the record [measured, 10 Dec, closes A GAP 5]
+
+*Pre-registered before it was run:
+`docs/staging/records/WORKER_PREREG_THE_RESIDUAL_OF_THE_MERIT_ORDER_CHAIN_AGAINST_THE_RECORD_2026-12-10.md`.
+Read-only. Script below, about 50 s.*
+
+**What the residual is.** ε = log(record price) − log(`derive_price` on that day's own record inputs). It uses
+`sim.weather_price_chain.derive_price_on_record()` in its default form: 3,337 days, 1 Mar 2016 to 7 Jun 2025. The
+record price is labelled in every row:
+
+- **SSP** is the daily mean of half-hourly system sell price, over the whole window. It is the same series as the
+  chain's `real_ssp`, with a maximum difference of 0.0.
+- **MID** is APX's volume-weighted daily mean, from Sep 2016 to Dec 2020, which is all we hold. It is all PRE.
+
+Days whose mean is not positive are dropped and counted: 6 SSP, 3 MID. Windows: PRE runs to 30 Jun 2021. CRISIS
+(Jul 2021 to Jun 2023) is reported but excluded from every fit. POST runs from 1 Jul 2023.
+
+**Level and spread, daily [measured]**
+
+| Series, window | Days | Mean ε | SD ε | p1 / p99 | Excess kurtosis |
+|---|---|---|---|---|---|
+| SSP PRE | 1,917 | −0.024 | **0.278** | −0.68 / +0.65 | 9.7 |
+| SSP CRISIS (excluded, labelled) | 707 | +0.026 | 0.268 | −0.76 / +0.54 | 11.6 |
+| SSP POST | 707 | −0.110 | **0.483** | −2.23 / +0.42 | 31.5 |
+| MID PRE | 1,517 | +0.025 | **0.215** | −0.41 / +0.75 | 22.3 |
+| MID against SSP on the same 1,516 days | | | 0.205 against 0.262 | corr 0.73 | |
+
+**Persistence: the fast half-life, AR(1) within non-crisis segments, segment-demeaned [measured]**
+
+| Series, window | φ | Half-life (95% CI) | Innovation sd | ACF lag 1 / 7 / 30 / 90 |
+|---|---|---|---|---|
+| SSP PRE | 0.318 | **0.60 d (0.54-0.68)** | 0.263 | 0.32 / 0.16 / 0.05 / −0.01 |
+| SSP POST | 0.351 | 0.66 d (0.55-0.79) | 0.424 | 0.37 / 0.03 / −0.05 / 0.07 |
+| MID PRE | 0.482 | **0.95 d (0.84-1.08)** | 0.186 | 0.49 / 0.38 / 0.21 / −0.01 |
+
+**Three regimes, daily [measured].** Base is AR(1) on the lagged observed residual. Up and down are Gaussians
+shifted at least 0.15 log from the base's long-run mean. This is the independent-spike approximation to
+Janczura-Weron (2010), not their full filter. Regime odds are multinomial logits in standardised residual demand
+and standardised renewables. Fitted by 12-start L-BFGS-B; SEs from a numerical Hessian.
+
+| | SSP PRE (1,894 d) | SSP POST (705 d) | MID PRE (1,480 d) |
+|---|---|---|---|
+| Base φ, half-life | 0.325, 0.62 d | 0.288, 0.56 d | 0.567, 1.22 d |
+| Base innovation sd | 0.201 | 0.152 | 0.113 |
+| Up: shift, sd, mean prior share | +0.55, 0.55, 2.0% | not identified (see below) | +0.34, 0.40, 5.1% |
+| Down: shift, sd, mean prior share | −0.46, 0.72, 2.8% | −0.47, 0.53, **15.0%** | −0.39, 0.66, 1.8% |
+| Up logit per sd: residual demand; renewables | +0.19 (se 0.32); **−1.78 (0.71)** | — | −0.57 (0.37); **−1.21 (0.44)** |
+| Down logit per sd: residual demand; renewables | −0.33 (0.31); **+0.71 (0.26)** | −0.56 (0.29); **+0.84 (0.23)** | −1.22 (0.54); +1.44 (0.66) |
+| Classified base: share, sd ε | 97.5%, 0.222 | 87.7%, 0.181 | 95.9%, 0.152 |
+| Classified up: days, mean ε, sd ε | 19, +0.95, 0.34 | — | 43, +0.55, 0.42 |
+| Classified down: days, mean ε, sd ε | 29, −0.89, 0.69 | 76, −0.62, 0.48 | 17, −0.68, 0.67 |
+| Log-likelihood gain over one Gaussian | 354 | 447 | 627 |
+
+POST's "up" component came out as a wide outlier sink (shift at its bound, sd 2.5). Its 11 classified days have
+mean ε −2.27, so they are extreme *down* days, not spikes. Read POST as one down regime plus an outlier tail. No
+up-spike regime is identified in daily POST data. Residual demand and renewables correlate at −0.60 on the record.
+Each slope is therefore conditional on the other: the renewables slope is wind and solar's effect *beyond* what
+they remove from residual demand.
+
+**Half-hourly [measured].** ε_hh = log(half-hour price) − log(that day's derived price), over positive half-hours.
+Half-hours that are not positive are counted, not dropped.
+
+| Series, window | Half-hours | Share not positive | SD ε_hh | Share ε_hh > +1 / < −1 | Within-day lag-1 autocorrelation (day-demeaned) |
+|---|---|---|---|---|---|
+| SSP PRE | 92,197 | 1.4% | 0.658 | 1.5% / 6.2% | 0.57 over non-crisis days (half-life about 0.6 h) |
+| SSP CRISIS (labelled) | 33,974 | 2.8% | 0.647 | 0.6% / 4.0% | |
+| SSP POST | 33,984 | **7.2%** | 0.699 | 0.1% / 6.1% | |
+| MID PRE | 73,443 | 0.6% | 0.354 | 0.4% / 1.3% | 0.88 (half-life about 2.6 h) |
+
+The within-day autocorrelation still contains the deterministic daily shape. It is an upper bound on shock
+persistence within the day, not a shock half-life.
+
+**Against the predictions** (kept beside the result, as filed):
+
+1. SSP daily sd: PRE predicted 0.28 (0.20-0.35), **0.278**. POST predicted 0.45 (0.35-0.55), **0.483**. POST above
+   PRE. **Held.**
+2. MID below SSP: 0.205 against 0.262 on the same days. **Held.**
+3. Fast half-life 2-5 d, with a slow component (ACF at lag 30 above 0.1). **Failed.** The half-life is 0.6 d for SSP
+   and 1.0-1.2 d for MID, *shorter* than raw SSP's 1.1 d and raw MID's 1.8 d in A.3. ACF at lag 30 is 0.05 for SSP,
+   so this half fails too; it is 0.21 for MID. The chain's level errors do not persist the way I predicted. The
+   chain carries the slow level (gas, carbon and the fleet), and what it leaves is mostly fast noise. The MID
+   lag-30 0.21 is a slow component the imbalance price hides. It is small, and fitting it is a choice for the build.
+4. Spike and down shares of 3-8% each, with the up odds rising in residual demand and the down odds rising in
+   renewables. **Mixed.**
+   - Shares: SSP PRE 2.0% up and 2.8% down, just under the range. POST down is 15%, far above. MID is 5.1% up and
+     1.8% down.
+   - Up odds against residual demand: the sign is not established (+0.19 ± 0.32 SSP, −0.57 ± 0.37 MID).
+   - Up odds fall strongly with renewables in both series. That was not predicted.
+   - Down odds rise with renewables in all three fits: **held**, at 2.7, 3.7 and 2.2 standard errors.
+5. PRE mean within ±0.15: −0.024 SSP, +0.025 MID. **Held.** POST mean −0.110 (not predicted): the chain
+   overprices POST on average, and the down regime carries it (base mean +0.002).
+
+**What it changes [derived]**
+
+- **C.5 item 1 stands, with its numbers replaced by the chain's own.**
+  - ε sd is 0.28 PRE and 0.48 POST on SSP, against the raw-spread upper bound of 0.32 to 0.53. On MID it is 0.21.
+  - φ is 0.32 to 0.35 on SSP and 0.48 on MID, inside the page's 0.3 to 0.5.
+  - The layer-4 row of the design proposal said "half-life about 1-2 days". The measured value is 0.6 d on SSP and
+    1.0-1.2 d on MID.
+- **The POST regime split is the negative-price trend of A.3 item 9, seen through the chain.**
+  - The down regime's share rises from about 3% to 15%, and its odds load on renewables.
+  - So the down odds must be a function of the fleet, as A.3 said, never a constant.
+  - The up-spike regime is thin at daily resolution: 1-5%, and its sign on residual demand is not established.
+    The half-hourly layer (A.3's £900 → £68 decay within an hour) is where spikes live.
+- **Which series to fit.** For the supplier's purchase cost, the base layer should be fitted on MID where it is held
+  (traded, sd 0.21, φ 0.48). SSP gives the POST windows and the down regime. **GAP, narrowed:** we hold no MID after
+  2020, so POST has only the imbalance price. Elexon MID 2021+ is public and not cached (§0 GAP 3).
+
+The script (part 1: level, spread, AR(1) and half-hourly; part 2: the regimes, which reads part 1's loaders from the
+same directory):
+
+```python
+"""The merit-order chain's residual against the record (read-only). Run from the repo root:
+python3 <dir>/resid.py
+eps = log(record price) - log(derive_price_on_record()['derived_price']), MID (APX, Sep 2016-Dec 2020) and SSP.
+Crisis 2021-07-01..2023-06-30 excluded from every fit and reported as a labelled row."""
+import collections, datetime as dt, json, math, sys
+import numpy as np
+sys.path.insert(0, ".")
+from sim.cache_store import CACHE_DIR
+from sim.weather_price_chain import derive_price_on_record
+
+C0, C1 = dt.date(2021, 7, 1), dt.date(2023, 6, 30)
+D = dt.date.fromisoformat
+win = lambda d: "PRE" if d < C0 else ("CRISIS" if d <= C1 else "POST")
+
+out = derive_price_on_record()
+dates = [D(str(d)[:10]) for d in out["dates"]]
+der = dict(zip(dates, np.asarray(out["derived_price"], float)))
+resid_mw = dict(zip(dates, np.asarray(out["residual_mw"], float)))
+wind_mw = dict(zip(dates, np.asarray(out["renewable_mw"], float)))
+print("chain days", len(dates), dates[0], dates[-1], "derived<=0:", sum(v <= 0 for v in der.values()))
+# sanity: real_ssp from the chain equals our SSP daily mean
+recs = json.load(open(CACHE_DIR / "elexon_ssp_full.json"))
+ssp_hh = collections.defaultdict(list)
+for x in recs: ssp_hh[D(x["settlementDate"])].append(float(x["systemSellPrice"]))
+mid = json.load(open(CACHE_DIR / "elexon_mid_full.json"))
+mid_hh = collections.defaultdict(list); mid_vw = collections.defaultdict(lambda: [0.0, 0.0])
+for x in mid:
+    if x["dataProvider"] == "APXMIDP" and x["volume"] > 0:
+        d = D(x["settlementDate"]); mid_hh[d].append(x["price"]); mid_vw[d][0] += x["price"] * x["volume"]; mid_vw[d][1] += x["volume"]
+chk = [abs(np.mean(ssp_hh[d]) - r) for d, r in zip(dates, out["real_ssp"]) if d in ssp_hh]
+print("max |our SSP daily mean - chain real_ssp|:", round(max(chk), 4))
+
+def series(name):
+    rows, dropped = [], 0
+    for d in dates:
+        if name == "SSP":
+            if d not in ssp_hh: continue
+            p = float(np.mean(ssp_hh[d]))
+        else:
+            if d not in mid_hh or len(mid_hh[d]) < 40: continue
+            p = mid_vw[d][0] / mid_vw[d][1]
+        if p <= 0 or der[d] <= 0: dropped += 1; continue
+        rows.append((d, math.log(p) - math.log(der[d])))
+    return rows, dropped
+
+def segs_of(rows):
+    segs, cur = [], []
+    for d, v in rows:
+        if C0 <= d <= C1:
+            if cur: segs.append(cur); cur = []
+            continue
+        if cur and (d - cur[-1][0]).days > 3: segs.append(cur); cur = []
+        cur.append((d, v))
+    if cur: segs.append(cur)
+    return [s for s in segs if len(s) > 60]
+
+def ar1(xs):
+    x0 = np.concatenate([x[:-1] for x in xs]); x1 = np.concatenate([x[1:] for x in xs])
+    X = np.column_stack([np.ones_like(x0), x0]); b, *_ = np.linalg.lstsq(X, x1, rcond=None)
+    e = x1 - X @ b; s2 = e @ e / (len(e) - 2); se = math.sqrt(s2 * np.linalg.inv(X.T @ X)[1, 1])
+    hl = lambda p: -math.log(2) / math.log(p) if 0 < p < 1 else float("inf")
+    return b[1], hl(b[1]), hl(b[1] - 1.96 * se), hl(min(b[1] + 1.96 * se, .99999)), math.sqrt(s2)
+
+def acf(xs, lag):
+    a = np.concatenate([x[:-lag] for x in xs if len(x) > lag]); b = np.concatenate([x[lag:] for x in xs if len(x) > lag])
+    return np.corrcoef(a, b)[0, 1]
+
+def demean_by_segment(segs):
+    return [np.array([v for _, v in s]) - np.mean([v for _, v in s]) for s in segs]
+
+for name in ("SSP", "MID"):
+    rows, dropped = series(name)
+    print(f"\n==== {name}: days {len(rows)} ({rows[0][0]}..{rows[-1][0]}), non-positive dropped {dropped}")
+    for wname in ("PRE", "CRISIS", "POST"):
+        v = np.array([x for d, x in rows if win(d) == wname])
+        if len(v) < 30: continue
+        print(f"  {wname:6s} n={len(v):4d} mean {v.mean():+.3f} sd {v.std():.3f}  p1 {np.percentile(v,1):+.2f} p99 {np.percentile(v,99):+.2f}  kurt {((v-v.mean())**4).mean()/v.var()**2-3:.1f}")
+    segs = segs_of(rows)
+    for wname in ("PRE", "POST", "ALL non-crisis"):
+        ss = [s for s in segs if wname.startswith("ALL") or win(s[0][0]) == wname]
+        if not ss: continue
+        xs = demean_by_segment(ss)
+        phi, hl, lo, hi, s_e = ar1(xs)
+        a = [acf(xs, L) for L in (1, 7, 30, 90)]
+        print(f"  AR(1) {wname}: phi {phi:.3f} half-life {hl:.2f} d (95% {lo:.2f}-{hi:.2f}); innov sd {s_e:.3f}; ACF 1/7/30/90 "
+              + " / ".join(f"{x:.2f}" for x in a))
+    if name == "MID":
+        # same days, MID vs SSP
+        sr = dict(series("SSP")[0]); both = [(x, sr[d]) for d, x in rows if d in sr]
+        a = np.array(both)
+        print(f"  MID vs SSP on {len(a)} shared days: sd {a[:,0].std():.3f} vs {a[:,1].std():.3f}; corr {np.corrcoef(a.T)[0,1]:.2f}")
+
+# ---- half-hourly: log(HH price) - log(day's derived price)
+print("\n==== half-hourly (eps_hh = log HH price - log day's derived price)")
+for name, src in (("SSP", ssp_hh), ("MID", mid_hh)):
+    for wname in ("PRE", "CRISIS", "POST"):
+        vals, nonpos, n = [], 0, 0
+        for d in dates:
+            if d not in src or win(d) != wname or der[d] <= 0: continue
+            for p in src[d]:
+                n += 1
+                if p <= 0: nonpos += 1
+                else: vals.append(math.log(p) - math.log(der[d]))
+        if n < 1000: continue
+        v = np.array(vals)
+        print(f"  {name} {wname:6s} n={n} nonpos share {nonpos/n:.4f}; sd {v.std():.3f}; share eps>+1 {np.mean(v>1):.4f} (x2.7); share eps<-1 {np.mean(v<-1):.4f}")
+    # within-day persistence: lag-1 HH autocorr of eps_hh after removing the day's mean
+    xs = []
+    for d in dates:
+        if d in src and win(d) != "CRISIS" and der[d] > 0 and len(src[d]) >= 40 and min(src[d]) > 0:
+            e = np.log(src[d]); xs.append(e - e.mean())
+    phi = np.corrcoef(np.concatenate([x[:-1] for x in xs]), np.concatenate([x[1:] for x in xs]))[0, 1]
+    print(f"  {name} within-day lag-1 autocorr (day-demeaned, non-crisis, all-positive days) {phi:.3f}; half-life {-math.log(2)/math.log(phi)*0.5:.2f} h")
+```
+
+```python
+"""Part 2: 3-regime split of the daily chain residual, per window (read-only; run from the repo root).
+Base: AR(1) on the lagged observed residual (the independent-spike approximation to Janczura-Weron 2010);
+up and down: Gaussian shifted from the base's long-run mean, shifts bounded >= 0.15 log; regime odds
+multinomial-logit in standardised residual demand and standardised renewables. Multi-start L-BFGS-B,
+SEs from a numerical Hessian."""
+import math, sys
+import numpy as np
+from scipy import optimize
+sys.argv = ["x"]
+g = {}
+import os
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "resid.py")).read().split("for name in (\"SSP\", \"MID\"):")[0]
+exec(compile(src, "resid_head", "exec"), g)
+series, win, resid_mw, wind_mw = g["series"], g["win"], g["resid_mw"], g["wind_mw"]
+import datetime as dt
+
+def fit(rows, label):
+    # consecutive pairs only
+    pairs = [(rows[i], rows[i-1][1]) for i in range(1, len(rows)) if (rows[i][0] - rows[i-1][0]).days == 1]
+    d = [p[0][0] for p in pairs]; y = np.array([p[0][1] for p in pairs]); yl = np.array([p[1] for p in pairs])
+    rd = np.array([resid_mw[x] for x in d]); w = np.array([wind_mw[x] for x in d])
+    Z = np.column_stack([np.ones(len(y)), (rd - rd.mean()) / rd.std(), (w - w.mean()) / w.std()])
+    phi_ = lambda s: np.exp(-0.5 * s * s) / math.sqrt(2 * math.pi)
+    def parts(th):
+        c, phi, lsb, mu, lsu, md_, lsd = th[:7]
+        sb, su, sdn = math.exp(lsb), math.exp(lsu), math.exp(lsd)
+        m0 = c / (1 - phi)
+        eu, ed = np.exp(Z @ th[7:10]), np.exp(Z @ th[10:13]); den = 1 + eu + ed
+        fb = phi_((y - c - phi * yl) / sb) / sb
+        fu = phi_((y - m0 - mu) / su) / su
+        fd = phi_((y - m0 + md_) / sdn) / sdn
+        return fb / den, fu * eu / den, fd * ed / den
+    nll = lambda th: -np.sum(np.log(sum(parts(th)) + 1e-300))
+    s = y.std()
+    bounds = [(-1, 1), (-0.5, 0.95), (math.log(.02), math.log(2)), (0.15, 4), (math.log(.03), math.log(3)),
+              (0.15, 4), (math.log(.03), math.log(3))] + [(-8, 3), (-4, 4), (-4, 4)] * 2
+    best = None
+    rng = np.random.default_rng(1)
+    for k in range(12):
+        th0 = np.array([0, 0.3, math.log(s * rng.uniform(.4, .9)), rng.uniform(.2, 1.5), math.log(s * rng.uniform(.5, 2)),
+                        rng.uniform(.2, 1.5), math.log(s * rng.uniform(.5, 2.5)), rng.uniform(-4, -1.5), 0, 0, rng.uniform(-4, -1.5), 0, 0])
+        r = optimize.minimize(nll, th0, method="L-BFGS-B", bounds=bounds)
+        if best is None or r.fun < best.fun: best = r
+    th = best.x
+    # numerical Hessian
+    h = 1e-4; n = len(th); H = np.zeros((n, n))
+    for i in range(n):
+        for j in range(i, n):
+            e_i = np.eye(n)[i] * h; e_j = np.eye(n)[j] * h
+            H[i, j] = H[j, i] = (nll(th + e_i + e_j) - nll(th + e_i - e_j) - nll(th - e_i + e_j) + nll(th - e_i - e_j)) / (4 * h * h)
+    try: se = np.sqrt(np.abs(np.diag(np.linalg.inv(H))))
+    except Exception: se = np.full(n, np.nan)
+    pb, pu, pd = parts(th); tot = pb + pu + pd; post = np.column_stack([pb, pu, pd]) / tot[:, None]
+    cls = post.argmax(1)
+    c, phi = th[0], th[1]
+    hl = -math.log(2) / math.log(phi) if 0 < phi < 1 else float("nan")
+    single = len(y) * (0.5 * math.log(2 * math.pi * s * s) + 0.5)
+    print(f"\n[{label}] n={len(y)}  nll {best.fun:.1f} (single Gaussian {single:.1f})")
+    print(f"  base: AR(1) phi {phi:.3f} (se {se[1]:.3f}) half-life {hl:.2f} d; innov sd {math.exp(th[2]):.3f}; long-run mean {c/(1-phi):+.3f}")
+    print(f"  up:   shift +{th[3]:.3f} (se {se[3]:.3f}) sd {math.exp(th[4]):.3f};  prior share {np.mean(np.exp(Z@th[7:10])/(1+np.exp(Z@th[7:10])+np.exp(Z@th[10:13]))):.3f}; classified {np.mean(cls==1):.3f}")
+    print(f"  down: shift -{th[5]:.3f} (se {se[5]:.3f}) sd {math.exp(th[6]):.3f};  prior share {np.mean(np.exp(Z@th[10:13])/(1+np.exp(Z@th[7:10])+np.exp(Z@th[10:13]))):.3f}; classified {np.mean(cls==2):.3f}")
+    for nm, k in (("up  ", 7), ("down", 10)):
+        print(f"  {nm} logit per sd: const {th[k]:+.2f}  resid-demand {th[k+1]:+.2f} (se {se[k+1]:.2f})  renewables {th[k+2]:+.2f} (se {se[k+2]:.2f})")
+    for ci, cn in enumerate(("base", "up", "down")):
+        m = cls == ci
+        print(f"  classified {cn}: n {m.sum()}  sd of eps {y[m].std() if m.sum()>2 else float('nan'):.3f}  mean eps {y[m].mean() if m.sum() else float('nan'):+.3f}")
+
+for name in ("SSP", "MID"):
+    rows, _ = series(name)
+    for wname in ("PRE", "POST"):
+        rr = [r for r in rows if win(r[0]) == wname]
+        if len(rr) > 300: fit(rr, f"{name} {wname} daily")
 ```
 
 ## B. The forward curve and its link to spot
@@ -1115,6 +1421,7 @@ All figures are [measured] with the script in C.7.
    - **Add one residual term ε** with sd about 0.32 (PRE) to 0.53 (POST) in log, and a half-life of about one day (AR(1) φ ≈ 0.3-0.5 daily).
    - Without ε, the world's power is too predictable given gas and weather. That is the steer's "hidden variability" point, and Fork E's.
    - ε must be fitted on the **chain's** residual (record price minus `derive_price` on record inputs), not on the raw spread measured here. The raw-spread figures are an upper bound.
+   - *Fitted 10 Dec [A.8]: the chain's own ε has sd 0.28 PRE and 0.48 POST on SSP, and 0.21 on MID. φ is 0.32-0.35 on SSP and 0.48 on MID. There is also a down regime whose odds rise with renewables, from about 3% of days PRE to 15% POST.*
 2. **Weather is the exogenous root.** One national temperature-wind-cloud factor with persistence and the cold-still coupling (Fork D).
    - Weather drives demand and renewables directly, inside `derive_price`.
    - It also drives gas through a weather term in the gas process: daily anomaly correlation G~T ≈ −0.23 to −0.33, Nov-Mar −0.29 to −0.33. The 9 Dec page measured 0.17 to 0.42 for HDD and SAP.

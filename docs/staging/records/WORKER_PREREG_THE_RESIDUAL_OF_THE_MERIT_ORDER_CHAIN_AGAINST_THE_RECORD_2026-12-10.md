@@ -38,3 +38,10 @@ and reported only as a labelled row; POST = 1 Jul 2023 onwards.
 5. **Mean of ε** within ±0.15 PRE (the chain was fitted on this record); POST mean not predicted.
 
 A prediction that fails is kept beside the result.
+
+## Result (10 Dec, after the prereg landed as 8863ef687)
+
+Written up in §A.8 of the stochastic page. Predictions 1, 2 and 5 held: SSP sd 0.278 PRE / 0.483 POST, MID 0.205
+below SSP 0.262, PRE mean −0.02. Prediction 3 **failed**: the half-life is 0.6 d (SSP) and 1.0-1.2 d (MID), not
+2-5 d, and SSP's lag-30 ACF is 0.05. Prediction 4 was mixed: the down odds rise with renewables in every fit; the
+shares are 2.0-2.8% PRE and 15% down POST; the up odds' sign on residual demand is not established.
