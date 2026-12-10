@@ -640,6 +640,7 @@ These GAPs are stated on the published knowledge pages (`site/data/knowledge_top
 supplier operations (grade R), where scholarly search will find little, and the absence should be
 recorded as such.
 
-- (empty: the last entry, who lives where, became G13 on 10 Dec)
+The queue is empty: its last entry, who lives where, became G13 on 10 Dec. Each new gap goes here as one
+bullet, because every bullet in this section is drawn as a work item.
 
 The **Z.ai entry** (11 Nov) is software practice, so it is in part one.
