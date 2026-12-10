@@ -901,3 +901,19 @@ items:
     first_seen: "2026-12-02"
     fate: accept
     reason: "Triaged 2026-12-08 by the delivery seat. In six days of orientations it never deadlocked. The risk is a waiter that nobody sees, and the brief now prints a dead writer's edge as DIED, or as WAITING when its unit or -queued twin is active (6394032dc), so a dead writer surfaces at the next orientation and costs hours, not work. A death-aware wait would mean a change to launch_long_job's queue for a case that has not happened. Reopen as a fix if a queued waiter sits behind a DIED writer through one whole stretch."
+  # 2026-12-10 12:2xZ orientation: two carried machine rows given their one fate ahead of their 14 Dec / 15 Dec lines.
+  - id: another-lanes-uncommitted-test-edit-reds-the-python-as-code-control
+    problem: "The shared tree carries another lane's uncommitted edit to tests/tools/test_site1_proof_crawlability.py, and it reds the python-as-code control's floor."
+    match: ["uncommitted edit to tests/tools/test_site1_proof_crawlability.py"]
+    first_seen: "2026-12-07"
+    fate: fold
+    owner: "docs/staging/reference/CLASS_UNCOMMITTED_AND_ORPHANED_WORK_2026-08-12.md"
+    reason: "Triaged 2026-12-10 by the delivery seat. In about 25 orientations since 7 Dec, one landing (1796812062, 9 Dec) died partly on it, and its successor landed the same day. Every landing is by pathspec, so nothing carries the edit by accident, and the gate refuses only a landing that stages the file. It is another lane's orphaned working-copy edit, which is the class that register holds. Reopen as a fix if a second landing dies on it."
+  - id: the-brief-reads-a-never-admitted-queued-job-as-no-writer
+    problem: "The brief prints a held continuation's artefact as an UNWATCHED EDGE when the job that will write it is live only as a never-admitted -queued unit, so about half the queue raises a false alarm."
+    match: ["The brief prints the HEAD book's artefact (/var/tmp/se-headbook-9e6de12398/book_done.txt) as an UNWATCHED EDGE"]
+    first_seen: "2026-12-08"
+    fate: fix
+    status: open
+    owner: "focus id the-brief-reads-a-queued-units-artefact-as-a-writer (DIRECTION.yaml 2026-12-10 12:2xZ), background/delivery_seat.py dead_edges()"
+    reason: "Triaged 2026-12-10 by the delivery seat. The 10 Dec usage reading runs the week wider, so this no longer competes with the died-landing class for the one machine slot. It still hides real dead edges: this stretch the retention-netting pair (pid 2991002) and the EP5 after leg (pid 2416076) both print UNWATCHED while live."
