@@ -106,8 +106,13 @@ MECHANISM_PARAMETERS = {
 #:       reading). The cheapest tariff is what any comparison site lists on the day, so a supplier
 #:       reads it as its own rivals' published prices; Ofgem's series only records it. P1
 #:       (2026-12-07): the belief reads the offer against default x (1 - gap), default-off.
+#:   slope_reference_rate_gbp_per_mwh  the default this household's own payment method is capped
+#:       at, min(published level, the method's column), ex-VAT -- `discovered_price_sensitivity.
+#:       slope_reference_rate`: Ofgem's published cap model read at the method on the company's own
+#:       CRM record. Q4 (2026-12-11): B8's slope exposure only, default-off; see
+#:       `test_q4_never_prices_a_clean_prepayment_household_above_a_clean_dd_one` below.
 MARKET_OBSERVABLES = {"published_default_rate_gbp_per_mwh", "stayer_default_rate_gbp_per_mwh",
-                      "best_deal_gap_share"}
+                      "best_deal_gap_share", "slope_reference_rate_gbp_per_mwh"}
 
 PERMITTED_OBSERVABLES = ACCOUNT_OBSERVABLES | MARKET_OBSERVABLES | MECHANISM_PARAMETERS
 
@@ -336,3 +341,46 @@ def test_the_payment_observables_the_director_named_are_actually_present():
             f"{observable} no longer reaches the price. An arm that still earns on bad debt is "
             "then selecting on something not in this list, and which it is becomes the question."
         )
+
+
+def test_q4_never_prices_a_clean_prepayment_household_above_a_clean_dd_one():
+    """Q4 (`renewal_belief_own_payment_method`, default-off) measures B8's slope against the
+    method's own default, so with B8 learned a clean household's price CAN differ by method --
+    measured 2026-12-11 on this grid: prepayment 0.75-2.50 GBP/MWh BELOW direct debit in 6 of 72
+    cells (2022, run scope). Whether a difference in prepayment's favour is inside the 2026-09-23
+    ruling is the director's (for_the_director, raised 2026-12-11); a difference AGAINST it is the
+    cost-shift itself, and that is what this refuses. The partition leg asserts the switch reaches
+    the price at all, so this cannot pass because Q4 moves nothing.
+    MUTATION (must fire): flip the slope reference ratio below 1 to above 1 for prepayment."""
+    import dataclasses
+
+    from company.crm.competitive_pressure import pressure_ledger_scope
+    from company.policy.decision_policy import VALUE_ARM_POLICY, policy_scope
+    from company.pricing import discovered_price_sensitivity as dps
+
+    policy = dataclasses.replace(VALUE_ARM_POLICY, learn_price_response=True,
+                                 renewal_belief_own_payment_method=True)
+    moved, against = 0, []
+    for scope, ledger in (("no_run", None), ("run", _book_that_tells_the_channels_apart())):
+        with pressure_ledger_scope(ledger), policy_scope(policy):
+            for n, case in enumerate(_CASES):
+                if "published_default_rate_gbp_per_mwh" not in case:
+                    continue
+                for eac in _EACS:
+                    for year in _YEARS:
+                        day = f"{year}-06-01"
+                        dd = dps.slope_reference_rate("electricity", day, "direct_debit")
+                        row = {m: vbr.decide_margin(
+                            customer_id="X", arm="value_based", eac_kwh=eac, tenure_years=2.0,
+                            cost_to_serve_gbp_per_year=60.0, fixed_revenue_gbp_per_year=99.0,
+                            renewal_year=year, fuel="electricity",
+                            billed_last_year_gbp=case["current_rate_gbp_per_mwh"] * eac / 1000.0,
+                            payment_method=m, slope_reference_rate_gbp_per_mwh=(
+                                case["published_default_rate_gbp_per_mwh"]
+                                * dps.slope_reference_rate("electricity", day, m) / dd),
+                            **case).margin_gbp_per_mwh for m in METHODS}
+                        moved += len(set(row.values())) > 1
+                        if row["prepayment"] > row["direct_debit"]:
+                            against.append((scope, n, eac, year, row))
+    assert moved, "Q4 reached no clean household's price on this grid, so this check is blind"
+    assert not against, f"Q4 prices a clean prepayment household above a clean DD one: {against[:3]}"

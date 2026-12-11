@@ -169,6 +169,13 @@ class DecisionPolicy:
     #: the 12-06 page s.3(b) and s.4 (P3); prereg SEAT_PREREG_B8_THE_RENEWAL_BELIEF_LEARNS_INSIDE_
     #: ITS_REGIME_2026-12-11.md.
     renewal_belief_regime_window: bool = False
+    #: Q4 (2026-12-11): B8's own move, learned and applied, is the offer's gap to the default THIS
+    #: household's payment method is capped at (`cap_ceiling_ex_vat(..., payment_method=)`), not
+    #: the published DD level for every channel. Off on every policy, independent of P3 so the two
+    #: pairs stay attributable. Moves nothing unless `learn_price_response` is on. Why: B8's third
+    #: Expert Hour, Q4 (WORKER_FINDING_B8_THIRD_EXPERT_HOUR_..._2026-12-11.md); prereg
+    #: SEAT_PREREG_B8_THE_SLOPE_READS_THE_HOUSEHOLDS_OWN_PAYMENT_METHOD_2026-12-11.md.
+    renewal_belief_own_payment_method: bool = False
     #: (2026-10-03) The value scorer knows a household that STAYS pays at most its default: a
     #: domestic fix cannot auto-renew, so a stayer refuses one above the default and is billed the
     #: default. Off on every existing policy; `VALUE_ARM_CAPPED_POLICY` turns it on.

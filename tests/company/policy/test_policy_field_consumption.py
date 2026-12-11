@@ -302,6 +302,18 @@ FIELD_CONSUMPTION = {
             VALUE_ARM_LEARNED_POLICY, name="value_arm_learned_windowed",
             renewal_belief_regime_window=True)),
     },
+    # Q4 (2026-12-11): B8's own move against the household's own method's default. Resolved from
+    # `active_policy()` in `slope_reference_rate`; probed on a 2021 prepayment offer, whose column
+    # sits below the published (DD) level.
+    "renewal_belief_own_payment_method": {
+        "via": "active_scope",
+        "probe": lambda: __import__(
+            "company.pricing.discovered_price_sensitivity", fromlist=["x"]
+        ).own_move_against_default(190.0, "electricity", "2021-06-01", "prepayment"),
+        "arms": (VALUE_ARM_LEARNED_POLICY, dataclasses.replace(
+            VALUE_ARM_LEARNED_POLICY, name="value_arm_learned_own_method",
+            renewal_belief_own_payment_method=True)),
+    },
     "renewal_discount_rate_dated": {
         "via": "active_scope",
         "probe": lambda: _believed_value_under_the_active_arm(),
