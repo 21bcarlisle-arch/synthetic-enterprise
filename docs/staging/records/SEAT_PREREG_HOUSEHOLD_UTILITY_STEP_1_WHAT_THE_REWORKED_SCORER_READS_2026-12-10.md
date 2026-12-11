@@ -280,3 +280,28 @@ scorer is breach-first (`household_need_weights.verdict`): any arm with even one
 "worse" on the floor, whatever its cost. Given P13, expect the value arm to read "worse" by this
 route wherever it is dearer for any under-water household. That would be the first verdict this
 scorer has reached on a need other than cost.
+
+## Before the probe prints: what the two records should look like at real inputs (2026-12-11)
+
+*Written before the 2017-06-30 control-arm probe (`/var/tmp/seat-exec-probe2/probe.py`) ran. Its first
+attempt printed nothing because the script sat outside the repo and could not import `company`. The
+increment-4 probe.out held a pytensor warning and nothing else, which is consistent with that cause
+but does not show it.*
+
+These are sanity bands, not P-rows. A breach of one means a fold is wrong, not that the world is.
+- **Method mix.** Most month rows are direct debit, as with the GB domestic split (roughly
+  70% DD, the rest credit and prepayment). A book where prepayment or standard credit is the majority
+  is wrong.
+- **Certainty measured.** Under half of the customer-years carry a non-None `surprise_gbp`. It needs
+  every month of the year to be a level collection, and a part-year leg (a 2017 joiner, a leaver,
+  the truncated 2017 window) cannot qualify.
+- **Advance.** `advance_gbp_months` sits at zero for most non-DD years and is positive but under
+  about £2,000 for a level-DD year: a few hundred pounds of credit, summed over at most 12 month
+  ends. A value above about £10,000 means the running balance is carrying something that is not a
+  payment against a bill. One candidate is checked in advance and is not the defect: `billed` is
+  face less a credit NOTE (a charge reduction), not a draw-down of earlier overpayment, so it does
+  not double-count. One understatement is named: a missed month settled later never re-enters
+  the balance, so a leg's advance after a miss reads low.
+- **Basket.** Few households are short at all in 2016-17, before the crisis: under 10% of
+  household-years. Each short year is under the household's own annual core basket, a few hundred
+  to a few thousand pounds. Zero short households in the window would not be absurd before 2018.
