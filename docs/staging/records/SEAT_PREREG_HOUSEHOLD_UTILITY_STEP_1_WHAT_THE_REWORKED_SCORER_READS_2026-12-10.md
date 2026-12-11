@@ -305,3 +305,15 @@ These are sanity bands, not P-rows. A breach of one means a fold is wrong, not t
 - **Basket.** Few households are short at all in 2016-17, before the crisis: under 10% of
   household-years. Each short year is under the household's own annual core basket, a few hundred
   to a few thousand pounds. Zero short households in the window would not be absurd before 2018.
+
+## The value run that scores P5-P15 is queued (2026-12-11, 08:20Z; nothing measured yet)
+
+`python3 -m tools.run_value_cycle_ab --level-arm` at `08bdded748` (which contains `d75d7c6fad`). It runs in
+the worktree `/var/tmp/se-value-three-arm-wt` (git-locked while queued) and writes
+`/var/tmp/se-value-three-arm/value_cycle_ab_s1_three_arm_20261211a.json`. The log is `/var/tmp/se-value-three-arm/run.log`.
+It is queued, not running, in `longjob-value-three-arm-need-scoring-queued`. At queue time 38.6 GB was
+resident against the 23,010 MB budget. Ahead of it are ep1-rewalk-render (12.5 GB), ep5-value-pair-after-feed
+(10.5 GB) and ep4-l3-pair-high (7 GB). The declared peak is 11,200 MB (`FLOOR_RUN_PEAK_MB`; one seed's
+three passes are the same process size). It is expected to take about 5 h once started: leg 1 of
+20261201a took about 3h56m. P1-P15 stand unedited. The scoring is handed on, gated on the artefact
+above, and each P is recorded held or refuted below this section once it exists.
