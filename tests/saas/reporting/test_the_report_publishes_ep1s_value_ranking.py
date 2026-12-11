@@ -97,3 +97,15 @@ def test_every_clv_section_names_its_estimator_and_points_at_the_other():
         assert "£100" in legacy_section and ar.LEGACY_CLV_IS_NOT_EP1 in legacy_section
     assert ar.EP1_CLV_BRIDGE in ep1 and "CLV Trajectory" in ar.EP1_CLV_BRIDGE
     assert "Three Horizons (EP1)" in ar.LEGACY_CLV_IS_NOT_EP1
+
+
+def test_the_section_prints_ep1_against_persistence_and_on_its_own_basis(run_and_report):
+    """G1/G2 (12-11): both comparators reach the page, cut by cut, with their intervals."""
+    run, _, report = run_and_report
+    cells = ar._ep1_held_back_ranking(run, report)
+    text = ar._section_held_back_grade({**report, "ep1_held_back_ranking": cells})
+    assert "Against a baseline, and on EP1's own basis" in text
+    for cut, c in cells.items():
+        if "refused" not in c:
+            assert (f"| {cut} | {ar._ep1_term(c['persistence'])} | {ar._ep1_term(c['net_basis'])} "
+                    f"| {ar._ep1_term(c['net_basis_persistence'])} |") in text

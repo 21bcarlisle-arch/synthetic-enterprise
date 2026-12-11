@@ -129,6 +129,8 @@ __all__ = [
     "EP1_RANKING_SCOPE_WHOLE_BOOK",
     "concordance_within_segment",
     "ep1_held_back_ranking",
+    "ep1_against_persistence",
+    "held_back_net_of_all_costs",
     "ep1_ranking_scope",
     "ep1_scores",
     "HELD_BACK_OUTCOMES",
@@ -1567,6 +1569,55 @@ def concordance_within_segment(rows) -> dict:
             "within_pairs": total, "pairs_excluded": dropped, "segments_excluded": excluded}
 
 
+def held_back_net_of_all_costs(records: list[dict], customers: list[dict],
+                               cut: int) -> dict[str, float]:
+    """Each billing account's margin settled AFTER `cut` to the book's end, on EP1's own basis:
+    `CLV_MARGIN_BASIS` (net of levies, network, capital, bad debt and cost-to-serve), cost-to-serve
+    rebuilt on the held-back records alone. An account with no held-back record earned nothing
+    and is absent; the caller reads it as 0 (G1 of
+    SEAT_FINDING_EP1_I1_GRADES_A_NET_VALUE_AGAINST_GROSS_MARGIN_..._2026-12-11)."""
+    from company.analytics.customer_value_view import build_cost_to_serve
+    from saas.clv_model import CLV_MARGIN_BASIS
+    cutoff = f"{cut}-12-31"
+    after = [r for r in records if str(r["settlement_date"])[:10] > cutoff]
+    out: dict[str, float] = {}
+    for cid, entry in build_cost_to_serve(after, customers)["by_customer"].items():
+        a = _billing_account_id(cid)
+        out[a] = out.get(a, 0.0) + entry[CLV_MARGIN_BASIS]
+    return out
+
+
+def ep1_against_persistence(kept, net: Mapping[str, float]) -> dict:
+    """G2 and G1 on ONE row set, so every comparison is over the same accounts and pairs.
+
+    Persistence is each account's settled margin per year to the cut with no hazard and no legs
+    key: I1 alone, `s[1]` of EP1's LEX(L, I1). EP1 minus persistence is then what EP1's ordering
+    adds to "past margin persists". Each is graded against the gross held-back margin (the
+    backtest's) and the net one (`held_back_net_of_all_costs`). The paired difference shares its
+    pairs by construction; the control requires it."""
+    def rows(score, target):
+        return [(f.segment, s, score(f, s), target(f)) for f, s in kept]
+
+    def gross(f):
+        return f.realised_margin_gbp
+
+    def netted(f):
+        return net.get(f.account_id, 0.0)
+
+    def persist(f, s):
+        return s[1]
+
+    def flat(f, s):
+        return f.flat_margin_gbp
+
+    return {
+        "persistence": concordance_within_segment(rows(persist, gross)),
+        "net_basis": concordance_within_segment(rows(flat, netted)),
+        "net_basis_persistence": concordance_within_segment(rows(persist, netted)),
+        "net_realised": {f.account_id: round(net.get(f.account_id, 0.0), 4) for f, _ in kept},
+    }
+
+
 def ep1_held_back_ranking(records: list[dict], customers: list[dict], book, moves,
                           price_differential_pct: float, cuts: Sequence[int],
                           scores_at=None, **backtest_key) -> dict:
@@ -1594,8 +1645,10 @@ def ep1_held_back_ranking(records: list[dict], customers: list[dict], book, move
         kept = [(f, scores[f.account_id]) for f in bt.forecasts if f.account_id in scores]
         cell = concordance_within_segment(
             [(f.segment, s, f.flat_margin_gbp, f.realised_margin_gbp) for f, s in kept])
+        net = held_back_net_of_all_costs(records, customers, cut)
         out[str(cut)] = {
             "graded": len(kept), "ep1_unvalued": bt.accounts_graded - len(kept), **cell,
+            **ep1_against_persistence(kept, net),
             "scope": ep1_ranking_scope(bt.accounts_graded - len(kept)),
             "held_back_months": list(bt.held_back_months),
             "accounts": [[f.account_id, f.segment, s[0], round(s[1], 4),

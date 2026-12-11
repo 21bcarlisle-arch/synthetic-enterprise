@@ -3796,11 +3796,43 @@ def _ep1_ranking_lines(cells) -> list[str]:
         "| Cut | Held back | Accounts graded | Same-segment pairs | C − 0.5 [95%] | Reading |",
         "|-----|-----------|----------------:|-------------------:|--------------:|---------|",
         *rows, "",
+        *_ep1_baseline_lines(cells),
         *(f"Scope: {sc}." for sc in sorted(s for s in scopes if s)),
         "This is ONE run, one cast of one world, graded on its own book. The pooled grade over "
         "six independently drawn books is held in the seat's record "
         "(`docs/staging/SEAT_FINDING_EP1_RANKS_THE_WHOLE_BOOK_2026-12-10.md`), not here.",
         "",
+    ]
+
+
+def _ep1_term(cell) -> str:
+    w = (cell or {}).get("within")
+    if not w or w[0] is None:
+        return "—"
+    return f"{w[0]:+.3f}" + ("" if w[1] is None else f" [{w[1]:+.3f}, {w[2]:+.3f}]")
+
+
+def _ep1_baseline_lines(cells) -> list[str]:
+    """G1 and G2 of the 12-11 seat finding, beside I1: EP1 against a persistence ranker (I1 alone,
+    each account's settled margin per year to the cut, no hazard, no legs key), paired on EP1's own
+    pairs, and both re-graded on EP1's own basis (held-back margin net of all costs)."""
+    rows = [f"| {cut} | {_ep1_term(c.get('persistence'))} | {_ep1_term(c.get('net_basis'))} "
+            f"| {_ep1_term(c.get('net_basis_persistence'))} |"
+            for cut, c in sorted(cells.items()) if "refused" not in c and "persistence" in c]
+    if not rows:
+        return []
+    return [
+        "**Against a baseline, and on EP1's own basis.** Persistence ranks each account by its own "
+        "settled margin per year to the cut, with no time model: if EP1 minus persistence "
+        "straddles 0, the ranking above is evidence that past margin persists, not of EP1's time "
+        "model. The net columns grade against held-back margin net of all costs (cost-to-serve and "
+        "bad debt included), the quantity EP1 estimates; the table above grades against margin "
+        "before them.",
+        "",
+        "| Cut | EP1 − persistence, gross [95%] | EP1 C − 0.5, net [95%] "
+        "| EP1 − persistence, net [95%] |",
+        "|-----|------:|------:|------:|",
+        *rows, "",
     ]
 
 
