@@ -798,3 +798,65 @@ def test_only_an_offered_plan_can_be_agreed_and_only_at_a_positive_instalment():
     assert book.accept_offer(plan.plan_id, 25.0).status == PaymentPlanStatus.ACTIVE
     with pytest.raises(ValueError, match="active"):
         book.accept_offer(plan.plan_id, 25.0)
+
+
+class _MeterWorld(_World):
+    """`_World` whose meter stops deducting once the debt carried onto it is recovered, as a real
+    debt-recovery rate does."""
+
+    def get_meter_recoveries(self, account_id, moved_on, debt, through):
+        rows, taken = [], 0.0
+        for row in super().get_meter_recoveries(account_id, moved_on, debt, through):
+            if taken >= debt - 0.005:
+                break
+            rows.append(dict(row, amount_gbp=min(row["amount_gbp"], round(debt - taken, 2))))
+            taken += rows[-1]["amount_gbp"]
+        return rows
+
+
+def test_debt_on_a_meter_leaves_the_credit_ladder():
+    """EP4 B1: debt moved onto a prepayment meter is recovered on the meter, so a meter's
+    deductions posting as cash must not reopen a credit journey on the debt the meter carries (the
+    defect: ACC-SYN-2016-012, low book, a journey reopened two days after the move at the same GBP
+    384.11 and a plan was agreed on it while the meter deducted). One control over the partition,
+    walked in two advances so the meter's cash dates are movers on the second:
+      - meter: one journey, ending `prepayment`; no offer of any kind after the move;
+      - meter, then a GBP 20 bill on 08-01 the meter does not carry: that excess opens a journey,
+        though the whole balance is below the GBP 100 moved, because the meter has recovered more
+        than 20 by then (a desk that never counts the meter's deductions holds it);
+      - plan: held by the plan (one journey, `arrangement`);
+      - neither: the journey stays open on the ladder."""
+    later = dt.date(2024, 8, 1)
+    legs = {"meter": (_MeterWorld(False, moves=True), False),
+            "meter+excess": (_MeterWorld(False, moves=True), True),
+            "plan": (_World(True, instalment=10.0, paid=True), False),
+            "neither": (_World(False, moves=False), False)}
+    walks = {}
+    for leg, (world, extra) in legs.items():
+        consumer = _suitable(_answered("ACC-B1", world, ISSUE))
+        if extra:
+            consumer.ledger_book.post(_event(LedgerEventType.BILL_DEBIT, "ACC-B1", 20.0, later, 52))
+        # A GBP 20 ongoing bill after the move, paid in its window: its due day is a day the walk
+        # steps on while the only balance overdue is the debt the meter carries.
+        consumer.ledger_book.post(_event(LedgerEventType.BILL_DEBIT, "ACC-B1", 20.0,
+                                         dt.date(2024, 5, 1), 50))
+        consumer.ledger_book.post(_event(LedgerEventType.PAYMENT_CREDIT, "ACC-B1", 20.0,
+                                         dt.date(2024, 5, 10), 51))
+        for through in (dt.date(2024, 6, 30), dt.date(2024, 10, 31)):
+            consumer.advance_collections_journey("ACC-B1", through)
+        journeys = consumer.collections_journeys.journeys()
+        for journey in journeys:
+            assert_journey_order_lawful(journey, Segment.RESIDENTIAL)
+        walks[leg] = journeys, world.prepayment_asks
+    # Every leg reaches its own end before any is judged.
+    assert [j[0]["exit"] for j, _ in walks.values()] == [
+        PREPAYMENT, PREPAYMENT, ARRANGEMENT, None], {k: [j["exit"] for j in v[0]]
+                                                    for k, v in walks.items()}
+    (moved,), asks = walks["meter"]
+    assert len(asks) == 1
+    moved_on = next(s["on"] for s in moved["stages"] if s["stage"] == PREPAYMENT)
+    assert all(s["on"] <= moved_on for s in moved["stages"]), moved["stages"]
+    journeys, _ = walks["meter+excess"]
+    assert len(journeys) == 2 and journeys[1]["stages"][0]["on"] > later.isoformat()
+    assert len(walks["plan"][0]) == 1
+    assert len(walks["neither"][0]) == 1

@@ -37,3 +37,27 @@ and the Breathing Space analogue. Built: `CollectionsJourneyDesk._break_plans_on
 missed under an ACTIVE plan breaks the plan that day, and the journey reopens carrying `plan_broken`.
 Control: `test_a_plan_holds_only_the_debt_it_covers`. Not yet measured: how many of the 21/39 and 27/42
 are caught, and how early, on a rerun of the pair. B1 (meter accounts reopened) remains open.
+
+**B1 status (2026-12-11, delivery seat).** Built: `CollectionsJourneyDesk._held_by_meter`. A new journey
+is not opened while the overdue balance is no more than the debt the desk moved onto a meter less what the
+meter has recovered (`_meters` now carries the GBP recovered as well as the count). That stops the
+reopening the Expert Hour found, the one on 2017-04-18 at the moved GBP 384.11. Control:
+`test_debt_on_a_meter_leaves_the_credit_ladder`, which covers meter, meter plus an excess, plan and neither.
+Three mutations each red it: dropping the hold, holding every meter account, and never counting the
+deductions.
+
+**B1 is NOT closed by this. Residual, B1b (a design question, carried to the rerun).** In the low book the
+world keeps issuing CREDIT bills after the move: 012's overdue climbs from 384.11 to 388.61 on 05-18 and to
+402.54 on 05-24. Once the overdue passes what the meter carries, the hold releases. The journey it opens is
+then dunned on the WHOLE balance, aged from the oldest bill, which is the meter's own debt. So 012 would
+still reopen on 05-18 near day 214 and agree a plan over meter debt. Two causes are possible, and they are
+not yet separated:
+(a) Ongoing use of a household on prepayment should be prepaid, not billed on credit. That is a billing
+fidelity question for whoever issues those bills.
+(b) Debt moved onto a meter should leave the credit ledger at the move: a transfer to the meter's
+debt-recovery record, with deductions recovering it there. That would let the ladder see only the post-move
+arrears, correctly aged. It changes what the book counts as cash and bad debt, so it needs K8 first.
+The low-book rerun (`ep4-b1-low-book-reopenings`) measures how many of the 14 reopenings this build
+removes and how many survive as B1b.
+Prediction, written before the rerun: the 1–4 day reopenings at the moved amount fall to 0, and fewer than
+half of the 14 accounts reopen later on an excess.

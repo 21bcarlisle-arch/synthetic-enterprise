@@ -99,7 +99,7 @@ def test_the_live_routes_carry_a_hold_both_ways_once_one_is_placed():
                                       refuse_dunning_of_cleared_debt=lambda *a: None,
                                       post_cash=lambda *a: None)
         desk.own_holds = register
-        desk._meters["C1"] = [dt.date(2024, 1, 1), 300.0, 0]
+        desk._meters["C1"] = [dt.date(2024, 1, 1), 300.0, 0, 0.0]
         desk._read_meter_recoveries("C1", on, Segment.RESIDENTIAL)
         objection = decide_debt_objection(
             TransferObjectionRegister(), "C1", "SW-1", on, ((900.0, 60),), prepayment=False,

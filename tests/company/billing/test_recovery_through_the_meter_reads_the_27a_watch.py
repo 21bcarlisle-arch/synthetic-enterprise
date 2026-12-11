@@ -64,7 +64,7 @@ def _desk(seam):
     desk = CollectionsJourneyDesk(view_at=lambda *a: {},
                                   refuse_dunning_of_cleared_debt=lambda *a: None,
                                   plan_offers=seam, post_cash=lambda *a: posted.append(a))
-    desk._meters["C1"] = [MOVED, DEBT, 0]
+    desk._meters["C1"] = [MOVED, DEBT, 0, 0.0]
     return desk, posted
 
 

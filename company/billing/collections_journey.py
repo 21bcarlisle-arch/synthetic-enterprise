@@ -710,7 +710,9 @@ class CollectionsJourneyDesk:
         #: plan covers its debt plus ongoing use, so a bill missed after it was agreed is a breach
         #: (`debt_and_collections.md`, "What a repayment plan covers"; EP4 B2).
         self.plans_broken_by_ongoing_use: List[dict] = []
-        #: account -> (date the meter was changed, debt carried onto it, deductions already posted)
+        #: account -> [date the meter was changed, debt carried onto it, deductions already posted,
+        #: GBP those deductions recovered]. Debt carried onto a meter is recovered on the meter and
+        #: holds no credit journey (`_held_by_meter`, EP4 B1).
         self._meters: Dict[str, List] = {}
         self._open: Dict[str, _Journey] = {}
         self._closed: List[_Journey] = []
@@ -914,7 +916,7 @@ class CollectionsJourneyDesk:
         # What this step issues is judged; what earlier steps issued already was (`_refuse_issued`).
         judged = 0 if journey is None else len(journey.stages)
         if journey is None:
-            if not overdue or held_by_plan:
+            if not overdue or held_by_plan or self._held_by_meter(account_id, view):
                 return
             journey = self._open[account_id] = _Journey(account_id, segment)
             journey.enter(MISSED_PAYMENT, on, "journey opened: a bill is unpaid past its due date",
@@ -1143,6 +1145,18 @@ class CollectionsJourneyDesk:
         watched = self._watched.get(account_id)
         return [] if watched is None else list(watched[1])
 
+    def _held_by_meter(self, account_id: str, view: dict) -> bool:
+        """Whether the account's overdue balance is debt this desk moved onto a meter and the meter
+        has not yet recovered. That debt is recovered by the meter's deductions; dunning it on the
+        credit ladder as well recovers it twice (EP4 B1: ACC-SYN-2016-012, low book, a journey
+        reopened two days after the meter was fitted at GBP 384.11 and a plan was agreed on it).
+        Only the uncovered excess -- a balance above what the meter still carries -- opens one."""
+        meter = self._meters.get(account_id)
+        if meter is None:
+            return False
+        carried = max(0.0, meter[1] - meter[3])
+        return (view.get("undisputed_overdue_gbp") or 0.0) <= carried + 0.005
+
     def _read_meter_recoveries(self, account_id: str, through: dt.date,
                                segment: Optional[Segment] = None) -> None:
         """Post each weekly deduction the account's meter took by `through` to the ledger as cash,
@@ -1152,7 +1166,7 @@ class CollectionsJourneyDesk:
         meter = self._meters.get(account_id)
         if meter is None or self._plan_offers is None:
             return
-        moved_on, debt, read = meter
+        moved_on, debt, read, _recovered = meter
         self._read_supply_events(account_id, through)  # 27A.1: read at every advance on the meter
         if account_id not in self.meter_recovery_paused:
             self._pause_recovery(account_id, through, segment)
@@ -1161,6 +1175,7 @@ class CollectionsJourneyDesk:
         for n, row in enumerate(rows[read:], read + 1):
             self._post_cash(account_id, row["amount_gbp"], dt.date.fromisoformat(row["due"]),
                             f"meter:{account_id}:{n}")
+            meter[3] += row["amount_gbp"]
         meter[2] = len(rows)
 
     def _pause_recovery(self, account_id: str, on: dt.date, segment: Optional[Segment]) -> None:
@@ -1305,7 +1320,7 @@ class CollectionsJourneyDesk:
         journey.enter(PREPAYMENT_OFFERED, on, "prepayment meter offered by Consent (SLC 28.22)",
                       view, meter_moved=answer["moved"], move_reason=answer["reason"])
         if answer["moved"]:
-            self._meters[journey.account_id] = [on, debt, 0]
+            self._meters[journey.account_id] = [on, debt, 0, 0.0]
             self._note_meter_fitted(journey.account_id, on)
             journey.enter(PREPAYMENT, on, answer["reason"], view)
             journey.exit = PREPAYMENT

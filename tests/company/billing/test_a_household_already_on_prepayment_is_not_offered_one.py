@@ -93,4 +93,5 @@ def test_the_desk_does_not_offer_a_second_meter_to_a_household_on_the_one_it_fit
     assert seam.moves == 1, "the world was asked to move a meter the desk had already moved"
     assert again.exit is None and again.stages[-1]["stage"] == PREPAYMENT_WITHHELD
     assert ALREADY_ON_PREPAYMENT in again.stages[-1]["decision"]
-    assert desk._meters["C1"] == fitted[:2] + [4], "the re-fit reset the meter's debt record"
+    assert desk._meters["C1"] == fitted[:2] + [4] + fitted[3:], (
+        "the re-fit reset the meter's debt record")
