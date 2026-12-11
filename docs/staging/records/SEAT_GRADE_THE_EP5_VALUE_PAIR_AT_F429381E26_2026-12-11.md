@@ -88,3 +88,69 @@ revision log in the `ep5` block. It is not reconstructed here from figures this 
   shape, so it will grade the |after − before| < £1 prediction against +4.70. It will not keep booked
   cost by month either, so S2-b, the S2-a attribution and the 2022 table need the driver change named
   above on a later pair. It is not changed under a running job.
+
+## Successor (2026-12-11, claim `ep5-the-run-keeps-booked-cost-by-month`): a correction, S2-b graded, and the next pair pre-registered
+
+**Correction to this grade.** This grade says three times that the run keeps no booked cost by month. That is
+wrong. The driver copies `ledger_meta.settlement_position` whole, and each of its `months` rows carries
+`booked_run` and `booked_cost_gbp` beside `wholesale_cost_gbp`. Those are the same rows the close sums to
+`booked_cost_gbp`. The kept figures were enough for S2-b and for the month-by-month S2-a read. The grade
+stated the data was missing without opening it. The same holds for the after leg, which uses the same
+driver shape, so it also keeps booked cost by month.
+
+**S2-b graded on this run: holds on all 6 books.** All 99 months the close stamps RF book exactly their records'
+cost: zero months differ by more than £0.005 on any book. Each month's position cost also equals
+`records_elec_wholesale_cost_by_month` to £0.01.
+
+**S2-a, where the 14141 spread sits.** On the flat 14141 book minus the level 14141 book, the gap
+difference is +£386.73. By the run each month was booked at:
+
+| Run booked at the close | flat 14141 | level 14141 | Difference |
+|---|---|---|---|
+| initial (2025-04..06) | +229.57 | −27.38 | **+256.95** |
+| R1 (2025-02..03) | +177.17 | +111.91 | +65.26 |
+| R2 (2024-11..2025-01) | +141.43 | +127.65 | +13.78 |
+| R3 (2024-04..10) | −71.65 | −122.33 | +50.68 |
+
+Most of the difference is April 2025 (+£137) and May 2025 (+£99). In April, the initial run reads 3.83%
+above RF on the flat book and 1.35% above it on the level book. 83% of the spread sits in the initial and R1
+months. Those runs are priced from the book-month's billed-estimate-to-true consumption ratio, which is the
+EAC stand-in and a GAP. **I cannot yet say why** the two books' April 2025 estimates differ. That needs each
+account's reads, and the driver does not copy `meter_read_log`. The location is attributed. The mechanism is not.
+
+**What the code now keeps (this claim's commit).** `run_phase4c_on_phase2b.main()` returns `ep5_cost_by_month`
+with three parts:
+- `booked_by_month`: run, booked cost and records' cost for each month. It refuses, by name, any month
+  that has records but no booked cost.
+- `runs_by_month`: every run published by the close, with its date and cost.
+- `cost_by_account_month`: each account's electricity records' cost by month.
+
+The control is `tests/simulation/test_the_run_keeps_booked_cost_by_month.py`, mutation-proven on four
+mutants: drop the provisional months, null the booked cost, book the records' cost, remove the refusal.
+The fourth needed a hand-built feed. With no estimated reads every run equals RF, so without that feed,
+booking the records' cost survived. **The next pair's driver must copy `ep5_cost_by_month` into its `ep5`
+block.** The driver lives outside the tree, so nothing here forces that.
+
+### Pre-registered for the next pair (filed before it runs; read each on all 6 arm-books)
+
+- **S2-b′:** every month booked at RF has booked cost equal to its records' cost (within £0.005) on all 6
+  books. Any miss refutes.
+- **S2-a′ (attribution):** on each seed, take the two books whose gaps differ most. At least 60% of that
+  difference sits in months booked at initial or R1. This run reads 83% on 14141. On 13131 the spread
+  is £26, too small to grade, and is reported, not graded.
+- **S2-a″ (sign and size):** at least 5 of 6 gaps are positive. The mean gap over unsettled cost falls
+  between +0.10% and +0.70%. This run reads 6 of 6 and +0.29%. The earlier "about +0.7%" is withdrawn as
+  the centre.
+- **S3-d′** stands as filed above: a book whose gap over unsettled cost reaches at least +0.7% moves EP1 by
+  at least 1%.
+- **The one-account 2022 table** is read, not predicted, except for one identity and one bound:
+  - **Account:** the one with the largest 2022 electricity cost on the flat book of the first seed.
+  - **Rows:** its records' cost for each 2022 month, and its pro-rata share of each run in `runs_by_month`
+    (account cost over month cost, times the run's cost).
+  - **Identity:** the RF column equals its records' cost.
+  - **Bound:** for every 2022 month, |initial/RF − 1| ≤ 5%.
+  - **Control:** at least one month exceeds 1%. A table where every run equals RF shows the estimate ratio
+    never left 1.0, not that 2022 settled cleanly.
+- **Level:** EP5 stays at L2 until the after leg grades |after − before| < £1 and these read on a pair
+  whose driver copies `ep5_cost_by_month`. A level move is recorded with its End-to-end clause, not
+  taken here.

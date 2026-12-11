@@ -62,6 +62,7 @@ hand here — `tools/wall_crossing_dispositions.py` prints it from the walker, a
 this docstring disagreeing with it is a defect in this docstring.
 """
 
+import datetime
 import functools
 
 from company.interfaces.accounting_close import close_the_books
@@ -551,6 +552,47 @@ def read_instruction_request(policy) -> bool:
     from simulation.run_phase2b import CURRENT_POLICY
 
     return bool((policy or CURRENT_POLICY).instruct_reads_in_billing_run)
+
+
+def ep5_cost_by_month(settlement_position: dict, settlement_runs, records: list[dict]) -> dict:
+    """EP5's month-level evidence, kept so a grade can read it without re-running the book.
+
+    `booked_by_month` is each month's electricity cost at the run the close booked, beside the
+    records' (RF) cost; it is the close's own `settlement_position` rows re-keyed, and a month with
+    records but no booked row is refused by name, because S2-b ("an RF month books exactly its
+    records' cost") and the S2-a attribution are read month by month from it. `runs_by_month` is
+    every run published by the close, oldest first. `cost_by_account_month` is each account's
+    electricity records' cost by month, the rows the one-account 2022 table reads; the close
+    spreads a month's true-up pro rata to these (`customer_value_view`).
+    """
+    as_at = settlement_position.get("as_at")
+    booked = {
+        m["month"]: {"run": m.get("booked_run"), "booked_cost_gbp": m.get("booked_cost_gbp"),
+                     "records_cost_gbp": m["wholesale_cost_gbp"]}
+        for m in settlement_position.get("months", [])
+    }
+    by_account: dict[str, dict[str, float]] = {}
+    for r in records:
+        if r.get("commodity", "electricity") == "gas":
+            continue
+        month = str(r["settlement_date"])[:7]
+        row = by_account.setdefault(str(r["customer_id"]), {})
+        row[month] = row.get(month, 0.0) + float(r.get("wholesale_cost_gbp") or 0.0)
+    months = {m for row in by_account.values() for m in row}
+    absent = sorted(m for m in months
+                    if booked.get(m, {}).get("booked_cost_gbp") is None)
+    if absent:
+        raise ValueError(f"EP5: no booked cost for {len(absent)} month(s) with records, "
+                         f"first {absent[:3]}: the close did not book them at a run")
+    close_day = datetime.date.fromisoformat(as_at)
+    return {
+        "as_at": as_at,
+        "booked_by_month": booked,
+        "runs_by_month": {m: settlement_runs.published(m, close_day) for m in sorted(booked)},
+        "cost_by_account_month": {
+            a: {m: round(v, 4) for m, v in sorted(row.items())} for a, row in sorted(by_account.items())
+        },
+    }
 
 
 def _serialize_dd_collection_book(book) -> dict:
@@ -1049,6 +1091,10 @@ def main(report_end: str | None = None, policy=None, instructed_read_arm: str = 
         # EP5 step 3: each account's share of the electricity true-ups the close booked, GBP
         # (positive = cost above the records'). The report's per-customer P&L subtracts it.
         "settlement_true_up_by_customer": customer_value.settlement_true_up_by_customer,
+        # EP5: booked cost by month per book, the runs published by the close, and each
+        # account's monthly cost, so S2-b and the 2022 one-account table are read from the run.
+        "ep5_cost_by_month": ep5_cost_by_month(
+            ledger_meta["settlement_position"], settlement_runs, all_records),
         "bills": bills,
         "dd_collection_book": _serialize_dd_collection_book(dd_collection_book),
         "annual_dd_review": annual_dd_review,
