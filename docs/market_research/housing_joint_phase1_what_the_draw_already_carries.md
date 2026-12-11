@@ -187,3 +187,53 @@ ceiling is conditional on PV, so it waits too. The insulation ceiling is the nex
 without that fix. It has its own prior defect to check first: the NEED scheme-flag misread
 (`need_insulation_flags_count_scheme_installs_not_insulated_homes_2026-11-11.md`). W2_18 stays at L1.
 
+
+## 2026-12-11: the insulation lever's ceiling is held, because the world's insulation saves 3-4 times what NEED measures
+
+**What it would be.** For a house with a loft or a wall it has not insulated, the heating kWh a year
+that insulating it would save. It would be stated per measure (loft, cavity, solid wall), because
+those are the levers. NEED measures them separately, and they cost £600-£15,000 apiece.
+
+**The prior defect was checked first.** The NEED scheme-flag misread
+(`need_insulation_flags_count_scheme_installs_not_insulated_homes_2026-11-11.md`) is fixed in
+`premise_population.insulation_presence_rates`, so the stock now reproduces HEE's 67% of lofts and 71% of cavities.
+
+**Why it was not built.** Before building, the world's own saving was printed at real inputs: C1
+weather for 2019, seed 42, three people, a gas combi, each home drawn POOR, then PARTIAL, then FULL.
+The table gives the share of the gas meter saved:
+
+| Era | Type | Gas at POOR, kWh | POOR→PARTIAL | POOR→FULL | PARTIAL→FULL |
+|---|---|---|---|---|---|
+| pre-1919 | semi | 14,674 | 19.3% | 41.3% | 27.3% |
+| pre-1919 | terraced | 11,568 | 17.4% | 38.3% | 25.3% |
+| 1945-64 | semi | 11,161 | 17.6% | 38.4% | 25.2% |
+| 1965-80 | semi | 8,185 | 14.7% (1,203 kWh) | 32.2% (2,636 kWh) | 20.6% |
+| 1965-80 | detached | 11,339 | 16.7% | 36.7% | 24.0% |
+| 1981-2000 | terraced | 4,641 | 9.4% | 19.5% | 11.1% |
+
+Across all twelve era-and-type pairs printed, POOR→PARTIAL is 9-22% and POOR→FULL is 20-45%.
+
+**Against what is published.** NEED's measured median savings
+(`heat_pumps_and_fabric_measures_2026-10-25.md`) are loft 2-4%, cavity 7.3-9.5%, cavity plus loft 9%,
+and solid wall plus loft 14%. Modelled savings (SAP, EST) exceed NEED's measured ones by roughly
+1/0.73 to 1.75 times. Even on that allowance, a technical ceiling would sit near 12-16% for cavity
+plus loft, and the world's FULL is 1.3-3.4 times that
+(2.2-4.7 times NEED's measured figure, median about 3.3). There are two causes, and both are already on
+`what_rdsap_and_sap_publish_for_a_homes_fabric_by_age_band.md`:
+
+- **`PARTIAL` is not a measure.** It multiplies *every* opaque element by 0.70. RdSAP instead insulates
+  one element to its own ratio and leaves the others as built. So the world gives a loft and a cavity
+  the same saving, while NEED's are 2-4% and 7-10%.
+- **`FULL` is a deep retrofit, not cavity plus loft.** It applies 0.40 to walls and roof, and 0.85 to
+  infiltration, on every era. A pre-1919 solid wall thus reaches 41%, against NEED's 14%.
+
+The draw already decides per element. `draw_premise_from_joint` computes `loft_present` and
+`wall_present`, then collapses them to the three-level enum, so the physics cannot see which one is
+missing. The fix is to carry both onto the `Household` and apply RdSAP's per-element ratios. That
+is a fidelity change to the baseline that moves every home's gas, so it needs its own measured step.
+Filed as `docs/staging/SEAT_FINDING_THE_WORLDS_INSULATION_SAVES_THREE_TO_FOUR_TIMES_WHAT_NEED_MEASURES_AND_CANNOT_TELL_A_LOFT_FROM_A_WALL_2026-12-11.md`.
+
+**What follows.** Once the physics is per element, the insulation ceiling is a short build: the trace
+re-run with the missing measure present. The flow-temperature ceiling is the only lever ceiling built so far,
+and it is unaffected: it reads the efficiency of the home's heating gas, not its fabric. The PV and
+battery ceilings stay held on the sunlight finding. W2_18 stays at L1.
