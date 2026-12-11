@@ -170,3 +170,25 @@ Expert Hour below, not by this count).
   debt lands between low's 6,218 and high's 11,867. Both books share the code, and they differ by
   5,649 on the setting alone, so the setting is not the small lever the 40-founder freeze suggested
   (−21 to +68); a default above 11,867 would put the halving on the setting, one near 6,218 on the code.
+
+### The one-variable book, queued 2026-12-11 (no figure from it seen)
+
+Queued as `longjob-ep4-l3-pair-default-at-94462e3c5` in a clean detached worktree at `94462e3c5d`
+(`/var/tmp/ep4-l3-pair-wt2-default`), through that commit's own
+`tools/payment_behaviour_setting_book.py`. The driver (`/var/tmp/ep4-default-at-94462e3c5d-driver/driver.py`)
+changes one thing: it lets `--setting` take `default`. Before launch I checked that `apply_setting("default")`
+leaves all five module attributes equal to their shipped values (`[True]*5`; `por.BASIS is PUBLISHED_BASIS`),
+so this book is the shipped default at the pair's code. Artefact:
+`/var/tmp/ep4-l3-pair/default/payment_behaviour_counts.json`.
+
+The prediction is the one filed above, which is unchanged: bad debt between 6,218 and 11,867. Two
+readings are added before the run. They follow from that prediction and are not new figures.
+- **Code vs setting share.** (12,325.14 − default@94462e3c5d) is the code's share of the low move, and
+  (default@94462e3c5d − 6,217.96) is the setting's. Both are read as differences of one-seed books, and
+  no bound is claimed for them.
+- **Sanity leg:** at the default setting every offer stays unanswered and the agreed count is 0, as in
+  the 390df04279 book. If either is non-zero, the driver did not run the default and the book is void.
+
+B1 (the EP4 L3 blockers, `ep4-a-meter-debt-leaves-the-credit-ladder`, `ep4-a-plan-covers-ongoing-use-k8`)
+had not landed when this was queued, so this book answers the attribution at the pair's code only.
+A post-B1 default/low pair is a separate step.
