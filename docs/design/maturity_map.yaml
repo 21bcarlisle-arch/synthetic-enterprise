@@ -530,7 +530,7 @@
   depends_on: []
   couples_with: ['W3_2_settlement_timetable']
   records_rehomed: [evidence]
-  file_scope: []
+  file_scope: ['tools/ep5_value_pair.py', 'tests/tools/test_ep5_value_pair_carries_cost_by_month.py']
   simplifications_count: 5
 
 # --- EPOCH 2 (cont.): grow the world, then WIN a book out of it

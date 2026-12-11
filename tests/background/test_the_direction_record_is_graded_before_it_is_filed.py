@@ -70,6 +70,18 @@ def tree(tmp_path: Path) -> Path:
     return root
 
 
+#: The items whose equal-to-origin paths read as SPENT. Equal to origin is spent only when a
+#: landing is bound to the item (`delivery_lane._origin_tag`); the bound/unbound split itself is
+#: pinned in test_equal_to_origin_is_spent_only_when_bound.py.
+_BOUND = {"spent-ask", "directory-subject"}
+
+
+@pytest.fixture(autouse=True)
+def _landings_bound(monkeypatch) -> None:
+    from background import delivery_lane
+    monkeypatch.setattr(delivery_lane, "_landing_bound", lambda item_id: item_id in _BOUND)
+
+
 #: One record holding every shape at once. The ids say what each is FOR, so a failure names the
 #: leg rather than an index.
 RECORD = {

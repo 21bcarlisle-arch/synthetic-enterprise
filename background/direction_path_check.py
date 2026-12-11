@@ -99,7 +99,13 @@ def grade_item(item, root: Path, tracked: set[str] | None = None) -> dict:
     are the two ways `every change-path is already landed` is true of an item whose work is
     entirely real, and a concern that omits them is a verdict wearing a measurement's clothes.
     """
-    from background.delivery_lane import _NAMED_PATH, _path_roles, _path_verdict
+    from background.delivery_lane import (
+        _NAMED_PATH,
+        _landing_bound,
+        _origin_tag,
+        _path_roles,
+        _path_verdict,
+    )
 
     blank = {"id": "", "to_change": [], "mentioned": [], "directories": 0, "ungraded": 0,
              "concerns": []}
@@ -111,8 +117,12 @@ def grade_item(item, root: Path, tracked: set[str] | None = None) -> dict:
         known = _tracked(root) if tracked is None else tracked
         to_change, mentioned = _path_roles(text, known=known)
 
+        # EQUAL TO ORIGIN READS AS SPENT ONLY WHEN A LANDING IS BOUND (see `_origin_tag`): an
+        # item whose subject has not been built yet names paths that are equal to origin too.
+        bound = _landing_bound(blank["id"])
+
         def _rows(paths):
-            return [(p,) + tuple(_path_verdict(root, p)) for p in paths]
+            return [(p,) + _origin_tag(*_path_verdict(root, p), bound) for p in paths]
 
         graded = {"id": blank["id"], "to_change": _rows(to_change), "mentioned": _rows(mentioned)}
 
@@ -379,7 +389,14 @@ def drift_note(item, root: Path | None = None) -> str:
     """
     try:
         prior = (item or {}).get("path_reading") or {}
-        before = {p: tag for p, tag in (prior.get("paths") or [])}
+        from background.delivery_lane import UNCHANGED_FROM_ORIGIN
+
+        def _same(tag):
+            # Both tags mean "identical to origin/main"; which one is printed depends on the
+            # ledger, not the bytes, so a change between them is not movement in the tree.
+            return "already landed" if tag == UNCHANGED_FROM_ORIGIN else tag
+
+        before = {p: _same(tag) for p, tag in (prior.get("paths") or [])}
         if not before:
             return ""
         from background import seat_continuation
@@ -387,7 +404,7 @@ def drift_note(item, root: Path | None = None) -> str:
         where = Path(root) if root is not None else seat_continuation.shared_tree_dir()
         moved = []
         for path, was in before.items():
-            now_tag = _path_verdict(where, path)[0]
+            now_tag = _same(_path_verdict(where, path)[0])
             if now_tag != was and "ungraded" not in (was, now_tag):
                 moved.append((path, was, now_tag))
         if not moved:

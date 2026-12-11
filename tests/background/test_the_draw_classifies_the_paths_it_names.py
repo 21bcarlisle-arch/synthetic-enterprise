@@ -106,7 +106,9 @@ def test_the_note_reaches_every_verdict_its_own_prose_explains(tree: Path) -> No
     three times in one afternoon through three different doors.
     """
     note = dl.path_note(ALL_SHAPES)
-    for tag in ("already landed", "predates landing", "holder work", "dirty", "untracked",
+    # `unchanged from origin`, not `already landed`: no landing is bound to this item, and the
+    # bound/unbound split has its own control in test_equal_to_origin_is_spent_only_when_bound.py.
+    for tag in ("unchanged from origin", "predates landing", "holder work", "dirty", "untracked",
                 "deleted", "directory"):
         assert "[{}]".format(tag) in note, (
             "the note never reached the `{}` verdict, so that branch is unreachable and every "
@@ -249,7 +251,7 @@ def test_the_widened_text_does_not_cost_the_verdicts_their_accuracy(tree: Path) 
     each shape, so this pins that spreading them across fields changes WHICH paths are graded and
     never WHAT they are graded as."""
     note = dl.path_note(ONE_PATH_PER_FIELD)
-    for path, tag in (("pile/already.py", "already landed"), ("pile/revert.py", "predates landing"),
+    for path, tag in (("pile/already.py", "unchanged from origin"), ("pile/revert.py", "predates landing"),
                       ("pile/holder.py", "holder work"), ("pile/plain.py", "dirty")):
         assert "`{}` -- [{}]".format(path, tag) in note, (
             "`{}` reached the note but was not graded `{}`; a path picked up by the widening and "

@@ -3682,6 +3682,48 @@ def current_orientation(path: Path | None = None) -> str | None:
         return None
 
 
+def _subject_named(text: str) -> list[str]:
+    """The paths `text` asks to be CHANGED, counting files the prose names that git does not track.
+
+    UNTRACKED IS THE COMMON CASE FOR THE SUBJECT, NOT AN EDGE: an item that asks for a new module
+    names a file no tree holds yet, and `_path_roles` confirms only against `git ls-files`. So a
+    prose token whose last segment carries a suffix is admitted as a path in its own right. A
+    junk token admitted this way can only make the subject LARGER, and a larger subject can only
+    turn a `prerequisite` back into `landed` -- the old reading -- never the reverse.
+    """
+    tokens = {tok.rstrip(".,;:)]}-`'\"") for tok in _NAMED_PATH.findall(text or "")}
+    if not tokens:
+        return []  # no path-shaped token, so nothing to confirm and no reason to ask git
+    files = {t for t in tokens if "." in t.rsplit("/", 1)[-1].strip(".")}
+    to_change, _mentioned = _path_roles(text or "", known=_tracked_files() | files)
+    return to_change
+
+
+def landing_event(focus_id: str, paths, text: str | None = None) -> str:
+    """`"landed"`, or `"prerequisite"` when the commit touches NONE of the paths the item asks to
+    be changed.
+
+    THE DEFECT (2026-12-11). The tick that drew `ep5-driver-in-the-tree-and-the-next-pair-queued`
+    landed a prerequisite -- `0694921c7`, the coupled gap ledger refill the driver's landing
+    attempt needed -- and `--landed` recorded it as the item's landing, while the driver itself
+    (`tools/ep5_value_pair.py`) sat refused and untracked. The ledger read the item as done and the
+    thesis test lost a stretch. A commit is a landing OF THIS ITEM only if it touches something the
+    item asked to be changed.
+
+    NO EVIDENCE, NO NARROWING: prose that cannot be read, or that asks to change nothing this can
+    resolve, keeps the old answer, `"landed"`. The demotion happens only where the prose names a
+    subject and the commit provably missed all of it.
+    """
+    try:
+        body = _item_text(focus_id) if text is None else text
+        subject = set(_subject_named(body))
+        if subject and not (subject & {str(p) for p in (paths or [])}):
+            return "prerequisite"
+    except Exception:
+        pass
+    return "landed"
+
+
 def record_landing(focus_id: str, *, commit: str = "HEAD", path: Path | None = None,
                    claimed_at: float | None = None, since: str | None = None) -> list[str]:
     """Bind the paths a LANDED COMMIT touched to a Lane 0 claim. Returns the claim's full scope.
@@ -3775,13 +3817,19 @@ def record_landing(focus_id: str, *, commit: str = "HEAD", path: Path | None = N
         # succeeded, never beside it -- so a future refusal added INSIDE `bind_paths` cannot leave
         # a tombstone for a binding that did not happen.
         if bound:
+            # A PREREQUISITE KEEPS THE CLAIM ALIVE AND LEAVES NO LANDING TOMBSTONE. The binding
+            # above restarts the deadline -- the tick is working -- but the tombstone is what every
+            # later reader takes for "this item landed", so a commit that missed the item's whole
+            # subject must not write it. See `landing_event`.
+            event = landing_event(focus_id, paths)
             # THIS COMMIT's paths, not the claim's accumulated scope. The tombstone answers "what
             # moved on this landing", and the accumulated scope would answer "what has ever moved",
             # which is the across-turns fail-open a per-turn reader must not inherit.
-            _remember_landing(focus_id, when, paths, store)
+            if event == "landed":
+                _remember_landing(focus_id, when, paths, store)
             try:
                 from tools import work_cost_estimate as cost
-                cost.record({"event": "landed", "id": focus_id, "at": when, "commit": commit},
+                cost.record({"event": event, "id": focus_id, "at": when, "commit": commit},
                             _cost_ledger(store))
             except Exception:
                 pass
@@ -4519,6 +4567,34 @@ _NAMED_PATH = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_.-]+)+")
 _MAX_GRADED_PATHS = 24
 
 
+#: The tag a path equal to origin/main carries when NO landing is bound to the item naming it.
+UNCHANGED_FROM_ORIGIN = "unchanged from origin"
+
+
+def _landing_bound(item_id) -> bool:
+    """True when the draw ledger holds a landing bound to `item_id`. False on any doubt."""
+    try:
+        return bool(item_id) and last_landing(str(item_id))[0] > 0.0
+    except Exception:
+        return False
+
+
+def _origin_tag(tag: str, detail: str, landing_bound: bool) -> tuple[str, str]:
+    """`already landed` only when a landing is bound; else `unchanged from origin`.
+
+    EQUAL TO ORIGIN IS NOT EVIDENCE OF WORK DONE (2026-12-11). A path an item asks to be BUILT is
+    equal to origin/main before anyone has built it, and the draw told the worker "the item's ask
+    for it is spent" -- on b8-renewal-correction-level-remedy, whose remedy did not exist. The byte
+    comparison cannot tell the two apart; the ledger can, so the spent reading is kept only where a
+    landing is bound to the item, and every other equal-to-origin path says it is untouched.
+    """
+    if tag != "already landed" or landing_bound:
+        return tag, detail
+    return (UNCHANGED_FROM_ORIGIN,
+            "identical to origin/main and no landing is bound to this item -- if this item asks "
+            "you to build here, nothing has been built yet")
+
+
 def _path_verdict(root: Path, path: str):
     """One path's state in `root`'s working tree, as (tag, one-line detail). Never raises.
 
@@ -4673,7 +4749,9 @@ def path_note(item: dict) -> str:
         if not found:
             return ""
         dropped = max(0, len(found) - _MAX_GRADED_PATHS)
-        graded = [(p,) + tuple(_path_verdict(root, p)) for p in found[:_MAX_GRADED_PATHS]]
+        bound = _landing_bound(item.get("id"))
+        graded = [(p,) + _origin_tag(*_path_verdict(root, p), bound)
+                  for p in found[:_MAX_GRADED_PATHS]]
         # AN UNRESOLVED TOKEN IS NOT A PATH AND MUST NOT BE COUNTED AS ONE. Prose is full of
         # `and/or` and `docs/staging/` -- a directory and a slash-joined pair of words both match
         # the pattern and neither is a file. They are reported as a COUNT, never dropped in
@@ -4691,8 +4769,11 @@ def path_note(item: dict) -> str:
             "{root}): this item names {n} resolvable path(s) and the door grades them {summary}. "
             "DO NOT TRUST THE ITEM'S OWN WORD FOR WHAT THE PILE IS -- these are the bytes, read "
             "just now:{rows}\n"
-            "READ THE TAGS BEFORE YOU PICK A DOOR. `already landed` means there is nothing to land "
-            "there and the item's ask for it is spent -- it now means identical to ORIGIN/MAIN. "
+            "READ THE TAGS BEFORE YOU PICK A DOOR. `already landed` means a landing is BOUND to "
+            "this item and the path is identical to ORIGIN/MAIN: nothing to land there, and the "
+            "item's ask for it is spent. `unchanged from origin` means identical to origin/main "
+            "with NO landing bound to this item: if this item asks you to build here, nothing has "
+            "been built yet. "
             "`behind origin` means the copy equals a HEAD the trunk has moved past on that path, "
             "so the ask is NOT shown spent. `predates landing` means the copy is OLDER "
             "than the last commit to its own path and landing it REVERTS that commit -- "
@@ -6556,6 +6637,15 @@ def main(argv=None) -> int:
         print("bound {} path(s) to {}: {}".format(len(scope), bound_id, ", ".join(scope[:8]))
               + (f" [the id you gave, {args.landed}, is the same claim spelt differently]"
                  if bound_id != args.landed else ""))
+        try:
+            _when, touched = _commit_facts(args.commit, args.since)
+            if landing_event(bound_id, touched) == "prerequisite":
+                print("RECORDED AS A PREREQUISITE, NOT A LANDING: this commit touches none of the "
+                      "paths {} asks to be changed ({}). The claim stays alive; the item is NOT "
+                      "shown landed until a commit touches its subject.".format(
+                          bound_id, ", ".join(_subject_named(_item_text(bound_id))[:6])))
+        except Exception:
+            pass
         # AND WHETHER THE BIND ACTUALLY SETTLES ANYTHING, which success alone does not say. See
         # `landing_predates_this_window`: a commit older than this id's latest draw is bound, and
         # correctly bound, and the row stays on the seat's missed list regardless. Exit stays 0 --
