@@ -197,5 +197,52 @@ If (1) is wrong and HadUK carries all three, this atom is much cheaper than
 
 ---
 
+## 8. L2 DISCOVER, 2026-12-11 — the catalogue check, and the §6 predictions graded
+
+Read on 2026-12-11, not from memory:
+
+- HadUK-Grid **v1.3.2.ceda** 1 km directory (the release `tools/fetch_haduk_grid.py`
+  already pins as `v20260512`):
+  `https://dap.ceda.ac.uk/badc/ukmo-hadobs/data/insitu/MOHC/HadOBS/HadUK-Grid/v1.3.2.ceda/1km/`.
+  Fifteen variables: airfrost, groundfrost, **hurs**, psl, pv, raindays10mm, raindays1mm,
+  rainfall, sfcWind, snowLying, summerdays, sun, tas, tasmax, tasmin. Only tas, tasmax,
+  tasmin and rainfall have a `day` folder; every other variable is mon/seas/ann (+20y/30y
+  normals). Nothing sub-daily.
+- Open-Meteo historical archive, `https://open-meteo.com/en/docs/historical-weather-api`
+  (the ERA5 route the weather world already reads wind, cloud and precipitation through,
+  `tools/build_weather_world.py:69`): hourly `relative_humidity_2m`, hourly
+  `wind_direction_10m`, daily `wind_direction_10m_dominant`; ERA5 from 1940, ERA5-Land
+  from 1950. No driving-rain variable.
+
+| driver | HadUK-Grid | ERA5 via Open-Meteo | §6 prediction |
+|---|---|---|---|
+| relative humidity | `hurs`, 1961–2025, **monthly at finest** | hourly `relative_humidity_2m` | (1) RIGHT that HadUK carries it — but see below |
+| wind direction | **absent** (only `sfcWind`, a speed) | hourly + daily dominant | (2) RIGHT |
+| driving rain | **absent** (rainfall totals and day counts only) | **absent**; inputs only (rain, wind speed, direction) | (3) RIGHT that it is a derived index, not a pull |
+
+**FINDING 3 — HadUK's humidity is the wrong timestep for the only consumer it has.**
+The ruling names humidity for the *heat-pump defrost regime*, and defrost is a
+within-day event in the near-freezing, damp band. A monthly mean RH cannot say how many
+hours sat in that band, so HadUK `hurs` cannot feed the consumer that justifies pulling
+it. The source for humidity is therefore the same ERA5 route the world already uses for
+wind — which puts **all three** drivers on ERA5, and none on the phase-1 source. That
+was not foreseen in §6 (prediction 1 was right on the fact and wrong on its
+consequence) and it makes L3 a cheaper pull than §5 implied: one archive, already
+wired, at hourly resolution, rather than a second gridded source.
+
+**Driving rain still needs a stated method** — the archive gives its inputs and no
+combination. §7's British Standard remains unopened and uncited; GAP, unchanged.
+
+**The opening limbs, re-read today.** Limb (a): no ruling puts heat pump into a housing
+phase (`docs/direction/decisions.jsonl`, `priority_order.yaml` searched; heat pump
+appears only in the ordered atom list). Limb (b): `simulation/fabric_physics.py` carries
+no moisture term. **Neither limb is open**, so nothing here authorises a pull.
+
+**Level.** Unchanged at 0: L2's evidence now exists, but L1 (the opening condition as a
+callable) is code, and this draw is DISCOVER/FRAME only. When L1 is built, the L2 exit —
+"no variable carries an unattributed availability claim" — is met by this section.
+
+---
+
 *Frame only. `level_current: 0`, `loop_stage: idle`, unchanged. The row's target
 stays 3 and nothing here moves it.*
