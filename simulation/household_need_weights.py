@@ -171,11 +171,31 @@ def engagement_type_for(propensity: float) -> str:
 #: points, at a 41.9% base among survey respondents. A TIMING effect on acting, so it sits in the barrier,
 #: never in beta (design §9 row 4). It is step 2's grading target, not a multiplier this module applies.
 TIME_PRESSURE_SWITCH_EFFECT_POINTS = -25.1
-#: The share of household-months in the very-busy state is not published on any page read (§9.10 GAP-T1); the
-#: paper's descriptive table was not reachable on 11 Dec. None, so no run can read a picked share as evidence.
-TIME_PRESSURE_MONTHLY_SHARE: Optional[float] = None
-TIME_PRESSURE_MONTHLY_SHARE_GAP = ("GAP-T1 (second pass §9.10): the share of household-months that are 'a very busy "
-                                   "period' is unpublished; Deller et al. Table 1 may carry the Big Switch sample's")
+#: GAP-T1 NARROWED (second pass §9.11, 11 Dec), from Deller et al. CCP WP 17-05 Table 2: "% Strongly Agree/Agree
+#: that 'Timing of TBS was an especially busy period'" is 23.0% of non-switchers (n = 4,279) and 8.4% of switchers
+#: (n = 3,088). The share below is their pooled mean, derived and not picked. It is the share of ONE OFFER WINDOW (May
+#: 2012, a few weeks) in an opted-in, older, more-educated, 97%-DD sample, read here as a household-month: what stays
+#: open is how far that sample's share carries to the population, and the strongly-agree/agree split.
+#: docs/market_research/how_gb_households_weigh_their_needs_second_pass_2026-12-10.md §9.11; EVIDENCE RANGE 0.084-0.230
+TIME_PRESSURE_BUSY_SHARE_BY_OUTCOME: Dict[str, Tuple[float, int]] = {"non_switchers": (0.230, 4279),
+                                                                     "switchers": (0.084, 3088)}
+TIME_PRESSURE_MONTHLY_SHARE: Optional[float] = round(
+    sum(s * n for s, n in TIME_PRESSURE_BUSY_SHARE_BY_OUTCOME.values())
+    / sum(n for _, n in TIME_PRESSURE_BUSY_SHARE_BY_OUTCOME.values()), 4)
+#: The two outcome groups' shares: a carried range, not bounds on the population share.
+#: docs/market_research/how_gb_households_weigh_their_needs_second_pass_2026-12-10.md §9.11; EVIDENCE RANGE 0.084-0.230
+TIME_PRESSURE_MONTHLY_SHARE_RANGE = (0.084, 0.230)
+TIME_PRESSURE_MONTHLY_SHARE_GAP = ("GAP-T1 narrowed, not closed (second pass §9.11): 0.169 is the Big Switch survey's "
+                                   "pooled share of one offer window, from an opted-in sample; its carry to the "
+                                   "population and the strongly-agree/agree split are unpublished")
+#: The state's effect on acting, in logit units, so it can sit in the barrier of any base rate. Table 2's raw
+#: contrast (switching 20.9% busy against 46.2% not) is 1.181; the regression's average marginal effects put it
+#: between "agree" (-12.1 points, 0.50) and "strongly agree" (-25.1 points, 1.27) at the 41.9% base. The raw
+#: figure is not covariate-adjusted, and it lies inside the adjusted range.
+#: docs/market_research/how_gb_households_weigh_their_needs_second_pass_2026-12-10.md §9.11; EVIDENCE RANGE 0.50-1.27
+TIME_PRESSURE_LOGIT_SHIFT = 1.181
+#: docs/market_research/how_gb_households_weigh_their_needs_second_pass_2026-12-10.md §9.11; EVIDENCE RANGE 0.50-1.27
+TIME_PRESSURE_LOGIT_SHIFT_RANGE = (0.50, 1.27)
 
 
 def time_pressure_draw(customer_id: str, year: int, month: int, base_seed: Optional[int] = None) -> float:
@@ -189,8 +209,8 @@ def time_pressure_draw(customer_id: str, year: int, month: int, base_seed: Optio
 
 def time_pressured(customer_id: str, year: int, month: int, base_seed: Optional[int] = None,
                    share: Optional[float] = TIME_PRESSURE_MONTHLY_SHARE) -> Optional[bool]:
-    """Whether h is in the very-busy state this month. None while the share is a GAP: "we cannot tell", never
-    False, because False would assert a zero share that §9.3's -25.1 points rules out (K2)."""
+    """Whether h is in the very-busy state this month. A share passed as None gives None ("we cannot tell"),
+    never False, because False would assert a zero share that §9.3's -25.1 points rules out (K2)."""
     if share is None:
         return None
     if not 0.0 <= share <= 1.0:

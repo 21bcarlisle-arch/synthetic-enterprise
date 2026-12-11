@@ -80,6 +80,8 @@ Each weight's log-scale latent is the sum of three parts:
 - **A mixture on top, from the tiers that recur (K8 §9.1).** Before the continuous draw, each household is drawn
   into one of three engagement types:
   - *bill-driven but inert*, about 40%: high β_cost, high barrier;
+    *(corrected 11 Dec, K8 second pass §9.11: on the default-tariff stock a pound moves the logit about a quarter as
+    far as among the opted-in. "High β_cost" means the type that names cost, not the type that acts on it.)*
   - *multi-attribute*, about 40-46%: every β present, low barrier;
   - *captive*, about 14-20%: barrier above any realistic saving.
 

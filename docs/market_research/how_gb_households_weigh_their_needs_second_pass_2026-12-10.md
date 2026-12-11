@@ -320,8 +320,89 @@ run output: no behaviour reads the type or the state until step 2 (design §8).*
 - **GAP-T1.** The share of GB household-months that are "a very busy period". The first source to try is Deller et
   al. (2021), the descriptive table of the Big Switch survey sample (n = 7,363). That sample is opted-in and more
   engaged than the population.
+  *Narrowed 11 Dec (§9.11): Table 2 gives 0.169 pooled, with a raw contrast of 1.18 logit.*
 - **GAP-T2.** How long the time-pressure state lasts, and whether it correlates with who the household is (working
   parents, carers). It is uncorrelated here and lives in the noise.
+
+### 9.11 The busy-state share, and what the trial contrasts can and cannot pin for step 2 (K8 for step 2, 11 Dec)
+
+*Written before any coupling is built or run. Step 2 of the design (§8, amended by §9 rows 1 and 4) couples renewal
+shopping to the engagement type, the barrier and ΔU. This section is what the evidence pins for it.*
+
+**What the rules require.** None apply. These are properties of households, not supplier capabilities.
+
+**GAP-T1, narrowed (P, then D).** The working paper was read from its PDF text on 11 Dec
+(`ueaeco.github.io/working-papers/papers/ccp/CCP-17-05.pdf`; the UEA Eprints copy refuses automated fetches).
+Table 2, "Comparisons between non-switchers and switchers from 2013 survey": "% Strongly Agree/Agree that 'Timing of
+TBS was an especially busy period'" is **23.0%** of non-switchers (n = 4,279) and **8.4%** of switchers (n = 3,088),
+a difference significant at 5%.
+- **Pooled share (D): 0.169.** That is 1,244 of 7,367 respondents. It is the share of **one offer window** (May 2012,
+  a few weeks), and the world reads it as a household-month.
+- **Raw contrast (D), by Bayes on the same table:** switching is 20.9% among the busy and 46.2% among the rest,
+  25.3 points apart. That is **1.18 logit**. The regression's average marginal effects (Table 3, at the 41.9% base)
+  give 0.50 logit for "agree" (−12.1 points) and 1.03-1.27 logit for "strongly agree" (−25.1 points; linear and
+  arc). The raw figure is not adjusted for covariates, and it lies inside the adjusted range. One shift of 1.18
+  logit, applied to a 0.169 share, therefore reproduces Table 2 exactly. The world carries that, with the range
+  0.50-1.27 beside it.
+- **Still open, and why it is not closed:**
+  1. the sample opted in, is older and more educated (Table A3.1), and 53% has someone in work, so the population's
+     share may differ in either direction;
+  2. the question was retrospective, and a non-switcher has a reason to name busyness, so the share among
+     non-switchers may be inflated;
+  3. Table 2 does not split "strongly agree" from "agree".
+
+  The carried range, 0.084-0.230, is the two groups' shares. It is not a bound on the population.
+
+**The barrier fit against the trial contrasts (D).** A logit at each decision moment:
+P(act) = σ(κ_t·S − B_t − H_context − τ·busy). Here S is the £ saving shown, κ_t is the type's slope per £, B_t is its
+barrier, and H_context is the hassle the moment leaves in place. Printed on 11 Dec (`fit.py`, below):
+
+| Moment | Published | What it pins |
+|---|---|---|
+| Big Switch, opted in (mostly multi-attribute), little further effort | +1.4 points per £10 at 27.1% | κ ≈ **0.0071** per £ |
+| CMOL annex §12 and CMOC §3.42, default-tariff stock, 30 days | +0.52 and +1.3 points per £100 at 3.4% and 6.8% | κ on the stock ≈ **0.0016-0.0021**, that is **0.22-0.29 of the Big Switch's** |
+| Collective Switch 1 (SVT 3+ years, 7 weeks, 3 letters, pre-filled) against the CMOL supplier letter (SVT >1 year, 30 days) | 22.4% at >£300 against 3.4% at ~£250 | the hassle the collective process removes: **1.8-2.2 logit** |
+| Untreated baseline | the world's held rates (35% active at a fixed end; 0.50 / 0.24 / 0.20 by level) | B_t + H_renewal, per household. Held, never refitted (§9 row 1) |
+
+How the hassle figure moves with the inputs. It is solved for bill-driven inert households, reading the stock as
+captive plus bill-driven.
+
+| captive share of the SVT stock | κ for bill-driven | ΔH (logit) | ΔH as £ at that κ |
+|---|---|---|---|
+| 0.20 | 0.0020 / 0.0026 / 0.0071 | 2.07 / 2.04 / 1.82 | 1,042 / 796 / 256 |
+| 0.30 | 0.0023 / 0.0029 / 0.0071 | 2.11 / 2.07 / 1.87 | 928 / 708 / 263 |
+| 0.45 | 0.0029 / 0.0037 / 0.0071 | 2.20 / 2.16 / 1.99 | 761 / 579 / 281 |
+
+**What this establishes, and what it does not.**
+1. **The hassle shift is robust in logit units and not in pounds.** It is 1.8-2.2 under every stock mix and every κ.
+   Its £ value runs from £256 to £1,042, because that depends on κ. The step 2 coupling should carry the
+   shift in logit units. It should never carry a £ hassle price (the ruling: no £ rate).
+2. **The type moves the response to a saving, not only the baseline.** On default-tariff stock, a pound moves the
+   logit about a quarter as far as it does among the opted-in. Both slopes are observational: the saving shown rises
+   with consumption, which runs with engagement, so the stock slope is if anything an upper bound. This is the
+   first published reading of κ by engagement, and it runs AGAINST the design's "bill-driven inert: high β_cost"
+   (§2). In logit terms the inert are less moved by a pound, not more. **Corrected beside the claim:** "high
+   β_cost" in §2 should read as the type that names cost, not the type that acts on it. That agrees with §9.3's
+   say-do measurement (naming a saving predicted −4.9 points).
+3. **B_t and H_context cannot be separated** by any contrast on file: every trial moves hassle and saving together.
+   The held baseline answers this in the world. Each household keeps its own held probability p0_h, and an offer
+   moves its logit by κ_t·ΔS − ΔH. That shift is the only new thing step 2 adds.
+4. **Captive:** the design's "barrier above any realistic saving" is not contradicted. If captive households never
+   respond, CS1's 22.4% needs a bill-driven response of 0.32 at a captive stock share of 0.30, which is feasible. It
+   is not established either: no trial reports response by tier. The world's DISENGAGED level still renews actively
+   at 0.20 (Sustained Engagement fit), so "captive" means **no response to an offer**, not no action. κ_captive = 0
+   is the proposal, swept against the stock κ.
+5. **The busy state holds the mean.** If the busy 16.9% lose 1.18 logit, then to keep the held rate the others must
+   gain 0.14-0.19 logit (p0 0.20-0.50). For example, at p0 = 0.24 the rate becomes 0.268 when not busy and 0.101 when
+   busy. The state changes **who** acts in a given month, and the baseline **how many** stays held.
+
+**GAPs added or carried.** GAP-T1 narrowed, as above. GAP-T2 (persistence) is open. **GAP-K1:** κ by type from a
+randomised saving. Every gradient on file is observational, and no trial randomised the saving. **GAP-H1:** the split
+of B_t from H_renewal. Neither is identifiable from the record, so the held baseline carries their sum.
+
+`fit.py` is the throwaway script that printed both tables. Its arithmetic is restated in the test
+`test_the_logit_shift_reproduces_the_raw_contrast_it_was_read_from`, and the remaining figures follow from the
+formulas above.
 
 ## Sources read by this pass and not listed on the first page
 
@@ -330,7 +411,8 @@ run output: no behaviour reads the type or the state until step 2 (design §8).*
   Tables 3-4 (§9.2).
 - Deller, D., Giulietti, M., Loomes, G., Waddams Price, C., Moniche, A. and Jeon, J. Y. (2021), Switching energy
   suppliers: it's not all about the money, *Energy Journal* 42(3); read as CCP Working Paper 17-05,
-  https://ueaeco.github.io/working-papers/papers/ccp/CCP-17-05.pdf, Tables 1-3 (§9.3).
+  https://ueaeco.github.io/working-papers/papers/ccp/CCP-17-05.pdf, Tables 1-3 (§9.3); Table 2 re-read from the PDF
+  text 11 Dec (§9.11).
 - Ofgem (2019), *Ofgem's Collective Switch Trials*, https://www.ofgem.gov.uk/sites/default/files/docs/2019/09/collective_switch_trials_final_report_final.pdf,
   §§4.1-4.19; Ofgem (2017), *Cheaper Market Offers Letter Trial*, https://www.ofgem.gov.uk/system/files/docs/2017/11/cmol_report_0.pdf;
   Ofgem (2019), *Cross-trials paper*, https://www.ofgem.gov.uk/sites/default/files/docs/2019/09/cross_trials_paper_report.pdf (§9.4).

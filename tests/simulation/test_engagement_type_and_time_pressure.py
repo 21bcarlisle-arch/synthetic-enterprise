@@ -5,6 +5,7 @@ named after the defect it catches.
 """
 from __future__ import annotations
 
+import math
 from collections import Counter
 from dataclasses import replace
 
@@ -82,10 +83,28 @@ def test_the_scorer_drops_engagement_type_or_folds_the_unmeasured_into_a_type():
     assert sum(sh.n for sh in groups.values()) == r.scored
 
 
-def test_a_gap_share_reads_as_no_household_under_time_pressure():
-    """K2: while the share is unpublished the state is None ("we cannot tell"), never False."""
-    assert H.TIME_PRESSURE_MONTHLY_SHARE is None and H.TIME_PRESSURE_MONTHLY_SHARE_GAP
-    assert H.time_pressured("SYN-ET-00001", 2022, 3) is None
+def test_the_default_share_is_derived_from_the_table_and_a_none_share_is_never_false():
+    """GAP-T1 narrowed (§9.11): the default share is Table 2's pooled mean, inside the range its two outcome
+    groups carry, so it cannot be retyped as a picked number without this failing. K2: a share passed as None
+    still reads "we cannot tell", never False."""
+    rows = H.TIME_PRESSURE_BUSY_SHARE_BY_OUTCOME.values()
+    pooled = sum(s * n for s, n in rows) / sum(n for _, n in rows)
+    assert H.TIME_PRESSURE_MONTHLY_SHARE == pytest.approx(pooled, abs=1e-4)
+    lo, hi = H.TIME_PRESSURE_MONTHLY_SHARE_RANGE
+    assert lo < H.TIME_PRESSURE_MONTHLY_SHARE < hi and H.TIME_PRESSURE_MONTHLY_SHARE_GAP
+    assert H.time_pressured("SYN-ET-00001", 2022, 3) in (True, False)
+    assert H.time_pressured("SYN-ET-00001", 2022, 3, share=None) is None
+
+
+def test_the_logit_shift_reproduces_the_raw_contrast_it_was_read_from():
+    """Table 2 by Bayes: switching among the busy and the not-busy. Their logit gap is the shift, and it sits
+    inside the regression's agree / strongly-agree range."""
+    (s_non, n_non), (s_sw, n_sw) = (H.TIME_PRESSURE_BUSY_SHARE_BY_OUTCOME[k] for k in ("non_switchers", "switchers"))
+    busy = s_non * n_non + s_sw * n_sw
+    p_busy, p_not = s_sw * n_sw / busy, (n_sw - s_sw * n_sw) / (n_non + n_sw - busy)
+    assert math.log(p_not / (1 - p_not)) - math.log(p_busy / (1 - p_busy)) == pytest.approx(H.TIME_PRESSURE_LOGIT_SHIFT, abs=1e-3)
+    lo, hi = H.TIME_PRESSURE_LOGIT_SHIFT_RANGE
+    assert lo < H.TIME_PRESSURE_LOGIT_SHIFT < hi
 
 
 def test_the_state_is_fixed_for_life_rather_than_monthly():
