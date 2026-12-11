@@ -207,15 +207,18 @@ wrong:
     it is spent''). It did not cost the B8 draw: focus 1''s own warning carried it, and 8fdf9018f built the remedy. The one-line fix is focus 3. 11 Dec 12:23 -- unchanged in code (background/delivery_lane.py
     still prints ''already landed ... the item''s ask for it is spent''). Not drawn this stretch: the two focus draws took items 1 and 2. It is focus 4 now, together with the binding fix it shares a file
     with. 11 Dec 15:22 -- unchanged in code: background/delivery_lane.py:4577 still returns ''already landed'' for a path identical to origin/main, whether or not a landing is bound. The fix is continuation
-    the-door-says-unchanged-not-already-landed, queued and not drawn. It is focus 3 now.'
-  corrected: false
+    the-door-says-unchanged-not-already-landed, queued and not drawn. It is focus 3 now. 11 Dec -- CORRECTED: 3756c27721. delivery_lane._origin_tag
+    prints ''unchanged from origin'' (''nothing has been built yet'') for a path identical to origin/main unless a landing is bound to the item; only then ''already landed''.'
+  corrected: true
 - what: 'THE MACHINE''S, NEW. The tick that drew ep5-driver-in-the-tree-and-the-next-pair-queued (10:55Z) landed a prerequisite, 0694921c7 (the coupled gap ledger refill that the 09:33 landing attempt needed),
     and the lane bound that commit as the item''s landing. The driver itself, tools/ep5_value_pair.py and tests/tools/test_ep5_value_pair_carries_cost_by_month.py, was refused at 09:57 by the orphan gate
     (nothing imports tools.ep5_value_pair) and sits untracked in the shared tree. So the ledger reads the item as landed while its own named work never left the tree. background/delivery_lane.py''s bind
     accepts any commit after the draw that has paths, without asking whether it touches a path the item asked to be changed. Corrected when a landing that touches none of the item''s named paths is recorded
     as a prerequisite, not as the item''s landing, and the driver is on origin. 11 Dec 15:22 -- half met: the driver is on origin as 44b280ca0, bound to ep5-driver-lands-past-the-orphan-gate. The bind still
-    accepts any commit with paths after the draw (background/delivery_lane.py unchanged), so the defect stands. Focus 3.'
-  corrected: false
+    accepts any commit with paths after the draw (background/delivery_lane.py unchanged), so the defect stands. Focus 3. 11 Dec -- CORRECTED: 3756c27721.
+    delivery_lane.landing_event records ''prerequisite'' for a commit that touches none of the item''s named subject; it still binds the claim but writes no landing
+    tombstone. The 0694921c7 row already in .delivery_lane_claims.costs.jsonl and the draws ledger is historical and is NOT rewritten.'
+  corrected: true
 - what: 'THE SEAT''S, NEW. My 12:23 record said more seeds on the same code was the cheapest way to settle whether the +£4.69 is real. It was not: on book 61118 each household''s member minus control correlates
     at 0.86 between dice, and a second die narrowed the 95% interval by 4% (11.66/12.00 to 11.35). The variance is in the book, not the dice. Corrected by a5c09520c, which pre-registers the pair on two
     new books (61101, 61102) instead.'
