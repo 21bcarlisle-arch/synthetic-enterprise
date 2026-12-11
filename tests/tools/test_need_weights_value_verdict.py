@@ -132,3 +132,60 @@ def test_the_run_s_default_lookups_price_a_real_period_and_refuse_2022_gas():
     kg, _mwh, unpriced = out["A"]["2023"]
     assert 0.0 < kg < 1.0 and unpriced == 0.0
     assert out["A"]["2022"][2] == 1.0
+
+
+def _pay_rows(cid, months, method="direct_debit", level=True, asked=100.0, billed=80.0, paid=True,
+              debt_meter=False):
+    return [(cid, m, method, debt_meter, billed, asked, f"{m}-05", level, paid) for m in months]
+
+
+def test_the_payment_fold_takes_every_branch_and_each_means_what_it_says():
+    """One control over the whole partition: a whole-year level DD (certainty measured, a raise counted,
+    an advance accrued), a year that mixes in a bill paid on receipt (certainty None), standard credit
+    and a chosen meter counting as control while a debt meter does not, and a failed DD counted."""
+    from tools.run_price_ladder import _payment_by_customer_year as fold
+    rows = (_pay_rows("A", ["2020-01", "2020-02"], asked=100.0)
+            + _pay_rows("A", ["2020-03"], asked=130.0)
+            + _pay_rows("B", ["2020-01"]) + _pay_rows("B", ["2020-02"], method="standard_credit",
+                                                       level=False, asked=80.0)
+            + _pay_rows("C", ["2020-01"], method="prepayment", level=False, asked=80.0)
+            + _pay_rows("C", ["2020-02"], method="prepayment", level=False, asked=80.0, debt_meter=True)
+            + _pay_rows("D", ["2020-01"], paid=False))
+    out = fold(rows)
+    a, b, c, d = (out[k]["2020"] for k in "ABCD")
+    assert a[0] == 0b111 and a[1] == 0 and a[2] == 30.0
+    assert a[3] == 20.0 + 40.0 + 90.0          # balances 20, 40, 90 at each month end
+    assert b[2] is None and b[1] == 1           # a receipt month: certainty unmeasured, one control month
+    assert c[1] == 1 and c[2] is None           # chosen meter counts, the debt meter does not
+    assert d[4] == 1 and d[3] == 0.0            # a returned DD is a miss, and arrears are no advance
+    assert fold(None) is None and fold([]) == {}
+
+
+def test_payment_needs_pair_only_on_the_same_bill_months_and_are_arm_minus_control():
+    paid = {k: {"2020": [500.0, 3.0]} for k in "ABC"}
+    side = _side(paid, {k: {"2020": [490.0, 3.0]} for k in paid}, {k: "resi" for k in paid})
+    side["control_arm"]["household_payment_by_customer_year"] = {
+        "A": {"2020": [0b11, 0, 10.0, 50.0, 0]}, "B": {"2020": [0b11, 0, None, 50.0, 0]},
+        "C": {"2020": [0b11, 0, 0.0, 0.0, 0]}}
+    side["value_arm"]["household_payment_by_customer_year"] = {
+        "A": {"2020": [0b11, 12, 4.0, 20.0, 1]}, "B": {"2020": [0b11, 0, 0.0, 60.0, 0]},
+        "C": {"2020": [0b01, 0, 0.0, 0.0, 0]}}
+    deltas, _ = R.paired_cost_deltas(side, "value_arm")
+    needs, excluded = R.paired_payment_needs(side, "value_arm", deltas)
+    assert needs[("A", 2020)] == {"cash_flow_gbp_months": -30.0, "downside_surprise_gbp": -6.0,
+                                  "control_years": 1.0, "missed_dd_events": 1.0}
+    assert needs[("B", 2020)]["downside_surprise_gbp"] is None and needs[("B", 2020)]["cash_flow_gbp_months"] == 10.0
+    assert ("C", 2020) not in needs and excluded["different_bill_months"] == 1
+    assert excluded["certainty_not_whole_year_level"] == 1
+    v = R.verdict_for({"household_side": side}, "value_arm")
+    assert v["payment_household_years_measured"] == 2
+
+
+def test_an_artefact_without_payment_rows_leaves_those_needs_unmeasured_not_zero():
+    paid = {"A": {"2020": [500.0, 3.0]}}
+    side = _side(paid, {"A": {"2020": [490.0, 3.0]}}, {"A": "resi"})
+    deltas, _ = R.paired_cost_deltas(side, "value_arm")
+    needs, excluded = R.paired_payment_needs(side, "value_arm", deltas)
+    assert needs == {} and excluded["column_absent"] == 1
+    (o,) = R.outcomes_for(deltas, 0, None, needs)
+    assert o.cash_flow_gbp_months is None and o.control_years is None and o.downside_surprise_gbp is None

@@ -381,6 +381,10 @@ def household_side(result: dict) -> dict:
         # scorer can pair it on the same days, and the kWh no factor priced. Household carbon is a
         # world measurement scored by a harness reader; it is never read by the supplier.
         "household_kg_co2_by_customer_year": _kg_co2_by_customer_year(records),
+        # PAYMENT MONTHS FOLDED PER CUSTOMER-YEAR (cash flow, certainty, control, missed DDs), from
+        # the world's own record of each month; the definitions are `_payment_by_customer_year`'s.
+        "household_payment_by_customer_year": _payment_by_customer_year(
+            (result.get("phase2b") or {}).get("household_payment_months")),
         "what_this_is_not": (
             "NOT value created. Creation is a comparison of COSTS and the counterfactual "
             "supplier's cost is not observable to us; this is how a surplus whose size we "
@@ -651,6 +655,51 @@ def _paid_by_customer_year(view) -> dict[str, dict[str, list[float]]]:
         if row.household_saving_gbp is not None:
             out.setdefault(customer, {})[str(period)] = [round(float(row.paid_gbp), 6),
                                                          round(float(row.consumption_mwh), 9)]
+    return out
+
+
+#: Positions in each `household_payment_by_customer_year` row.
+PAYMENT_YEAR_FIELDS = ("month_mask", "control_months", "surprise_gbp", "advance_gbp_months", "missed_dd")
+_HOUSEHOLD_SETS_WHEN = "standard_credit"
+
+
+def _payment_by_customer_year(rows) -> dict | None:
+    """customer -> {year: [month_mask, control_months, surprise_gbp, advance_gbp_months, missed_dd]}.
+
+    Rows are `LivePaymentTriad.HOUSEHOLD_PAYMENT_MONTH_FIELDS`. None when the run wrote none (it
+    predates them), never an empty dict that reads as "no household paid anything".
+      month_mask          bit m-1 set for each bill month present: two arms pair a year only on equal masks
+      control_months      months on standard credit, or on a meter no debt warrant forced (DD counts 0)
+      surprise_gbp        sum of max(0, level presented - the year's first level); None unless EVERY
+                          month of the year was a level collection (a seasonal bill's expectation is a GAP)
+      advance_gbp_months  sum of max(0, paid - billed since the leg's first row) at each month end
+      missed_dd           direct-debit months whose collection failed
+    """
+    if rows is None:
+        return None
+    out: dict[str, dict[str, list]] = {}
+    balance: dict[str, float] = {}
+    first_level: dict[tuple, float] = {}
+    for cid, month, method, debt_meter, billed, asked, _on, level, paid in sorted(
+            rows, key=lambda r: (r[0], r[1])):
+        year, m = str(month)[:4], int(str(month)[5:7])
+        row = out.setdefault(cid, {}).setdefault(year, [0, 0, 0.0, 0.0, 0])
+        row[0] |= 1 << (m - 1)
+        if method == _HOUSEHOLD_SETS_WHEN or (method == "prepayment" and not debt_meter):
+            row[1] += 1
+        if level and row[2] is not None:
+            base = first_level.setdefault((cid, year), float(asked))
+            row[2] += max(0.0, float(asked) - base)
+        else:
+            row[2] = None
+        balance[cid] = balance.get(cid, 0.0) + (float(asked) if paid else 0.0) - float(billed)
+        row[3] += max(0.0, balance[cid])
+        if method == "direct_debit" and not paid:
+            row[4] += 1
+    for years in out.values():
+        for row in years.values():
+            row[2] = None if row[2] is None else round(row[2], 2)
+            row[3] = round(row[3], 2)
     return out
 
 

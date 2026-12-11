@@ -813,6 +813,7 @@ class LivePaymentTriad:
         self._final_month_nets: list = []
         # The level row the last `record_period` presented, or None if it settled the bill's face.
         self.last_level_presented: Optional[dict] = None
+        self._household_payment_months: List[tuple] = []
         # Asks of nothing (a credit bill, or a bill a waiting credit paid): no collection presented.
         self._n_nil_asks = 0
         # Later settlements other money had cleared in full (not sent), or in part (cut to the rest).
@@ -882,6 +883,15 @@ class LivePaymentTriad:
     @property
     def records(self) -> List[PeriodRecord]:
         return self._records
+
+    #: The fields of each `household_payment_months` row, in order.
+    HOUSEHOLD_PAYMENT_MONTH_FIELDS = ("customer_id", "bill_month", "method", "debt_meter", "billed_gbp",
+                                      "asked_gbp", "presented_on", "level", "paid")
+
+    def household_payment_months(self) -> List[list]:
+        """One row per leg and bill month, fields `HOUSEHOLD_PAYMENT_MONTH_FIELDS`: WORLD TRUTH about the
+        household's payments, for `tools/run_price_ladder.household_side` and the need-weight scorer."""
+        return [list(r) for r in self._household_payment_months]
 
     @property
     def hand_overs(self) -> List[HandOverAssessment]:
@@ -1590,7 +1600,8 @@ class LivePaymentTriad:
             self._household_plans.note_prepaying(
                 account_id, date.fromisoformat(f"{bill_month[:7]}-01"))
         # A meter changed for debt (`payment_method_dynamics`): later bills are paid before use.
-        if self._household_plans.on_meter(account_id, due_date):
+        debt_meter = self._household_plans.on_meter(account_id, due_date)
+        if debt_meter:
             method = PREPAYMENT
         invoice_ref = f"{customer_id}::{period_index}"
         issue_date = due_date - timedelta(days=PAYMENT_TERMS_DAYS)
@@ -2104,6 +2115,11 @@ class LivePaymentTriad:
             days_late=event.days_late,
             settled_on=settled_on,
         ))
+        # THE HOUSEHOLD'S SIDE OF THE MONTH, for the need-weight scorer (harness only; the supplier
+        # never reads it): how it paid, what it was billed and asked, on what day, and whether paid.
+        self._household_payment_months.append((
+            customer_id, bill_month, method, bool(debt_meter), round(amount_gbp - credit_gbp, 2),
+            ask_gbp, presented_on.isoformat(), level is not None, event.result != "failed"))
         leg_rows = self._leg_rows.setdefault(customer_id, [])
         if level is not None:
             # What a level household owes is its schedule: the row its later settlement is sized on

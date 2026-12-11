@@ -364,6 +364,8 @@ PHASE2B_KEYS_NOT_PUBLISHED: dict[str, str] = {
     # Empty unless run_phase2b.PRIOR_TERM_MARGIN_AT_PUBLISHED_RUNS is on; read by the EP5 after leg.
     "prior_term_margin_log": _OWN_RUN.format("the EP5 before/after pair's driver"),
     "value_arm_funnel_log": _OWN_RUN.format("tools/run_value_cycle_ab.py"),
+    # The world's record of each leg's payment month, folded by the need-weight scorer.
+    "household_payment_months": _OWN_RUN.format("tools/run_price_ladder.py's household_side"),
     "move_out_notices_filed": _OWN_RUN.format("tools/move_with_us_arms.py"),
     "move_with_us_log": _OWN_RUN.format("tools/move_with_us_arms.py"),
     "next_best_action_legs_without_contribution": _OWN_RUN.format(
