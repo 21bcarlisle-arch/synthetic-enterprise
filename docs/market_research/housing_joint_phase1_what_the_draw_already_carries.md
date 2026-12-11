@@ -271,3 +271,35 @@ compounds the sunlight finding for the PV ceiling, and it is not refiled.
 - Not yet examined: heating and hot-water timing, the behavioural ladder, and tariff fit.
 
 W2_18 stays at L1.
+
+## 2026-12-11: the heating-timing lever's ceiling is held, because no home's hours depend on who is in
+
+**What it is.** It is the heating fuel a house stops buying when its heating hours fit the hours someone
+is at home. So it rests on two things: the schedule the house runs now (ruling §2.5) and its presence.
+
+**At real inputs.** We drew 4,000 premises (seed 42, as of 2019-06-01) and ran the schedule `premise_trace`
+actually uses. Every band came out the same: a weekday median of 8.5h (p10–p90 7.5–9.5h), heating
+twice a day in 100% of homes, whatever the presence band.
+
+**Against what is published.** EFUS 2017 gives medians of 8h30, 7h00 and 6h00 for in all day, variable
+and out all day. It finds 48%, 60% and 77% of those bands heat twice a day, and 3.5 million households
+heat once a day.
+
+The EFUS join exists in `fabric_physics.heating_schedule_for`, but no caller passes its argument.
+The join's input is also undefined. Its docstring names a share of households (a probability), while the
+premise carries a fraction of the day. Thresholding that fraction puts 70% of homes out all day, against
+EFUS's 18%. A ceiling built now would be noise on a constant, so it was not built.
+
+Gas hot water is billed at the draw, with no cylinder, standing loss or timer. So the hot-water timing
+ceiling is zero by construction for gas homes.
+
+Filed, with a prediction, as
+`docs/staging/SEAT_FINDING_EVERY_HOME_IN_THE_WORLD_HEATS_THE_SAME_HOURS_WHOEVER_IS_IN_2026-12-11.md`.
+
+**Where the phase-1 ceilings stand.**
+- Built: flow-temperature turn-down.
+- Held on findings: PV and battery, insulation, EV, heating and hot-water timing.
+- Not yet examined: the behavioural ladder, whose free-and-easy rungs sit on the same schedule, and
+  tariff fit.
+
+W2_18 stays at L1.
