@@ -292,6 +292,16 @@ FIELD_CONSUMPTION = {
             VALUE_ARM_LEARNED_POLICY, name="value_arm_learned_centred",
             renewal_belief_slope_centred=True)),
     },
+    # P3 (2026-12-11): the renewal belief's learners read only closed years in the current
+    # regime. Probed on a 2020 belief whose only slope evidence is 2018's, before the cap: pooled,
+    # the slope corrects the belief; windowed, the 2019 regime has no closed year and it does not.
+    "renewal_belief_regime_window": {
+        "via": "active_scope",
+        "probe": lambda: _churn_belief_against_learned_evidence(evidence_year=2018),
+        "arms": (VALUE_ARM_LEARNED_POLICY, dataclasses.replace(
+            VALUE_ARM_LEARNED_POLICY, name="value_arm_learned_windowed",
+            renewal_belief_regime_window=True)),
+    },
     "renewal_discount_rate_dated": {
         "via": "active_scope",
         "probe": lambda: _believed_value_under_the_active_arm(),
@@ -301,16 +311,18 @@ FIELD_CONSUMPTION = {
 }
 
 
-def _churn_belief_against_learned_evidence() -> float:
+def _churn_belief_against_learned_evidence(evidence_year: int = 2019) -> float:
     """One renewal's churn belief, made with a run ledger that has learned a steeper response."""
     from company.crm.competitive_pressure import CompetitivePressureLedger, pressure_ledger_scope
     from company.crm.enriched_churn_estimate import enriched_churn_estimate
     ledger = CompetitivePressureLedger()
     ledger.arm_loss_reporting()
     for i, (move, left) in enumerate([(0.4, True)] * 10 + [(-0.1, False)] * 10):
-        ledger.observe_price_response(2019, "direct_debit", "electricity", f"P{i}", move, 0.2)
+        ledger.observe_price_response(evidence_year, "direct_debit", "electricity", f"P{i}", move,
+                                      0.2)
         if left:
-            ledger.observe_competitive_loss(2019, payment_method="direct_debit", account_id=f"P{i}")
+            ledger.observe_competitive_loss(evidence_year, payment_method="direct_debit",
+                                            account_id=f"P{i}")
     with pressure_ledger_scope(ledger):
         return enriched_churn_estimate(
             250.0, 300.0, 3.0, 2700.0, renewal_year=2020, payment_method="direct_debit",

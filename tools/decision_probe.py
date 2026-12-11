@@ -145,7 +145,8 @@ def _believed(chain) -> float | None:
 def probe(report_end: str | None = None, roll_seed: int | None = None,
           price_response_in_pounds: bool = True,
           renewal_belief_against_cheapest_fix: bool = False,
-          renewal_belief_slope_centred: bool = False) -> list[dict]:
+          renewal_belief_slope_centred: bool = False,
+          renewal_belief_regime_window: bool = False) -> list[dict]:
     """Run the control path once and return one row per probed renewal.
 
     `roll_seed` re-draws every account's renewal dice (`churn_roll_for_renewal`) at that seed, as
@@ -164,6 +165,10 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
 
     `renewal_belief_slope_centred` sets P2's switch the same way. It moves only the arms that apply
     a learned slope (learned, capped learned); every other arm, and the book, must be identical.
+
+    `renewal_belief_regime_window` sets P3's switch on every probed arm the same way: the level and
+    the slope read only closed years inside the current published regime. The reference run is
+    untouched, so the book and every flat offer are identical across the pair.
     """
     import random
     from dataclasses import replace
@@ -191,6 +196,10 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
     if renewal_belief_slope_centred:
         level_base, learned_policy, capped_learned_policy, value_policy, capped_policy = (
             replace(p, renewal_belief_slope_centred=True) for p in (
+                level_base, learned_policy, capped_learned_policy, value_policy, capped_policy))
+    if renewal_belief_regime_window:
+        level_base, learned_policy, capped_learned_policy, value_policy, capped_policy = (
+            replace(p, renewal_belief_regime_window=True) for p in (
                 level_base, learned_policy, capped_learned_policy, value_policy, capped_policy))
     offers: dict[tuple, dict] = {}
     rows: list[dict] = []
@@ -710,6 +719,9 @@ def main(argv=None) -> int:
     ap.add_argument("--renewal-belief-slope-centred", action="store_true",
                     help="P2: the probed arms apply B8's learned slope centred at its window's"
                          " mean exposure, not through zero; the reference run is unchanged")
+    ap.add_argument("--renewal-belief-regime-window", action="store_true",
+                    help="P3: the probed arms' level and slope learn only from closed years in the"
+                         " current published regime; the reference run is unchanged")
     args = ap.parse_args(argv)
     report_end = f"{args.end_year}-12-31" if args.end_year else None
     refusal = book_seed_refusal(args.book_seed)
@@ -722,7 +734,8 @@ def main(argv=None) -> int:
     in_pounds = not args.price_response_in_percent
     keying = {"price_response_in_pounds": in_pounds,
               "renewal_belief_against_cheapest_fix": args.renewal_belief_against_cheapest_fix,
-              "renewal_belief_slope_centred": args.renewal_belief_slope_centred}
+              "renewal_belief_slope_centred": args.renewal_belief_slope_centred,
+              "renewal_belief_regime_window": args.renewal_belief_regime_window}
     if args.world:
         # PAST THE RECORD, inside one named world, as the A/B does with --world: every rule and
         # every re-asked roll reads the same forward prices and analogue-year weather.
@@ -748,6 +761,7 @@ def main(argv=None) -> int:
               "price_response_keying": "pounds" if in_pounds else "percent",
               "renewal_belief_against_cheapest_fix": args.renewal_belief_against_cheapest_fix,
               "renewal_belief_slope_centred": args.renewal_belief_slope_centred,
+              "renewal_belief_regime_window": args.renewal_belief_regime_window,
               "learned_residual_by_size_band": learned_residual_by_size_band(rows),
               "value_median_margin_gbp_per_mwh": level,
               "score_value_vs_flat": {

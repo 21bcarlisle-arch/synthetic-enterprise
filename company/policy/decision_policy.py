@@ -162,6 +162,13 @@ class DecisionPolicy:
     #: delta x (x - x-bar), instead of through zero. Off on every policy. Moves nothing unless
     #: `learn_price_response` is on. Why, and its graded prediction: the same page, s.3(a) and s.4 (P2).
     renewal_belief_slope_centred: bool = False
+    #: P3 (2026-12-11): the renewal belief's two learners, the level (`CompetitivePressureLedger.
+    #: reading`) and B8's slope (`closed_slope_sums`), read only closed years inside the current
+    #: regime, restarting at each break the published series show (the cap's start, the best-deal
+    #: gap reaching or leaving zero) instead of pooling every closed year. Off on every policy. Why:
+    #: the 12-06 page s.3(b) and s.4 (P3); prereg SEAT_PREREG_B8_THE_RENEWAL_BELIEF_LEARNS_INSIDE_
+    #: ITS_REGIME_2026-12-11.md.
+    renewal_belief_regime_window: bool = False
     #: (2026-10-03) The value scorer knows a household that STAYS pays at most its default: a
     #: domestic fix cannot auto-renew, so a stayer refuses one above the default and is billed the
     #: default. Off on every existing policy; `VALUE_ARM_CAPPED_POLICY` turns it on.

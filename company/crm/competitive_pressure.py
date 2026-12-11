@@ -66,6 +66,7 @@ import statistics
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
+from functools import lru_cache
 from typing import Optional
 
 from company.crm.market_conditions import (
@@ -115,6 +116,69 @@ _SAVE_HOLDOUT_Z: float = 1.959964 + 0.841621
 #: Two-sided 95%, the published convention for a confidence interval; not a domain figure. The
 #: interval it sets on the save rate is Katz's log interval on the risk ratio (§9f).
 _SAVE_RATE_INTERVAL_Z: float = 1.959964
+
+
+def _quarter_start(quarter: str):
+    import datetime as dt
+    year, q = int(quarter[:4]), int(quarter[-1])
+    return dt.date(year, 3 * (q - 1) + 1, 1)
+
+
+@lru_cache(maxsize=1)
+def published_regime_breaks() -> tuple[tuple[object, str], ...]:
+    """The dates GB domestic retail changed regime, read from published series only, oldest first.
+
+    The 12-06 K8 page s.3(b) names three, each visible in a series the company already reads: the
+    cap's start (the first quarter `cap_ceiling_ex_vat` has a reading), and each quarter Ofgem's
+    best-deal gap reaches or leaves zero (`save_offer._published_best_deal_gaps`), which is the
+    crisis's start (2021-Q4) and fixes returning (2023-Q3) on today's commons. They are read, not
+    listed here, so a commons correction moves them. No decay constant: inside a regime, closed
+    years pool; across a break, nothing carries.
+    docs/market_research/what_a_household_compares_a_fix_renewal_against_and_where_the_renewal_belief_learns_its_level_2026-12-06.md
+    """
+    from company.crm.save_offer import _published_best_deal_gaps
+    from company.pricing.renewal_rate_chain import cap_ceiling_ex_vat
+    gaps = _published_best_deal_gaps()
+    breaks: list[tuple[object, str]] = []
+    capped_before, positive_before = None, None
+    for quarter in sorted(gaps):
+        day = _quarter_start(quarter)
+        capped = cap_ceiling_ex_vat("electricity", day, multi_register=False) is not None
+        positive = gaps[quarter] > 0.0
+        if capped_before is False and capped:
+            breaks.append((day, f"the default tariff cap starts ({quarter})"))
+        if positive_before is not None and positive != positive_before:
+            breaks.append((day, f"the published best-deal gap {'leaves' if positive else 'reaches'} "
+                                f"zero ({quarter})"))
+        capped_before, positive_before = capped, positive
+    return tuple(breaks)
+
+
+def regime_window_start(renewal_year: int) -> tuple[Optional[int], str]:
+    """The first renewal year whose closed renewals may inform a belief priced in `renewal_year`.
+
+    The latest published break on or before 1 January of that year, and no later one: a company
+    pricing a 2022 renewal can read 2021-Q4's gap, and nothing after. The ledger is keyed by
+    renewal YEAR, so a break inside a year opens the window at the year after (that year's renewals
+    straddle it, and are read by neither side). `(None, reason)` where no break precedes the year,
+    and every closed year pools, as with the switch off.
+    """
+    import datetime as dt
+    jan1 = dt.date(int(renewal_year), 1, 1)
+    before = [(day, why) for day, why in published_regime_breaks() if day <= jan1]
+    if not before:
+        return None, f"no published regime break on or before {jan1}: every closed year pools"
+    day, why = before[-1]
+    first = day.year if (day.month, day.day) == (1, 1) else day.year + 1
+    return first, f"window opens {first}: {why}"
+
+
+def _regime_first_year(renewal_year: int) -> Optional[int]:
+    """`regime_window_start`'s year where the active policy asks for it, else None (pool all)."""
+    from company.policy.decision_policy import active_policy
+    if not active_policy().renewal_belief_regime_window:
+        return None
+    return regime_window_start(renewal_year)[0]
 
 
 def save_holdout_share(offers_a_year: float, loss_rate: float, break_even_save_rate: float) -> float:
@@ -674,10 +738,13 @@ class CompetitivePressureLedger:
             f"renewals: ratio {ratio:.3f} at weight {weight:.2f} against the prior")
 
     def closed_slope_sums(self, payment_method: str, fuel: str, renewal_year: int) -> dict:
-        """B8's sums for one channel and fuel over years STRICTLY before `renewal_year`."""
+        """B8's sums for one channel and fuel over years STRICTLY before `renewal_year`, and on or
+        after the regime window's first year when `renewal_belief_regime_window` is on."""
         out = {"n": 0, "sx": 0.0, "sxx": 0.0, "sp": 0.0, "spx": 0.0, "losses": 0, "loss_x": 0.0}
+        first = _regime_first_year(renewal_year)
         for (method, f, year), sums in self.slope_sums.items():
-            if method == payment_method and f == fuel and year < renewal_year:
+            if (method == payment_method and f == fuel and year < renewal_year
+                    and (first is None or year >= first)):
                 for k in out:
                     out[k] += sums[k]
         return out
@@ -726,9 +793,12 @@ class CompetitivePressureLedger:
                 sums["losses"] += 1
                 sums["loss_x"] += x
 
-    def _closed_window(self, renewal_year: int) -> tuple[int, float, int]:
-        """Decisions, predicted losses and realised losses over years strictly before this one."""
-        years = [y for y in self.decisions_by_year if y < renewal_year]
+    def _closed_window(self, renewal_year: int,
+                       first_year: Optional[int] = None) -> tuple[int, float, int]:
+        """Decisions, predicted losses and realised losses over years strictly before this one,
+        and from `first_year` on where one is given."""
+        years = [y for y in self.decisions_by_year
+                 if y < renewal_year and (first_year is None or y >= first_year)]
         n = sum(self.decisions_by_year[y] for y in years)
         expected = sum(self.expected_by_year.get(y, 0.0) for y in years)
         observed = sum(self.losses_by_year.get(y, 0) for y in years)
@@ -778,10 +848,13 @@ class CompetitivePressureLedger:
                 "departures are not being reported to this ledger: prior only")
 
         year = int(renewal_year)
-        n, expected, observed = self._closed_window(year)
+        first = _regime_first_year(year)
+        n, expected, observed = self._closed_window(year, first)
         if n <= 0:
             return PressureReading(
-                year, prior, prior, "no closed renewal years yet: prior only")
+                year, prior, prior,
+                "no closed renewal years yet: prior only" if first is None else
+                f"no closed renewal year since the regime window opened in {first}: prior only")
         p_expected = expected / n
         if p_expected <= 0.0:
             # The company predicted that nobody would leave. There is no ratio to take against
@@ -798,7 +871,7 @@ class CompetitivePressureLedger:
         return PressureReading(
             year, prior, multiplier,
             f"{observed} realised losses against {expected:.2f} predicted "
-            f"on {n} closed decisions",
+            f"on {n} closed decisions" + ("" if first is None else f" since {first}"),
             decisions=n, observed_losses=observed, expected_losses=expected,
             ratio=ratio, weight=weight)
 
