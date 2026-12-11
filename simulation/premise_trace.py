@@ -134,6 +134,8 @@ from simulation.fabric_physics import (
     ThermalState,
     daylight_hours,
     fabric_parameters,
+    flow_temperature_ceiling_kwh,
+    flow_temperature_setting_for,
     heat_pump_cop,
     heat_source_for,
     heating_schedule_for,
@@ -2154,6 +2156,11 @@ class PremiseTrace:
     dhw_commodity: str | None = None
     """The meter hot water is on: "gas", "electricity", or "none" (an unmetered boiler or network).
     Not always `heating_commodity`: a home with no heating system heats its water electrically."""
+    heating_system: HeatingSystem | None = None
+    flow_temperature_c: float | None = None
+    """The boiler's current flow setting (`fabric_physics.flow_temperature_setting_for`): hidden
+    truth, None for a home with no wet boiler. It does not yet move the fuel: `_fuel_for` still
+    takes efficiency from the boiler's age alone (see `flow_temperature_ceiling_annual_kwh`)."""
 
     def daily(self, commodity: str) -> list[float]:
         if commodity == "gas":
@@ -2228,6 +2235,18 @@ class PremiseTrace:
                 parts["cooking"] = annual("cooking_fuel_kwh")
             return parts
         raise ValueError(f"unknown commodity {commodity!r}")
+
+    def flow_temperature_ceiling_annual_kwh(self) -> float | None:
+        """W2_18's flow-temperature lever: metered heating gas saved a year by turning the flow down
+        to its floor, efficiency leg only. None when the home has no gas boiler on a meter, including
+        an oil or LPG boiler, whose saving is real but reaches no register this trace keeps.
+
+        A ceiling on hidden truth, not yet a response the world gives: the run's own fuel does not
+        depend on flow temperature, so a household that turned down would not see this saving here."""
+        if self.heating_commodity != "gas" or self.heating_system is None:
+            return None
+        space = self.end_use_annual_kwh("gas").get("space_heating", 0.0)
+        return flow_temperature_ceiling_kwh(space, self.heating_system, self.flow_temperature_c)
 
     def pv_generation_annual_kwh(self) -> float:
         if not self.days:
@@ -2594,6 +2613,8 @@ def generate_premise_trace(
         final_state=state,
         partial_home=partial_home,
         dhw_commodity=dhw_commodity,
+        heating_system=household.heating_system,
+        flow_temperature_c=flow_temperature_setting_for(premise_id, household, seed=seed),
     )
 
 

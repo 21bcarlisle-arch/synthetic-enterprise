@@ -18,6 +18,9 @@ Headline bands here are calibration for the whole simulated population, never ta
   `simulation/fabric_physics.py:863-868` `_BOILER_EFFICIENCY = {NEW: 0.90, MID: 0.86, OLD: 0.80, NA: 0.86}`,
   applied in `_fuel_for` (`fabric_physics.py:1196-1212`). No home has a flow temperature, a return
   temperature, a condensing state, weather compensation or a controls inventory.
+  - *Corrected 2026-12-11:* each wet-boiler home now carries a drawn flow setting and a turn-down ceiling
+    (`fabric_physics.flow_temperature_setting_for`, `PremiseTrace.flow_temperature_ceiling_annual_kwh`;
+    `housing_joint_phase1_what_the_draw_already_carries.md`). Its fuel still does not depend on it.
   - FLAG: NEW 0.90 is above every measured in-home figure (GASTEC: regular 85.3%, combi 82.5%; the
     trial recommends scaling rated values by 0.95, i.e. 0.90 × 0.95 = 0.855). SAP 10's 80/60 seasonal
     figure for a modulating boiler is 87.1%.

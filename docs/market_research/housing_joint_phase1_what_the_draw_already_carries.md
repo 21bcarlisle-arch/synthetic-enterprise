@@ -118,3 +118,53 @@ divided among only the homes that cook on gas. A home that cooks electrically bu
 **What this does not deliver.** The split is per premise, on the fabric path. The legacy overlay path
 (`household_demand.eac_multiplier_for_date`) has no streams to split, so it gets no split and is not
 given one. The ceilings per lever and the current-settings draw remain open, and W2_18 stays at L1.
+
+## 2026-12-11: the boiler's flow temperature, and the ceiling on turning it down (§2.5, §2.3)
+
+**What it is.** The temperature a wet boiler sends water to the radiators, as the household has it set.
+This is the first current setting on a drawn record that was not there before: set-point and schedule were
+already drawn from EFUS (`fabric_physics.heating_schedule_for`). `fabric_physics.flow_temperature_setting_for`
+gives each premise with a gas or oil/LPG boiler a setting. It gives none to a heat pump (out of the housing
+phases), resistive, communal or no-heating home. `PremiseTrace.flow_temperature_c` carries it as hidden truth.
+
+**No published distribution exists.** We searched on 2026-12-11. What is published only bounds it:
+
+- Settings are "typically 70–80°C" (Nesta, Oct 2022).
+- CAR estimates about 90% of combis at about 75°C. This is a model, not a count.
+- In early October 2022, before Nesta's campaign, 21% of GB adults said they had lowered the setting at some point. By March 2023 it was 32%. Both are self-reports.
+
+So the draw is a **stated belief** on those bounds:
+
+- *Choice:* 21% already sit at their floor; the rest are uniform over 70–80°C. 21% is the top of the 10–21% range. It gives the smaller ceiling, which is the direction against our own thesis (F11).
+- *Fact (EST):* the floor is 60°C for a combi. It is 65°C for anything heating a cylinder (Legionella), and an oil boiler takes the cylinder floor because its cylinder is not on the record.
+- *GAP:* the shape inside 70–80°C, and where a lowered setting actually sits, are unpublished.
+- *Named empty slot (§4):* a household lowering its flow temperature during 2022–25 is a person acting. It is not drift on this draw.
+
+**The ceiling.** `PremiseTrace.flow_temperature_ceiling_annual_kwh()` gives the heating gas saved in a year by
+turning down to the floor: metered space heating × (1 − e_now / e_floor). The efficiencies are SAP 10's seasonal
+figures for a modulating boiler with no compensation (BRE S10TP-12: 80°C 87.1%, 55°C 89.3%), read linearly between
+the points. The ceiling counts **the efficiency leg only**. CAR's other 4.4 points come from cooler rooms, which is a
+comfort cost rather than a technical saving. It also assumes the radiators still reach the set-point on a
+design-cold day. *GAP:* there is no GB distribution of radiator oversizing.
+
+**At real inputs** (C1 weather, Jan–Jun 2022, the suite's 1965–80 semi at seed 42), the combi's ceiling depends
+on where its flow is set:
+
+| Flow now | 60°C | 70°C | 75°C | 80°C |
+|---|---|---|---|---|
+| Ceiling, kWh/yr | 0 | 62 | 93 | 125 |
+| Share of the gas meter | 0% | 0.7% | 1.0% | 1.4% |
+
+**Against what is published.** From 80°C to 60°C the ceiling is 1.4% of the meter. That matches the Nesta/Loop RCT's
+in-use −1.4% (intention to treat, not significant, spring). It is far below the Salford test house's rated 9%, which
+includes cooler rooms.
+
+There is a **disagreement we have not resolved**. SAP 10's table puts the efficiency gain for 75→60°C at about
+1.5% of heating gas. CAR puts it at 3.6 points and Nesta at "nearly 4%". We take the SAP figure because it is the
+smaller one (F11), and we publish the larger one here, beside it.
+
+**What this does not deliver.** The run's own fuel still takes boiler efficiency from age alone
+(`_fuel_for`), so it is not yet a function of flow temperature. The ceiling is therefore hidden truth about the house,
+not a response the world gives: a household that turned down would not see the saving in its meter. Making the
+world's efficiency depend on flow is a fidelity change that moves gas totals, so it needs its own measured step.
+The other lever ceilings are still owed, and W2_18 stays at L1.

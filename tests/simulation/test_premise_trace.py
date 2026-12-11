@@ -1025,3 +1025,52 @@ def test_the_sum_control_FIRES_when_a_stream_is_split_onto_the_wrong_meter(trace
 def test_a_trace_that_does_not_record_its_hot_water_meter_refuses_the_split(trace):
     with pytest.raises(ValueError, match="hot water"):
         dataclasses.replace(trace, dhw_commodity=None).end_use_annual_kwh("gas")
+
+
+# ---------------------------------------------------------------------------
+# W2_18: the boiler's flow temperature (current settings) and the ceiling on turning it down
+# ---------------------------------------------------------------------------
+
+def test_the_flow_draw_reaches_both_sides_and_only_wet_boilers_carry_one():
+    """The whole partition first: across a population of combis some already sit at the floor and
+    some are set high, so neither branch is vacuous; a heat pump and a resistive home carry none."""
+    combi = make_household(heating_system=HeatingSystem.GAS_BOILER_COMBI)
+    flows = [fabric_physics.flow_temperature_setting_for(f"P{i}", combi, seed=42) for i in range(2000)]
+    at_floor = sum(1 for f in flows if f == 60.0) / len(flows)
+    high = [f for f in flows if f != 60.0]
+    assert 0.17 < at_floor < 0.25 and high
+    assert all(70.0 <= f <= 80.0 for f in high)
+    for system in (HeatingSystem.HEAT_PUMP_AIR, HeatingSystem.ELECTRIC_STORAGE, HeatingSystem.NONE):
+        assert fabric_physics.flow_temperature_setting_for(
+            "P1", make_household(heating_system=system), seed=42) is None
+
+
+def test_a_cylinder_boiler_is_never_turned_below_65_and_a_combi_goes_to_60():
+    # EST: a boiler heating a cylinder stays at or above 65°C (Legionella); a combi runs at ~60°C.
+    system = make_household(heating_system=HeatingSystem.GAS_BOILER_SYSTEM)
+    flows = {fabric_physics.flow_temperature_setting_for(f"P{i}", system, seed=1) for i in range(500)}
+    assert min(flows) == 65.0
+    assert fabric_physics.flow_temperature_ceiling_kwh(
+        1000.0, HeatingSystem.GAS_BOILER_SYSTEM, 65.0) == 0.0
+    assert fabric_physics.flow_temperature_ceiling_kwh(
+        1000.0, HeatingSystem.GAS_BOILER_COMBI, 65.0) > 0.0
+
+
+def test_the_efficiency_table_is_sap_10s_and_refuses_beyond_it():
+    for flow, published in ((35.0, 0.953), (45.0, 0.928), (55.0, 0.893), (80.0, 0.871)):
+        assert fabric_physics.seasonal_boiler_efficiency_at_flow(flow) == pytest.approx(published)
+    with pytest.raises(ValueError, match="35-80"):
+        fabric_physics.seasonal_boiler_efficiency_at_flow(85.0)
+
+
+def test_the_flow_ceiling_is_the_efficiency_leg_of_the_homes_own_heating_gas(trace):
+    """80->60°C on the fixture home is the SAP 10 efficiency ratio applied to its metered space
+    heating, and grows with how high the boiler is set. At 2026-12-11 it reads 1.4% of the meter:
+    the Nesta RCT's in-use -1.4%, well under the test house's rated 9%."""
+    space = trace.end_use_annual_kwh("gas")["space_heating"]
+    at = {f: dataclasses.replace(trace, flow_temperature_c=f).flow_temperature_ceiling_annual_kwh()
+          for f in (60.0, 70.0, 80.0)}
+    assert at[60.0] == 0.0 < at[70.0] < at[80.0]
+    assert at[80.0] == pytest.approx(space * (1 - 0.871 / fabric_physics.seasonal_boiler_efficiency_at_flow(60.0)))
+    assert trace.flow_temperature_c is not None
+    assert dataclasses.replace(trace, heating_commodity="none").flow_temperature_ceiling_annual_kwh() is None

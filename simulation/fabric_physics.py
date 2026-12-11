@@ -1146,6 +1146,106 @@ def heating_schedule_for(
 
 
 # ---------------------------------------------------------------------------
+# Current settings: the boiler's flow temperature (W2_18, ruling 2026-09-05 §2.5), and the
+# technical ceiling on turning it down (§2.3). Sources and gaps:
+# docs/market_research/gas_boilers_and_heating_controls_2026-10-25.md §1-2 and
+# docs/market_research/housing_joint_phase1_what_the_draw_already_carries.md (2026-12-11, second section).
+# ---------------------------------------------------------------------------
+#
+# NO PUBLISHED DISTRIBUTION OF GB FLOW SETTINGS EXISTS (searched 2026-12-11). What is published bounds
+# it: settings are "typically 70-80°C" (Nesta, Oct 2022); CAR estimates ~90% of combis at ~75°C, a
+# modelled figure; and 21% of GB adults said in early October 2022, before Nesta's campaign, that they
+# had lowered it at some point. So this is a STATED BELIEF on those bounds, drawn once per premise as
+# the setting the house has before 2022's campaign. Lowering during the run is a person acting, which
+# §4 keeps out: that is the named empty slot, not a drift on this draw.
+
+#: EVIDENCE RANGE 0.10 (CAR: 90% of combis at ~75°C) to 0.21 (Nesta tracking, Oct 2022, self-report,
+#: all GB adults); docs/market_research/housing_joint_phase1_what_the_draw_already_carries.md. The top of the range is taken: it gives the SMALLER ceiling, which is the direction
+#: against our own thesis (F11).
+_FLOW_ALREADY_LOWERED_SHARE = 0.21
+#: CITED: Nesta, "typically 70-80°C" (docs/market_research/gas_boilers_and_heating_controls_2026-10-25.md).
+#: The shape inside the range is unpublished, so it is uniform.
+_FLOW_HIGH_SETTING_RANGE_C = (70.0, 80.0)
+#: CITED floors for turning down (docs/market_research/gas_boilers_and_heating_controls_2026-10-25.md). EST (May 2026): a combi can run at about 60°C year-round; a boiler
+#: heating a cylinder should not go below 65°C (Legionella). An oil or LPG boiler's cylinder is not
+#: on the record, so it takes the cylinder floor. A household that lowered it is taken to sit at the
+#: floor, because that is the figure the advice names. GAP: no published distribution of where a
+#: lowered setting sits.
+_FLOW_FLOOR_C = {
+    HeatingSystem.GAS_BOILER_COMBI: 60.0,
+    HeatingSystem.GAS_BOILER_SYSTEM: 65.0,
+    HeatingSystem.NON_MAINS_FUEL_BOILER: 65.0,
+}
+#: CITED: SAP 10 seasonal efficiency of a modulating condensing boiler with no compensation, by design
+#: flow temperature (BRE S10TP-12, docs/market_research/gas_boilers_and_heating_controls_2026-10-25.md): 80/60 87.1%, 55/47 89.3%, 45/39 92.8%, 35/30 95.3%.
+_SAP10_SEASONAL_EFFICIENCY_BY_FLOW_C = ((35.0, 0.953), (45.0, 0.928), (55.0, 0.893), (80.0, 0.871))
+
+
+from tools.reduction_dimension import declare  # noqa: E402
+
+#: THE FLOW-TEMPERATURE CEILING is per house, on that house's own metered heating gas, its drawn
+#: setting and its floor. It cannot see whether the radiators still reach the set-point at the floor
+#: on a design-cold day (no GB distribution of emitter oversizing), nor the comfort leg it leaves out.
+REDUCES_OVER = (
+    declare(
+        "the heating gas a house saves by turning its boiler's flow temperature down",
+        kind="ceiling",
+        of=("space_heating_fuel_kwh", "current_flow_c", "flow_floor_c", "emitter_capacity",
+            "room_temperature_kept"),
+        reduces_over=("space_heating_fuel_kwh", "current_flow_c", "flow_floor_c"),
+        blind_to=("emitter_capacity", "room_temperature_kept"),
+        joint=True,
+    ),
+)
+
+
+def flow_temperature_setting_for(
+    premise_id: str, household: Household, *, seed: int | None = None,
+) -> float | None:
+    """The flow temperature this premise's boiler is set to, in °C, or None when it has no wet
+    boiler (heat pumps are out of the housing phases; resistive, communal and no-heating homes have
+    no flow setting). Drawn from its own substream, so no existing draw moves."""
+    floor = _FLOW_FLOOR_C.get(household.heating_system)
+    if floor is None:
+        return None
+    rng = _substream(_base_seed_for(premise_id, seed), "flow_temperature")
+    if rng.random() < _FLOW_ALREADY_LOWERED_SHARE:
+        return floor
+    return rng.uniform(*_FLOW_HIGH_SETTING_RANGE_C)
+
+
+def seasonal_boiler_efficiency_at_flow(flow_c: float) -> float:
+    """SAP 10's seasonal efficiency at a design flow temperature, linear between its four points.
+    Refuses outside 35-80°C rather than extrapolating a table that stops there."""
+    points = _SAP10_SEASONAL_EFFICIENCY_BY_FLOW_C
+    if not points[0][0] <= flow_c <= points[-1][0]:
+        raise ValueError(f"SAP 10 publishes 35-80°C flow; {flow_c}°C is outside it")
+    for (t0, e0), (t1, e1) in zip(points, points[1:]):
+        if flow_c <= t1:
+            return e0 + (e1 - e0) * (flow_c - t0) / (t1 - t0)
+    return points[-1][1]
+
+
+def flow_temperature_ceiling_kwh(
+    space_heating_fuel_kwh: float, system: HeatingSystem, current_flow_c: float | None,
+) -> float | None:
+    """The technical ceiling on turning the flow down to its floor: annual heating fuel saved, kWh.
+
+    Only the EFFICIENCY leg. Fuel scales as 1/efficiency, so the saving is F x (1 - e_now / e_floor).
+    The other published leg (CAR: 4.4 of 8 points) is cooler rooms, a comfort cost, not a technical
+    saving, so it is left out. Conditional on the radiators reaching the setpoint at the floor
+    temperature on a design-cold day. GAP: there is no GB distribution of radiator oversizing. None
+    when the home has no wet boiler; 0.0 when it already sits at or below its floor."""
+    floor = _FLOW_FLOOR_C.get(system)
+    if floor is None or current_flow_c is None:
+        return None
+    if current_flow_c <= floor:
+        return 0.0
+    now = seasonal_boiler_efficiency_at_flow(current_flow_c)
+    return space_heating_fuel_kwh * (1.0 - now / seasonal_boiler_efficiency_at_flow(floor))
+
+
+# ---------------------------------------------------------------------------
 # Part of the home left unheated (electric-heated homes)
 # ---------------------------------------------------------------------------
 #
