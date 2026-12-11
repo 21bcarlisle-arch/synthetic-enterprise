@@ -189,3 +189,47 @@ def test_an_artefact_without_payment_rows_leaves_those_needs_unmeasured_not_zero
     assert needs == {} and excluded["column_absent"] == 1
     (o,) = R.outcomes_for(deltas, 0, None, needs)
     assert o.cash_flow_gbp_months is None and o.control_years is None and o.downside_surprise_gbp is None
+
+
+def test_the_floor_basket_leg_takes_every_branch_and_can_only_ever_say_breach():
+    """One control over the whole partition: a new shortfall and a deepened one breach (the gas leg
+    `Ag` reads household `A`'s record), a lifted and an unchanged one do not, and a year with no
+    breach stays None, never False, because the heating and self-disconnection legs are unmeasured.
+    Named mutations: drop the household_of lookup and `Ag` stops breaching; return False for
+    no-breach and the None leg fires; credit a lift and the `lifted` leg fires."""
+    ids = ["A", "Ag", "B", "C", "D"]
+    paid = {k: {"2020": [500.0, 3.0]} for k in ids}
+    side = _side(paid, {k: {"2020": [510.0, 3.0]} for k in ids}, {k: "resi" for k in ids})
+    side["control_arm"]["household_basket_gone_without_by_household_year"] = {
+        "B": {"2020": 40.0}, "C": {"2020": 60.0}, "D": {"2020": 25.0}}
+    side["value_arm"]["household_basket_gone_without_by_household_year"] = {
+        "A": {"2020": 12.0}, "B": {"2020": 55.0}, "C": {"2020": 20.0}, "D": {"2020": 25.0}}
+    deltas, _ = R.paired_cost_deltas(side, "value_arm")
+    floor, counts = R.paired_floor_breach(side, "value_arm", deltas)
+    assert floor == {("A", 2020): True, ("Ag", 2020): True, ("B", 2020): True}
+    assert counts == {"column_absent": 0, "new": 2, "deepened": 1, "lifted": 1, "unchanged": 1}
+    outs = {o.draw.customer_id: o for o in R.outcomes_for(deltas, 0, None, None, floor)}
+    assert outs["A"].new_floor_breach is True and outs["C"].new_floor_breach is None
+    v = R.verdict_for({"household_side": side}, "value_arm")
+    assert v["verdict"] == H.WORSE and v["breaches"] and v["floor_basket_household_years"] == counts
+
+
+def test_without_a_basket_breach_the_floor_stays_unmeasured_and_an_old_run_is_counted_absent():
+    paid = {"A": {"2020": [500.0, 3.0]}}
+    side = _side(paid, {"A": {"2020": [490.0, 3.0]}}, {"A": "resi"})
+    deltas, _ = R.paired_cost_deltas(side, "value_arm")
+    floor, counts = R.paired_floor_breach(side, "value_arm", deltas)
+    assert floor == {} and counts["column_absent"] == 1
+    for arm in ("control_arm", "value_arm"):
+        side[arm]["household_basket_gone_without_by_household_year"] = {}
+    v = R.verdict_for({"household_side": side}, "value_arm")
+    assert v["verdict"] == H.CANNOT_TELL and "floor" in v["reason"]
+    assert v["floor_basket_household_years"]["unchanged"] == 1
+
+
+def test_household_side_folds_the_run_s_floor_record_and_keeps_an_old_run_none():
+    from tools.run_price_ladder import _basket_gone_without as fold
+    rec = {"data_regime": "synthetic",
+           "households": {"C1": {"2022": {"basket_gone_without_gbp": 184.2, "leg_months_short": 3}}}}
+    assert fold(rec) == {"C1": {"2022": 184.2}}
+    assert fold(None) is None and fold({"households": {}}) == {}

@@ -7305,14 +7305,16 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
                                  else None),
             blind_approach_exempt_rows=retention_blind_holdout_exempt_log),
         **({"retention_blind_holdout_log": retention_blind_holdout_log,
-            "retention_blind_holdout_exempt_log": retention_blind_holdout_exempt_log,
-            # B8 P5.2's floor record: per household and year, the core basket the world's budget
-            # went without to meet the energy bill. World truth, published to grade held against
-            # treated; the company never reads it. Households never short are absent.
-            "essentials_gone_without_by_household_year": {
-                "data_regime": "synthetic",
-                "households": _payment_triad.essentials_gone_without()}}
+            "retention_blind_holdout_exempt_log": retention_blind_holdout_exempt_log}
            if policy.retention_holdout_drawn_blind_before_treatment else {}),
+        # The floor record: per household and year, the core basket the world's budget went without
+        # to meet the energy bill. World truth for B8 P5.2 and the need-weight scorer's floor
+        # (tools/need_weights_value_verdict.paired_floor_breach); the company never reads it.
+        # Written on every run, not only with the blind holdout on, so a value run's arms carry it.
+        # Households never short are absent.
+        "essentials_gone_without_by_household_year": {
+            "data_regime": "synthetic",
+            "households": _payment_triad.essentials_gone_without()},
         "retention_save_rate_lower_bound_log": retention_save_rate_lower_bound_log,
         **({"retention_holdout_log": retention_holdout_log,
             # Q10: each row's days to its first later loss, so any window can be read off the run.

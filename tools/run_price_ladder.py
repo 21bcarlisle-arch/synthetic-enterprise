@@ -385,11 +385,24 @@ def household_side(result: dict) -> dict:
         # the world's own record of each month; the definitions are `_payment_by_customer_year`'s.
         "household_payment_by_customer_year": _payment_by_customer_year(
             (result.get("phase2b") or {}).get("household_payment_months")),
+        # THE FLOOR'S BASKET LEG PER HOUSEHOLD-YEAR (keyed by household, not supply point): the
+        # core basket the world's budget went without to meet the energy bill. None for a run that
+        # predates the record, never {} -- {} means no household went without anything.
+        "household_basket_gone_without_by_household_year": _basket_gone_without(
+            (result.get("phase2b") or {}).get("essentials_gone_without_by_household_year")),
         "what_this_is_not": (
             "NOT value created. Creation is a comparison of COSTS and the counterfactual "
             "supplier's cost is not observable to us; this is how a surplus whose size we "
             "cannot yet measure was SPLIT. Atom A48."),
     }
+
+
+def _basket_gone_without(record) -> dict | None:
+    """household -> {year: GBP of the core basket gone without}, from the run's floor record."""
+    if record is None:
+        return None
+    return {hh: {y: float(v["basket_gone_without_gbp"]) for y, v in years.items()}
+            for hh, years in (record.get("households") or {}).items()}
 
 
 def null_control_check(rung_zero: dict, control: dict) -> dict:

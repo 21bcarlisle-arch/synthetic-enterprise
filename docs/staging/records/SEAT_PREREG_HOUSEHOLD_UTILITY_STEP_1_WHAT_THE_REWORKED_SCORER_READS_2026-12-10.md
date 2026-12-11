@@ -220,3 +220,63 @@ unmeasured needs because it is still not written. `certainty` stays there too be
 are not whole-year level DD. `cash_flow` and `control` leave the unmeasured list on household-years
 where the rows pair. **If the page shows "better", or loses `floor`, the scorer is reading something
 the run did not write.**
+
+## Increment 4: the floor's first measured leg, going without essentials (written 2026-12-11, before any code changed and before any book carried it)
+
+**What was found before building.** The item said the floor "needs a world build: wire
+`simulation/self_rationing.py` into the run loop". Read before wiring, that would clear the floor by
+construction. `generate_self_rationing_state` draws onset from the household's STATIC budget margin
+(`draw_household_budget`), which no arm's bill enters. So the same households ration under every arm,
+and `new_floor_breach` would read False everywhere. Prepayment self-disconnection
+(`payment_method_dynamics.meter_supply_events`) is also a flat weekly hazard. A price reaches it only
+through when a debt meter is fitted. Neither mechanism can tell a dearer arm from a cheaper one at
+the floor. Wiring either as it stands would publish a measured "no new breach", which is the failure
+P12 names: losing `floor` from the unmeasured list while the run writes nothing that could show a
+breach.
+
+The world already writes one floor record that reads the bill:
+`BudgetPaymentBook.essentials_gone_without`. Each month the household's money after housing cannot
+meet both the core basket (ex-energy, ex-housing, JRF/Trussell) and this month's energy bill, the
+shortfall is shared pro rata, and the basket's share is gone without. That is "heat or eat" on the
+eat side: JRF's winter 2022-23 tracker has 4.3m of the 4.7m low-income households in energy arrears
+also going without essentials (`household_budget.py`, the shortfall block). A test,
+`tests/simulation/test_the_floor_record_reads_the_bill.py`, shows a dearer bill deepens it. Until
+now it was emitted only with the blind retention holdout on, so no value run carried it.
+
+**The definition, said before it is differenced.** The floor leg measured here is *going without
+part of the core essentials basket to meet the energy bill*, in pounds per household-year
+(`basket_gone_without_gbp`). A household absent from the record went without nothing.
+- For a supply-point-year paired on cost, look up its household (`simulation.household.household_of`:
+  a gas leg `C1g` belongs to `C1`) in each arm's record. Call the amounts `c` and `a`, with absent = 0.
+- **new_floor_breach = True** when `a > c + £0.01`. The arm made the household go without more than
+  control did, whether from nothing (new) or from less (deepened). Deepening is counted as a breach
+  because M3 says no gain in any need justifies a breach, and a deeper one is not a smaller wrong.
+  This errs against our thesis (F11). The verdict publishes the two counts apart.
+- **Otherwise new_floor_breach = None, never False.** Under-heating (self-rationing of heat) and
+  prepayment self-disconnection are still not written per household in a form that reads the bill.
+  So "no new basket breach" does not establish "no new floor breach", and `floor` stays in the
+  unmeasured list (K2). The floor can now DEFEAT an arm. It cannot yet clear one.
+- An arm that lifts a household's shortfall (`a < c - £0.01`) is counted as `lifted`, as a
+  diagnostic only. The scorer never credits it: the floor is lexicographic, not a weight.
+- NAMED SIMPLIFICATIONS. (1) The record is per household and the scorer pairs per supply point, so
+  both legs of a dual-fuel household carry the household's breach. The scorer already draws weights
+  per supply point. (2) The household's other leg is not required to be paired on the same days. A
+  leg that left earlier in one arm moves the household's basket through the other leg's bill.
+  Reported, not corrected: the count of breached years whose household has an unpaired leg.
+- Absent column (an older run) → every year None with `column_absent` counted, exactly as carbon and
+  payment are handled.
+
+**P13.** On the first value-run book carrying the record, the floor leg gives
+`new_floor_breach = True` on at least one paired household-year in any scored arm that is dearer than
+control for some under-water households. It gives True on none where the arm is cheaper or equal for
+every household in that year. (If the record shows a breach where the arm's bill was not dearer,
+something besides the bill moves it, such as the other leg's days or a method change. Find which
+before reading the verdict.)
+**P14.** Breached household-years are under 5% of paired household-years: under-water households
+are a minority, and arms move bills by a few percent. The deepened count exceeds the new count,
+because the households near the margin are mostly already short in control.
+**P15.** The verdict still never reads "better", and `floor` stays in every unmeasured list. The
+scorer is breach-first (`household_need_weights.verdict`): any arm with even one basket breach reads
+"worse" on the floor, whatever its cost. Given P13, expect the value arm to read "worse" by this
+route wherever it is dearer for any under-water household. That would be the first verdict this
+scorer has reached on a need other than cost.

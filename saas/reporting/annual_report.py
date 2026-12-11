@@ -1129,8 +1129,9 @@ def extract_report_data(run_output: dict) -> dict:
         # difficulty (PSR, Breathing Space, arrears), one row each with its reason: the population
         # the blind estimate is NOT read on. Empty with the switch off.
         "retention_blind_holdout_exempt_log": phase2b.get("retention_blind_holdout_exempt_log"),
-        # Its P5.2 floor record: the core basket each household went without to meet its energy
-        # bill, per year (world truth, for grading only). `None` with the blind switch off.
+        # The floor record (B8 P5.2, and the need-weight scorer's floor): the core basket each
+        # household went without to meet its energy bill, per year (world truth, for grading only).
+        # Written on every run since 2026-12-11; `None` only for a run that predates that.
         "essentials_gone_without_by_household_year": phase2b.get(
             "essentials_gone_without_by_household_year"),
         # Every renewal the churn desk priced: the belief it held, the term it ended and whether

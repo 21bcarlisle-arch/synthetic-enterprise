@@ -22,9 +22,12 @@ where the run wrote `household_kg_co2_by_customer_year`: control kg minus arm kg
 volume with the same kWh unpriced (`paired_carbon_saved`). Cash flow, certainty, control and missed
 DDs, where the run wrote `household_payment_by_customer_year`, on years with the same bill months in
 both arms (`paired_payment_needs`; definitions and their simplifications in
-`tools/run_price_ladder._payment_by_customer_year`). Time and the comfort/health floor are not on the
-artefact, so each is None, which the scorer names as unmeasured (K2: never 0). So the verdict cannot
-be "better" on this reader; it can be "worse", or "we cannot tell" with the gaps named.
+`tools/run_price_ladder._payment_by_customer_year`). The floor, where the run wrote its basket record:
+a household-year the arm made go without more of the core basket than control is a breach
+(`paired_floor_breach`); every other year stays None, because under-heating and self-disconnection
+are not written in a form that reads the bill. Time is not on the artefact. Each None is named as
+unmeasured (K2: never 0). So the verdict cannot be "better" on this reader; it can be "worse", or
+"we cannot tell" with the gaps named.
 
 PUBLISHED COMPACT, AS A DIAGNOSTIC (R12). `tools/generate_value_arms_data._need_weights` puts each
 arm's verdict, its unmeasured needs and per-world shares beside the household column on the
@@ -133,6 +136,45 @@ def paired_carbon_saved(side: dict, arm: str, paired: Dict[Tuple[str, int], floa
     return out, excluded
 
 
+#: A shortfall moves the floor only past a penny: the record is rounded to pence.
+FLOOR_PENNY_GBP = 0.01
+
+
+def paired_floor_breach(side: dict, arm: str, paired: Dict[Tuple[str, int], float]
+                        ) -> Tuple[Dict[Tuple[str, int], bool], Dict[str, int]]:
+    """(customer, year) -> True where the arm made the household go without more of the core basket
+    than control did, for household-years `paired` on cost; plus counts.
+
+    The record (`run_price_ladder._basket_gone_without`) is per household, so a supply point reads
+    its household's (`household_of`: `C1g` is `C1`'s). Absent from a record that exists means nothing
+    was gone without. Only True is ever returned: under-heating and prepayment self-disconnection are
+    not written in a form that reads the bill, so no new basket shortfall is not "no new floor
+    breach" and the caller leaves those years None (K2). Definitions and P13-P15: the step-1 prereg,
+    increment 4. Prepayers are never settled through the budget, so they read 0 in both arms here.
+    """
+    from simulation.household import household_of
+
+    cb = (side.get(CONTROL) or {}).get("household_basket_gone_without_by_household_year")
+    ab = (side.get(arm) or {}).get("household_basket_gone_without_by_household_year")
+    counts = {"column_absent": 0, "new": 0, "deepened": 0, "lifted": 0, "unchanged": 0}
+    if cb is None or ab is None:
+        counts["column_absent"] = len(paired)
+        return {}, counts
+    out: Dict[Tuple[str, int], bool] = {}
+    for cid, year in sorted(paired):
+        hh = household_of(cid)
+        c = cb.get(hh, {}).get(str(year), 0.0)
+        a = ab.get(hh, {}).get(str(year), 0.0)
+        if a > c + FLOOR_PENNY_GBP:
+            counts["new" if c <= FLOOR_PENNY_GBP else "deepened"] += 1
+            out[(cid, year)] = True
+        elif a < c - FLOOR_PENNY_GBP:
+            counts["lifted"] += 1
+        else:
+            counts["unchanged"] += 1
+    return out, counts
+
+
 #: The arm-minus-control payment needs of one household-year, in `HouseholdArmOutcome`'s units.
 PaymentNeeds = Dict[str, Optional[float]]
 
@@ -171,17 +213,18 @@ def paired_payment_needs(side: dict, arm: str, paired: Dict[Tuple[str, int], flo
 
 def outcomes_for(deltas: Dict[Tuple[str, int], float], base_seed: int = 0,
                  carbon: Optional[Dict[Tuple[str, int], float]] = None,
-                 payment: Optional[Dict[Tuple[str, int], PaymentNeeds]] = None
+                 payment: Optional[Dict[Tuple[str, int], PaymentNeeds]] = None,
+                 floor: Optional[Dict[Tuple[str, int], bool]] = None
                  ) -> List[H.HouseholdArmOutcome]:
     draws: Dict[str, H.HouseholdNeedDraw] = {}
-    carbon, payment = carbon or {}, payment or {}
+    carbon, payment, floor = carbon or {}, payment or {}, floor or {}
     out = []
     for (cid, year), cost in sorted(deltas.items()):
         if cid not in draws:
             draws[cid] = H.draw_need_weights(H.attributes_for_customer(cid, base_seed), base_seed)
         pay = payment.get((cid, year)) or {}
         out.append(H.HouseholdArmOutcome(
-            draw=draws[cid], year=year, new_floor_breach=None, cost_gbp=cost,
+            draw=draws[cid], year=year, new_floor_breach=floor.get((cid, year)), cost_gbp=cost,
             cash_flow_gbp_months=pay.get("cash_flow_gbp_months"),
             downside_surprise_gbp=pay.get("downside_surprise_gbp"),
             control_years=pay.get("control_years"), missed_dd_events=pay.get("missed_dd_events"),
@@ -200,7 +243,8 @@ def verdict_for(artefact: dict, arm: str, base_seed: int = 0) -> dict:
                 "reason": "no household-year was settled over the same days in both arms"}
     carbon, carbon_excluded = paired_carbon_saved(side, arm, deltas)
     payment, payment_excluded = paired_payment_needs(side, arm, deltas)
-    v = H.verdict(outcomes_for(deltas, base_seed, carbon, payment))
+    floor, floor_counts = paired_floor_breach(side, arm, deltas)
+    v = H.verdict(outcomes_for(deltas, base_seed, carbon, payment, floor))
     return {
         "available": True,
         "arm": arm,
@@ -218,6 +262,8 @@ def verdict_for(artefact: dict, arm: str, base_seed: int = 0) -> dict:
         "carbon_excluded_household_years": carbon_excluded,
         "carbon_kg_saved_nonzero_household_years": sum(
             1 for k in carbon.values() if abs(k) > SAME_DAYS_REL_TOL * max(1.0, abs(k))),
+        # The floor's basket leg: breaches are True years; the rest stay None (floor unmeasured).
+        "floor_basket_household_years": floor_counts,
         "payment_household_years_measured": len(payment),
         "payment_excluded_household_years": payment_excluded,
         "payment_nonzero_household_years": {
@@ -233,10 +279,10 @@ def verdict_for(artefact: dict, arm: str, base_seed: int = 0) -> dict:
             "transfer_component_gbp": r.transfer_component_gbp,
             "unmeasured_needs": list(r.unmeasured_needs), "unpriced_needs": list(r.unpriced_needs),
         } for r in v.worlds],
-        "what_this_is_not": ("NOT a published figure and NOT value created: the floor and time are not "
-                             "written by the run, and any need a household-year could not pair is named "
-                             "unmeasured, never 0. No total of utils is formed: each household's utils are "
-                             "its own."),
+        "what_this_is_not": ("NOT a published figure and NOT value created: time and the floor's "
+                             "heating and self-disconnection legs are not written by the run, "
+                             "and any need a household-year could not pair is named unmeasured, never 0. "
+                             "No total of utils is formed: each household's utils are its own."),
     }
 
 
