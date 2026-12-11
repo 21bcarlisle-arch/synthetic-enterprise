@@ -114,3 +114,59 @@ The continuation `grade-ep4-l3-on-the-low-high-take-up-pair` is held on both art
 
 Each book is the shipped book: about 85 min and about 5,000 MB largest process. Declared at 7,000 MB
 and 100 min each, queued separately through `background.launch_long_job`.
+
+---
+
+## Results, written 2026-12-11 beside the predictions above, which are unedited
+
+Both books ran at code `94462e3c5d` (the £0-plan fix that killed the first pair), base
+`/var/tmp/ep4-l3-pair/{low,high}/`. The comparison default was generated at `390df04279`, 64 commits
+earlier. **Every move against the default therefore has two causes, the setting and the code, and
+this pair cannot separate them** (see bad debt below).
+
+| Quantity | Predicted low | **Low** | Predicted high | **High** | Held? |
+|---|---|---|---|---|---|
+| Offers answered | ~280 (200–400) | **395** | ~300 (200–450) | **492** | low in, at the top; high OUT |
+| Offers unanswered | 0 | **0** | 0 | **0** | held |
+| Agreed | ~90 (60–130) | **121** | ~150 (100–220) | **248** | low in; high OUT |
+| Agreed share | 0.32 (0.26–0.38) | **0.306** | 0.53 (0.46–0.60) | **0.504** | held |
+| Completed | ~45 (25–70) | **62** | ~35 (15–60) | **69** | low in; high OUT |
+| Broken own + shock | ~38 (20–60) | **54** (52+2) | ~100 (60–150) | **164** (157+7) | low in; high OUT |
+| Running at end | ~7 (1–20) | **5** | ~15 (3–35) | **15** | held |
+| Journeys | ~560 (500–650) | **648** | ~700 (580–900) | **828** | held, low at the edge |
+| Exit `arrangement` | ~85 (55–125) | **121** | ~140 (90–210) | **248** | low in; high OUT |
+| Past day 28 | ~85 (55–120) | **149** | ~100 (60–150) | **198** | OUT both |
+| Final notice | ~30 (15–50) | **44** | ~35 (15–60) | **71** | low in; high OUT |
+| Prepayment-or-agency rung | ~12 (4–25) | **42** | ~15 (4–35) | **61** | OUT both |
+| **PPM offered** (journeys) | **0** | **21** (14 fitted) | **0** | **29** (13 fitted) | **REFUTED both** |
+| **Agency on a supplied account** | **0** | **0** (187 remittances, all on written-off refs) | **0** | **0** (288, all on written-off refs) | held |
+| Bad debt vs 12,325.14 | ~12,100 (11,300–12,700) | **6,217.96** | ~12,900 (12,300–14,300) | **11,866.80** | OUT both |
+| Net vs 475,051.15 | ~1:1 against bad debt | **482,625.67** (+7,574.52 vs bad debt −6,107.18) | same | **478,986.15** (+3,935.00 vs −458.34) | low roughly; high not |
+
+**The design refutations:** none fired. No unanswered offer; agreed shares 0.306 and 0.504 sit inside
+0.20–0.45 and 0.40–0.65; high's bad debt is above low's; every `prepayment` exit has a
+`prepayment_offered` stage before it (0 without, both books); no agency remittance is on a
+non-written-off ref. Of the arrangement exits, 76 of 121 (low) and 175 of 248 (high) are followed by a
+later journey on the same account: broken plans do come back to the desk (the leg is graded by the
+Expert Hour below, not by this count).
+
+**What was wrong in the prediction, corrected beside it.**
+- *PPM offered 0*, and the base paragraph's "all 24 withheld (no safe-and-reasonably-practicable
+  finding, SLC 27.6(a)(iii))": **wrong reason.** Read from the stage decisions, the default book's 24
+  were all withheld on the gate's SLC 27.6/27.8 column, "no affordable arrangement has been offered
+  and answered on this debt", not on S&RP. Once offers are answered, that column opens and the S&RP
+  conversation runs; low withheld 31 on 27.8, 6 on an incomplete S&RP conversation, 2 on the 27A watch
+  not yet known; high 48, 2, 1. So the "finding in advance" is spent: B1's "meter" leg is reached by
+  the world's take-up, not closed by design.
+- *Volumes at high* ran 25–75% above the ranges. The per-offer model under-counted the re-entry of
+  broken plans: at high 164 of 248 plans broke, and each break reopens a journey that is offered again.
+- *Past day 28 and the rung* were predicted to thin as agreements remove the long tail; they grew
+  instead (149/198 vs 116; 42/61 vs 24). A broken plan's debt re-enters at its old age (one low
+  journey opens with `missed_payment` and `prepayment_or_debt_agency` on the same day, 2017-04-24), so
+  breaks feed the tail rather than drain it.
+- *Bad debt* at low halved (6,218 vs 12,325) where a −2% move was predicted. **I cannot yet say why.**
+  The setting and 64 commits of code moved together. The one-variable run is the default setting at
+  `94462e3c5d`; it is handed on rather than run in this turn. Prediction for it, filed now: its bad
+  debt lands between low's 6,218 and high's 11,867. Both books share the code, and they differ by
+  5,649 on the setting alone, so the setting is not the small lever the 40-founder freeze suggested
+  (−21 to +68); a default above 11,867 would put the halving on the setting, one near 6,218 on the code.
