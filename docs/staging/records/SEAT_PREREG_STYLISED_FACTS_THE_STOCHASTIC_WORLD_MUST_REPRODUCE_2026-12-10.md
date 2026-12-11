@@ -21,7 +21,7 @@ applied.
 
 | # | Fact | Record value (calm) |
 |---|---|---|
-| 1-2 | Variance ratio of the 30-day and 365-day log change, gas | 0.39 / 0.32 |
+| 1-2 | Variance ratio of the 30-day and 365-day log change, gas | 0.39 / 0.32 *(corrected 11 Dec: 0.39 is E.6's 91-day VR; the 30-day is 0.40, and the grade uses 0.40. K8 page A.9)* |
 | 3-4 | The same, power (daily mean SSP) | 0.019 / 0.007 |
 | 5-6 | Tail quantile ratio (q99-q01)/(q75-q25), gas / power | 6.77 / 7.67 (Gaussian 3.45) |
 | 7-8 | Fast half-life (log price less its calendar-month mean, AR(1)), gas / power | 2.7 d / 0.6 d |

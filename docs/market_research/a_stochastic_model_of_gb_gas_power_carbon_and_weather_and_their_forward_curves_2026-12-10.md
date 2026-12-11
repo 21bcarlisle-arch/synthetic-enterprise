@@ -925,6 +925,62 @@ for name in ("SSP", "MID"):
         if len(rr) > 300: fit(rr, f"{name} {wname} daily")
 ```
 
+### A.9 Build step 3: the two-factor gas process, fitted jointly and graded [measured, 11 Dec]
+
+Code: `sim/stochastic_gas.py` (default OFF; `python3 -m sim.stochastic_gas` reruns the fit and the grade, about
+9 min). The process is A.4's, plus the weather term on χ: χ_t = φχ_{t-1} + γ·Ta_t + σ(r_t)ε_t, with Ta the
+national temperature anomaly from step 2's pool, less a 3-harmonic + trend climatology. The fit is Gaussian Kalman
+MLE on daily SAP and, jointly, Ofgem's weekly 12-month gas forward (148 weeks with a delivery start, observed on the
+week's Friday as π + seasonal mean over delivery + L(lead)·χ + ξ). Jul 2021-Jun 2023 is excluded, and ξ restarts
+diffuse after the gap. The calm/turbulent state is then fitted by a Hamilton filter on the smoothed χ innovations:
+two stages, not the Kim filter's joint fit. A one-variable control drops the forward.
+
+| Parameter | Joint (SAP + forward) | SAP alone (control) |
+|---|---|---|
+| φ, χ half-life | 0.921, **8.4 d** | 0.793, 3.0 d (A.3: 3.8 d, 3.0-4.8) |
+| σ_ξ, annualised | **0.46** | 0.54 (A.3: 0.54) |
+| γ per °C per day; steady state γ/(1-φ) | -0.0021; **-2.7% per °C** | -0.0034; -1.6% per °C |
+| σ_χ calm / turbulent; spells | 0.027 / 0.113; 37 d / 6.2 d | 0.023 / 0.103; 35 d / 5.5 d |
+| SAP observation noise; forward noise | ≈0; **≈0 (at its bound)** | ≈0; unidentified |
+| π (forward over mean log spot, incl. convexity) | +0.079 | unidentified |
+
+The weather term lands inside the gas page's 0.5-3% per °C. The joint fit settles A.3's disagreement on σ_ξ
+between spot (0.54) and forward (0.20-0.45) at 0.46. It does so by moving the spot's non-reverting variance into a
+slower χ (8.4 d), and by reading the forward as exact. A zero forward noise for a broker-averaged basket is not
+believable: it is a boundary, not a measurement.
+
+**Graded on the prereg's gas facts, crisis OFF, M = 1,000 paths on the record's calm calendar.** Paths restart at
+each segment's smoothed state. On the record span there is no DESNZ 2018 central, so the reverting labels revert to
+the calm record's mean ξ, a stated stand-in. The record values, recomputed by the code, reproduce E.6.
+
+| Fact | Record | Joint: band95, rank | SAP alone: band95, rank |
+|---|---|---|---|
+| 1 VR 30 d | 0.401 | [0.409, 0.694], 1.6%: **MISS** | [0.348, 0.576], 24%: IN |
+| 2 VR 365 d | 0.322 | [0.066, 0.397], 94%: IN | [0.071, 0.542], 82%: IN |
+| 5 tail quantile ratio | 6.77 | [5.18, 6.80], 97%: IN | [4.66, 6.13], 100%: **MISS, outside 99** |
+| 7 fast half-life | 2.68 d | [3.59, 5.94], 0%: **MISS, outside 99** | [2.95, 4.50], 0.4%: **MISS, outside 99** |
+| 9 ACF of abs return, lag 5 | 0.155 | [0.049, 0.176], 92%: IN | [0.033, 0.152], 98%: **MISS** |
+| 14 forward error sd | 0.240 | [0.097, 0.364], 78%: IN | [0.113, 0.415], 61%: IN |
+
+The table shows the "none" label. The 5-year and 2-year labels move only fact 14 (joint: 0.24 at rank 86% and
+91%, with the band's top falling to 0.33 and 0.30). Every other row stays within a point of rank.
+
+Reading:
+- **Both fits fail the prereg's rule on gas alone**, because fact 7 lies outside the 99 band under each. The joint
+  fit misses 2 of 6 gas facts and the control misses 3. Fact 14 is inside under both, and not on the
+  too-predictable side: the director's hidden variability holds for gas.
+- **Fact 7 is not the forward's doing.** The control's χ half-life is 3.0 d, yet its paths give a month-deviation
+  half-life of 3.6 d against the record's 2.7 d. The statistic is pushed up by the within-month part of a
+  random-walk ξ. The record's own statistic is lower, which says the record's slow level is less random-walk-like
+  inside a month than a two-factor model makes it. **I cannot yet say which** of two explanations it is: a missing
+  medium factor (the design's layer 5 already reserves one per fuel, for system tightness), or within-day noise in
+  SAP that the Kalman set to zero. Prediction, written before that run: a third, medium factor on gas brings fact 7
+  inside the 95 band without pushing fact 1 out. The one-variable test is that factor alone.
+- **The prereg's "30-day 0.39" is the 91-day VR.** E.6 gives 0.72 / 0.40 / 0.39 / 0.32 at 7 / 30 / 91 / 365 d. The
+  grade uses the 30-day value the prereg names, 0.40. Corrected beside the claim in the prereg.
+- My prediction, written after three pilot paths and before the grade, was that the joint fit misses facts 1 and 7,
+  passes 2, 5, 9 and 14, and that the sweep moves only 14. It held.
+
 ## B. The forward curve and its link to spot
 
 *Fork B of the 10 Dec steer. Written 2026-12-10. Tags: **[read]** = read in a primary source or a
