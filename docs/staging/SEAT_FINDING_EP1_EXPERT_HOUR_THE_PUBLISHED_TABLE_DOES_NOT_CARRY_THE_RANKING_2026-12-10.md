@@ -66,3 +66,65 @@ find F1 again. So the re-walk comes after the next publish, and the level stays 
 The duplicated caveat (F4) also tells us something about the surface. The same check, "the section
 renders the backtest's limitations", would have caught it. It passed for two months because it
 asserted presence, not count.
+
+## Re-walk, 2026-12-11: the item said "no new run, render locally". That cannot be done. The I1 table needs a run, and one is in flight (2026-12-11)
+
+**What the item assumed.** That `saas/reporting/annual_report.py` could re-render the report from the
+latest graded book with no new world run, and then the cold-eyes re-walk of
+`SEAT_FINDING_EP1_EXPERT_HOUR_THE_PUBLISHED_TABLE_DOES_NOT_CARRY_THE_RANKING_2026-12-10.md` could
+read it.
+
+**What the tree says.** The render-only path cannot produce the I1 table. The table is
+`report["ep1_held_back_ranking"]`, and `extract_report_data` computes it from
+`run_output["phase2b"]["all_records"]` (`_ep1_held_back_ranking`). The reduced report data does not
+keep those records. The commit that added it, ed28db4ee, says so itself: "the saved reduced run
+carries no settled records". On 2026-12-11 01:08 I measured every `phase4c_report_data.json` and
+`run_output_latest.json` under `/var/tmp/*` and the shared tree. **None of them carries
+`ep1_held_back_ranking`**, because they were all written before ed28db4ee. No pickled full run
+exists either. The one other source is a seed-family member's `ep1_ranking`, and that is from a
+different book. Pasting it into the c43e7d34dc report data would give a report that mixes two books.
+A walk of that report would be a walk of something nobody published, so I did not build it.
+
+**Premise check, re-measured.** ed28db4ee (F1, F2, F5) and a6c9f1d45 (the discount-rate copies) are
+both ancestors of origin/main, so the CODE the re-walk needs has landed. The re-walk itself has not
+been done. The work is not spent. It is waiting on a run.
+
+**Duplicate-claim check.** `stochastic-market-model-build-lands-from-d5b21a6528` overlaps with this
+item only on `docs/design/maturity_map.yaml`. It is the stochastic market model, which is different
+work, so no disposition was taken.
+
+**What is running.** At origin/main 99a01b437c there is a full `tools.run_annual_report`, with the
+same argv as the weekly publisher's `background/sim_runner.py` but no `--fast`. It runs in its own
+worktree, `/var/tmp/ep1-rewalk-render`, under its own session (`/var/tmp/ep1-rewalk-out/launch.sh`).
+It writes:
+
+- `/var/tmp/ep1-rewalk-out/ANNUAL_REPORT.md`, which appears only after a successful render, by
+  rename from `.partial`
+- `/var/tmp/ep1-rewalk-out/run_output.json`, the reduced data, which carries `ep1_held_back_ranking`
+- `/var/tmp/ep1-rewalk-out/FAILED` if the run fails, with the log in `run.log`
+
+This publishes nothing. `docs/reports/` and the site are untouched, and the weekly publish stays
+held to 14 Dec.
+
+**Pre-registration (written before the report exists).** Here is my prediction for the re-walk,
+check by check:
+
+1. *A reader sees I1 by cut with its interval.* **Passes.** The renderer prints the "Value ranking
+   (EP1, I1)" lines for 2020/2022/2023, with n, pairs and a 95% interval. I expect 2020 and 2023 to
+   read "orders by what they went on to earn" and 2022 to read "cannot tell", as on the six-book
+   family (2020 +0.138, 2022 −0.001, 2023 +0.179). This is one run, so the intervals will be wider
+   than the family's.
+2. *The legacy CLV series is bridged or retired.* **Passes as bridged.** `LEGACY_CLV_IS_NOT_EP1`
+   sits under both legacy sections and `EP1_CLV_BRIDGE` sits under EP1's. My risk is that a blind
+   reader still treats two estimators with different means as one figure. If that happens, the
+   bridge is wording, not a fix, and that becomes the new finding.
+3. *The move-term caveat carries the run's own interval.* **Passes**, through `move_term_clause`.
+   Which branch it takes depends on this run's move interval, and I do not predict that.
+
+If all three pass and the blind reader raises no new major gap, record L3 through
+`tools/level_promotion_gate.py` and close the 12-10 finding. Otherwise, file the failing check and
+close the old finding.
+
+**Next.** This was handed off to the delivery lane as `ep1-expert-hour-rewalk-walk`. The draw is held
+until `/var/tmp/ep1-rewalk-out/ANNUAL_REPORT.md` exists. If `FAILED` appears instead, read
+`run.log` and re-launch with the same script.
