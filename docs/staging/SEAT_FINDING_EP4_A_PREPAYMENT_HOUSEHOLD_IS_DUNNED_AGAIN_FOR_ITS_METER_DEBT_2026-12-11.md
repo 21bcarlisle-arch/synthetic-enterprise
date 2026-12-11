@@ -153,3 +153,12 @@ let go early. It is now dated to the step.
 **Still open:** (1) the run-loop lag, which is world-side and not built; (2) switching it on, which
 needs the rerun to read 0 meter-debt dunning on the low book with the switch on; (3) B1c. B1 does not
 close on this commit.
+
+**The control's plan leg, and the rerun queued (2026-12-11, late, worker tick).** With the switch on,
+the B1b control had no plan leg. When one was added, a mutation that bypassed the plan hold with the
+switch on still passed. The cause was a missing test, not an equivalence. A journey closed on
+`arrangement` is never stepped again, so the hold was never asked. The plan leg now carries a paid
+GBP 20 ongoing bill that steps the walk while the plan's debt is overdue (the hold is asked on 06-16,
+with the plan ACTIVE). The mutation now reds it: `[1,2,2,1,2]` against `[1,2,2,1,1]`. The low-book
+rerun with the switch on, and its prediction (0 reopen within 1–4 days; the run-loop-lag cause still
+shows), is `SEAT_FINDING_EP4_B1B_THE_LOW_BOOK_WITH_THE_METER_SWITCH_ON_2026-12-11.md`.

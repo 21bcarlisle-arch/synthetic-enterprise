@@ -1,0 +1,34 @@
+**Severity:** LATENT · **Lane:** C_customer_ops · **Epoch:** 2 · **Atom:** `EP4_collections_journey`
+
+# EP4 B1b: run the low book with the meter switch on, and read the prepayment reopenings
+
+Continuation of `SEAT_FINDING_EP4_A_PREPAYMENT_HOUSEHOLD_IS_DUNNED_AGAIN_FOR_ITS_METER_DEBT_2026-12-11.md`
+(B1, still open). The switch `collections_journey.METER_DEBT_LEAVES_THE_LADDER` landed default-off in
+`e3540f75c8`. Its control (`test_with_the_switch_on_the_ladder_sees_only_what_the_meter_does_not_carry`)
+now covers meter, meter+excess, excess paid, neither, and plan. Knowledge page:
+`docs/market_research/debt_and_collections.md`, "Debt moved onto a prepayment meter", choice 1.
+
+**The run.** `tools/payment_behaviour_setting_book.py --setting low --out DIR` at origin/main, with
+the switch on. The tool has no way to turn it on yet, so add one flag,
+`--meter-debt-leaves-the-ladder`. It sets the module constant before the run. Leave the default off.
+The 10 Dec low book took about 100 min and peaked near 7 GB (`.launch_records.json`, `ep4-l3-pair-low`).
+Launch it through the longjob path, with its waiter, from an `origin/main` worktree.
+
+**Prediction, written 2026-12-11 before the book exists.**
+- P1. Of the prepayment exits, **0** reopen a journey within 1–4 days of the move on the carried
+  debt. The 10 Dec low book had 14 of 14.
+- P2. The run-loop-lag cause still shows. Some exits open a later journey on an excess, and no switch
+  in `company/` can remove that. The cause: post-move bills were drawn as credit bills because
+  `background/live_payment_triad.py::record_period` draws the next bill before the desk has decided
+  the move. Expected: at least 1, and from the read in the parent finding, between 9 and 14 of the
+  exits. Every such journey opens on an amount no larger than the overdue balance less the carried
+  debt.
+- P3. No journey on a meter account asks for more than its overdue balance less the carried debt
+  (the same property the control asserts, at book scale).
+
+If P1 fails, the switch does not reach the live walk, and that is the next defect. If P2 reads 0, the
+lag was mis-attributed. Say so in the parent finding rather than counting it as B1 closing.
+
+Done: the book is read and P1–P3 are scored beside this prediction, unrevised. The parent finding
+records whether the switch can go default-on, which needs the director's sight only if a curriculum
+value moves.
