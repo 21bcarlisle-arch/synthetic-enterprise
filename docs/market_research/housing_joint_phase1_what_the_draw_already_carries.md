@@ -303,3 +303,94 @@ Filed, with a prediction, as
   tariff fit.
 
 W2_18 stays at L1.
+
+## 2026-12-11: the tariff-fit lever's ceiling (§3, ruling 2026-09-05)
+
+**What it is.** A tariff choice has two sides, and a house sets the size of each:
+
+- **Time-of-use.** It can pay for the electricity a home uses in the evening peak and could use at
+  another hour with no loss of the service.
+- **A fixed or levelised payment.** It smooths how far the home's meters swing across the year.
+
+So the ceiling is four quantities. All are in kWh or are shares, and none is in money:
+
+- peak kWh in 16:00–19:00;
+- **shiftable** peak kWh: the washing machine, dishwasher and tumble dryer (`WET_APPLIANCES`) plus EV
+  charging that lands in that window;
+- for each meter, the October–March share of the year's kWh;
+- for each meter, the max/min of its mean daily kWh by calendar month.
+
+These are `PremiseTrace.tariff_fit()` and `TariffFit` in `simulation/premise_trace.py`.
+
+Storage heating and storage hot water are left out of the shiftable count. They already charge
+off-peak, and counting them would claim a shift the home has already made. Whether a household
+*does* move its laundry is a person acting. That is the ruling's §4 people slot, and it is left empty.
+
+**Choices.** The peak window is 16:00–19:00, the window GB peak-rate tariffs and most DNO red bands
+use. *GAP:* the regional red bands were not read per region, and they differ by up to half an hour.
+The company-side shift model (`simulation/demand_response.PEAK_PERIODS`) uses 15:30–19:00. That is
+its own window and is not this lever's. Kettles, hobs and ovens are not shiftable: the cooking is
+wanted at that moment.
+
+**Population, at real inputs.** 800 premises, `draw_premise_population` (seed 42, as of
+2019-06-01), C1 weather for 2019. Of the 800, 734 are gas-heated. The wet-appliance figures come
+from a separate run of 400 premises, of which 361 are gas-heated.
+
+| | Gas-heated homes | Storage-heated | Direct electric |
+|---|---|---|---|
+| Electricity in 16:00–19:00, median (p10–p90) | 17.5% (15.4–20.2%) | 6.7% (3.1–12.4%) | 20.7% (15.7–25.2%) |
+| Wet appliances, share of the home's peak kWh, median (p10–p90) | 13.5% (7.1–22.6%) | – | – |
+| Wet appliances, kWh/yr, median (mean) | 297 (394) | – | – |
+| Electricity, Oct–Mar share | 0.52 | 0.74 | 0.74 |
+| Gas, Oct–Mar share | 0.80 (0.71–0.84) | – | – |
+| Gas, monthly max/min, median | 10.9 | – | – |
+
+**Fixture homes** (C1 2019, seed 42; `test_premise_trace.make_household`):
+
+| Home | Peak kWh (share) | Shiftable (share of peak) | Elec. swing | Gas swing |
+|---|---|---|---|---|
+| gas combi semi | 457 (18.0%) | 94 (20.6%) | 1.43 | 9.6 |
+| same semi + 7 kW EV | 967 (19.7%) | 604 (62.5%) | 1.56 | 9.6 |
+| storage-heated flat | 569 (9.8%) | 55 (9.7%) | 3.08 | – |
+
+The order of magnitude is the finding. Without an EV, a gas-heated home can move about a seventh of
+its evening kWh, about 60 kWh a year at the median. With an EV it can move nearly two-thirds. For a
+gas home, the bill's seasonal swing lives on the gas meter: about 80% of its gas is bought from
+October to March. So for most of the world's homes, the value of stability is much larger than the
+value of time-of-use.
+
+**Against what is published.**
+
+- **Evening share.** Profile Class 1 (1997 GAD, `sim/profile_class_1.py`) puts 18.6% of the year in
+  16:00–19:00. Gas homes in the world sit at 17.5%. PC1 includes some electrically heated homes and
+  is 29 years old, so this is a sanity reference, not a validation.
+- **Electricity seasonal swing.** The SERL-comparable figure is the median across homes for each
+  month, then max/min. For the world's gas homes in 2019 it is **1.25**: January is highest (7.7
+  kWh/day) and June is lowest (6.2). SERL Vol 2 gives 1.36–1.47 for 2021–23
+  (`the_seasonal_swing_of_a_gas_heated_homes_electricity.md`). The shape is right and the size is
+  about two-thirds of the published one. The years differ, and 2021 had lockdowns. This was 1.01 in
+  October, before boiler auxiliary and supplementary heating landed.
+- **The shiftable share against in-use response.** `demand_response.py` cites trial peak reductions
+  of 13–18% for active time-of-use users (Ofgem 2020). That is *unverified at source* here. The
+  world's *technical* ceiling for a gas home without an EV is 13.5% at the median, which is no
+  larger than the in-use response the trials report. A technical ceiling should sit above what
+  people actually do. So the world's ceiling is probably understated, because real households also
+  move cooking, hot drinks and the immersion heater. The error runs against our own thesis, which is
+  the safe direction (F11). *GAP:* the annual kWh of the wet appliances was not checked against HES
+  or ECUK this turn.
+
+**What this does not deliver.**
+
+- No premise in the population draw carries an EV or PV (`premise_population.py` draws neither), so
+  the EV term is zero across the drawn population. It is live only on authored homes. It waits on the
+  EV parking finding and on phase 3's adoption curves.
+- The battery ceiling stays held on PV.
+- The ceiling is not monetised: a spread is a price, and prices belong to the value cycle.
+
+**Where the phase-1 ceilings stand.**
+
+- Built: flow-temperature turn-down and tariff fit.
+- Held on findings: PV and battery, insulation, EV, and heating and hot-water timing.
+- Not yet examined: the behavioural ladder.
+
+W2_18 stays at L1.

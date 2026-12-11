@@ -828,6 +828,11 @@ APPLIANCE_CATALOGUE: tuple[ApplianceSpec, ...] = (
     ApplianceSpec("vacuum_iron", 1.2, 0.30, 0.25, (18, 40), heat_fraction=0.9),
 )
 
+#: The appliances whose run can move to another hour with no loss of the service: the load is a
+#: cycle, not a need at the moment (a kettle or an oven is). W2_18's tariff-fit lever counts these and
+#: the EV, and nothing else behavioural.
+WET_APPLIANCES = frozenset({"washing_machine", "dishwasher", "tumble_dryer"})
+
 # `domain-knowledge` — cooking and laundry have a SEASON; nothing else in the catalogue does.
 # HES final report (Intertek R66141, 2012), 52-week seasonality curves fitted on the 26 year-long
 # homes, each normalised to an annual mean of 1. Read by eye, ±0.05 on each factor, as
@@ -2115,6 +2120,10 @@ class PremiseDayTrace:
     #: be asserted on exactly. Zero for a premise with no gas boiler.
     boiler_auxiliary_kwh: tuple[float, ...] = ()
     supplementary_heating_kwh: tuple[float, ...] = ()
+    #: The washing machine, dishwasher and tumble dryer (`WET_APPLIANCES`), inside
+    #: `behavioural_electricity_kwh` and carried out for the tariff-fit lever: the one behavioural load
+    #: a household can move to another hour with no loss of the service.
+    wet_appliance_kwh: tuple[float, ...] = ()
 
     @property
     def net_electricity_kwh(self) -> tuple[float, ...]:
@@ -2133,6 +2142,42 @@ class PremiseDayTrace:
     @property
     def heat_total_kwh(self) -> float:
         return sum(self.heat_delivered_kwh)
+
+
+#: The evening window a time-of-use tariff prices highest, [first, last) periods: 16:00-19:00. CHOICE:
+#: the window GB peak-rate tariffs and most DNO red bands use; the regional red bands differ by up to
+#: half an hour either side (GAP: not read per region). `demand_response.PEAK_PERIODS` is 15:30-19:00
+#: and is the company-side shift model's own window, not this lever's.
+TARIFF_PEAK_WINDOW_PERIODS = (32, 38)
+#: October to March: the half of the year a levelised payment carries the other half.
+_WINTER_HALF_MONTHS = frozenset({10, 11, 12, 1, 2, 3})
+
+
+@dataclass(frozen=True)
+class TariffFit:
+    """W2_18's tariff-fit ceiling for one house, annualised kWh and dimensionless shares. Hidden truth.
+
+    `shiftable_peak_kwh` is the TECHNICAL ceiling: wet-appliance and EV kWh in the peak window, the
+    loads that can run at another hour with no loss of the service. Storage heating and storage hot
+    water already charge off-peak and are not in it. Whether a household does move them is a people
+    slot (ruling 2026-09-05 section 4), left empty here. Monthly swings are max/min of the mean daily
+    kWh by calendar month; None where a meter carries nothing (no gas) or a month reads zero."""
+
+    electricity_annual_kwh: float
+    peak_kwh: float
+    shiftable_peak_kwh: float
+    electricity_winter_share: float | None
+    electricity_month_swing: float | None
+    gas_winter_share: float | None
+    gas_month_swing: float | None
+
+    @property
+    def peak_share(self) -> float:
+        return self.peak_kwh / self.electricity_annual_kwh if self.electricity_annual_kwh else 0.0
+
+    @property
+    def shiftable_share_of_peak(self) -> float:
+        return self.shiftable_peak_kwh / self.peak_kwh if self.peak_kwh else 0.0
 
 
 @dataclass(frozen=True)
@@ -2247,6 +2292,49 @@ class PremiseTrace:
             return None
         space = self.end_use_annual_kwh("gas").get("space_heating", 0.0)
         return flow_temperature_ceiling_kwh(space, self.heating_system, self.flow_temperature_c)
+
+    def tariff_fit(self) -> "TariffFit":
+        """W2_18's tariff-fit lever, in kWh: how much of this home's electricity falls in the evening
+        peak, how much of that could move with no loss of service, and how its meters swing across the
+        year. These are the house's two sides of a tariff choice: shiftable peak kWh is what time-of-use
+        can pay for, and the seasonal swing is what a fixed or levelised payment smooths.
+
+        Needs all twelve calendar months: a swing read off part of a year is a season's level, not a
+        swing, so a shorter trace is refused rather than answered."""
+        months = {d.date.month for d in self.days}
+        if len(months) < 12:
+            raise ValueError(
+                f"{self.premise_id}: tariff fit needs all twelve months for its seasonal swing; "
+                f"this trace covers {len(months)}")
+        first, last = TARIFF_PEAK_WINDOW_PERIODS
+        scale = 365.25 / len(self.days)
+
+        def in_peak(stream: str) -> float:
+            return sum(sum(getattr(d, stream)[first:last]) for d in self.days) * scale
+
+        def swing(commodity: str) -> tuple[float | None, float | None]:
+            by_month: dict[int, list[float]] = {}
+            for day, total in zip(self.days, self.daily(commodity)):
+                by_month.setdefault(day.date.month, []).append(total)
+            daily_mean = {m: sum(v) / len(v) for m, v in by_month.items()}
+            year = sum(self.daily(commodity))
+            if year <= 0.0:
+                return None, None
+            winter = sum(sum(v) for m, v in by_month.items() if m in _WINTER_HALF_MONTHS) / year
+            low = min(daily_mean.values())
+            return winter, (max(daily_mean.values()) / low if low > 0.0 else None)
+
+        e_winter, e_swing = swing("electricity")
+        g_winter, g_swing = swing("gas")
+        return TariffFit(
+            electricity_annual_kwh=self.annual_kwh("electricity"),
+            peak_kwh=in_peak("electricity_kwh"),
+            shiftable_peak_kwh=in_peak("wet_appliance_kwh") + in_peak("ev_kwh"),
+            electricity_winter_share=e_winter,
+            electricity_month_swing=e_swing,
+            gas_winter_share=g_winter,
+            gas_month_swing=g_swing,
+        )
 
     def pv_generation_annual_kwh(self) -> float:
         if not self.days:
@@ -2384,9 +2472,12 @@ def generate_premise_trace(
         )
         appliance_kwh = [0.0] * PERIODS_PER_DAY
         appliance_heat_kwh = [0.0] * PERIODS_PER_DAY
+        wet_kwh = [0.0] * PERIODS_PER_DAY
         for event in events:
             _spread_event(event, appliance_kwh)
             _spread_event(event, appliance_heat_kwh, scale=event.heat_fraction)
+            if event.name in WET_APPLIANCES:
+                _spread_event(event, wet_kwh)
 
         dhw_events = draw_dhw_events(
             base_seed, day_index, profile, is_weekend=is_weekend, is_away=is_away
@@ -2594,6 +2685,7 @@ def generate_premise_trace(
                 ev_kwh=tuple(ev_kwh),
                 boiler_auxiliary_kwh=tuple(auxiliary_kwh),
                 supplementary_heating_kwh=tuple(heater_kwh),
+                wet_appliance_kwh=tuple(wet_kwh),
                 pv_generation_kwh=tuple(pv_kwh),
                 electricity_kwh=tuple(electricity),
                 gas_kwh=tuple(gas),

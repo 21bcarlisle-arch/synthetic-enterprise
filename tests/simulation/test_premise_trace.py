@@ -1074,3 +1074,54 @@ def test_the_flow_ceiling_is_the_efficiency_leg_of_the_homes_own_heating_gas(tra
     assert at[80.0] == pytest.approx(space * (1 - 0.871 / fabric_physics.seasonal_boiler_efficiency_at_flow(60.0)))
     assert trace.flow_temperature_c is not None
     assert dataclasses.replace(trace, heating_commodity="none").flow_temperature_ceiling_annual_kwh() is None
+
+
+# ---------------------------------------------------------------------------
+# W2_18: the tariff-fit ceiling (shiftable peak kWh and the seasonal swing)
+# ---------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def year_traces() -> dict[str, pt.PremiseTrace]:
+    year = pt.load_trace_weather("C1", start=dt.date(2019, 1, 1), end=dt.date(2019, 12, 31))
+    homes = {
+        "gas": make_household("C-gas"),
+        "ev": make_household("C-ev", has_ev=True, ev_charger_kw=7.0),
+        "storage": make_household("C-st", property_type=PropertyType.FLAT,
+                                  heating_system=HeatingSystem.ELECTRIC_STORAGE, bedrooms=2),
+    }
+    return {k: pt.generate_premise_trace(premise_id="P-tf", household=h, weather=year, seed=42,
+                                         latitude_deg=pt.DEFAULT_LATITUDE_DEG) for k, h in homes.items()}
+
+
+def test_the_wet_stream_names_catalogue_appliances_and_sits_inside_the_behavioural_load(year_traces):
+    # The set is a definition, so it is pinned: a kettle, hob or oven is a need at the moment and
+    # claiming it as shiftable would inflate the ceiling (mutation: adding "kettle" passed every leg).
+    assert pt.WET_APPLIANCES == {"washing_machine", "dishwasher", "tumble_dryer"}
+    assert pt.WET_APPLIANCES <= {spec.name for spec in pt.APPLIANCE_CATALOGUE}
+    for day in year_traces["gas"].days:
+        for wet, behavioural, cold in zip(day.wet_appliance_kwh, day.behavioural_electricity_kwh,
+                                          day.cold_appliance_kwh):
+            assert wet <= behavioural - cold + 1e-9
+
+
+def test_tariff_fit_reaches_every_branch_and_the_ev_is_the_shift_a_wet_load_is_not(year_traces):
+    """The whole partition before any one leg: a gas home with only wet appliances to move, the same
+    home with an EV (same premise id and seed, so the wet draws replay), and an electric home with no
+    gas meter. At 2026-12-11 the gas home moves ~21% of its 16:00-19:00 kWh and the EV home ~62%."""
+    gas, ev, storage = (year_traces[k].tariff_fit() for k in ("gas", "ev", "storage"))
+    assert 0.0 < gas.shiftable_peak_kwh < gas.peak_kwh < gas.electricity_annual_kwh
+    ev_in_peak = sum(sum(d.ev_kwh[32:38]) for d in year_traces["ev"].days) * 365.25 / 365
+    assert ev_in_peak > 0.0
+    assert ev.shiftable_peak_kwh == pytest.approx(gas.shiftable_peak_kwh + ev_in_peak, rel=1e-9)
+    assert gas.gas_winter_share is not None and gas.gas_month_swing is not None
+    assert storage.gas_winter_share is None and storage.gas_month_swing is None
+    # A gas home's bill swings on gas, not electricity: the property, not today's numbers.
+    assert gas.gas_winter_share > gas.electricity_winter_share > 0.0
+    assert gas.gas_month_swing > gas.electricity_month_swing > 1.0
+    # Storage heating already charges off-peak, so its evening share sits below the gas home's.
+    assert storage.peak_share < gas.peak_share
+
+
+def test_tariff_fit_refuses_a_part_year_by_name(trace):
+    with pytest.raises(ValueError, match="twelve months"):
+        trace.tariff_fit()
