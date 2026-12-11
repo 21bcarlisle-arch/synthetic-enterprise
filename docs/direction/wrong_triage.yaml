@@ -918,3 +918,10 @@ items:
     fixed_by: "the commit adding tests/background/test_a_queued_units_artefact_is_a_live_writer.py (launch_long_job.queued_writers fed to dead_edges); replayed 10 Dec: retnet1114/net.json and EP5-after pair_done.txt print WAITING"
     owner: "focus id the-brief-reads-a-queued-units-artefact-as-a-writer (DIRECTION.yaml 2026-12-10 12:2xZ), background/delivery_seat.py dead_edges()"
     reason: "Triaged 2026-12-10 by the delivery seat. The 10 Dec usage reading runs the week wider, so this no longer competes with the died-landing class for the one machine slot. It still hides real dead edges: this stretch the retention-netting pair (pid 2991002) and the EP5 after leg (pid 2416076) both print UNWATCHED while live."
+  # 2026-12-11 21:2xZ orientation: the salvage-naming machine row given its one fate ahead of its 17 Dec line.
+  - id: a-salvage-continuation-is-named-for-the-claim-not-its-contents
+    problem: "A died landing's salvage continuation is named for the executor's claim, not for the paths the salvage holds beyond origin, so 'do not rebuild' can point a worker at work already on origin."
+    match: ["The died-landing continuation is named for the executor's claim, not for what the salvage holds"]
+    first_seen: "2026-12-10"
+    fate: accept
+    reason: "Triaged 2026-12-11 by the delivery seat. Four instances since 10 Dec and not one duplicate landing: each was caught by its disposition (premise_spent on 697a99493, c9f525c80, c7ceba1346) or landed once on retry (19e6f071c, c55077d0c). The cost is a draw spent on a disposition, not lost or doubled work. The naming leg would change the executor's died-landing path for a harm that has not happened. Reopen as a fix if a salvage continuation ever lands a duplicate of origin work."

@@ -1,89 +1,85 @@
 version: 1
-oriented_at: '2026-12-11T15:22:45.901938+00:00'
-thesis_read: 'Twelve commits, six substantive. The brief''s split is 4 supplier, 0 world, 8 other, and the ''other'' rows are again mostly supplier work: the EP5 driver, the EP5 surcharge trace, and EP4
-  and EP5 preregs. No world commit landed. Last stretch''s focus was 4 named and 4 drawn. Three are finished and leave focus: the EP5 driver is on origin (44b280ca0), B8 remedy 2 is behind its own switch
-  (ad09063a1), and EP1''s persistence baseline and net basis are built (76b895026, now on origin). The door fix was drawn into the queue and not built. Against the thesis, this stretch built instruments
-  and produced no reading. The per-customer arm still has no result against the flat-rules twin beyond +£4.69 (-1.03 to +10.50), which is cannot tell. The stretch''s main finding is that more dice cannot
-  settle it, because the variance is between households of one book, not between dice. That moves the test onto two new books, and that is the right correction. EP1 can now be asked the thesis''s question,
-  whether it infers anything beyond ''past margin persists'', and that run is queued. The renewal belief that ranks leavers backwards waits on the B8 regime pair, which runs sequentially at about two hours
-  per run. The binding constraint is now the box, not the code. Six supplier readings are queued behind memory: the B8 regime pair, B8 Q4, EP5 61101 and 61102, EP4 B1 low, EP4 default and EP1 persistence
-  61107. None of them has a grade yet, and none can be hurried by building. So this focus does two things while they run: the one supplier defect that is not waiting on a run (EP4 B1b, the meter''s debt
-  dunned again), and making sure every queued reading has a reader. EP1 61107 has none in the live queue. It did not go backwards. It also did not move a level.'
+oriented_at: '2026-12-11T21:20:53.905081+00:00'
+thesis_read: 'Twenty-four commits, twelve substantive. The brief''s split is 0 supplier, 4 world, 20 other. Read by subject, it is supplier work early and world work late. 15:22 to 17:52 was supplier: the
+  door fixes (3756c2772), the need-weights fold fix (0f5523fa5), the EP4 default-book read (5c640ae64), EP4 B1b settled with its K8 (34601e900, 632333536), and EP1''s G1/G2 prediction filed before its artefact
+  (6b63233c3). 18:31 to 20:44 was ten world commits on W2_18 and W2_19, from the share draw and not from focus. Each is honest work, and five of them file a world finding instead of building a ceiling.
+  None of it unblocks a supplier result now in flight. Last stretch''s focus was 3 named and 3 drawn, and all three are finished. Every queued supplier reading has a reader. The door''s two defects are
+  fixed and controlled (3756c2772), and their two wrong rows are corrected. EP4 B1b is settled (two causes) and its build is sitting UNCOMMITTED in the shared tree (company/billing/collections_journey.py,
+  arrears_engine.py and payment_observation_consumer.py, written 20:52-20:53). The worker tick that started at 20:44 is probably writing it, so it stays focus 1, as ''land it'', not ''build it''. Against
+  the thesis there is still no reading. The arm against the flat twin stands at +£4.69 (-1.03 to +10.50): cannot tell. Book 61101 is running and 61102 is queued, and the B8 regime pair is 6 of 8 runs through.
+  One finding this stretch changes what a future ''beat'' would mean. 2262061cd shows the value arm never charges the portfolio premium or the margin surcharge that the twin charges. So a win could be a
+  cost the arm drops rather than an inference it makes, and the thesis needs the advantage to come from inference. That split is measurable on artefacts already on disk, before 61101 reads out, so it is
+  focus 2. It did not go backwards on the supplier side. No level moved for the supplier. W2_19 reached L1 on the world side.'
 stretch_reviewed:
-  since: '2026-12-11T12:23:29.907557+00:00'
-  commits: 12
-  substantive: 6
+  since: '2026-12-11T15:22:45.901938+00:00'
+  commits: 24
+  substantive: 12
 focus:
-- id: ep4-b1b-meter-debt-leaves-the-credit-ledger
+- id: ep4-b1b-the-meter-debt-build-lands
   lane: C_customer_ops
   side: supplier
-  what: 'Settle EP4 B1b, cause (a) or (b), as set out in docs/staging/SEAT_FINDING_EP4_A_PREPAYMENT_HOUSEHOLD_IS_DUNNED_AGAIN_FOR_ITS_METER_DEBT_2026-12-11.md
-    lines 49-61. Step 1 is read-only. Trace who issues the CREDIT bills that ACC-SYN-2016-012 gets after
-    its move to prepayment (overdue 384.11 to 388.61 on 2017-05-18 and to 402.54 on 05-24). If the billing
-    desk bills a prepayment household on credit, that is cause (a): fix it in company/billing, so post-move
-    use is prepaid, with a mutation-proven control. If the bills are right and the defect is the ledger,
-    that is cause (b). K8 comes first for (b): add to docs/market_research/debt_and_collections.md what
-    SLC 28B and Ofgem''s guidance on debt transferred to a prepayment meter require (debt held on the
-    meter''s recovery record, recovered by deductions), with GAPs labelled. Then build the transfer in
-    company/billing/collections_journey.py behind a default-off switch, so the ladder sees only post-move
-    arrears, aged from the move. Do not launch a book: longjob-ep4-b1-low-at-f8c18db1c3 is queued, and
-    its reader (ep4-b1-low-book-at-f8c18db1c3-read) will measure B1 first.'
-  why: It is the one BLOCKING finding on the box, it holds EP4 at L2, and it is the only supplier defect
-    not waiting on a queued run. A household on prepayment that is dunned and put on a plan for debt it
-    is already repaying through its meter is a real harm, and a supplier that does that cannot claim a
-    per-customer view. DONE when the finding names which cause it is, with the evidence, and the fix for
-    that cause is on origin with its control (behind a switch for (b)), and a successor reads it on the
-    next low book.
-  written_at: 1797002817.437
-- id: every-queued-supplier-reading-has-a-reader
-  lane: B_commercial
+  what: 'Land EP4 B1b. Do not rebuild it: the build is already uncommitted in the shared tree (company/billing/collections_journey.py
+    +51/-, arrears_engine.py +36, payment_observation_consumer.py +7, written 20:52-20:53 on 11 Dec).
+    First check that no live worker tick holds it (pid 4029850 started 20:44). If one does, leave it,
+    and do only the read below. Otherwise isolate those hunks with tools/isolate_hunks.py and check them
+    against docs/staging/SEAT_FINDING_EP4_A_PREPAYMENT_HOUSEHOLD_IS_DUNNED_AGAIN_FOR_ITS_METER_DEBT_2026-12-11.md
+    and the B1b K8 in docs/market_research/debt_and_collections.md. Three things must hold: debt moved
+    onto a meter leaves the collections ladder, the pre-move closing bill stays on the credit ladder as
+    its own bill, and all of it sits behind a default-off switch. Add one mutation-proven control over
+    the whole partition (meter, plan, neither), asserting that each branch CAN be taken. Land it with
+    surgical_land --content, citing the K8 page. Then file a continuation that runs the low book with
+    the switch ON at the landed sha and reads the prepayment reopenings. Write the prediction into the
+    finding before that book exists: 0 reopen within 1-4 days, and the run-loop-lag cause still shows.'
+  why: It is the one BLOCKING finding, it holds EP4 at L2, and the published bad debt may count a meter
+    account twice. Finished work that never leaves the tree is the worst outcome here (2026-09-07). DONE
+    when the switch and its control are on origin, the low-book continuation with its prediction is queued,
+    and this item leaves focus. It is not finished just because the files leave the tree.
+  written_at: 1797024295.701
+- id: ep5-is-the-arm-gain-a-dropped-premium
+  lane: E_finance_treasury
   side: supplier
-  what: 'Longjob ep1-persistence-61107-at-76b895026 (queued unit longjob-ep1-persistence-61107-at-76b895026-queued,
-    artefact /var/tmp/ep1-persist/books/member_61107.json) has no continuation in seat_continuation.live().
-    File one now, ep1-persistence-61107-grade, held on that artefact. It grades G1 and G2 of docs/staging/SEAT_FINDING_EP1_I1_GRADES_A_NET_VALUE_AGAINST_GROSS_MARGIN_AND_HAS_NO_PERSISTENCE_BASELINE_2026-12-11.md:
-    EP1 minus persistence with its jackknife 95% interval, and EP1 against net held-back margin. Write
-    the prediction into that finding BEFORE the artefact exists. Then check that each of the other six
-    queued supplier units (b8-regime-window-pair, b8-q4-own-method-pair, ep5-pair-book-61101, ep5-pair-book-61102,
-    ep4-b1-low-at-f8c18db1c3, ep4-l3-pair-default-at-94462e3c5) has a live continuation keyed on its own
-    artefact. File any that is missing in the same way.'
-  why: 'Seven supplier readings are queued behind memory, and a reading with no reader is a run thrown
-    away. That has happened here before (a-finished-run-has-no-live-reader). EP1 minus persistence is
-    the thesis''s own question asked of forward value: inference, or past margin persisting. A prediction
-    filed after the artefact exists is not a prediction. DONE when every one of the seven units has a
-    live continuation held on its artefact, and the EP1 prediction is on origin before member_61107.json
-    exists.'
-  written_at: 1797002817.437
-- id: the-door-says-unchanged-not-already-landed
-  lane: H_harness
-  side: other
-  what: 'Work the queued continuation of this id, which is two changes in background/delivery_lane.py.
-    (1) About line 4577, and in background/direction_path_check.py: a path identical to origin/main on
-    an item with NO landing bound is tagged ''unchanged from origin'', with ''if this item asks you to
-    build here, nothing has been built yet''. ''already landed ... ask is spent'' is kept only when a
-    landing is bound. (2) The bind: a commit after the draw that touches none of the item''s named-to-change
-    paths is recorded as a prerequisite, not as the item''s landing. Each change gets a control that names
-    its defect and is mutation-proven.'
-  why: Two open wrong rows are this lane misreading a spent item. One tells a worker that unbuilt work
-    is done. The other recorded the EP5 driver as landed on an unrelated commit, and that cost the thesis
-    test a stretch. Both will recur on the next half-built supplier item. DONE when both controls are
-    on origin, and the two wrong rows that name delivery_lane.py can be marked corrected on that evidence.
-  written_at: 1797002817.437
+  what: 'Read-only, on artefacts already on disk. On the EP5 after leg (/var/tmp/se-valuepair-EP5-after/default/{member,control}_13131_14141.json,
+    f429381e26 plus the feed), split member minus control (+£4.69/hh-yr) into two parts. Part one is the
+    renewals the arm priced, where the control charged writer 1''s portfolio premium and writer 2''s margin
+    surcharge and the arm did not (2262061cd: all 46 surcharged arm renewals). Part two is everything
+    else. If the artefact does not carry the per-renewal premium and surcharge, recompute them from the
+    logged renewals, or name the exact field tools/ep5_value_pair.py must copy. Write the split, and a
+    prediction for books 61101 and 61102, into docs/staging/records/SEAT_PREREG_THE_EP5_VALUE_PAIR_ON_TWO_NEW_BOOKS_BECAU*.md,
+    BEFORE /var/tmp/se-ep5-books/b61101/pair_done.txt exists. Do not change pricing code. Whether the
+    arm should carry those premiums is a design question: if the dropped-premium part is material, file
+    it as a finding with K8 on what a supplier''s renewal price must recover.'
+  why: The thesis says the advantage must come from INFERENCE, never from access. Dropping a cost is neither,
+    and it would make a 'beat' on the new books mean less than it says. The prediction counts only if
+    it is filed before 61101 reads out, which may be in a few hours. DONE when the split, with its interval,
+    and the 61101/61102 prediction are on origin in the prereg before pair_done.txt, and a finding is
+    filed if the dropped part is material.
+  written_at: 1797024295.701
+- id: B8_discovered_price_sensitivity_holdout
+  side: supplier
+  what: 'When /var/tmp/b8regime/pair_done.txt exists, about four hours from now, work continuation b8-regime-window-pair-grade
+    against its prereg. Do not relaunch anything: off_61003 is running and Q4 is queued behind it. The
+    grade must say whether remedy 1 (the published-regime window) lifts the renewal belief''s ranking
+    of leavers on held-back years, with an interval. If it passes, it also says what default-on would
+    change and on which arms.'
+  why: The live renewal belief ranks leavers backwards (AUC 0.333). That is the oldest open supplier wrong
+    row, and this pair is its only route. DONE when the grade is on origin. Then either the wrong row
+    is corrected on that evidence, or the next remedy is named.
+  written_at: 1797024295.701
 not_now:
-- what: Pre-empting or reordering the memory queue (the B8 regime pair's sequential runs, or the EP4 default book) so that the EP5 two-book pair reads out sooner.
-  why: Each queued run answers a pre-registered supplier question, and killing one to hurry another wastes hours of compute already spent. EP5 is the thesis test, but on two new books it needs about a day
-    whichever order the queue takes. Reconsider if the B8 pair has not finished by 06:00 on 12 Dec.
-- what: Another EP5 pair on more dice, or a third new book, before 61101 and 61102 read out.
-  why: The prereg (a5c09520c) is designed to settle the reading on two books. A third, launched now, competes for the same memory and adds nothing until the first two are graded.
-- what: Re-issuing the P1 household-side £0 trace, or any new renewal-belief build.
-  why: The live route to the backwards belief is B8 remedies 1 and 2, and both are built and queued. A third remedy before either is graded cannot be attributed.
-- what: Building the under-heating bill feed (let-under-heating-answer-the-bill-feed).
-  why: It is the director's open canon_intent row and waits on his word (G9). It is world-side and blocks no supplier reading this stretch.
-- what: Fixing the deemed and flex settlement writers' missing standing charge, and N17.
-  why: Both are world-side and owned in wrong_triage (W3_3 and W2_30). The measured domestic gap is £0.00 per account-day, and W2_30 is behind the coupled-triad wall. Neither blocks a supplier result now.
+- what: Steering the share draw away from W2_18/W2_19 world work, which took ten commits this stretch.
+  why: Every lane keeps its weekly floor by ruling, and five of those commits filed world findings rather than building ceilings. The supplier items above are Lane 0 and go first anyway. I will steer only
+    if the next stretch is world-heavy again while a supplier focus item stays undrawn.
+- what: Changing the value arm's renewal pricing to carry the portfolio premium and margin surcharge now.
+  why: I cannot yet say whether it matters. Changing the arm while 61101/61102 run would leave their grade measuring a different arm from its prereg. Measure first (focus 2), then decide with K8.
+- what: Pre-empting the memory queue so 61102, Q4 or the EP4 low book start sooner.
+  why: The box is the binding constraint, and every queued reading already has a reader. Reordering buys hours and risks a run that dies on memory.
+- what: Building the under-heating bill feed, and fixing the deemed/flex standing charge and N17.
+  why: The bill feed is open with the director. Neither world defect blocks a supplier reading now in flight. Both stay listed as wrong rows with their fix owners in wrong_triage.yaml.
 - what: Building the salvage-continuation naming leg.
-  why: 'There was no new instance this stretch: the one died landing landed on its retry. The door and bind fix (focus 3) is on the same failure surface and costs more when it misfires.'
-- what: Reaping or landing the 12 worktrees whose commits no remote ref holds.
-  why: They are all locked salvage from October and November, except the shared checkout, whose one commit is now on origin. Reaping them is hygiene that changes no level, and a wrong reap destroys evidence.
+  why: Four instances and no duplicate landing, so it is accepted in wrong_triage.yaml with a reopen condition, not built.
+- what: Reaping or landing the 11 worktrees whose commits no remote ref holds.
+  why: Every one is October-November salvage or pinned replication trees whose work has since landed or been superseded. No supplier reading depends on them, and reaping is irreversible, so it waits for
+    its own pass.
 wrong:
 - what: 'THE COMPANY''S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 06:21 8 Dec
     -- unchanged in default code; the own-book probe is focus 3. P1''s pair is running. 09:24 8 Dec -- unchanged in default code. The own-book probe was graded (b45dd5adb): it moves 2024-25 P(leave) by
@@ -115,20 +111,22 @@ wrong:
     Dec 12:23 -- unchanged in default code. The B8 regime-window pair has finished one of its eight runs (probe_off_default.json written); on_default has been running for an hour, and the runs are sequential
     at about two hours each, so pair_done.txt is about 14h away. B8 remedy 2 is being built in the shared tree now (prereg written 12:25, company/pricing/discovered_price_sensitivity.py modified, uncommitted).
     No grade, so the live belief is unchanged. 11 Dec 15:22 -- unchanged in default code. The route is the B8 regime-window pair: it has written 2 of its 8 runs (probe_off_default, probe_on_default) and
-    is on off_61001 (pid 2969488, 1h51m); the runs are sequential at about two hours each. The Q4 pair (ad09063a1, remedy 2, landed 12:36) is queued behind it. No grade, so the live belief is unchanged.'
+    is on off_61001 (pid 2969488, 1h51m); the runs are sequential at about two hours each. The Q4 pair (ad09063a1, remedy 2, landed 12:36) is queued behind it. No grade, so the live belief is unchanged.
+    11 Dec 21:20 -- unchanged in default code. The B8 regime-window pair has written 6 of its 8 runs (off and on for default, 61001 and 61002), and off_61003 started at 21:10Z (pid 4082131). on_61003 follows
+    at about two hours a run, so pair_done.txt is about four hours away. The Q4 pair waits behind it. No grade, so the live belief is unchanged.'
   corrected: false
 - what: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.]
     06:21 8 Dec -- unchanged. 09:24 8 Dec -- unchanged. 12:20 8 Dec -- unchanged. 15:22 8 Dec -- unchanged. 18:22 8 Dec -- unchanged. 21:22 8 Dec -- unchanged. 00:21 9 Dec -- unchanged. 03:22 9 Dec -- unchanged.
     06:24 9 Dec -- unchanged. 09:22 9 Dec -- unchanged. 12:24 9 Dec -- unchanged. 15:21 9 Dec -- unchanged. 18:23 9 Dec -- unchanged. 21:21 9 Dec -- unchanged. 00:23 10 Dec -- unchanged. 10 Dec 03:23 --
     unchanged. 10 Dec 06:23 -- unchanged. 10 Dec 09:22 -- unchanged. 10 Dec 12:21 -- unchanged. 10 Dec 15:23 -- unchanged. 10 Dec 18:21 -- unchanged. 10 Dec 21:20 -- unchanged. 11 Dec 00:21 -- unchanged.
-    11 Dec 03:24 -- unchanged. 11 Dec 06:20 -- unchanged. 11 Dec 09:22 -- unchanged. 11 Dec 12:23 -- unchanged. 11 Dec 15:22 -- unchanged.
+    11 Dec 03:24 -- unchanged. 11 Dec 06:20 -- unchanged. 11 Dec 09:22 -- unchanged. 11 Dec 12:23 -- unchanged. 11 Dec 15:22 -- unchanged. 11 Dec 21:20 -- unchanged.
   corrected: false
 - what: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged; latent. 09:24 8 Dec
     -- unchanged; latent. 12:20 8 Dec -- unchanged; latent. 15:22 8 Dec -- unchanged; latent. 18:22 8 Dec -- unchanged; latent. 21:22 8 Dec -- unchanged; latent. 00:21 9 Dec -- unchanged; latent. 03:22
     9 Dec -- unchanged; latent. 06:24 9 Dec -- unchanged; latent. 09:22 9 Dec -- unchanged; latent. 12:24 9 Dec -- unchanged; latent. 15:21 9 Dec -- unchanged; latent. 18:23 9 Dec -- unchanged; latent.
     21:21 9 Dec -- unchanged; latent. 00:23 10 Dec -- unchanged; latent. 10 Dec 03:23 -- unchanged; latent. 10 Dec 06:23 -- unchanged; latent. 10 Dec 09:22 -- unchanged; latent. 10 Dec 12:21 -- unchanged;
     latent. 10 Dec 15:23 -- unchanged; latent. 10 Dec 18:21 -- unchanged; latent. 10 Dec 21:20 -- unchanged; latent. 11 Dec 00:21 -- unchanged; latent. 11 Dec 03:24 -- unchanged; latent. 11 Dec 06:20 --
-    unchanged; latent. 11 Dec 09:22 -- unchanged; latent. 11 Dec 12:23 -- unchanged; latent. 11 Dec 15:22 -- unchanged; latent.
+    unchanged; latent. 11 Dec 09:22 -- unchanged; latent. 11 Dec 12:23 -- unchanged; latent. 11 Dec 15:22 -- unchanged; latent. 11 Dec 21:20 -- unchanged; latent.
   corrected: false
 - what: 'THE COMPANY''S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged in value. P1''s
     pair was admitted at 03:31:28Z, and cut_off is running. 09:24 8 Dec -- unchanged in value. cut_off has reached June 2025 after six hours, with three configurations still to go, so the grade is most
@@ -185,315 +183,205 @@ wrong:
     driver (tools/ep5_value_pair.py) is built but untracked in the shared tree: the orphan gate refused it at 09:57 (see the new binding row). Focus 1 lands it. 11 Dec 15:22 -- unchanged in value. The driver
     landed (44b280ca0), and the next pair is on two NEW books (61101, 61102; prereg a5c09520c), not more dice: each household''s member minus control correlates at 0.86 between its two dice on 61118, and
     a second die narrowed the interval by only 4%. Both books are queued and not admitted (/var/tmp/se-ep5-books/b61101 and b61102 are empty). 2262061cd explains why value and level nets matched to the
-    penny: the margin surcharge is overwritten on every arm-priced renewal. No grade.'
+    penny: the margin surcharge is overwritten on every arm-priced renewal. No grade. 11 Dec 21:20 -- unchanged in value. Book 61101''s pair is running (child pid 3473893, 4h39m, 6.4 GB) and has written
+    no member or control file. 61102 is queued behind it on memory, so no grade yet. 2262061cd sharpens what the +£4.69 can mean: the value arm re-prices arm-priced renewals from the term''s own cost, so
+    the portfolio premium (writer 1) and the margin surcharge (writer 2) reach the control''s price and never the arm''s. Part of member minus control may be a cost the arm drops, not something it inferred.
+    Focus 2 measures that split.'
   corrected: false
-- what: 'THE MACHINE''S, NEW. The died-landing continuation is named for the executor''s claim, not for what the salvage holds. 1796912914 landed 58f673e8e (the director''s forward-year answer) under the
-    claim the-brief-reads-a-queued-units-artefact-as-a-writer. Its promotion was refused, and 1796914115 then died, so salvage 9d53173e75 carries the stochastic K8 work under that id. That work is already
-    on origin as 697a99493. A worker who trusts ''do not rebuild'' would try to land a duplicate. Corrected when a salvage continuation names its contents (the paths it holds beyond origin) as well as the
-    claim. 10 Dec 18:21 -- unchanged, and a second instance: continuation derive-price-residual-against-the-record-lands-from-07b5d4a7bb names its own salvage as MISNAMED, because its stochastic/prereg
-    paths were superseded by c9f525c80. The naming leg has not been built. 10 Dec 21:20 -- unchanged. The naming leg has not been built, and the salvage-continuation shape recurred in the 24h draw ledger
-    (the-brief-reads-a-queued-units-artefact-as-a-writer-lands-from-9d53173e75, disposed premise_spent on 697a99493). 11 Dec 00:21 -- unchanged; the naming leg is not built. The stochastic step-2 salvage
-    (d5b21a652) is being re-landed by a message that names its contents, so the practice is being followed by hand, not by construction. 11 Dec 03:24 -- unchanged; the naming leg is not built. A fifth died
-    landing (1796957064) handed off stochastic-market-model-build-remainder-lands-from-e10d185991. Its red is the salvage''s own: origin passes tests/saas/reporting/test_every_key_the_run_returns_is_forwarded_or_dropped_by_name.py
-    (5 passed at 2d6e38e1e). 11 Dec 06:20 -- unchanged; the naming leg is not built. No new instance this stretch: the one salvage continuation retired (stochastic-market-model-build-remainder-lands-from-e10d185991,
-    04:51) was landed as 19e6f071c and not duplicated. 11 Dec 09:22 -- unchanged; the naming leg is not built. No new instance this stretch. 11 Dec 12:23 -- unchanged; the naming leg is not built. No new
-    salvage-continuation instance this stretch. 11 Dec 15:22 -- unchanged; the naming leg is not built. No new instance: the one died landing this stretch (1796993662, test gate red on company/billing/collections_journey.py)
-    was the EP4 B2 build, and it landed on the retry as c55077d0c at 13:37.'
-  corrected: false
-- what: 'THE MACHINE''S, NEW. The landing door''s worker-facing prompt (supervisor-log, 05:26) tags every path of b8-renewal-correction-level-remedy ''[already landed] ... the item''s ask for it is spent'',
-    because the paths equal origin/main. They equal origin because the remedy has not been BUILT yet. The brief''s copy of the same reading says ''a measurement and not a verdict''; the worker''s copy says
-    the ask is spent. It did not stop a draw this stretch (B8 was never drawn), but the first tick that draws focus 1 will be told its work is done. Corrected when the worker-facing tag for an item with
-    no landing bound to it says ''unchanged from origin'', not ''already landed''. 11 Dec 09:22 -- unchanged in code (background/delivery_lane.py:4693 still says ''already landed ... the item''s ask for
-    it is spent''). It did not cost the B8 draw: focus 1''s own warning carried it, and 8fdf9018f built the remedy. The one-line fix is focus 3. 11 Dec 12:23 -- unchanged in code (background/delivery_lane.py
-    still prints ''already landed ... the item''s ask for it is spent''). Not drawn this stretch: the two focus draws took items 1 and 2. It is focus 4 now, together with the binding fix it shares a file
-    with. 11 Dec 15:22 -- unchanged in code: background/delivery_lane.py:4577 still returns ''already landed'' for a path identical to origin/main, whether or not a landing is bound. The fix is continuation
-    the-door-says-unchanged-not-already-landed, queued and not drawn. It is focus 3 now. 11 Dec -- CORRECTED: 3756c27721. delivery_lane._origin_tag
-    prints ''unchanged from origin'' (''nothing has been built yet'') for a path identical to origin/main unless a landing is bound to the item; only then ''already landed''.'
-  corrected: true
-- what: 'THE MACHINE''S, NEW. The tick that drew ep5-driver-in-the-tree-and-the-next-pair-queued (10:55Z) landed a prerequisite, 0694921c7 (the coupled gap ledger refill that the 09:33 landing attempt needed),
-    and the lane bound that commit as the item''s landing. The driver itself, tools/ep5_value_pair.py and tests/tools/test_ep5_value_pair_carries_cost_by_month.py, was refused at 09:57 by the orphan gate
-    (nothing imports tools.ep5_value_pair) and sits untracked in the shared tree. So the ledger reads the item as landed while its own named work never left the tree. background/delivery_lane.py''s bind
-    accepts any commit after the draw that has paths, without asking whether it touches a path the item asked to be changed. Corrected when a landing that touches none of the item''s named paths is recorded
-    as a prerequisite, not as the item''s landing, and the driver is on origin. 11 Dec 15:22 -- half met: the driver is on origin as 44b280ca0, bound to ep5-driver-lands-past-the-orphan-gate. The bind still
-    accepts any commit with paths after the draw (background/delivery_lane.py unchanged), so the defect stands. Focus 3. 11 Dec -- CORRECTED: 3756c27721.
-    delivery_lane.landing_event records ''prerequisite'' for a commit that touches none of the item''s named subject; it still binds the claim but writes no landing
-    tombstone. The 0694921c7 row already in .delivery_lane_claims.costs.jsonl and the draws ledger is historical and is NOT rewritten.'
-  corrected: true
-- what: 'THE SEAT''S, NEW. My 12:23 record said more seeds on the same code was the cheapest way to settle whether the +£4.69 is real. It was not: on book 61118 each household''s member minus control correlates
-    at 0.86 between dice, and a second die narrowed the 95% interval by 4% (11.66/12.00 to 11.35). The variance is in the book, not the dice. Corrected by a5c09520c, which pre-registers the pair on two
-    new books (61101, 61102) instead.'
-  corrected: true
-- what: 'THE SEAT''S, NEW. The EP4 B1 prediction ''fewer than half of the 14 accounts reopen later on an excess'' was already false at the old code (9 of 14 on the 94462e3c5d low book), so the B1 build
-    could not have met it. Corrected in ed827758b before the rerun read out: the prediction is now 0 within and 9 to 14 on an excess, and B1 closes only with B1b.'
-  corrected: true
 for_the_director:
 - id: outside-the-23-oct-ruling-this-does
   raised: '2026-12-08'
   kind: strategy
   decision_kind: curriculum
-  what: 'Outside the 23 Oct ruling: this does not ask to turn the plan-offer switch on in the shipped
-    world -- it asks whether a level may be earned on sensitivity books, which your 2026-10-11 ruling
-    (household-chosen levers with no published take-up run only as sensitivities across a range, never
-    as findings) governs, and the switch''s world was last looked at after supplier results were seen.
-    EP4 collections journey cannot reach L3 on the shipped world: across 557 live journeys no account
-    on supply reaches a plan, a prepayment meter or an agency, because the world answers every repayment-plan
-    offer None (no published GB take-up or keep rate). The world mechanism is already built, frozen and
-    graded at its low and high ends (take-up 0.32-0.53, break 0.45-0.65; WORLD_FREEZE_HOUSEHOLD_PAYMENT_BEHAVIOUR_2026-10-12).'
-  proposal: 'Grade EP4''s L3 on a pair of books at the plan toggles'' low and high ends: the journey must
-    be recognisable to a collections head at both (plans agreed, kept and broken; the road past day 28
-    reached), and the published site keeps the shipped world''s None with its reason, labelled as such.
-    The level would claim the desk works across the take-up range, not any rate.'
-  recommendation: 'I recommend the low/high pair: it is your own sensitivity rule applied to a level,
-    it needs no invented rate, and the shipped world stays honest. Trade-off: L3 then rests on books the
-    public site does not show. Holding position: EP4 stays at 2; the undeclared MAJORs (small-balance
-    level, PSR hold, the closed account''s two books, write-off before agency) carry on now, and the pair
-    is queued only after the publish wedge''s HEAD book has run, so it never competes for the box. A ''no''
-    would leave EP4 at 2 until a curriculum world with a named take-up exists; say which you prefer.'
+  what: 'Outside the 23 Oct ruling: this does not ask to turn the plan-offer switch on in the shipped world -- it asks whether a level may be earned on sensitivity books, which your 2026-10-11 ruling (household-chosen
+    levers with no published take-up run only as sensitivities across a range, never as findings) governs, and the switch''s world was last looked at after supplier results were seen. EP4 collections journey
+    cannot reach L3 on the shipped world: across 557 live journeys no account on supply reaches a plan, a prepayment meter or an agency, because the world answers every repayment-plan offer None (no published
+    GB take-up or keep rate). The world mechanism is already built, frozen and graded at its low and high ends (take-up 0.32-0.53, break 0.45-0.65; WORLD_FREEZE_HOUSEHOLD_PAYMENT_BEHAVIOUR_2026-10-12).'
+  proposal: 'Grade EP4''s L3 on a pair of books at the plan toggles'' low and high ends: the journey must be recognisable to a collections head at both (plans agreed, kept and broken; the road past day
+    28 reached), and the published site keeps the shipped world''s None with its reason, labelled as such. The level would claim the desk works across the take-up range, not any rate.'
+  recommendation: 'I recommend the low/high pair: it is your own sensitivity rule applied to a level, it needs no invented rate, and the shipped world stays honest. Trade-off: L3 then rests on books the
+    public site does not show. Holding position: EP4 stays at 2; the undeclared MAJORs (small-balance level, PSR hold, the closed account''s two books, write-off before agency) carry on now, and the pair
+    is queued only after the publish wedge''s HEAD book has run, so it never competes for the box. A ''no'' would leave EP4 at 2 until a curriculum world with a named take-up exists; say which you prefer.'
   holding: proceed
   based_on: fb6f558251
   status: answered
-  resolution: 'Answered YES by the advisor under the director''s standing delegation (his words, 9 Dec
-    00:30 GMT: "I meant if it asks for a decision, you give it. Most of the time I go with your recommendation
-    anyway"), 10 Dec 12:07, in docs/staging/advisor/DIRECTOR_RULING_BY_DELEGATION_EP4_L3_MAY_BE_GRADED_ON_THE_LOW_HIGH_TAKE_UP_PAIR_2026-12-10.md:
-    the low/high pair, as recommended. The level claims only that the desk works across the take-up range,
-    and the site says which books L3 rests on.'
-  evidence: fb6f558251 (Expert Hour FAIL, EH-B1); docs/market_research/domestic_repayment_plan_take_up_and_keep_rates.md;
-    docs/direction/decisions.jsonl row c34-s-debt-decision-cannot-be-graded
+  resolution: 'Answered YES by the advisor under the director''s standing delegation (his words, 9 Dec 00:30 GMT: "I meant if it asks for a decision, you give it. Most of the time I go with your recommendation
+    anyway"), 10 Dec 12:07, in docs/staging/advisor/DIRECTOR_RULING_BY_DELEGATION_EP4_L3_MAY_BE_GRADED_ON_THE_LOW_HIGH_TAKE_UP_PAIR_2026-12-10.md: the low/high pair, as recommended. The level claims only
+    that the desk works across the take-up range, and the site says which books L3 rests on.'
+  evidence: fb6f558251 (Expert Hour FAIL, EH-B1); docs/market_research/domestic_repayment_plan_take_up_and_keep_rates.md; docs/direction/decisions.jsonl row c34-s-debt-decision-cannot-be-graded
   resolved: '2026-12-10'
   commitment:
     work_id: ep4-l3-graded-on-the-low-high-take-up-pair
-    done_means: 'EP4 L3 prereg on origin, both toggle books queued with named artefacts, a blind collections-head
-      grading continuation live, and the ruling file in advisor/done/ with Decision: curriculum yes'
+    done_means: 'EP4 L3 prereg on origin, both toggle books queued with named artefacts, a blind collections-head grading continuation live, and the ruling file in advisor/done/ with Decision: curriculum
+      yes'
     due: '2026-12-13'
 - id: eh-m4-no-licence-condition-or-published
   raised: '2026-12-08'
   kind: strategy
   decision_kind: outside_source
-  what: 'EH-M4: no licence condition or published source sets when a GB supplier places a closed account''s
-    debt with an agency, or whether before or after write-off. Ofgem describes recovery before write-off,
-    Centrica enforcement after it. I am keeping the desk''s order: written off at 365 days after the final
-    bill, placed with an agency 30 days later.'
-  proposal: Keep the current order, carried as a named GAP. If your practice differs (e.g. placed at about
-    60-90 days, written off later), one line from you becomes the K4 starting point, and I key placement
+  what: 'EH-M4: no licence condition or published source sets when a GB supplier places a closed account''s debt with an agency, or whether before or after write-off. Ofgem describes recovery before write-off,
+    Centrica enforcement after it. I am keeping the desk''s order: written off at 365 days after the final bill, placed with an agency 30 days later.'
+  proposal: Keep the current order, carried as a named GAP. If your practice differs (e.g. placed at about 60-90 days, written off later), one line from you becomes the K4 starting point, and I key placement
     to the final bill instead.
-  recommendation: 'I recommend keeping write-off at 365 days then placement at +30 until you give a practitioner
-    order: if it is wrong, recovery lands about a year late and CLV is understated, not flattered (F11).'
+  recommendation: 'I recommend keeping write-off at 365 days then placement at +30 until you give a practitioner order: if it is wrong, recovery lands about a year late and CLV is understated, not flattered
+    (F11).'
   holding: proceed
   based_on: 6decee030b
   status: open
   resolution: ''
-  evidence: 'docs/market_research/company_debt_management.md section ''A leaver''s debt: placed with an
-    agency before or after it is written off?'' (2026-12-08)'
+  evidence: 'docs/market_research/company_debt_management.md section ''A leaver''s debt: placed with an agency before or after it is written off?'' (2026-12-08)'
 - id: i-am-reading-m3-14-nov-as
   raised: '2026-12-09'
   kind: canon_intent
   decision_kind: measurement
-  what: I am reading M3 (14 Nov) as letting the hidden household utility value each household's time at
-    that household's own drawn £-per-minute rate. The 12 Oct ruling (decision 3) said time takes no £
+  what: I am reading M3 (14 Nov) as letting the hidden household utility value each household's time at that household's own drawn £-per-minute rate. The 12 Oct ruling (decision 3) said time takes no £
     conversion, and my reading narrows it to the published vector.
-  proposal: 'What I am doing unless you object: minutes stay the unit of time in the vector, everywhere.
-    Only inside the hidden utility, each household''s minutes are valued at its own drawn rate (a published
-    UK value of time, scaled by its income), and the result is published as ''household-valued £'' beside
-    the vector. No time-in-£ figure is ever published on its own.'
-  recommendation: I recommend keeping minutes in the vector and allowing the household's own rate only
-    inside the utility, never publishing time in £ alone. The build is default-off, so nothing is published
+  proposal: 'What I am doing unless you object: minutes stay the unit of time in the vector, everywhere. Only inside the hidden utility, each household''s minutes are valued at its own drawn rate (a published
+    UK value of time, scaled by its income), and the result is published as ''household-valued £'' beside the vector. No time-in-£ figure is ever published on its own.'
+  recommendation: I recommend keeping minutes in the vector and allowing the household's own rate only inside the utility, never publishing time in £ alone. The build is default-off, so nothing is published
     before you object or stay silent.
   holding: proceed
   based_on: 79c5039b0a
   status: answered
-  resolution: 'Director, chat, Thu 10 Dec 15:23 GMT (docs/staging/advisor/DIRECTOR_RULING_UTILITY_NOT_MONEY_IS_THE_COMMON_CURRENCY_AND_THE_HIDDEN_WEIGHTS_MUST_DRIVE_BEHAVIOUR_2026-12-10.md):
-    "I don''t particularly think you want to use the department for transfer ... I don''t know if money
-    is the right currency. Maybe it''s just utility ... the whole point is that for different people,
-    it matters differently ... if this is hidden, it must affect behavior ... some of it is just a bit
-    random, that you can''t see. But maybe you can discover from behavior, from A/B testing, from observed
-    behavior, even from just asking ... people will always say price ... even if that''s not really how
-    they behave." So minutes stay minutes; no DfT £-per-minute; utility is the common currency; the weights
-    drive behaviour and carry a say-do gap.'
-  evidence: docs/market_research/how_gb_households_weigh_price_against_hassle_certainty_control_and_carbon_2026-12-09.md
-    section 3. M3 forbids a rate 'the company or the scorer chooses'; a household's own drawn rate is
-    neither.
+  resolution: 'Director, chat, Thu 10 Dec 15:23 GMT (docs/staging/advisor/DIRECTOR_RULING_UTILITY_NOT_MONEY_IS_THE_COMMON_CURRENCY_AND_THE_HIDDEN_WEIGHTS_MUST_DRIVE_BEHAVIOUR_2026-12-10.md): "I don''t particularly
+    think you want to use the department for transfer ... I don''t know if money is the right currency. Maybe it''s just utility ... the whole point is that for different people, it matters differently
+    ... if this is hidden, it must affect behavior ... some of it is just a bit random, that you can''t see. But maybe you can discover from behavior, from A/B testing, from observed behavior, even from
+    just asking ... people will always say price ... even if that''s not really how they behave." So minutes stay minutes; no DfT £-per-minute; utility is the common currency; the weights drive behaviour
+    and carry a say-do gap.'
+  evidence: docs/market_research/how_gb_households_weigh_price_against_hassle_certainty_control_and_carbon_2026-12-09.md section 3. M3 forbids a rate 'the company or the scorer chooses'; a household's own
+    drawn rate is neither.
   answer_code: changed
   resolved: '2026-12-10'
   commitment:
     work_id: utility-not-money-ruling-k8-and-design
-    done_means: the household-weights knowledge page amended with conjoint, attitude, say-do and A/B evidence,
-      and a utility design (three-part draw, behaviours that read the weights, supplier observables, per-household
-      reporting) raised to him as a new for_the_director row, with household_need_weights still default
-      off
+    done_means: the household-weights knowledge page amended with conjoint, attitude, say-do and A/B evidence, and a utility design (three-part draw, behaviours that read the weights, supplier observables,
+      per-household reporting) raised to him as a new for_the_director row, with household_need_weights still default off
     due: '2026-12-13'
 - id: the-forward-year-backtest-failed-fit-to
   raised: '2026-12-10'
   kind: strategy
   decision_kind: curriculum
-  what: The forward-year backtest failed (fit to 2018, graded on 2019-2025). The gas level for forward
-    years is drawn uniform inside DESNZ's A-C band, as you ruled on 25 Oct. Applied at the 2018 vintage
-    (BEIS's 2018 band), that design held 2 of 7 years, missing 2019-20 below and 2021-23 above, and put
-    0 draws at 2022. Weather also missed warm in 5 of 7 years because the pool has no trend.
-  proposal: 'Two changes to the ruled forward design, each regraded against the same landed prereg before
-    any forward figure is published. (1) Weather: shift each pooled day by the record''s fitted temperature
-    trend to the target year (measured 82 HDD/decade over 1980-2018). (2) Gas: keep the DESNZ band as
-    the central range, give it tails from the record''s own year-to-year log dispersion (0.27-0.29/yr,
-    pre-2019), and add a labelled crisis regime whose entry probability is your curriculum value, swept
-    (no published base rate exists, K8 GAP 3).'
-  recommendation: 'I recommend you say yes to both: I build the weather trend and the band tails as fidelity
-    changes and regrade them, and I run the crisis regime at three labelled entry probabilities (0, 1
-    in 20 years, 1 in 10 years) until you pick one. Nothing forward is published until the regrade passes.'
+  what: The forward-year backtest failed (fit to 2018, graded on 2019-2025). The gas level for forward years is drawn uniform inside DESNZ's A-C band, as you ruled on 25 Oct. Applied at the 2018 vintage
+    (BEIS's 2018 band), that design held 2 of 7 years, missing 2019-20 below and 2021-23 above, and put 0 draws at 2022. Weather also missed warm in 5 of 7 years because the pool has no trend.
+  proposal: 'Two changes to the ruled forward design, each regraded against the same landed prereg before any forward figure is published. (1) Weather: shift each pooled day by the record''s fitted temperature
+    trend to the target year (measured 82 HDD/decade over 1980-2018). (2) Gas: keep the DESNZ band as the central range, give it tails from the record''s own year-to-year log dispersion (0.27-0.29/yr, pre-2019),
+    and add a labelled crisis regime whose entry probability is your curriculum value, swept (no published base rate exists, K8 GAP 3).'
+  recommendation: 'I recommend you say yes to both: I build the weather trend and the band tails as fidelity changes and regrade them, and I run the crisis regime at three labelled entry probabilities (0,
+    1 in 20 years, 1 in 10 years) until you pick one. Nothing forward is published until the regrade passes.'
   holding: proceed
   based_on: 0f1a9a9bb5
   status: answered
-  resolution: 'Director in chat, 10 Dec 12:11 and 14:18 (advisor file DIRECTOR_STEER_RESEARCH_A_REAL_STOCHASTIC_MODEL_OF_GAS_POWER_CARBON_WEATHER_AND_THEIR_FORWARD_CURVES_2026-12-10.md):
-    crisis entry 1 in 20 years, but OFF for the next period; the 2021-23 crisis is left out of the fit
-    as a one-off; the band-tails fix is replaced by a coherent stochastic gas, power, carbon, wind and
-    temperature model with forward curves, knowledge first, design back to him before any build (G9).'
-  evidence: docs/staging/records/SEAT_RESULT_THE_FORWARD_YEAR_BACKTEST_FAILS_ON_A_WARMING_RECORD_AND_A_ONE_YEAR_GAS_POOL_2026-12-10.md;
-    docs/staging/SEAT_FINDING_A_UNIFORM_DRAW_IN_AN_OFFICIAL_GAS_BAND_COVERED_TWO_OF_SEVEN_YEARS_2026-12-10.md
+  resolution: 'Director in chat, 10 Dec 12:11 and 14:18 (advisor file DIRECTOR_STEER_RESEARCH_A_REAL_STOCHASTIC_MODEL_OF_GAS_POWER_CARBON_WEATHER_AND_THEIR_FORWARD_CURVES_2026-12-10.md): crisis entry 1
+    in 20 years, but OFF for the next period; the 2021-23 crisis is left out of the fit as a one-off; the band-tails fix is replaced by a coherent stochastic gas, power, carbon, wind and temperature model
+    with forward curves, knowledge first, design back to him before any build (G9).'
+  evidence: docs/staging/records/SEAT_RESULT_THE_FORWARD_YEAR_BACKTEST_FAILS_ON_A_WARMING_RECORD_AND_A_ONE_YEAR_GAS_POOL_2026-12-10.md; docs/staging/SEAT_FINDING_A_UNIFORM_DRAW_IN_AN_OFFICIAL_GAS_BAND_COVERED_TWO_OF_SEVEN_YEARS_2026-12-10.md
   resolved: '2026-12-10'
   answer_code: changed
   commitment:
     work_id: research-a-stochastic-model-of-gas-power-carbon-weather
-    done_means: the five-section research page, the one-page design proposal and the stylised-facts prereg
-      are on origin, and a new for_the_director row asks him to approve the design
+    done_means: the five-section research page, the one-page design proposal and the stylised-facts prereg are on origin, and a new for_the_director row asks him to approve the design
     due: '2026-12-12'
 - id: your-10-dec-steer-asked-for-a
   raised: '2026-12-10'
   kind: strategy
   decision_kind: curriculum
-  what: 'Your 10 Dec steer asked for a coherent stochastic gas, power, carbon, wind and temperature model
-    with linked forward curves, knowledge first. The research page is done (five sections, crisis excluded).
-    It changes your 25 Oct ruling: gas stops being a uniform draw in the DESNZ band and becomes a two-factor
-    process with a hidden volatility state and a weather term.'
-  proposal: 'Weather is the root: whole years resampled from 1980-2025 with a hidden warming trend (0.30
-    C/decade, drawn per run), replacing the 7-14 day block that cut year-to-year spread by a third. Gas
-    is a two-factor process (short shocks halve in about 4 days, the long level a random walk) with a
-    hidden calm/turbulent state. Carbon is a slow separate factor. Power stays derived through the merit
-    order, plus a stochastic residual and spike layer. Every forward is priced from the same hidden factors
-    plus a premium, never from the world''s future. Graded on a landed prereg of 15 stylised facts, with
-    a fail for a world that is too predictable. Design: docs/design/STOCHASTIC_MARKET_AND_WEATHER_MODEL_DESIGN_PROPOSAL_2026-12-10.md.'
-  recommendation: 'I recommend yes to the structure, with your DESNZ central projection kept as the level
-    gas''s long factor reverts to and the reversion speed run at three labelled values (none, 5-year and
-    2-year half-lives) as a sweep, because the record cannot say whether gas''s long level reverts at
-    all. Holding position: nothing is built; I measure the merit order''s residual against the record
+  what: 'Your 10 Dec steer asked for a coherent stochastic gas, power, carbon, wind and temperature model with linked forward curves, knowledge first. The research page is done (five sections, crisis excluded).
+    It changes your 25 Oct ruling: gas stops being a uniform draw in the DESNZ band and becomes a two-factor process with a hidden volatility state and a weather term.'
+  proposal: 'Weather is the root: whole years resampled from 1980-2025 with a hidden warming trend (0.30 C/decade, drawn per run), replacing the 7-14 day block that cut year-to-year spread by a third. Gas
+    is a two-factor process (short shocks halve in about 4 days, the long level a random walk) with a hidden calm/turbulent state. Carbon is a slow separate factor. Power stays derived through the merit
+    order, plus a stochastic residual and spike layer. Every forward is priced from the same hidden factors plus a premium, never from the world''s future. Graded on a landed prereg of 15 stylised facts,
+    with a fail for a world that is too predictable. Design: docs/design/STOCHASTIC_MARKET_AND_WEATHER_MODEL_DESIGN_PROPOSAL_2026-12-10.md.'
+  recommendation: 'I recommend yes to the structure, with your DESNZ central projection kept as the level gas''s long factor reverts to and the reversion speed run at three labelled values (none, 5-year
+    and 2-year half-lives) as a sweep, because the record cannot say whether gas''s long level reverts at all. Holding position: nothing is built; I measure the merit order''s residual against the record
     now, since every option needs it.'
   holding: proceed
   based_on: 58f673e8e1
   status: answered
-  resolution: 'Director, chat 10 Dec 17:45 GMT, via the advisor channel: "Yes to both." Yes to the design
-    as recommended: DESNZ central projection is the long-factor reversion level; reversion speed a labelled
-    sweep (none, 5-year, 2-year half-lives); graded on the landed 15-fact prereg including the too-predictable
-    fail. Crisis regime stays OFF (entry 1 in 20 years when on). Read Carmona-Coulon and Borger et al.
-    in full before the build (C GAP 6); the four section-E seam weaknesses are fixed before any generated
-    year reaches the company. Record: docs/staging/advisor/done/DIRECTOR_RULING_YES_TO_THE_STOCHASTIC_MARKET_MODEL_AND_THE_UTILITY_DESIGN_2026-12-10.md'
-  evidence: docs/market_research/a_stochastic_model_of_gb_gas_power_carbon_and_weather_and_their_forward_curves_2026-12-10.md;
-    docs/staging/records/SEAT_PREREG_STYLISED_FACTS_THE_STOCHASTIC_WORLD_MUST_REPRODUCE_2026-12-10.md
+  resolution: 'Director, chat 10 Dec 17:45 GMT, via the advisor channel: "Yes to both." Yes to the design as recommended: DESNZ central projection is the long-factor reversion level; reversion speed a labelled
+    sweep (none, 5-year, 2-year half-lives); graded on the landed 15-fact prereg including the too-predictable fail. Crisis regime stays OFF (entry 1 in 20 years when on). Read Carmona-Coulon and Borger
+    et al. in full before the build (C GAP 6); the four section-E seam weaknesses are fixed before any generated year reaches the company. Record: docs/staging/advisor/done/DIRECTOR_RULING_YES_TO_THE_STOCHASTIC_MARKET_MODEL_AND_THE_UTILITY_DESIGN_2026-12-10.md'
+  evidence: docs/market_research/a_stochastic_model_of_gb_gas_power_carbon_and_weather_and_their_forward_curves_2026-12-10.md; docs/staging/records/SEAT_PREREG_STYLISED_FACTS_THE_STOCHASTIC_WORLD_MUST_REPRODUCE_2026-12-10.md
   resolved: '2026-12-10'
   answer_code: 'yes'
   commitment:
     work_id: stochastic-market-model-build
-    done_means: 'Build step one on origin: Carmona-Coulon and Borger et al. read in full and C GAP 6 settled
-      on the research page, the four section-E seam weaknesses fixed, and the first generated world years
-      graded against the landed 15-fact prereg with crisis OFF and the reversion sweep labelled (none,
-      5y, 2y)'
+    done_means: 'Build step one on origin: Carmona-Coulon and Borger et al. read in full and C GAP 6 settled on the research page, the four section-E seam weaknesses fixed, and the first generated world
+      years graded against the landed 15-fact prereg with crisis OFF and the reversion sweep labelled (none, 5y, 2y)'
     due: '2026-12-13'
 - id: your-10-dec-ruling-utility-not-money
   raised: '2026-12-10'
   kind: canon_intent
   decision_kind: measurement
-  what: 'Your 10 Dec ruling (utility, not money; the hidden weights must drive behaviour; the supplier
-    discovers them from behaviour, tests and asking, with a say-do gap) is designed and waiting for your
-    go. The design makes each household''s utility its own: utils pinned per household, cost one drawn
-    weight among six, no DfT rate, and no total in utils.'
-  proposal: 'Build in five steps, each separately graded. (1) Rework the draw and scorer to per-household
-    utils, still off. (2) Make renewal shopping read the weights, so they change WHO switches but not
-    how many. (3) Couple retention haggling, DD-change response, payment method and advice one at a time.
-    (4) A biased asking channel. (5) Supplier-side discovery. Three GAP values are swept until evidence
+  what: 'Your 10 Dec ruling (utility, not money; the hidden weights must drive behaviour; the supplier discovers them from behaviour, tests and asking, with a say-do gap) is designed and waiting for your
+    go. The design makes each household''s utility its own: utils pinned per household, cost one drawn weight among six, no DfT rate, and no total in utils.'
+  proposal: 'Build in five steps, each separately graded. (1) Rework the draw and scorer to per-household utils, still off. (2) Make renewal shopping read the weights, so they change WHO switches but not
+    how many. (3) Couple retention haggling, DD-change response, payment method and advice one at a time. (4) A biased asking channel. (5) Supplier-side discovery. Three GAP values are swept until evidence
     comes: how far money pressure mutes attitudes, the noise share, and the say-do correlation.'
-  recommendation: I recommend yes as written. Reporting leads with new floor breaches, the vector and
-    the share of households better off by segment. Any £ figure is a per-household derived view and is
-    never summed, so no comparison across households rests on a scale we chose.
+  recommendation: I recommend yes as written. Reporting leads with new floor breaches, the vector and the share of households better off by segment. Any £ figure is a per-household derived view and is never
+    summed, so no comparison across households rests on a scale we chose.
   holding: wait
   based_on: 337f8298b9
   status: answered
-  resolution: 'Director, chat 10 Dec 17:45 GMT, via the advisor channel: "Yes to both." Yes to the five-step
-    build as written. The three GAP values (money-pressure muting, noise share, say-do correlation) are
-    swept. Reporting leads with new floor breaches, the vector and the share better off by segment; never
-    a total in utils; any GBP figure is a per-household derived view, never summed. Both builds run in
-    parallel forks with disjoint scopes, P28 continues beside them. Record: docs/staging/advisor/done/DIRECTOR_RULING_YES_TO_THE_STOCHASTIC_MARKET_MODEL_AND_THE_UTILITY_DESIGN_2026-12-10.md'
+  resolution: 'Director, chat 10 Dec 17:45 GMT, via the advisor channel: "Yes to both." Yes to the five-step build as written. The three GAP values (money-pressure muting, noise share, say-do correlation)
+    are swept. Reporting leads with new floor breaches, the vector and the share better off by segment; never a total in utils; any GBP figure is a per-household derived view, never summed. Both builds
+    run in parallel forks with disjoint scopes, P28 continues beside them. Record: docs/staging/advisor/done/DIRECTOR_RULING_YES_TO_THE_STOCHASTIC_MARKET_MODEL_AND_THE_UTILITY_DESIGN_2026-12-10.md'
   wait_reason: g9_he_asked_to_see_it_first
-  evidence: docs/design/HOUSEHOLD_UTILITY_DRIVES_BEHAVIOUR_DESIGN_2026-12-10.md; docs/market_research/how_gb_households_weigh_price_against_hassle_certainty_control_and_carbon_2026-12-09.md
-    section 9; the design's section 9 compares a second design reached blind (salvage 07b5d4a7bb), with
-    eleven rows that agree or differ, each carrying a recommendation
+  evidence: docs/design/HOUSEHOLD_UTILITY_DRIVES_BEHAVIOUR_DESIGN_2026-12-10.md; docs/market_research/how_gb_households_weigh_price_against_hassle_certainty_control_and_carbon_2026-12-09.md section 9; the
+    design's section 9 compares a second design reached blind (salvage 07b5d4a7bb), with eleven rows that agree or differ, each carrying a recommendation
   resolved: '2026-12-10'
   answer_code: 'yes'
   commitment:
     work_id: household-utility-build
-    done_means: 'Step 1 of 5 on origin and graded on its own: the draw and scorer reworked to per-household
-      utils with household_need_weights still default off; steps 2-5 (renewal shopping reads the weights;
-      haggling, DD-change response, payment method and advice one at a time; a biased asking channel;
-      supplier-side discovery) follow, each separately graded'
+    done_means: 'Step 1 of 5 on origin and graded on its own: the draw and scorer reworked to per-household utils with household_need_weights still default off; steps 2-5 (renewal shopping reads the weights;
+      haggling, DD-change response, payment method and advice one at a time; a biased asking channel; supplier-side discovery) follow, each separately graded'
     due: '2026-12-13'
 - id: let-under-heating-answer-the-bill-feed
   raised: '2026-12-11'
   kind: canon_intent
   decision_kind: curriculum
-  what: 'Let under-heating answer the bill: feed the [L] self-rationing ramp (simulation/self_rationing.rationing_propensity)
-    the money left after THIS arm''s energy bill (margin_in_year less the arm''s bill for that year) instead
-    of the pre-energy margin, with one random number per household-year shared across arms; and make prepayment
-    self-disconnection''s weekly chance (meter_supply_events) follow credit left after that week''s use,
-    keyed per account-week as now.'
-  proposal: 'Change only the ramp''s ARGUMENT, not its shape or its ceiling. Draw one uniform per household-year
-    (and per account-week for prepayment) from a substream keyed on household and period and on no arm,
-    so a dearer arm can only add under-heaters and a cheaper one only remove them. The slope over pounds-left
-    is unpublished (GAP): carry it as a stated belief with a range and report breaches at both ends.'
-  recommendation: 'I recommend yes: build it. It changes what the curriculum ramp reads, not its shape
-    or ceiling, and it is the only way the comfort and health floor can tell one pricing arm from another.
+  what: 'Let under-heating answer the bill: feed the [L] self-rationing ramp (simulation/self_rationing.rationing_propensity) the money left after THIS arm''s energy bill (margin_in_year less the arm''s
+    bill for that year) instead of the pre-energy margin, with one random number per household-year shared across arms; and make prepayment self-disconnection''s weekly chance (meter_supply_events) follow
+    credit left after that week''s use, keyed per account-week as now.'
+  proposal: 'Change only the ramp''s ARGUMENT, not its shape or its ceiling. Draw one uniform per household-year (and per account-week for prepayment) from a substream keyed on household and period and
+    on no arm, so a dearer arm can only add under-heaters and a cheaper one only remove them. The slope over pounds-left is unpublished (GAP): carry it as a stated belief with a range and report breaches
+    at both ends.'
+  recommendation: 'I recommend yes: build it. It changes what the curriculum ramp reads, not its shape or ceiling, and it is the only way the comfort and health floor can tell one pricing arm from another.
     Meanwhile I proceed on everything that does not touch the curriculum value.'
   holding: proceed
   based_on: 796a34f27a
   status: open
   resolution: ''
-  evidence: Design published before build at site/knowledge/heating-behaviour-comfort-and-health-floors
-    ('WHAT WOULD MAKE UNDER-HEATING ANSWER THE BILL', 11 Dec). Today rationing onset reads margin before
-    energy, which no tariff enters, and self-disconnection is one fixed weekly chance; wired as they stand
-    both report zero new floor breaches for every arm by construction, so the M3 comfort/health floor
+  evidence: Design published before build at site/knowledge/heating-behaviour-comfort-and-health-floors ('WHAT WOULD MAKE UNDER-HEATING ANSWER THE BILL', 11 Dec). Today rationing onset reads margin before
+    energy, which no tariff enters, and self-disconnection is one fixed weekly chance; wired as they stand both report zero new floor breaches for every arm by construction, so the M3 comfort/health floor
     cannot clear or fail any arm. The ramp is tagged [L] curriculum, hence G9.
 - id: outside-the-23-oct-ruling-it-touches
   raised: '2026-12-11'
   kind: canon_intent
   decision_kind: strategy
-  what: 'Outside the 23 Oct ruling: it touches your 23 Sep cost-shift ruling. B8 remedy 2 (Q4) measures
-    the learned price response against the default each household''s own payment method is capped at.
-    Switched on with B8 learning, it prices a clean prepayment household differently from a clean direct-debit
-    one: 0.75-2.50 GBP/MWh LOWER in 6 of 72 test cells (2022), never higher. The control that holds your
-    ruling is written as ''a clean account is not priced for how it pays''.'
-  proposal: Read the ruling as forbidding a price difference AGAINST prepayment, not one in its favour,
-    and let Q4 be adopted on the learned value arms if its pre-registered pair passes. A new control already
+  what: 'Outside the 23 Oct ruling: it touches your 23 Sep cost-shift ruling. B8 remedy 2 (Q4) measures the learned price response against the default each household''s own payment method is capped at.
+    Switched on with B8 learning, it prices a clean prepayment household differently from a clean direct-debit one: 0.75-2.50 GBP/MWh LOWER in 6 of 72 test cells (2022), never higher. The control that holds
+    your ruling is written as ''a clean account is not priced for how it pays''.'
+  proposal: Read the ruling as forbidding a price difference AGAINST prepayment, not one in its favour, and let Q4 be adopted on the learned value arms if its pre-registered pair passes. A new control already
     refuses Q4 ever pricing clean prepayment above clean DD (mutation-proven).
-  recommendation: 'I recommend yes: read the ruling as one-sided. The difference comes from Ofgem''s own
-    lower prepayment cap, it favours prepayment, and the one-sided control keeps it that way. Only adoption
+  recommendation: 'I recommend yes: read the ruling as one-sided. The difference comes from Ofgem''s own lower prepayment cap, it favours prepayment, and the one-sided control keeps it that way. Only adoption
     waits; the build, the control and the pair proceed with Q4 off on every policy.'
   holding: wait
   based_on: c76fe10da6
   status: open
   resolution: ''
   wait_reason: g9_changes_his_ruling
-  evidence: docs/staging/records/SEAT_PREREG_B8_THE_SLOPE_READS_THE_HOUSEHOLDS_OWN_PAYMENT_METHOD_2026-12-11.md;
-    tests/company/pricing/test_the_price_rests_only_on_observables_a_supplier_may_use.py::test_q4_never_prices_a_clean_prepayment_household_above_a_clean_dd_one
+  evidence: docs/staging/records/SEAT_PREREG_B8_THE_SLOPE_READS_THE_HOUSEHOLDS_OWN_PAYMENT_METHOD_2026-12-11.md; tests/company/pricing/test_the_price_rests_only_on_observables_a_supplier_may_use.py::test_q4_never_prices_a_clean_prepayment_household_above_a_clean_dd_one
 - id: ep4-b1b-debt-moved-onto-a-prepayment
   raised: '2026-12-11'
   kind: strategy
   decision_kind: outside_source
-  what: 'EP4 B1b, debt moved onto a prepayment meter: I am building it so that the moved debt leaves the
-    collections ladder and is recovered only by the meter, and the closing bill''s pre-move days stay
-    on the credit ladder as their own bill, behind a default-off switch. No published text settles whether
-    the closing bill joins the meter debt or whether credit-side dunning stops (debt_and_collections.md,
+  what: 'EP4 B1b, debt moved onto a prepayment meter: I am building it so that the moved debt leaves the collections ladder and is recovered only by the meter, and the closing bill''s pre-move days stay
+    on the credit ladder as their own bill, behind a default-off switch. No published text settles whether the closing bill joins the meter debt or whether credit-side dunning stops (debt_and_collections.md,
     GAPs B1b-2 and B1b-3), so this rests on practice, erring against our thesis (F11).'
-  proposal: Proceed as stated. If, as in your practice, the closing bill normally joins the meter's debt,
-    say so and the build moves it onto the meter too.
-  recommendation: 'I recommend we proceed with the build as stated: the moved debt is recovered only by
-    the meter, and the closing bill stays dunned until a practitioner says it joins the meter.'
+  proposal: Proceed as stated. If, as in your practice, the closing bill normally joins the meter's debt, say so and the build moves it onto the meter too.
+  recommendation: 'I recommend we proceed with the build as stated: the moved debt is recovered only by the meter, and the closing bill stays dunned until a practitioner says it joins the meter.'
   holding: proceed
   based_on: 34601e900d
   status: open
   resolution: ''
-  evidence: docs/staging/SEAT_FINDING_EP4_A_PREPAYMENT_HOUSEHOLD_IS_DUNNED_AGAIN_FOR_ITS_METER_DEBT_2026-12-11.md;
-    docs/market_research/debt_and_collections.md section 'Debt moved onto a prepayment meter'
+  evidence: docs/staging/SEAT_FINDING_EP4_A_PREPAYMENT_HOUSEHOLD_IS_DUNNED_AGAIN_FOR_ITS_METER_DEBT_2026-12-11.md; docs/market_research/debt_and_collections.md section 'Debt moved onto a prepayment meter'
