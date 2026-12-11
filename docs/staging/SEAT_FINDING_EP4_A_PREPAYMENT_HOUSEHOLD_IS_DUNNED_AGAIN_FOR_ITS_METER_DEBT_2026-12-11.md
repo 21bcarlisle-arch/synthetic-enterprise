@@ -79,3 +79,50 @@ cases either vanish or come back later as an excess (012 on 05-18 at 388.61).
 Corrected prediction for the rerun: WITHIN = 0, and between 9 and 14 of the 14 accounts open a journey on an
 excess. Every one of those dunns the meter's debt too. B1 cannot close on this rerun. It closes only once B1b
 (a) or (b) is built.
+
+**B1b settled: two causes, one world-side and one (b). The first is the world's run loop drawing the next bill
+before the desk has decided the move (2026-12-11, delivery lane, read-only).**
+The bills are not issued by `company/billing`. Every bill, and its payment outcome, is drawn in
+`background/live_payment_triad.py::record_period`. It asks `on_meter(account_id, due_date)` at the
+top of the call (line ~1603), and a bill due on or after the move is drawn as `PREPAYMENT`, paid
+before use. That rule is right. The defect is ORDER. The desk is walked only at the END of that
+call, and only through the PREVIOUS due date (line ~2185). So the move, on day D(n-1)+1, is decided
+while the bill due D(n+1) is being recorded. By then the bill due D(n), and in the same call D(n+1),
+were already drawn as credit bills (pay-on-receipt, through the budget). One or two bills per leg
+that fall due after the move are drawn as credit bills, and they fail like any other credit bill.
+Those are 012's 384.11 -> 388.61 -> 402.54: post-move bills (net of the meter's deductions) that
+no meter ever paid.
+Evidence. A reproduction on the existing harness
+(`tests/background/test_a_debt_on_a_meter_is_recovered_by_weekly_deductions.py::_run(1.0)`;
+probes `/var/tmp/ep4-b1-read/probe{,2}.py`, run from the repo root): RESI00012 moved on 2020-11-29,
+and its 2020-12 bill (due 12-28) is recorded `standing_order`, `debt_meter=False`. The harness
+bills the whole year before its final walk, so this shows the mechanism in its extreme form. On
+012 the inference is the one-bill lag, not a whole year. That 012's own ledger shows exactly this
+is NOT yet checked: run_output does not carry `household_payment_months`.
+So the fix for the post-move part is world-side, in the run loop, and K8 is not needed for it.
+~~The ledger transfer (b) is not the cause. ... It is not needed for B1 to close.~~ **Corrected the
+same turn: (b) IS still needed.** The first bill after an exchange covers days BEFORE it (012's
+April bill runs 04-01 to 04-30; the meter was fitted on 04-16). That part is real credit debt,
+billed after the move. A real supplier closes the credit meter on the exchange read and, as
+practitioner practice, usually adds the unpaid closing amount to the meter's debt. That practice is
+not yet sourced, so K8 comes first. Until then the desk's ledger cannot tell meter debt from the
+closing bill, and it duns the whole balance aged from the oldest bill once the hold releases. So B1
+needs both: the run-loop fix (the post-move days, prepaid) AND (b) (the closing bill, and the ledger
+the ladder reads).
+Fix shape, for the next turn. When the desk records a move (`HouseholdPlanBook.record_meter`), any
+bill of that account already drawn with due >= move is re-settled as prepaid on its due date. Or,
+equivalently, the account is walked up to the day before a bill's due date before that bill is
+drawn, within `_walk_bound`. The control is the partition: a bill due before the move stays a credit
+bill; a bill due on or after it is `PREPAYMENT` in `household_payment_months`; and an account that
+never moved is untouched. All three are asserted together, on the harness above with the walk
+interleaved.
+Approximation to state on the fix: keying on due date treats the first post-move bill's pre-move
+days as prepaid. A real exchange closes the credit meter on a read and bills those days on credit,
+usually adding them to the meter's debt. The approximation errs in the household's favour.
+
+**B1c, seen in the same probe and not yet checked on a book.** RESI00012's pre-move bills
+p24248-p24250 were drawn as LATE successes (days_late 90, 74, 46). That cash (3 x 120) crosses after
+the move, on 12-27, 01-10 and 01-13. Yet it was inside the 443.54 the meter recovers.
+`repays_through_plan` withdraws a failed bill's lump after a move, but not a late success. The
+household pays that debt twice in the world. This is a candidate for the "recovered twice" worry
+behind BLOCKING, and needs checking on the low book before it is called a defect.
