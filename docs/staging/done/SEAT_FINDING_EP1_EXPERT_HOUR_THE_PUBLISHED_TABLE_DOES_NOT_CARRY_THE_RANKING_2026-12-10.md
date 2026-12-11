@@ -141,3 +141,52 @@ phase-marks-f800 and ep4-l3-pair-high. Its register row is written when it is ad
 **Next.** This was handed off to the delivery lane as `ep1-expert-hour-rewalk-walk`. The draw is held
 until `/var/tmp/ep1-rewalk-out/ANNUAL_REPORT.md` exists. If `FAILED` appears instead, read
 `run.log` and re-launch with the same script.
+
+## Re-walk result, 2026-12-11 ~12:00Z: all three checks pass as predicted, and two major gaps remain, so the level stays 2
+
+**Subject.** `/var/tmp/ep1-rewalk-out/ANNUAL_REPORT.md` is the full `tools.run_annual_report` render of
+the relaunched long job. It was not published. Its sections are "Customer Lifetime Value — Three Horizons (EP1)"
+(l.1589), "CLV Trajectory" (l.2217), "Forward Value on Held-Back History (cut 2020)" (l.2237) and
+"Portfolio CLV Evolution" (l.6402). The blind reader got a 10.5 KB excerpt
+(`/var/tmp/ep1-rewalk-out/walk_extract.md`, with per-account rows trimmed and marked) and nothing else.
+Persona: a veteran UK energy-retail CFO, priors stated first. **Independence: false.**
+
+**Scored against the pre-registration above:**
+
+| Check | Predicted | Rendered | Score |
+|---|---|---|---|
+| 1. I1 by cut, n, 95% | passes; 2020 and 2023 order, 2022 cannot tell; wider than family | 2020 **+0.087 [+0.027, +0.147]**, n=192, 10,230 pairs, orders. 2022 **+0.013 [−0.042, +0.068]**, n=186, cannot tell. 2023 **+0.133 [+0.078, +0.188]**, n=203, orders | **HIT.** Both ranked cuts sit below the six-book family (+0.138, +0.179), and each family figure lies inside this run's interval |
+| 2. Legacy series bridged | passes as bridged; risk: a blind reader merges them anyway | The "not this section's" line sits under EP1, and "Estimator: … NOT EP1's" sits under both legacy sections. The reader counted two estimators and assigned every figure correctly | **HIT**, with one residual: the reader flagged the word *Portfolio* in "Portfolio mean value per account £503.76" next to "Portfolio CLV Evolution … £695". A skimmer could merge those two. MINOR wording |
+| 3. move_term_clause reads this run | passes; branch not predicted | Move row −0.051 [−0.110, +0.007]; the caveat says "held across the cut (… holds zero)", which matches the row | **HIT.** The reader's objection is to the branch wording: an interval that includes zero is "cannot tell", not "held". MINOR wording |
+
+**What the blind reader raised, adjudicated against the code** (I consulted the builder context only after reading its findings):
+
+- *"EP1 value is gross, not net; the CTS/bad-debt caveat appears only in the backtest."* (MAJOR)
+  **REFUTED for EP1's headline.** EP1's margin is `settled_year_margins` over
+  `CLV_MARGIN_BASIS = "net_of_all_costs_margin_gbp"` (`company/analytics/customer_value_view.py:444`,
+  `saas/clv_model.py:66`). That closes F8 above. **But it exposes the real defect**: the I1 grade scores
+  that net-of-all-costs value against the backtest's `realised_margin_gbp`, which is "settlement-record
+  net before cost-to-serve and bad debt" (`company/analytics/forward_clv.py:1345`). The I1 term asks whether
+  a net value orders accounts by GROSS held-back margin, and 2022 is where bad debt lives. That is
+  the cut that cannot tell. **CONFIRMED, MAJOR.** Filed as the new finding below.
+- *"The only comparator scores 0.5 by construction; the honest baseline is a persistence ranker
+  (trailing margin)."* (MAJOR) **CONFIRMED as a gap in the evidence.** EP1's H2 is the account's own
+  settled margin times a book-level survival sum. So I1 cannot yet separate "EP1 infers" from "past
+  margin persists". Nothing on file has measured it (grep of staging and items: none). Filed below.
+- *Excluding the shock months (R1) flatters value.* This is a ruled design, stated on the page, so it is
+  not a walk finding. *Per-customer departure AUC 0.447 < flat*: this is already F1's context from the first walk.
+  *The "Three Horizons" title prints one basis*: H1 and H3 are in the by-account table, so this is MINOR.
+
+**Verdict.** The three checks this walk was scoped to all pass. F1, F2 and F5 are verified on a rendered
+report, and F8 is refuted. The Expert Hour bar is "no major gaps", and the reader found two that survive
+adjudication: the grade's basis mismatch and the missing persistence baseline. **The level stays 2. No
+move is recorded.** This finding is closed and superseded by
+`SEAT_FINDING_EP1_I1_GRADES_A_NET_VALUE_AGAINST_GROSS_MARGIN_AND_HAS_NO_PERSISTENCE_BASELINE_2026-12-11.md`.
+F6, F7 and F9 (minor, open) are carried there.
+
+**What this re-walk did NOT ask.** It did not ask whether ranking customers improves any decision
+(M4's method). That needs an intervention test, not a C-statistic. It did not ask whether value is
+created or transferred (M2), because the excerpt carries only the supplier's side. It did not ask about
+the six-book pooled grade, which is not on this page. It also did not ask whether the legacy estimator
+should be retired rather than bridged: the check was "a blind reader does not merge them", and that
+held.
