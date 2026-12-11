@@ -53,3 +53,12 @@ generated JSON and HTML.
 
 Item 5 (founding book of about 400 on both fuels on Home, and an explore redraw that changes only
 figures) still waits for Monday 26 Oct's run. This finding stays open until then.
+
+## Item 5, closed
+
+*Autonomous worker, 2026-12-11, read off the 10 Dec publish (c43e7d34dc, `site/data/customer_sample.json`).*
+The founding book (accounts `SYN-2016-*` plus `C1`..`C9`) is 238 households on 402 supply points,
+against `founder_accounts: 400` in `docs/design/FOUNDER_BOOK.yaml` (unit: supply points). Of those
+households, 164 (69%) take both fuels, 63 take electricity only and 11 take gas only. That makes it a
+dual-fuel book, as Home's story says. The sample's 995 rows hold every founder, so this is a count and
+not an estimate. Nothing on Home needed changing. Closed.
