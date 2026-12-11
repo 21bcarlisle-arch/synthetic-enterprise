@@ -1,0 +1,32 @@
+id: atom-w1-24-weather-phase3-the-drivers-that-wait-on-a-population
+title: 'W1_24_weather_phase3_the_drivers_that_wait_on_a_population: level 0 -> 3 (idle)
+  -- DISCOVER/FRAME only: BUILD is epoch-gated, do NOT write BUILD code'
+lane: world
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#W1_24_weather_phase3_the_drivers_that_wait_on_a_population
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: W1_24_weather_phase3_the_drivers_that_wait_on_a_population
+blocked_by: []
+occurrences: 1
+state: parked
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked:
+  reason: decided-not-authorised; L2 catalogue evidence landed a013a8fc8; neither
+    opening limb open (no heat pump in a housing phase, no fabric moisture term);
+    L1 is code and this atom is DISCOVER/FRAME only
+  revisit: '2027-01-11'
+obsolete: null
+finding_lane: W1_market_weather
+held: null
