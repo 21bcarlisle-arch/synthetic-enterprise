@@ -97,6 +97,10 @@ def ep5_block(res: dict, without_runs: dict | None) -> dict:
             "without_settlement_runs": without_runs}
 
 
+_DECOMPOSITION_FIELDS = ("customer_id", "billing_account", "commodity", "term_start", "unit_rate_original",
+                         "unit_rate_contracted", "components")
+
+
 def arm_keep(res: dict, without_runs: dict | None) -> dict:
     """What one arm's run keeps: the EP5 block (refusing without ep5_cost_by_month) and the desk's logs."""
     p2 = res.get("phase2b") or {}
@@ -108,7 +112,12 @@ def arm_keep(res: dict, without_runs: dict | None) -> dict:
             "value_arm_log": [{f: e.get(f) for f in ("customer_id", "commodity", "term_start", "arm", "declined",
                                                      "believed_p_retain", "chosen_margin_gbp_per_mwh",
                                                      "offered_rate_gbp_per_mwh")}
-                              for e in (p2.get("value_arm_log") or [])]}
+                              for e in (p2.get("value_arm_log") or [])],
+            # Writer 1 (portfolio_premium) on a control renewal with no writer 2 is readable only here: the
+            # chain's decomposition is the one place every writer's move is named per renewal. The whole
+            # component list is kept so the order the causes fired in, and the cap after them, survive.
+            "rate_decomposition_log": [{f: e.get(f) for f in _DECOMPOSITION_FIELDS}
+                                       for e in (p2.get("rate_decomposition_log") or [])]}
 
 
 def seed_keep(r: dict) -> dict:

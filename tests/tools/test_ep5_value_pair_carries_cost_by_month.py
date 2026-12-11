@@ -6,7 +6,7 @@ control file produced under different pins (the pair would difference two trees)
 """
 import pytest
 
-from tools.ep5_value_pair import Refused, check_pins, ep5_block
+from tools.ep5_value_pair import Refused, arm_keep, check_pins, ep5_block
 
 _CBM = {"booked_by_month": [{"month": "2025-04", "booked_run": "II", "booked_cost_gbp": 10.0,
                              "records_cost_gbp": 9.5}],
@@ -57,3 +57,24 @@ def test_member_and_control_under_different_pins_are_refused(other):
 def test_a_member_without_a_pin_is_refused():
     with pytest.raises(Refused, match="no tree_patch"):
         check_pins({}, {"13131": {"tree_patch": dict(_PIN)}})
+
+
+def test_an_arm_keeps_the_chain_decomposition_with_writer_1_and_writer_2_named():
+    # Defect: arm_keep drops phase2b's rate_decomposition_log, so writer 1 (portfolio_premium) on a control
+    # renewal with no writer 2 cannot be read from a pair file (61101/61102 prereg section 6 GAP).
+    comps = [{"cause": "portfolio_premium", "basis": "gbp_per_mwh", "magnitude": 1.5,
+              "rate_before": 100.0, "rate_after": 101.5},
+             {"cause": "margin_surcharge", "basis": "gbp_per_mwh", "magnitude": 2.0,
+              "rate_before": 101.5, "rate_after": 103.5}]
+    entry = {"customer_id": "C1", "billing_account": "BA1", "commodity": "electricity",
+             "term_start": "2023-04-01", "unit_rate_original": 100.0, "unit_rate_contracted": 103.5,
+             "components": comps, "not_kept": "x"}
+    res = _res()
+    res["phase2b"]["rate_decomposition_log"] = [entry]
+    kept = arm_keep(res, None)["rate_decomposition_log"]
+    assert kept == [{k: v for k, v in entry.items() if k != "not_kept"}]
+    assert [c["cause"] for c in kept[0]["components"]] == ["portfolio_premium", "margin_surcharge"]
+
+
+def test_an_arm_without_a_decomposition_log_keeps_an_empty_list():
+    assert arm_keep(_res(), None)["rate_decomposition_log"] == []

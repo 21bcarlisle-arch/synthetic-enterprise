@@ -124,6 +124,10 @@ stays open, without evidence that it biases this measure.
 renewals carry a version of it. At first order its sign is again against the arm whenever the premium is positive.
 Its retention route is unmeasured until `rate_decomposition_log` is copied. Handed on (§6 hand-off below), not
 built here: the books are pinned at `44b280ca01`, and a copy added now would reach neither of them.
+*Added 2026-12-11, after this section, before either book read out:* `arm_keep` now copies
+`rate_decomposition_log` per arm (every component, with customer, account, commodity, term start, original and
+contracted rate). It reaches pair runs launched from a base that carries it, not 61101/61102 (both running at
+`44b280ca01`). Predictions D1-D5 are unchanged.
 
 **Predictions for books 61101 and 61102.** The same script runs on each book's own files, with no change except
 the paths. Each prediction is per book, over its two dice.
