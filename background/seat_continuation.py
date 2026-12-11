@@ -744,11 +744,20 @@ def _is_removal_target(text: str, path: str) -> bool:
     return False
 
 
+# A FAILURE MARKER IS THE OTHER BRANCH, NOT AN OUTPUT (2026-12-11). `ep1-expert-hour-rewalk-walk`
+# named its report and, as the fallback, "if /var/tmp/ep1-rewalk-out/FAILED exists instead". The run
+# succeeded, so FAILED can never appear, and the release was held on it with no way to clear. A run
+# that ends writes its output OR its marker, so the marker is never awaited; a run still computing is
+# held by its missing output and its named job.
+_FAILURE_MARKER = re.compile(r"/FAILED(?:\.\w+)?$", re.I)
+
+
 def named_artefacts(item: Mapping) -> tuple[list[str], list[str]]:
     """The absolute paths and `launch_long_job` job names a continuation's `what`/`done_means` name."""
     text = " ".join(str(item.get(k) or "") for k in ("what", "done_means"))
     paths = list(dict.fromkeys(m.rstrip(".") for m in _ARTEFACT_PATH.findall(text)
                                if m.startswith(_ARTEFACT_ROOTS)
+                               and not _FAILURE_MARKER.search(m.rstrip("."))
                                and not _is_removal_target(text, m.rstrip("."))))
     jobs = list(dict.fromkeys(j for j in _NAMED_JOB.findall(text)
                               if re.search(r"[-\d]", j)))
