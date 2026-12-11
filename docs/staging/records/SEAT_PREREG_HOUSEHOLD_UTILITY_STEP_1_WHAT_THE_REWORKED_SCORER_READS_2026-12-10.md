@@ -355,3 +355,14 @@ last-period pricing back.
 **What the rerun must be.** A three-arm value run at a commit containing this fix, scored the same way.
 P1-P15 stand unedited. The sanity bands above apply to it too, and the scorer prints both columns
 non-empty before any P is read.
+
+## The rerun, 20261212a, is queued (2026-12-11, 17:20Z; nothing measured yet)
+
+`python3 -m tools.run_value_cycle_ab --level-arm` at `0f5523fa57`, the commit carrying both fold fixes. It runs in
+the worktree `/var/tmp/se-value-three-arm-b-wt` (git-locked) and writes
+`/var/tmp/se-value-three-arm-b/value_cycle_ab_s1_three_arm_20261212a.json`, log `/var/tmp/se-value-three-arm-b/run.log`.
+It is queued, not running, in `longjob-value-three-arm-need-scoring-b-queued`: 41.3 GB was resident against
+the 23,010 MB budget, behind ep5-pair-book-61101/61102, ep4-b1-low and ep1-persistence-61107. Declared peak
+11,200 MB; 20261211a took 4h23m at 9.2 GB. P1-P15 stand unedited. The scoring is handed on, gated on that
+artefact. Before any P is read, `segment_by_customer` and `household_kg_co2_by_customer_year` must be
+non-empty in all three arms; if either is `{}` again, the fix did not reach the run and no P is scored.
