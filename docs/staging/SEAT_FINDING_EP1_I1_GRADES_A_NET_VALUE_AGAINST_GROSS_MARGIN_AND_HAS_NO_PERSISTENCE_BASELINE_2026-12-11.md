@@ -81,3 +81,30 @@ backtest forecast turns 2 of its 3 legs red.
 `/var/tmp/ep1-persist/books/member_61107.json`, queued 15:22 for memory headroom. The six-book stamp
 of this seed at def2b9fd read I1 2020 +0.191 [+0.081, +0.301], 2022 −0.086 [−0.172, −0.000],
 2023 +0.176 [+0.095, +0.257]. Results go under each prediction above when the job ends.
+
+## Pre-registration for the 61107 run, filed before its artefact (2026-12-11, ~17:50Z)
+
+Filed while `/var/tmp/ep1-persist/books/member_61107.json` does not exist (checked just before
+writing). The unit `longjob-ep1-persistence-61107-at-76b895026-queued` is still queued on memory.
+These predictions restate G1 and G2 in the terms the report actually prints, now that the construction
+is known. EP1 is LEX(L, I1) and persistence is I1 alone. The difference is only whether a dual-fuel
+account is put ahead of a single-fuel one whatever their rates. Grading: continuation
+`ep1-persistence-61107-grade`.
+
+- **V (void check, first).** EP1's own gross I1 must be printed at all three cuts, on the same pair count as
+  `persistence`. If the counts differ, or a term is missing, the run is void for this grade. Not a void
+  condition: the def2b9fd stamp differs from 76b8950262, so it need not reproduce exactly. I predict
+  only its sign, 2020 and 2023 > 0 and 2022 ≤ 0.
+- **P1 (G2, gross target).** EP1 minus persistence: the jackknife 95% interval contains zero at every
+  cut, and every point estimate is within ±0.03. Refuted if any interval excludes zero.
+- **P2 (G2, net target).** `net_basis_persistence`: as P1, an interval containing zero at every cut.
+- **P3 (G1, net target).** `net_basis` (EP1 minus flat, net of all costs): 2020 and 2023 within ±0.03
+  of their gross EP1 minus flat; 2022 moves by more than either of them, in either direction.
+
+**What each outcome would change.** If P1 and P2 hold, the page's I1 claim becomes "the company's own
+observed margin ranks customers", which is persistence, not inference. EP1 stays at L2 on ranking, and
+the legs key is carried as adding nothing measurable on one book. If P1 is refuted with EP1 above
+persistence, the legs key earns its place, and the six-book family is the next run before that is
+published. If it is refuted with EP1 below, the legs key harms the order: that becomes a finding against
+`ep1_scores`. If P3 fails at 2020 or 2023, the gross/net mismatch matters outside the bad-debt year, and
+G1's fix is not optional.
