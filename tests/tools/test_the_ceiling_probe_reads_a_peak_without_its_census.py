@@ -5,7 +5,6 @@ VmHWM step fell on the fold right after a census, in both spill arms, so the "tr
 30 Nov prereg chased was the instrument. A marks-only mode that still walks, or that stops
 writing marks, puts the curve's slope back on the census.
 """
-import json
 import sys
 import types
 
@@ -45,7 +44,7 @@ def test_walking_and_marks_only_split_on_the_census_alone(monkeypatch, tmp_path)
         rows: list = []
         probe._install_census(rows, spill=spill, walk=walk)
         _fold_three_terms(rp)
-        marks = json.loads(spill.with_name("point_1.folds.json").read_text())
+        marks = probe.read_rows(spill.with_name("point_1.folds.jsonl"))
         assert len(marks) == 3, (walk, marks)
         rows_by_walk[walk] = rows
     # The control over the partition: the walking arm CAN census here, so an empty marks-only
@@ -97,11 +96,16 @@ def test_each_post_loop_phase_boundary_is_marked_in_call_order(monkeypatch, tmp_
     monkeypatch.setattr(tools, "run_annual_report", rar, raising=False)
     monkeypatch.setattr(probe, "_vm_kb", lambda field: 1024)
 
-    spill = tmp_path / "point_1.phases.json"
+    rp = types.ModuleType("simulation.run_phase2b")
+    rp.fold_to_days = lambda records: records
+    monkeypatch.setitem(sys.modules, "simulation.run_phase2b", rp)
+    monkeypatch.setattr(simulation, "run_phase2b", rp, raising=False)
+
+    spill = tmp_path / "point_1.phases.jsonl"
     probe._install_phase_marks(spill)
     rar.extract_report_data(rar.run_phase4c_on_phase2b())
 
-    labels = [row[0] for row in json.loads(spill.read_text())]
+    labels = [row[0] for row in probe.read_rows(spill)]
     assert calls == ["2b", "bills", "extract"]  # the wrapped steps still ran
     assert labels == ["4c start", "2b start", "2b end", "4c:build_monthly_bills start",
                       "4c:build_monthly_bills end", "4c end", "extraction start",

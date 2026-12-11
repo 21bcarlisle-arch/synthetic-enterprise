@@ -266,7 +266,8 @@ def run_point(budget: float, out_path: Path, heap: bool = False,
     census_rows: list = []
     if census or marks:
         # Before the census, so its 2b-return walk wraps the mark and never sits inside it.
-        _install_phase_marks(out_path.with_suffix(".phases.json"))
+        _install_phase_marks(out_path.with_suffix(".phases.jsonl"),
+                             lines=out_path.with_suffix(".lines.jsonl") if marks else None)
         _install_census(census_rows, spill=out_path.with_suffix(".census.json"), walk=census)
     t0 = time.monotonic()
     data = rar._run_and_extract(report_end=f"{end_year}-12-31" if end_year else None)
@@ -487,15 +488,17 @@ def _install_census(rows: list, spill: Path | None = None, walk: bool = True) ->
     # RSS and VmHWM at EVERY fold, not only at a census: the 400-founder census saw VmHWM 1.1 GB
     # above RSS at its first fold and 1.9 GB above at its second, and only a mark per term says
     # which term the transient falls in. Two /proc reads a term; no walk.
-    marks: list = []
-    marks_path = spill.with_name(spill.name.replace(".census.json", ".folds.json")) if spill else None
+    # One JSON row a line, appended: rewriting the whole list each fold is quadratic in terms.
+    marks_path = spill.with_name(spill.name.replace(".census.json", ".folds.jsonl")) if spill else None
+    n = [0]
 
     def fold(records):
         out = real_fold(records)
         kb = _vm_kb("VmRSS")
-        marks.append([len(marks), round(kb / 1024, 1), round(_vm_kb("VmHWM") / 1024, 1)])
+        row = [n[0], round(kb / 1024, 1), round(_vm_kb("VmHWM") / 1024, 1)]
+        n[0] += 1
         if marks_path is not None:
-            marks_path.write_text(json.dumps(marks) + "\n", encoding="utf-8")
+            _append_row(marks_path, row)
         if walk and kb >= max(512 * 1024, state["last_kb"] * CENSUS_RESNAP_RATIO):
             frame = sys._getframe(1)
             if frame.f_code.co_name == "_main":
@@ -526,32 +529,99 @@ def _install_census(rows: list, spill: Path | None = None, walk: bool = True) ->
 
 PHASE_STEP_PREFIXES = ("build_", "generate_", "compute_", "close_", "emergent_")
 
+#: The line sampler's period, and how long 2b must go without a term fold before it counts as
+#: 2b's post-loop tail. P28's 800 point folded a term every ~1.8 s and then sat 956 s unmarked.
+LINE_SAMPLE_S = 0.5
+FOLD_QUIET_S = 10.0
+#: The scopes the sampler reads, by the label of the mark that opens them.
+LINE_SCOPES = ("2b", "4c:close_the_books", "extraction")
 
-def _install_phase_marks(spill: Path) -> list:
+
+def _append_row(path: Path, row) -> None:
+    """Append one JSON row as one line. A spill rewritten whole at every mark is quadratic: P28's
+    800 point made 225,510 marks and rewrote a list that grew to 12.9 MB at each one."""
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row) + "\n")
+
+
+def read_rows(path: Path) -> list:
+    """The rows of a `.jsonl` spill. A torn last line (an OOMed point) is dropped, not raised."""
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            break
+    return rows
+
+
+def _frame_lines(frame) -> tuple[str, str | None]:
+    """The innermost frame as `file:line function`, and the innermost one in this repo (not the
+    probe) the same way. Relative to the repo where it is in it. Follows `f_back`; walks no heap."""
+    root = str(PROJECT) + os.sep
+
+    def name(fr) -> str:
+        f = fr.f_code.co_filename
+        return f"{f[len(root):] if f.startswith(root) else f}:{fr.f_lineno} {fr.f_code.co_name}"
+
+    inner = name(frame)
+    fr = frame
+    while fr is not None:
+        f = fr.f_code.co_filename
+        if f.startswith(root) and not f.endswith("settlement_ceiling_probe.py"):
+            return inner, name(fr)
+        fr = fr.f_back
+    return inner, None
+
+
+def _install_phase_marks(spill: Path, lines: Path | None = None) -> dict:
     """RSS and VmHWM at each post-loop phase boundary: 4c start/end, 2b start/return,
     extraction start/end, and each `build_*`/`generate_*`/... step 4c calls by its module name.
 
     P26 put half the peak slope (0.31 MB/cy) after the last fold, and the fold marks end there.
     The interval whose VmHWM rises past the last fold's is the phase that holds the transient.
-    Two /proc reads a boundary, no walk. Spilled to `point_*.phases.json` at every mark, so an
-    OOMed point still says which phase it died in."""
+    Two /proc reads a boundary, no walk. One row a line in `point_*.phases.jsonl`, so an OOMed
+    point still says which phase it died in.
+
+    A 4c step called while 2b is running (2b's in-loop DD review calls `build_monthly_bills`
+    through this module's name: 112,736 times at 800 founders) is not 4c and is not marked.
+
+    With `lines`, a thread reads RSS and the main thread's innermost frame every LINE_SAMPLE_S
+    while it is inside one of LINE_SCOPES -- inside 2b only once no term has folded for
+    FOLD_QUIET_S, which is the post-loop tail -- and appends `[s, scope, RSS, VmHWM, innermost,
+    innermost repo frame]` to `lines`. That names the line each P28 interval climbs on."""
+    import threading
+
+    import simulation.run_phase2b as rp
     import simulation.run_phase4c_on_phase2b as r4c
     import tools.run_annual_report as rar
 
     t0 = time.monotonic()
-    rows: list = []
+    state: dict = {"scopes": [], "in_2b": 0, "last_fold_s": None, "samples": 0, "stop": None}
+
+    def now() -> float:
+        return round(time.monotonic() - t0, 1)
 
     def mark(label: str) -> None:
-        rows.append([label, round(_vm_kb("VmRSS") / 1024, 1), round(_vm_kb("VmHWM") / 1024, 1),
-                     round(time.monotonic() - t0, 1)])
-        spill.write_text(json.dumps(rows) + "\n", encoding="utf-8")
+        _append_row(spill, [label, round(_vm_kb("VmRSS") / 1024, 1),
+                            round(_vm_kb("VmHWM") / 1024, 1), now()])
 
     def wrap(module, name: str, label: str) -> None:
         real = getattr(module, name)
 
         def marked(*a, **kw):
+            if state["in_2b"] and label.startswith("4c:"):
+                return real(*a, **kw)
             mark(f"{label} start")
-            out = real(*a, **kw)
+            if label == "2b":
+                state["in_2b"] += 1
+            state["scopes"].append(label)
+            try:
+                out = real(*a, **kw)
+            finally:
+                state["scopes"].pop()
+                if label == "2b":
+                    state["in_2b"] -= 1
             mark(f"{label} end")
             return out
         setattr(module, name, marked)
@@ -562,7 +632,43 @@ def _install_phase_marks(spill: Path) -> list:
     wrap(r4c, "run_phase2b", "2b")
     wrap(rar, "run_phase4c_on_phase2b", "4c")
     wrap(rar, "extract_report_data", "extraction")
-    return rows
+
+    real_fold = rp.fold_to_days
+
+    def fold(records):
+        out = real_fold(records)
+        state["last_fold_s"] = time.monotonic() - t0
+        return out
+    rp.fold_to_days = fold
+
+    if lines is not None:
+        main_id = threading.get_ident()
+        stop = threading.Event()
+        state["stop"] = stop
+
+        def sample_once() -> None:
+            scope = next((s for s in reversed(tuple(state["scopes"])) if s in LINE_SCOPES), None)
+            if scope is None:
+                return
+            if scope == "2b":
+                last = state["last_fold_s"]
+                if last is None or time.monotonic() - t0 - last < FOLD_QUIET_S:
+                    return
+            frame = sys._current_frames().get(main_id)
+            if frame is None:
+                return
+            inner, repo = _frame_lines(frame)
+            del frame
+            _append_row(lines, [now(), scope, round(_vm_kb("VmRSS") / 1024, 1),
+                                round(_vm_kb("VmHWM") / 1024, 1), inner, repo])
+            state["samples"] += 1
+
+        def loop():
+            while not stop.wait(LINE_SAMPLE_S):
+                sample_once()
+        state["sample_once"] = sample_once
+        threading.Thread(target=loop, name="line-sampler", daemon=True).start()
+    return state
 
 
 def measure(budget: float, scratch: Path, heap: bool = False,
@@ -899,8 +1005,9 @@ def main() -> int:
     ap.add_argument("--census", action="store_true",
                     help="deep-size the run's named holders as RSS grows (no tracer)")
     ap.add_argument("--marks", action="store_true",
-                    help="RSS and VmHWM at every term fold, with no census walk (the walk sets "
-                         "the peak it sits beside); read peaks and slopes with this")
+                    help="RSS and VmHWM at every term fold and phase boundary, and the line "
+                         "sampler under 2b's tail, close_the_books and extraction, with no "
+                         "census walk (the walk sets the peak it sits beside)")
     ap.add_argument("--founders", type=int, default=None,
                     help="draw a book of this many founders instead of FOUNDER_BOOK.yaml's "
                          "(a measurement sample; budget 0 keeps the live budget)")

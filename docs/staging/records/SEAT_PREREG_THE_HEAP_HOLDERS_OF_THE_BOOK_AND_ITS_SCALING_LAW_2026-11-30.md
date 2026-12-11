@@ -629,3 +629,66 @@ is now **about half**: 3.76 of 7.63 GB.
 One 800 rerun, of about 3 h if the spill was the 4x, names the lines. The 3,200-founder point stays
 refused under P27. Its gate is unchanged: a rerun showing a post-loop slope below 0.15 MB/cy. This
 single point (3,759 MB over 9,885 cy) is a ratio, not a slope, and it does not grade that gate.
+
+## P29, filed 11 Dec ~09:30Z before the 800 point reruns: which line climbs in each of P28's three intervals
+
+**The instrument is landed beside this section, and it changes three things.**
+- **The line sampler.** Under `--marks`, a thread in the child reads RSS, VmHWM and the main thread's
+  innermost frame every 0.5 s. It records the raw innermost frame and the innermost frame in the
+  repo, each as `file:line function`. It samples only inside 2b's post-loop tail, `close_the_books`
+  and extraction, and writes to `point_*.lines.jsonl`. "2b's tail" means inside `run_phase2b` with
+  no term folded for 10 s; P28 folded every ~1.8 s and then went 956 s without one. It follows
+  `f_back` and walks no heap.
+- **The spill is append-only.** Phases and folds are each one row per line (`point_*.phases.jsonl`,
+  `point_*.folds.jsonl`), and each byte is written once. A test holds this by counting bytes
+  written against the final size.
+- **No 4c marks inside 2b.** A 4c step called while 2b is running is not marked. Under P28, 2b's
+  DD review called it 112,736 times.
+
+Each of these has a test, and each test goes red under its own mutation:
+`tests/tools/test_the_ceiling_probe_names_the_line_each_phase_climbs_on.py`.
+
+The run: 800 founders, budget 10,000, `--marks` only, spill on, at the origin sha this lands as.
+It runs in the worktree `/var/tmp/se-phase-lines` and writes `/var/tmp/se-phase-lines-out/f800.json`.
+The raw files go to `s800/point_10000.{phases,folds,lines}.jsonl`. **A line "climbs"** when
+its samples have the largest total positive RSS step (the sum of rises between consecutive samples
+in the same scope, charged to the later sample's line) inside its interval.
+
+What I read before writing these predictions:
+- 2b's REPORTING section, `simulation/run_phase2b.py` lines ~6674–7126;
+- `company/finance/accounting_close.py::close_the_books`, which builds the ledger through
+  `saas.ledger.build_ledger`;
+- the top of `extract_report_data`.
+
+I did not trace any allocation, so the guesses below are weak. They are written down so they can
+be refuted.
+
+- **P29a. The spill was the 4x.** Child wall clock is at most 15,000 s, against 42,997 s under P28
+  and 10,599 s under P26. Over 20,000 s refutes it, and the 61 commits between the bases become
+  the lead suspect for the slowdown.
+- **P29b. The instrument does not move the book or the peak.** cy is 9,885.3, wins 446 and
+  accounts 1,250. Peak VmHWM is 6,870 to 8,390 MB (P28 ±10%). Last-fold VmHWM is 3,680 to
+  4,060 MB (P28 ±5%).
+- **P29c. 2b's tail climbs in one place.** At least 50% of the tail's positive RSS steps fall
+  under ONE innermost repo function. I guess, at about 35%, that it is in `_main`'s own REPORTING
+  block or in a callee that builds one new object per settled daily record. 1.3 GB is about
+  3.6 M records × ~360 B, which is a dict per record and not a list of references. The structural
+  half of the prediction is firmer: most of the ~980 MB that 2b still holds at return was built in
+  the tail and is returned in `_result`.
+- **P29d. `close_the_books` climbs inside the ledger build.** At least 70% of its positive RSS
+  steps fall under `saas/ledger.py`, against the event-list comprehensions in
+  `accounting_close.py`. The 888 MB it keeps is the ledger's event list.
+- **P29e. Extraction's 1.9 GB transient is one late call.** The extraction rows climb in one
+  function called after the per-year loop, and that memory is given back before extraction ends.
+  I guess, at about 30%, that it is `_ep1_held_back_ranking` (`forward_clv`) over
+  `phase2b.all_records`. The per-year loop's comprehensions are lists of references, and at this
+  book they total tens of MB, not GB.
+
+**What each outcome changes.**
+- A named climbing line in extraction or `close_the_books` is a fix that can be chosen. The fix
+  is to free the structure after its last reader, or to reduce it as it is consumed. Each fix
+  gets its own one-variable 800 rerun.
+- If P29a holds, a full-window 800 point is back to about 3 h, and the 1,600 point can be
+  scheduled on that clock.
+- 3,200 founders stays refused under P27 until a rerun shows the post-loop slope below
+  0.15 MB/cy.
