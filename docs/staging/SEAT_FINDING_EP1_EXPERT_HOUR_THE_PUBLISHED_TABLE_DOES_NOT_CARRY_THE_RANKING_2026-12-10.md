@@ -125,6 +125,19 @@ If all three pass and the blind reader raises no new major gap, record L3 throug
 `tools/level_promotion_gate.py` and close the 12-10 finding. Otherwise, file the failing check and
 close the old finding.
 
+**Correction, 2026-12-11 04:10Z: that run never finished.** What removed it: the render was started
+from inside a worker-tick invocation, in an UNLOCKED worktree. At 01:09:54 that invocation's
+`ExecStopPost` ran `background/fork_salvage.py`, which salvaged the tree (`SALVAGED None -> d638420fba
+(/var/tmp/ep1-rewalk-render)`, journal pid 1146218, "1 salvaged, 0 failed, of 183 worktrees") and
+removed it. The `sh` died with the invocation's cgroup, so its `|| echo ... > FAILED` never ran, and
+that is why no FAILED file exists. **Relaunched** as long job `ep1-rewalk-render` through
+`background.launch_long_job` (`--detach`, queued), with the same `launch.sh`. It runs in a fresh
+worktree at the same path, at origin/main ea53f33ddd, and that worktree is git-locked "held by
+queued long job longjob-ep1-rewalk-render" until the job exits. It declares 12500 MB, so it waits in
+`longjob-ep1-rewalk-render-queued` behind the EP5 after leg (pid 917850, not pre-empted),
+phase-marks-f800 and ep4-l3-pair-high. Its register row is written when it is admitted. Queue log:
+`/var/tmp/longjob-ep1-rewalk-render-queued.log`. Job log: `/var/tmp/ep1-rewalk-out/launch.log`.
+
 **Next.** This was handed off to the delivery lane as `ep1-expert-hour-rewalk-walk`. The draw is held
 until `/var/tmp/ep1-rewalk-out/ANNUAL_REPORT.md` exists. If `FAILED` appears instead, read
 `run.log` and re-launch with the same script.
