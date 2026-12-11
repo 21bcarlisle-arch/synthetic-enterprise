@@ -55,3 +55,29 @@ The settled records of a run (`phase2b.all_records`). The reduced output does no
 long job can answer G1 and G2 together: run `ep1_held_back_ranking` with (a) a net-basis realised
 margin and (b) a persistence ranker, on the six-book family or at least on one full run. Its
 output should go into the report's held-back section beside the existing I1 row, so the re-walk after it reads both.
+
+## Both comparators in code (76b8950262, 2026-12-11)
+
+`forward_clv.ep1_held_back_ranking` now grades, per cut and on EP1's own graded accounts:
+`persistence` (EP1 minus persistence against the gross held-back margin), `net_basis` (EP1 minus
+flat against held-back margin net of all costs, with cost-to-serve rebuilt on the held-back records
+only: `held_back_net_of_all_costs`), and `net_basis_persistence` (EP1 minus persistence on that net
+target). All three use the I1 jackknife. The report prints them under the I1 table.
+
+**What persistence is here, and what that does to the reading.** The persistence ranker is I1 alone:
+`settled_year_margins` to the cut, with no hazard and no legs key. EP1's graded score is
+LEX(L, I1), and it has no hazard in it either. It ranks identically to `tenure_expected` within a
+cut, because the survival sum is book-level. So EP1 minus persistence measures exactly what the
+legs key adds to "past margin persists". No term can isolate the time model on ordering, because
+the time model does not change the order within a cut. G2's question about it is answered by this
+construction, not by the run. The run measures the legs key.
+
+Control: `tests/company/analytics/test_ep1_persistence_is_graded_on_ep1s_pairs.py` withholds one
+account from EP1. It fails if persistence is graded on other pairs: grading persistence over every
+backtest forecast turns 2 of its 3 legs red.
+
+**Run:** one seed-family member, seed 61107 (founders 40, value_arm, the six-book shape), at
+76b8950262. Long job `ep1-persistence-61107-at-76b895026`, artefact
+`/var/tmp/ep1-persist/books/member_61107.json`, queued 15:22 for memory headroom. The six-book stamp
+of this seed at def2b9fd read I1 2020 +0.191 [+0.081, +0.301], 2022 −0.086 [−0.172, −0.000],
+2023 +0.176 [+0.095, +0.257]. Results go under each prediction above when the job ends.
