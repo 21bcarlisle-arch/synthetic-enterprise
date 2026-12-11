@@ -61,3 +61,21 @@ The low-book rerun (`ep4-b1-low-book-reopenings`) measures how many of the 14 re
 removes and how many survive as B1b.
 Prediction, written before the rerun: the 1–4 day reopenings at the moved amount fall to 0, and fewer than
 half of the 14 accounts reopen later on an excess.
+
+**Baseline read before the rerun, and a correction to the prediction above (2026-12-11, worker tick).**
+The rerun was queued at `f8c18db1c3` in a clean worktree as `longjob-ep4-b1-low-at-f8c18db1c3`, artefact
+`/var/tmp/ep4-b1-low/payment_behaviour_counts.json`. The readout is `/var/tmp/ep4-b1-read/count_reopenings.py <run_output.json>`.
+For each `prepayment` exit, it lists every later journey on that account with its opening overdue. A journey is
+WITHIN when that overdue is no more than the moved amount. That is an upper bound on what the meter carries,
+because deductions are not in run_output, so the test errs against the fix. Read on the 94462e3c5d low book:
+14 prepayment exits. 15 later journeys: 6 WITHIN (012, PROS-2016-0187, 352, OCC-52fb, and PROS-2019-0302 twice)
+and 9 above. The 9 above are on 9 distinct accounts: 070, 003, 538, 518, 380, 001, 441, OCC-9853 and 227.
+Their excesses run from GBP 24 to 232, and 6 of them open within 1–3 days of the move.
+The ones above go on to dun the meter's debt. 070 agreed a plan on 1,002.29 against 957.98 moved. 518 agreed one
+on 2,786.06 against 2,642.83 moved.
+**So "fewer than half of the 14 reopen later on an excess" was already false at the old code (9 of 14), and the
+`_held_by_meter` build cannot lower it.** It only holds journeys at or below the carried debt, so the 6 WITHIN
+cases either vanish or come back later as an excess (012 on 05-18 at 388.61).
+Corrected prediction for the rerun: WITHIN = 0, and between 9 and 14 of the 14 accounts open a journey on an
+excess. Every one of those dunns the meter's debt too. B1 cannot close on this rerun. It closes only once B1b
+(a) or (b) is built.
