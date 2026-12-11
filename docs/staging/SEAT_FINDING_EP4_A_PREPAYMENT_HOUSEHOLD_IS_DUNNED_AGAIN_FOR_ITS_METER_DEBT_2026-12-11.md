@@ -28,3 +28,12 @@ belongs on the same page.
 
 **What is not wrong:** no meter without Consent; no agency on a supplied account; no escalation on a
 PSR hold or after a final bill; every offer answered at both ends.
+
+**B2 status (2026-12-11, worker tick).** K8 page: `docs/market_research/debt_and_collections.md`, "What a
+repayment plan covers, and when a missed ongoing bill breaks it". The Ofgem Jan 2025 supplier/adviser
+guide names leaving ongoing energy out of ability to pay as poor practice. No published text says in
+terms that a missed ongoing bill breaks a plan (GAP B2-1), so that rule is carried on the practitioner
+and the Breathing Space analogue. Built: `CollectionsJourneyDesk._break_plans_on_ongoing_miss`. A bill
+missed under an ACTIVE plan breaks the plan that day, and the journey reopens carrying `plan_broken`.
+Control: `test_a_plan_holds_only_the_debt_it_covers`. Not yet measured: how many of the 21/39 and 27/42
+are caught, and how early, on a rerun of the pair. B1 (meter accounts reopened) remains open.

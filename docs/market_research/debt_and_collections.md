@@ -1939,3 +1939,76 @@ household-month decides both types, so the standard draws are unchanged from W2_
 - **A statutory breathing space is an external hold that overrides the engine, not a plan state the
   engine chooses.** The engine's own payment pause (SLC 27.8A(d)(iv)) should be named differently.
   [DERIVED]
+
+## What a repayment plan covers, and when a missed ongoing bill breaks it (2026-12-11, K8 for EP4 B2)
+
+*Asked by the EP4 L3 blind collections-head Expert Hour (finding
+`SEAT_FINDING_EP4_A_PREPAYMENT_HOUSEHOLD_IS_DUNNED_AGAIN_FOR_ITS_METER_DEBT_2026-12-11.md`, B2): an
+ACTIVE plan held the desk off the account whatever else went unpaid, so 21 of 39 kept plans (low
+take-up) and 27 of 42 (high) built new arrears under the plan. ACC-SYN-2016-070 agreed GBP 4.09/month
+in May 2016 and reappeared in April 2018 at GBP 1,619.42, day 336. The practitioner rule (Expert
+Hour) is that a plan covers the arrears AND ongoing use, and that missing the ongoing bill is a
+breach. This section asks what is published behind that rule.*
+
+### What the rules and guidance say (ESTABLISHED, quoted)
+- **Ability to pay is judged on the whole outgoing, not the debt rate alone.** SLC 27.8 (take ability
+  to pay "into account when calculating instalments") and, for a meter, 27.8(b): "the value of all of
+  the charges that are to be recovered through that meter" (`company_debt_management.md`, "The parts
+  of SLC 27 the earlier passes did not quote").
+- **Ofgem names leaving out ongoing use as poor practice.** *Guide for energy suppliers and debt
+  advice providers when working together* (Ofgem, publication date 28 Jan 2025, file in the 2026-01
+  folder, p. 7, "Areas for improvement" for debt advisers): friction arises when they "Do not allow for
+  payment towards ongoing energy costs as well as debt when determining a client's ability to pay."
+  p. 6: suppliers' concerns include "challenges with how payments for ongoing energy and arrears are
+  recorded". p. 10, good practice for suppliers: share "the value and historic accumulation of debt,
+  as well as ongoing consumption". So an affordable plan is sized against arrears plus ongoing use.
+- **A failed arrangement has a published definition and a duty attached.** "Full payment has not been
+  received by the supplier within 10 working days after the agreed payment date" (Social Obligations
+  Reporting, cited at the Oct 2020 self-disconnection decision §4.25). 27.8A(f) requires monitoring
+  failed arrangements for credit customers, and 27.8A(g) requires re-engagement "after an initial
+  occurrence of a failed repayment arrangement", on every failure (§4.26).
+- **The statutory analogue says the same thing outright.** In a standard Breathing Space the debtor
+  must pay ongoing liabilities (Debt Respite Scheme regs 2(1), 16(2)(b)), and an adviser may cancel the
+  moratorium at the midway review for not paying them (G3.14-3.16; section above). The law's own
+  protection from enforcement is conditional on ongoing use being paid.
+
+### What is not published (GAPs)
+- **GAP B2-1: no published text says, in terms, that a missed ongoing bill breaks a credit-meter
+  repayment plan.** The rule rests on the practitioner (K4: a starting point), on the two quoted Ofgem
+  lines (a plan is sized on ongoing use plus debt), and on the Breathing Space analogue. Erring against
+  our thesis (F11) points the same way: holding the desk off a household that is building new debt
+  flatters the book's bad debt.
+- **GAP B2-2: how many misses break a plan.** SOR defines one failed payment (10 working days); no
+  source sets a default threshold. `payment_plan._DEFAULT_THRESHOLD = 2` misses of the INSTALMENT stays
+  uncited (§7 above).
+- **GAP B2-3: whether a supplier bills plan and ongoing use as one payment.** The Ofgem guide's
+  "challenges with how payments ... are recorded" shows both forms exist. No share is published.
+- **GAP B2-4: the instalment's sizing against consumption.** The world's household names its own
+  instalment as the debt over 46-96 weeks (10.6-22 months; Ofgem 2014-15 mean weeks to recover, see
+  `domestic_repayment_plan_take_up_and_keep_rates.md`). That is a recovery period, not an affordability
+  test on the whole outgoing. The company cannot see the household's budget (the epistemic wall); what
+  it can see is whether the ongoing bills are paid, which is exactly the breach this section defines.
+  Sizing a plan from a supplier-side read of consumption (27.8A(c), (d)(i)) is not built.
+
+### Choices the build makes, and why
+1. **An ACTIVE plan holds the desk off the debt it covers, never off a new one.** A bill that falls
+   missed AFTER the plan was agreed is ongoing use the plan assumed paid. Its miss breaks the plan on
+   that day (status DEFAULTED, recorded on the desk with the bill's miss date), and the journey reopens
+   on the account's overdue the same day. The plan's own debt was already overdue when it was agreed, so
+   no bill in it can fall missed after the start: the test is the day, not an allocation. *Why one miss
+   and not two:* one missed ongoing bill is new arrears the plan does not cover, and the 27.8A(g)
+   re-engagement duty is on the first failure. The two-miss threshold for instalments is unchanged.
+2. **"Missed" is the desk's existing test** (`bill_paid_in_its_window`): cash on the ledger in a
+   bill's window counts toward it, including a plan instalment already posted, which errs away from
+   claiming a miss. A level-DD
+   collection returned unpaid counts as missed, as it does everywhere else.
+3. **Re-engagement is the ordinary ladder.** A reopened journey climbs from where the view puts it,
+   and the plan-offer rung re-offers under 27.6. Whether a broken plan should re-enter at the plan
+   offer rather than at its age (27.8A(g) "whether a different plan ... would be more suitable") is not
+   built and is named here, not assumed.
+
+### What our code does (after this build)
+`company/billing/collections_journey.py`, `_step`: a bill missed after an ACTIVE plan's start breaks
+the plan (`plans_broken_by_ongoing_use`) and the journey opening that day carries `plan_broken`. The
+control is `tests/company/billing/test_collections_journey.py::test_a_plan_holds_only_the_debt_it_covers`,
+one partition over (ongoing paid, ongoing missed, instalments missed).

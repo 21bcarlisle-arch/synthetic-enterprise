@@ -602,27 +602,45 @@ def test_the_household_s_answer_reaches_the_journey_and_every_answer_is_reachabl
     assert gap["household_acceptance"] is None and gap["acceptance_gap"] == "the world cannot say"
 
 
-def test_an_agreed_plan_holds_the_account_while_kept_and_a_broken_one_lets_collections_resume():
-    """Three unpaid bills. The plan agreed on the first's offer (02-12) is kept, or misses its
-    03-13 and 04-12 instalments and defaults (two misses). The third bill's miss (05-16) opens a
-    new journey only on the broken plan. Both legs in one control."""
+def test_a_plan_holds_only_the_debt_it_covers():
+    """EP4 B2: a plan covers its debt AND ongoing use (`debt_and_collections.md`, "What a repayment
+    plan covers"). Bills 01-01, 03-01 and 05-01 at GBP 100; the plan is agreed on the first's offer
+    (02-12). One control over the partition:
+      - kept, ongoing bills paid in their windows: the plan holds, one journey, the plan ACTIVE;
+      - kept, ongoing bills unpaid: the 03-01 bill's miss (03-16) breaks the plan that day and a
+        journey reopens on it, carrying the plan it broke -- the defect was this leg holding until
+        the household reappeared at day 336;
+      - instalments missed (03-13, 04-12), no March bill: the plan defaults on two misses, and the
+        journey the 05-01 bill's miss opens (05-16) is not charged to ongoing use."""
     bills = (ISSUE, dt.date(2024, 3, 1), dt.date(2024, 5, 1))
-    kept = _answered("ACC-K", _World(True, instalment=10.0, paid=True), *bills)
-    broken = _answered("ACC-B", _World(True, instalment=10.0, paid=False), *bills)
-    for consumer, account in ((kept, "ACC-K"), (broken, "ACC-B")):
+    paid = _answered("ACC-P", _World(True, instalment=10.0, paid=True), *bills)
+    for n, on in enumerate((dt.date(2024, 3, 10), dt.date(2024, 5, 10)), 90):
+        paid.ledger_book.post(_event(LedgerEventType.PAYMENT_CREDIT, "ACC-P", 100.0, on, n))
+    unpaid = _answered("ACC-U", _World(True, instalment=10.0, paid=True), *bills)
+    missed = _answered("ACC-M", _World(True, instalment=10.0, paid=False), ISSUE, bills[2])
+    walks = {}
+    for consumer, account in ((paid, "ACC-P"), (unpaid, "ACC-U"), (missed, "ACC-M")):
         consumer.advance_collections_journey(account, dt.date(2024, 6, 30))
-    kept_journeys = kept.collections_journeys.journeys()
-    broken_journeys = broken.collections_journeys.journeys()
-    assert [j["exit"] for j in kept_journeys] == [ARRANGEMENT]
-    assert [j["exit"] for j in broken_journeys][0] == ARRANGEMENT and len(broken_journeys) == 2
-    assert broken_journeys[1]["stages"][0] == {**broken_journeys[1]["stages"][0],
-                                              "stage": MISSED_PAYMENT, "on": "2024-05-16"}
-    (kept_plan,) = kept.collections_journeys.arrangements.plans_for_customer("ACC-K")
-    (broken_plan,) = broken.collections_journeys.arrangements.plans_for_customer("ACC-B")
-    # Instalments are read at evaluation dates (simplification 3), so not every one due by 06-30.
-    assert kept_plan.status == PaymentPlanStatus.ACTIVE and kept_plan.missed_payments == 0
-    assert kept_plan.payments_made >= 2
-    assert broken_plan.status == PaymentPlanStatus.DEFAULTED and broken_plan.missed_payments == 2
+        desk = consumer.collections_journeys
+        plan = desk.arrangements.plans_for_customer(account)[0]  # a reopened journey re-offers
+        walks[account] = desk.journeys(), plan, desk.plans_broken_by_ongoing_use
+        for journey in desk.journeys():
+            assert_journey_order_lawful(journey, Segment.RESIDENTIAL)
+    # Every leg is reachable before any is judged.
+    assert ([len(walks[a][0]) for a in ("ACC-P", "ACC-U", "ACC-M")] == [1, 2, 2]), walks
+    journeys, plan, broken = walks["ACC-P"]
+    assert [j["exit"] for j in journeys] == [ARRANGEMENT] and not broken
+    assert plan.status == PaymentPlanStatus.ACTIVE and plan.missed_payments == 0
+    journeys, plan, broken = walks["ACC-U"]
+    assert plan.status == PaymentPlanStatus.DEFAULTED and plan.missed_payments == 0
+    assert broken == [{"account_id": "ACC-U", "plan_id": plan.plan_id,
+                       "agreed_on": plan.start_date.isoformat(), "on": "2024-03-16"}]
+    assert journeys[1]["stages"][0]["stage"] == MISSED_PAYMENT
+    assert journeys[1]["stages"][0]["on"] == "2024-03-16"
+    assert journeys[1]["stages"][0]["plan_broken"] == [plan.plan_id]
+    journeys, plan, broken = walks["ACC-M"]
+    assert plan.status == PaymentPlanStatus.DEFAULTED and plan.missed_payments == 2 and not broken
+    assert "plan_broken" not in journeys[1]["stages"][0]
 
 
 def test_a_paid_instalment_posts_to_the_ledger_as_cash_and_a_repaid_plan_frees_the_account():

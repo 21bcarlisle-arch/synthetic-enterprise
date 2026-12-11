@@ -706,6 +706,10 @@ class CollectionsJourneyDesk:
         #: Every arrangement this desk has offered, and what became of each.
         self.arrangements = PaymentPlanBook()
         self._instalments_read: Dict[int, int] = {}
+        #: Every ACTIVE plan a missed ONGOING bill broke: `{account_id, plan_id, agreed_on, on}`. A
+        #: plan covers its debt plus ongoing use, so a bill missed after it was agreed is a breach
+        #: (`debt_and_collections.md`, "What a repayment plan covers"; EP4 B2).
+        self.plans_broken_by_ongoing_use: List[dict] = []
         #: account -> (date the meter was changed, debt carried onto it, deductions already posted)
         self._meters: Dict[str, List] = {}
         self._open: Dict[str, _Journey] = {}
@@ -900,6 +904,9 @@ class CollectionsJourneyDesk:
         (`on_level_dd`), else None: an account that has left level DD is walked on its bills, and its
         scheme's debit on the closing statement (`left_level`, from `left_level_asks`)."""
         held_by_plan = self._read_instalments(account_id, on)
+        broken = self._break_plans_on_ongoing_miss(account_id, on) if (
+            held_by_plan and bill_missed) else []
+        held_by_plan = held_by_plan and not broken
         view = self._view_at(account_id, segment, on)
         overdue = (view.get("max_days_overdue") or 0) > 0 and (
             view.get("undisputed_overdue_gbp") or 0.0) > 0
@@ -911,7 +918,7 @@ class CollectionsJourneyDesk:
                 return
             journey = self._open[account_id] = _Journey(account_id, segment)
             journey.enter(MISSED_PAYMENT, on, "journey opened: a bill is unpaid past its due date",
-                          view)
+                          view, **({"plan_broken": broken} if broken else {}))
         # A level account owes its schedule: a bill unpaid by its due date is the seasonal debit
         # the schedule carries, so only the shortfall holds a journey open -- the shortfall itself,
         # not the view's overdue. Oldest-first, the next instalment's cash meets the failed one and
@@ -1186,6 +1193,23 @@ class CollectionsJourneyDesk:
             "reason": gate.reason,
             "suspended": answer["suspended"], "door_reason": answer["reason"],
             "rule": "SLC 27A.1(b), 27.8A(d)(iv)"}
+
+    def _break_plans_on_ongoing_miss(self, account_id: str, on: dt.date) -> List[int]:
+        """Break every ACTIVE plan on `on`, the day a bill fell missed, and return their ids. The
+        plan's own debt was overdue when it was agreed, so a bill missing after that is ongoing use
+        the plan assumed paid: holding the desk off it let 21 of 39 kept plans (low take-up) build
+        new arrears unseen, one to GBP 1,619 by day 336 (EP4 B2, 11 Dec 2026). No date test is
+        needed: `_step` reads this before the day's offer, so a plan is never ACTIVE on its own
+        first day here (a `start_date < on` guard was mutated to `<=` and nothing moved)."""
+        broken = []
+        for plan in self.arrangements.plans_for_customer(account_id):
+            if plan.status == PaymentPlanStatus.ACTIVE:
+                plan.status = PaymentPlanStatus.DEFAULTED
+                broken.append(plan.plan_id)
+                self.plans_broken_by_ongoing_use.append({
+                    "account_id": account_id, "plan_id": plan.plan_id,
+                    "agreed_on": plan.start_date.isoformat(), "on": on.isoformat()})
+        return broken
 
     def _read_instalments(self, account_id: str, on: dt.date) -> bool:
         """Post every instalment of this account's ACTIVE plans that fell due by `on` to the plan
