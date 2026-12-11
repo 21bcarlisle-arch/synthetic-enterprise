@@ -7208,6 +7208,9 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
         **({"total_void_owner_charge": total_void_owner_charge} if _home_moves_on else {}),
         # EP4: each account's collections journey on the COMPANY's own ledger -- dated stages from
         # a missed payment to an exit, or `exit: None` while still open at the run's end.
+        # Each leg's payment month as the world saw it (need-weight scorer: cash flow, certainty,
+        # control); fields `LivePaymentTriad.HOUSEHOLD_PAYMENT_MONTH_FIELDS`.
+        "household_payment_months": _payment_triad.household_payment_months(),
         "collections_journeys": _payment_triad.collections_journeys(
             date.fromisoformat(effective_end)),
         # ...and each final-notice or agency rung the desk withheld, and on what ground: the

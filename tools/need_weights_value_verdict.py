@@ -19,10 +19,12 @@ households; an account whose settled rows carry no segment is excluded and count
 
 WHAT IS MEASURED. Cost: `cost_gbp` = paid in the arm minus paid under control, same days. Carbon,
 where the run wrote `household_kg_co2_by_customer_year`: control kg minus arm kg over the same
-volume with the same kWh unpriced (`paired_carbon_saved`). Cash flow, certainty, control, time and the
-comfort/health floor are not on the artefact, so each is None, which the scorer names as unmeasured
-(K2: never 0). So the verdict cannot be "better" on this reader; it can be "worse", or "we cannot
-tell" with the gaps named. That is the result until the run writes the other needs.
+volume with the same kWh unpriced (`paired_carbon_saved`). Cash flow, certainty, control and missed
+DDs, where the run wrote `household_payment_by_customer_year`, on years with the same bill months in
+both arms (`paired_payment_needs`; definitions and their simplifications in
+`tools/run_price_ladder._payment_by_customer_year`). Time and the comfort/health floor are not on the
+artefact, so each is None, which the scorer names as unmeasured (K2: never 0). So the verdict cannot
+be "better" on this reader; it can be "worse", or "we cannot tell" with the gaps named.
 
 PUBLISHED COMPACT, AS A DIAGNOSTIC (R12). `tools/generate_value_arms_data._need_weights` puts each
 arm's verdict, its unmeasured needs and per-world shares beside the household column on the
@@ -131,17 +133,58 @@ def paired_carbon_saved(side: dict, arm: str, paired: Dict[Tuple[str, int], floa
     return out, excluded
 
 
+#: The arm-minus-control payment needs of one household-year, in `HouseholdArmOutcome`'s units.
+PaymentNeeds = Dict[str, Optional[float]]
+
+
+def paired_payment_needs(side: dict, arm: str, paired: Dict[Tuple[str, int], float]
+                         ) -> Tuple[Dict[Tuple[str, int], PaymentNeeds], Dict[str, int]]:
+    """(customer, year) -> arm minus control of cash flow, certainty, control and missed DDs, for
+    household-years `paired` on cost whose bill months are the same in both arms.
+
+    The folds are `tools/run_price_ladder._payment_by_customer_year`'s. Certainty is None for a year
+    either arm did not collect wholly as a level DD (its expectation is a GAP there), and that year is
+    counted under `certainty_not_whole_year_level`; the other three needs are still measured on it.
+    """
+    cp = (side.get(CONTROL) or {}).get("household_payment_by_customer_year")
+    ap = (side.get(arm) or {}).get("household_payment_by_customer_year")
+    excluded = {"column_absent": 0, "in_one_arm_only": 0, "different_bill_months": 0,
+                "certainty_not_whole_year_level": 0}
+    if cp is None or ap is None:
+        excluded["column_absent"] = len(paired)
+        return {}, excluded
+    out: Dict[Tuple[str, int], PaymentNeeds] = {}
+    for cid, year in sorted(paired):
+        c, a = cp.get(cid, {}).get(str(year)), ap.get(cid, {}).get(str(year))
+        if c is None or a is None:
+            excluded["in_one_arm_only"] += 1
+            continue
+        if c[0] != a[0]:
+            excluded["different_bill_months"] += 1
+            continue
+        surprise = None if c[2] is None or a[2] is None else a[2] - c[2]
+        excluded["certainty_not_whole_year_level"] += surprise is None
+        out[(cid, year)] = {"cash_flow_gbp_months": a[3] - c[3], "downside_surprise_gbp": surprise,
+                            "control_years": (a[1] - c[1]) / 12.0, "missed_dd_events": float(a[4] - c[4])}
+    return out, excluded
+
+
 def outcomes_for(deltas: Dict[Tuple[str, int], float], base_seed: int = 0,
-                 carbon: Optional[Dict[Tuple[str, int], float]] = None) -> List[H.HouseholdArmOutcome]:
+                 carbon: Optional[Dict[Tuple[str, int], float]] = None,
+                 payment: Optional[Dict[Tuple[str, int], PaymentNeeds]] = None
+                 ) -> List[H.HouseholdArmOutcome]:
     draws: Dict[str, H.HouseholdNeedDraw] = {}
-    carbon = carbon or {}
+    carbon, payment = carbon or {}, payment or {}
     out = []
     for (cid, year), cost in sorted(deltas.items()):
         if cid not in draws:
             draws[cid] = H.draw_need_weights(H.attributes_for_customer(cid, base_seed), base_seed)
+        pay = payment.get((cid, year)) or {}
         out.append(H.HouseholdArmOutcome(
             draw=draws[cid], year=year, new_floor_breach=None, cost_gbp=cost,
-            cash_flow_gbp_months=None, downside_surprise_gbp=None, control_years=None,
+            cash_flow_gbp_months=pay.get("cash_flow_gbp_months"),
+            downside_surprise_gbp=pay.get("downside_surprise_gbp"),
+            control_years=pay.get("control_years"), missed_dd_events=pay.get("missed_dd_events"),
             time_minutes=None, carbon_kg_saved=carbon.get((cid, year))))
     return out
 
@@ -156,7 +199,8 @@ def verdict_for(artefact: dict, arm: str, base_seed: int = 0) -> dict:
         return {"available": False, "arm": arm, "against": CONTROL, "excluded_household_years": excluded,
                 "reason": "no household-year was settled over the same days in both arms"}
     carbon, carbon_excluded = paired_carbon_saved(side, arm, deltas)
-    v = H.verdict(outcomes_for(deltas, base_seed, carbon))
+    payment, payment_excluded = paired_payment_needs(side, arm, deltas)
+    v = H.verdict(outcomes_for(deltas, base_seed, carbon, payment))
     return {
         "available": True,
         "arm": arm,
@@ -174,6 +218,11 @@ def verdict_for(artefact: dict, arm: str, base_seed: int = 0) -> dict:
         "carbon_excluded_household_years": carbon_excluded,
         "carbon_kg_saved_nonzero_household_years": sum(
             1 for k in carbon.values() if abs(k) > SAME_DAYS_REL_TOL * max(1.0, abs(k))),
+        "payment_household_years_measured": len(payment),
+        "payment_excluded_household_years": payment_excluded,
+        "payment_nonzero_household_years": {
+            k: sum(1 for p in payment.values() if p[k] is not None and abs(p[k]) > 1e-9)
+            for k in ("cash_flow_gbp_months", "downside_surprise_gbp", "control_years", "missed_dd_events")},
         "worlds": [{
             "world": {k: getattr(r.world, k) for k in r.world.__dataclass_fields__},
             "share_better": r.share_better, "share_equal": r.share_equal, "share_worse": r.share_worse,
@@ -184,9 +233,10 @@ def verdict_for(artefact: dict, arm: str, base_seed: int = 0) -> dict:
             "transfer_component_gbp": r.transfer_component_gbp,
             "unmeasured_needs": list(r.unmeasured_needs), "unpriced_needs": list(r.unpriced_needs),
         } for r in v.worlds],
-        "what_this_is_not": ("NOT a published figure and NOT value created: cost and carbon are the "
-                             "only needs measured, so the floor and four needs are named unmeasured, never 0. "
-                             "No total of utils is formed: each household's utils are its own."),
+        "what_this_is_not": ("NOT a published figure and NOT value created: the floor and time are not "
+                             "written by the run, and any need a household-year could not pair is named "
+                             "unmeasured, never 0. No total of utils is formed: each household's utils are "
+                             "its own."),
     }
 
 

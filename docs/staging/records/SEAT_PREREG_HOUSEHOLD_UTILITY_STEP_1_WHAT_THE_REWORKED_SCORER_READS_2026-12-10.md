@@ -170,3 +170,53 @@ the scorer did not.**
 **Still owed after increment 2:** the DD and payment-method records (cash flow, certainty, control),
 the floor (a world build: `self_rationing` is not in the run loop), C31 minutes, and a value run on
 86c028d8a or later to promote onto the canonical path.
+
+## Increment 3: the payment records (cash flow, certainty, control, missed DDs), defined and predicted before any book carries them
+
+*Written 2026-12-11, before `background/live_payment_triad.py`, `tools/run_price_ladder.py` and
+`tools/need_weights_value_verdict.py` were changed and before any run wrote the rows. P1-P8 stand unedited.*
+
+**What the run writes.** `LivePaymentTriad.record_period` keeps one row per leg and bill month:
+the method the month was paid by, whether a debt meter forced prepayment, the bill (face less
+credit), what was presented and on what day, whether it was a level collection, and whether it was
+paid. `run_phase2b` puts these on the result as `household_payment_months`.
+`household_side` folds them per customer and year into `household_payment_by_customer_year`.
+
+**What each need means here, said before it is differenced** (K8 §0.1). The scorer reads only
+household-years already paired on cost (the same settled volume), and only those whose bill months
+are the same in both arms. Anything else is refused and counted by reason.
+- **control_years** = (months paid on standard credit, or on a prepayment meter that a debt
+  warrant did not force) / 12. A DD month counts 0, because in this world the supplier sets the
+  amount and the household sets neither date nor amount. A supplier-initiated DD change therefore
+  cannot lower control below 0 here. It is scored once, under certainty, and never twice.
+  Stock prepayment counts as control. Whether a stock prepayer chose its meter is not published
+  (6.5% of recent movers moved "to help manage what I spend", CIM W3), and arms do not move stock
+  meters, so the choice drops out of any arm-minus-control delta.
+- **downside_surprise_gbp** = the sum over a year's months of max(0, the level presented − the
+  level presented in the year's first month). This is "expects today's amount to persist", as in
+  K8 §1.3. It is measured only where every bill month in the year was collected as a level DD.
+  For any other year it is None, because what a household expects of a seasonal bill paid on
+  receipt is a GAP. A supplier-initiated raise is exactly what this term counts. Its notice date is
+  the presented day, until the review's own notice date is on the row (named, not built).
+- **cash_flow_gbp_months** = the sum over months of max(0, the leg's running balance at month end),
+  where the balance is paid minus billed since the leg's first row: the £-months of the household's
+  own cash advanced to the supplier. NAMED SIMPLIFICATION: K8's other term, "the part of a payment
+  the buffer plus income-to-date cannot cover", needs a monthly income path that the world does not
+  write, so it is not built. For a thin household the advance is itself drawn liquidity, and its
+  weight (overdraft or payday rate) already prices that. A balance in arrears is not credited to
+  the household as liquidity it gained.
+- **missed_dd_events** = DD months whose collection failed. These are counted and stay unpriced
+  (GAP-4).
+
+**P9.** On the first value-run book carrying the rows, `control_years` is exactly 0 on at least 95% of
+the paired household-years in both scored arms. Arms change prices, not methods. Methods move only
+through a DD-shock cancellation or a debt meter.
+**P10.** `downside_surprise_gbp` is measured on between 40% and 80% of paired household-years, which
+is the whole-year level-DD share. Its arm-minus-control delta is nonzero on more than half of those.
+**P11.** `cash_flow_gbp_months` is measured on at least 95% of paired household-years, and its delta
+is nonzero on more than half of them.
+**P12.** The verdict still reads "we cannot tell" or "worse", never "better". `floor` stays in
+unmeasured needs because it is still not written. `certainty` stays there too because some years
+are not whole-year level DD. `cash_flow` and `control` leave the unmeasured list on household-years
+where the rows pair. **If the page shows "better", or loses `floor`, the scorer is reading something
+the run did not write.**
