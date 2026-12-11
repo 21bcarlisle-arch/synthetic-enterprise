@@ -45,6 +45,24 @@ contracted rate is the same. It is not run here.
 If it holds, the margin-feedback surcharge is a flat-rules-only mechanism. In that case EP5 item 3 can move the
 thesis measure only through the control arm, which is the direction that does not flatter the value arm.
 
+**Proven, same day (claim `ep5-surcharge-inert-on-value-arms`).** The unit run is
+`tests/company/pricing/test_the_margin_surcharge_reaches_the_price_only_where_no_arm_prices.py`. On a renewal the
+arm prices (`arm_base_source == "term_cost"`), the contracted rate is the same either side of
+`FEEDBACK_LOSS_THRESHOLD`, under both the value arm and the level arm, at four term starts. The surcharge is still
+logged, though it reaches no price. The surcharge does reach the rate on the control arm, and on any arm renewal the
+arm leaves unpriced (for example, one with no settled history). Both sides of that split are asserted. A mutation
+that lets the arm's rate depend on the rate it is handed turns 8 of the 11 cases red.
+
+On this after leg, all **46** surcharged arm renewals (value 14 + 12, level 10 + 10) were priced over by the arm. None
+was declined or left unpriced, so on these arms the surcharge was inert on every row. Matching needs care: writer 2
+logs `customer_id` (`PROS-…g`, `…_3`) and the arm logs `billing_account`.
+
+**Scoping routes 2–4.** Writer 1's portfolio premium sits ahead of the arm too. A probe with portfolio margin rates
+of +2%, −10% and +30% moves the control rate (82.92 / 87.75 / 80.50) and leaves both arms flat (253.59 and 145.59).
+So route 2 is inert on arm-priced renewals for the same reason. Route 3 (writer 3) also sits ahead of the arm and is
+expected to behave the same way, but it has not been run. On arm-priced renewals, routes 1–3 reach the thesis
+measure only through the control arm.
+
 ## Decision: `run_phase2b.PRIOR_TERM_MARGIN_AT_PUBLISHED_RUNS` defaults to **True**
 
 - **Off is a wall breach, not a neutral setting.** Off hands every renewal the term's RF cost. No month of a
