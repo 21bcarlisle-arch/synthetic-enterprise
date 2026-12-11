@@ -170,3 +170,35 @@ lag, where `_walk_bound` waits for gas, untouched. So the fix belongs in the pos
 re-settle shape above, and it should be sized on a book's numbers before it is cut. Built instead: the
 book tool's `--meter-debt-leaves-the-ladder` flag and its `meter_accounts.json` (see the B1B finding).
 B1 stays open.
+
+**B1c read on the harness, and two more routes to "recovered twice" (2026-12-11, late worker tick).**
+The switch-on low book (`ep4-b1b-low-switch-on-at-59f1bbda0`) was queued at 22:59 and the switch-off rerun
+is still held, so nothing was read off a book this tick. Probes: `/var/tmp/ep4-b1c/probe{,2}.py`, on the
+deduction harness's `_run(1.0)`, run from the repo root.
+- **B1c is real on the harness, at 1 of 8 moved accounts.** RESI00012 moved on 2020-11-29 with GBP 443.54.
+  Three pre-move bills were drawn as late successes whose cash is valued after the move (days_late 90, 74,
+  46). A late success crosses with its bill in `record_period`, so `repays_through_plan`, which withdraws
+  only a held lump, never sees it. The meter also recovers the full 443.54. Whether the low book has any
+  such account is read off `meter_accounts.json` (days_late, settled_on) when the switch-on book lands.
+- **A, the closed-account write-off reads a ledger without that walk's deductions.** All 8 moved accounts
+  end the harness in credit by exactly what their meter took. For example, RESI00015 was billed 1,440,
+  received 1,440 in cash including 120 from the meter, and 120 was written off on 2021-12-14. The harness
+  bills nothing after Dec 2020, so each account counts as closed a year on. `_read_meter_recoveries` posts
+  deductions only at the END of a walk, after every step in it, so the write-off step on 12-14 counted
+  the meter's debt as owed. This is harness-shaped, because the harness walks nothing for a year. In a book
+  the gap is at most one walk's deductions at a closed account's write-off. It is the same class as the
+  `_meter_carried` dating fix, but on the write-off path. It is not built: the fix is to post deductions
+  valued on or before each step before taking it, which changes every meter account's walk. That needs the
+  book's numbers first.
+- **B1d, built: the world's meter kept deducting after the household left.** `meter_recoveries` had no
+  end. A departed household kept repaying through a meter at a premise it no longer lived at, and the desk
+  posted that as cash. This was found by reading the code; how many book accounts it touches is not
+  measured. K8: `debt_and_collections.md`, "When the household leaves, the meter stops recovering its
+  debt". The source is Citizens Advice on moving home (the supplier clears the meter's debt for the new
+  occupier). When deductions stop is GAP B1d-1. Built: `HouseholdPlanBook.record_supply_end`, told by
+  `LivePaymentTriad.close_account`. `get_meter_recoveries` reads `recovery_ends_after`, the earlier of a
+  pause and the last day supplied. Controls: `test_a_meter_takes_no_deduction_after_its_household_left`
+  (left, stayed, paused-then-left) and `test_closing_an_account_tells_the_meter_the_last_day_supplied`.
+  Three mutations each red one: the seam ignoring the leaving, the later of pause and leaving taken, and
+  the close not told. The queued switch-on book runs at 59f1bbda0 and does NOT carry this.
+B1 stays open: the run-loop lag, B1c and A all wait on the switch-on book's `meter_accounts.json`.

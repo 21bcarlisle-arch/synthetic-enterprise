@@ -210,6 +210,9 @@ class HouseholdPlanBook:
         #: account -> the first day of the first month it was billed while its drawn channel was
         #: prepayment: its stock meter reports from then (energy_vulnerability_observables s.7a).
         self._prepaying_since: dict[str, dt.date] = {}
+        #: account -> the last day it was supplied. No meter deduction falls due after it: the debt
+        #: is the departed customer's, not the next occupier's (debt_and_collections.md, EP4 B1d).
+        self._supply_ended: dict[str, dt.date] = {}
 
     def record_meter(self, account_id: str, moved_on: dt.date, debt_gbp: float) -> None:
         """The household's meter was changed to prepayment for debt (payment_method_dynamics)."""
@@ -229,6 +232,17 @@ class HouseholdPlanBook:
 
     def recovery_suspended_after(self, account_id: str) -> Optional[dt.date]:
         return self._recovery_suspended.get(account_id)
+
+    def record_supply_end(self, account_id: str, last_supplied: dt.date) -> None:
+        """The household left: `last_supplied` was its last day on supply. The first end told stands."""
+        self._supply_ended.setdefault(account_id, last_supplied)
+
+    def recovery_ends_after(self, account_id: str) -> Optional[dt.date]:
+        """The last day a deduction can fall due on this account's meter: the earlier of a pause
+        (C37) and the last day supplied. None while neither is known."""
+        ends = [d for d in (self._recovery_suspended.get(account_id),
+                            self._supply_ended.get(account_id)) if d is not None]
+        return min(ends) if ends else None
 
     def meter_of(self, account_id: str) -> Optional[tuple[dt.date, float]]:
         return self._meters.get(account_id)

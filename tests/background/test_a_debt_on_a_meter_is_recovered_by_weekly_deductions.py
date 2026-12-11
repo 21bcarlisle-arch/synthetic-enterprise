@@ -108,3 +108,37 @@ def test_a_lump_for_a_bill_before_the_move_is_withdrawn():
     assert book.repays_through_plan("A", date(2020, 3, 28), date(2020, 7, 1))
     assert not book.repays_through_plan("A", date(2020, 5, 28), date(2020, 7, 1))
     assert not book.repays_through_plan("B", date(2020, 3, 28), date(2020, 7, 1))
+
+
+def test_a_meter_takes_no_deduction_after_its_household_left():
+    """EP4 B1d. Defect named: the meter kept taking the departed household's debt from top-ups at a
+    premise it no longer lived at, with no end, and the desk posted it as cash. The partition is
+    asserted together (left, stayed, paused before leaving), so a seam that stops every meter, or
+    none, reds it."""
+    from company.interfaces.sim_interface import LiveSimInterface
+    book = HouseholdPlanBook()
+    seam = LiveSimInterface(household_plans=book)
+    moved, through = date(2024, 1, 1), date(2024, 12, 31)
+    for acc in ("LEFT", "STAYED", "PAUSED"):
+        book.record_meter(acc, moved, 300.0)
+    book.record_supply_end("LEFT", date(2024, 2, 20))
+    book.suspend_recovery("PAUSED", date(2024, 1, 20))
+    book.record_supply_end("PAUSED", date(2024, 3, 1))
+    dues = {acc: [r["due"] for r in seam.get_meter_recoveries(acc, moved.isoformat(), 300.0,
+                                                               through.isoformat())]
+            for acc in ("LEFT", "STAYED", "PAUSED")}
+    assert dues["LEFT"] and max(dues["LEFT"]) <= "2024-02-20", dues["LEFT"]
+    assert len(dues["LEFT"]) < len(dues["STAYED"]), "the household that stayed must go on paying"
+    assert max(dues["STAYED"]) > "2024-02-20"
+    assert dues["PAUSED"] and max(dues["PAUSED"]) <= "2024-01-20", "the earlier of pause and leaving"
+
+
+def test_closing_an_account_tells_the_meter_the_last_day_supplied():
+    """EP4 B1d. Defect named: the run closes the account but the world's meter is never told, so
+    the seam's bound above is never reached in a book."""
+    triad = LivePaymentTriad()
+    triad.close_account("RESI00007", date(2024, 3, 14), last_supplied=date(2024, 2, 20))
+    triad.close_account("RESI00008", date(2024, 3, 14))
+    ends = triad._household_plans._supply_ended
+    assert ends.get("ACC-RESI00007") == date(2024, 2, 20)
+    assert "ACC-RESI00008" not in ends, "no last day supplied was told, so none may be assumed"

@@ -2094,3 +2094,20 @@ walk the carried debt read low and the hold let go early.
 
 The run-loop defect that draws post-move bills on credit is world-side (`background/live_payment_triad.py`)
 and is recorded in the finding. It is not fixed here.
+
+### When the household leaves, the meter stops recovering its debt (2026-12-11, K8 for EP4 B1d)
+**PRACTICE.** Citizens Advice, *Moving home: dealing with your energy supply*
+(https://www.citizensadvice.org.uk/consumer/energy-supply/energy-and-your-home/moving-house/moving-home-gas-and-electricity-supplies/,
+read as a search summary): on moving in, the supplier should clear any debt left on the meter, so the
+new occupier does not pay it. The debt is the departing customer's and goes to their final account.
+The REC Debt Assignment Protocol (row 4c above) moves meter debt with the customer on a supplier switch,
+not with the premises.
+**GAP B1d-1.** No text gives the day the deduction stops. The build stops it on the last day supplied,
+which errs toward the household (F11): a deduction after that day is taken from someone else's top-up.
+**What our code did, and does.** `simulation.payment_method_dynamics.meter_recoveries` took weekly
+deductions until the moved debt was recovered, with no end. A household that left kept paying its debt
+through a meter it no longer used, and the desk posted that as cash. This is read from the code; how
+many book accounts it touches is not yet measured.
+Now `HouseholdPlanBook.record_supply_end` is told by `LivePaymentTriad.close_account`, and the seam's
+`get_meter_recoveries` takes no deduction after the last day supplied. What is left goes to the
+closed-account write-off a year after the final bill, as any other final-account debt.

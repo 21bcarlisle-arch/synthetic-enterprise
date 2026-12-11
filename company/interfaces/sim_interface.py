@@ -901,8 +901,9 @@ class LiveSimInterface(SimInterface):
         from simulation.payment_method_dynamics import meter_recoveries
         fuel = (self._household_plans.fuel_of(account_id) if self._household_plans is not None
                 else "electricity")
+        # A pause, or the household leaving supply: no deduction falls due after either (EP4 B1d).
         paused = (None if self._household_plans is None
-                  else self._household_plans.recovery_suspended_after(account_id))
+                  else self._household_plans.recovery_ends_after(account_id))
         return meter_recoveries(debt, dt.date.fromisoformat(str(moved_on)),
                                 dt.date.fromisoformat(str(through)), fuel, suspended_after=paused)
 

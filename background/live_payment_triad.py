@@ -1337,6 +1337,8 @@ class LivePaymentTriad:
         is taken at a premise it no longer supplies (`note_supply_ended`, 2026-11-23)."""
         self._closed_households[household] = final_bill_due
         if last_supplied is not None:
+            # The meter stops taking the departed customer's debt (EP4 B1d).
+            self._household_plans.record_supply_end(account_of(household), last_supplied)
             for consumer in (self._consumer, self._cf_consumer):
                 consumer.collections_journeys.note_supply_ended(account_of(household), last_supplied)
 
