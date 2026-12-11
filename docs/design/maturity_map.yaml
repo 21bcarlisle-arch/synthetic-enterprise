@@ -148,7 +148,7 @@
   provenance: proposal
   records_rehomed: [evidence]
   file_scope: [docs/design, simulation/premise_demand.py, tests/simulation/test_premise_demand.py]
-  simplifications_count: 6
+  simplifications_count: 7
   expert_hour: {status: not_attempted, last: null, findings: []}
   real_world_twin: "GB weather-driven demand and price physics -- coherent national signal, feasible regional deviation, premise-level response, price as the output of the merit order"
   depends_on: [W1_4_regional_weather_field]

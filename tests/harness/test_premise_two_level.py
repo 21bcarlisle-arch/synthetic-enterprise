@@ -3399,8 +3399,10 @@ def test_FAIL_OPEN_2_a_non_finite_value_reaching_a_BAND_is_a_FAIL_not_a_PASS():
 
 def test_FAIL_OPEN_3_PC1_as_a_generator_INPUT_is_detected_mechanically():
     """The tautology guard, read off the wiring's own source rather than trusted
-    from a flag. L2.1's large-N anchor is the published PC1 shape; for a path that
-    CONSUMES PC1, a large-N pass would be tautological.
+    from a flag. Any large-N cell anchored on the published PC1 shape would be
+    tautological for a path that CONSUMES PC1. (L2.1 itself is NOT PC1-anchored: it
+    reads peak/mean only. Corrected 2026-12-11; the PC1 cell is unbuilt, see
+    docs/design/frame/W1_5_premise_demand_shape_DISCOVER_2026-12-11.md.)
 
     Checked on the BUILDER FUNCTIONS. Two near-misses are pinned below, because
     both were live in this file before being measured: a module-level IMPORT scan
