@@ -117,6 +117,11 @@ interannual standard deviation is 3.4-4.1% of the annual yield. These are modell
 well-maintained arrays, so they sit above the fleet's measured median. Raw output:
 168 rows, kept with the draft.
 
+**The world's own generation, measured against this table (2026-12-11).** `premise_trace.pv_generation_kwh`
+on the real archive at 53°N gives 1,127-1,352 kWh/kWp facing south (cells C1-C4, 2016-2024). That is
+1.27-1.53× Manchester's 886 here, with E-W at 0.72 of south and N at 0.40, both under this table's ranges.
+The excess is in the world's sunlight, not in the panel. See `docs/staging/SEAT_FINDING_THE_WORLDS_PV_YIELDS_HALF_AGAIN_THE_PUBLISHED_FIGURE_AND_ITS_SUNLIGHT_IS_TOO_STRONG_2026-12-11.md`.
+
 - Earlier reported PVGIS set (Dunsop Bridge, 35°, via Sunsave): S 921, W 754 (0.82), E 739 (0.80),
   N 526 (0.57).
 - **Measured fleet, DESNZ FiT median PV load factor**: 10.5% (2011/12) … 10.3% (2019/20), 10.4%

@@ -145,6 +145,9 @@ Neither is the wind gap, and neither should be read as one:
   is a self-contained change with no effect on historical demand.
 - **Solar gain needs no repair, only resolution.** It is correct in structure and material in size;
   what it lacks is cells and orientation, and both are additive rather than corrective.
+  *Correction, 2026-12-11:* the size was never checked against a published irradiation. The world's GHI is
+  1,184-1,325 kWh/m²/yr at 53°N, where a PVGIS-implied figure is about 900-950 [derived]. So solar gain
+  may need repair in level, not only resolution. See `docs/staging/SEAT_FINDING_THE_WORLDS_PV_YIELDS_HALF_AGAIN_THE_PUBLISHED_FIGURE_AND_ITS_SUNLIGHT_IS_TOO_STRONG_2026-12-11.md`.
 
 ## Limits
 

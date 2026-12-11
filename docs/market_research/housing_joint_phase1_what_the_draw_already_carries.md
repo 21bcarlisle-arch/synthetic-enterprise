@@ -168,3 +168,22 @@ smaller one (F11), and we publish the larger one here, beside it.
 not a response the world gives: a household that turned down would not see the saving in its meter. Making the
 world's efficiency depend on flow is a fidelity change that moves gas totals, so it needs its own measured step.
 The other lever ceilings are still owed, and W2_18 stays at L1.
+
+## 2026-12-11: the PV lever's ceiling is held, because the world's sun is too strong
+
+**What it would be.** For a house with its own roof, the kWh a year that one kWp would generate on that roof's
+facing, in its weather. Flats would get none. The array size the roof can take is a GAP, because roof area is not on
+the record (the ruling's expected gap), so the ceiling would be published per kWp.
+
+**Why it was not built.** Printed at real inputs before building, the world's yield facing south is 1,127-1,352
+kWh/kWp (C1-C4, 2016-2024). PVGIS gives 886 at the same latitude, and the FiT fleet's measured median is 806-920
+(`pv_roofs_orientation_and_yield_2026-10-25.md` §5). A ceiling built on that physics would be 1.3-1.5× too large
+on every roof. The cause is upstream, in the reconstructed irradiance: its clear-sky envelope is 6% high, Kasten-Czeplak
+is applied to daily-mean cloud, and the plane-of-array ratio is 1.28. The same irradiance is the thermal model's
+solar gain, so heating gas is probably understated too. Filed as `docs/staging/SEAT_FINDING_THE_WORLDS_PV_YIELDS_HALF_AGAIN_THE_PUBLISHED_FIGURE_AND_ITS_SUNLIGHT_IS_TOO_STRONG_2026-12-11.md` (W1 lane).
+
+**What follows.** The PV ceiling is a short build once the sun matches a sourced annual irradiation. The battery
+ceiling is conditional on PV, so it waits too. The insulation ceiling is the next lever this page can take
+without that fix. It has its own prior defect to check first: the NEED scheme-flag misread
+(`need_insulation_flags_count_scheme_installs_not_insulated_homes_2026-11-11.md`). W2_18 stays at L1.
+
