@@ -263,6 +263,66 @@ reports the reading.
 - **GAP-E3.** Whether the gradient applies to the RMI stock definition (on a default tariff for 3+ years) as it does
   to the survey's 12-month action definition. The world's bins are RMI-anchored and the gradient is from the survey.
 
+### 9.10 The three engagement types and the monthly time-pressure state (K8 for step 1b(b, c), 11 Dec)
+
+*Written before the build. This is the knowledge page cited by the step 1b(b, c) commit. Neither part changes any
+run output: no behaviour reads the type or the state until step 2 (design §8).*
+
+**What the rules require.** None apply. Both are properties of the world's households, not supplier capabilities.
+
+**What is published (re-read from the pages on file, not re-fetched).**
+- Class shares (first page §9.1): Ndebele, Marsh and Scarpa 2019, New Zealand, n = 224: 40% bill-focused with a
+  status-quo effect, 46% multi-attribute, 14% captive (S). Ofgem/Ipsos 2021 engagement tiers, GB: 41% / 39% / 20%
+  (P shares). No GB latent-class choice model reports class shares (GAP-C1).
+- Time pressure (§9.3): in the Big Switch, "TBS was a very busy period: strongly agree" moved the chance of switching
+  by **−25.1 points** (average marginal effect, Deller et al., Table 3), at a 41.9% base among survey respondents.
+  The Reengagement trial (§9.4) found 14% of non-switchers switching six months later on a fresh offer.
+- **Not published on any page read:** what share of household-months are "a very busy period", and how long the
+  state lasts. On 11 Dec the working paper's descriptive table could not be fetched: UEA Eprints refused automated
+  access, and the CCP document path returned 404.
+
+**The choices the design makes, and why.**
+1. **Three types, least engaged first: captive, bill-driven inert, multi-attribute.** The Ofgem engaged tier maps to
+   multi-attribute, the middle tier to bill-driven inert, and the lowest tier to captive. The mapping is D: the two
+   instruments are different.
+2. **Shares: captive 0.17, multi-attribute 0.435 (the two sources' midpoints), bill-driven 0.395 (the remainder,
+   inside its 0.39-0.40 range).** The range is carried beside the shares as an evidence range.
+3. **Keyed on the one engagement latent, deterministically.** The type is a band of the household's
+   `engagement_propensity_for_customer`, which has been age- and grade-coupled since step 1b(a). That is the same
+   value the world's renewal behaviour reads, at the run's own seed. The propensity is uniform in the population, so
+   the shares are exact. The world keeps one engagement truth: every captive household is DISENGAGED, and every
+   multi-attribute household is ACTIVE. Whether membership should be a noisy function of the latent is part of
+   GAP-C1. A deterministic band makes the type more visible through engagement behaviour, which errs toward our
+   thesis. Step 2, which first makes the type act, should test a noisy assignment against it.
+4. **The type moves no weight and no barrier in step 1b.** "High β_cost, high barrier" and "barrier above any
+   realistic saving" (design §2) need part-worths by class, and none is published for GB (GAP-C1). The type is a
+   segment that the scorer reports by, and nothing reads it.
+5. **Time pressure is a monthly state in the barrier, not in β** (design §9 row 4). It is drawn on its own substream
+   keyed by (household, year, month), independent of every weight and of the type.
+6. **Its share is `None` (GAP-T1), so the state is "we cannot tell", never False.** False would assert a zero share,
+   which the −25.1 points rules out (K2). A caller that sweeps a share passes it explicitly. The −25.1 points is kept
+   as step 2's grading target. It is not a multiplier.
+7. **Independence across months (GAP-T2).** Persistence is unpublished. Independence is the simplest state that lets
+   a later offer find a household an earlier one missed, which is the Reengagement contrast. A persistent state would
+   lower that chance. Step 2 should sweep persistence once a share exists.
+
+**Printed before the build** (40,000 ids at the run seed; types by covariate cell):
+
+| pensioner, C2DE | weight | captive | bill-driven inert | multi-attribute |
+|---|---|---|---|---|
+| no, no | 0.421 | 0.107 | 0.357 | 0.536 |
+| no, yes | 0.269 | 0.202 | 0.423 | 0.375 |
+| yes, no | 0.188 | 0.181 | 0.407 | 0.412 |
+| yes, yes | 0.121 | 0.296 | 0.452 | 0.252 |
+| population | 1.000 | 0.170 | 0.396 | 0.435 |
+
+**GAPs added.**
+- **GAP-T1.** The share of GB household-months that are "a very busy period". The first source to try is Deller et
+  al. (2021), the descriptive table of the Big Switch survey sample (n = 7,363). That sample is opted-in and more
+  engaged than the population.
+- **GAP-T2.** How long the time-pressure state lasts, and whether it correlates with who the household is (working
+  parents, carers). It is uncorrelated here and lives in the noise.
+
 ## Sources read by this pass and not listed on the first page
 
 - Rommel, J., Sagebiel, J. and Müller, J. R. (2015), *Quality uncertainty and the market for renewable energy:

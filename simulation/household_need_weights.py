@@ -131,6 +131,74 @@ MEDIAN_MONTHLY_DISPOSABLE_INCOME = (MONTHLY_DISPOSABLE_INCOME_BY_DECILE[5]
                                     + MONTHLY_DISPOSABLE_INCOME_BY_DECILE[6]) / 2.0
 
 # ---------------------------------------------------------------------------------------------------
+# Engagement type and time pressure (design §2 mixture, §9 rows 2, 4, 11). K8 for step 1b(b, c):
+# docs/market_research/how_gb_households_weigh_their_needs_second_pass_2026-12-10.md §9.10.
+# ---------------------------------------------------------------------------------------------------
+#: Least engaged first, so a type is a band of the ONE engagement latent: the world keeps one engagement
+#: truth, not two (design §2). Keyed on the age- and grade-coupled propensity, never on the old uniform roll.
+ENGAGEMENT_TYPES: Tuple[str, ...] = ("captive", "bill_driven_inert", "multi_attribute")
+#: docs/market_research/how_gb_households_weigh_price_against_hassle_certainty_control_and_carbon_2026-12-09.md §9.1;
+#: EVIDENCE RANGE: Ndebele, Marsh and Scarpa 2019 (NZ: 14 / 40 / 46) to Ofgem/Ipsos 2021 tiers (GB: 20 / 39 / 41).
+ENGAGEMENT_TYPE_SHARE_RANGE: Dict[str, Tuple[float, float]] = {
+    "captive": (0.14, 0.20), "bill_driven_inert": (0.39, 0.40), "multi_attribute": (0.41, 0.46)}
+#: The midpoint of the two sources (A, GAP-C1: no GB latent-class shares). Captive and multi-attribute are the
+#: midpoints; bill-driven is the remainder, inside its own range.
+#: docs/market_research/how_gb_households_weigh_their_needs_second_pass_2026-12-10.md §9.10.
+ENGAGEMENT_TYPE_SHARE: Dict[str, float] = {"captive": 0.17, "multi_attribute": 0.435}
+ENGAGEMENT_TYPE_SHARE["bill_driven_inert"] = 1.0 - ENGAGEMENT_TYPE_SHARE["captive"] - ENGAGEMENT_TYPE_SHARE["multi_attribute"]
+assert all(lo <= ENGAGEMENT_TYPE_SHARE[t] <= hi for t, (lo, hi) in ENGAGEMENT_TYPE_SHARE_RANGE.items())
+#: What each type does to the weights and the barrier (design §2) is step 2's: no GB part-worth by class exists
+#: (GAP-C1), so in step 1b the type is a label the scorer segments by and nothing reads.
+ENGAGEMENT_TYPE_EFFECT_GAP = ("GAP-C1 (K8 §9.1): no GB latent-class part-worths; the type moves no weight and no "
+                              "barrier until step 2 fits the barrier against the trial contrasts")
+
+
+def engagement_type_for(propensity: float) -> str:
+    """The type a propensity in [0, 1) falls in. The propensity is uniform in the population, so the shares
+    are exact; it is monotone, so the captive are the least engaged and the multi-attribute the most."""
+    if not 0.0 <= propensity < 1.0:
+        raise ValueError(f"engagement propensity {propensity!r} is outside [0, 1)")
+    edge = 0.0
+    for t in ENGAGEMENT_TYPES[:-1]:
+        edge += ENGAGEMENT_TYPE_SHARE[t]
+        if propensity < edge:
+            return t
+    return ENGAGEMENT_TYPES[-1]
+
+
+#: docs/market_research/how_gb_households_weigh_their_needs_second_pass_2026-12-10.md §9.3 (Deller et al. 2021,
+#: Table 3, n = 7,363): "TBS was a very busy period: strongly agree" moved the chance of switching by -25.1
+#: points, at a 41.9% base among survey respondents. A TIMING effect on acting, so it sits in the barrier,
+#: never in beta (design §9 row 4). It is step 2's grading target, not a multiplier this module applies.
+TIME_PRESSURE_SWITCH_EFFECT_POINTS = -25.1
+#: The share of household-months in the very-busy state is not published on any page read (§9.10 GAP-T1); the
+#: paper's descriptive table was not reachable on 11 Dec. None, so no run can read a picked share as evidence.
+TIME_PRESSURE_MONTHLY_SHARE: Optional[float] = None
+TIME_PRESSURE_MONTHLY_SHARE_GAP = ("GAP-T1 (second pass §9.10): the share of household-months that are 'a very busy "
+                                   "period' is unpublished; Deller et al. Table 1 may carry the Big Switch sample's")
+
+
+def time_pressure_draw(customer_id: str, year: int, month: int, base_seed: Optional[int] = None) -> float:
+    """h's uniform draw for one calendar month, on its own substream. Independent across months (GAP-T2: the
+    state's persistence is unpublished; independence is the choice that lets a later offer find a household an
+    earlier one missed, the Reengagement contrast of §9.4). In the state iff draw < the month's share."""
+    if not 1 <= month <= 12:
+        raise ValueError(f"month {month!r} is not 1-12")
+    return _u(customer_id, f"time_pressure:{year:04d}-{month:02d}", base_seed)
+
+
+def time_pressured(customer_id: str, year: int, month: int, base_seed: Optional[int] = None,
+                   share: Optional[float] = TIME_PRESSURE_MONTHLY_SHARE) -> Optional[bool]:
+    """Whether h is in the very-busy state this month. None while the share is a GAP: "we cannot tell", never
+    False, because False would assert a zero share that §9.3's -25.1 points rules out (K2)."""
+    if share is None:
+        return None
+    if not 0.0 <= share <= 1.0:
+        raise ValueError(f"time-pressure share {share!r} is outside [0, 1]")
+    return time_pressure_draw(customer_id, year, month, base_seed) < share
+
+
+# ---------------------------------------------------------------------------------------------------
 # N4 control (§1.4, §4.2).
 # ---------------------------------------------------------------------------------------------------
 #: P(v > 0): 0.30 (A, 0.25-0.41), from 26-41% citing control by payment method, shrunk (page §4.2).
@@ -353,6 +421,13 @@ class NeedWeightAttributes:
     pensioner_present: bool                # dwelling_records.composition_cuts_for / PhysicalLayer
     payment_channel: str                   # household_segments.payment_channel_for_customer value
     green_stance: str                      # population_draw.Cohort.green_stance
+    #: household_segments.engagement_propensity_for_customer (age- and grade-coupled since 052cb09e8).
+    #: None = not gathered; the engagement type is then UNMEASURED, never a default type (K2).
+    engagement_propensity: Optional[float] = None
+
+    @property
+    def engagement_type(self) -> Optional[str]:
+        return None if self.engagement_propensity is None else engagement_type_for(self.engagement_propensity)
 
     @property
     def is_structurally_negative(self) -> bool:
@@ -388,7 +463,10 @@ def attributes_for_customer(customer_id: str, base_seed: int = 0, *,
     event state on `household.Household`; a caller holding the household passes its current value."""
     from simulation.dwelling_records import composition_cuts_for
     from simulation.household_budget import draw_household_budget
-    from simulation.household_segments import payment_channel_for_customer
+    from simulation.household_segments import (
+        engagement_propensity_for_customer,
+        payment_channel_for_customer,
+    )
     from simulation.population_draw import assign_cohort
     from simulation.vulnerability_state import vulnerability_state
 
@@ -405,6 +483,7 @@ def attributes_for_customer(customer_id: str, base_seed: int = 0, *,
         pensioner_present=pensioner,
         payment_channel=payment_channel_for_customer(customer_id).value,
         green_stance=assign_cohort(customer_id, base_seed).green_stance,
+        engagement_propensity=engagement_propensity_for_customer(customer_id),
     )
 
 
@@ -494,6 +573,10 @@ class HouseholdNeedDraw:
     @property
     def precarity_band(self) -> str:
         return self.attributes.precarity_band
+
+    @property
+    def engagement_type(self) -> Optional[str]:
+        return self.attributes.engagement_type
 
     @property
     def under_money_pressure(self) -> bool:
@@ -706,13 +789,21 @@ def _shares(signs: Sequence[int]) -> Shares:
     return Shares(n, sum(s > 0 for s in signs) / n, sum(s == 0 for s in signs) / n, sum(s < 0 for s in signs) / n)
 
 
-#: The segments design §6 item 3 asks for that the world holds today. Engagement type arrives with step 1b
-#: (the engagement_propensity fidelity fix, design §9 row 2).
-SEGMENTS = ("precarity_band", "payment_channel")
+#: The segments design §6 item 3 asks for that the world holds today.
+SEGMENTS = ("precarity_band", "payment_channel", "engagement_type")
+
+#: A household whose engagement propensity was not gathered is its own group, never folded into a type.
+ENGAGEMENT_TYPE_UNMEASURED = "unmeasured"
 
 
 def _segment_of(o: HouseholdArmOutcome, segment: str) -> str:
-    return o.draw.precarity_band if segment == "precarity_band" else o.draw.attributes.payment_channel
+    if segment == "precarity_band":
+        return o.draw.precarity_band
+    if segment == "payment_channel":
+        return o.draw.attributes.payment_channel
+    if segment == "engagement_type":
+        return o.draw.engagement_type or ENGAGEMENT_TYPE_UNMEASURED
+    raise KeyError(segment)
 
 
 @dataclass
