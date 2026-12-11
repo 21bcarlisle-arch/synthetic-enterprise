@@ -1,9 +1,81 @@
 {
- "generated_at": "2026-12-11T12:28:51.131275+00:00",
+ "generated_at": "2026-12-11T15:27:21.465963+00:00",
  "seat": "delivery",
  "what_it_did": {
   "available": true,
   "commits": [
+   {
+    "sha": "76b895026",
+    "at": "2026-12-11T15:22:16Z",
+    "subject": "EP1 I1 gains its persistence baseline and EP1's own basis (G1, G2 of the 12-11 seat finding). Per cut, ep1_held_back_ranking now also grades EP1 minus persistence (I1 alone: each account's settled margin per year to the cut, no hazard, no legs key), paired on EP1's own pairs with the jackknife 95% interval, and both EP1 and that difference against held-back margin net of all costs (cost-to-serve rebuilt on the held-back records only). The report's held-back section prints the three terms under the I1 table. The control withholds one account from EP1 and fails if persistence is graded on any other pairs (mutation: persistence over every backtest forecast reds it). Not yet measured on a full run: launched next as a long job",
+    "substantive": true
+   },
+   {
+    "sha": "ed827758b",
+    "at": "2026-12-11T14:57:15Z",
+    "subject": "EP4 B1 rerun queued at f8c18db1c3 (longjob-ep4-b1-low-at-f8c18db1c3), and its baseline read before it runs. At 94462e3c5d the low book's 14 prepayment exits have 15 later journeys: 6 at or below the moved debt and 9 above it, on 9 accounts. The seat's prediction that \"fewer than half reopen on an excess\" was already false at the old code. Corrected prediction: 0 within, and 9 to 14 accounts open on an excess, each still dunning the meter's debt (070 plan 1,002.29 vs 957.98 moved; 518 2,786.06 vs 2,642.83), so B1 closes only with B1b",
+    "substantive": false
+   },
+   {
+    "sha": "f8c18db1c",
+    "at": "2026-12-11T14:47:46Z",
+    "subject": "EP4 B1: debt moved onto a prepayment meter leaves the credit ladder. A new journey is held while the overdue is no more than what the meter still carries (debt moved less deductions recovered), so the meter's own debt is not dunned again and no second plan is agreed on it (ACC-SYN-2016-012, low book: reopened 2017-04-18 at the moved GBP 384.11, day 215, top rung)",
+    "substantive": true
+   },
+   {
+    "sha": "335596ee5",
+    "at": "2026-12-11T14:21:27Z",
+    "subject": "EP4 default-setting book: released to its successor. The book is queued at 94462e3c5d (3ab3e49ad0) and its artefact does not exist yet; the read is carried by ep4-default-book-at-94462e3c5d-read, so no second copy is launched",
+    "substantive": false
+   },
+   {
+    "sha": "a5c09520c",
+    "at": "2026-12-11T14:18:21Z",
+    "subject": "EP5 value pair pre-registered on two new books (61101, 61102; dice 15151/16161) at 44b280ca01, before either runs. More dice on 61118 cannot settle the reading: each household's member - control correlates at 0.86 between its two dice, and the second die narrowed the 95% interval by 4% (11.66/12.00 -> 11.35)",
+    "substantive": false
+   },
+   {
+    "sha": "44b280ca0",
+    "at": "2026-12-11T14:15:44Z",
+    "subject": "EP5 value pair driver lands in the tree: value arm against the flat-rules twin (and the level arm) inside one run, refusing an arm without ep5_cost_by_month and a member/control pair produced under different pins. Recorded as deliberately dormant in the orphan baseline: it is run by hand through background.launch_long_job, so nothing imports it",
+    "substantive": true
+   },
+   {
+    "sha": "2262061cd",
+    "at": "2026-12-11T13:47:11Z",
+    "subject": "EP5: the margin surcharge reaches no price on a renewal the value or level arm prices. The arm re-prices from the term's own cost, so writer 2's surcharge is logged and overwritten; it moves the rate on the control and on an arm's unpriced renewal only. All 46 surcharged arm renewals in the after leg were arm-priced, which is why value and level nets matched to the penny",
+    "substantive": true
+   },
+   {
+    "sha": "3ab3e49ad",
+    "at": "2026-12-11T13:39:39Z",
+    "subject": "EP4 bad-debt attribution: the shipped default setting is queued at the pair's code 94462e3c5d (one variable), and its readout is recorded before the run",
+    "substantive": false
+   },
+   {
+    "sha": "c55077d0c",
+    "at": "2026-12-11T13:37:25Z",
+    "subject": "EP4 B2: a plan holds only the debt it covers. A bill missed under an ACTIVE plan is ongoing use the plan assumed paid; it breaks the plan that day and the journey reopens, where before the desk stayed blind until the household reappeared (ACC-SYN-2016-070, GBP 1,619.42 at day 336)",
+    "substantive": true
+   },
+   {
+    "sha": "58135a688",
+    "at": "2026-12-11T12:57:23Z",
+    "subject": "delivery seat: merge origin/main into the direction landing (upstream does not touch its paths)",
+    "substantive": false
+   },
+   {
+    "sha": "019383383",
+    "at": "2026-12-11T12:55:27Z",
+    "subject": "[FOR-THE-DIRECTOR] outside-the-23-oct-ruling-it-touches: delivery seat: direction for the next stretch",
+    "substantive": false
+   },
+   {
+    "sha": "ad09063a1",
+    "at": "2026-12-11T12:36:15Z",
+    "subject": "B8 remedy 2 (Q4) behind its own default-off switch: the slope's own move reads the household's own payment method's default, learned and applied alike; it would price clean prepayment lower, never higher, and the pair is pre-registered to queue behind remedy 1's",
+    "substantive": true
+   },
    {
     "sha": "c76fe10da",
     "at": "2026-12-11T12:07:52Z",
@@ -171,157 +243,73 @@
     "at": "2026-12-11T04:51:03Z",
     "subject": "Stochastic world step 4a: the power residual is drawn as A.8 fitted it, default OFF, and its prereg grade passes PRE except a slow component and fails POST on phi, p1 and p99",
     "substantive": true
-   },
-   {
-    "sha": "093197478",
-    "at": "2026-12-11T04:37:26Z",
-    "subject": "Household utility step 2, knowledge first: the busy-month share is read from the Big Switch survey (0.169, shift 1.18 logit), and the trial contrasts pin the collective switch's hassle at 1.8-2.2 logit, not in pounds",
-    "substantive": true
-   },
-   {
-    "sha": "4795debd2",
-    "at": "2026-12-11T04:18:58Z",
-    "subject": "value-run-dd-floor-and-minutes-records is disposed: ea53f33ddd landed its part (a), and value-run-floor-and-c31-minutes-records carries (b) and (c)",
-    "substantive": false
-   },
-   {
-    "sha": "a6eb218c3",
-    "at": "2026-12-11T04:16:41Z",
-    "subject": "File the step-3 gas follow-on: two-factor gas misses fact 7 under both fits, and the one-variable medium-factor test is its done-means",
-    "substantive": false
-   },
-   {
-    "sha": "96b05c4e7",
-    "at": "2026-12-11T04:15:07Z",
-    "subject": "delivery seat: merge origin/main into the direction landing (upstream does not touch its paths)",
-    "substantive": false
-   },
-   {
-    "sha": "33574f947",
-    "at": "2026-12-11T04:13:08Z",
-    "subject": "EP1 re-walk render relaunched through the launch register: fork_salvage removed the first attempt's unlocked worktree when its worker-tick invocation exited",
-    "substantive": false
-   },
-   {
-    "sha": "de30e0e2f",
-    "at": "2026-12-11T04:11:35Z",
-    "subject": "delivery seat: direction for the next stretch",
-    "substantive": false
-   },
-   {
-    "sha": "ea53f33dd",
-    "at": "2026-12-11T03:52:45Z",
-    "subject": "Need-weight scorer increment 3 lands from salvage 8024dde58e: each leg's payment month reaches the value run, and cash flow, certainty, control and missed DDs are scored per household-year",
-    "substantive": true
-   },
-   {
-    "sha": "2d6e38e1e",
-    "at": "2026-12-11T03:07:59Z",
-    "subject": "Stochastic world step 3, gas: two factors fitted jointly to SAP and the 12-month forward FAIL the prereg on fact 7 under both the joint fit and a SAP-only control, default OFF",
-    "substantive": true
-   },
-   {
-    "sha": "bb0e2aca3",
-    "at": "2026-12-11T02:31:04Z",
-    "subject": "Household-utility step 1b is disposed: 052cb09e85 and b0943601ef landed all three of its parts, and step 2's landed signal is now written",
-    "substantive": false
-   },
-   {
-    "sha": "5569b9eb4",
-    "at": "2026-12-11T01:52:57Z",
-    "subject": "stochastic-market-model-build is disposed: its reading and weather step 2 are on origin, and its two successors carry the rest",
-    "substantive": false
-   },
-   {
-    "sha": "b0943601e",
-    "at": "2026-12-11T01:38:49Z",
-    "subject": "Household utility step 1b(b, c): households fall into three engagement types banded on the one age- and grade-coupled engagement propensity, and a monthly time-pressure state is drawn whose share stays None (GAP-T1)",
-    "substantive": true
-   },
-   {
-    "sha": "22be7b045",
-    "at": "2026-12-11T01:24:18Z",
-    "subject": "Close the site copy pack cold-read finding: item 5 is met on the 10 Dec publish, a 400-supply-point founding book that is 69% dual fuel",
-    "substantive": false
    }
   ],
-  "substantive": 16,
-  "mechanical": 24,
+  "substantive": 18,
+  "mechanical": 22,
   "what_the_split_means": "A mechanical commit republishes an unchanged net -- the report, the dashboard, the state files. Counting those as work would make a quiet day look busy, so they are separated rather than filtered: they happened, they are just not progress."
  },
  "what_it_decided": {
   "available": true,
-  "oriented_at": "2026-12-11T12:23:29.907557+00:00",
+  "oriented_at": "2026-12-11T15:22:45.901938+00:00",
   "age_hours": 0.1,
   "expires_after_hours": 12.0,
   "live": true,
-  "thesis_read": "Twelve commits, four substantive. The brief splits them 0 supplier, 0 world, 1 both, 11 other, but the split undercounts the supplier: the 'other' commits are mostly grades of supplier capabilities (EP4, EP1, EP5) and their dispositions, not machinery. Last stretch's focus: 3 named, 2 drawn, 0 finished. ep5-driver was drawn at 10:55 and built, but the orphan gate refused it, and the lane bound an unrelated prerequisite commit as its landing (new wrong row). b8-remedy-2 is being built in the shared tree now. The door fix was not drawn. Against the thesis, this stretch produced the first clean reading and it is not a win. The EP5 after leg puts the per-customer arm against the flat-rules twin on code where no part of the arm reads RF: +\u00a34.69/hh-yr, 95% -1.03 to +10.50, on two seeds. Cannot tell. The arm is not shown to beat the baseline, and neither the RF access nor the switch from RF to the booked run was carrying it: value and level are identical to the penny across that change. The cheapest way to learn whether the +\u00a34.69 is real is more seeds on the same code. That is why landing the driver leads, now as a 'land what is built' item under a fresh id. Two grades also say the supplier's case is weaker than its levels suggested. The EP1 re-walk passes its three checks but stays at L2 on two major gaps. Its held-back ranking scores a net-of-all-costs value against gross margin, and it has no persistence baseline, so I1 cannot tell whether EP1 infers anything beyond 'past margin persists'. That is the thesis's own question (inference against a baseline) asked of forward value, and it becomes focus 2. EP4 L3 failed at both ends of the take-up range: a household moved to prepayment is dunned again for its meter debt, and an active plan hides new arrears. Both are the company's defects, and both are already claimed as continuations, so they are not in focus. No level moved. The renewal belief still ranks leavers backwards in default code. B8 remedy 1's pair is a seventh of the way through, and remedy 2's switch-on prices clean prepayment lower in 6 of 72 cells; its adoption waits on the director's row, but its build does not.",
+  "thesis_read": "Twelve commits, six substantive. The brief's split is 4 supplier, 0 world, 8 other, and the 'other' rows are again mostly supplier work: the EP5 driver, the EP5 surcharge trace, and EP4 and EP5 preregs. No world commit landed. Last stretch's focus was 4 named and 4 drawn. Three are finished and leave focus: the EP5 driver is on origin (44b280ca0), B8 remedy 2 is behind its own switch (ad09063a1), and EP1's persistence baseline and net basis are built (76b895026, now on origin). The door fix was drawn into the queue and not built. Against the thesis, this stretch built instruments and produced no reading. The per-customer arm still has no result against the flat-rules twin beyond +\u00a34.69 (-1.03 to +10.50), which is cannot tell. The stretch's main finding is that more dice cannot settle it, because the variance is between households of one book, not between dice. That moves the test onto two new books, and that is the right correction. EP1 can now be asked the thesis's question, whether it infers anything beyond 'past margin persists', and that run is queued. The renewal belief that ranks leavers backwards waits on the B8 regime pair, which runs sequentially at about two hours per run. The binding constraint is now the box, not the code. Six supplier readings are queued behind memory: the B8 regime pair, B8 Q4, EP5 61101 and 61102, EP4 B1 low, EP4 default and EP1 persistence 61107. None of them has a grade yet, and none can be hurried by building. So this focus does two things while they run: the one supplier defect that is not waiting on a run (EP4 B1b, the meter's debt dunned again), and making sure every queued reading has a reader. EP1 61107 has none in the live queue. It did not go backwards. It also did not move a level.",
   "focus": [
    {
-    "id": "ep5-driver-lands-past-the-orphan-gate",
-    "lane": "E_finance_treasury",
+    "id": "ep4-b1b-meter-debt-leaves-the-credit-ledger",
+    "lane": "C_customer_ops",
     "side": "supplier",
-    "what": "Land tools/ep5_value_pair.py and tests/tools/test_ep5_value_pair_carries_cost_by_month.py. Both are BUILT and sit untracked in the shared tree (written 09:29-10:05 by the ep5-driver tick), so do not rebuild them: read them, run the test, and mutation-check it. The 09:57 landing (/var/tmp/se-ep5-driver-land/land2.log) was refused by the orphan gate because nothing imports tools.ep5_value_pair. The driver is deliberately run by hand through background.launch_long_job, so record it as dormant in docs/design/orphan_baseline.json by running `python3 tools/orphan_ratchet.py --freeze`, in the SAME commit, and land by content with tools.surgical_land --content plus a REUSE block. Then pre-register the next value pair in docs/staging/records/ with seeds beyond 13131/14141, predicting member minus control before it runs, and queue it at the landed sha through background.launch_long_job with --expect-minutes and named artefacts. Add a continuation that grades it on its pair_done.txt. Bind the claim to the driver's commit, not to 0694921c7.",
-    "why": "The after leg is the thesis's first clean arm-against-twin reading, and it is cannot tell on two seeds (+\u00a34.69, -1.03 to +10.50). More seeds on the same code is the cheapest way to settle whether the per-customer arm beats flat rules. That pair cannot start until the driver is on origin, and the finished driver is one gate away from landing. DONE when the driver, its control, the prereg, the queued pair and its grading continuation are on origin.",
-    "written_at": 1796992104.374
+    "what": "Settle EP4 B1b, cause (a) or (b), as set out in docs/staging/SEAT_FINDING_EP4_A_PREPAYMENT_HOUSEHOLD_IS_DUNNED_AGAIN_FOR_ITS_METER_DEBT_2026-12-11.md lines 49-61. Step 1 is read-only. Trace who issues the CREDIT bills that ACC-SYN-2016-012 gets after its move to prepayment (overdue 384.11 to 388.61 on 2017-05-18 and to 402.54 on 05-24). If the billing desk bills a prepayment household on credit, that is cause (a): fix it in company/billing, so post-move use is prepaid, with a mutation-proven control. If the bills are right and the defect is the ledger, that is cause (b). K8 comes first for (b): add to docs/market_research/debt_and_collections.md what SLC 28B and Ofgem's guidance on debt transferred to a prepayment meter require (debt held on the meter's recovery record, recovered by deductions), with GAPs labelled. Then build the transfer in company/billing/collections_journey.py behind a default-off switch, so the ladder sees only post-move arrears, aged from the move. Do not launch a book: longjob-ep4-b1-low-at-f8c18db1c3 is queued, and its reader (ep4-b1-low-book-at-f8c18db1c3-read) will measure B1 first.",
+    "why": "It is the one BLOCKING finding on the box, it holds EP4 at L2, and it is the only supplier defect not waiting on a queued run. A household on prepayment that is dunned and put on a plan for debt it is already repaying through its meter is a real harm, and a supplier that does that cannot claim a per-customer view. DONE when the finding names which cause it is, with the evidence, and the fix for that cause is on origin with its control (behind a switch for (b)), and a successor reads it on the next low book.",
+    "written_at": 1797002817.437
    },
    {
-    "id": "ep1-persistence-baseline-and-net-basis-grade",
+    "id": "every-queued-supplier-reading-has-a-reader",
     "lane": "B_commercial",
     "side": "supplier",
-    "what": "Act on G1 and G2 of docs/staging/SEAT_FINDING_EP1_I1_GRADES_A_NET_VALUE_AGAINST_GROSS_MARGIN_AND_HAS_NO_PERSISTENCE_BASELINE_2026-12-11.md. Change company/analytics/forward_clv.py::ep1_held_back_ranking (line 1570) in two ways. (a) Optionally score against realised margin on EP1's own basis: net of cost-to-serve and bad debt over the held-back months only. (b) Score a persistence ranker on the same pairs: each account's trailing settled margin per year to the cut, with no hazard. Report EP1's C minus persistence C, paired, with a 95% interval. Add one control that fails if the persistence C is not computed on the same pairs as EP1's. The finding's two predictions are already filed, so do not re-file them. Run it on one full run's phase2b.all_records as a long job through background.launch_long_job, write each result beside its prediction unedited, and put both rows in the report's held-back section beside I1.",
-    "why": "The thesis needs a baseline to beat, and EP1's forward value has none beyond a flat rule that scores 0.5 by construction. Until EP1 minus persistence is measured, a positive I1 may only mean that past margin persists, and EP1 cannot claim inference. These are the two gaps that hold EP1 at L2. DONE when both comparators are in code, the control is on origin, and the graded result (EP1 minus persistence, with its interval) is written beside the finding's predictions.",
-    "written_at": 1796992104.374
-   },
-   {
-    "id": "b8-remedy-2-the-households-own-payment-method",
-    "lane": "B_commercial",
-    "side": "supplier",
-    "what": "FINISH AND LAND the build that is in the shared tree now. Do not restart it. It consists of docs/staging/records/SEAT_PREREG_B8_THE_SLOPE_READS_THE_HOUSEHOLDS_OWN_PAYMENT_METHOD_2026-12-11.md (written 12:25), uncommitted edits to company/pricing/discovered_price_sensitivity.py, and the one-sided control test_q4_never_prices_a_clean_prepayment_household_above_a_clean_dd_one in tests/company/pricing/test_the_price_rests_only_on_observables_a_supplier_may_use.py. Q4 stays default off on EVERY policy. The director's row outside-the-23-oct-ruling-it-touches decides adoption only. Land with isolate_hunks/surgical_land --content: renewal_desk.py, renewal_rate_chain.py and value_based_renewal.py also carry other lanes' edits. Leave the continuation that queues its pair once /var/tmp/b8regime/pair_done.txt exists.",
-    "why": "This is the second named remedy for the supplier's price-response inference, which fails Q2-Q4 in the same defect family as the oldest open wrong row. It is half built, and an unlanded build in a shared tree with three writers is the most likely thing this stretch to be lost. DONE when the switch, both controls, the prereg and the waiting continuation are on origin with Q4 off.",
-    "written_at": 1796992104.374
+    "what": "Longjob ep1-persistence-61107-at-76b895026 (queued unit longjob-ep1-persistence-61107-at-76b895026-queued, artefact /var/tmp/ep1-persist/books/member_61107.json) has no continuation in seat_continuation.live(). File one now, ep1-persistence-61107-grade, held on that artefact. It grades G1 and G2 of docs/staging/SEAT_FINDING_EP1_I1_GRADES_A_NET_VALUE_AGAINST_GROSS_MARGIN_AND_HAS_NO_PERSISTENCE_BASELINE_2026-12-11.md: EP1 minus persistence with its jackknife 95% interval, and EP1 against net held-back margin. Write the prediction into that finding BEFORE the artefact exists. Then check that each of the other six queued supplier units (b8-regime-window-pair, b8-q4-own-method-pair, ep5-pair-book-61101, ep5-pair-book-61102, ep4-b1-low-at-f8c18db1c3, ep4-l3-pair-default-at-94462e3c5) has a live continuation keyed on its own artefact. File any that is missing in the same way.",
+    "why": "Seven supplier readings are queued behind memory, and a reading with no reader is a run thrown away. That has happened here before (a-finished-run-has-no-live-reader). EP1 minus persistence is the thesis's own question asked of forward value: inference, or past margin persisting. A prediction filed after the artefact exists is not a prediction. DONE when every one of the seven units has a live continuation held on its artefact, and the EP1 prediction is on origin before member_61107.json exists.",
+    "written_at": 1797002817.437
    },
    {
     "id": "the-door-says-unchanged-not-already-landed",
     "lane": "H_harness",
     "side": "other",
-    "what": "Two changes in background/delivery_lane.py. (1) In the PATH CHECK note (about line 4693) and in background/direction_path_check.py, a path equal to origin/main on an item with NO landing bound must be tagged 'unchanged from origin', with the sentence 'if this item asks you to build here, nothing has been built yet'. Keep 'already landed ... ask is spent' only when a landing is bound. (2) In the bind path (around line 3784), a commit that touches NONE of the paths the item asks to be changed is recorded as a prerequisite event, not as event 'landed'. Add one control per change that asserts every branch CAN be taken, and mutation-prove both.",
-    "why": "Both are the lane misreporting a spent item. One tells a worker that unbuilt work is done. The other recorded the EP5 driver as landed on 0694921c7 while the driver sat refused and untracked, which cost the thesis test a stretch. DONE when both controls are on origin, and the two wrong rows that name them can be marked corrected.",
-    "written_at": 1796992104.374
+    "what": "Work the queued continuation of this id, which is two changes in background/delivery_lane.py. (1) About line 4577, and in background/direction_path_check.py: a path identical to origin/main on an item with NO landing bound is tagged 'unchanged from origin', with 'if this item asks you to build here, nothing has been built yet'. 'already landed ... ask is spent' is kept only when a landing is bound. (2) The bind: a commit after the draw that touches none of the item's named-to-change paths is recorded as a prerequisite, not as the item's landing. Each change gets a control that names its defect and is mutation-proven.",
+    "why": "Two open wrong rows are this lane misreading a spent item. One tells a worker that unbuilt work is done. The other recorded the EP5 driver as landed on an unrelated commit, and that cost the thesis test a stretch. Both will recur on the next half-built supplier item. DONE when both controls are on origin, and the two wrong rows that name delivery_lane.py can be marked corrected on that evidence.",
+    "written_at": 1797002817.437
    }
   ],
   "not_now": [
    {
-    "what": "Putting the EP4 L3 blockers (ep4-a-meter-debt-leaves-the-credit-ladder, ep4-a-plan-covers-ongoing-use-k8) or ep4-default-book-at-94462e3c5d-attributes-bad-debt in focus.",
-    "why": "Their signal file exists and B1 is already claimed (12:26). Continuations are served ahead of focus, so a focus row would only add a second claim on the same BLOCKING fix."
+    "what": "Pre-empting or reordering the memory queue (the B8 regime pair's sequential runs, or the EP4 default book) so that the EP5 two-book pair reads out sooner.",
+    "why": "Each queued run answers a pre-registered supplier question, and killing one to hurry another wastes hours of compute already spent. EP5 is the thesis test, but on two new books it needs about a day whichever order the queue takes. Reconsider if the B8 pair has not finished by 06:00 on 12 Dec."
    },
    {
-    "what": "Pre-empting the three-arm need-scoring run or the B8 regime-window pair to make room for the next EP5 pair.",
-    "why": "Both are partway through readings already pre-registered. The EP5 pair cannot start until its driver lands anyway, and admission will reach it. Killing a run to reorder the queue loses hours and buys nothing."
+    "what": "Another EP5 pair on more dice, or a third new book, before 61101 and 61102 read out.",
+    "why": "The prereg (a5c09520c) is designed to settle the reading on two books. A third, launched now, competes for the same memory and adds nothing until the first two are graded."
    },
    {
-    "what": "Putting ep5-surcharge-inert-on-value-arms in focus.",
-    "why": "It is a drawable continuation, and the after leg already shows the RF change moved only the flat arm. Proving that the surcharge is inert explains a mechanism. It does not change whether the arm beats the twin, and more seeds answers that."
+    "what": "Re-issuing the P1 household-side \u00a30 trace, or any new renewal-belief build.",
+    "why": "The live route to the backwards belief is B8 remedies 1 and 2, and both are built and queued. A third remedy before either is graded cannot be attributed."
    },
    {
     "what": "Building the under-heating bill feed (let-under-heating-answer-the-bill-feed).",
-    "why": "It changes what a curriculum ramp reads, so it waits for the director's go under G9. It sits in his list with a recommendation and blocks nothing else."
+    "why": "It is the director's open canon_intent row and waits on his word (G9). It is world-side and blocks no supplier reading this stretch."
    },
    {
-    "what": "Fixing the deemed and flex settlement writers' missing standing charge.",
-    "why": "Still latent: no domestic account reaches either writer. Its fix fate stands in wrong_triage, and it loses to three supplier items."
+    "what": "Fixing the deemed and flex settlement writers' missing standing charge, and N17.",
+    "why": "Both are world-side and owned in wrong_triage (W3_3 and W2_30). The measured domestic gap is \u00a30.00 per account-day, and W2_30 is behind the coupled-triad wall. Neither blocks a supplier result now."
    },
    {
     "what": "Building the salvage-continuation naming leg.",
-    "why": "There was no new instance this stretch. The binding defect in focus 4 cost a thesis test this stretch, so it goes first."
-   },
-   {
-    "what": "Re-issuing the P1 household-side \u00a30 trace.",
-    "why": "P1 is graded cannot tell and stays off. B8 remedies 1 and 2 are the live routes to the same wrong row."
+    "why": "There was no new instance this stretch: the one died landing landed on its retry. The door and bind fix (focus 3) is on the same failure surface and costs more when it misfires."
    },
    {
     "what": "Reaping or landing the 12 worktrees whose commits no remote ref holds.",
-    "why": "All but s7pair/wt-off are locked and named. It is hygiene that changes no level."
+    "why": "They are all locked salvage from October and November, except the shared checkout, whose one commit is now on origin. Reaping them is hygiene that changes no level, and a wrong reap destroys evidence."
    }
   ],
   "for_the_director": [
@@ -482,10 +470,10 @@
   "problems": [
    {
     "key": "triage:the-live-renewal-belief-ranks-leavers-backwards",
-    "what": "THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged in default code; the own-book probe is focus 3. P1's pair is running. 09:24 8 Dec -- unchanged in default code. The own-book probe was graded (b45dd5adb): it moves 2024-25 P(leave) by -0.09 to -0.105, away from the world, so no build. The fix-ender half is parked on the fixed-account series GAP. P1 is still running and grades the 2019-23 half. 12:20 8 Dec -- unchanged; P1 still running. 15:22 8 Dec -- unchanged in default code. P1's cut_off half has read out (member and control files exist), and cut_on has been running 2h33m. There is no grade yet. 18:22 8 Dec -- unchanged in default code. P1's cut_on half is still running (5h33m, 7.3 GB); cut_on has written no file yet, so there is no grade. 21:22 8 Dec -- unchanged in default code. P1's cut_on half is still running (8h33m, 10.2 GB) and has written no file yet, so there is no grade. 00:21 9 Dec -- unchanged in default code. P1's cut_on half is still running (twin_off child up 2h46m at 6.1 GB); cut_on has still written no file, so there is no grade. 03:22 9 Dec -- unchanged in default code. CORRECTION to my 00:21 line: cut_on had already written member and control files at 21:35 on 8 Dec, so 'cut_on has still written no file' was wrong when I wrote it. P1 is on its third configuration, twin_off (child up 5h46m at 7.0 GB); there is still no grade. 06:24 9 Dec -- unchanged in default code. P1 is still on twin_off (child up 8h48m at 9.6 GB) and has written no grade. 09:22 9 Dec -- unchanged in default code. P1 is on its fourth configuration, twin_on (child up 2h39m at 6.9 GB), and has written no grade. 12:24 9 Dec -- unchanged in default code. P1 has written twin_off's member and control files and is on twin_on, its fourth and last configuration (child up 5h41m at 6.8 GB). No grade yet. 15:21 9 Dec -- unchanged in default code. P1 has written twin_off and is on twin_on, its last configuration (child up 8h37m at 9.4 GB); twin_on has written no file and there is no grade. The earlier configurations took about 9-15h each, so I cannot yet say when it reads out. 18:23 9 Dec -- unchanged in default code. P1 read out and is graded (b7fbdd12d): not void, and it lifts the 2019-20 believed P(leave) from 0.35/0.33 to 0.51/0.49 against a world of 0.68/0.67, but about half of that gap's shrink is the lower offer moving the world toward the belief, G1 (household gain) is about \u00a30 against +\u00a32 predicted, and the 2021 row is refuted. P1 stays default-off, so the live belief that ranks leavers backwards is unchanged. The \u00a30 is traced by continuation renewal-belief-p1-household-side-zero-trace (read only). 21:21 9 Dec -- unchanged in default code. The P1 \u00a30 trace (renewal-belief-p1-household-side-zero-trace) is queued, not drawn. 00:23 10 Dec -- unchanged in default code. The P1 \u00a30 trace (renewal-belief-p1-household-side-zero-trace) is no longer in the live continuation queue and was never drawn, so it fell out unworked. I am not re-issuing it this stretch (not_now): EP5 is the route to the value test, and P1 is graded cannot-tell. 10 Dec 03:23 -- unchanged in default code. Not worked this stretch, by choice: EP5 is the route to the value test. 10 Dec 06:23 -- unchanged in default code. Not worked this stretch, by choice: EP5 is the route to the value test. 10 Dec 09:22 -- unchanged in default code. Not worked this stretch, by choice: EP5's before leg is queued, and the corrected belief's route stays the one wrong_triage owns. 10 Dec 12:21 -- unchanged in default code. Not worked this stretch, by choice: EP5's before leg is still the route to the value test, and it waits only on box room. 10 Dec 15:23 -- unchanged in default code. Not worked this stretch, by choice: the EP5 before leg is now running (admitted 14:40). 10 Dec 18:21 -- unchanged in default code. Not worked this stretch, by choice: the EP5 before leg is running (at October 2022 after 3h42m). D27's move to L2 changed the arrears belief window, not this one. 10 Dec 21:20 -- unchanged in default code. Not worked this stretch, by choice: the EP5 before leg is still running (6h39m, 7.2 GB) and is the next reading of the arm against its twin. 11 Dec 00:21 -- unchanged in default code. Not worked this stretch, by choice: the EP5 before leg read out and is graded (cannot tell against the twin), and the after leg is now running; neither changes this belief. 11 Dec 03:24 -- unchanged in default code. B8's third Expert Hour (53040a29d) traced the learned renewal correction's error to a level offset against the cap from 2019, pooled across the 2019 and 2022 breaks. Focus 3 builds that remedy, default off. 11 Dec 06:20 -- unchanged in default code. The B8 level remedy, the route to it, was focus 3 and was not drawn: the stretch had two focus draws and they took items 1 and 2 in order (the draw ledger has no row for b8-renewal-correction-level-remedy). It is focus 1 now. 11 Dec 09:22 -- unchanged in default code. B8 remedy 1 is built behind a default-off switch (8fdf9018f: the belief's level and slope learn only inside the published regime), and its pair is running now (b8-regime-window-pair, launched 09:20Z, ten decision_probe children). Its grade is continuation b8-regime-window-pair-grade. No grade yet, so the live belief is unchanged. 11 Dec 12:23 -- unchanged in default code. The B8 regime-window pair has finished one of its eight runs (probe_off_default.json written); on_default has been running for an hour, and the runs are sequential at about two hours each, so pair_done.txt is about 14h away. B8 remedy 2 is being built in the shared tree now (prereg written 12:25, company/pricing/discovered_price_sensitivity.py modified, uncommitted). No grade, so the live belief is unchanged.",
-    "last_at": "2026-12-11T12:23:29.907557+00:00",
+    "what": "THE COMPANY'S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged in default code; the own-book probe is focus 3. P1's pair is running. 09:24 8 Dec -- unchanged in default code. The own-book probe was graded (b45dd5adb): it moves 2024-25 P(leave) by -0.09 to -0.105, away from the world, so no build. The fix-ender half is parked on the fixed-account series GAP. P1 is still running and grades the 2019-23 half. 12:20 8 Dec -- unchanged; P1 still running. 15:22 8 Dec -- unchanged in default code. P1's cut_off half has read out (member and control files exist), and cut_on has been running 2h33m. There is no grade yet. 18:22 8 Dec -- unchanged in default code. P1's cut_on half is still running (5h33m, 7.3 GB); cut_on has written no file yet, so there is no grade. 21:22 8 Dec -- unchanged in default code. P1's cut_on half is still running (8h33m, 10.2 GB) and has written no file yet, so there is no grade. 00:21 9 Dec -- unchanged in default code. P1's cut_on half is still running (twin_off child up 2h46m at 6.1 GB); cut_on has still written no file, so there is no grade. 03:22 9 Dec -- unchanged in default code. CORRECTION to my 00:21 line: cut_on had already written member and control files at 21:35 on 8 Dec, so 'cut_on has still written no file' was wrong when I wrote it. P1 is on its third configuration, twin_off (child up 5h46m at 7.0 GB); there is still no grade. 06:24 9 Dec -- unchanged in default code. P1 is still on twin_off (child up 8h48m at 9.6 GB) and has written no grade. 09:22 9 Dec -- unchanged in default code. P1 is on its fourth configuration, twin_on (child up 2h39m at 6.9 GB), and has written no grade. 12:24 9 Dec -- unchanged in default code. P1 has written twin_off's member and control files and is on twin_on, its fourth and last configuration (child up 5h41m at 6.8 GB). No grade yet. 15:21 9 Dec -- unchanged in default code. P1 has written twin_off and is on twin_on, its last configuration (child up 8h37m at 9.4 GB); twin_on has written no file and there is no grade. The earlier configurations took about 9-15h each, so I cannot yet say when it reads out. 18:23 9 Dec -- unchanged in default code. P1 read out and is graded (b7fbdd12d): not void, and it lifts the 2019-20 believed P(leave) from 0.35/0.33 to 0.51/0.49 against a world of 0.68/0.67, but about half of that gap's shrink is the lower offer moving the world toward the belief, G1 (household gain) is about \u00a30 against +\u00a32 predicted, and the 2021 row is refuted. P1 stays default-off, so the live belief that ranks leavers backwards is unchanged. The \u00a30 is traced by continuation renewal-belief-p1-household-side-zero-trace (read only). 21:21 9 Dec -- unchanged in default code. The P1 \u00a30 trace (renewal-belief-p1-household-side-zero-trace) is queued, not drawn. 00:23 10 Dec -- unchanged in default code. The P1 \u00a30 trace (renewal-belief-p1-household-side-zero-trace) is no longer in the live continuation queue and was never drawn, so it fell out unworked. I am not re-issuing it this stretch (not_now): EP5 is the route to the value test, and P1 is graded cannot-tell. 10 Dec 03:23 -- unchanged in default code. Not worked this stretch, by choice: EP5 is the route to the value test. 10 Dec 06:23 -- unchanged in default code. Not worked this stretch, by choice: EP5 is the route to the value test. 10 Dec 09:22 -- unchanged in default code. Not worked this stretch, by choice: EP5's before leg is queued, and the corrected belief's route stays the one wrong_triage owns. 10 Dec 12:21 -- unchanged in default code. Not worked this stretch, by choice: EP5's before leg is still the route to the value test, and it waits only on box room. 10 Dec 15:23 -- unchanged in default code. Not worked this stretch, by choice: the EP5 before leg is now running (admitted 14:40). 10 Dec 18:21 -- unchanged in default code. Not worked this stretch, by choice: the EP5 before leg is running (at October 2022 after 3h42m). D27's move to L2 changed the arrears belief window, not this one. 10 Dec 21:20 -- unchanged in default code. Not worked this stretch, by choice: the EP5 before leg is still running (6h39m, 7.2 GB) and is the next reading of the arm against its twin. 11 Dec 00:21 -- unchanged in default code. Not worked this stretch, by choice: the EP5 before leg read out and is graded (cannot tell against the twin), and the after leg is now running; neither changes this belief. 11 Dec 03:24 -- unchanged in default code. B8's third Expert Hour (53040a29d) traced the learned renewal correction's error to a level offset against the cap from 2019, pooled across the 2019 and 2022 breaks. Focus 3 builds that remedy, default off. 11 Dec 06:20 -- unchanged in default code. The B8 level remedy, the route to it, was focus 3 and was not drawn: the stretch had two focus draws and they took items 1 and 2 in order (the draw ledger has no row for b8-renewal-correction-level-remedy). It is focus 1 now. 11 Dec 09:22 -- unchanged in default code. B8 remedy 1 is built behind a default-off switch (8fdf9018f: the belief's level and slope learn only inside the published regime), and its pair is running now (b8-regime-window-pair, launched 09:20Z, ten decision_probe children). Its grade is continuation b8-regime-window-pair-grade. No grade yet, so the live belief is unchanged. 11 Dec 12:23 -- unchanged in default code. The B8 regime-window pair has finished one of its eight runs (probe_off_default.json written); on_default has been running for an hour, and the runs are sequential at about two hours each, so pair_done.txt is about 14h away. B8 remedy 2 is being built in the shared tree now (prereg written 12:25, company/pricing/discovered_price_sensitivity.py modified, uncommitted). No grade, so the live belief is unchanged. 11 Dec 15:22 -- unchanged in default code. The route is the B8 regime-window pair: it has written 2 of its 8 runs (probe_off_default, probe_on_default) and is on off_61001 (pid 2969488, 1h51m); the runs are sequential at about two hours each. The Q4 pair (ad09063a1, remedy 2, landed 12:36) is queued behind it. No grade, so the live belief is unchanged.",
+    "last_at": "2026-12-11T15:22:45.901938+00:00",
     "first_at": "2026-12-07T12:24:31.992074+00:00",
-    "times_listed": 39,
+    "times_listed": 40,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -495,10 +483,10 @@
    },
    {
     "key": "triage:metered-electricity-barely-moves-year-to-year",
-    "what": "THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged. 09:24 8 Dec -- unchanged. 12:20 8 Dec -- unchanged. 15:22 8 Dec -- unchanged. 18:22 8 Dec -- unchanged. 21:22 8 Dec -- unchanged. 00:21 9 Dec -- unchanged. 03:22 9 Dec -- unchanged. 06:24 9 Dec -- unchanged. 09:22 9 Dec -- unchanged. 12:24 9 Dec -- unchanged. 15:21 9 Dec -- unchanged. 18:23 9 Dec -- unchanged. 21:21 9 Dec -- unchanged. 00:23 10 Dec -- unchanged. 10 Dec 03:23 -- unchanged. 10 Dec 06:23 -- unchanged. 10 Dec 09:22 -- unchanged. 10 Dec 12:21 -- unchanged. 10 Dec 15:23 -- unchanged. 10 Dec 18:21 -- unchanged. 10 Dec 21:20 -- unchanged. 11 Dec 00:21 -- unchanged. 11 Dec 03:24 -- unchanged. 11 Dec 06:20 -- unchanged. 11 Dec 09:22 -- unchanged. 11 Dec 12:23 -- unchanged.",
-    "last_at": "2026-12-11T12:23:29.907557+00:00",
+    "what": "THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged. 09:24 8 Dec -- unchanged. 12:20 8 Dec -- unchanged. 15:22 8 Dec -- unchanged. 18:22 8 Dec -- unchanged. 21:22 8 Dec -- unchanged. 00:21 9 Dec -- unchanged. 03:22 9 Dec -- unchanged. 06:24 9 Dec -- unchanged. 09:22 9 Dec -- unchanged. 12:24 9 Dec -- unchanged. 15:21 9 Dec -- unchanged. 18:23 9 Dec -- unchanged. 21:21 9 Dec -- unchanged. 00:23 10 Dec -- unchanged. 10 Dec 03:23 -- unchanged. 10 Dec 06:23 -- unchanged. 10 Dec 09:22 -- unchanged. 10 Dec 12:21 -- unchanged. 10 Dec 15:23 -- unchanged. 10 Dec 18:21 -- unchanged. 10 Dec 21:20 -- unchanged. 11 Dec 00:21 -- unchanged. 11 Dec 03:24 -- unchanged. 11 Dec 06:20 -- unchanged. 11 Dec 09:22 -- unchanged. 11 Dec 12:23 -- unchanged. 11 Dec 15:22 -- unchanged.",
+    "last_at": "2026-12-11T15:22:45.901938+00:00",
     "first_at": "2026-12-07T12:24:31.992074+00:00",
-    "times_listed": 39,
+    "times_listed": 40,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -508,10 +496,10 @@
    },
    {
     "key": "triage:settlement-books-no-standing-charge-the-bill-charges",
-    "what": "THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged; latent. 09:24 8 Dec -- unchanged; latent. 12:20 8 Dec -- unchanged; latent. 15:22 8 Dec -- unchanged; latent. 18:22 8 Dec -- unchanged; latent. 21:22 8 Dec -- unchanged; latent. 00:21 9 Dec -- unchanged; latent. 03:22 9 Dec -- unchanged; latent. 06:24 9 Dec -- unchanged; latent. 09:22 9 Dec -- unchanged; latent. 12:24 9 Dec -- unchanged; latent. 15:21 9 Dec -- unchanged; latent. 18:23 9 Dec -- unchanged; latent. 21:21 9 Dec -- unchanged; latent. 00:23 10 Dec -- unchanged; latent. 10 Dec 03:23 -- unchanged; latent. 10 Dec 06:23 -- unchanged; latent. 10 Dec 09:22 -- unchanged; latent. 10 Dec 12:21 -- unchanged; latent. 10 Dec 15:23 -- unchanged; latent. 10 Dec 18:21 -- unchanged; latent. 10 Dec 21:20 -- unchanged; latent. 11 Dec 00:21 -- unchanged; latent. 11 Dec 03:24 -- unchanged; latent. 11 Dec 06:20 -- unchanged; latent. 11 Dec 09:22 -- unchanged; latent. 11 Dec 12:23 -- unchanged; latent.",
-    "last_at": "2026-12-11T12:23:29.907557+00:00",
+    "what": "THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged; latent. 09:24 8 Dec -- unchanged; latent. 12:20 8 Dec -- unchanged; latent. 15:22 8 Dec -- unchanged; latent. 18:22 8 Dec -- unchanged; latent. 21:22 8 Dec -- unchanged; latent. 00:21 9 Dec -- unchanged; latent. 03:22 9 Dec -- unchanged; latent. 06:24 9 Dec -- unchanged; latent. 09:22 9 Dec -- unchanged; latent. 12:24 9 Dec -- unchanged; latent. 15:21 9 Dec -- unchanged; latent. 18:23 9 Dec -- unchanged; latent. 21:21 9 Dec -- unchanged; latent. 00:23 10 Dec -- unchanged; latent. 10 Dec 03:23 -- unchanged; latent. 10 Dec 06:23 -- unchanged; latent. 10 Dec 09:22 -- unchanged; latent. 10 Dec 12:21 -- unchanged; latent. 10 Dec 15:23 -- unchanged; latent. 10 Dec 18:21 -- unchanged; latent. 10 Dec 21:20 -- unchanged; latent. 11 Dec 00:21 -- unchanged; latent. 11 Dec 03:24 -- unchanged; latent. 11 Dec 06:20 -- unchanged; latent. 11 Dec 09:22 -- unchanged; latent. 11 Dec 12:23 -- unchanged; latent. 11 Dec 15:22 -- unchanged; latent.",
+    "last_at": "2026-12-11T15:22:45.901938+00:00",
     "first_at": "2026-12-07T12:24:31.992074+00:00",
-    "times_listed": 39,
+    "times_listed": 40,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -521,10 +509,10 @@
    },
    {
     "key": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief",
-    "what": "THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged in value. P1's pair was admitted at 03:31:28Z, and cut_off is running. 09:24 8 Dec -- unchanged in value. cut_off has reached June 2025 after six hours, with three configurations still to go, so the grade is most of a day away. EP5 step 3 (focus 1) removes the RF access the value arm still reads. 12:20 8 Dec -- unchanged in value. EP5 step 3 landed (bbd08da3f, 81dca03e9), so the arm no longer reads RF in code, but P1 predates it. cut_off's log now prints late December 2024, so the June 2025 reading above may have been wrong; I cannot yet say. 15:22 8 Dec -- unchanged in value. On the June 2025 question: cut_off has finished and written member_13131_14141.json and control_13131_14141.json, and cut_on is now running, so the configuration did finish. Whether the earlier log reading was wrong no longer matters to the grade. 18:22 8 Dec -- unchanged in value. P1 still runs and still predates bbd08da3f5. Focus 2 now queues the first member/flat-twin pair on code that reads no RF. 21:22 8 Dec -- unchanged in value. P1 still predates bbd08da3f5, and NOT CORRECTED on my side: the pair on code that reads no RF, my focus 2 at 18:22, was never drawn. /var/tmp/se-valuepair-EP5 does not exist and no queued unit names it. Focus 1 now re-hands it as a Lane 0 slice. 00:21 9 Dec -- unchanged in value. The pair at f429381e26 is pre-registered (717d9b6f4) and queued (longjob-ep5-value-pair-f429381e26-queued, live), but its own prereg says the in-loop prior-term margin still reads RF (run_phase2b.py:6555), so it is the BEFORE leg, not the honest test. The after leg waits on the in-loop settlement-run feed (focus 3). 03:22 9 Dec -- unchanged in value. The before leg is still queued; the in-loop feed (focus 3) was drawn as ep5-in-loop-prior-term-margin-reads-the-booked-run and landed nothing, and its own paths are clean. 06:24 9 Dec -- unchanged in value. The feed is BUILT but not landed: /var/tmp/se-seat-executor holds it (settlement_run_series.py +91, run_phase2b.py +41, control tests/simulation/test_a_renewal_before_rf_cannot_see_rf.py, after-leg prereg), and its landing 1796794272 died at the test gate on tests/simulation/test_run_phase2b.py::test_a_win_from_a_gas_only_household_is_supplied_as_gas (1 failed of 1,232). I cannot yet say whether that red is the feed's own or origin's. The after leg is queued (ep5-value-pair-after-feed, pid 1909861) and waits on the feed's .sha. Focus 1. 09:22 9 Dec -- unchanged in value, and further from a grade than I said. The BEFORE leg (ep5-value-pair-f429381e26) died at 06:48Z at its own pin check ('worktree HEAD is not f429381e26'), so /var/tmp/se-valuepair-EP5/default/* will never exist and the after leg has nothing to be graded against. The feed is still unlanded: the gas-only red was triaged as ORIGIN's (clean 33076b7c7c, the test alone, 803 s; suspect 857de9a4e7), but that finding was written to /var/tmp/se-ep5-feed-salvage/msg_finding.txt and never landed, and the feed's continuation waits on /var/tmp/se-landed-ep5-gas-only-red-finding.sha, which only that landing writes. Focus 1 unsticks both. 12:24 9 Dec -- unchanged in value, and no closer. My 09:22 focus 1 was not drawn. /var/tmp/se-landed-ep5-gas-only-red-finding.sha and the feed's .sha do not exist, /var/tmp/se-valuepair-EP5/ is still empty, and no before-leg unit is live. The after leg's queue unit (pid 2179304) is live but has no before leg to be graded against. It is re-issued as focus 1. 15:21 9 Dec -- unchanged in value, and no closer, for the fourth orientation. My 12:24 focus 1 was not drawn: /var/tmp/se-landed-ep5-gas-only-red-finding.sha and /var/tmp/se-landed-ep5-in-loop-feed-build.sha do not exist, /var/tmp/se-valuepair-EP5/ is still empty, and no before-leg unit is live. The salvage (msg_finding.txt, feed_on_5412bb428e.patch) is still in /var/tmp/se-ep5-feed-salvage. It stays focus, behind the one-line origin red that refuses this record. 18:23 9 Dec -- unchanged in value. P1's grade (b7fbdd12d) reads the arm against the flat twin at cannot tell with P1 off (-\u00a30.14 [-0.69, +0.21]) and on (+\u00a30.06 [-0.06, +0.24]), so P1 is not the route. EP5 is no closer for a fifth orientation: neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists, /var/tmp/se-valuepair-EP5/ holds only its README, and no before-leg unit is live, while the after leg's queue unit (pid 2179304, 10h45m) waits with nothing to be graded against. My 15:21 focus 2 was not drawn; the executor served continuations first. Focus 2 again. 21:21 9 Dec -- unchanged in value, and no closer for a sixth orientation. Neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists, /var/tmp/se-valuepair-EP5/ is empty, and no before-leg unit is live; the after leg's queue unit (pid 2179304, 13h40m) still waits. My 18:23 focus 2 was not drawn: the one focus draw this stretch went to focus 1. It is focus 1 now. 00:23 10 Dec -- unchanged in value, and no closer for a seventh orientation: neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists, /var/tmp/se-valuepair-EP5/ is empty, and no before-leg unit is live. Focus[0] ep5-in-loop-feed-build was not drawn. The likelier cause is the id, not the position: the draw ledger holds a row for it from 03:19Z 9 Dec with a landing already bound (docs/market_research/elexon_settlement_run_timetable_verified.md), so every re-issue since has carried that history. Re-issued as focus 1 under a fresh id, ep5-feed-lands-and-the-before-leg-queues. 10 Dec 03:23 -- unchanged in value, and no closer for an eighth orientation. Neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists and /var/tmp/se-valuepair-EP5/ is empty. The before leg's log still ends at its pin refusal (worktree HEAD is not f429381e26), and the salvage (msg_finding.txt, feed_on_5412bb428e.patch) is intact. ep5-feed-lands-and-the-before-leg-queues has no draw-ledger row, so it was never drawn. The cause is the draw count, not the id (see the new draw row). It stays focus under the same id, now second. 10 Dec 06:23 -- unchanged in value, and no closer for a ninth orientation: neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists, and /var/tmp/se-valuepair-EP5/ is empty. ep5-feed-lands-and-the-before-leg-queues still has no draw-ledger row. The salvage in /var/tmp/se-ep5-feed-salvage is intact. The draw fix is landing now (see the draw row), so this is focus 1. 10 Dec 09:22 -- unchanged in value, but every code step is now done. The feed landed (c5ff58eef, /var/tmp/se-landed-ep5-in-loop-feed-build.sha 08:50), the gas-only control is green by construction (0aadeb64e), and /var/tmp/se-valuepair-EP5-wt is at f429381e26. The before leg is queued (pid 2306712) and held only by memory: marks-curve-f1600 started at about 09:20 (14 GB declared) and the head-green census holds about 12 GB. The after leg (pid 2416076) waits on it. No grade yet. 10 Dec 12:21 -- unchanged in value. The before leg's queue unit (pid 2306712, 5h) is live, its worktree is pinned at f429381e26, and it is held by admission: it declares 10,500 MB, and marks-curve-f1600 is counted at its 14 GB declared peak while it holds about 6 GB. The after leg (pid 2416076) waits behind it. No grade yet. 10 Dec 15:23 -- unchanged in value, but the before leg is finally running: ep5-value-pair-f429381e26 was admitted at 14:40Z, and its child (pid 3532998, 3.9 GB) is at late 2021 after 42 minutes. The after leg (pid 2416076) waits behind it. No grade yet. 10 Dec 18:21 -- unchanged in value. The before leg's child (pid 3532998) is at October 2022 after 3h42m and holds 9.0 GB; it has written no member or control file. The after leg (pid 2416076) still waits behind it. I cannot yet say when it reads out. Separately, C29's retention-netting pair was graded (9ea17dd80): 12 of 20 offers withdrawn, every worsening-arrears verdict among them, and total_net -819, so it stays off. That is no route past the twin either. 10 Dec 21:20 -- unchanged in value. The before leg's child (pid 3532998, 6h39m, 7.2 GB) has printed its full-window portfolio summary and is in its gas pass, but /var/tmp/se-valuepair-EP5/default/ still holds no file. The after leg (pid 2416076, 13h11m) still waits behind it. Both EP4 L3 legs now also wait for the room the before leg holds (their queue logs name pid 3532998 at 10,500 MB declared), so the box, not the code, sets when the next three grades read out. I am not pre-empting it. No grade yet. 11 Dec 00:21 -- unchanged in value, but the first reading on code that reads no RF in the arm is in. The EP5 before leg finished (pair_done 23:42Z), and its grade (9a30ae0f0, landing now, 1 path) reads the value arm +\u00a34.70/hh-yr over flat rules, 95% -1.02 to +10.50. That crosses zero, so it is cannot tell, not a beat. It is also the BEFORE leg: the in-loop prior-term margin still reads RF. The after leg (ep5-value-pair-after-feed) was admitted 23:58Z, and its child (pid 917850, 3.4 GB) is at July 2019 after 23 minutes. Its grade is continuation ep5-after-leg-grade. 11 Dec 03:24 -- unchanged in value. The after leg's child (pid 917850, 3h25m, 7.7 GB) has written no member or control file yet, so there is no grade. 11 Dec 06:20 -- unchanged in value. The after leg's child (pid 917850, 6h21m, 6.9 GB) has still written no member or control file, so there is no grade. 75136a29d made the run keep booked cost by month, but the after leg's driver predates it, so the next pair needs a driver that copies ep5_cost_by_month (focus 2). 11 Dec 09:22 -- unchanged in value, but the reading is now on the box. The EP5 after leg finished at 09:15Z (/var/tmp/se-valuepair-EP5-after/pair_done.txt, f429381e26 plus the in-loop feed patch; member and control files written). Its grade, continuation ep5-after-leg-grade, is now drawable. No grade yet. 11 Dec 12:23 -- unchanged in value, and now read on code with no RF anywhere in the arm. The after leg's grade (fff185605) reads member minus control at +\u00a34.69/hh-yr, 95% -1.03 to +10.50. That is cannot tell, on two seeds. The RF read moved only the flat arm: value and level nets are identical to the penny, and member-control moved -\u00a30.006. PRIOR_TERM_MARGIN_AT_PUBLISHED_RUNS now defaults True. The next pair needs more seeds to narrow the interval, and its driver (tools/ep5_value_pair.py) is built but untracked in the shared tree: the orphan gate refused it at 09:57 (see the new binding row). Focus 1 lands it.",
-    "last_at": "2026-12-11T12:23:29.907557+00:00",
+    "what": "THE COMPANY'S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged in value. P1's pair was admitted at 03:31:28Z, and cut_off is running. 09:24 8 Dec -- unchanged in value. cut_off has reached June 2025 after six hours, with three configurations still to go, so the grade is most of a day away. EP5 step 3 (focus 1) removes the RF access the value arm still reads. 12:20 8 Dec -- unchanged in value. EP5 step 3 landed (bbd08da3f, 81dca03e9), so the arm no longer reads RF in code, but P1 predates it. cut_off's log now prints late December 2024, so the June 2025 reading above may have been wrong; I cannot yet say. 15:22 8 Dec -- unchanged in value. On the June 2025 question: cut_off has finished and written member_13131_14141.json and control_13131_14141.json, and cut_on is now running, so the configuration did finish. Whether the earlier log reading was wrong no longer matters to the grade. 18:22 8 Dec -- unchanged in value. P1 still runs and still predates bbd08da3f5. Focus 2 now queues the first member/flat-twin pair on code that reads no RF. 21:22 8 Dec -- unchanged in value. P1 still predates bbd08da3f5, and NOT CORRECTED on my side: the pair on code that reads no RF, my focus 2 at 18:22, was never drawn. /var/tmp/se-valuepair-EP5 does not exist and no queued unit names it. Focus 1 now re-hands it as a Lane 0 slice. 00:21 9 Dec -- unchanged in value. The pair at f429381e26 is pre-registered (717d9b6f4) and queued (longjob-ep5-value-pair-f429381e26-queued, live), but its own prereg says the in-loop prior-term margin still reads RF (run_phase2b.py:6555), so it is the BEFORE leg, not the honest test. The after leg waits on the in-loop settlement-run feed (focus 3). 03:22 9 Dec -- unchanged in value. The before leg is still queued; the in-loop feed (focus 3) was drawn as ep5-in-loop-prior-term-margin-reads-the-booked-run and landed nothing, and its own paths are clean. 06:24 9 Dec -- unchanged in value. The feed is BUILT but not landed: /var/tmp/se-seat-executor holds it (settlement_run_series.py +91, run_phase2b.py +41, control tests/simulation/test_a_renewal_before_rf_cannot_see_rf.py, after-leg prereg), and its landing 1796794272 died at the test gate on tests/simulation/test_run_phase2b.py::test_a_win_from_a_gas_only_household_is_supplied_as_gas (1 failed of 1,232). I cannot yet say whether that red is the feed's own or origin's. The after leg is queued (ep5-value-pair-after-feed, pid 1909861) and waits on the feed's .sha. Focus 1. 09:22 9 Dec -- unchanged in value, and further from a grade than I said. The BEFORE leg (ep5-value-pair-f429381e26) died at 06:48Z at its own pin check ('worktree HEAD is not f429381e26'), so /var/tmp/se-valuepair-EP5/default/* will never exist and the after leg has nothing to be graded against. The feed is still unlanded: the gas-only red was triaged as ORIGIN's (clean 33076b7c7c, the test alone, 803 s; suspect 857de9a4e7), but that finding was written to /var/tmp/se-ep5-feed-salvage/msg_finding.txt and never landed, and the feed's continuation waits on /var/tmp/se-landed-ep5-gas-only-red-finding.sha, which only that landing writes. Focus 1 unsticks both. 12:24 9 Dec -- unchanged in value, and no closer. My 09:22 focus 1 was not drawn. /var/tmp/se-landed-ep5-gas-only-red-finding.sha and the feed's .sha do not exist, /var/tmp/se-valuepair-EP5/ is still empty, and no before-leg unit is live. The after leg's queue unit (pid 2179304) is live but has no before leg to be graded against. It is re-issued as focus 1. 15:21 9 Dec -- unchanged in value, and no closer, for the fourth orientation. My 12:24 focus 1 was not drawn: /var/tmp/se-landed-ep5-gas-only-red-finding.sha and /var/tmp/se-landed-ep5-in-loop-feed-build.sha do not exist, /var/tmp/se-valuepair-EP5/ is still empty, and no before-leg unit is live. The salvage (msg_finding.txt, feed_on_5412bb428e.patch) is still in /var/tmp/se-ep5-feed-salvage. It stays focus, behind the one-line origin red that refuses this record. 18:23 9 Dec -- unchanged in value. P1's grade (b7fbdd12d) reads the arm against the flat twin at cannot tell with P1 off (-\u00a30.14 [-0.69, +0.21]) and on (+\u00a30.06 [-0.06, +0.24]), so P1 is not the route. EP5 is no closer for a fifth orientation: neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists, /var/tmp/se-valuepair-EP5/ holds only its README, and no before-leg unit is live, while the after leg's queue unit (pid 2179304, 10h45m) waits with nothing to be graded against. My 15:21 focus 2 was not drawn; the executor served continuations first. Focus 2 again. 21:21 9 Dec -- unchanged in value, and no closer for a sixth orientation. Neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists, /var/tmp/se-valuepair-EP5/ is empty, and no before-leg unit is live; the after leg's queue unit (pid 2179304, 13h40m) still waits. My 18:23 focus 2 was not drawn: the one focus draw this stretch went to focus 1. It is focus 1 now. 00:23 10 Dec -- unchanged in value, and no closer for a seventh orientation: neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists, /var/tmp/se-valuepair-EP5/ is empty, and no before-leg unit is live. Focus[0] ep5-in-loop-feed-build was not drawn. The likelier cause is the id, not the position: the draw ledger holds a row for it from 03:19Z 9 Dec with a landing already bound (docs/market_research/elexon_settlement_run_timetable_verified.md), so every re-issue since has carried that history. Re-issued as focus 1 under a fresh id, ep5-feed-lands-and-the-before-leg-queues. 10 Dec 03:23 -- unchanged in value, and no closer for an eighth orientation. Neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists and /var/tmp/se-valuepair-EP5/ is empty. The before leg's log still ends at its pin refusal (worktree HEAD is not f429381e26), and the salvage (msg_finding.txt, feed_on_5412bb428e.patch) is intact. ep5-feed-lands-and-the-before-leg-queues has no draw-ledger row, so it was never drawn. The cause is the draw count, not the id (see the new draw row). It stays focus under the same id, now second. 10 Dec 06:23 -- unchanged in value, and no closer for a ninth orientation: neither /var/tmp/se-landed-ep5-gas-only-red-finding.sha nor the feed's .sha exists, and /var/tmp/se-valuepair-EP5/ is empty. ep5-feed-lands-and-the-before-leg-queues still has no draw-ledger row. The salvage in /var/tmp/se-ep5-feed-salvage is intact. The draw fix is landing now (see the draw row), so this is focus 1. 10 Dec 09:22 -- unchanged in value, but every code step is now done. The feed landed (c5ff58eef, /var/tmp/se-landed-ep5-in-loop-feed-build.sha 08:50), the gas-only control is green by construction (0aadeb64e), and /var/tmp/se-valuepair-EP5-wt is at f429381e26. The before leg is queued (pid 2306712) and held only by memory: marks-curve-f1600 started at about 09:20 (14 GB declared) and the head-green census holds about 12 GB. The after leg (pid 2416076) waits on it. No grade yet. 10 Dec 12:21 -- unchanged in value. The before leg's queue unit (pid 2306712, 5h) is live, its worktree is pinned at f429381e26, and it is held by admission: it declares 10,500 MB, and marks-curve-f1600 is counted at its 14 GB declared peak while it holds about 6 GB. The after leg (pid 2416076) waits behind it. No grade yet. 10 Dec 15:23 -- unchanged in value, but the before leg is finally running: ep5-value-pair-f429381e26 was admitted at 14:40Z, and its child (pid 3532998, 3.9 GB) is at late 2021 after 42 minutes. The after leg (pid 2416076) waits behind it. No grade yet. 10 Dec 18:21 -- unchanged in value. The before leg's child (pid 3532998) is at October 2022 after 3h42m and holds 9.0 GB; it has written no member or control file. The after leg (pid 2416076) still waits behind it. I cannot yet say when it reads out. Separately, C29's retention-netting pair was graded (9ea17dd80): 12 of 20 offers withdrawn, every worsening-arrears verdict among them, and total_net -819, so it stays off. That is no route past the twin either. 10 Dec 21:20 -- unchanged in value. The before leg's child (pid 3532998, 6h39m, 7.2 GB) has printed its full-window portfolio summary and is in its gas pass, but /var/tmp/se-valuepair-EP5/default/ still holds no file. The after leg (pid 2416076, 13h11m) still waits behind it. Both EP4 L3 legs now also wait for the room the before leg holds (their queue logs name pid 3532998 at 10,500 MB declared), so the box, not the code, sets when the next three grades read out. I am not pre-empting it. No grade yet. 11 Dec 00:21 -- unchanged in value, but the first reading on code that reads no RF in the arm is in. The EP5 before leg finished (pair_done 23:42Z), and its grade (9a30ae0f0, landing now, 1 path) reads the value arm +\u00a34.70/hh-yr over flat rules, 95% -1.02 to +10.50. That crosses zero, so it is cannot tell, not a beat. It is also the BEFORE leg: the in-loop prior-term margin still reads RF. The after leg (ep5-value-pair-after-feed) was admitted 23:58Z, and its child (pid 917850, 3.4 GB) is at July 2019 after 23 minutes. Its grade is continuation ep5-after-leg-grade. 11 Dec 03:24 -- unchanged in value. The after leg's child (pid 917850, 3h25m, 7.7 GB) has written no member or control file yet, so there is no grade. 11 Dec 06:20 -- unchanged in value. The after leg's child (pid 917850, 6h21m, 6.9 GB) has still written no member or control file, so there is no grade. 75136a29d made the run keep booked cost by month, but the after leg's driver predates it, so the next pair needs a driver that copies ep5_cost_by_month (focus 2). 11 Dec 09:22 -- unchanged in value, but the reading is now on the box. The EP5 after leg finished at 09:15Z (/var/tmp/se-valuepair-EP5-after/pair_done.txt, f429381e26 plus the in-loop feed patch; member and control files written). Its grade, continuation ep5-after-leg-grade, is now drawable. No grade yet. 11 Dec 12:23 -- unchanged in value, and now read on code with no RF anywhere in the arm. The after leg's grade (fff185605) reads member minus control at +\u00a34.69/hh-yr, 95% -1.03 to +10.50. That is cannot tell, on two seeds. The RF read moved only the flat arm: value and level nets are identical to the penny, and member-control moved -\u00a30.006. PRIOR_TERM_MARGIN_AT_PUBLISHED_RUNS now defaults True. The next pair needs more seeds to narrow the interval, and its driver (tools/ep5_value_pair.py) is built but untracked in the shared tree: the orphan gate refused it at 09:57 (see the new binding row). Focus 1 lands it. 11 Dec 15:22 -- unchanged in value. The driver landed (44b280ca0), and the next pair is on two NEW books (61101, 61102; prereg a5c09520c), not more dice: each household's member minus control correlates at 0.86 between its two dice on 61118, and a second die narrowed the interval by only 4%. Both books are queued and not admitted (/var/tmp/se-ep5-books/b61101 and b61102 are empty). 2262061cd explains why value and level nets matched to the penny: the margin surcharge is overwritten on every arm-priced renewal. No grade.",
+    "last_at": "2026-12-11T15:22:45.901938+00:00",
     "first_at": "2026-12-07T12:24:31.992074+00:00",
-    "times_listed": 39,
+    "times_listed": 40,
     "corrected": false,
     "fate": "fix",
     "status": "open",
@@ -534,10 +522,10 @@
    },
    {
     "key": "text:the died-landing continuation is named for the executor's claim, not for what the salvage holds",
-    "what": "THE MACHINE'S, NEW. The died-landing continuation is named for the executor's claim, not for what the salvage holds. 1796912914 landed 58f673e8e (the director's forward-year answer) under the claim the-brief-reads-a-queued-units-artefact-as-a-writer. Its promotion was refused, and 1796914115 then died, so salvage 9d53173e75 carries the stochastic K8 work under that id. That work is already on origin as 697a99493. A worker who trusts 'do not rebuild' would try to land a duplicate. Corrected when a salvage continuation names its contents (the paths it holds beyond origin) as well as the claim. 10 Dec 18:21 -- unchanged, and a second instance: continuation derive-price-residual-against-the-record-lands-from-07b5d4a7bb names its own salvage as MISNAMED, because its stochastic/prereg paths were superseded by c9f525c80. The naming leg has not been built. 10 Dec 21:20 -- unchanged. The naming leg has not been built, and the salvage-continuation shape recurred in the 24h draw ledger (the-brief-reads-a-queued-units-artefact-as-a-writer-lands-from-9d53173e75, disposed premise_spent on 697a99493). 11 Dec 00:21 -- unchanged; the naming leg is not built. The stochastic step-2 salvage (d5b21a652) is being re-landed by a message that names its contents, so the practice is being followed by hand, not by construction. 11 Dec 03:24 -- unchanged; the naming leg is not built. A fifth died landing (1796957064) handed off stochastic-market-model-build-remainder-lands-from-e10d185991. Its red is the salvage's own: origin passes tests/saas/reporting/test_every_key_the_run_returns_is_forwarded_or_dropped_by_name.py (5 passed at 2d6e38e1e). 11 Dec 06:20 -- unchanged; the naming leg is not built. No new instance this stretch: the one salvage continuation retired (stochastic-market-model-build-remainder-lands-from-e10d185991, 04:51) was landed as 19e6f071c and not duplicated. 11 Dec 09:22 -- unchanged; the naming leg is not built. No new instance this stretch. 11 Dec 12:23 -- unchanged; the naming leg is not built. No new salvage-continuation instance this stretch.",
-    "last_at": "2026-12-11T12:23:29.907557+00:00",
+    "what": "THE MACHINE'S, NEW. The died-landing continuation is named for the executor's claim, not for what the salvage holds. 1796912914 landed 58f673e8e (the director's forward-year answer) under the claim the-brief-reads-a-queued-units-artefact-as-a-writer. Its promotion was refused, and 1796914115 then died, so salvage 9d53173e75 carries the stochastic K8 work under that id. That work is already on origin as 697a99493. A worker who trusts 'do not rebuild' would try to land a duplicate. Corrected when a salvage continuation names its contents (the paths it holds beyond origin) as well as the claim. 10 Dec 18:21 -- unchanged, and a second instance: continuation derive-price-residual-against-the-record-lands-from-07b5d4a7bb names its own salvage as MISNAMED, because its stochastic/prereg paths were superseded by c9f525c80. The naming leg has not been built. 10 Dec 21:20 -- unchanged. The naming leg has not been built, and the salvage-continuation shape recurred in the 24h draw ledger (the-brief-reads-a-queued-units-artefact-as-a-writer-lands-from-9d53173e75, disposed premise_spent on 697a99493). 11 Dec 00:21 -- unchanged; the naming leg is not built. The stochastic step-2 salvage (d5b21a652) is being re-landed by a message that names its contents, so the practice is being followed by hand, not by construction. 11 Dec 03:24 -- unchanged; the naming leg is not built. A fifth died landing (1796957064) handed off stochastic-market-model-build-remainder-lands-from-e10d185991. Its red is the salvage's own: origin passes tests/saas/reporting/test_every_key_the_run_returns_is_forwarded_or_dropped_by_name.py (5 passed at 2d6e38e1e). 11 Dec 06:20 -- unchanged; the naming leg is not built. No new instance this stretch: the one salvage continuation retired (stochastic-market-model-build-remainder-lands-from-e10d185991, 04:51) was landed as 19e6f071c and not duplicated. 11 Dec 09:22 -- unchanged; the naming leg is not built. No new instance this stretch. 11 Dec 12:23 -- unchanged; the naming leg is not built. No new salvage-continuation instance this stretch. 11 Dec 15:22 -- unchanged; the naming leg is not built. No new instance: the one died landing this stretch (1796993662, test gate red on company/billing/collections_journey.py) was the EP4 B2 build, and it landed on the retry as c55077d0c at 13:37.",
+    "last_at": "2026-12-11T15:22:45.901938+00:00",
     "first_at": "2026-12-10T15:23:16.396981+00:00",
-    "times_listed": 9,
+    "times_listed": 10,
     "corrected": false,
     "fate": null,
     "status": null,
@@ -547,10 +535,10 @@
    },
    {
     "key": "text:the landing door's worker-facing prompt (supervisor-log, 05:26) tags every path of b8-renewal-correction-level-remedy '[already landed] ",
-    "what": "THE MACHINE'S, NEW. The landing door's worker-facing prompt (supervisor-log, 05:26) tags every path of b8-renewal-correction-level-remedy '[already landed] ... the item's ask for it is spent', because the paths equal origin/main. They equal origin because the remedy has not been BUILT yet. The brief's copy of the same reading says 'a measurement and not a verdict'; the worker's copy says the ask is spent. It did not stop a draw this stretch (B8 was never drawn), but the first tick that draws focus 1 will be told its work is done. Corrected when the worker-facing tag for an item with no landing bound to it says 'unchanged from origin', not 'already landed'. 11 Dec 09:22 -- unchanged in code (background/delivery_lane.py:4693 still says 'already landed ... the item's ask for it is spent'). It did not cost the B8 draw: focus 1's own warning carried it, and 8fdf9018f built the remedy. The one-line fix is focus 3. 11 Dec 12:23 -- unchanged in code (background/delivery_lane.py still prints 'already landed ... the item's ask for it is spent'). Not drawn this stretch: the two focus draws took items 1 and 2. It is focus 4 now, together with the binding fix it shares a file with.",
-    "last_at": "2026-12-11T12:23:29.907557+00:00",
+    "what": "THE MACHINE'S, NEW. The landing door's worker-facing prompt (supervisor-log, 05:26) tags every path of b8-renewal-correction-level-remedy '[already landed] ... the item's ask for it is spent', because the paths equal origin/main. They equal origin because the remedy has not been BUILT yet. The brief's copy of the same reading says 'a measurement and not a verdict'; the worker's copy says the ask is spent. It did not stop a draw this stretch (B8 was never drawn), but the first tick that draws focus 1 will be told its work is done. Corrected when the worker-facing tag for an item with no landing bound to it says 'unchanged from origin', not 'already landed'. 11 Dec 09:22 -- unchanged in code (background/delivery_lane.py:4693 still says 'already landed ... the item's ask for it is spent'). It did not cost the B8 draw: focus 1's own warning carried it, and 8fdf9018f built the remedy. The one-line fix is focus 3. 11 Dec 12:23 -- unchanged in code (background/delivery_lane.py still prints 'already landed ... the item's ask for it is spent'). Not drawn this stretch: the two focus draws took items 1 and 2. It is focus 4 now, together with the binding fix it shares a file with. 11 Dec 15:22 -- unchanged in code: background/delivery_lane.py:4577 still returns 'already landed' for a path identical to origin/main, whether or not a landing is bound. The fix is continuation the-door-says-unchanged-not-already-landed, queued and not drawn. It is focus 3 now.",
+    "last_at": "2026-12-11T15:22:45.901938+00:00",
     "first_at": "2026-12-11T06:20:17.910324+00:00",
-    "times_listed": 4,
+    "times_listed": 5,
     "corrected": false,
     "fate": null,
     "status": null,
@@ -560,11 +548,37 @@
    },
    {
     "key": "text:the tick that drew ep5-driver-in-the-tree-and-the-next-pair-queued (10:55z) landed a prerequisite, 0694921c7 (the coupled gap ledger refill that the 09:33 landing attempt needed), and the lane bound that commit as the item's landing",
-    "what": "THE MACHINE'S, NEW. The tick that drew ep5-driver-in-the-tree-and-the-next-pair-queued (10:55Z) landed a prerequisite, 0694921c7 (the coupled gap ledger refill that the 09:33 landing attempt needed), and the lane bound that commit as the item's landing. The driver itself, tools/ep5_value_pair.py and tests/tools/test_ep5_value_pair_carries_cost_by_month.py, was refused at 09:57 by the orphan gate (nothing imports tools.ep5_value_pair) and sits untracked in the shared tree. So the ledger reads the item as landed while its own named work never left the tree. background/delivery_lane.py's bind accepts any commit after the draw that has paths, without asking whether it touches a path the item asked to be changed. Corrected when a landing that touches none of the item's named paths is recorded as a prerequisite, not as the item's landing, and the driver is on origin.",
-    "last_at": "2026-12-11T12:23:29.907557+00:00",
+    "what": "THE MACHINE'S, NEW. The tick that drew ep5-driver-in-the-tree-and-the-next-pair-queued (10:55Z) landed a prerequisite, 0694921c7 (the coupled gap ledger refill that the 09:33 landing attempt needed), and the lane bound that commit as the item's landing. The driver itself, tools/ep5_value_pair.py and tests/tools/test_ep5_value_pair_carries_cost_by_month.py, was refused at 09:57 by the orphan gate (nothing imports tools.ep5_value_pair) and sits untracked in the shared tree. So the ledger reads the item as landed while its own named work never left the tree. background/delivery_lane.py's bind accepts any commit after the draw that has paths, without asking whether it touches a path the item asked to be changed. Corrected when a landing that touches none of the item's named paths is recorded as a prerequisite, not as the item's landing, and the driver is on origin. 11 Dec 15:22 -- half met: the driver is on origin as 44b280ca0, bound to ep5-driver-lands-past-the-orphan-gate. The bind still accepts any commit with paths after the draw (background/delivery_lane.py unchanged), so the defect stands. Focus 3.",
+    "last_at": "2026-12-11T15:22:45.901938+00:00",
     "first_at": "2026-12-11T12:23:29.907557+00:00",
-    "times_listed": 1,
+    "times_listed": 2,
     "corrected": false,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "text:my 12:23 record said more seeds on the same code was the cheapest way to settle whether the +\u00a34.69 is real",
+    "what": "THE SEAT'S, NEW. My 12:23 record said more seeds on the same code was the cheapest way to settle whether the +\u00a34.69 is real. It was not: on book 61118 each household's member minus control correlates at 0.86 between dice, and a second die narrowed the 95% interval by 4% (11.66/12.00 to 11.35). The variance is in the book, not the dice. Corrected by a5c09520c, which pre-registers the pair on two new books (61101, 61102) instead.",
+    "last_at": "2026-12-11T15:22:45.901938+00:00",
+    "first_at": "2026-12-11T15:22:45.901938+00:00",
+    "times_listed": 1,
+    "corrected": true,
+    "fate": null,
+    "status": null,
+    "retired": false,
+    "owner": null,
+    "reason": null
+   },
+   {
+    "key": "text:the ep4 b1 prediction 'fewer than half of the 14 accounts reopen later on an excess' was already false at the old code (9 of 14 on the 94462e3c5d low book), so the b1 build could not have met it",
+    "what": "THE SEAT'S, NEW. The EP4 B1 prediction 'fewer than half of the 14 accounts reopen later on an excess' was already false at the old code (9 of 14 on the 94462e3c5d low book), so the B1 build could not have met it. Corrected in ed827758b before the rerun read out: the prediction is now 0 within and 9 to 14 on an excess, and B1 closes only with B1b.",
+    "last_at": "2026-12-11T15:22:45.901938+00:00",
+    "first_at": "2026-12-11T15:22:45.901938+00:00",
+    "times_listed": 1,
+    "corrected": true,
     "fate": null,
     "status": null,
     "retired": false,
@@ -1092,18 +1106,63 @@
     "reason": "Re-read 2026-12-08 00:21Z by the delivery seat. The 7 Dec 13:31Z-21:56Z stop recurred this shape (s7pair listed live with no unit), and it stays folded. The half of the reopen condition that did bite, ripe continuations lost in the outage, is its own open fix (seat-finding-a-ripe-continuation-expires-on-wall-clock-across-a-guest-outage, in focus). The register half cost nothing: s7pair blocks no supplier result and is not relaunched. Triaged 2026-11-13 by the delivery seat. It is a dead holder's state outliving its process, the shape already folded there (a-stale-land-holder-blocks-the-draw-unrechecked). No stop has happened since 10 Nov, so there is no live instance to cost anything. Reopen as a fix if a stop strands a continuation for a whole stretch again."
    }
   ],
-  "distinct": 47,
+  "distinct": 49,
   "triaged": 8,
   "triaged_by_fate": {
    "fix": 5,
    "fold": 2,
    "accept": 1
   },
-  "untriaged": 39,
+  "untriaged": 41,
   "distinct_open": 11,
-  "rows": 372,
+  "rows": 381,
   "triage_register": "read",
   "entries": [
+   {
+    "at": "2026-12-11T15:22:45.901938+00:00",
+    "corrected": false,
+    "problem": "triage:the-live-renewal-belief-ranks-leavers-backwards"
+   },
+   {
+    "at": "2026-12-11T15:22:45.901938+00:00",
+    "corrected": false,
+    "problem": "triage:metered-electricity-barely-moves-year-to-year"
+   },
+   {
+    "at": "2026-12-11T15:22:45.901938+00:00",
+    "corrected": false,
+    "problem": "triage:settlement-books-no-standing-charge-the-bill-charges"
+   },
+   {
+    "at": "2026-12-11T15:22:45.901938+00:00",
+    "corrected": false,
+    "problem": "triage:the-value-arm-loses-to-the-flat-book-on-the-better-belief"
+   },
+   {
+    "at": "2026-12-11T15:22:45.901938+00:00",
+    "corrected": false,
+    "problem": "text:the died-landing continuation is named for the executor's claim, not for what the salvage holds"
+   },
+   {
+    "at": "2026-12-11T15:22:45.901938+00:00",
+    "corrected": false,
+    "problem": "text:the landing door's worker-facing prompt (supervisor-log, 05:26) tags every path of b8-renewal-correction-level-remedy '[already landed] "
+   },
+   {
+    "at": "2026-12-11T15:22:45.901938+00:00",
+    "corrected": false,
+    "problem": "text:the tick that drew ep5-driver-in-the-tree-and-the-next-pair-queued (10:55z) landed a prerequisite, 0694921c7 (the coupled gap ledger refill that the 09:33 landing attempt needed), and the lane bound that commit as the item's landing"
+   },
+   {
+    "at": "2026-12-11T15:22:45.901938+00:00",
+    "corrected": true,
+    "problem": "text:my 12:23 record said more seeds on the same code was the cheapest way to settle whether the +\u00a34.69 is real"
+   },
+   {
+    "at": "2026-12-11T15:22:45.901938+00:00",
+    "corrected": true,
+    "problem": "text:the ep4 b1 prediction 'fewer than half of the 14 accounts reopen later on an excess' was already false at the old code (9 of 14 on the 94462e3c5d low book), so the b1 build could not have met it"
+   },
    {
     "at": "2026-12-11T12:23:29.907557+00:00",
     "corrected": false,
@@ -2997,28 +3056,54 @@
    {
     "at": "2026-12-08T12:20:49.294231+00:00",
     "problems": []
-   },
-   {
-    "at": "2026-12-07T09:21:53.241772+00:00",
-    "problems": [
-     "wrong[4] is the retired triage item 'a-losing-lanes-copy-of-a-landed-build-sits-untracked' (fate fold): Triaged 2026-12-07 by the delivery seat. The winning build is on origin (c99ccf892) and the loser is recorded at 40a827fbf, so nothing is lost if the file is deleted, and nothing lands it by accident because it is untracked and every landing is by pathspec. It cost no landing in five days. It is orphaned uncommitted work, the class that register holds. Reopen as a fix if any landing stages sim/settlement_time.py. -- drop it from wrong; docs/direction/wrong_triage.yaml already holds its fate",
-     "wrong[7] is the retired triage item 'a-finished-run-has-no-live-reader-because-live-hides-its-continuation' (fate fold): Triaged 2026-12-07 by the delivery seat. Same shape as that open row: a finished long job with no reader because the queue's view of its hand-off is wrong. Both instances were recovered (c29c1e006, ca76ecc46). One owner, one listing. Reopen separately if live() hides a held row whose artefact exists again. -- drop it from wrong; docs/direction/wrong_triage.yaml already holds its fate"
-    ]
    }
   ],
-  "outstanding": 327,
-  "corrected": 45,
+  "outstanding": 334,
+  "corrected": 47,
   "correction_not_recorded": 0,
   "empty_means": ""
  },
  "what_next": {
   "focus": [
-   "ep5-driver-lands-past-the-orphan-gate",
-   "ep1-persistence-baseline-and-net-basis-grade",
-   "b8-remedy-2-the-households-own-payment-method",
+   "ep4-b1b-meter-debt-leaves-the-credit-ledger",
+   "every-queued-supplier-reading-has-a-reader",
    "the-door-says-unchanged-not-already-landed"
   ],
   "steer_checks": [
+   {
+    "by_class": {
+     "lane_0": {
+      "drawn": [
+       "ep5-driver-lands-past-the-orphan-gate",
+       "ep1-persistence-baseline-and-net-basis-grade",
+       "b8-remedy-2-the-households-own-payment-method",
+       "the-door-says-unchanged-not-already-landed"
+      ],
+      "focus": [
+       "ep5-driver-lands-past-the-orphan-gate",
+       "ep1-persistence-baseline-and-net-basis-grade",
+       "b8-remedy-2-the-households-own-payment-method",
+       "the-door-says-unchanged-not-already-landed"
+      ],
+      "steered": true
+     }
+    },
+    "drawn": [
+     "ep5-driver-lands-past-the-orphan-gate",
+     "ep1-persistence-baseline-and-net-basis-grade",
+     "b8-remedy-2-the-households-own-payment-method",
+     "the-door-says-unchanged-not-already-landed"
+    ],
+    "focus": [
+     "ep5-driver-lands-past-the-orphan-gate",
+     "ep1-persistence-baseline-and-net-basis-grade",
+     "b8-remedy-2-the-households-own-payment-method",
+     "the-door-says-unchanged-not-already-landed"
+    ],
+    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 3.0h since 2026-12-11T12:23:29.907557+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
+    "steered": true,
+    "window": "this stretch only -- the 3.0h since 2026-12-11T12:23:29.907557+00:00"
+   },
    {
     "by_class": {
      "lane_0": {
@@ -3134,34 +3219,6 @@
     "note": "the previous direction named work the draw then took (measured over this stretch only -- the 2.9h since 2026-12-11T03:24:08.174251+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
     "steered": true,
     "window": "this stretch only -- the 2.9h since 2026-12-11T03:24:08.174251+00:00"
-   },
-   {
-    "by_class": {
-     "lane_0": {
-      "drawn": [
-       "ep1-expert-hour-rewalk-on-the-rendered-report",
-       "b8-expert-hour-rewalk-against-its-stated-claim"
-      ],
-      "focus": [
-       "ep1-expert-hour-rewalk-on-the-rendered-report",
-       "b8-expert-hour-rewalk-against-its-stated-claim",
-       "ep5-the-run-keeps-booked-cost-by-month"
-      ],
-      "steered": true
-     }
-    },
-    "drawn": [
-     "ep1-expert-hour-rewalk-on-the-rendered-report",
-     "b8-expert-hour-rewalk-against-its-stated-claim"
-    ],
-    "focus": [
-     "ep1-expert-hour-rewalk-on-the-rendered-report",
-     "b8-expert-hour-rewalk-against-its-stated-claim",
-     "ep5-the-run-keeps-booked-cost-by-month"
-    ],
-    "note": "the previous direction named work the draw then took (measured over this stretch only -- the 3.0h since 2026-12-11T00:21:46.417403+00:00; this is the PREVIOUS FOCUS, not every drawn item)",
-    "steered": true,
-    "window": "this stretch only -- the 3.0h since 2026-12-11T00:21:46.417403+00:00"
    }
   ],
   "steered_recently": true,
@@ -3455,7 +3512,7 @@
     },
     {
      "date": "2026-12-11",
-     "commit": "c76fe10da",
+     "commit": "76b895026",
      "population": 268,
      "chained": 266,
      "minted": 110,
