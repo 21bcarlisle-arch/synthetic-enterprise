@@ -478,3 +478,28 @@ for_the_director:
       response, payment method and advice one at a time; a biased asking channel; supplier-side discovery) follow,
       each separately graded'
     due: '2026-12-13'
+- id: let-under-heating-answer-the-bill-feed
+  raised: '2026-12-11'
+  kind: canon_intent
+  decision_kind: curriculum
+  what: 'Let under-heating answer the bill: feed the [L] self-rationing ramp (simulation/self_rationing.rationing_propensity)
+    the money left after THIS arm''s energy bill (margin_in_year less the arm''s bill for that year) instead
+    of the pre-energy margin, with one random number per household-year shared across arms; and make prepayment
+    self-disconnection''s weekly chance (meter_supply_events) follow credit left after that week''s use,
+    keyed per account-week as now.'
+  proposal: 'Change only the ramp''s ARGUMENT, not its shape or its ceiling. Draw one uniform per household-year
+    (and per account-week for prepayment) from a substream keyed on household and period and on no arm,
+    so a dearer arm can only add under-heaters and a cheaper one only remove them. The slope over pounds-left
+    is unpublished (GAP): carry it as a stated belief with a range and report breaches at both ends.'
+  recommendation: 'I recommend yes: build it. It changes what the curriculum ramp reads, not its shape
+    or ceiling, and it is the only way the comfort and health floor can tell one pricing arm from another.
+    Meanwhile I proceed on everything that does not touch the curriculum value.'
+  holding: proceed
+  based_on: 796a34f27a
+  status: open
+  resolution: ''
+  evidence: Design published before build at site/knowledge/heating-behaviour-comfort-and-health-floors
+    ('WHAT WOULD MAKE UNDER-HEATING ANSWER THE BILL', 11 Dec). Today rationing onset reads margin before
+    energy, which no tariff enters, and self-disconnection is one fixed weekly chance; wired as they stand
+    both report zero new floor breaches for every arm by construction, so the M3 comfort/health floor
+    cannot clear or fail any arm. The ramp is tagged [L] curriculum, hence G9.
