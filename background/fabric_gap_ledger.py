@@ -85,10 +85,12 @@ proven by a mutation test, not asserted in prose:
    non-finite values BEFORE any threshold comparison, so a trace containing NaN is a
    FAILURE, not a pass.
 3. **TAUTOLOGY.** No statistic is computed against a reference derived from the
-   generator's own inputs. `smoothing_curve`'s large-N anchor is the published
-   Elexon PC1 GAD shape, which is an INPUT to the shipped generator — so the shipped
-   path's large-N limit is tautologically correct and that cell is reported as
-   `TAUTOLOGICAL_FOR_THIS_GENERATOR` rather than as a pass. `pc1_is_an_input_to`
+   generator's own inputs. The published Elexon PC1 GAD shape is an INPUT to the
+   shipped generator, so any PC1-anchored large-N cell would be tautologically correct
+   for it and is reported as `TAUTOLOGICAL_FOR_THIS_GENERATOR` rather than as a pass.
+   (Corrected 2026-12-11: this said `smoothing_curve` IS anchored on PC1. It is not; it
+   computes peak/mean only and never reads PC1. The crowd-against-PC1 cell is unbuilt:
+   docs/design/frame/W1_5_premise_demand_shape_DISCOVER_2026-12-11.md.) `pc1_is_an_input_to`
    makes the check mechanical instead of a review convention.
 
 ANCHOR HONESTY
