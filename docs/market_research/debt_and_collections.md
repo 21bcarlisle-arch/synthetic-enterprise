@@ -2012,3 +2012,70 @@ breach. This section asks what is published behind that rule.*
 the plan (`plans_broken_by_ongoing_use`) and the journey opening that day carries `plan_broken`. The
 control is `tests/company/billing/test_collections_journey.py::test_a_plan_holds_only_the_debt_it_covers`,
 one partition over (ongoing paid, ongoing missed, instalments missed).
+
+## Debt moved onto a prepayment meter: where it sits, and the closing bill at the exchange (2026-12-11, K8 for EP4 B1b)
+
+**Why this page exists.** EP4 B1b: after the desk moves a household onto a meter for debt, the
+desk's ledger still holds that debt as overdue credit bills. A bill issued after the exchange (part
+pre-move use) pushes the overdue above what the meter carries, and the ladder then duns the whole
+balance, aged from the oldest bill, meter debt included
+(`docs/staging/SEAT_FINDING_EP4_A_PREPAYMENT_HOUSEHOLD_IS_DUNNED_AGAIN_FOR_ITS_METER_DEBT_2026-12-11.md`).
+Before the ledger is changed, this is what is known.
+
+### ESTABLISHED
+- **The meter is the recovery route for the debt.** SLC 27.8(b): ability to pay is assessed on "the
+  value of all of the charges that are to be recovered through that meter" (as quoted in
+  `company_debt_management.md`). SLC 28.17: "once a customer using an Involuntary Prepayment Meter has
+  repaid all debt owed", it is contacted and offered a reassessment, which presupposes the debt is
+  repaid through the meter. Ofgem, *Decision on Involuntary PPM*, Sep 2023,
+  https://www.ofgem.gov.uk/sites/default/files/2023-09/Decision%20Involuntary%20PPM_Final%204.pdf.
+- **Debt "scheduled on a Prepayment Meter" is a thing with its own repayment rate.** The REC Debt
+  Assignment Protocol assigns it as such, and excludes "Complex Debt" where no repayment rate is set on
+  the meter (REC Schedule, Section G, 19.2(a), 19.3(a);
+  `final_account_debt_recovery_primary_check_2026-11-07.md`, row 4c).
+- **Rates.** The 2025 means for new PPM-for-debt installs are GBP 6.01/week for electricity and GBP
+  4.40/week for gas (`prepayment_and_self_disconnection_observables_2026-11-19.md` s.7.2). No
+  regulatory cap on the share of a top-up was found.
+- **Numbering correction.** What this page's §3 calls "SLC 28B" was drafted as 28B.1–28B.6 (the
+  warrant powers) and renumbered 28.10–28.16. The involuntary-PPM conditions are 28.7–28.9. Neither
+  block says where arrears sit after an install. §3's row is left as it stands, and this note
+  corrects it.
+
+### PRACTICE (not regulation)
+- Citizens Advice: "you'll pay back a bit of the debt each time you top up" (consumer page,
+  *You can't afford to top up your prepayment meter*; read as a search snippet only).
+
+### GAPs
+- **B1b-1, the ledger.** No published text says the credit account's arrears are taken off the
+  credit balance and held on a separate debt-recovery record at the move. This is the practitioner
+  view, and the shape of every billing system that schedules debt on a meter. It is not a published
+  rule.
+- **B1b-2, the closing bill.** No Ofgem, Citizens Advice, Energy UK or supplier text was found on
+  whether the credit meter is closed on an exchange read, or on whether the unpaid closing amount joins
+  the meter's debt or is collected separately. Searched: British Gas, EDF, OVO, E.ON and Octopus
+  debt and help pages. The nearest text is ScottishPower on a supplier switch, which is a different
+  event.
+- **B1b-3, dunning after the move.** No text says credit-side dunning of the transferred debt stops,
+  and none says it continues. That 28.7(c) and the Debt Trigger treat the meter as the recovery route
+  is an inference.
+- Not read directly: the 2023 involuntary-PPM Code of Practice, the PPM "safe and reasonably
+  practicable" guidance, and the Jan 2025 supplier/adviser guide (cited from this repository only).
+  B1b-2 and B1b-3 go to the director as a practitioner question, since this page shows they are not
+  published.
+
+### Choices the build will make, and why (proposed, not built)
+1. At the move, the desk holds the moved amount on a meter recovery record and leaves the
+   credit-ladder view of it. The ladder then sees only arrears billed after the move, aged from their
+   own due dates. Why: B1b-1 is a GAP, but recovering one debt by two routes at once is the harm the
+   finding names, and the meter is the established route (27.8(b), 28.17).
+2. The closing bill's pre-move days stay on the credit ladder, as an ordinary bill of their own (B1b-2
+   is open). Erring against our own thesis (F11): this keeps a dunning the fix would otherwise remove,
+   rather than assume a transfer no source states.
+3. Behind a default-off switch, because it changes what the book counts as overdue and when debt is
+   written off.
+
+### What our code does (before this build)
+`CollectionsJourneyDesk._held_by_meter` holds a new journey while the overdue balance is no more than
+the debt on the meter less what it has recovered. Above that, the whole balance is dunned. The
+run-loop defect that draws post-move bills on credit is world-side (`background/live_payment_triad.py`)
+and is recorded in the finding.

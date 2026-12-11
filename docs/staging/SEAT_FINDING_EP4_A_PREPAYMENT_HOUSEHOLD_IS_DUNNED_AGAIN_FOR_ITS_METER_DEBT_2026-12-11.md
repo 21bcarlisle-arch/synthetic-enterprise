@@ -126,3 +126,14 @@ the move, on 12-27, 01-10 and 01-13. Yet it was inside the 443.54 the meter reco
 `repays_through_plan` withdraws a failed bill's lump after a move, but not a late success. The
 household pays that debt twice in the world. This is a candidate for the "recovered twice" worry
 behind BLOCKING, and needs checking on the low book before it is called a defect.
+
+**Correction to the size of the run-loop part (same turn, before any fix).** Above it says "one or two
+bills per leg". That holds for a single-fuel account. `_walk_bound` is the earliest last-posted due
+over ALL the account's legs. The run posts an electricity term before the gas term that started with
+it, so on a dual-fuel account (012 and 012g are one) the walk waits at gas's last due. The move is
+then decided while gas is posted, after the electricity term's later bills were already drawn on
+credit. Most of those credit draws succeed, so the overdue does not show them. The cost is a
+household paying on credit for use that its meter should have prepaid, and an occasional failure
+that the desk duns. Which part of 012's 4.50 and 13.93 is the straddling bill's pre-move days (b)
+and which is post-move use drawn on credit is NOT yet separated. The next book needs
+`household_payment_months` (method, debt_meter, paid) written beside run_output to separate them.
