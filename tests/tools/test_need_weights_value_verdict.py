@@ -134,6 +134,27 @@ def test_the_run_s_default_lookups_price_a_real_period_and_refuse_2022_gas():
     assert out["A"]["2022"][2] == 1.0
 
 
+def test_the_run_s_own_rows_are_read_a_folded_day_at_its_mean_not_its_last_period():
+    """DEFECT (20261211a): the run's rows are `RecordTable` Rows, a Mapping and not a dict, and the
+    segment and carbon folds gated on `isinstance(record, dict)`, so both wrote `{}` and every
+    household-year was excluded as `segment_not_on_the_book`. And a day-folded row carries the
+    day's LAST period, so pricing its kWh at that one half-hour misstates the day."""
+    from simulation.record_table import RecordTable
+    from tools.run_price_ladder import _kg_co2_by_customer_year, _segment_by_customer
+    table = RecordTable([
+        {"customer_id": "A", "settlement_date": "2020-01-01", "settlement_period": 4,
+         "settlement_periods_folded": 4, "commodity": "electricity", "consumption_kwh": 8.0,
+         "segment": "resi"},
+        {"customer_id": "B", "settlement_date": "2020-01-01", "settlement_period": 4,
+         "settlement_periods_folded": 4, "commodity": "electricity", "consumption_kwh": 8.0,
+         "segment": "SME"}])
+    assert _segment_by_customer(table) == {"A": "resi", "B": "SME"}
+    g = {1: 100.0, 2: 200.0, 3: None, 4: 300.0}
+    out = _kg_co2_by_customer_year(table, intensity_at=lambda d, p: g[p], gas_factor=lambda y: 0.2)
+    # Mean of the priced periods is 200 g; one period in four is unpriced, so 6 kWh at 200 g.
+    assert out["A"]["2020"] == [1.2, 0.008, 2.0]
+
+
 def _pay_rows(cid, months, method="direct_debit", level=True, asked=100.0, billed=80.0, paid=True,
               debt_meter=False):
     return [(cid, m, method, debt_meter, billed, asked, f"{m}-05", level, paid) for m in months]

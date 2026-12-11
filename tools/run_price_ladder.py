@@ -73,6 +73,7 @@ import argparse
 import collections
 import json
 import statistics
+from collections.abc import Mapping
 from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
@@ -719,9 +720,22 @@ def _payment_by_customer_year(rows) -> dict | None:
 def _kg_co2_by_customer_year(records, intensity_at=None, gas_factor=None) -> dict[str, dict[str, list[float]]]:
     """customer -> {year: [kg_co2, consumption_mwh, unpriced_kwh]} over every settled row.
 
-    Electricity: kWh x NESO's gCO2/kWh for that settlement period (`sim.grid_carbon_history`,
-    generation basis). Gas: kWh x DESNZ's factor for that year. A row with no value adds its kWh to
-    `unpriced_kwh` and no kg; the scorer refuses a year with any, so a gap is never a nearer value.
+    Electricity: kWh x NESO's gCO2/kWh (`sim.grid_carbon_history`, generation basis). Gas: kWh x
+    DESNZ's factor for that year. A row with no value adds its kWh to `unpriced_kwh` and no kg, so a
+    gap is never a nearer value.
+
+    A RUN'S ROWS ARE DAYS, NOT HALF-HOURS (`simulation.settlement_daily.fold_to_days`): a folded
+    row's `settlement_period` is the day's LAST period, and pricing the day's kWh at that one
+    half-hour's intensity was the first draft's defect (20261211a never reached it, see below). A
+    folded row (`settlement_periods_folded` = n) is priced at the UNWEIGHTED mean of periods 1..n.
+    NAMED SIMPLIFICATION: the fold keeps no intra-day profile, so this assumes flat use within the
+    day; a household's evening peak sits on dearer-carbon periods, so it reads somewhat low. Arms
+    share the world's consumption, so an arm-minus-control difference over the same days does not
+    depend on it. A period with no intensity takes its 1/n share of the day's kWh into
+    `unpriced_kwh`.
+
+    Rows are `simulation.record_table.Row`s, a Mapping and NOT a dict: the first draft's
+    `isinstance(record, dict)` skipped every row and wrote `{}` on 20261211a.
     """
     if intensity_at is None:
         from sim.grid_carbon_history import intensity_at as _hh
@@ -740,9 +754,21 @@ def _kg_co2_by_customer_year(records, intensity_at=None, gas_factor=None) -> dic
             except GasFactorUnavailable:
                 return None
     gas_cache: dict[int, float | None] = {}
+    day_cache: dict[tuple, tuple[float | None, float]] = {}
+
+    def day_mean(day: str, n: int) -> tuple[float | None, float]:
+        """(mean gCO2/kWh over the priced periods 1..n, share of the n periods unpriced)."""
+        key = (day, n)
+        if key not in day_cache:
+            got = [intensity_at(day, p) for p in range(1, n + 1)]
+            priced = [g for g in got if g is not None]
+            day_cache[key] = ((sum(priced) / len(priced)) if priced else None,
+                              (n - len(priced)) / n)
+        return day_cache[key]
+
     out: dict[str, dict[str, list[float]]] = {}
     for record in records:
-        if not isinstance(record, dict):
+        if not isinstance(record, Mapping):
             continue
         cid, day, kwh = record.get("customer_id"), record.get("settlement_date"), record.get("consumption_kwh")
         if cid is None or not day or kwh is None:
@@ -758,6 +784,13 @@ def _kg_co2_by_customer_year(records, intensity_at=None, gas_factor=None) -> dic
                 gas_cache[y] = gas_factor(y)
             factor = gas_cache[y]
             kg = None if factor is None else kwh * factor
+        elif commodity == "electricity" and record.get("settlement_periods_folded"):
+            g, unpriced_share = day_mean(str(day), int(record["settlement_periods_folded"]))
+            kg = None if g is None else kwh * (1.0 - unpriced_share) * g / 1000.0
+            if kg is not None:
+                row[0] += kg
+                row[2] += kwh * unpriced_share
+                continue
         elif commodity == "electricity" and record.get("settlement_period") is not None:
             g = intensity_at(str(day), int(record["settlement_period"]))
             kg = None if g is None else kwh * g / 1000.0
@@ -776,8 +809,8 @@ def _segment_by_customer(records) -> dict[str, str]:
     never defaulted: a household scorer must not read a firm as a household."""
     out: dict[str, str] = {}
     for record in records:
-        seg = record.get("segment") if isinstance(record, dict) else None
-        cid = record.get("customer_id") if isinstance(record, dict) else None
+        seg = record.get("segment") if isinstance(record, Mapping) else None
+        cid = record.get("customer_id") if isinstance(record, Mapping) else None
         if seg and cid and cid not in out:
             out[cid] = seg
     return out

@@ -317,3 +317,41 @@ resident against the 23,010 MB budget. Ahead of it are ep1-rewalk-render (12.5 G
 three passes are the same process size). It is expected to take about 5 h once started: leg 1 of
 20261201a took about 3h56m. P1-P15 stand unedited. The scoring is handed on, gated on the artefact
 above, and each P is recorded held or refuted below this section once it exists.
+
+## 20261211a was scored: P5-P15 are NOT tested by it, because the book cannot be paired (2026-12-11, 16:10Z)
+
+The unit exited clean at 15:22Z (4h23m wall, 9.2 GB peak) and wrote the artefact. Scoring it with
+`tools/need_weights_value_verdict` gives `available: false` on the value arm. All 3,771
+household-years were excluded as `segment_not_on_the_book`, and none were paired. **No P from P5 to P15 is held
+or refuted by this book.** Each stays an untested prediction, and the page correctly keeps reading
+"Not scored".
+
+**Why: a harness defect, not the world.** In every arm `segment_by_customer` and
+`household_kg_co2_by_customer_year` are `{}`. Meanwhile `household_paid_by_customer_year` (907/881/871 customers), the
+payment rows (1,007/993/988) and the basket record (27/28/28 households) are all populated. The run's
+`all_records` is a `RecordTable`, whose rows are `Row`s: a `Mapping`, deliberately NOT a `dict`
+(`simulation/record_table.py` names exactly this failure). `_segment_by_customer` and
+`_kg_co2_by_customer_year` gated on `isinstance(record, dict)`, so they skipped every row without
+any error. Their tests fed plain dicts, so they could not see it. The book serves resi AND SME
+(`book_identity.served_segments`), so the scorer's refusal to guess a segment is correct, and no
+probe here reads ids as segments.
+
+**A second defect, found while fixing the first, that the Mapping fix would have exposed.** A run's rows are days
+(`fold_to_days`), and a folded row's `settlement_period` is the day's LAST half-hour. Once the gate was
+fixed, the carbon fold would have priced each day's kWh at period 48's intensity. At real inputs that is
+3-15% off the day's mean: 2017-01-15 reads 3.50 kg/10 kWh at the last period against 3.60 at the mean, and
+2025-06-15 reads 0.94 against 0.82. The fold now prices a folded row at the unweighted mean of its
+`settlement_periods_folded` periods, with an unpriced period's 1/n share of the kWh going to
+`unpriced_kwh`. NAMED SIMPLIFICATION: no intra-day profile survives the fold, so this assumes flat use
+within the day and reads somewhat low for an evening-peaking household. **Changed before any book carried the
+column: P5-P7 are unaffected**, because they are arm-minus-control on the same days, where the
+shared world consumption makes the profile assumption cancel.
+
+The fix is in `tools/run_price_ladder.py`, with the control
+`test_the_run_s_own_rows_are_read_a_folded_day_at_its_mean_not_its_last_period`, which uses `RecordTable` rows.
+Three mutations each turn it red: the dict gate back on segment, the dict gate back on carbon, and
+last-period pricing back.
+
+**What the rerun must be.** A three-arm value run at a commit containing this fix, scored the same way.
+P1-P15 stand unedited. The sanity bands above apply to it too, and the scorer prints both columns
+non-empty before any P is read.

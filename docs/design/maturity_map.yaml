@@ -460,7 +460,7 @@
   depends_on: []
   couples_with: []
   records_rehomed: [evidence]
-  file_scope: ['company/analytics/clv_three_horizon.py', 'tests/company/analytics/test_clv_three_horizon.py', 'company/analytics/customer_value_view.py', 'tools/couple_clv.py', 'tests/tools/test_couple_clv.py']
+  file_scope: ['company/analytics/clv_three_horizon.py', 'tests/company/analytics/test_clv_three_horizon.py', 'company/analytics/customer_value_view.py', 'tools/couple_clv.py', 'tests/tools/test_couple_clv.py', 'tests/company/analytics/test_ep1_persistence_is_graded_on_ep1s_pairs.py']
   simplifications_count: 19   # 2026-10-01 LEVEL STAYS 2. Ledger row landed 7a8e651cd: gap 1.081 n=69 (H2 on the book's tenure-year life table). Best single scale leaves 0.991: no per-account information left to recover company-side. Tenure is unrankable because the world holds no tenure signal (world lane); the margin ranking is the fuel split. See SEAT_FINDING_EP1_LEGS_THEN_RATE_*.
   blocked_on: null
   block_reason: "L3 STEPS (1) e630e6ae7f first-year accounts valued; (2) 2026-12-10 P5 closed, whole-book I1 2020 +0.138 [+0.109,+0.167] n=671, 2023 +0.179 n=984, 2022 flat. (3) Expert Hour 2026-12-10 FAILED (SEAT_FINDING_EP1_EXPERT_HOUR_THE_PUBLISHED_TABLE_DOES_NOT_CARRY_THE_RANKING): the report publishes no I1 grade (F1) and prints legacy CLV beside EP1 unbridged (F2). NEXT: I1 by cut into the held-back section, bridge or retire the legacy series, re-walk. Decisions read the dated rate only behind EP1_DATED_DISCOUNT_RATE_IN_THE_STANDING_POLICY (off) until a paired run grades household saving and company margin together (M2)."
