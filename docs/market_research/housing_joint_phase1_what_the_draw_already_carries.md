@@ -83,3 +83,38 @@ of any kind.
 
 Floor area from the EPC register, because it is the anchor the ruling names, it is new ground with
 no prior art to reconcile, and three of the other gaps are cheaper once a real area exists.
+
+## 2026-12-11: the per-asset split of the meter (scope added by the use-case register, §3.1)
+
+**What it is.** For one premise and one meter, the annualised metered kWh broken out by the end use that
+put it there: space heating, hot water, cooking (gas), appliances, cold appliances, EV, boiler auxiliary,
+supplementary heating. PV generation is reported beside the split, not inside it, because the meter
+total is gross. `PremiseTrace.end_use_annual_kwh(commodity)` in `simulation/premise_trace.py`.
+
+**Anchored, not invented.** The parts are not shares applied to a total. They are the streams the
+premise trace already generates, each from its own sourced mechanism, and already adds into the meter.
+So the ruling's failure mode (b), a decomposition invented rather than anchored, cannot arise here:
+each part has the anchor its own stream has. `end_uses_sum_to_the_meter` holds the identity, so no
+published total moves. Its test goes red when any one of EV, boiler auxiliary, supplementary heating
+or cooking is dropped from the split (four mutations, run 2026-12-11).
+
+**At real inputs**, C1 weather for 2019, seed 42, a 1965–80 home rated EPC D. The households and the
+cooking fuel were drawn by the generator. Annual kWh, with each part's share of its own meter:
+
+| Home | Gas: space / hot water / cooking | Electricity: appliances / cold / EV / aux / supp. heat / space / hot water |
+|---|---|---|
+| gas combi semi | 7,519 (77%) / 1,322 (14%) / 881 (9%) | 1,373 / 530 / 0 / 105 / 683 / – / – |
+| gas semi, EV + 3.5 kWp PV (cooks electric) | 7,734 (82%) / 1,667 (18%) / 0 | 1,370 / 262 / 2,090 / 113 / 0 / – / – |
+| storage-heated flat | – | 2,238 / 292 / 0 / 0 / 0 / 995 / 1,376 |
+| air-source heat pump, detached | – | 2,993 / 545 / 0 / 0 / 0 / 3,612 / 693 |
+| oil boiler, detached (heat reaches no meter) | – | 3,681 / 512 / 0 / 0 / 0 / – / – |
+
+**Against what is published.** The gas lines sit inside the published range: about 75% space heating,
+hot water 12–25% and cooking 5–10% (DESNZ 2024, as recorded in
+`gas_demand_what_drives_it_and_the_term_the_model_is_missing.md`). Cooking at 9% is the upper end of
+that range. This follows from how the stream is built: the population's 7.5% is kept, and it is
+divided among only the homes that cook on gas. A home that cooks electrically burns none.
+
+**What this does not deliver.** The split is per premise, on the fabric path. The legacy overlay path
+(`household_demand.eac_multiplier_for_date`) has no streams to split, so it gets no split and is not
+given one. The ceilings per lever and the current-settings draw remain open, and W2_18 stays at L1.

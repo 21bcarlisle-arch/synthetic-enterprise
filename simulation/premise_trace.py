@@ -2151,6 +2151,9 @@ class PremiseTrace:
     partial_home: PartialHomeHeating = WHOLE_HOME_HEATED
     """The share of the home its heating leaves off (`fabric_physics.partial_home_heating_for`).
     `fabric` is the WHOLE home; the heated zone the solve ran on is `partial_home.apply(fabric)`."""
+    dhw_commodity: str | None = None
+    """The meter hot water is on: "gas", "electricity", or "none" (an unmetered boiler or network).
+    Not always `heating_commodity`: a home with no heating system heats its water electrically."""
 
     def daily(self, commodity: str) -> list[float]:
         if commodity == "gas":
@@ -2179,6 +2182,69 @@ class PremiseTrace:
     @property
     def away_days(self) -> int:
         return sum(1 for d in self.days if d.is_away)
+
+    def end_use_annual_kwh(self, commodity: str) -> dict[str, float]:
+        """This premise's annualised METERED kWh on `commodity`, by end use (W2_18, use-case register
+        3.1). The parts are the streams the generator already adds into the meter, so they sum to
+        `annual_kwh(commodity)` by construction -- `end_uses_sum_to_the_meter` holds that.
+
+        Electricity `appliances` is everything behavioural except the fridge/freezer: lighting,
+        electronics, always-on load and ELECTRIC cooking (an appliance event here). Gas `cooking` is
+        the hob and oven burning gas. PV is not a consumption end use: `electricity_kwh` is gross, and
+        generation is `pv_generation_annual_kwh`. A commodity that carries no part of an end use omits
+        the key rather than reporting a zero it never measured."""
+        if not self.days:
+            raise ValueError("an empty trace has no annual end uses")
+        if self.dhw_commodity is None:
+            raise ValueError(
+                f"{self.premise_id}: this trace does not record which meter its hot water is on, "
+                "so its end uses cannot be split")
+        scale = 365.25 / len(self.days)
+
+        def annual(stream: str) -> float:
+            return sum(sum(getattr(d, stream)) for d in self.days) * scale
+
+        if commodity == "electricity":
+            behavioural = annual("behavioural_electricity_kwh")
+            cold = annual("cold_appliance_kwh")
+            parts = {
+                "appliances": behavioural - cold,
+                "cold_appliances": cold,
+                "ev": annual("ev_kwh"),
+                "boiler_auxiliary": annual("boiler_auxiliary_kwh"),
+                "supplementary_heating": annual("supplementary_heating_kwh"),
+            }
+            if self.heating_commodity == "electricity":
+                parts["space_heating"] = annual("heating_fuel_kwh")
+            if self.dhw_commodity == "electricity":
+                parts["hot_water"] = annual("dhw_fuel_kwh")
+            return parts
+        if commodity == "gas":
+            parts = {}
+            if self.heating_commodity == "gas":
+                parts["space_heating"] = annual("heating_fuel_kwh")
+            if self.dhw_commodity == "gas":
+                parts["hot_water"] = annual("dhw_fuel_kwh")
+                parts["cooking"] = annual("cooking_fuel_kwh")
+            return parts
+        raise ValueError(f"unknown commodity {commodity!r}")
+
+    def pv_generation_annual_kwh(self) -> float:
+        if not self.days:
+            raise ValueError("an empty trace has no annual generation")
+        return sum(sum(d.pv_generation_kwh) for d in self.days) * 365.25 / len(self.days)
+
+
+def end_uses_sum_to_the_meter(trace: PremiseTrace, *, rel_tol: float = 1e-9) -> bool:
+    """The per-asset split moves no published figure: on each commodity the end uses sum to the
+    meter's annual total. False on any premise where a stream reaches the meter and not the split, or
+    the split and not the meter."""
+    for commodity in ("electricity", "gas"):
+        meter = trace.annual_kwh(commodity)
+        parts = sum(trace.end_use_annual_kwh(commodity).values())
+        if not math.isclose(parts, meter, rel_tol=rel_tol, abs_tol=1e-6):
+            return False
+    return True
 
 
 def generate_premise_trace(
@@ -2527,6 +2593,7 @@ def generate_premise_trace(
         base_schedule=base_schedule,
         final_state=state,
         partial_home=partial_home,
+        dhw_commodity=dhw_commodity,
     )
 
 

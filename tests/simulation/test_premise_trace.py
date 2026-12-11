@@ -988,3 +988,40 @@ def test_table_13_reads_the_published_values_and_its_printed_range():
     assert (round(min(grid), 3), round(max(grid), 3)) == pt.TABLE_13_DUAL_HIGH_RATE_RANGE
     with pytest.raises(ValueError, match="G1"):
         pt.storage_dhw_meter_kwh([1.0] * 48, 3, electric_shower_share=0.5)
+
+
+# ---------------------------------------------------------------------------
+# W2_18: the per-asset split of the meter (use-case register 3.1)
+# ---------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def electric_trace(weather) -> pt.PremiseTrace:
+    household = make_household(
+        "C-elec", property_type=PropertyType.FLAT, heating_system=HeatingSystem.ELECTRIC_STORAGE,
+        bedrooms=2, has_ev=True, ev_charger_kw=7.0, has_solar=True, solar_kwp=3.0,
+    )
+    return pt.generate_premise_trace(
+        premise_id="P-elec", household=household, weather=weather, seed=42,
+        latitude_deg=pt.DEFAULT_LATITUDE_DEG,
+    )
+
+
+def test_the_end_uses_sum_to_each_meter_on_a_gas_and_an_electric_home(trace, electric_trace):
+    # Both branches of the split are reached before the identity is asserted on them: space heat
+    # and hot water land on gas for one home and on electricity for the other.
+    assert {"space_heating", "hot_water"} <= trace.end_use_annual_kwh("gas").keys()
+    assert {"space_heating", "hot_water"} <= electric_trace.end_use_annual_kwh("electricity").keys()
+    assert electric_trace.end_use_annual_kwh("electricity")["ev"] > 0
+    assert electric_trace.pv_generation_annual_kwh() > 0
+    assert pt.end_uses_sum_to_the_meter(trace)
+    assert pt.end_uses_sum_to_the_meter(electric_trace)
+
+
+def test_the_sum_control_FIRES_when_a_stream_is_split_onto_the_wrong_meter(trace):
+    # A gas home's hot water claimed on electricity reaches the split and not the meter.
+    assert not pt.end_uses_sum_to_the_meter(dataclasses.replace(trace, dhw_commodity="electricity"))
+
+
+def test_a_trace_that_does_not_record_its_hot_water_meter_refuses_the_split(trace):
+    with pytest.raises(ValueError, match="hot water"):
+        dataclasses.replace(trace, dhw_commodity=None).end_use_annual_kwh("gas")
