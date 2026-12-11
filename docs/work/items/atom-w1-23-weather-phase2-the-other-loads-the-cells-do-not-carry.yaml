@@ -1,0 +1,32 @@
+id: atom-w1-23-weather-phase2-the-other-loads-the-cells-do-not-carry
+title: 'W1_23_weather_phase2_the_other_loads_the_cells_do_not_carry: level 0 -> 3
+  (idle) -- DISCOVER/FRAME only: BUILD is epoch-gated, do NOT write BUILD code'
+lane: world
+kind: feature
+affects: null
+class: standard
+severity: RECORDED
+source: atom_step
+evidence:
+- docs/design/maturity_map.yaml#W1_23_weather_phase2_the_other_loads_the_cells_do_not_carry
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: W1_23_weather_phase2_the_other_loads_the_cells_do_not_carry
+blocked_by: []
+occurrences: 1
+state: parked
+opened_at: '2026-07-10T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked:
+  reason: FRAME already landed (docs/design/W1_23_WEATHER_PHASE2_FRAME.md, 6 Sep);
+    BUILD is unauthorised until its opening condition 'opens when phase 1 lands' holds,
+    and W1_14 is at L2 of 3 on 11 Dec. Re-drawing it before then re-derives the frame.
+  revisit: '2027-01-11'
+obsolete: null
+finding_lane: W1_market_weather
+held: null
