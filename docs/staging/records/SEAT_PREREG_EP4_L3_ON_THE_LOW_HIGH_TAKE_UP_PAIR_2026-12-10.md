@@ -192,3 +192,34 @@ readings are added before the run. They follow from that prediction and are not 
 B1 (the EP4 L3 blockers, `ep4-a-meter-debt-leaves-the-credit-ladder`, `ep4-a-plan-covers-ongoing-use-k8`)
 had not landed when this was queued, so this book answers the attribution at the pair's code only.
 A post-B1 default/low pair is a separate step.
+
+### The one-variable book, read 2026-12-11 (the prediction above is unedited)
+
+Artefact `/var/tmp/ep4-l3-pair/default/payment_behaviour_counts.json` (setting `default`, code `94462e3c5d`,
+written 16:40). `applied` shows every take-up and strength at its shipped value (take-up `None` with its gap).
+
+- **Sanity leg: passes.** 0 answered yes, 0 answered no, 839 unanswered; world 0 accepted, 0 declined,
+  0 agreed, 0 plans. The book is the default and stands.
+- **Bad debt: £12,325.14. The prediction (6,218 to 11,867) is REFUTED**, by the branch the prediction
+  itself named: "a default above 11,867 would put the halving on the setting".
+- **Code share** (12,325.14 − 12,325.14) = **£0.00**. **Setting share** (12,325.14 − 6,217.96) = **£6,107.18**.
+  The 64 commits between `390df04279` and `94462e3c5d` did not move this book: journeys 583, exits
+  503/54/26, past day 28 116, offers 173 + 667, final notices 49, rung 24 (all withheld), 264 agency
+  remittances, net £475,051.15. All are identical to the `390df04279` book. One count differs: 839
+  offers are counted unanswered here, where the earlier prose said "all 840". That prose summed 173 + 667
+  and did not read the unanswered count, so the comparison cannot show whether it was 839 there too.
+- **So the halving at low is the setting, at this code and this seed.** Read it with care. The setting is
+  a take-up rate with no published value (`take_up_rate=None`, gap named in `applied`). The £6,107 is what
+  that unknown would be worth *if* it were 'low', and it is not evidence that plans cut bad debt by half.
+- **What I did not predict:** both settings cut bad debt below the default, and low cuts it *more* than
+  high (6,218 < 11,867 < 12,325). Bad debt does not rise or fall steadily with take-up. The counts point
+  to a cause but do not prove it. High agrees twice as many plans as low (248 vs 121), and 157 of high's
+  248 break on the household's own default (52 of 121 at low). Each break reopens a journey at its old age
+  (above), so high keeps more debt exposed. Write-offs alone do not explain it: default 54, low 34, high
+  27. I cannot yet say whether the break rate or the size of each write-off drives it. That needs one
+  more single-variable book (high take-up with the keep rate held), and it should run after B1, not here.
+
+This answers the attribution at the pair's code only. B1 (`ep4-a-meter-debt-leaves-the-credit-ladder`,
+`ep4-a-plan-covers-ongoing-use-k8`) is unchanged by this read, and the post-B1 default/low pair stays
+a separate step. Worktree `/var/tmp/ep4-l3-pair-wt2-default` removed after the read. Its only changes
+were the run's own ledger writes, and the book's two artefacts were already in `/var/tmp/ep4-l3-pair/default/`.
