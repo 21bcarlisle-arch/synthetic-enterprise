@@ -60,9 +60,9 @@ wrong earlier today:
 
 | §3.1 quantity | On the drawn record? | Note |
 |---|---|---|
-| **Floor area** | **No** | The ruling's own gap: it rests on an unpublished bedrooms table. `bedrooms` is drawn; area is not derived from it. The EPC register is the anchor named for closing this. |
+| **Floor area** | **No** | The ruling's own gap: it rests on an unpublished bedrooms table. `bedrooms` is drawn; area is not derived from it. The EPC register is the anchor named for closing this. *Corrected 2026-12-11: wrong when written. The joint path draws `floor_area_band` (NEED's five bands) as part of the joint row, and `fabric_physics.floor_area_m2` reads it, so for joint homes the area does not rest on bedrooms. The older `draw_premise` path still infers it from type and bedrooms.* |
 | **Roof area, pitch, flat-vs-house** | **No** | Only `roof_aspect` (orientation) exists. The ruling expects roof geometry beyond flat-vs-house and orientation to be a REGISTERED GAP rather than a number, so this is where that entry goes. |
-| **Mains gas / off-gas** | **No** | No field on either record. "Heating system and fuel including no mains gas" needs the fuel to be drawn, not inferred from the heating system. |
+| **Mains gas / off-gas** | **No** | No field on either record. "Heating system and fuel including no mains gas" needs the fuel to be drawn, not inferred from the heating system. *Corrected 2026-12-11: wrong when written. `has_mains_gas_supply` is drawn on both paths as a meter fact, and the heating draw is conditioned on it (W2_30, `premise_population.heating_weights_given_supply`; page `mains_gas_is_a_meter_fact_not_a_grid_fact_need_2026.md`).* |
 | **Current settings** | **No** | Flow temperature, heating and hot-water schedules, thermostat set-point. `flow_temp` has **zero occurrences in the whole `simulation/` tree.** |
 
 The last is the one worth flagging to the director: §2.5 makes current settings hidden state
@@ -237,3 +237,37 @@ Filed as `docs/staging/SEAT_FINDING_THE_WORLDS_INSULATION_SAVES_THREE_TO_FOUR_TI
 re-run with the missing measure present. The flow-temperature ceiling is the only lever ceiling built so far,
 and it is unaffected: it reads the efficiency of the home's heating gas, not its fabric. The PV and
 battery ceilings stay held on the sunlight finding. W2_18 stays at L1.
+
+## 2026-12-11: the EV lever's ceiling is held, because the world parks by house type
+
+**What it is.** The ruling's EV-charging ceiling is "parking → shiftable kWh". Mileage is a people slot,
+so it stays a named empty slot. The house supplies whether the car can be charged from the home's own
+meter at all. In the world that is `has_driveway`, which gates home charging in `premise_trace` and EV
+adoption in `life_events`.
+
+**At real inputs.** Both draw paths set `has_driveway` to true for every detached and semi-detached
+home and false for every terrace and flat. At 20,000 joint draws (seed 42, as of 2019-06-01), that gives
+**50.3%** of homes a driveway.
+
+**Against what is published.** 65% of GB households have, or could have, off-street parking (RAC
+Foundation 2021). That is England 68%, London 44% and Wales 75%, ranging from 7% to 84% by local
+authority. NTS0908 puts about 72% of vehicles off-street overnight, with urban areas well below rural
+ones (`who_drives_how_far_and_where_they_park_2026-10-25.md` §4). "Could have" is wider than the
+world's field, so 65% bounds it from above. Even so, the world's level is low. Its 100%-versus-0% split
+by type is unsupported, and it does not vary by area. No published split of homes by dwelling type was
+found, which is a GAP the drivers page already names. A ceiling built on this field would teach that
+house type is the EV-shift signal, an archetype standing in for a quantity, so it was not built.
+Filed as `docs/staging/SEAT_FINDING_THE_WORLD_GIVES_A_DRIVEWAY_TO_EVERY_DETACHED_AND_SEMI_AND_TO_NO_TERRACE_OR_FLAT_2026-12-11.md`.
+
+**Also read here, already registered.** Both paths also face every pitched roof east-west
+(`roof_aspect`), so no home in the world has a south-facing roof. That is the PV page's largest named
+gap (`pv_roofs_orientation_and_yield_2026-10-25.md`, named gap 1, blocked on the OCF read token). It
+compounds the sunlight finding for the PV ceiling, and it is not refiled.
+
+**Where the phase-1 ceilings stand.**
+- Built: flow-temperature turn-down.
+- Held on findings: PV and battery (sunlight; orientation), insulation (per-element physics) and EV
+  (parking).
+- Not yet examined: heating and hot-water timing, the behavioural ladder, and tariff fit.
+
+W2_18 stays at L1.
