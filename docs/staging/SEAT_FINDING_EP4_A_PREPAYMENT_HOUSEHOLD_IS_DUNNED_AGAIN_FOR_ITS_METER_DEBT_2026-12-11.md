@@ -137,3 +137,19 @@ household paying on credit for use that its meter should have prepaid, and an oc
 that the desk duns. Which part of 012's 4.50 and 13.93 is the straddling bill's pre-move days (b)
 and which is post-move use drawn on credit is NOT yet separated. The next book needs
 `household_payment_months` (method, debt_meter, paid) written beside run_output to separate them.
+
+**B1b (b) built behind a default-off switch (2026-12-11 evening, worker tick).**
+`collections_journey.METER_DEBT_LEAVES_THE_LADDER`: the ladder's view of a meter account sets the
+carried debt aside, oldest bills first. On a GBP 100 move with GBP 60 unpaid after it, the switch-off
+journey opens on GBP 115 at day 153 and goes straight to the top rung. Switched on, it opens on GBP 60
+at day 1 and offers a plan on the 60. Control:
+`test_with_the_switch_on_the_ladder_sees_only_what_the_meter_does_not_carry` (meter, meter+excess,
+the excess paid, and no meter). Three mutations each red it: the set-aside not reaching the view,
+carried read at the walk's end, and the cure asking the whole ledger.
+**A defect found and fixed on the way, which also affects the switch-off hold.** The carried debt was
+`meter[3]`, which counts every deduction read through the walk's END. A walk reads the meter before it
+steps, so at 06-16 in a walk to 09-30 the carried debt read 0 where 55 was right, and `_held_by_meter`
+let go early. It is now dated to the step.
+**Still open:** (1) the run-loop lag, which is world-side and not built; (2) switching it on, which
+needs the rerun to read 0 meter-debt dunning on the low book with the switch on; (3) B1c. B1 does not
+close on this commit.

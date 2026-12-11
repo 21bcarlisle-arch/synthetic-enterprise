@@ -2063,7 +2063,7 @@ Before the ledger is changed, this is what is known.
   B1b-2 and B1b-3 go to the director as a practitioner question, since this page shows they are not
   published.
 
-### Choices the build will make, and why (proposed, not built)
+### Choices the build makes, and why (1-3 built 2026-12-11 behind the switch; see below)
 1. At the move, the desk holds the moved amount on a meter recovery record and leaves the
    credit-ladder view of it. The ladder then sees only arrears billed after the move, aged from their
    own due dates. Why: B1b-1 is a GAP, but recovering one debt by two routes at once is the harm the
@@ -2074,8 +2074,23 @@ Before the ledger is changed, this is what is known.
 3. Behind a default-off switch, because it changes what the book counts as overdue and when debt is
    written off.
 
-### What our code does (before this build)
-`CollectionsJourneyDesk._held_by_meter` holds a new journey while the overdue balance is no more than
-the debt on the meter less what it has recovered. Above that, the whole balance is dunned. The
-run-loop defect that draws post-move bills on credit is world-side (`background/live_payment_triad.py`)
-and is recorded in the finding.
+### What our code does
+Switch off (the default): `CollectionsJourneyDesk._held_by_meter` holds a new journey while the
+overdue balance is no more than the debt on the meter less what it has recovered. Above that, the
+whole balance is dunned, aged from the oldest bill.
+
+Switch on (`collections_journey.METER_DEBT_LEAVES_THE_LADDER`): the desk's ladder view sets the
+carried debt aside, oldest bills first (`arrears_engine.set_aside_oldest`, read by `age_balance` and
+by the cure test). The ladder sees only what the meter does not carry, aged from the oldest bill it
+does not carry. On a GBP 100 move with a GBP 60 bill unpaid after it, the journey opens on GBP 60 at
+day 1. With the switch off it opens on GBP 115 at day 153 and goes straight to the top rung. Only the
+desk's view changes. The ledger, the provision and the page still count the meter's debt as owed.
+Limits: only the balance-based view reads it, not the open-item, level or left-level views. The closing
+bill is not separated from post-move use (choice 2), because the desk's ledger cannot tell them apart.
+
+Carried debt is dated to the step: the debt less the deductions valued by that day. Before this
+build the hold read every deduction the walk had read through its end, so at a step earlier in the
+walk the carried debt read low and the hold let go early.
+
+The run-loop defect that draws post-move bills on credit is world-side (`background/live_payment_triad.py`)
+and is recorded in the finding. It is not fixed here.

@@ -860,3 +860,52 @@ def test_debt_on_a_meter_leaves_the_credit_ladder():
     assert len(journeys) == 2 and journeys[1]["stages"][0]["on"] > later.isoformat()
     assert len(walks["plan"][0]) == 1
     assert len(walks["neither"][0]) == 1
+
+
+def test_with_the_switch_on_the_ladder_sees_only_what_the_meter_does_not_carry(monkeypatch):
+    """EP4 B1b, choice 1 (debt_and_collections.md, "Debt moved onto a prepayment meter"). A GBP 100
+    debt moved onto a meter on 2024-04-14, recovered at GBP 5 a week; a GBP 60 bill on 06-01 (due
+    06-15) left unpaid. Off, the journey that bill opens duns GBP 115 aged from January, day 153, and
+    goes straight to the top rung: the meter's own debt is dunned again. One control over the
+    partition, every leg walked before any is judged, the switch on:
+      - meter: one journey, ending `prepayment` (the carried debt opens nothing);
+      - meter+excess: a second journey opens on GBP 60 at day 1 and never asks for more than 60;
+      - meter+excess, paid 07-20: that journey cures that day, though the meter still carries debt;
+      - neither+excess: no meter, so the whole GBP 160 is dunned, aged from January.
+    Defects each leg reds: the set-aside not reaching the view (60), the carried debt read at the
+    walk's end rather than the step's day (a walk to 09-30 has read GBP 100 of deductions by then, so
+    06-16 read nothing carried), and the cure still asking the ledger for the meter's debt."""
+    import company.billing.collections_journey as desk_module
+    monkeypatch.setattr(desk_module, "METER_DEBT_LEAVES_THE_LADDER", True)
+    excess_on, paid_on = dt.date(2024, 6, 1), dt.date(2024, 7, 20)
+    legs = {"meter": (_MeterWorld(False, moves=True), False, False),
+            "meter+excess": (_MeterWorld(False, moves=True), True, False),
+            "meter+excess paid": (_MeterWorld(False, moves=True), True, True),
+            "neither+excess": (_World(False, moves=False), True, False)}
+    walks = {}
+    for leg, (world, excess, paid) in legs.items():
+        consumer = _suitable(_answered("ACC-B1B", world, ISSUE))
+        if excess:
+            consumer.ledger_book.post(
+                _event(LedgerEventType.BILL_DEBIT, "ACC-B1B", 60.0, excess_on, 52))
+        if paid:
+            consumer.ledger_book.post(
+                _event(LedgerEventType.PAYMENT_CREDIT, "ACC-B1B", 60.0, paid_on, 53))
+        for through in (dt.date(2024, 5, 31), dt.date(2024, 9, 30)):
+            consumer.advance_collections_journey("ACC-B1B", through)
+        journeys = consumer.collections_journeys.journeys()
+        for journey in journeys:
+            assert_journey_order_lawful(journey, Segment.RESIDENTIAL)
+        walks[leg] = journeys
+    assert [len(j) for j in walks.values()] == [1, 2, 2, 1], {k: len(v) for k, v in walks.items()}
+    assert walks["meter"][0]["exit"] == PREPAYMENT
+    after = walks["meter+excess"][1]["stages"]
+    assert (after[0]["stage"], after[0]["overdue_gbp"], after[0]["days_overdue"]) == (
+        MISSED_PAYMENT, 60.0, 1), after[0]
+    assert max(s["overdue_gbp"] for s in after) == 60.0, after
+    # Cured the day it was paid: asked of the whole ledger, the meter's own debt keeps it open until
+    # the deductions have cleared that too, weeks later, and it still ends `cured`.
+    cured = walks["meter+excess paid"][1]
+    assert (cured["exit"], cured["stages"][-1]["on"]) == (CURED, paid_on.isoformat()), cured
+    reoffer = [s for s in walks["neither+excess"][0]["stages"] if s["on"] >= "2024-06-16"]
+    assert reoffer and reoffer[0]["overdue_gbp"] == 160.0 and reoffer[0]["days_overdue"] > 150

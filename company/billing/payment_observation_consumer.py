@@ -2482,9 +2482,11 @@ class PaymentObservationConsumer:
         self.collections_journeys.advance(
             self.ledger_book.ledger(account_id), ar_segment, through)
 
-    def _collections_view(self, account_id: str, segment: Segment, as_of: dt.date) -> dict:
+    def _collections_view(self, account_id: str, segment: Segment, as_of: dt.date,
+                          meter_carried_gbp: float = 0.0) -> dict:
         """This account's collections snapshot at one date, off this company's own ledger. A level
-        DD account is read on its schedule only while it is still collected that way (`on_level_dd`)."""
+        DD account is read on its schedule only while it is still collected that way (`on_level_dd`).
+        `meter_carried_gbp`: the desk's ladder view leaves out debt a meter carries (EP4 B1b)."""
         ledger = self.ledger_book.ledger(account_id)
         schedule = self.level_schedule_of(account_id)
         on_level = schedule is not None and on_level_dd(ledger, schedule, as_of)
@@ -2499,6 +2501,7 @@ class PaymentObservationConsumer:
             left_level=(left_level_asks(ledger, schedule, as_of, dunned_at=self.collections_journeys
                                         .dunning_at_leaving(account_id))
                         if schedule is not None and not on_level else None),
+            meter_carried_gbp=meter_carried_gbp,
         )
 
     def snapshot(

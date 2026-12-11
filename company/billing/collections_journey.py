@@ -93,6 +93,7 @@ from company.billing.arrears_engine import (
     level_shortfall,
     on_level_dd,
     owed_by_invoice,
+    set_aside_oldest,
     unpaid_asks,
 )
 from company.billing.payment_plan import PaymentPlanBook, PaymentPlanStatus
@@ -160,6 +161,12 @@ CURED = "cured"
 #: None is off, and leaves the level at zero -- the value a practitioner calls wrong (K2), held open
 #: rather than filled with a number that would read as established.
 SMALL_BALANCE_LEVEL_GBP: Optional[float] = None
+#: EP4 B1b, choice 1 of debt_and_collections.md "Debt moved onto a prepayment meter": debt this desk
+#: moved onto a meter, less what the meter has recovered, leaves the ladder's view. The ladder sees
+#: only what the meter does not carry, aged from the oldest bill it does not carry. Off: the whole
+#: balance is dunned once it passes what the meter carries (`_held_by_meter`). Default off because it
+#: changes what the desk counts as overdue; the ledger, the provision and the page are not touched.
+METER_DEBT_LEAVES_THE_LADDER: bool = False
 SMALL_BALANCE_LEVEL_GAP = (
     "GAP: no licence condition, Ofgem guidance or published supplier policy gives a balance below "
     "which a GB domestic supplier stops short of a final notice or an agency referral "
@@ -425,7 +432,7 @@ UNREACHED_EXITS = {
 
 
 def _owes_a_bill_due_by(ledger: AccountLedger, on: dt.date, payment_terms_days: int,
-                        left_level: Optional[Any] = None) -> bool:
+                        left_level: Optional[Any] = None, meter_carried_gbp: float = 0.0) -> bool:
     """Whether, with `on`'s cash landed, a bill due on or before `on` is still owed oldest-first.
     For an account that has left level DD, `left_level` is what it was asked (`left_level_asks`):
     its scheme's bills are owed from the closing statement's due date, not their own.
@@ -433,11 +440,13 @@ def _owes_a_bill_due_by(ledger: AccountLedger, on: dt.date, payment_terms_days: 
     The journey may cure only when this is False. A balance read on a due date reads 0 days overdue
     when FIFO has moved the old debt onto the bill due that day, yet that bill is missed at midnight
     and nothing more can land on it: a household one bill behind that pays each new bill on its due
-    date "cured" monthly with its balance never lower (debt_and_collections.md s.7.6)."""
+    date "cured" monthly with its balance never lower (debt_and_collections.md s.7.6). Debt a meter
+    carries (`meter_carried_gbp`) is owed on the meter, not by a bill: it is set aside oldest-first."""
     if left_level is not None:
         return any(due <= on for due, _gbp in unpaid_asks(ledger, left_level, on))
     return any(bill + dt.timedelta(days=payment_terms_days) <= on
-               for bill, _gbp in fifo_unpaid_bills(ledger, on))
+               for bill, _gbp in set_aside_oldest(fifo_unpaid_bills(ledger, on),
+                                                   meter_carried_gbp))
 
 
 def ladder_actions(segment: Segment) -> tuple:
@@ -714,6 +723,9 @@ class CollectionsJourneyDesk:
         #: GBP those deductions recovered]. Debt carried onto a meter is recovered on the meter and
         #: holds no credit journey (`_held_by_meter`, EP4 B1).
         self._meters: Dict[str, List] = {}
+        #: account -> (value date, GBP) of each meter deduction posted. A walk reads the meter through
+        #: its end before it steps, so the carried debt at a step is the debt less those dated by it.
+        self._meter_deductions: Dict[str, List[tuple]] = {}
         self._open: Dict[str, _Journey] = {}
         self._closed: List[_Journey] = []
         self._through: Dict[str, dt.date] = {}
@@ -909,14 +921,17 @@ class CollectionsJourneyDesk:
         broken = self._break_plans_on_ongoing_miss(account_id, on) if (
             held_by_plan and bill_missed) else []
         held_by_plan = held_by_plan and not broken
-        view = self._view_at(account_id, segment, on)
+        aside = self._meter_carried(account_id, on) if METER_DEBT_LEAVES_THE_LADDER else 0.0
+        view = (self._view_at(account_id, segment, on) if aside <= 0.005
+                else self._view_at(account_id, segment, on, meter_carried_gbp=aside))
         overdue = (view.get("max_days_overdue") or 0) > 0 and (
             view.get("undisputed_overdue_gbp") or 0.0) > 0
         journey = self._open.get(account_id)
         # What this step issues is judged; what earlier steps issued already was (`_refuse_issued`).
         judged = 0 if journey is None else len(journey.stages)
         if journey is None:
-            if not overdue or held_by_plan or self._held_by_meter(account_id, view):
+            if not overdue or held_by_plan or (not METER_DEBT_LEAVES_THE_LADDER
+                                               and self._held_by_meter(account_id, view, on)):
                 return
             journey = self._open[account_id] = _Journey(account_id, segment)
             journey.enter(MISSED_PAYMENT, on, "journey opened: a bill is unpaid past its due date",
@@ -932,7 +947,7 @@ class CollectionsJourneyDesk:
                  and level_shortfall(ledger, level, on) is None)
                 or (level is None and not (ledger is not None
                                            and _owes_a_bill_due_by(ledger, on, payment_terms_days,
-                                                                       left_level)))):
+                                                                       left_level, aside)))):
             journey.enter(CURED, on, "overdue balance cleared on the ledger", view)
             journey.exit = CURED
             self._refuse_issued(journey, judged, account_id, ledger)
@@ -1145,17 +1160,26 @@ class CollectionsJourneyDesk:
         watched = self._watched.get(account_id)
         return [] if watched is None else list(watched[1])
 
-    def _held_by_meter(self, account_id: str, view: dict) -> bool:
+    def _meter_carried(self, account_id: str, on: dt.date) -> float:
+        """Debt this desk moved onto the account's meter, less the deductions valued by `on`. Not
+        `meter[3]`: that counts every deduction read through the walk's end, which a step earlier in
+        the walk has not yet seen on its ledger, so the carried debt read low and the hold let go."""
+        meter = self._meters.get(account_id)
+        if meter is None:
+            return 0.0
+        taken = sum(gbp for d, gbp in self._meter_deductions.get(account_id, ()) if d <= on)
+        return max(0.0, round(meter[1] - taken, 2))
+
+    def _held_by_meter(self, account_id: str, view: dict, on: dt.date) -> bool:
         """Whether the account's overdue balance is debt this desk moved onto a meter and the meter
         has not yet recovered. That debt is recovered by the meter's deductions; dunning it on the
         credit ladder as well recovers it twice (EP4 B1: ACC-SYN-2016-012, low book, a journey
         reopened two days after the meter was fitted at GBP 384.11 and a plan was agreed on it).
         Only the uncovered excess -- a balance above what the meter still carries -- opens one."""
-        meter = self._meters.get(account_id)
-        if meter is None:
+        if account_id not in self._meters:
             return False
-        carried = max(0.0, meter[1] - meter[3])
-        return (view.get("undisputed_overdue_gbp") or 0.0) <= carried + 0.005
+        return ((view.get("undisputed_overdue_gbp") or 0.0)
+                <= self._meter_carried(account_id, on) + 0.005)
 
     def _read_meter_recoveries(self, account_id: str, through: dt.date,
                                segment: Optional[Segment] = None) -> None:
@@ -1173,8 +1197,9 @@ class CollectionsJourneyDesk:
         rows = self._plan_offers.get_meter_recoveries(
             account_id, moved_on.isoformat(), debt, through.isoformat())
         for n, row in enumerate(rows[read:], read + 1):
-            self._post_cash(account_id, row["amount_gbp"], dt.date.fromisoformat(row["due"]),
-                            f"meter:{account_id}:{n}")
+            due = dt.date.fromisoformat(row["due"])
+            self._post_cash(account_id, row["amount_gbp"], due, f"meter:{account_id}:{n}")
+            self._meter_deductions.setdefault(account_id, []).append((due, row["amount_gbp"]))
             meter[3] += row["amount_gbp"]
         meter[2] = len(rows)
 

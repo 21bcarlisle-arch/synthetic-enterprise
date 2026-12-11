@@ -206,10 +206,26 @@ def _fifo_unpaid(events: Sequence[LedgerEvent]) -> List[tuple]:
     return unpaid
 
 
+def set_aside_oldest(unpaid: List[tuple], gbp: float) -> List[tuple]:
+    """`fifo_unpaid_bills` rows with `gbp` taken off the oldest first. Debt moved onto a
+    prepayment meter is the oldest arrears (it was the overdue balance on the day of the move), and
+    the meter, not the credit ladder, recovers it (debt_and_collections.md, "Debt moved onto a
+    prepayment meter", choice 1)."""
+    left, out = round(gbp, 2), []
+    for bill, owed in unpaid:
+        if left >= owed - 0.005:
+            left = round(left - owed, 2)
+            continue
+        out.append((bill, round(owed - left, 2)))
+        left = 0.0
+    return out
+
+
 def age_balance(
     ledger: AccountLedger,
     as_of: dt.date,
     payment_terms_days: int = 14,
+    set_aside_gbp: float = 0.0,
 ) -> Optional[AgedItem]:
     """Balance-based ageing: the whole positive rolling balance, aged from the
     OLDEST unpaid bill's due date (FIFO — payments reduce the oldest debt first,
@@ -220,11 +236,16 @@ def age_balance(
     bill OVER-AGED a recent arrears whose earlier bills had been paid off (a £X
     balance from last month's bill was aged into 90+ and over-dunned — an SLC-27
     hazard for resi). If the residual balance owes no bill (all bills covered by
-    credits; the balance is interest/adjustment), it ages from as_of (current)."""
-    bal = ledger.balance(as_of)
+    credits; the balance is interest/adjustment), it ages from as_of (current).
+
+    `set_aside_gbp` is debt a meter carries: it comes off the balance and off the oldest bills
+    (`set_aside_oldest`), so what is left is aged from the oldest bill the meter does not carry."""
+    bal = round(ledger.balance(as_of) - set_aside_gbp, 2)
     if bal <= 0.005:
         return None
-    oldest = oldest_unpaid_bill_date(ledger, as_of)
+    oldest = (oldest_unpaid_bill_date(ledger, as_of) if set_aside_gbp <= 0.005
+              else next(iter(set_aside_oldest(fifo_unpaid_bills(ledger, as_of), set_aside_gbp)),
+                        (None,))[0])
     if oldest is None:
         oldest = as_of  # residual is non-bill (interest/adjustment); not an aged bill
     due = oldest + dt.timedelta(days=payment_terms_days)
@@ -1450,6 +1471,7 @@ def collections_snapshot(
     moratorium_active: bool,
     level_schedule: Optional[LevelSchedule] = None,
     left_level: Optional[LeftLevel] = None,
+    meter_carried_gbp: float = 0.0,
 ) -> dict:
     """One collections view over either accounting model. Returns ageing buckets,
     the current dunning step, and the undisputed overdue total that would bear
@@ -1457,7 +1479,11 @@ def collections_snapshot(
 
     `moratorium_active` is REQUIRED (atom C33): the caller answers it from the company's
     `BreathingSpaceRegister`. A moratorium changes the step, never the money -- the overdue total
-    is still owed and still read by the churn and pricing beliefs."""
+    is still owed and still read by the churn and pricing beliefs.
+
+    `meter_carried_gbp` is debt the company moved onto a prepayment meter and the meter has not yet
+    recovered. It leaves the balance-based view (`age_balance`) only. The open-item, level and
+    left-level views do not read it yet: a named limit (EP4 B1b), not a finding that none is fitted."""
     if accounting_model_is_open_item:
         items = age_open_items(ledger, as_of, payment_terms_days, disputed_refs)
     elif level_schedule is not None:
@@ -1469,7 +1495,7 @@ def collections_snapshot(
         # (`left_level_asks`), not the level-paid bills' own due dates.
         items = age_left_level(ledger, left_level, as_of)
     else:
-        one = age_balance(ledger, as_of, payment_terms_days)
+        one = age_balance(ledger, as_of, payment_terms_days, set_aside_gbp=meter_carried_gbp)
         items = [one] if one is not None else []
 
     # R15 WIRING — the collections controls now RUN on every live snapshot, so an
