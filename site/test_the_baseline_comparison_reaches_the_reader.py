@@ -9021,3 +9021,59 @@ def test_MUTATION_the_split_renders_all_three_states_distinctly():
     assert "The choosing leg, split" not in refused_text and "−£7,311" not in refused_text
     assert ("SEED 4d2e" not in absent_text and "The choosing leg, split" not in absent_text), (
         "a split the producer never made was given a rendering")
+
+
+# ── the same arms through each household's own weights (M3) ──────────────────────────────────
+#
+# The verdict is published beside the household column and must reach the reader as the scorer
+# said it, with the needs it could not measure named. "We cannot tell" is a result (fail closed,
+# on the surface). Mutations run 2026-12-10 with the door staged, each reverted: drop the
+# `needWeightsBlock` call -> both rungs red; print "better" for every available arm -> the
+# partition rung reds.
+
+
+def _need_weight_arm(key, name, verdict, reason):
+    return {"key": key, "name": name, "available": True, "verdict": verdict, "reason": reason,
+            "breaches": 0, "flipped_by": [], "households_compared": 120,
+            "unmeasured_needs": ["cash_flow", "certainty", "control", "floor"],
+            "unpriced_needs": ["time"], "worlds": []}
+
+
+def test_the_published_need_weight_verdict_reaches_the_reader_with_its_reason():
+    """The live feed's block, whatever it says, reaches `#arms-household` -- keyed to the
+    property: an absent verdict renders its reason, a present one renders each arm's word."""
+    feed = _live_feed()
+    nw = feed.get("need_weights")
+    assert nw, "the published feed carries no need_weights block"
+    rendered = _render(feed)["arms-household"]
+    assert "own weights" in rendered
+    if nw["available"]:
+        for arm in nw["arms"]:
+            assert arm["name"] in rendered
+    else:
+        assert "Not scored" in rendered and nw["reason"].split(":")[0] in rendered
+
+
+def test_both_need_weight_verdicts_reach_the_reader_and_the_unmeasured_needs_are_named():
+    """One rung over the partition: an arm scored "worse", an arm scored "we cannot tell", and an
+    arm not scored, all on one page. A renderer that printed one word for every arm reds."""
+    feed = copy.deepcopy(_live_feed())
+    feed["need_weights"] = {
+        "available": True, "unit": "utils pinned per household, never summed",
+        "what_this_is_not": "Not value created and not a total.",
+        "not_a_target": "A diagnostic, not a target.",
+        "arms": [
+            _need_weight_arm("value", "Per-customer", "we cannot tell",
+                             "positive in every sweep world, but not 'better'"),
+            _need_weight_arm("level", "Flat at the same level", "worse",
+                             "median household and majority worse off in every sweep world"),
+        ],
+    }
+    rendered = _render(feed)["arms-household"]
+    assert "we cannot tell" in rendered and "worse" in rendered
+    assert "unmeasured: cash_flow, certainty, control, floor" in rendered
+    assert "unpriced: time" in rendered
+    assert "<strong>better</strong>" not in rendered
+    feed["need_weights"]["arms"][1] = {"key": "level", "name": "Flat at the same level",
+                                       "available": False, "reason": "it predates the column"}
+    assert "not scored: it predates the column" in _render(feed)["arms-household"]

@@ -24,8 +24,10 @@ comfort/health floor are not on the artefact, so each is None, which the scorer 
 (K2: never 0). So the verdict cannot be "better" on this reader; it can be "worse", or "we cannot
 tell" with the gaps named. That is the result until the run writes the other needs.
 
-NOTHING HERE IS PUBLISHED ON THE SITE. The output goes to `docs/observability/` as a diagnostic
-(R12), and `NEED_WEIGHTS_SCORED_IN_RUNS` stays off: no run's own output changes.
+PUBLISHED COMPACT, AS A DIAGNOSTIC (R12). `tools/generate_value_arms_data._need_weights` puts each
+arm's verdict, its unmeasured needs and per-world shares beside the household column on the
+capabilities page; `--write` keeps the full per-segment output in `docs/observability/`.
+`NEED_WEIGHTS_SCORED_IN_RUNS` stays off: no run's own output changes.
 
 REUSE: the index returned `tools/generate_value_arms_data.py` (publishes the arms' book-level
 nets to the site; its subject is the supplier, not the household) and `tools/run_price_ladder.

@@ -10074,6 +10074,67 @@ def _household(three_arm: dict) -> dict:
     }
 
 
+#: The arms the need-weight verdict scores, each against `control_arm`. Feed key as `_household`.
+_NEED_WEIGHT_ARMS = {"value_arm": "value", "level_arm": "level"}
+
+
+def _need_weights(three_arm: dict) -> dict:
+    """Each arm against flat rules through the households' own hidden weights (canon M3), beside
+    `household`. The household column is pounds over the book; this is the household's own
+    verdict, in utils it never shares with another household, reduced to better / we cannot tell /
+    worse by `simulation.household_need_weights.verdict`.
+
+    PUBLISHED COMPACT. Per sweep world only the three shares and the median money-metric view go
+    out; the per-segment tables stay in `tools.need_weights_value_verdict --write`. The needs the
+    run did not measure are published by name, because K2 makes them the reason "better" cannot be
+    said: an unmeasured need is not a zero.
+
+    FAIL CLOSED. A run older than b669df6a93 carries no per-household paid column, and every arm
+    then reads `available: false` with the scorer's own reason. Never a verdict filled from
+    another arm, and never a default.
+    """
+    from tools import need_weights_value_verdict as NW
+    arms = []
+    for artefact_key, arm_key in _NEED_WEIGHT_ARMS.items():
+        if not isinstance(((three_arm or {}).get("household_side") or {}).get(artefact_key), dict):
+            continue
+        v = NW.verdict_for(three_arm, artefact_key)
+        meaning = ARM_MEANING[arm_key]
+        row = {"key": arm_key, "name": meaning["name"], "available": bool(v.get("available")),
+               "reason": v.get("reason")}
+        if row["available"]:
+            worlds = v.get("worlds") or []
+            row.update({
+                "verdict": v.get("verdict"),
+                "breaches": v.get("breaches"),
+                "flipped_by": v.get("flipped_by") or [],
+                "households_compared": v.get("households_compared"),
+                "household_years_compared": v.get("household_years_compared"),
+                "excluded_household_years": v.get("excluded_household_years"),
+                "carbon_household_years_measured": v.get("carbon_household_years_measured"),
+                "unmeasured_needs": sorted({n for w in worlds for n in w.get("unmeasured_needs", [])}),
+                "unpriced_needs": sorted({n for w in worlds for n in w.get("unpriced_needs", [])}),
+                "worlds": [{k: w.get(k) for k in ("share_better", "share_equal", "share_worse",
+                                                  "median_money_metric_gbp")} for w in worlds],
+            })
+        arms.append(row)
+    base = {"unit": NW.H.UNIT, "what_this_is_not": NEED_WEIGHTS_IS_NOT,
+            "not_a_target": HOUSEHOLD_NOT_A_TARGET}
+    if not arms:
+        return {"available": False, **base,
+                "reason": "the run carries no household side, so no arm can be scored"}
+    if not any(a["available"] for a in arms):
+        return {"available": False, **base, "arms": arms,
+                "reason": "no arm could be scored: " + (arms[0]["reason"] or "no reason given")}
+    return {"available": True, **base, "arms": arms}
+
+
+NEED_WEIGHTS_IS_NOT = (
+    "Not value created and not a total: each household's utils are its own and are never added "
+    "across households. Only cost and carbon are measured today; cash flow, certainty, control, "
+    "time and the comfort floor are named unmeasured, so no arm can read 'better' yet.")
+
+
 #: The world's id scheme for an account the company did NOT start with: `PROS-*` is won by the
 #: acquisition funnel, `SYN-*` is drawn by the curriculum. Used only as the FALLBACK, when the
 #: artefact predates `renewal_funnel.*.by_account_class` -- that block classifies on the world's
@@ -18051,6 +18112,8 @@ def build(three_arm: dict | None, floor: dict | None,
         # keyed by the same arm keys, so the surface can render one row per arm with both
         # columns on it -- see `_household`.
         household=_household(three_arm),
+        # THE SAME ARMS THROUGH EACH HOUSEHOLD'S OWN WEIGHTS (M3). See `_need_weights`.
+        need_weights=_need_weights(three_arm),
         decisions=decisions,
         headline=(
             # THE WORLD COMES FIRST, AHEAD OF EVERY OTHER CLAUSE. Not for emphasis -- because a

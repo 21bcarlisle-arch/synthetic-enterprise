@@ -143,3 +143,30 @@ If P6 fails while P5 holds, the scorer is reading carbon somewhere it should not
   `household_side` (`tools/generate_value_arms_data.py` ~L10006) with a door test. On 20261201a it
   reads `available: false`, "predates the column".
 - **A value run on 86c028d8a or later,** scored against P5-P7.
+
+## Increment 2: the verdict is published beside the household column (written before any book carrying the column exists)
+
+`tools/generate_value_arms_data._need_weights` puts `need_weights` in `site/data/value_arms.json`, and
+`needWeightsBlock` renders it in `#arms-household` on the capabilities page. It calls `verdict_for`
+for each arm the run executed (value, level) against control. Per arm it publishes the verdict, the
+reason, the counts, the unmeasured and unpriced needs by name, and per sweep world the three shares
+and the median money-metric view. Per-segment tables stay in `--write`. The page's run is the
+canonical `value_cycle_ab_s1_three_arm.json` (18 Sep), not 20261201a, and both predate the column.
+Today the block reads `available: false` on both arms, with the scorer's "predates the column" reason.
+That is shown on the page as "Not scored".
+
+**Found while printing it, not predicted:** `missed_dd_events` is in `unpriced_needs` beside `time`.
+`MISSED_DD_FEE_GBP` is GAP-4, so even a run that writes DD events leaves this need counted but unpriced.
+P6's list of unmeasured needs is unchanged. This one is a sixth name in the gap list that reaches the
+page.
+
+**P8, for the first canonical book carrying the column.** Every scored arm on the page reads
+"we cannot tell" or "worse", never "better". Unmeasured needs are exactly `cash_flow`, `certainty`,
+`control`, `floor`, and unpriced needs are `missed_dd_events`, `time`. Carbon appears in neither list
+where the run wrote `household_kg_co2_by_customer_year`. **If the page shows "better", or drops a named
+gap while the run still writes no DD, floor or minutes record, the publication is reading something
+the scorer did not.**
+
+**Still owed after increment 2:** the DD and payment-method records (cash flow, certainty, control),
+the floor (a world build: `self_rationing` is not in the run loop), C31 minutes, and a value run on
+86c028d8a or later to promote onto the canonical path.

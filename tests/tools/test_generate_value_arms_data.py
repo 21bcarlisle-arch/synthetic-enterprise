@@ -14055,3 +14055,44 @@ def test_the_sign_sentence_says_the_re_draws_STRADDLE_zero_only_when_they_do():
         "three positive re-draws were published as falling on both sides of zero")
     assert "both sides of zero" in sentence([-5000.0, 26000.0, 27000.0]), (
         "re-draws that straddle zero were published as all falling on one side")
+
+
+# ── the same arms through each household's own weights (M3), beside the household column ─────
+
+
+def _need_weight_side(arm_paid: float) -> dict:
+    ids = [f"SYN-NW-{i:04d}" for i in range(120)]
+    seg = {c: "resi" for c in ids}
+    return {
+        "control_arm": {"household_paid_by_customer_year": {c: {"2023": [1000.0, 3.0]} for c in ids},
+                        "segment_by_customer": seg},
+        "value_arm": {"household_paid_by_customer_year": {c: {"2023": [arm_paid, 3.0]} for c in ids},
+                      "segment_by_customer": seg},
+    }
+
+
+def test_the_need_weight_verdict_is_published_and_both_reachable_verdicts_reach_the_feed():
+    """One control over the partition: the published book (pre-column) is unavailable with the
+    scorer's reason, a dearer arm reads "worse", and a cheaper arm reads "we cannot tell" naming
+    the floor -- never "better", because five needs and the floor are unmeasured (K2). A block
+    that refused everything passes the first leg alone; one that defaulted to "better" fails the
+    third.
+
+    Fires on: dropping the block, filling an arm from another, or publishing "better" over gaps.
+    """
+    from simulation import household_need_weights as H
+    published = gva._need_weights(_load(THREE_ARM))
+    dearer = gva._need_weights({"household_side": _need_weight_side(1100.0)})
+    cheaper = gva._need_weights({"household_side": _need_weight_side(900.0)})
+    assert published["available"] is False and "predates the column" in published["reason"]
+    assert dearer["available"] and cheaper["available"]
+    (d,), (c,) = dearer["arms"], cheaper["arms"]
+    assert d["key"] == c["key"] == "value", "an arm the run did not execute was published"
+    assert d["verdict"] == H.WORSE
+    assert c["verdict"] == H.CANNOT_TELL and "floor" in c["reason"]
+    assert {"floor", "cash_flow", "certainty", "control"} <= set(c["unmeasured_needs"]), (
+        "the needs that stop 'better' are not named on the feed")
+    assert "time" in c["unpriced_needs"], "time was published as priced (TIME_LEVEL_GAP)"
+    assert c["worlds"] and all(set(w) == {"share_better", "share_equal", "share_worse",
+                                          "median_money_metric_gbp"} for w in c["worlds"])
+    assert "never added" in cheaper["what_this_is_not"]

@@ -1610,6 +1610,36 @@ details.evidence > summary { cursor: pointer; }
       + "</td>";
   }
 
+  /* THE SAME ARMS THROUGH EACH HOUSEHOLD'S OWN WEIGHTS (M3). The verdict is the scorer's word,
+     printed as given: "better" is unreachable while any weighted need is unmeasured, so the
+     unmeasured needs are printed by name beside it. Absent renders its reason, never a verdict. */
+  function needWeightsBlock(nw) {
+    if (!nw) { return ""; }
+    var head = '<p style="margin:10px 0 0;font-size:13px;"><strong>Through each household\'s '
+      + "own weights.</strong> ";
+    if (!nw.available) {
+      return head + "Not scored: " + prose(nw.reason || "no reason given") + "</p>";
+    }
+    var rows = (nw.arms || []).map(function (a) {
+      if (!a.available) {
+        return "<li><strong>" + esc(a.name) + "</strong> &mdash; not scored: "
+          + prose(a.reason || "") + "</li>";
+      }
+      return "<li><strong>" + esc(a.name) + "</strong> against flat rules: <strong>"
+        + esc(a.verdict) + "</strong> &mdash; " + prose(a.reason || "")
+        + " (" + esc(String(a.households_compared)) + " households compared"
+        + ((a.unmeasured_needs || []).length
+            ? "; unmeasured: " + esc(a.unmeasured_needs.join(", ")) : "")
+        + ((a.unpriced_needs || []).length
+            ? "; unpriced: " + esc(a.unpriced_needs.join(", ")) : "")
+        + ")</li>";
+    }).join("");
+    return head + prose(nw.unit || "") + "</p>"
+      + '<ul style="margin:4px 0 0;font-size:12px;">' + rows + "</ul>"
+      + '<p style="margin:4px 0 0;font-size:12px;color:var(--muted);">'
+      + prose(nw.what_this_is_not || "") + " " + prose(nw.not_a_target || "") + "</p>";
+  }
+
   function armRows(arms, household) {
     return arms.map(function (a) {
       var net = gbp(a.net_gbp);
@@ -3119,7 +3149,8 @@ details.evidence > summary { cursor: pointer; }
             ? '<p style="margin:8px 0 4px;font-size:12px;"><strong>Three currencies were '
               + "promised &mdash; money, time and carbon. This figure reaches one:</strong></p>"
               + '<ul style="margin:0;font-size:12px;color:var(--muted);">' + exRows + "</ul>"
-            : "");
+            : "")
+        + needWeightsBlock(d.need_weights);
 
       /* WHETHER THE ADVANTAGE IS THE CHOOSING OR THE PRICE LEVEL -- and on this page's most
          load-bearing figure, "we cannot yet tell" is a result and belongs on the surface. Until
