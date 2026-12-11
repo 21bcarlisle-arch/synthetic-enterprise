@@ -1,8 +1,7 @@
 **Severity:** RECORDED · **Lane:** W2_customer_generator · **Epoch:** 3 · **Atom:**
 W2_19_who_lives_where_money_and_composition
 
-**Knowledge:** none -- the people knowledge page is a later deliverable of the people ruling and is
-not yet written. These are the rows it will publish; the declaration is replaced when the page lands.
+**Knowledge:** who-lives-where
 
 # The postcode explains nine per cent of who lives there
 
@@ -87,3 +86,28 @@ geography**: `fabric_physics.heating_schedule_for` draws setpoint and schedule p
 and employment cuts. Wiring `draw_size` into the population draw so those inherit a
 geographically-conditioned occupancy is the next step, and it is what the half-hourly electricity
 shape then rests on.
+
+## What the house adds (measured 2026-12-11)
+
+*Correction beside the claim above: "not yet built" stopped being true for the house on 2026-10-09
+(`d00cf9dc29`). Each home's headcount is the area's TS017 prior times Census 2021 RM136's
+P(bedrooms | household size), in `simulation/dwelling_records.people_count_for_area`.*
+
+Same arithmetic as the 9% split, with the house added. Total variance of household size 1.762 over
+24,783,116 households. Size and bedrooms are both capped at four for the RM136 likelihood.
+
+| What is known | Share of household-size variance explained | Basis |
+|---|---|---|
+| Output area only | **9.0%** | Census TS017, exact |
+| Bedrooms only | **16.3%** | Census RM136, national, exact up to the 4+ caps |
+| Output area and bedrooms | **23.6%** | The world's model: assumes bedrooms are independent of area once household size is known. No published table of size × bedrooms by output area is held, so this is the world's figure, not the census's |
+
+What the world draws, prior summed over every area: a one-bed home is single 74.4% of the time and
+holds 1.32 people on average; two-bed 38.5% and 1.96; three-bed 22.0% and 2.56; four-plus 11.3% and
+3.06.
+
+**What follows.** An address and the house it is together leave about three quarters of the
+variation in household size unexplained. That three quarters is layer two, and it is what a
+supplier has to learn from the meter. The independence assumption between area and bedrooms is a
+stated choice. TS052, the census occupancy rating by output area, is the published source that
+could test it, and it has not been pulled.
