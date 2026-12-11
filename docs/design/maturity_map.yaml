@@ -1178,7 +1178,7 @@
   value_stream: price_to_bill
   epoch: 3
   level_current: 1    # 2026-10-07: the fitted joint IS the production stock (0d86d6dfe). L2 owes the
-  #   PV/battery/EV/insulation/behaviour ceilings; split, flow setting and tariff fit landed 2026-12-11.
+  #   PV/battery/EV/insulation/timing ceilings; split, flow, tariff fit, thermostat rung landed 2026-12-11.
   level_target: 3
   loop_stage: build
   dial_inherited: 60

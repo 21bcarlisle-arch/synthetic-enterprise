@@ -2710,6 +2710,74 @@ def generate_premise_trace(
     )
 
 
+# ---------------------------------------------------------------------------
+# W2_18: the behavioural ladder's first rung, the thermostat turned down a degree
+# ---------------------------------------------------------------------------
+
+#: The rung as EST and Which? state it: the room thermostat one degree lower (EST: 22 -> 21°C).
+#: Docs: docs/market_research/heating_behaviour_comfort_and_health_floors_2026-10-25.md.
+THERMOSTAT_RUNG_C = 1.0
+
+#: The floor the rung may not cross: PHE 2014, *Minimum home temperature thresholds*, 18°C is minimal
+#: risk for a healthy adult (confirmed at source, row 7 of the checks in
+#: docs/market_research/heating_behaviour_comfort_and_health_floors_2026-10-25.md). Applied to the
+#: SET-POINT, which the achieved room temperature does not exceed, so it is the lenient reading. GAP: PHE's higher floor for over-65s and COPD reads people, which no
+#: premise carries yet.
+HEALTH_FLOOR_SETPOINT_C = 18.0
+
+
+@dataclass(frozen=True)
+class ThermostatRung:
+    """W2_18's thermostat rung for one house: its current comfort set-point, the degrees the rung can
+    take before the health floor (0 at or below 18°C, part of a degree just above), and the annual
+    kWh it saves on the meter that heats the house. Hidden truth, in kWh, never in money.
+    `saved_annual_kwh` is None, with `reason`, where the house has nothing the rung can save."""
+
+    comfort_setpoint_c: float
+    turn_down_c: float
+    heating_commodity: str
+    space_heating_annual_kwh: float | None
+    saved_annual_kwh: float | None
+    reason: str | None = None
+
+    @property
+    def saved_share_per_degree(self) -> float | None:
+        if not self.saved_annual_kwh or not self.space_heating_annual_kwh or not self.turn_down_c:
+            return None
+        return self.saved_annual_kwh / self.space_heating_annual_kwh / self.turn_down_c
+
+
+def thermostat_turn_down_c(comfort_setpoint_c: float) -> float:
+    """Degrees the rung can take from this set-point without crossing the health floor."""
+    _require_finite("comfort_setpoint_c", comfort_setpoint_c)
+    return max(0.0, min(THERMOSTAT_RUNG_C, comfort_setpoint_c - HEALTH_FLOOR_SETPOINT_C))
+
+
+def thermostat_rung(**trace_kwargs) -> ThermostatRung:
+    """Run the house as it is and with its thermostat turned down, on the same weather, seed and
+    draws, and difference the heating meter. The rung starts from where the house is NOW (ruling
+    2026-09-05 §5): a household already rationing (`constraint`) is turned down from its rationed
+    set-point, so a house rationed to the floor has no rung left. Hours are untouched, so the size
+    inherits the schedule finding (every home heats ~8.5h whoever is in)."""
+    now = generate_premise_trace(**trace_kwargs)
+    current = now.base_schedule.comfort_setpoint_c - now.constraint.setpoint_reduction_c
+    turn_down = thermostat_turn_down_c(current)
+    commodity = now.heating_commodity
+    if commodity not in ("gas", "electricity"):
+        return ThermostatRung(current, turn_down, commodity, None, None,
+                              f"heated by {commodity!r}: no meter this trace keeps carries the saving")
+    space = now.end_use_annual_kwh(commodity).get("space_heating", 0.0)
+    if turn_down == 0.0:
+        return ThermostatRung(current, 0.0, commodity, space, None,
+                              f"set-point {current:.1f}°C is at or below the {HEALTH_FLOOR_SETPOINT_C:.0f}°C "
+                              "health floor: the rung is not offered")
+    lowered = replace(now.constraint,
+                      setpoint_reduction_c=now.constraint.setpoint_reduction_c + turn_down)
+    down = generate_premise_trace(**{**trace_kwargs, "constraint": lowered})
+    return ThermostatRung(current, turn_down, commodity, space,
+                          now.annual_kwh(commodity) - down.annual_kwh(commodity))
+
+
 def _dhw_fuel_kwh(household: Household, heat_kwh: float, ambient_c: float) -> float:
     """Hot-water HEAT -> metered fuel, by system. A heat pump makes hot water at a
     worse COP than space heat because the cylinder needs a higher flow temperature

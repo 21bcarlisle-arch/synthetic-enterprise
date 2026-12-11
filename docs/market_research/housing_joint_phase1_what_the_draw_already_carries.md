@@ -394,3 +394,75 @@ value of time-of-use.
 - Not yet examined: the behavioural ladder.
 
 W2_18 stays at L1.
+
+## 2026-12-11: the behavioural ladder's first rung, the thermostat one degree down (§3, §5)
+
+**What it is.** The ruling asks for "a ladder of energy-efficiency behavioural actions from
+free-and-easy to effort-and-expense", each starting from where the house is now (§5). The first rung
+is the free one every adviser names first: the room thermostat one degree lower (EST: 22→21°C).
+
+Its ceiling is the heating kWh the house stops buying, on the meter that heats it, with the hours
+left alone. It may not cross the health floor. PHE 2014 puts minimal risk at 18°C (confirmed at
+source on `heating_behaviour_comfort_and_health_floors_2026-10-25.md`, checks row 7). So the rung
+takes `min(1°C, set-point − 18°C)`: nothing from a house at or below 18°C, and part of a degree from
+one just above it. A household already rationing is turned down from its rationed set-point, so a
+house rationed to the floor has no rung left.
+
+This is `thermostat_rung()` and `ThermostatRung` in `simulation/premise_trace.py`. It runs the house
+twice on the same weather, seed and draws, once as it is and once a degree cooler, and differences
+the heating meter.
+
+**Choices.**
+- The floor is applied to the set-point. A room does not run warmer than its thermostat, so this is
+  the lenient reading of the floor.
+- *GAP:* PHE's higher floors (over-65s; 21°C for nine hours for COPD) read people, and no premise
+  carries them yet. Until it does, the rung is offered to some homes that should not be offered it.
+- Only the heating meter is counted. In a gas home the electricity also falls, by a median of 7 kWh
+  a year, because the fridge works less in a cooler room. That is left out.
+
+**Population, at real inputs.** 400 premises, `draw_premise_population` (seed 42, as of
+2019-06-01), C1 weather for 2019.
+
+| | Gas-heated (322) | Electric-heated (33) |
+|---|---|---|
+| Space heating, kWh/yr, median (p10–p90) | 6,228 (1,540–20,910) | 5,277 (1,514–13,335) |
+| Saved by the rung, kWh/yr, median (p10–p90) | 625 (222–1,732) | 509 (173–1,180) |
+| Saved per degree, share of space heating, median (p10–p90) | 11.5% (8.4–16.1%) | 11.5% (8.8–13.5%) |
+
+Of the 400 homes, 45 (11%) set 18°C or less and are not offered the rung, and 53 (13%) can take only
+part of a degree.
+
+**Against what is published.**
+- **Per degree.** Which?, citing EST, says each degree adds about 10% to heating cost. The world's
+  median is 11.5%. The physics was not tuned to this. The two agree.
+- **Per house.** EST's £120 for 22→21°C implies about 1,900 kWh of gas, 17% of TDCV. EST's
+  archetype is larger and warmer than the median house here (`household_carbon_and_the_measures_that_save_it.md`
+  §5). The world's p90 home saves 1,732 kWh.
+- **The share at or below the floor.** In the world, 11% of homes set 18°C or less. SERL found 6.7%
+  below 18°C in 2019–21, rising to 15.2% in 2023. The world sits between them. Its set-point clips at
+  17°C, so no home sits below that.
+
+**What biases it, and which way.** The schedule finding holds here too: every home heats about 8.5
+hours a day, whoever is in, against EFUS medians of 6–8.5 hours. A degree off a longer day saves
+more, so the rung is probably **overstated** for homes that are out all day. That runs *towards* our
+thesis, so it is said here and not left for a reader to find. Persistence is not modelled. The rung
+is a technical ceiling, not what a household advised to take it would do.
+
+**Effort.** One action, no money. The minutes it costs and the comfort given up (a degree cooler) are
+the mission's time and comfort, measured in their own units. *GAP:* no published figure was found
+for the minutes, and the comfort cost is the degree itself.
+
+**Where the ladder stands.**
+- Free rungs: the thermostat is **built**. Flow temperature is built (its own section above). Heating
+  and hot-water timing is held on the schedule finding. A gas home's hot-water temperature rung is
+  zero by construction, because gas hot water is billed at the draw with no cylinder.
+- Effort-and-expense rungs (draught-proofing, controls and TRVs, a cylinder jacket) are not built.
+  Draught-proofing waits on the insulation finding's per-element physics. Controls are a schedule
+  change, so they wait on the timing finding.
+
+**Where the phase-1 ceilings stand.**
+- Built: flow-temperature turn-down, tariff fit, and the thermostat rung.
+- Held on findings: PV and battery, insulation, EV, and heating and hot-water timing.
+
+W2_18 stays at L1. L2 is owed the held ceilings, and each waits on a world fix named in its own
+finding.

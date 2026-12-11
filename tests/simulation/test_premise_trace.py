@@ -1125,3 +1125,45 @@ def test_tariff_fit_reaches_every_branch_and_the_ev_is_the_shift_a_wet_load_is_n
 def test_tariff_fit_refuses_a_part_year_by_name(trace):
     with pytest.raises(ValueError, match="twelve months"):
         trace.tariff_fit()
+
+
+# ---------------------------------------------------------------------------
+# W2_18: the behavioural ladder's thermostat rung (one degree down, never below the health floor)
+# ---------------------------------------------------------------------------
+
+def test_the_rung_takes_a_degree_and_stops_at_the_health_floor():
+    assert pt.thermostat_turn_down_c(20.0) == 1.0
+    assert pt.thermostat_turn_down_c(18.4) == pytest.approx(0.4)
+    assert pt.thermostat_turn_down_c(18.0) == 0.0
+    assert pt.thermostat_turn_down_c(17.0) == 0.0
+
+
+def test_the_thermostat_rung_reaches_every_branch_and_starts_from_where_the_house_is(weather):
+    """The whole partition first: a gas home takes its degree; the SAME home rationed to just above
+    the floor takes part of one; rationed below it is refused by name; a home whose heat reaches no
+    register has nothing the rung can save. At 2026-12-11 this semi saves 9.1% of its space heating
+    per degree on the half-year window (the 2019 population median is 11.5%), against the ~10% a
+    degree Which? and EST publish."""
+    kw = dict(premise_id="P-tf", weather=weather, seed=42, latitude_deg=pt.DEFAULT_LATITUDE_DEG)
+    home = make_household("C-rung")
+    full = pt.thermostat_rung(household=home, **kw)
+    assert full.heating_commodity == "gas" and full.turn_down_c == 1.0
+    assert full.saved_annual_kwh is not None and 0.0 < full.saved_annual_kwh < full.space_heating_annual_kwh
+    assert 0.05 < full.saved_share_per_degree < 0.25
+
+    def rationed_to(setpoint_c: float) -> pt.ThermostatRung:
+        cut = full.comfort_setpoint_c - setpoint_c
+        return pt.thermostat_rung(household=home, constraint=pt.ComfortConstraint(0.0, cut, 1.0), **kw)
+
+    part = rationed_to(18.4)
+    assert part.comfort_setpoint_c == pytest.approx(18.4)
+    assert part.turn_down_c == pytest.approx(0.4)
+    assert 0.0 < part.saved_annual_kwh < full.saved_annual_kwh
+
+    floored = rationed_to(17.9)
+    assert floored.turn_down_c == 0.0 and floored.saved_annual_kwh is None
+    assert "health floor" in floored.reason
+
+    oil = pt.thermostat_rung(
+        household=make_household("C-oil", heating_system=HeatingSystem.NON_MAINS_FUEL_BOILER), **kw)
+    assert oil.saved_annual_kwh is None and "no meter" in oil.reason
