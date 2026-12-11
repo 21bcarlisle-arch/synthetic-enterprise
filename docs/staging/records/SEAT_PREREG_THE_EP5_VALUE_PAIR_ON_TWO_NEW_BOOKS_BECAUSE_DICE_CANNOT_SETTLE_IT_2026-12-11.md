@@ -74,3 +74,72 @@ replicates §1's 0.86 on new households. *Refuted by:* < 0.7 on either book. Tha
 - **It straddles zero, and P3 holds.** Add books, not dice: 61103–61106 next. Four books give a width of about
   5.7.
 - **P3 or P4 is refuted.** The variance model in §1 is wrong. Re-measure it before queuing anything more.
+
+## 6. Added 2026-12-11 21:50 UTC: is the arm's gain a dropped premium? The split on 61118, and a prediction for these books
+
+*Claim `ep5-is-the-arm-gain-a-dropped-premium`. Written while `/var/tmp/se-ep5-books/b61101/default/` holds only
+`spec.json` (book 61101 started at 16:41 UTC). Neither book has read out. §1–§5 above are unchanged.*
+
+**The question.** `2262061cd` proved that on a renewal the arm prices, writer 1's portfolio premium and writer 2's
+margin surcharge reach no price. If the control charged them and the arm did not, part of member − control could be
+a cost the arm skipped rather than something it inferred. The thesis allows only the second.
+
+**What the after leg carries, and what it does not.** `margin_feedback_log` is copied per arm (`tools/ep5_value_pair.py`
+`arm_keep`). On each writer-2 row, the span `unit_rate_original → before` is writer 1's move, `before → after` is
+writer 2's, and `after → contracted` on the control is writer 3's £5.00. So writers 1 and 2 are both readable on
+every surcharged renewal. **Writer 1 on the renewals writer 2 did not touch is NOT in the artefact.** The field
+`tools/ep5_value_pair.py` must copy is phase2b's `rate_decomposition_log`, taken from the control (`current`) arm. It
+holds every writer's component per renewal in one span, so one field answers this question book-wide. The artefact
+also carries no per-term volume. Volume below is a proxy: the next term's revenue over its contracted rate, or
+otherwise the prior term's revenue over the rate the term entered with. It is labelled as a proxy.
+
+**The split on 61118 (after leg, `f429381e26` + feed).** Script `/var/tmp/se-ep5-premium-split/split2.py`, output
+`split2.out` beside it. The measure is §3's, with 2,000 household resamples and seed 20261117.
+
+| Part | Households | Member − control, £/hh-yr | 95% |
+|---|---|---|---|
+| One: households with a control renewal that carried writer 2 (27 renewals over the two dice, writer 1 on the same row) | 13 | **+1.055** | +0.156 to +2.341 |
+| Two: everything else | 578 | **+3.636** | −1.978 to +9.123 |
+| Total | 591 | +4.691 | −0.987 to +10.360 |
+
+**Part one is not a dropped premium.** On those 27 renewals the arm's contracted rate was **above** the control's on
+18. Mostly these were 2023 crisis-era gas renewals, where the arm charged £105–£180/MWh against the control's
+£64–£74: the control's strike sat under the term's cost, and the arm priced from that cost. The arm was lower on 6
+(the 2017–18 electricity renewals: SYN-2016-147, -418, -243). Those households' member − control is mostly
+**negative** (−£18 to −£113 per die). On 3, the arm had no price in its logs. PROS-2017-0318 alone gives +£2,136
+and +£2,143, which is +£0.51/hh-yr of part one, and its 2024 renewal has no arm price. Its gain arises earlier in its
+life, not at the surcharged renewal.
+
+**Size of what the control charged, and its sign.** The control's writer 1 + writer 2 take on the 27 renewals, at
+the proxy volume, is £7,446, or **+£0.89/hh-yr** (£1.16 with writer 3). Treat it as an upper estimate, because it
+assumes a full term's volume and some of these accounts left early. That money sits **inside the control's net**.
+At first order, an arm that does not charge it *lowers* member − control. A dropped premium can flatter the arm
+only through retention, by keeping customers the premium would have pushed away. Where the arm really did price
+under the control here, the households lost money for the arm. **On 61118 the dropped-premium part is not material
+in the flattering direction.** No K8 finding is filed. The design question (what a renewal price must recover)
+stays open, without evidence that it biases this measure.
+
+**GAP: writer 1 in part two is not measured.** The spans above show writer 1 moving the control by −£1.83 to
++£8.70/MWh. That is −1.4% to +15% of the entering rate, with 2023 gas at the +15% clamp. It applies portfolio-wide, so most of part two's control
+renewals carry a version of it. At first order its sign is again against the arm whenever the premium is positive.
+Its retention route is unmeasured until `rate_decomposition_log` is copied. Handed on (§6 hand-off below), not
+built here: the books are pinned at `44b280ca01`, and a copy added now would reach neither of them.
+
+**Predictions for books 61101 and 61102.** The same script runs on each book's own files, with no change except
+the paths. Each prediction is per book, over its two dice.
+
+- **D1.** The control has at most 60 renewals with writer 2 across the two dice, and the households carrying them
+  are at most 5% of the book (61118: 27 renewals, 13 of 591 households). *Refuted by:* either bound exceeded on
+  either book.
+- **D2.** Part one is between −£2 and +£3/hh-yr. *Refuted by:* outside that range on either book.
+- **D3.** Where the arm priced a control-surcharged renewal, it priced it **above** the control on at least 40% of
+  them (61118: 18 of 24). *Refuted by:* below 40% on either book. That would mean the arm mostly undercut the
+  surcharged control there, and the dropped-premium reading gains ground.
+- **D4.** The control's writer 1 + 2 take on those renewals, estimated the same way, is between £0 and £2/hh-yr.
+  *Refuted by:* above £2.
+- **D5.** Part one is less than half of member − control on any book where member − control is above +£2.
+  *Refuted by:* half or more.
+
+**What a refutation changes.** If D3 or D5 is refuted, the dropped-premium route is live on that book. Then file it
+with a K8 page on what a renewal price must recover, before a positive pooled result in §5 is published as a
+"beat". If both hold, a beat on these books does not rest on the 27-renewal class.
