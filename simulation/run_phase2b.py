@@ -1257,7 +1257,7 @@ def _build_gas_renewal_schedule(
             if not rolls_active_renewal(
                 term_start,
                 f"{_household}_{len(schedule)}",
-                active_renewal_probability_for_customer(_household),
+                active_renewal_probability_for_customer(_household, term_start_str=term_start),
             ):
                 _stint_end = min(
                     _anniversary - timedelta(days=1), date.fromisoformat(report_end)
@@ -4665,7 +4665,8 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
                 # `active_renewal_probability_at_a_decision` for the band it used to disagree in.
                 active_renewal = rolls_active_renewal(
                     term_start_str, f"{billing_account}_{term_index}",
-                    active_renewal_probability_at_a_decision(billing_account, segment_for_churn),
+                    active_renewal_probability_at_a_decision(
+                        billing_account, segment_for_churn, term_start_str),
                 )
                 passive_cap = passive_churn_cap_for(active_renewal)
                 # Phase 15d: pass previous-term hedge fraction — well-hedged customers

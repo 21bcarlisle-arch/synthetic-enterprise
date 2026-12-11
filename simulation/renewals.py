@@ -228,7 +228,8 @@ def build_renewal_schedule(
             if not rolls_active_renewal(
                 term_start.isoformat(),
                 f"{_household}_{len(terms)}",
-                active_renewal_probability_for_customer(_household),
+                active_renewal_probability_for_customer(
+                    _household, term_start_str=term_start.isoformat()),
             ):
                 terms.extend(build_svt_schedule(
                     customer_id,

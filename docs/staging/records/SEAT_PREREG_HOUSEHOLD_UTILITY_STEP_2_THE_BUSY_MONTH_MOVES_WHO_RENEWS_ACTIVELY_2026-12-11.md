@@ -46,3 +46,35 @@ On the live roster at the run seed, resi fixed-term ends outside 2021-10-01..202
 If P1 holds and P2 holds, but Run C later shows the coupled world's woken share by instrument no closer to the
 trials than the uncoupled world's, then the busy state adds heterogeneity the trials do not see. It should then be
 swept at its range ends (share 0.084-0.230; shift 0.50-1.27) before it is kept.
+
+## Result, roll-level (added 2026-12-11, after the coupling was built; nothing above was edited)
+
+**Built.** `renewal_engagement.busy_month_probability` / `held_mean_logit_shift`, behind
+`household_segments.BUSY_MONTH_IN_RENEWAL_BARRIER` (default False). It reaches the three resi rolls on
+one event: `renewals.py` electricity, `run_phase2b` gas schedule, `run_phase2b` departure branch via
+`active_renewal_probability_at_a_decision`. `contact_response` and `coin_drawn_decision_set` pass no term
+start and keep the held probability, which leaves them to Run C.
+
+**What was run.** A roll-level probe, not the value run. It took the live roster's 473 resi households
+and gave each an annual term end from its start month to 2025, outside the FTC window: 3,311 ends. Each
+end was rolled coupled and uncoupled on the same seed (`/var/tmp/busy-month-probe/probe.py`). The real
+schedule's term ends differ from these annual dates, so P4 and P5 still need the run.
+
+| | prediction | measured | verdict |
+|---|---|---|---|
+| P1 | \|move\| < 0.5 pts | 34.85% -> 34.37%, -0.48 pts | holds, narrowly (busy share drawn 0.178 against 0.169) |
+| P2 | busy/rest ratio 0.35-0.50 | 0.168 / 0.382 = 0.440 (uncoupled 0.343 / 0.350) | holds |
+| P3 | each type moves < 1 pt | bill-driven inert -0.83, multi-attribute +0.14, **captive -1.26** | **fails as written** |
+| P4 | small rise in households active at >= 1 end | 86.47% -> 86.26%, **-0.21 pts** | magnitude holds; **sign wrong** |
+
+**P3, corrected beside the claim.** I set the 1-point bound without the bound the sample earns. Captive has 553 ends
+and 19 flipped rolls, so one SE of its share move is 0.79 pts, and -1.26 is 1.6 SE. The direct test of
+the property P3 was proxying is the busy share by type: 0.177 captive, 0.195 inert, 0.162 multi. All three
+sit within about 1.5 binomial SE of 0.17. I read this as no evidence that the substream depends on type,
+with P3's threshold the error. A re-test should bound by SE, not by a fixed point count.
+
+**P4.** I wrote that I could not say the sign, and I predicted a rise. It fell. That is one draw and within noise.
+The prediction stays as written.
+
+**Still owed:** P4 on the real schedule, and P5 (no arm's verdict changes sign) on the value run with the flag
+on against its twin. After that comes Run B, preregistered separately.

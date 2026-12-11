@@ -55,6 +55,7 @@ is at zero and stays there.
 
 from __future__ import annotations
 
+import math
 from datetime import date
 
 # ~65% of domestic/SME customers roll to SVT by inaction at term end (passive).
@@ -173,6 +174,47 @@ def rolls_active_renewal(
     return _rnd.Random(f"active_renewal_{seed}").random() < threshold
 
 
+def _logit(p: float) -> float:
+    return math.log(p / (1.0 - p))
+
+
+def _sigmoid(x: float) -> float:
+    return 1.0 / (1.0 + math.exp(-x))
+
+
+def held_mean_logit_shift(p0: float, share: float, shift: float) -> float:
+    """δ such that (1-share)·σ(L0+δ) + share·σ(L0+δ-shift) = p0, where L0 = logit(p0).
+
+    The busy month moves WHO acts at a term end, never HOW MANY (design §9 row 1): the held
+    probability p0 stays the household's expected rate, so the population anchor it was fitted
+    against does not move. Bisection, because the left side is strictly increasing in δ.
+    """
+    if not 0.0 < p0 < 1.0:
+        return 0.0
+    l0 = _logit(p0)
+    lo, hi = 0.0, shift  # δ in [0, shift]: at 0 the mean is below p0, at `shift` above it
+    for _ in range(60):
+        mid = (lo + hi) / 2.0
+        if (1.0 - share) * _sigmoid(l0 + mid) + share * _sigmoid(l0 + mid - shift) < p0:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2.0
+
+
+def busy_month_probability(p0: float, busy: bool, share: float, shift: float) -> float:
+    """The household's active-renewal probability at a term end, given its very-busy state that month.
+
+    Step 2 Run A (`docs/staging/records/SEAT_PREREG_HOUSEHOLD_UTILITY_STEP_2_THE_BUSY_MONTH_MOVES_
+    WHO_RENEWS_ACTIVELY_2026-12-11.md`). A probability of exactly 0 or 1 is returned unchanged: a
+    household that never or always shops has no margin for a busy month to move.
+    """
+    if not 0.0 < p0 < 1.0:
+        return p0
+    delta = held_mean_logit_shift(p0, share, shift)
+    return _sigmoid(_logit(p0) + delta - (shift if busy else 0.0))
+
+
 def passive_churn_cap_for(active_renewal: bool) -> float | None:
     """The world's churn cap that applies to this renewal, or None if it is active.
 
@@ -187,8 +229,10 @@ __all__ = [
     "FTC_WITHDRAWAL_WINDOW",
     "PASSIVE_CHURN_CAP",
     "PASSIVE_RENEWAL_RATE",
+    "busy_month_probability",
     "ftc_withdrawn_at",
     "fully_withdrawn_years",
+    "held_mean_logit_shift",
     "passive_churn_cap_for",
     "rolls_active_renewal",
 ]

@@ -652,9 +652,38 @@ BILL_SHOCK_ENGAGEMENT_GAP = (
 )
 
 
+#: Step 2 Run A of `docs/design/HOUSEHOLD_UTILITY_DRIVES_BEHAVIOUR_DESIGN_2026-12-10.md` (§8, §9 rows 1
+#: and 4): at a term end, the household's very-busy month (`household_need_weights.time_pressured`)
+#: shifts its active-renewal logit down by `TIME_PRESSURE_LOGIT_SHIFT`, with the rest lifted so its
+#: expected rate stays the held probability. OFF by default: no run's output moves until it is graded
+#: against its uncoupled twin (prereg `docs/staging/records/SEAT_PREREG_HOUSEHOLD_UTILITY_STEP_2_THE_
+#: BUSY_MONTH_MOVES_WHO_RENEWS_ACTIVELY_2026-12-11.md`). `contact_response` and `coin_drawn_decision_set`
+#: do not pass a term start, so they keep the held probability: Run C's business, not Run A's.
+BUSY_MONTH_IN_RENEWAL_BARRIER: bool = False
+
+
+def _busy_month_coupled(customer_id: str, term_start_str: str, p0: float) -> float:
+    from simulation.household_need_weights import (
+        TIME_PRESSURE_LOGIT_SHIFT,
+        TIME_PRESSURE_MONTHLY_SHARE,
+        time_pressured,
+    )
+    from simulation.renewal_engagement import busy_month_probability
+
+    if TIME_PRESSURE_MONTHLY_SHARE is None:
+        raise NotImplementedError(
+            "the busy month is coupled into the renewal barrier but its monthly share is None "
+            "(GAP-T1); set the share from published evidence or turn the coupling off"
+        )
+    # Keyed on the household, so both fuel legs and both roll sites ask about one family's month.
+    busy = time_pressured(household_of(customer_id), int(term_start_str[:4]), int(term_start_str[5:7]))
+    return busy_month_probability(p0, bool(busy), TIME_PRESSURE_MONTHLY_SHARE, TIME_PRESSURE_LOGIT_SHIFT)
+
+
 def active_renewal_probability_for_customer(
     customer_id: str,
     bill_shock: bool | None = None,
+    term_start_str: str | None = None,
 ) -> float:
     """Convenience: resolve a customer's engagement archetype and its
     active-renewal probability in one call -- the typical call site
@@ -705,10 +734,17 @@ def active_renewal_probability_for_customer(
     # mean-preservation above if it ever bound, so `test_the_engagement_multiplier_preserves_the_
     # population_mean` measures the realised mean through this function rather than the multiplier
     # in isolation.
-    return min(1.0, max(0.0, scaled))
+    held = min(1.0, max(0.0, scaled))
+    # `term_start_str` names the term end being decided. Without it (an acquisition weight, a
+    # population mean) there is no month, so the held probability is the answer.
+    if BUSY_MONTH_IN_RENEWAL_BARRIER and term_start_str is not None:
+        return _busy_month_coupled(customer_id, term_start_str, held)
+    return held
 
 
-def active_renewal_probability_at_a_decision(customer_id: str, segment: str) -> float:
+def active_renewal_probability_at_a_decision(
+    customer_id: str, segment: str, term_start_str: str | None = None,
+) -> float:
     """The probability every roll on "is this household active at this renewal" is asked with.
 
     ONE EVENT, ONE ANSWER (PB6, 2026-09-29). A resi renewal is rolled first by the schedule
@@ -724,7 +760,7 @@ def active_renewal_probability_at_a_decision(customer_id: str, segment: str) -> 
     so this roll is the only answer it gets, and a microbusiness contract can roll over passively.
     """
     if segment == "resi":
-        return active_renewal_probability_for_customer(customer_id)
+        return active_renewal_probability_for_customer(customer_id, term_start_str=term_start_str)
     return active_renewal_probability(engagement_level_for_customer(customer_id))
 
 
