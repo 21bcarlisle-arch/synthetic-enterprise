@@ -361,7 +361,7 @@ PHASE2B_KEYS_NOT_PUBLISHED: dict[str, str] = {
                                            "operating_net_margin_gbp"),
     # Read by an experiment tool from its own run.
     "value_arm_log": _OWN_RUN.format("tools/run_value_cycle_ab.py and run_price_ladder.py"),
-    # Empty unless run_phase2b.PRIOR_TERM_MARGIN_AT_PUBLISHED_RUNS is on; read by the EP5 after leg.
+    # Empty when run_phase2b.PRIOR_TERM_MARGIN_AT_PUBLISHED_RUNS is off (on by default); read by the EP5 pair.
     "prior_term_margin_log": _OWN_RUN.format("the EP5 before/after pair's driver"),
     "value_arm_funnel_log": _OWN_RUN.format("tools/run_value_cycle_ab.py"),
     # The world's record of each leg's payment month, folded by the need-weight scorer.

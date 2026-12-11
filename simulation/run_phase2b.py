@@ -742,9 +742,11 @@ GAS_LEVEL_FROM_THE_FABRIC_TRACE = True
 
 #: EP5 item 3: the prior-term margin a renewal is handed reads each electricity month's cost at the
 #: settlement run published by the renewal (`InLoopSettlementRuns`), not the term's final (RF) cost,
-#: which no month of a just-ended term has reached. False is the RF read, for the before/after pair
-#: (docs/market_research/elexon_settlement_run_timetable_verified.md, "What a supplier holds").
-PRIOR_TERM_MARGIN_AT_PUBLISHED_RUNS = False
+#: which no month of a just-ended term has reached. False is the RF read: a figure no supplier holds at
+#: a renewal (docs/market_research/elexon_settlement_run_timetable_verified.md, "What a supplier holds").
+#: On by default since the after-leg grade: 0 of 41,135 renewals read RF, the value pair moved
+#: GBP -0.006/hh-yr, runtime +3% (docs/staging/records/SEAT_GRADE_THE_EP5_AFTER_LEG_2026-12-11.md).
+PRIOR_TERM_MARGIN_AT_PUBLISHED_RUNS = True
 
 
 def _gas_world_base_from_trace(split, multiplier_on_trace_day: float) -> float | None:

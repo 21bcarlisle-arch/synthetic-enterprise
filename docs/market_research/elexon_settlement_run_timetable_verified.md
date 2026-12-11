@@ -274,9 +274,13 @@ three ways to build one, and two of them are refused:
   where an earlier decision would hold no figure for it at all.
 - **Before any run is published, the initial.** The supplier holds its own billed volume, which is
   what the initial run settles on. RF is never the fallback.
-- **Default off** (`run_phase2b.PRIOR_TERM_MARGIN_AT_PUBLISHED_RUNS`). Off is the RF read, so the
-  before leg's code is unchanged. The after leg turns it on over the same tree, which makes the pair
-  differ in this read alone. Whether it becomes the default waits on that pair.
+- **Default on since 2026-12-11** (`run_phase2b.PRIOR_TERM_MARGIN_AT_PUBLISHED_RUNS`). It was off for the
+  before/after pair, which differed in this read alone. Graded in
+  `docs/staging/records/SEAT_GRADE_THE_EP5_AFTER_LEG_2026-12-11.md`. With the switch on, none of the 41,135
+  logged renewals read RF. The median |booked − RF| is £0.51, and the mean is −£0.46 (booked carries more cost).
+  The surcharge differs on 3.4% of renewals. Member − control moved by −£0.006 per household-year.
+  Off would hand every renewal a figure no supplier holds, so off is the epistemic-wall breach, and
+  the only cost of on is about 3% of runtime. Off remains as the RF read for a pair.
 - At real inputs, with a decision on 1 Jan 2023 after a 2022 term, the open share is 0.45, as
   computed above. At a ratio of 1.0085 and GBP 66.7 of cost a month, the booked margin is GBP 3.06 below
   RF. At 1.110 it is GBP 39.63 below, and at 0.927 it is GBP 26.30 above.
