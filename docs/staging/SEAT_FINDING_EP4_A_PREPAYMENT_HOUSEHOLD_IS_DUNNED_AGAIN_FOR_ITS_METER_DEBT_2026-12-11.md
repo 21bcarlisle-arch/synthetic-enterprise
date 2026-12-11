@@ -162,3 +162,11 @@ GBP 20 ongoing bill that steps the walk while the plan's debt is overdue (the ho
 with the plan ACTIVE). The mutation now reds it: `[1,2,2,1,2]` against `[1,2,2,1,1]`. The low-book
 rerun with the switch on, and its prediction (0 reopen within 1–4 days; the run-loop-lag cause still
 shows), is `SEAT_FINDING_EP4_B1B_THE_LOW_BOOK_WITH_THE_METER_SWITCH_ON_2026-12-11.md`.
+
+**The book can now separate the causes (2026-12-11, late worker tick).** The run-loop fix was not built
+this tick. Moving the end-of-call walk to the top of `record_period` removes only the single-leg lag
+(the bill due D(n) is still drawn before a move dated D(n-1)+1 is decided). It also leaves the dual-fuel
+lag, where `_walk_bound` waits for gas, untouched. So the fix belongs in the posting order or the
+re-settle shape above, and it should be sized on a book's numbers before it is cut. Built instead: the
+book tool's `--meter-debt-leaves-the-ladder` flag and its `meter_accounts.json` (see the B1B finding).
+B1 stays open.

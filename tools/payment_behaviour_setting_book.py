@@ -20,8 +20,13 @@ Nothing the company does is changed.
 It does not write `ledger_latest.json` or send the run-complete message: this is an analysis book,
 not the published one, and must not displace it.
 
-Writes, under --out: `run_output.json` (the run as the publisher would read it) and
+Writes, under --out: `run_output.json` (the run as the publisher would read it),
+`meter_accounts.json` (world truth for every account moved onto a debt meter: see `meter_accounts`) and
 `payment_behaviour_counts.json` (the counts the prereg names, last; its presence means done).
+
+`--meter-debt-leaves-the-ladder` sets `company.billing.collections_journey.METER_DEBT_LEAVES_THE_LADDER`
+for this process only (EP4 B1b; the shipped default stays off). It is a company switch, so a book run
+with it is not the shipped book: the counts record which.
 """
 from __future__ import annotations
 
@@ -81,10 +86,38 @@ def journey_counts(journeys: list) -> dict:
     }
 
 
+def meter_accounts(triad) -> dict:
+    """For each account the world moved onto a debt meter: the move (day, GBP carried) and every bill
+    of its legs, as drawn (due, method, result, days late, day the cash crossed) beside the household's
+    side of the month (`household_payment_months`). Harness truth, read only by the analyst.
+
+    WHY (EP4 B1, SEAT_FINDING_EP4_A_PREPAYMENT_HOUSEHOLD_IS_DUNNED_AGAIN_..._2026-12-11.md): run_output
+    carries neither, so a book could not separate the three causes of a post-move excess: a bill due
+    after the move drawn on credit (the run-loop lag), the straddling bill's pre-move days, and a
+    pre-move bill's late cash crossing after the meter already carries that debt (B1c)."""
+    plans = triad._household_plans
+    months_by_leg: dict = collections.defaultdict(list)
+    fields = triad.HOUSEHOLD_PAYMENT_MONTH_FIELDS
+    for row in triad.household_payment_months():
+        months_by_leg[row[0]].append(dict(zip(fields, row)))
+    out = {}
+    for account_id in sorted(plans._meters):
+        moved_on, debt = plans._meters[account_id]
+        bills = [{"leg": r.customer_id, "due_date": str(r.due_date), "method": r.payment_method,
+                  "result": r.result, "days_late": r.days_late,
+                  "settled_on": None if r.settled_on is None else str(r.settled_on)}
+                 for r in triad.records() if r.account_id == account_id]
+        legs = sorted({b["leg"] for b in bills})
+        out[account_id] = {"moved_on": str(moved_on), "debt_gbp": round(debt, 2), "bills": bills,
+                           "months": [m for leg in legs for m in months_by_leg.get(leg, [])]}
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--setting", choices=SETTINGS, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--meter-debt-leaves-the-ladder", action="store_true")
     args = ap.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
 
@@ -98,6 +131,9 @@ def main(argv: list[str] | None = None) -> int:
     lpt.LivePaymentTriad.__init__ = _capturing_init
 
     applied = apply_setting(args.setting)
+    from company.billing import collections_journey as cj
+    cj.METER_DEBT_LEAVES_THE_LADDER = bool(args.meter_debt_leaves_the_ladder)
+    applied["meter_debt_leaves_the_ladder"] = cj.METER_DEBT_LEAVES_THE_LADDER
     print(f"[SETTING] {args.setting}: {applied}", flush=True)
 
     from simulation import payment_method_dynamics as pmd
@@ -116,6 +152,9 @@ def main(argv: list[str] | None = None) -> int:
     triad = triads[-1] if triads else None
     from simulation.run_phase2b import effective_report_end
     end = dt.date.fromisoformat(str(effective_report_end(None))[:10])
+    if triad is not None:
+        (args.out / "meter_accounts.json").write_text(
+            json.dumps(meter_accounts(triad), indent=1, default=str))
     counts = {
         "setting": args.setting, "code_commit": code_commit, "applied": applied,
         "journey": journey_counts(journeys),

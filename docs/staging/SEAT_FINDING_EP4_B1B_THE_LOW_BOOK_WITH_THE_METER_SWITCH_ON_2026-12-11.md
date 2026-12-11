@@ -32,3 +32,12 @@ lag was mis-attributed. Say so in the parent finding rather than counting it as 
 Done: the book is read and P1–P3 are scored beside this prediction, unrevised. The parent finding
 records whether the switch can go default-on, which needs the director's sight only if a curriculum
 value moves.
+
+**The flag, and a side file (2026-12-11, worker tick).** `tools/payment_behaviour_setting_book.py` now takes
+`--meter-debt-leaves-the-ladder` (default off; the counts' `applied` records it). Every book it runs also
+writes `meter_accounts.json` before the counts: for each account the world moved onto a debt meter, the
+move (day, GBP) and every bill of its legs as drawn (due, method, result, days late, settled_on) beside its
+`household_payment_months` rows. With that file the book can separate P2's run-loop-lag bills (due after
+the move, method not `prepayment`) from the straddling bill and from B1c (a pre-move bill's late success
+settled after the move), none of which run_output carries. Queue state when this landed: the 14:53
+`ep4-b1-low-at-f8c18db1c3` switch-off rerun was still held by "landings come before experiments", 8 h on.
