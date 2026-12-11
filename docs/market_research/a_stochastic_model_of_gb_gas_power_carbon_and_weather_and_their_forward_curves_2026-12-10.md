@@ -981,6 +981,14 @@ Reading:
 - My prediction, written after three pilot paths and before the grade, was that the joint fit misses facts 1 and 7,
   passes 2, 5, 9 and 14, and that the sweep moves only 14. It held.
 
+**The medium-factor run, 11 Dec: the prediction above is refuted.** `fit(medium=True)` adds μ_t = ψμ_{t-1} + σ_μ z_t,
+observed in SAP and loaded into the forward by its own delivery-mean term, and nothing else. The fit sets ψ to a
+266-day half-life, not a medium one, and moves χ back to fast (2.6 d). Fact 7 stays outside the 99 band (band95
+[3.02, 4.61] against 2.68 d). Fact 1 comes inside, but facts 5 and 9 fall outside 99, as under the SAP-only control.
+That is three gas facts outside 99. The table, the fitted parameters and both filed predictions are in
+`docs/staging/SEAT_FINDING_TWO_FACTOR_GAS_CANNOT_REPRODUCE_THE_RECORDS_FAST_HALF_LIFE_UNDER_EITHER_FIT_2026-12-11.md`.
+The next one-variable run is SAP observation noise held away from its zero bound.
+
 ## B. The forward curve and its link to spot
 
 *Fork B of the 10 Dec steer. Written 2026-12-10. Tags: **[read]** = read in a primary source or a

@@ -20,3 +20,40 @@ SAP and loaded into the forward by its own delivery-mean term. Change nothing el
 1-2, 5, 7, 9 and 14 at M = 1,000 under all three labels. Record the result in A.9 beside the prediction already filed
 there: fact 7 comes inside the 95 band without pushing fact 1 out. If it fails, the second one-variable run is SAP
 observation noise floored away from its zero bound. Default OFF. The curriculum is unchanged.
+
+## Graded, 11 Dec: the one-variable medium-factor run REFUTES A.9's prediction
+
+`fit(medium=True)` (`python3 -m sim.stochastic_gas 1000 --medium`, default OFF). It adds ONE factor, μ, observed
+in SAP and loaded into the forward by its own delivery-mean term. Nothing else changes. Joint refit; M = 1,000; the
+"none" label shown. The 5-year and 2-year labels move no row by more than 4 points of rank.
+
+| Fact | Record | Band95, rank | Two-factor joint (A.9) |
+|---|---|---|---|
+| 1 VR 30 d | 0.401 | [0.364, 0.596], 13%: IN | MISS |
+| 2 VR 365 d | 0.322 | [0.080, 0.548], 79%: IN | IN |
+| 5 tail quantile ratio | 6.77 | [4.29, 5.57], 100%: **MISS, outside 99** | IN |
+| 7 fast half-life | 2.68 d | [3.02, 4.61], 0%: **MISS, outside 99** | MISS, outside 99 |
+| 9 ACF of abs return, lag 5 | 0.155 | [0.015, 0.131], 99.8%: **MISS, outside 99** | IN |
+| 14 forward error sd | 0.240 | [0.105, 0.383], 68%: IN | IN |
+
+**What the fit did.** The fit did not produce a medium factor. It produced ψ = 0.9974 (a 266-day half-life) with
+σ_μ = 0.025 per day. χ went fast: φ = 0.763, a 2.6-day half-life. σ_ξ fell to 0.40, and SAP observation noise and
+forward noise both stayed at their zero bound. So the forward's slow information moved into μ, and χ fell back to
+roughly the SAP-only control's speed (3.0 d). The generated paths then behave like the control's: fact 7's band
+fell by about 0.6 d at its lower edge and 1.3 d at its upper edge, but stayed above the record. Facts 5 and 9 fail
+as the control's did, with tails too thin and volatility clustering too weak (turbulent sd 0.097, spells 5.0 d).
+
+**Against the predictions filed in the prereg before the run:**
+- A.9's (fact 7 inside 95, fact 1 not pushed out): **refuted** on fact 7. Fact 1 did come inside.
+- The worker's (fact 7 stays outside 95, its median falls by less than 0.5 d, fact 1 stays inside): **held** on
+  fact 7 and fact 1. The median clause was probably **wrong**: the median is 3.71 d now, and the two-factor joint
+  median was not printed in A.9. Both edges of the band fell by 0.6 d or more, so the median almost certainly fell
+  by more than 0.5 d. The mechanism I gave, χ turning fast again as in the control, is what the fit did.
+- **The prereg's rule fails on gas, now with three facts outside 99 rather than one.** The medium factor is not the
+  fix. Default stays OFF and the curriculum is unchanged.
+
+**Next one-variable run (unchanged from "Done means"):** SAP observation noise held away from its zero bound, on
+the two-factor joint fit. Every fit so far puts σ_sap at ≈0. An i.i.d. day-level noise is the one component that
+lowers the month-deviation AR(1) directly instead of trading one persistent factor for another. Prediction, filed
+here before that run: fact 7 comes inside the 99 band, and fact 9 falls by at least 0.02 in median, because noise
+dilutes volatility clustering.

@@ -80,3 +80,18 @@ crisis are reported apart and are expected to miss with the crisis regime OFF.
   state could read the state too well.
 - Fact 11 post-crisis (0.60) is the second most likely miss. Calm years are not one regime, and the post-2023 fleet
   takes power off the gas margin more often.
+
+## Gas fact 7, the one-variable medium-factor run: predictions filed 11 Dec, before the run
+
+Two-factor gas misses fact 7 (2.68 d) outside the 99 band under both fits (K8 page A.9). The run adds ONE medium
+factor, μ_t = ψμ_{t-1} + σ_μ z_t. It is observed in SAP and loaded into the forward by its own delivery-mean term.
+Nothing else changes. The run refits jointly and regrades facts 1-2, 5, 7, 9 and 14 at M = 1,000 under all three
+reversion labels.
+
+- **A.9's prediction (seat, 11 Dec):** fact 7 comes inside the 95 band without pushing fact 1 out.
+- **The worker's prediction (11 Dec, before any code):** it fails. Fact 7 stays outside the 95 band, and its
+  generated median falls by less than 0.5 d. The reason: the statistic is the AR(1) of the price less its month
+  mean. A medium factor with a half-life of weeks adds within-month persistence, so it can only lower the statistic
+  by letting χ turn fast again, as in the SAP-only control. That control still gives a median of about 3.6 d. Fact 1
+  stays inside. If this holds, the next one-variable run is the finding's second one: SAP observation noise held
+  away from its zero bound.
