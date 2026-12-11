@@ -551,3 +551,81 @@ with the VmHWM it adds between its two marks.
 bills before the step that peaks, and the slope target is the loop's 0.27 MB/cy. If extraction
 holds it, the work is to drop `run_output`'s large keys as extraction consumes them. Either way,
 3,200 founders stays refused until a rerun shows the post-loop slope below 0.15 MB/cy.
+
+## P28, graded (11 Dec ~08:00Z): no single phase holds the transient. Extraction holds the most, and two of the three intervals are unmarked inside
+
+Raw: `/var/tmp/se-phase-marks-out/f800.json`, `s800/point_10000.{folds,phases}.json`. The run is
+800 founders, budget 10,000, `--marks`, spill on, at `13eb15b835` plus the probe change. It is
+clean, with no producer in flight. The book is P26's f800 book: 9,885.3 customer-years, 446 wins
+and 1,250 accounts, all equal. 141 of 143 output keys are sha-equal to P26's f800. The two that are
+not are `ep1_held_back_ranking`, which is new since that run, and `scenario_analysis`. Each phase
+row is `[label, RSS, VmHWM, seconds]`.
+
+| Boundary | RSS (MB) | VmHWM (MB) | s |
+|---|---|---|---|
+| Last term fold (fold 22,366) | 3,810 | **3,870** | 40,525 |
+| First mark after a 956 s unmarked stretch, still inside 2b | 5,151 | 5,151 | 41,481 |
+| 2b end | 4,790 | **5,183** | 41,496 |
+| 4c `close_the_books` start / end | 4,830 / 5,719 | 5,183 / **6,118** | 41,744 / 41,800 |
+| 4c end = extraction start | 5,750 | 6,118 | 41,908 |
+| Extraction end | 5,747 | **7,629** | 42,973 |
+
+The post-loop rise is peak VmHWM minus last-fold VmHWM: 7,629 − 3,870 = **3,759 MB**. Each interval
+is charged with the VmHWM it adds:
+
+| Interval | Adds (MB) | Share | What holds it |
+|---|---|---|---|
+| 2b, last fold → 2b return | 1,313 | **35%** | 2b's post-loop tail: open-month bills, `REPORTING`, the feeds, `_result`. **Unmarked inside.** |
+| 4c, 2b return → 4c end | 935 | **25%** | All of it is `close_the_books`, in 55 s. Every other 4c step adds 0. |
+| Extraction (`saas/reporting/annual_report.extract_report_data`) | 1,511 | **40%** | **Unmarked inside.** 1,064 s. It rises 1,879 MB above its start RSS and gives all of it back by the end. |
+
+- **P28a (the instrument does not move the peak: 7,100 to 8,700 MB): holds.** The peak is
+  7,629 MB, against 7,914. The instrument does move the **wall clock**, from 10,599 s to 42,997 s.
+  `mark()` rewrites the whole row list on every mark, and phase 2b's in-loop DD review calls
+  `build_monthly_bills` through the wrapped `run_phase4c_on_phase2b` name 112,736 times. That makes
+  225,510 marks and a spill that grows to 12.9 MB, rewritten each time: quadratic, about 1.4 TB of
+  JSON. **I cannot yet say** how much of the 4x is the spill and how much is the 61 commits between
+  the two bases. The spill is the likely cause, but this is not tested. The in-loop calls are also
+  labelled `4c:` though they run inside 2b. Both are fixed in the next instrument, not by rereading
+  this one.
+- **P28b (2b's own post-loop tail is within 300 MB): refuted.** It adds 1,313 MB. RSS climbs
+  1,341 MB in a 956 s stretch after the last fold with no mark in it, and 2b returns still holding
+  about 980 MB of that.
+- **P28c (2b return → 4c end adds ≥ 60%, extraction < 30%): refuted on both legs.** 4c adds 25%
+  and extraction adds 40%. My reasoning was that extraction reduces and copies no second book. The
+  data say extraction's own working set is the largest single interval.
+- **P28d (the largest 4c step is `build_monthly_bills`): refuted.** 4c's own two bill calls add
+  0 MB. The largest 4c step is **`close_the_books`**, which adds 935 MB of VmHWM and **keeps** 888 MB
+  of RSS to the end of 4c. That is not a miss of the instrument: the 4c step is marked and named.
+  The two unmarked stretches (2b's tail and extraction) are misses of the instrument, as the
+  prereg said they would be reported.
+- **P28e (the peak lies inside the marked span): holds exactly.** VmHWM at extraction end is
+  7,628.9 MB, which equals the parent's `peak_rss_mb`. `run_point`'s own write adds nothing.
+
+**A loop change nobody predicted.** On the same book, the last-fold VmHWM is 3,870 MB here against
+4,826 MB in P26's f800. The loop fell 956 MB, the peak fell only 285 MB, and the post-loop rise grew
+from 3,088 to 3,759 MB. The only differences are the 61 commits from 62777489eb to 13eb15b835 and
+the instrument. The instrument adds memory and cannot remove it. **I cannot yet say** which commit
+did this. So the loop slope of 0.27 MB/cy under P26 is stale, and the post-loop share of the peak
+is now **about half**: 3.76 of 7.63 GB.
+
+**What it points to.**
+1. **Extraction is the largest lever,** at 1.5 GB of VmHWM and a 1.9 GB transient above its own
+   start. P28's own rule applies: drop `run_output`'s large keys as extraction consumes them. But
+   which keys, and which of the function's 1,100 lines climbs, is unmeasured. Freeing blind would
+   be guessing.
+2. **`close_the_books` keeps 888 MB until extraction starts,** and extraction's transient sits on
+   top of it. If what it keeps is not an output, freeing it before extraction lowers the peak by up
+   to about 0.9 GB. That is a bound, not a measurement.
+3. **2b's tail holds 1.3 GB** in the reporting section after the loop, unmarked.
+
+**The next instrument, not built this turn:**
+- a sampler thread inside the child that records RSS and the innermost frame's `file:line` under
+  `run_phase2b`, `close_the_books` or `extract_report_data` every 0.5 s, with no walk. This names
+  the line where each of the three intervals climbs.
+- `mark()` appends a line instead of rewriting the list, so the spill stops being quadratic.
+- No marks on calls made from inside 2b's loop.
+
+One 800 rerun, of about 3 h if the spill was the 4x, names the lines. The 3,200-founder point stays
+refused under P27. Its gate is unchanged: a rerun showing a post-loop slope below 0.15 MB/cy. This
+single point (3,759 MB over 9,885 cy) is a ratio, not a slope, and it does not grade that gate.
