@@ -61,7 +61,8 @@ EVERY_CHANNEL = "*"
 
 def own_move(new_rate_gbp_per_mwh: float, old_rate_gbp_per_mwh: float | None, fuel: str,
              renewal_year: int | None, segment: str = "resi", on_date: str | dt.date | None = None,
-             published_default_rate_gbp_per_mwh: float | None = None) -> float | None:
+             published_default_rate_gbp_per_mwh: float | None = None,
+             payment_method: str | None = None) -> float | None:
     """THE company's own price move at a renewal: the one definition learning and pricing share.
 
     A household with a published default to compare against (the cap, from 2019): the offer's gap
@@ -75,7 +76,7 @@ def own_move(new_rate_gbp_per_mwh: float, old_rate_gbp_per_mwh: float | None, fu
     if segment == "resi":
         default = published_default_rate_gbp_per_mwh
         if default is None and on_date is not None:
-            gap = own_move_against_default(new_rate_gbp_per_mwh, fuel, on_date)
+            gap = own_move_against_default(new_rate_gbp_per_mwh, fuel, on_date, payment_method)
             if gap is not None:
                 return gap
         elif default:
@@ -109,15 +110,31 @@ def correction_exposure(move: float | None, annual_consumption_kwh: float, fuel:
     return move * rate_response_size_scale(annual_consumption_kwh, str(fuel), segment)
 
 
-def own_move_against_default(new_rate_gbp_per_mwh: float, fuel: str, on_date: str | dt.date
-                             ) -> float | None:
-    """The offer's gap to the published default tariff for this fuel on this day, ex VAT --
-    the same reference the pricing chain prices against. None where no cap applied (before 2019)
-    or no rate: no move is asserted where the company has no published reference to compare."""
+def slope_reference_rate(fuel: str, on_date: str | dt.date,
+                         payment_method: str | None = None) -> float | None:
+    """The default B8's own move is measured against: the one definition learning and pricing share.
+
+    The published (DD) level for every channel, unless the active policy sets Q4's switch
+    (`renewal_belief_own_payment_method`) and the household's payment method is known: then the
+    default that method is capped at, `cap_ceiling_ex_vat(..., payment_method=)`, the same ceiling
+    the chain clamps that household's default tariff to. The method is the supplier's own record."""
     from company.pricing.renewal_rate_chain import cap_ceiling_ex_vat
     day = on_date if isinstance(on_date, dt.date) else dt.date.fromisoformat(str(on_date)[:10])
+    method = None
+    if payment_method is not None:
+        from company.policy.decision_policy import active_policy
+        if active_policy().renewal_belief_own_payment_method:
+            method = str(payment_method)
+    return cap_ceiling_ex_vat(fuel, day, multi_register=False, payment_method=method)
+
+
+def own_move_against_default(new_rate_gbp_per_mwh: float, fuel: str, on_date: str | dt.date,
+                             payment_method: str | None = None) -> float | None:
+    """The offer's gap to the default tariff for this fuel on this day, ex VAT -- the same
+    reference the pricing chain prices against (`slope_reference_rate`). None where no cap applied
+    (before 2019) or no rate: no move is asserted where the company has no published reference."""
     try:
-        default = cap_ceiling_ex_vat(fuel, day, multi_register=False)
+        default = slope_reference_rate(fuel, on_date, payment_method)
     except Exception:
         return None
     if not default or not new_rate_gbp_per_mwh:

@@ -87,6 +87,38 @@ def learned_arm_policies(price_response_in_pounds: bool = True):
             VALUE_ARM_LEARNED_IN_PERCENT_POLICY, VALUE_ARM_CAPPED_LEARNED_IN_PERCENT_POLICY)
 
 
+def probed_policies(price_response_in_pounds: bool = True,
+                    renewal_belief_against_cheapest_fix: bool = False,
+                    renewal_belief_slope_centred: bool = False,
+                    renewal_belief_regime_window: bool = False,
+                    renewal_belief_own_payment_method: bool = False):
+    """(reference, level base, value, capped, learned, capped learned) for one probe's switches.
+
+    P1-P3 reach the probed arms only: the reference RUN keeps its own policy, so the book is the
+    same in both halves of a pair. Q4 reaches the reference run too (see `probe`), because it moves
+    what the desk BOOKS; it is refused there if the reference policy would ever apply it.
+    """
+    from dataclasses import replace
+
+    from company.policy.decision_policy import VALUE_ARM_CAPPED_POLICY, VALUE_ARM_POLICY
+
+    reference, learned, capped_learned = learned_arm_policies(price_response_in_pounds)
+    arms = [reference, VALUE_ARM_POLICY, VALUE_ARM_CAPPED_POLICY, learned, capped_learned]
+    for switch, on in (("renewal_belief_against_cheapest_fix", renewal_belief_against_cheapest_fix),
+                       ("renewal_belief_slope_centred", renewal_belief_slope_centred),
+                       ("renewal_belief_regime_window", renewal_belief_regime_window)):
+        if on:
+            arms = [replace(p, **{switch: True}) for p in arms]
+    if renewal_belief_own_payment_method:
+        if reference.learn_price_response:
+            raise ValueError("Q4 on the reference run is decision-free only while the reference "
+                             "policy never applies the learned correction; this one does")
+        reference = replace(reference, renewal_belief_own_payment_method=True)
+        arms = [replace(p, renewal_belief_own_payment_method=True) for p in arms]
+    # The level grid prices under the reference policy's other fields, switches included.
+    return (reference, *arms)
+
+
 def _annual_mwh(records, customer_id: str, commodity: str, term_start: str) -> float | None:
     start = (dt.date.fromisoformat(term_start[:10]) - dt.timedelta(days=365)).isoformat()
     kwh = [r.get("consumption_kwh") for r in records
@@ -146,7 +178,8 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
           price_response_in_pounds: bool = True,
           renewal_belief_against_cheapest_fix: bool = False,
           renewal_belief_slope_centred: bool = False,
-          renewal_belief_regime_window: bool = False) -> list[dict]:
+          renewal_belief_regime_window: bool = False,
+          renewal_belief_own_payment_method: bool = False) -> list[dict]:
     """Run the control path once and return one row per probed renewal.
 
     `roll_seed` re-draws every account's renewal dice (`churn_roll_for_renewal`) at that seed, as
@@ -169,38 +202,27 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
     `renewal_belief_regime_window` sets P3's switch on every probed arm the same way: the level and
     the slope read only closed years inside the current published regime. The reference run is
     untouched, so the book and every flat offer are identical across the pair.
+
+    `renewal_belief_own_payment_method` sets Q4's switch on the probed arms AND on the reference
+    run, for the reason the keying is (`learned_arm_policies`): the desk BOOKS B8's own move while
+    the reference run runs, so a switch on the arms alone would apply a slope learned against the
+    DD level to a move measured against the household's own method. The reference policy never
+    applies the correction, so the switch there changes only what is booked, never a decision.
     """
     import random
     from dataclasses import replace
 
     import simulation.customer_events as events
     import simulation.run_phase2b as runner
-    from company.policy.decision_policy import (
-        VALUE_ARM_CAPPED_POLICY,
-        VALUE_ARM_POLICY,
-        policy_scope,
-    )
+    from company.policy.decision_policy import policy_scope
     from company.pricing.value_based_renewal import FLAT_AT_LEVEL
     from saas.tariff_pricing import TARGET_MARGIN_GBP_PER_MWH
 
-    reference_policy, learned_policy, capped_learned_policy = learned_arm_policies(
-        price_response_in_pounds)
-    # The level grid prices under the reference policy's other fields; the reference RUN keeps
-    # `reference_policy` itself, so P1's switch never reaches the book.
-    level_base, value_policy, capped_policy = (
-        reference_policy, VALUE_ARM_POLICY, VALUE_ARM_CAPPED_POLICY)
-    if renewal_belief_against_cheapest_fix:
-        level_base, learned_policy, capped_learned_policy, value_policy, capped_policy = (
-            replace(p, renewal_belief_against_cheapest_fix=True) for p in (
-                level_base, learned_policy, capped_learned_policy, value_policy, capped_policy))
-    if renewal_belief_slope_centred:
-        level_base, learned_policy, capped_learned_policy, value_policy, capped_policy = (
-            replace(p, renewal_belief_slope_centred=True) for p in (
-                level_base, learned_policy, capped_learned_policy, value_policy, capped_policy))
-    if renewal_belief_regime_window:
-        level_base, learned_policy, capped_learned_policy, value_policy, capped_policy = (
-            replace(p, renewal_belief_regime_window=True) for p in (
-                level_base, learned_policy, capped_learned_policy, value_policy, capped_policy))
+    (reference_policy, level_base, value_policy, capped_policy, learned_policy,
+     capped_learned_policy) = probed_policies(
+        price_response_in_pounds, renewal_belief_against_cheapest_fix,
+        renewal_belief_slope_centred, renewal_belief_regime_window,
+        renewal_belief_own_payment_method)
     offers: dict[tuple, dict] = {}
     rows: list[dict] = []
     # (billing account, term start) -> the electricity row just written and the household's own
@@ -722,6 +744,10 @@ def main(argv=None) -> int:
     ap.add_argument("--renewal-belief-regime-window", action="store_true",
                     help="P3: the probed arms' level and slope learn only from closed years in the"
                          " current published regime; the reference run is unchanged")
+    ap.add_argument("--renewal-belief-own-payment-method", action="store_true",
+                    help="Q4: B8's own move is booked and applied against the default the"
+                         " household's own payment method is capped at; set on the reference run"
+                         " too, where it changes only what is booked")
     args = ap.parse_args(argv)
     report_end = f"{args.end_year}-12-31" if args.end_year else None
     refusal = book_seed_refusal(args.book_seed)
@@ -735,7 +761,8 @@ def main(argv=None) -> int:
     keying = {"price_response_in_pounds": in_pounds,
               "renewal_belief_against_cheapest_fix": args.renewal_belief_against_cheapest_fix,
               "renewal_belief_slope_centred": args.renewal_belief_slope_centred,
-              "renewal_belief_regime_window": args.renewal_belief_regime_window}
+              "renewal_belief_regime_window": args.renewal_belief_regime_window,
+              "renewal_belief_own_payment_method": args.renewal_belief_own_payment_method}
     if args.world:
         # PAST THE RECORD, inside one named world, as the A/B does with --world: every rule and
         # every re-asked roll reads the same forward prices and analogue-year weather.
@@ -762,6 +789,7 @@ def main(argv=None) -> int:
               "renewal_belief_against_cheapest_fix": args.renewal_belief_against_cheapest_fix,
               "renewal_belief_slope_centred": args.renewal_belief_slope_centred,
               "renewal_belief_regime_window": args.renewal_belief_regime_window,
+              "renewal_belief_own_payment_method": args.renewal_belief_own_payment_method,
               "learned_residual_by_size_band": learned_residual_by_size_band(rows),
               "value_median_margin_gbp_per_mwh": level,
               "score_value_vs_flat": {

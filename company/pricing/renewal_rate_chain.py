@@ -92,6 +92,7 @@ from company.crm.churn_model import ARREARS_STATE_UNKNOWN
 from company.crm.save_offer import published_best_deal_gap_share
 from company.interfaces.customer_profitability import renewal_unit_rate_uplift
 from company.policy.decision_policy import DEFAULT_BELIEF_OWN_BOOK, active_policy
+from company.pricing.discovered_price_sensitivity import slope_reference_rate
 from company.pricing.margin_feedback import compute_margin_surcharge
 from company.pricing.ofgem_price_cap import (
     get_cap_unit_rate_for_date,
@@ -682,6 +683,12 @@ def decide_renewal_rate(
         best_deal_gap_share=(
             published_best_deal_gap_share(term_start)
             if active_policy().renewal_belief_against_cheapest_fix and is_domestic
+            and commodity in ("electricity", "gas") else None),
+        # Q4: B8's slope reads this household's own method's default, None (the published
+        # default) unless the policy asks. The same function the churn desk learns against.
+        slope_reference_rate_gbp_per_mwh=(
+            slope_reference_rate(commodity, term_start, payment_method)
+            if active_policy().renewal_belief_own_payment_method and is_domestic
             and commodity in ("electricity", "gas") else None),
     )
     # THE DENOMINATOR, WRITTEN AT THE SAME SITE AS THE DECISION. Unconditional and before the two

@@ -151,6 +151,29 @@ crosses the wall that does not cross it today.
 - **Not claimed:** that 0.10 at parity is the right base. The base rate is a separate constant with its
   own origin (`BASE_CHURN_RATE`). Question 2 decides how the level is learned.
 
+### 2a. Whose default: the household's own payment method (Q4, added 11 Dec 2026, before any run)
+
+B8's third Expert Hour (Q4) found the slope's own move measured against the published (DD) level for
+every channel. **What the rules require** is already established in
+`default_tariff_cap_and_epg_on_the_bill.md` (S4, choices 6–7). The cap is set per payment method, and
+this company's default tariff for a household is min(the published level, the method's own column).
+The world prices that household's default at that level, and the company clamps it there.
+
+- **Choice.** Behind `DecisionPolicy.renewal_belief_own_payment_method`, which is off on every policy,
+  B8's own move is booked and applied against that same min(). The one definition of it is
+  `discovered_price_sensitivity.slope_reference_rate`, and the churn desk and the rate chain both
+  read it. The method is the supplier's own record, so nothing new crosses the wall.
+- **What moves, at real inputs (read 11 Dec).** Only prepayment moves, and only where its column is
+  lower: an offer 5% over DD reads as 6–10% over the prepayment default in 2019–21 and 2024. Direct
+  debit is the published level. **Standard credit never moves**, because its column is above
+  published in every window and min() keeps the DD level, which is what this company charges it. Oct
+  2022 – Jun 2023 does not move either.
+- **The rate term's own reference is not changed.** Only B8's slope exposure is, so one variable
+  moves.
+- **Not claimed.** That a prepayment household *compares* against its default rather than the
+  cheapest fix (§2 says a shopper compares against the cheapest fix). Q4 corrects which default the
+  slope is measured against. It does not reopen §2.
+
 ## 3. Question 2: should `slope_reading` learn an intercept and weight closed years by recency?
 
 ### What the code does (read 6 Dec on origin/main 50906744c7)

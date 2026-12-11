@@ -179,6 +179,7 @@ def enriched_churn_estimate(
     published_default_rate_gbp_per_mwh: float | None = None,
     channel_blind: bool = False,
     best_deal_gap_share: float | None = None,
+    slope_reference_rate_gbp_per_mwh: float | None = None,
 ) -> float:
     """Return enriched churn probability from rate-sensitivity and payment-behaviour signals.
 
@@ -272,7 +273,13 @@ def enriched_churn_estimate(
     if learned_correction(channel, fuel, renewal_year):
         move = own_move(new_rate_gbp_per_mwh, old_rate_gbp_per_mwh, fuel, renewal_year,
                         segment=segment,
-                        published_default_rate_gbp_per_mwh=published_default_rate_gbp_per_mwh)
+                        # Q4: the default this household's own method is capped at, where the
+                        # caller resolved one (`slope_reference_rate`); the rate term above
+                        # keeps the published default either way.
+                        published_default_rate_gbp_per_mwh=(
+                            slope_reference_rate_gbp_per_mwh
+                            if slope_reference_rate_gbp_per_mwh is not None
+                            else published_default_rate_gbp_per_mwh))
         move = correction_exposure(move, annual_consumption_kwh, fuel, segment)
         if move is not None:
             # Through zero, or (P2's switch) centred at the window's mean exposure.

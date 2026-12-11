@@ -197,7 +197,8 @@ def _book_price_response(ledger, observation: RenewalObservation, estimate: floa
     )
     move = correction_exposure(own_move(
         observation.new_rate_gbp_per_mwh, observation.old_rate_gbp_per_mwh, observation.fuel,
-        observation.renewal_year, segment=observation.segment, on_date=observation.term_start),
+        observation.renewal_year, segment=observation.segment, on_date=observation.term_start,
+        payment_method=observation.payment_method),
         observation.annual_consumption_kwh, observation.fuel, observation.segment)
     if move is None:
         return
