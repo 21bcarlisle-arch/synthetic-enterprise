@@ -4073,7 +4073,8 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
                 # over is the same seam read, per resi account, kept for the run.
                 if active_policy().renewal_default_belief == DEFAULT_BELIEF_OWN_BOOK:
                     _chain_default_belief = _payment_triad.default_belief_rate(
-                        _chain_asof, _chain_arrears_state, payment_method_of=_book_method_of)
+                        _chain_asof, _chain_arrears_state, payment_method_of=_book_method_of,
+                        prior_by_arrears_state=policy.bad_debt_prior_by_arrears_state)
         # A FIRST TERM'S FIXED STRIKE CARRIES THE BOOK'S BELIEF TOO (B12, 2026-10-15). The block
         # above is a renewal's read of the account's own record; a new account has none, but its
         # strike still bears bad debt, so it is priced on the book's belief at the account's state
@@ -4085,7 +4086,8 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
             _first_asof = date.fromisoformat(term_start_str)
             _chain_default_belief = _payment_triad.default_belief_rate(
                 _first_asof, _payment_triad.arrears_state(cid, _first_asof, segment="resi"),
-                payment_method_of=_book_method_of)
+                payment_method_of=_book_method_of,
+                prior_by_arrears_state=policy.bad_debt_prior_by_arrears_state)
         # A spliced or first default segment resolves no renewal method above, but the chain's cap
         # clamp still needs one (SLC 28AD): the method this segment was priced on, the same seam read.
         # Nothing reads the name again before the churn block resets it.
@@ -4951,7 +4953,8 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
                             _chain_default_belief if _chain_default_belief is not None
                             else _payment_triad.default_belief_rate(
                                 date.fromisoformat(term_start_str), _company_arrears_state,
-                                payment_method_of=_book_method_of))
+                                payment_method_of=_book_method_of,
+                                prior_by_arrears_state=policy.bad_debt_prior_by_arrears_state))
                     _ret_billed = unit_rate * eac_for_ret / 1000.0
                     # AT A TERM THE WORLD DOES NOT ROLL, ONLY A CONVERSION CAN BE BOUGHT (2026-10-10).
                     # The household is on our default tariff, so its exits were carried there; the

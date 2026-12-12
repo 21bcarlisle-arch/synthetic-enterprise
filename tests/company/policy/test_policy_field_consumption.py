@@ -140,6 +140,7 @@ FIELD_CONSUMPTION = {
     "include_acq_cost_saved_in_guard": {"via": "run_argument"},
     "retention_weighs_engagement": {"via": "run_argument"},
     "retention_nets_bad_debt": {"via": "run_argument"},
+    "bad_debt_prior_by_arrears_state": {"via": "run_argument"},
     "retention_offers_at_default_anniversary_only_where_the_discount_wins": {"via": "run_argument"},
     "retention_runs_holdout": {"via": "run_argument"},
     "retention_cut_sizing": {"via": "run_argument"},

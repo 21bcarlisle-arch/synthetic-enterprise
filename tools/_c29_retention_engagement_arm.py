@@ -29,7 +29,11 @@ out-of-tree probe. Every row also carries the probe's fields (`margin`, `acq`, `
 leg, together with that call's answer, `arrears_state`, the cell the bad-debt belief is keyed on.
 It is the company's receivable state, read through the triad door, never the world's arrears.
 
-Usage: python3 -m tools._c29_retention_engagement_arm <off|on|net> <out.json> [report_end]
+(2026-12-12) `netbound` is `net` with `DecisionPolicy.bad_debt_prior_by_arrears_state` on: the `no_debt`
+cell shrinks towards its 1.33% upper bound instead of the whole-book 2% (the 10 Dec page, §5). Its pair
+is `net` at the same head; that one field is the only difference.
+
+Usage: python3 -m tools._c29_retention_engagement_arm <off|on|net|netbound> <out.json> [report_end]
 """
 from __future__ import annotations
 
@@ -132,15 +136,16 @@ def _observe_guard(rp2b, record_estimate: bool) -> list[dict]:
 def main() -> int:
     arm, out = sys.argv[1], Path(sys.argv[2])
     report_end = sys.argv[3] if len(sys.argv) > 3 else None
-    if arm not in ("off", "on", "net"):
-        print(f"REFUSED: unknown arm {arm!r}; one of off, on, net")
+    if arm not in ("off", "on", "net", "netbound"):
+        print(f"REFUSED: unknown arm {arm!r}; one of off, on, net, netbound")
         return 2
 
     import simulation.run_phase2b as rp2b
     from company.policy.decision_policy import CURRENT_POLICY, policy_scope
 
     policy = dataclasses.replace(CURRENT_POLICY, retention_weighs_engagement=(arm == "on"),
-                                 retention_nets_bad_debt=(arm == "net"))
+                                 retention_nets_bad_debt=(arm in ("net", "netbound")),
+                                 bad_debt_prior_by_arrears_state=(arm == "netbound"))
     guard = _observe_guard(rp2b, record_estimate=(arm == "on"))
 
     head = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"],
@@ -154,6 +159,7 @@ def main() -> int:
         "arm": arm, "head": head, "report_end": report_end,
         "retention_weighs_engagement": policy.retention_weighs_engagement,
         "retention_nets_bad_debt": policy.retention_nets_bad_debt,
+        "bad_debt_prior_by_arrears_state": policy.bad_debt_prior_by_arrears_state,
         "scores_read": SCORES_READ,
         "guard": guard,
         "policy": dataclasses.asdict(policy),

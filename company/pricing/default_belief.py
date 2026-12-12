@@ -76,7 +76,7 @@ from company.billing.arrears_engine import (
     written_off_and_recovered,
 )
 from company.compliance.domain_invariants import refuse_expected_loss_belief_out_of_range
-from company.crm.churn_model import ARREARS_STATE_UNKNOWN
+from company.crm.churn_model import ARREARS_STATE_NO_DEBT, ARREARS_STATE_UNKNOWN
 from company.pricing.value_based_renewal import (
     _LIVE_PROVISION_ROW_BY_METHOD,
     DIRECT_DEBIT_REPRESENTATION_WINDOW_DAYS,
@@ -92,6 +92,28 @@ from company.pricing.value_based_renewal import (
 #: method into the renewal price, which the director ruled out on 2026-09-23 as the prepayment
 #: cost-shift (`tests/company/pricing/test_the_price_rests_only_on_observables_a_supplier_may_use.py`).
 PRIOR_LOSS_RATE = 0.020
+
+#: THE `no_debt` PRIOR'S UPPER BOUND, 1.33% of a year's bill (cited:
+#: `docs/market_research/should_the_retention_guard_spare_legs_its_bad_debt_belief_has_not_resolved_2026-12-10.md`
+#: §5). Centrica Note 17's under-30-day provision rows (PoR 2.6-4.5%, DD <= 0.1%, 2019-2025) blended
+#: at DESNZ's DD share (72-75%) run 0.65-1.33%. A snapshot of first-band balances over-represents the
+#: pounds that will be lost, so the top of that range bounds the loss per pound billed from ABOVE.
+#: The lower end is a GAP (it needs the snapshot-to-flow ratio). The whole-book 2% sits above the bound
+#: on every year's evidence, so for this one state the whole-book prior is known to be too high.
+#: One book-level blend for the whole state, never a per-household method row (2026-09-23 ruling).
+PRIOR_LOSS_RATE_NO_DEBT_UPPER_BOUND = 0.0133
+
+
+def prior_loss_rate(arrears_state: str, *, by_arrears_state: bool = False) -> float:
+    """The prior a cell shrinks towards. The whole-book 2% unless the policy asks for a prior per
+    arrears state; then `no_debt` takes its sourced upper bound, and every other state keeps the
+    whole-book figure, because nothing on disk bounds them (the past-due rows sit far above 2%, and
+    the snapshot bias that makes §5's bound an upper one does not hold for a balance already late).
+    The upper end, not a midpoint: it withdraws the most retention offers, so it errs against the
+    claim that netting spares payers (F11)."""
+    if by_arrears_state and arrears_state == ARREARS_STATE_NO_DEBT:
+        return PRIOR_LOSS_RATE_NO_DEBT_UPPER_BOUND
+    return PRIOR_LOSS_RATE
 
 #: A year of bills is one observation, because a renewal prices a year.
 OBSERVATION_YEAR_DAYS = 365
@@ -395,6 +417,7 @@ def default_belief(
     decided_on: dt.date,
     arrears_state: str,
     held_on_a_save: Optional[Mapping[str, dt.date]] = None,
+    prior_by_arrears_state: bool = False,
 ) -> DefaultBelief:
     """The expected charge share for one renewal, from outcomes the company knew BEFORE `decided_on`.
 
@@ -411,6 +434,7 @@ def default_belief(
     before the save stay; they are the same whatever the save billed. The premium reads its own
     margin the same way (`PortfolioMarginBook.account_held_on_a_save`).
     """
+    prior = prior_loss_rate(arrears_state, by_arrears_state=prior_by_arrears_state)
     held = held_on_a_save or {}
     known: dict = {}
     for o in observations:
@@ -423,17 +447,17 @@ def default_belief(
                 known[key] = o
     cell = [o for o in known.values() if o.charge_gbp is not None]
     if not cell:
-        return DefaultBelief(rate=PRIOR_LOSS_RATE, prior_rate=PRIOR_LOSS_RATE, account_years=0,
+        return DefaultBelief(rate=prior, prior_rate=prior, account_years=0,
                              billed_gbp=0.0, charge_gbp=0.0,
                              reason="no resolved outcome in this arrears state yet: the prior")
     billed = sum(o.billed_gbp for o in cell)
     charge = sum(o.charge_gbp for o in cell)
     n = len(cell)
     observed = charge / billed if billed > 0 else 0.0
-    rate = (PRIOR_ACCOUNT_YEARS * PRIOR_LOSS_RATE + n * observed) / (PRIOR_ACCOUNT_YEARS + n)
+    rate = (PRIOR_ACCOUNT_YEARS * prior + n * observed) / (PRIOR_ACCOUNT_YEARS + n)
     refuse_expected_loss_belief_out_of_range(
         rate, where=f"default_belief({arrears_state!r}, {decided_on}, {n} account-years)")
-    return DefaultBelief(rate=rate, prior_rate=PRIOR_LOSS_RATE, account_years=n,
+    return DefaultBelief(rate=rate, prior_rate=prior, account_years=n,
                          billed_gbp=round(billed, 2), charge_gbp=round(charge, 2))
 
 

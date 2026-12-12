@@ -217,6 +217,13 @@ class DecisionPolicy:
     #: pays then sends the discount to the worst payers. Off on every standing policy.
     retention_nets_bad_debt: bool = False
 
+    #: C29 (2026-12-12): the bad-debt belief shrinks a `no_debt` cell towards that state's own
+    #: sourced upper bound (1.33%, `default_belief.PRIOR_LOSS_RATE_NO_DEBT_UPPER_BOUND`) instead of
+    #: the whole-book 2%. Keyed on arrears state, never payment method. It moves every reader of the
+    #: belief -- the renewal price and the retention guard alike -- because it is one belief. Off on
+    #: every standing policy; the default is decided at the 14 Nov prereg's P5 bar.
+    bad_debt_prior_by_arrears_state: bool = False
+
     #: W2_39 (2026-10-07): write to every account on our default tariff once, at the start of each
     #: default-tariff segment, with this kind of contact (a key of the world's sourced instruments,
     #: e.g. `"cmoc_letter"`). It is the flat rule a per-account contact decision (C34) is graded

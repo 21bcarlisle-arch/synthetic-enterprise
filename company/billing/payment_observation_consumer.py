@@ -2347,6 +2347,7 @@ class PaymentObservationConsumer:
         *,
         payment_method_of,
         arrears_state_at,
+        prior_by_arrears_state: bool = False,
     ) -> float:
         """The expected bad-debt charge per GBP billed for a renewal on `as_of` by an account in
         `arrears_state`, learned from THIS company's own book (`company.pricing.default_belief`),
@@ -2368,7 +2369,8 @@ class PaymentObservationConsumer:
             self.ledger_book, as_of=as_of, payment_method_of=payment_method_of,
             arrears_state_at=arrears_state_at, memo=memo)
         return default_belief(observations, decided_on=as_of, arrears_state=arrears_state,
-                              held_on_a_save=self.__dict__.get("_held_on_a_save", {})).rate
+                              held_on_a_save=self.__dict__.get("_held_on_a_save", {}),
+                              prior_by_arrears_state=prior_by_arrears_state).rate
 
     def account_held_on_a_save(self, account_id: str, saved_from: dt.date) -> None:
         """Record that THIS company held `account_id` on a save whose first saved term starts on

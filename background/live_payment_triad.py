@@ -978,7 +978,8 @@ class LivePaymentTriad:
         `PortfolioMarginBook.account_held_on_a_save`."""
         self._consumer.account_held_on_a_save(account_of(customer_id), saved_from)
 
-    def default_belief_rate(self, as_of: date, arrears_state: str, *, payment_method_of) -> float:
+    def default_belief_rate(self, as_of: date, arrears_state: str, *, payment_method_of,
+                            prior_by_arrears_state: bool = False) -> float:
         """The bad-debt charge per GBP billed the COMPANY has learned from its own book, for a
         renewal on `as_of` by an account in `arrears_state` -- a
         plain float, the same door shape as `arrears_state`. The learning is
@@ -993,6 +994,7 @@ class LivePaymentTriad:
             payment_method_of=payment_method_of,
             arrears_state_at=lambda account, on: self._consumer.arrears_state(
                 account, on, _one_billing_period_before(on)),
+            prior_by_arrears_state=prior_by_arrears_state,
         )
 
     def write_off_closed_balances(self, through: date) -> int:
