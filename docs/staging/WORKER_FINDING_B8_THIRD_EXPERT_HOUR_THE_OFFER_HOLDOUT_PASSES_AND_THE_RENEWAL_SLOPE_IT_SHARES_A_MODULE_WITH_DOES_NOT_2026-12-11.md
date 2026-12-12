@@ -118,3 +118,12 @@ This commit adds this finding, one ledger row, one simplification entry and the 
 
 Separately, the 10-21 item `worker-finding-b8-second-expert-hour-...` is closed done at 6346a107a. Its
 three asks are on origin: the claim stated, Q6 printed, and the window set.
+
+## Addendum, 12 Dec: remedy 1 graded, and the next remedy named
+
+The regime-window pair (`SEAT_RESULT_B8_THE_REGIME_WINDOW_PAIR_GRADED_2026-12-12.md`) narrows the
+band residual by 0.025–0.045 and leaves it at 0.12–0.27, outside ±0.05 on all 12 band-seeds.
+**Remedy 1 does not close Q2.** The switch stays off. **The next move is option 3, the split**, which
+is handed on as its own continuation. The next remedy for the level is §4b's year prior plus §2's
+saturated cap term, built in a new atom once the split exists. The backwards-ranking row's route is
+the conditioned ending-term belief, not this module.
