@@ -77,3 +77,9 @@ per-invoice ageing was not read from the ledger here.
 **Disposition:** open. The premise ("the ledger loses the 2022 debt") is refuted. E6's next piece is
 to pre-register and grade the 2022 step on the live rows, and to say on the page which base the test
 compares with.
+
+**Re-draw, 2026-12-12 (later):** `e6-ledger-2022-stock-against-world-truth` was drawn again with
+this finding's own question. It is spent. This file answers it (bbf99fb9cb), and the next piece named
+above was graded in 24e4e0e631 (`SEAT_FINDING_E6_THE_2022_STEP_GRADED_ON_THE_LIVE_ROWS_2026-12-12.md`).
+The world-to-ledger trace for a single account is still not possible: point 4 holds, because the book
+and the 20 Oct captures are different casts. Nothing was run.
