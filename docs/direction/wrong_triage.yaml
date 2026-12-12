@@ -931,6 +931,7 @@ items:
     match: ["was drawn a second time after it was spent"]
     first_seen: "2026-12-11"
     fate: fix
-    status: open
+    status: already_fixed
+    fixed_by: "8527bb782"
     owner: "focus id a-spent-continuation-is-redrawn-through-release (DIRECTION.yaml 2026-12-12 06:2xZ), background/seat_continuation.py --release"
-    reason: "Triaged 2026-12-12 by the delivery seat. Three re-draws of one spent id in two stretches (46a013727, a3474d71a, c0a13ff83), each a whole worker tick. The fix is one path and one mutation-proven control, which is cheaper than continuing to pay for it."
+    reason: "Triaged 2026-12-12 by the delivery seat. Three re-draws of one spent id in two stretches (46a013727, a3474d71a, c0a13ff83), each a whole worker tick. The fix is one path and one mutation-proven control, which is cheaper than continuing to pay for it. 2026-12-12: 8527bb782 makes --drop leave a retirement under the orientation in force and a spent premise with no entry write one, so the stand-down refuses the re-promotion; tests/background/test_a_spent_id_is_not_re_promoted_through_the_stand_down.py drives promote, held release, drop, stand-down and goes red with the old drop restored. A release held on a gate file still stays offered by design."
