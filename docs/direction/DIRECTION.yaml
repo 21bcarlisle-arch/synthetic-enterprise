@@ -1,78 +1,74 @@
 version: 1
-oriented_at: '2026-12-12T03:20:45.160624+00:00'
-thesis_read: 'Fourteen commits, four substantive. The brief''s split is 2 supplier, 0 world, 12 other, and by subject the ''other'' rows are EP4, EP5, B8 and C29 records, all supplier, so the balance holds.
-  Last stretch''s focus named two items and both were drawn and finished, so both leave focus. First, the B8 regime-window pair is graded (03befb7fe). Remedy 1 is real but small: the band residual falls
-  0.025-0.045 on 12 of 12 band-seeds, and every band stays 0.12-0.27. The switch stays off, and the renewal belief still ranks leavers backwards. The route is now the split (B8 offer holdout to L3, the
-  renewal correction to a new atom, B14), whose re-landing is in the gate queue after its first try died on C-S5, then B14''s level remedy. Second, the EP4 switch-on book has a reader, and a post-A book
-  is queued with its own reader and prediction (ee1479654, 4ed505a69). That corrects last stretch''s seat row. EP4 also moved in code: A (ea5c54bce) stops a write-off taking what the meter already took,
-  and B1c (dc76ce74a) stops the meter taking an account into credit. Against the thesis, nothing moved this stretch. The arm against the flat twin is still cannot tell at +£4.69 (-1.03 to +10.50), and 61102
-  is the reading that narrows it. No supplier level moved. What is new is the four red billing controls (481fe2191): the company ledger bills 10.2% more than the run earned. That does not set the arm back,
-  because both arms bill through the same ledger. But it is a billing-accuracy defect in the number every value claim is read off, and it was red on origin and unfiled until a worker''s wide run found it.
-  That makes it focus 1, ahead of anything waiting on the box. The project did not go backwards. It is box-bound, and the work the box does not hold is billing accuracy.'
+oriented_at: '2026-12-12T06:22:33.165496+00:00'
+thesis_read: 'Four commits, two substantive. The split reads 1 supplier, 0 world, 3 other, but by subject every ''other'' row is B8 or B14 work or this seat''s record, so the stretch was all supplier. One
+  thing moved against the thesis. B8''s offer holdout recorded L3 (833a16b45): the company can learn a household''s price response from a holdout it runs on itself, which is inference, not access. The half
+  that matters for the twin, the renewal belief that ranks leavers backwards, failed, and it now has its own atom, B14 at L2. B14''s first remedy is built and off (0abcd07f3), and its pair is queued. I
+  also have to correct myself. Last stretch I made the ledger''s 10.2% my focus 1 as a billing-accuracy defect. The first item''s worker attributed it: the desk is posted the issued bill with VAT, and the
+  control compared it with revenue before VAT. It is a definition gap, not over-billing, and three of the four reds are re-keyed and landing (pid 1151957). So no value reading was tainted. The fourth red,
+  the dual-fuel route, is still open and is being probed now. The arm against the flat twin is still cannot tell at +GBP4.69 (-1.03 to +10.50). Book 61102 is about 4.5h in, and its grade, its D1-D5 split
+  and its writer-1 read all wait on it. Of last stretch''s three focus items only the first was drawn. The journey-opening red and the release-path fix were not drawn because the stretch had one focus draw,
+  so they carry forward in order. The two not_done rows in the 24h ledger need nothing from me. floor-heating-leg-g9-raise is spent as the open let-under-heating-answer-the-bill-feed concern. mark-the-two-door-rows-corrected
+  was settled in an earlier record. The project did not go backwards. It is box-bound on 61102, B14 and Q4, and what the box does not hold is the last billing red and the journey ladder the EP4 books read.'
 stretch_reviewed:
-  since: '2026-12-12T00:24:59.170709+00:00'
-  commits: 14
-  substantive: 4
+  since: '2026-12-12T03:20:45.160624+00:00'
+  commits: 4
+  substantive: 2
 focus:
 - id: four-billing-controls-red-on-origin-attributed
   lane: D_billing_metering
   side: supplier
-  what: 'Work docs/staging/SEAT_FINDING_FOUR_WORLD_BILLING_CONTROLS_ARE_RED_ON_ORIGIN_2026-12-12.md. Start
-    with the two ledger reds in tests/simulation/test_the_company_ledger_bills_the_months_revenue.py:
-    the ledger is GBP 15,742.56 (10.2%) over the run''s revenue, and there are 14 more bills than customer-months.
-    For each of the four reds, find the commit that turned it red: run the test at the last commit to
-    its subject, in a detached worktree, not the shared tree. Then fix the defect or re-key the control
-    to the property, never to today''s number. Say in the finding whether the 14 extra bills explain any
-    of the GBP 15.7k.'
-  why: Billing accuracy is first in the director's supplier order, and a ledger that bills 10% more than
-    the run earned taints every money reading graded off it, the EP5 pair included. These reds also select
-    into every landing that touches billing. DONE when each of the four reds is attributed in the finding,
-    each is either green on origin or re-keyed with its reason, and the work item is closed with --done.
-  written_at: 1797045851.488
-- id: no-journey-opens-on-a-closing-statement
-  lane: C_customer_ops
-  side: supplier
-  what: Work docs/staging/SEAT_FINDING_NO_JOURNEY_OPENS_ON_A_CLOSING_STATEMENT_IN_THE_2016_RUN_2026-12-12.md.
-    The reachability leg of the journey-opening control is red on origin, independent of EP4 A. First
-    establish whether the leg cannot be reached (a guard that refuses everything) or whether no closing
-    statement in 2016 needs a journey (the leg is keyed to today's answer). Then fix the journey opening
-    or re-key the leg, and record which it was.
-  why: The EP4 meter-debt finding, which was BLOCKING until parked to 13 Dec, rests on closed-account
-    debt entering the collections journey. If no journey opens on a closing statement, the three queued
-    EP4 low books measure a ladder that never starts. DONE when the leg is green on origin for a stated
-    reason and the finding is closed. If that needs a book run, say so and queue it with its reader before
-    closing.
-  written_at: 1797045851.488
-- id: release-keeps-a-continuation-whose-wait-file-is-absent
+  what: Finish red 4 of docs/staging/SEAT_FINDING_FOUR_WORLD_BILLING_CONTROLS_ARE_RED_ON_ORIGIN_2026-12-12.md,
+    the dual-fuel route control. Reds 1-3 are landing now (surgical_land pid 1151957); do not redo them,
+    and if that landing dies, re-land its salvage before anything else. The finding has red 4 as two breaks,
+    partly bisected. A live lane is probing the dual-fuel leg (wait_for on pid 1130737; worktrees /tmp/wt_dual_*),
+    so read its salvage commits before starting. Bisect each break in a detached worktree. Then fix the
+    route or re-key the control to the property, mutation-proven, and close the work item with --done.
+  why: Billing accuracy is first in the director's supplier order, and a red control here refuses every
+    landing that touches billing. DONE when all four reds are green on origin, each with its cause or
+    re-key in the finding, and the work item is closed. This item then leaves focus.
+  written_at: 1797056771.552
+- id: a-spent-continuation-is-redrawn-through-release
   lane: H_harness
   side: other
   what: 'In background/seat_continuation.py (the --release path; see 46a013727 and c0a13ff83), make a
-    release that retires or spends an item also retire every focus-row promotion of the same id. A spent
-    id must not come back through the stand-down. Add one control that drives a spent id through release
+    release that retires or spends an item also retire every focus-row promotion of the same id, so a
+    spent id cannot come back through the stand-down. Add one control that drives a spent id through release
     and stand-down and asserts it is not offered. Mutation-prove it: restoring the old line must turn
-    it red. Add the row a-spent-continuation-is-redrawn-through-release to docs/direction/wrong_triage.yaml
-    with fate fix and this item as its owner.'
-  why: The same spent item was drawn three times in two stretches (46a013727, a3474d71a, c0a13ff83). Each
-    re-draw costs a full worker tick that the supplier queue could have used. DONE when the control is
-    on origin and the next orientation's draw ledger shows no re-draw of a retired id.
-  written_at: 1797045851.488
+    it red. Then mark the wrong_triage.yaml row of the same id status: already_fixed with the commit.'
+  why: The same spent item was drawn three times in two stretches, and each re-draw spends a worker tick
+    the supplier queue could have used. It goes ahead of the journey red only because it is small and
+    it caps what every other draw costs. DONE when the control is on origin and the next orientation's
+    ledger shows no re-draw of a retired id.
+  written_at: 1797056771.552
+- id: no-journey-opens-on-a-closing-statement
+  lane: C_customer_ops
+  side: supplier
+  what: 'Work docs/staging/SEAT_FINDING_NO_JOURNEY_OPENS_ON_A_CLOSING_STATEMENT_IN_THE_2016_RUN_2026-12-12.md.
+    The reachability leg of the journey-opening control is red on origin, independently of EP4 A. First
+    establish which it is: a leg that cannot be reached (a guard that refuses everything), or no closing
+    statement in 2016 that needs a journey (a leg keyed to today''s answer). Then fix the journey opening
+    or re-key the leg, and say which in the record.'
+  why: The EP4 meter-debt finding is parked to 13 Dec on three low books, and all three read closed-account
+    debt entering the collections journey. If no journey opens on a closing statement, those books measure
+    a ladder that never starts. This has to be settled before the books read out, so it is not left for
+    after them. DONE when the leg is green on origin for a stated reason and the finding is closed. If
+    that needs a book, queue it with its reader before closing.
+  written_at: 1797056771.552
 not_now:
-- what: Grading EP5 on book 61101 alone now that it has read out (01:41Z), ahead of 61102.
-  why: The prereg's P1-P4 and D1-D5 are written over both books. One book is a second look at a pre-registered test, and the 61118 interval showed that one book cannot settle it. 61102 is running (1h33m),
-    and its three readers wait on its pair_done.txt.
-- what: 'Putting B8/B14 in focus: the split landing and the B14 level remedy.'
-  why: Both are already on the machine's path. The split re-landing (1797044828) is in the gate queue with the C-S5 fix, and B14's continuation is held on that landing's .sha. A focus row would only duplicate
-    them and risk a second landing. The 140-draw B8 stall ends when the split writes the map.
-- what: Putting the C29 no_debt prior build in focus.
-  why: It is landing now (surgical_land pid 695193, with its pair pre-registered), so there is nothing left to steer.
-- what: Pre-empting the memory queue (61102, Q4, the three EP4 books, EP1 persistence, three-arm scoring).
+- what: Grading EP5 on book 61101 alone, ahead of 61102.
+  why: P1-P4 and D1-D5 are pre-registered over both books, and 61118 showed that one book cannot settle it. 61102 is about 4.5h in.
+- what: Putting B14 (the year-prior survey read, the level remedy, the one-reference pair grade) or Q4's read in focus.
+  why: 'Each is already a live continuation or a queued pair with a reader: the survey read is drawable now, and the pair and Q4 are held on their artefacts. A focus row would only duplicate them.'
+- what: Making the executor pre-run the cheap gates (C-S5, BLOCKED_ATOM_VISIBILITY drift) before every landing.
+  why: The B8 split took three tries and landed about two hours late, with no work lost. A new pre-landing step is machinery on every landing's path, for a cost the gates already contain. I will reopen
+    it if a died landing loses work or a third atom repeats it.
+- what: Pre-empting the memory queue (61102, Q4, the three EP4 books, EP1 persistence, three-arm scoring, B14 pair).
   why: Every queued reading has a live reader. Reordering buys hours and risks a run dying on memory. The box is the constraint, and I accept it.
-- what: Building the under-heating bill feed, and fixing the deemed/flex standing charge or N17.
-  why: The bill feed is open with the director. Neither world defect blocks a supplier reading in flight, and both have fix owners in wrong_triage.yaml. The ledger over-billing (focus 1) is the billing
-    defect that does block readings.
-- what: Reaping or landing the 13 worktrees whose commits no remote ref holds.
-  why: Eleven are October-November salvage or pinned replication trees whose work has landed or been superseded. The two new ones (ep4-b1b-on-wt, ep4-post-a-on-wt) are the queued EP4 books' own pinned trees
-    and must stay. Reaping cannot be undone, and no supplier reading needs it.
+- what: Building the under-heating bill feed, or fixing the deemed/flex standing charge or N17.
+  why: The bill feed is open with the director. Neither world defect blocks a supplier reading in flight, and both have owners in wrong_triage.yaml.
+- what: Reaping or landing the 24 worktrees whose commits no remote ref holds.
+  why: The eleven from today (/tmp/wt_billing_*, wt_billmut_*, wt_dual_*) are the live billing lane's salvage for red 4. The two EP4 trees are the queued books' pinned trees. The rest are October-November
+    salvage or pinned replication trees. Reaping cannot be undone, and no supplier reading needs it.
 wrong:
 - what: 'THE COMPANY''S, THIS STRETCH. The renewal churn belief ranks the leavers it exists to find backwards (AUC 0.333 on 268 desk states from 2019). [Earlier tails are in decisions.jsonl.] 06:21 8 Dec
     -- unchanged in default code; the own-book probe is focus 3. P1''s pair is running. 09:24 8 Dec -- unchanged in default code. The own-book probe was graded (b45dd5adb): it moves 2024-25 P(leave) by
@@ -110,14 +106,16 @@ wrong:
     pair has written 7 of its 8 runs. on_61003 started at 23:11Z (pid 172562), so pair_done.txt should exist around 01:15Z. Its grade, b8-regime-window-pair-grade, is focus 1. No grade yet, so the live
     belief is unchanged. 12 Dec 03:21 -- unchanged in default code. The B8 regime-window pair is graded (03befb7fe): remedy 1 lowers the band residual by 0.025-0.045 on 12 of 12 band-seeds, but every band
     stays 0.12-0.27, so the switch stays off. The route is now the split (salvage 7d8b4f408d; its landing 1797044828 is waiting on the gate lock) and then B14''s level remedy (continuation b14-level-remedy-year-prior-and-saturated-cap-term,
-    held on that landing''s .sha).'
+    held on that landing''s .sha). 12 Dec 06:2x -- unchanged in default code. The split landed (833a16b45): B8''s offer holdout records L3, and the failing renewal correction is now B14 at L2. B14''s slope
+    reference to the market''s cheapest fix is built behind its own switch, off everywhere (0abcd07f3). Its one-reference pair is queued (b14-one-reference-pair, reader b14-one-reference-pair-grade), and
+    the year prior is gated on the engagement-survey read (b14-year-prior-engagement-survey-read, drawable). No grade, so the live belief is unchanged.'
   corrected: false
 - what: THE WORLD'S OR THE COMPANY'S, NEW (N17). Metered electricity barely moves from one year to the next (a median same-month change of 1.1%, against NEED's 14.7%). [Earlier tails are in decisions.jsonl.]
     06:21 8 Dec -- unchanged. 09:24 8 Dec -- unchanged. 12:20 8 Dec -- unchanged. 15:22 8 Dec -- unchanged. 18:22 8 Dec -- unchanged. 21:22 8 Dec -- unchanged. 00:21 9 Dec -- unchanged. 03:22 9 Dec -- unchanged.
     06:24 9 Dec -- unchanged. 09:22 9 Dec -- unchanged. 12:24 9 Dec -- unchanged. 15:21 9 Dec -- unchanged. 18:23 9 Dec -- unchanged. 21:21 9 Dec -- unchanged. 00:23 10 Dec -- unchanged. 10 Dec 03:23 --
     unchanged. 10 Dec 06:23 -- unchanged. 10 Dec 09:22 -- unchanged. 10 Dec 12:21 -- unchanged. 10 Dec 15:23 -- unchanged. 10 Dec 18:21 -- unchanged. 10 Dec 21:20 -- unchanged. 11 Dec 00:21 -- unchanged.
     11 Dec 03:24 -- unchanged. 11 Dec 06:20 -- unchanged. 11 Dec 09:22 -- unchanged. 11 Dec 12:23 -- unchanged. 11 Dec 15:22 -- unchanged. 11 Dec 21:20 -- unchanged. 12 Dec 00:25 -- unchanged. 12 Dec 03:21
-    -- unchanged.
+    -- unchanged. 12 Dec 06:2x -- unchanged.
   corrected: false
 - what: THE WORLD'S, NEW. The deemed and flex settlement writers book no standing charge, while the bill charges one. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged; latent. 09:24 8 Dec
     -- unchanged; latent. 12:20 8 Dec -- unchanged; latent. 15:22 8 Dec -- unchanged; latent. 18:22 8 Dec -- unchanged; latent. 21:22 8 Dec -- unchanged; latent. 00:21 9 Dec -- unchanged; latent. 03:22
@@ -125,7 +123,7 @@ wrong:
     21:21 9 Dec -- unchanged; latent. 00:23 10 Dec -- unchanged; latent. 10 Dec 03:23 -- unchanged; latent. 10 Dec 06:23 -- unchanged; latent. 10 Dec 09:22 -- unchanged; latent. 10 Dec 12:21 -- unchanged;
     latent. 10 Dec 15:23 -- unchanged; latent. 10 Dec 18:21 -- unchanged; latent. 10 Dec 21:20 -- unchanged; latent. 11 Dec 00:21 -- unchanged; latent. 11 Dec 03:24 -- unchanged; latent. 11 Dec 06:20 --
     unchanged; latent. 11 Dec 09:22 -- unchanged; latent. 11 Dec 12:23 -- unchanged; latent. 11 Dec 15:22 -- unchanged; latent. 11 Dec 21:20 -- unchanged; latent. 12 Dec 00:25 -- unchanged; latent. 12 Dec
-    03:21 -- unchanged; latent.
+    03:21 -- unchanged; latent. 12 Dec 06:2x -- unchanged; latent.
   corrected: false
 - what: 'THE COMPANY''S, NEW. With the 0.12 retention cut, the per-customer arm still does not beat the flat-rules twin. [Earlier tails are in decisions.jsonl.] 06:21 8 Dec -- unchanged in value. P1''s
     pair was admitted at 03:31:28Z, and cut_off is running. 09:24 8 Dec -- unchanged in value. cut_off has reached June 2025 after six hours, with three configurations still to go, so the grade is most
@@ -189,24 +187,27 @@ wrong:
     the arm priced ABOVE the control on 18 of the 24 it priced. Those households give +£1.06 (95% +0.16 to +2.34), and the control''s writer 1+2 take there counts against the arm. The worry in my 21:20
     line is therefore not borne out on 61118. D1-D5 for the new books are filed in advance. Book 61101''s child (pid 3473893, 7h43m, 7.9 GB) has written no member or control file, and 61102 is queued behind
     it. The grade needs both books, so no grade yet. 12 Dec 03:21 -- unchanged in value. Book 61101''s pair finished (pair_done.txt, 01:41Z), and 61102''s child (pid 547014, 1h33m, 4.8 GB) is running. The
-    grade needs both books, so there is no grade yet.'
+    grade needs both books, so there is no grade yet. 12 Dec 06:2x -- unchanged in value. Book 61102''s child (pid 547014, 4h34m, 5.7 GB) is still running, and its three readers wait on its pair_done.txt.
+    No grade yet.'
   corrected: false
-- what: 'THE SEAT''S, NEW. The EP4 B1b low book with the meter switch on (longjob ep4-b1b-low-switch-on-at-59f1bbda0, artefact /var/tmp/ep4-b1b-on/payment_behaviour_counts.json) was queued with a prediction
-    (P1-P3 in SEAT_FINDING_EP4_B1B_THE_LOW_BOOK_WITH_THE_METER_SWITCH_ON_2026-12-11.md), but no continuation reads it. My 21:20 focus 1 asked for ''a continuation that runs the low book''. It got the run
-    and not the reader. That book also runs at 59f1bbda0, which predates B1d (f1b8f738c) and the EP4 A landing now in flight. So it cannot grade B1c or A, though the finding says both wait on it. 12 Dec
-    03:21 -- CORRECTED: ee1479654 and 4ed505a69 gave the book a reader (ep4-b1b-switch-on-book-read, live) and queued a post-A book at 481fe2191a with its own reader (ep4-post-a-low-book-read) and a prediction
-    filed before it exists.'
-  corrected: true
 - what: 'THE MACHINE''S, NEW. ep5-is-the-arm-gain-a-dropped-premium was drawn a second time after it was spent. --release keeps a continuation whose DO NOT DRAW BEFORE file does not exist yet (46a013727).
     That continuation is dropped, but the release path is unchanged, and ep5-writer-1-book-wide-on-the-control was also spent on arrival (a3474d71a). That makes two spent draws in one stretch. 12 Dec 03:21
-    -- NOT corrected, and it recurred: c0a13ff83 records a THIRD draw of ep5-is-the-arm-gain-a-dropped-premium. The release path is unchanged. It is focus 3.'
+    -- NOT corrected, and it recurred: c0a13ff83 records a THIRD draw of ep5-is-the-arm-gain-a-dropped-premium. The release path is unchanged. It is focus 3. 12 Dec 06:2x -- NOT corrected. My 03:21 focus
+    3 was not drawn: the stretch''s one focus draw went to focus 1, and background/seat_continuation.py has no commit since. It now has one fate in wrong_triage.yaml (a-spent-continuation-is-redrawn-through-release,
+    fix, owner the focus item of the same name). It stays focus, now second.'
   corrected: false
-- what: THE COMPANY'S, NEW. The ledger bills GBP 169,371 against the run's own revenue of GBP 153,629 (10.2% over), in 3,783 bills against 3,769 customer-months. Two more world/billing controls are red
-    on origin with it (SEAT_FINDING_FOUR_WORLD_BILLING_CONTROLS_ARE_RED_ON_ORIGIN_2026-12-12.md). None is attributed to a commit yet. It is focus 1.
+- what: 'THE COMPANY''S, NEW. The ledger bills GBP 169,371 against the run''s own revenue of GBP 153,629 (10.2% over), in 3,783 bills against 3,769 customer-months. Two more world/billing controls are red
+    on origin with it (SEAT_FINDING_FOUR_WORLD_BILLING_CONTROLS_ARE_RED_ON_ORIGIN_2026-12-12.md). None is attributed to a commit yet. It is focus 1. 12 Dec 06:2x -- ATTRIBUTED, NOT YET ON ORIGIN, and my
+    own framing was wrong. The ledger does not over-bill. Since ec079776de (28 Oct) the desk is posted the issued bill, VAT included, while the test compared it with revenue before VAT: posted over revenue
+    has a median of 1.050 per leg-month, and no month is unposted or posted twice. The 14 extra bills are a last monthly bill and a closing bill falling due in one month since 9ad5af9a75; keyed by bill_month
+    it is 3,783 for 3,783. The void-day red is the test dividing by 48 on a clock-change day (c99ccf8927 is right). My 03:21 line called this ''a billing-accuracy defect in the number every value claim
+    is read off''; it was a control keyed to the wrong definition. The re-keys and their mutation proofs are landing now (surgical_land pid 1151957). Red 4, the dual-fuel route control, is still red and
+    is focus 1.'
   corrected: false
 - what: 'THE MACHINE''S, NEW. The executor''s landing of the B8 split (1797039597) died at the gate on C-S5: B8 was moving to L3 with no time-scale declaration. The cheap gates were not pre-run. The re-landing
-    (1797044828) adds the declaration and is waiting on the gate lock.'
-  corrected: false
+    (1797044828) adds the declaration and is waiting on the gate lock. 12 Dec 06:2x -- CORRECTED: the split landed as 833a16b45 at 04:59Z with the C-S5 declaration. It took two more failed landings first
+    (1797044828, 1797048494), both dying on BLOCKED_ATOM_VISIBILITY.md drift when the map gained an atom (375 to 376). So the cheap gates were not pre-run a second time; it cost about two hours and no work.'
+  corrected: true
 for_the_director:
 - id: outside-the-23-oct-ruling-this-does
   raised: '2026-12-08'

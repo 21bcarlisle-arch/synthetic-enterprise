@@ -925,3 +925,12 @@ items:
     first_seen: "2026-12-10"
     fate: accept
     reason: "Triaged 2026-12-11 by the delivery seat. Four instances since 10 Dec and not one duplicate landing: each was caught by its disposition (premise_spent on 697a99493, c9f525c80, c7ceba1346) or landed once on retry (19e6f071c, c55077d0c). The cost is a draw spent on a disposition, not lost or doubled work. The naming leg would change the executor's died-landing path for a harm that has not happened. Reopen as a fix if a salvage continuation ever lands a duplicate of origin work."
+  # 2026-12-12 06:2xZ orientation: the spent-redraw machine row given its one fate.
+  - id: a-spent-continuation-is-redrawn-through-release
+    problem: "A continuation retired or spent on arrival is offered again through --release and the focus stand-down, so the same spent item is drawn more than once."
+    match: ["was drawn a second time after it was spent"]
+    first_seen: "2026-12-11"
+    fate: fix
+    status: open
+    owner: "focus id a-spent-continuation-is-redrawn-through-release (DIRECTION.yaml 2026-12-12 06:2xZ), background/seat_continuation.py --release"
+    reason: "Triaged 2026-12-12 by the delivery seat. Three re-draws of one spent id in two stretches (46a013727, a3474d71a, c0a13ff83), each a whole worker tick. The fix is one path and one mutation-proven control, which is cheaper than continuing to pay for it."
