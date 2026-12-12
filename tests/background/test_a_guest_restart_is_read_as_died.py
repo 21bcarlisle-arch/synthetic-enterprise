@@ -1,0 +1,103 @@
+"""A job recorded under a boot that has ended, with no artefact, is DIED -- launched or only queued.
+
+THE DEFECT. On 12 Dec 09:31Z a WSL guest restart killed eight supplier readings. A transient unit
+does not survive a restart and leaves no exit record, so `reask()` said UNKNOWN, `check()` left
+every row `live`, and the queued ones had no row at all: three hours later the brief said 0 died
+and their continuations read UNWATCHED. The next orientation caught it by reading `uptime`.
+
+The partition is asserted first: the same no-artefact, no-exit-record row reads DIED from another
+boot and stays UNKNOWN from this one. A boot comparison that called everything a death, or nothing,
+fails one half. Mutation: make `from_a_previous_boot` return None and the first leg goes red.
+"""
+from __future__ import annotations
+
+import json
+
+from background import launch_liveness as ll
+
+THIS = {"boot_id": "this-boot", "booted_at": 1_797_067_906}
+GONE_UNIT = lambda unit: {"ActiveState": "inactive", "LoadState": "not-found"}  # noqa: E731
+
+
+def _row(tmp_path, boot_id, **over):
+    row = {"job": "ep5-pair-book", "unit": "longjob-ep5-pair-book",
+           "artefact": str(tmp_path / "book.json"), "log": "/var/tmp/ep5.log", "rc_path": None,
+           "launched_at": "2026-12-12T10:00:00Z", "asserted_live_by": [], "claim": ll.LIVE,
+           "settled_at": None, "evidence": None, "boot_id": boot_id}
+    row.update(over)
+    return row
+
+
+def test_a_previous_boot_reads_died_and_this_boot_does_not(tmp_path):
+    seen = {
+        "previous": ll.reask(_row(tmp_path, "an-ended-boot"), GONE_UNIT, boot=THIS)["verdict"],
+        "this": ll.reask(_row(tmp_path, "this-boot"), GONE_UNIT, boot=THIS)["verdict"],
+    }
+    assert seen == {"previous": ll.DIED, "this": ll.UNKNOWN}, seen
+
+
+def test_an_unstamped_row_is_read_by_its_launch_time_against_the_boot(tmp_path):
+    before = _row(tmp_path, None, launched_at="2026-12-12T01:18:03Z")
+    after = _row(tmp_path, None, launched_at="2026-12-12T12:51:13Z")
+    assert ll.reask(before, GONE_UNIT, boot=THIS)["verdict"] == ll.DIED
+    assert ll.reask(after, GONE_UNIT, boot=THIS)["verdict"] == ll.UNKNOWN
+
+
+def test_an_artefact_on_disk_is_not_a_restart_death(tmp_path):
+    (tmp_path / "book.json").write_text("{}", encoding="utf-8")
+    assert ll.reask(_row(tmp_path, "an-ended-boot"), GONE_UNIT, boot=THIS)["verdict"] == ll.FINISHED
+
+
+def test_check_settles_the_register_and_the_queue_book(tmp_path):
+    register = tmp_path / ".launch_records.json"
+    register.write_text(json.dumps([_row(tmp_path, "an-ended-boot"),
+                                     _row(tmp_path, "this-boot", job="still-going")]))
+    (tmp_path / ".queued_launches.json").write_text(json.dumps([
+        {"job": "b14-arm", "unit": "longjob-b14-arm-queued", "artefact": str(tmp_path / "b14.json"),
+         "log": "/var/tmp/longjob-b14-arm-queued.log", "workdir": str(tmp_path),
+         "queued_at": "2026-12-12T08:00:00Z", "boot_id": "an-ended-boot"},
+        {"job": "b8-arm", "unit": "longjob-b8-arm-queued", "artefact": str(tmp_path / "b8.json"),
+         "log": None, "workdir": str(tmp_path), "queued_at": "2026-12-12T11:00:00Z",
+         "boot_id": "this-boot"},
+        {"job": "gave-up", "unit": "longjob-gave-up-queued", "artefact": None, "log": None,
+         "workdir": None, "queued_at": "2026-12-12T11:00:00Z", "boot_id": "this-boot"}]))
+    waiting = lambda unit: ({"ActiveState": "active"} if unit == "longjob-b8-arm-queued"  # noqa: E731
+                            else GONE_UNIT(unit))
+
+    _, _, settled = ll.check(path=register, probe=waiting, boot=THIS)
+
+    rows = {r["job"]: r for r in json.loads(register.read_text())}
+    assert sorted(r["job"] for r in settled) == ["b14-arm", "ep5-pair-book"]
+    assert rows["ep5-pair-book"]["claim"] == ll.DIED
+    assert rows["still-going"]["claim"] == ll.LIVE and "gave-up" not in rows
+    assert rows["b14-arm"]["claim"] == ll.DIED and rows["b14-arm"]["log"].endswith("queued.log")
+    assert [q["job"] for q in json.loads((tmp_path / ".queued_launches.json").read_text())] \
+        == ["b8-arm"]
+
+
+def test_the_brief_lists_it_died_with_its_waiting_continuation(tmp_path):
+    from datetime import datetime, timezone
+
+    from background import delivery_seat as ds
+
+    register = tmp_path / ".launch_records.json"
+    register.write_text(json.dumps([_row(tmp_path, "an-ended-boot")]))
+    ll.check(path=register, probe=GONE_UNIT, boot=THIS)
+    ended = ds.ended_since(datetime(2026, 12, 12, tzinfo=timezone.utc), register=register)
+    assert [j["job"] for j in ended["died"]] == ["ep5-pair-book"]
+
+    brief = {"ended": ended, "continuation_queue": {"readable": True, "offered": [
+        {"id": "read-ep5", "hours_old": 1.0, "what": "read the EP5 book", "waits_for": [str(tmp_path / "book.json")], "dead_edges": []}]}}
+    text = ds._prompt(brief)
+    line = next(ln for ln in text.splitlines() if "ep5-pair-book" in ln)
+    assert "DIED" in line and "guest restart" in line and "read-ep5" in line, line
+
+
+def test_a_fresh_heartbeat_from_an_ended_boot_is_died():
+    from background import long_job
+
+    beat = {"state": "running", "updated_epoch": 1_000, "heartbeat_seconds": 120.0}
+    assert long_job.verdict({**beat, "boot_id": "an-ended-boot"}, now=1_010,
+                            boot_id="this-boot") == "died"
+    assert long_job.verdict({**beat, "boot_id": "this-boot"}, now=1_010,
+                            boot_id="this-boot") == "running"

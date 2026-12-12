@@ -899,7 +899,10 @@ items:
     problem: "A queued long job waits on another job's SUCCESS artefact, so it deadlocks when that job dies."
     match: ["A queued long job waits on another job's SUCCESS artefact"]
     first_seen: "2026-12-02"
-    fate: accept
+    fate: fix
+    status: open
+    owner: "focus id a-guest-restart-is-read-as-died (DIRECTION.yaml 2026-12-12), background/launch_liveness.py from_a_previous_boot"
+    retriage: "Re-triaged 2026-12-12 by the delivery seat, because the reopen condition fired: the 09:31Z guest restart killed eight supplier readings and their -queued waiters, the register held them `live` (no exit record survives a restart, so reask() said UNKNOWN) and the queued ones had no row, so for three hours the brief said 0 died and their continuations read UNWATCHED. The visibility half is fixed by the commit adding tests/background/test_a_guest_restart_is_read_as_died.py: every launch and queue records its boot_id, check() settles a row from an ended boot with no artefact to DIED (queued ones included, from .queued_launches.json), and the brief's died list names each with its log and the continuations waiting on it. Still open: the wait itself is not death-aware, so a queued waiter behind a writer that dies alone (no restart) still waits until a person relaunches the writer; it is now named at the next orientation rather than hidden. Close as fixed if no waiter sits behind a DIED writer through one stretch after this lands."
     reason: "Triaged 2026-12-08 by the delivery seat. In six days of orientations it never deadlocked. The risk is a waiter that nobody sees, and the brief now prints a dead writer's edge as DIED, or as WAITING when its unit or -queued twin is active (6394032dc), so a dead writer surfaces at the next orientation and costs hours, not work. A death-aware wait would mean a change to launch_long_job's queue for a case that has not happened. Reopen as a fix if a queued waiter sits behind a DIED writer through one whole stretch."
   # 2026-12-10 12:2xZ orientation: two carried machine rows given their one fate ahead of their 14 Dec / 15 Dec lines.
   - id: another-lanes-uncommitted-test-edit-reds-the-python-as-code-control

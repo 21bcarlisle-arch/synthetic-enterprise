@@ -1145,6 +1145,8 @@ def ended_since(since: datetime, register: Path | None = None) -> dict:
             "ended_by": None if exited else r.get("settled_at"),
             "result": result, "exit_status": status,
             "log": r.get("log"), "artefact": r.get("artefact"),
+            "restart": "guest restarted" in evidence,
+            "artefact_resolved": str(ll.artefact_path(r) or "") or None,
         })
     rows.sort(key=lambda x: (x["claim"] != ll.DIED, x["ended_at"] or x["ended_by"] or ""))
     launched_live.sort(key=lambda x: x["launched_at"])
@@ -1838,6 +1840,15 @@ def _dead_edge_line(cid: str, edge: dict) -> str:
         cid, edge["file"], edge["job"], edge["log"])
 
 
+def _continuations_waiting_on(queue: dict | None) -> dict:
+    """{awaited file: [continuation ids]} over the offered continuations."""
+    out: dict = {}
+    for row in (queue or {}).get("offered") or []:
+        for path in row.get("waits_for") or []:
+            out.setdefault(path, []).append(str(row.get("id")))
+    return out
+
+
 def _continuation_queue(now: datetime, since: datetime) -> dict:
     """The handoff store as the DRAW sees it: what `live()` will offer, and what was retired.
 
@@ -2520,15 +2531,24 @@ def _prompt(brief: dict) -> str:
             if j["ended_at"]:
                 return "ended {}".format(j["ended_at"])
             return "ended by {} (settle time; exit time not recorded)".format(j["ended_by"])
+        waiting_on = _continuations_waiting_on(brief.get("continuation_queue"))
+
+        def _waiters(j):
+            # A DEATH IS ALSO EVERY CONTINUATION HELD ON ITS ARTEFACT: those wait for ever unless
+            # the job is relaunched, so they are named beside it rather than left to a later edge.
+            ids = (waiting_on.get(j.get("artefact") or "")
+                   or waiting_on.get(j.get("artefact_resolved") or "")) if j["claim"] == "died" else None
+            return "  waiting on it: {}".format(", ".join(ids)) if ids else ""
         ended_sentence = (
             "\n\nLONG JOBS THAT STOPPED IN THIS STRETCH -- the complement of the list above, from "
             "the launch register. {} DIED. A died job landed nothing; before focusing on its "
             "subject, read its log and decide whether to relaunch, and never write that its run "
             "is in flight:\n\n".format(len(ended.get("died") or []))
             + "\n".join(
-                "  {:<8} {:<32} {}  Result={} status={}  log {}".format(
+                "  {:<8} {:<32} {}  Result={} status={}  log {}{}".format(
                     "DIED" if j["claim"] == "died" else j["claim"], j["job"], _when(j),
-                    j["result"] or "?", j["exit_status"] or "?", j["log"] or "none")
+                    j["result"] or ("guest restart" if j.get("restart") else "?"),
+                    j["exit_status"] or "?", j["log"] or "none", _waiters(j))
                 for j in ended["jobs"]))
     if ended.get("available", False) and ended.get("launched_live"):
         ended_sentence += (

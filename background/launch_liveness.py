@@ -175,7 +175,7 @@ def artefact_path(entry: dict, fields: dict | None = None) -> Path | None:
     return Path(base) / path if base else path
 
 
-def reask(entry: dict, probe=systemd_probe) -> dict:
+def reask(entry: dict, probe=systemd_probe, boot: dict | None = None) -> dict:
     """Ask, now, what became of the job this record was written for.
 
     THE ORDER IS THE ARGUMENT. systemd is asked before the artefact and long before the rc file,
@@ -228,11 +228,70 @@ def reask(entry: dict, probe=systemd_probe) -> dict:
             f"the user manager reports `{unit}` ExecMainStatus={status} and no artefact at "
             f"`{artefact}`")}
 
+    restarted = from_a_previous_boot(entry, boot)
+    if restarted and not on_disk:
+        return {**exit_fields, "verdict": DIED, "why": (
+            f"the guest restarted under `{unit}`: {restarted}. A transient unit does not survive "
+            f"a restart and leaves no exit record, and there is no artefact at `{artefact}`, so "
+            "the job died with the boot.")}
+
     return {"verdict": UNKNOWN, "why": (
         f"the user manager holds no exit record for `{unit}` (LoadState="
         f"{(fields or {}).get('LoadState') or 'unrecorded'}) and there is no artefact at "
         f"`{artefact}`. We cannot tell whether it ran -- most likely the unit was collected, "
         "which is why `--collect` must not be passed to a job whose death anyone will ask about.")}
+
+
+BOOT_ID_PATH = Path("/proc/sys/kernel/random/boot_id")
+
+
+def current_boot(boot_id_path: Path = BOOT_ID_PATH, stat_path: Path = Path("/proc/stat")) -> dict:
+    """{"boot_id", "booted_at"} for the running kernel; either is None if it cannot be read.
+
+    A GUEST RESTART TAKES EVERY TRANSIENT UNIT WITH IT AND LEAVES NO EXIT RECORD, so `reask()`
+    read every job it killed as UNKNOWN and `check()` left them `live` for ever. On 12 Dec 09:31Z
+    a WSL restart killed eight supplier readings; three hours later the brief still said 0 died,
+    and the orientation only caught it by reading `uptime` by hand. The boot id is the one
+    evidence of that death held outside the job, so every launch and every queue records it.
+    """
+    out = {"boot_id": None, "booted_at": None}
+    try:
+        out["boot_id"] = boot_id_path.read_text().strip() or None
+    except OSError:
+        pass
+    try:
+        for line in stat_path.read_text().splitlines():
+            if line.startswith("btime "):
+                out["booted_at"] = int(line.split()[1])
+    except (OSError, ValueError, IndexError):
+        pass
+    return out
+
+
+def from_a_previous_boot(entry: dict, boot: dict | None = None) -> str | None:
+    """Why `entry` was written under a boot that has since ended, or None if it was not (or we
+    cannot tell). A recorded `boot_id` is compared exactly. A row written before the field existed
+    falls back to its own clock: launched before this boot began means launched under an earlier
+    one, because nothing launched survives a restart. No reading is None, never a guess."""
+    boot = boot if boot is not None else current_boot()
+    stamped = entry.get("boot_id")
+    if stamped:
+        if boot.get("boot_id") and stamped != boot["boot_id"]:
+            return (f"it was recorded under boot {stamped} and this kernel is boot "
+                    f"{boot['boot_id']}")
+        return None
+    launched = entry.get("launched_at") or entry.get("queued_at")
+    if not launched or not boot.get("booted_at"):
+        return None
+    try:
+        at = datetime.strptime(str(launched), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+    if at.timestamp() < boot["booted_at"]:
+        booted = datetime.fromtimestamp(boot["booted_at"], timezone.utc).strftime(
+            "%Y-%m-%dT%H:%M:%SZ")
+        return f"it was launched at {launched} and this kernel booted at {booted}"
+    return None
 
 
 def _utc_stamp(raw: str) -> str | None:
@@ -425,6 +484,7 @@ def record(job: str, unit: str, artefact: str, *, log: str | None = None,
         "claim": LIVE,
         "settled_at": None,
         "evidence": None,
+        "boot_id": current_boot()["boot_id"],
     }
     if peak_mb:
         entry["peak_mb"] = float(peak_mb)
@@ -474,7 +534,8 @@ def record(job: str, unit: str, artefact: str, *, log: str | None = None,
 
 
 def check(path: Path | None = None, probe=systemd_probe, *,
-          only: str | None = None, notice: bool = False) -> tuple[int, list, list]:
+          only: str | None = None, notice: bool = False,
+          boot: dict | None = None) -> tuple[int, list, list]:
     """Re-ask every record still claiming `live`; settle the ones that are not, and say so.
 
     `only` narrows the re-ask to ONE job. It exists for `launch_long_job.launch()`, which must
@@ -531,13 +592,22 @@ def check(path: Path | None = None, probe=systemd_probe, *,
         except Exception:      # noqa: BLE001 -- best-effort; the refusal below is the real output
             preserved = None
         raise RegisterUnreadable(named, preserved)
-    lines, settled = [], []
+    lines, settled, queue_keep = [], [], None
+    if only is None:
+        try:
+            queue_lines, queue_died, queue_keep = _settle_queued(records, path, boot, notice,
+                                                                 probe)
+        except Exception as exc:  # noqa: BLE001 -- the queue book must not stop the register's re-ask
+            queue_lines, queue_died = [f"the queue book could not be read or settled: {exc}"], []
+        lines += queue_lines
+        records.extend(queue_died)
+        settled.extend(queue_died)
     for entry in records:
         if entry.get("claim") != LIVE:
             continue
         if only is not None and entry.get("job") != only:
             continue
-        answer = reask(entry, probe=probe)
+        answer = reask(entry, probe=probe, boot=boot)
         verdict = answer["verdict"]
         lines.append(f"{entry.get('job')}: {verdict.upper()} -- {answer['why']}")
         if verdict == RUNNING:
@@ -559,7 +629,87 @@ def check(path: Path | None = None, probe=systemd_probe, *,
             lines.append(f"  CONTRADICTS {doc} -- it says this run is in flight; it is not")
     if settled:
         save(records, path)
+    if queue_keep is not None:
+        _save_queued(queue_keep, path, "launch_liveness.check")
     return len(settled), lines, settled
+
+
+def _queued_path(path: Path | None = None) -> Path:
+    """The queue book sits beside the register it feeds, so a test's scratch register brings a
+    scratch queue book with it and the live one resolves to the shared tree as the register does."""
+    return Path(shared_tree_live_record(_queued_named(path)))
+
+
+def _queued_named(path: Path | None = None) -> Path:
+    return (path or RECORDS_PATH).with_name(".queued_launches.json")
+
+
+def _save_queued(rows: list, path: Path | None, writer: str) -> None:
+    # Guarded on the NAMED path before the redirect, for the reason `save()` gives.
+    guard_live_ledger_write(_queued_named(path), writer=writer)
+    target = _queued_path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
+
+
+def record_queued(job: str, unit: str, artefact: str | None, *, log: str | None = None,
+                  workdir: str | None = None, path: Path | None = None) -> dict:
+    """Write that `job` is WAITING for room in `unit`, under this boot.
+
+    A queued launch has no register row until it is admitted, so a restart that killed it left
+    nothing at all to settle: its continuation read UNWATCHED, never DIED. One row per job; the
+    newest queue replaces an older one. `check()` turns a row from an ended boot into a DIED
+    register row, or drops it once the job has been admitted.
+    """
+    entry = {"job": job, "unit": unit, "artefact": artefact, "log": log, "workdir": workdir,
+             "queued_at": _now(), "boot_id": current_boot()["boot_id"]}
+    rows, _ = load_list_prior(_queued_path(path), item_type=dict)
+    _save_queued([r for r in rows if r.get("job") != job] + [entry], path,
+                 "launch_liveness.record_queued")
+    return entry
+
+
+def _settle_queued(records: list, path: Path | None, boot: dict | None, notice: bool,
+                   probe=systemd_probe) -> tuple[list, list, list | None]:
+    """Move each queue row the register can now answer for: admitted (a register row for the job
+    launched at or after it) is dropped; from an ended boot with no artefact becomes a DIED
+    register row; from this boot with its queue unit no longer active is dropped (it was admitted,
+    stopped or gave up -- whichever, it is not waiting, and only a restart is this book's to name).
+    Returns (lines, new DIED rows, the queue book to write or None if unchanged).
+    The caller writes the queue book AFTER the register, so a failed register save loses no row."""
+    rows, _ = load_list_prior(_queued_path(path), item_type=dict)
+    if not rows:
+        return [], [], None
+    keep, lines, died = [], [], []
+    for q in rows:
+        admitted = any(r.get("job") == q.get("job")
+                       and str(r.get("launched_at") or "") >= str(q.get("queued_at") or "~")
+                       for r in records)
+        if admitted:
+            continue
+        restarted = from_a_previous_boot(q, boot)
+        if not restarted:
+            fields = probe(q.get("unit")) if q.get("unit") else None
+            if fields is None or (fields.get("ActiveState") or "") in _STILL_GOING:
+                keep.append(q)
+            continue
+        resolved = artefact_path(q)
+        if resolved is not None and resolved.exists():
+            continue
+        row = {"job": q.get("job"), "unit": q.get("unit"), "artefact": q.get("artefact"),
+               "log": q.get("log"), "rc_path": None, "launched_at": q.get("queued_at"),
+               "queued_at": q.get("queued_at"), "asserted_live_by": [], "claim": DIED,
+               "settled_at": _now(), "boot_id": q.get("boot_id"),
+               "evidence": (f"QUEUED in `{q.get('unit')}` and never admitted; the guest "
+                            f"restarted under it ({restarted}), which takes the queue unit with "
+                            f"it, and there is no artefact at `{q.get('artefact')}`.")}
+        if q.get("workdir"):
+            row["workdir"] = q["workdir"]
+        if notice:
+            row["pending_notice"] = True
+        died.append(row)
+        lines.append(f"{q.get('job')}: DIED -- {row['evidence']}")
+    return lines, died, (keep if len(keep) != len(rows) else None)
 
 
 def _identity(entry: dict) -> tuple:

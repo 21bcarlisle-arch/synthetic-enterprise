@@ -24,6 +24,9 @@ def _entry(tmp_path, **over):
         "artefact": str(tmp_path / "artefact.json"), "rc_path": None,
         "launched_at": "2026-09-08T00:32:23Z", "asserted_live_by": ["docs/somewhere.md"],
         "claim": ll.LIVE, "settled_at": None, "evidence": None,
+        # Written under THIS boot, as `record()` stamps it; a row from an earlier boot with no
+        # artefact is a death, not an UNKNOWN (test_a_guest_restart_is_read_as_died.py).
+        "boot_id": ll.current_boot()["boot_id"],
     }
     base.update(over)
     return base

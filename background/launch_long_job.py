@@ -1075,18 +1075,27 @@ def queued_writers(*, runner=subprocess.run) -> dict:
         if not line.strip():
             continue
         unit = line.split()[0]
-        tokens = _exec_tokens(unit, runner) or []
-        head = tokens[:tokens.index("--")] if "--" in tokens else tokens
-        for i, t in enumerate(head):
-            if t == "--artefact" and i + 1 < len(head):
-                out[head[i + 1]] = unit.removesuffix(".service")
-            elif t.startswith("--artefact="):
-                out[t.split("=", 1)[1]] = unit.removesuffix(".service")
+        artefact = _launcher_option(_exec_tokens(unit, runner) or [], "--artefact")
+        if artefact:
+            out[artefact] = unit.removesuffix(".service")
     return out
 
 
+def _launcher_option(tokens: list, flag: str) -> str | None:
+    """The value of the launcher's own `flag`, read only before `--`: the job's command may carry
+    any token."""
+    head = tokens[:tokens.index("--")] if "--" in tokens else tokens
+    for i, t in enumerate(head):
+        if t == flag and i + 1 < len(head):
+            return head[i + 1]
+        if t.startswith(flag + "="):
+            return t.split("=", 1)[1]
+    return None
+
+
 def hand_off_queue(argv: list, job: str, *, cwd: str | None = None, runner=subprocess.run,
-                   launcher_cgroup: str | None = None, holds=()) -> str:
+                   launcher_cgroup: str | None = None, holds=(),
+                   records_path: Path | None = None) -> str:
     """Move a launch that has to WAIT into a transient unit of its own, and return that unit.
 
     THE DEFECT. `launch` gives the ADMITTED job a cgroup of its own; the wait for admission ran in
@@ -1127,6 +1136,17 @@ def hand_off_queue(argv: list, job: str, *, cwd: str | None = None, runner=subpr
     if detached is False:
         stop(unit, runner=runner)
         raise LaunchRefused(f"the queue was STOPPED because its detach did not hold: {why}")
+    # UNDER WHICH BOOT IT WAITS, so a restart that takes the queue unit is read as a death and not
+    # as an awaited file nobody is writing. Best-effort: a queue that is waiting is not stopped
+    # because its book could not be written; the cost is the old UNWATCHED reading, said here.
+    workdir = _launcher_option(argv, "--workdir") or cwd or os.getcwd()
+    try:
+        launch_liveness.record_queued(job, unit, _launcher_option(argv, "--artefact"),
+                                      log=log, workdir=str(Path(workdir).resolve()),
+                                      path=records_path)
+    except Exception as exc:  # noqa: BLE001 -- see the comment above
+        print(f"  . the queue book could not record {unit} ({exc}); a guest restart will read "
+              "its artefact as UNWATCHED, not DIED", file=sys.stderr)
     return unit
 
 

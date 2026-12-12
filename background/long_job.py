@@ -77,13 +77,19 @@ def heartbeat(name: str, *, done: int, total: int | None = None, state: str = "r
         "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "updated_epoch": int(time.time()),
         "heartbeat_seconds": float(heartbeat_seconds),
+        "boot_id": _boot_id(),
     }
     STATUS_PATH.parent.mkdir(parents=True, exist_ok=True)
     guard_live_ledger_write(STATUS_PATH, writer="long_job.heartbeat").write_text(json.dumps(payload, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return payload["jobs"][name]
 
 
-def verdict(record: dict, *, now: float | None = None) -> str:
+def _boot_id() -> str | None:
+    from background.launch_liveness import current_boot
+    return current_boot()["boot_id"]
+
+
+def verdict(record: dict, *, now: float | None = None, boot_id: str | None = None) -> str:
     """finished / failed / running / DIED — and the last is inferred, never reported.
 
     A job cannot tell anyone it has died. The only evidence is a record that still claims to be
@@ -92,6 +98,11 @@ def verdict(record: dict, *, now: float | None = None) -> str:
     state = record.get("state", "unknown")
     if state in ("finished", "failed"):
         return state
+    # A heartbeat from a boot that has ended is from a process that cannot still be running, however
+    # fresh its stamp: the guest restart of 12 Dec 09:31Z killed jobs between two beats.
+    stamped, now_boot = record.get("boot_id"), boot_id or _boot_id()
+    if stamped and now_boot and stamped != now_boot:
+        return "died"
     interval = float(record.get("heartbeat_seconds") or 120.0)
     age = (now if now is not None else time.time()) - float(record.get("updated_epoch") or 0)
     return "died" if age > interval * STALE_INTERVALS else "running"
