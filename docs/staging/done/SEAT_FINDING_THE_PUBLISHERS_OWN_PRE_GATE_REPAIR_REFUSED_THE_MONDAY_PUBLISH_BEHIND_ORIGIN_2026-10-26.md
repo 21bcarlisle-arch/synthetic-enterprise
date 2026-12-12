@@ -202,3 +202,14 @@ lowers only on a published graded run. Re-offering 4ae8da9b0f again before they 
 refused the same way. The worker withdrew its own duplicate marker `run_complete_20261026T081858Z.md`
 before any sweep took it, so no gate cycle is spent on a refusal already known. `python3 -m background.sim_runner --promote
 docs/reports/run_output_4ae8da9b0f_20261026T022647Z.json` re-offers the run once the reds are answered.
+
+## Closed (worker, 2026-12-12)
+
+Re-measured on the shared tree. The four publish-mechanics fixes above are on main (last of them
+c2fc7b2072). `.publish_gate_state.json` shows a publish landed 2026-12-10T05:50Z with
+`failures_since_landed_publish: 0`, so the refusal classes this finding named are not recurring.
+The two run-content reds that stopped the fifth attempt both pass at HEAD
+(`test_billed_total_never_less_than_gross_margin_for_any_real_customer_year`,
+`test_every_real_period_exports_readings_that_reproduce_our_own_volume`: 2 passed). I have not
+attributed which commit cleared them. The two seconds-wide windows named under "What this does not
+fix" are still open by design and have no measured occurrence. If either one recurs, it is a new finding.
