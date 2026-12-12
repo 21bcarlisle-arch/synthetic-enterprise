@@ -420,6 +420,7 @@ def build_monthly_bills(
     gas_advance_floor_nine_months: bool | None = None,
     bsc_blend_spar: float | None = None,
     same_period_estimate: bool | None = None,
+    void_days_to_owner: bool | None = None,
     payment_channel_at_feed=None,
     bill_issue_date_feed=simulated_bill_issue_date,
 ) -> list[dict]:
@@ -467,6 +468,8 @@ def build_monthly_bills(
         bsc_blend_spar = bsc_blend_spar_request(None)
     if same_period_estimate is None:
         same_period_estimate = same_period_estimate_request(None)
+    if void_days_to_owner is None:
+        void_days_to_owner = void_days_to_owner_request(None)
     return assemble_monthly_bills(
         all_records, SimulatedReadFeed(instructed_read_arm=instructed_read_arm),
         churned_ids=churned_ids, instruct_reads=instruct_reads,
@@ -474,6 +477,7 @@ def build_monthly_bills(
         gas_advance_floor_nine_months=gas_advance_floor_nine_months,
         bsc_blend_spar=bsc_blend_spar,
         same_period_estimate=same_period_estimate,
+        void_days_to_owner=void_days_to_owner,
         read_events_out=read_events_out,
         payment_channel_feed=simulated_payment_channel,
         payment_channel_at_feed=payment_channel_at_feed,
@@ -542,6 +546,15 @@ def same_period_estimate_request(policy) -> bool:
     from simulation.run_phase2b import CURRENT_POLICY
 
     return bool((policy or CURRENT_POLICY).bill_estimate_reads_the_same_period_first)
+
+
+def void_days_to_owner_request(policy) -> bool:
+    """Whether the incoming occupier's billing opens on their start date, leaving the void's days on
+    the owner's bills, by the company switch (`DecisionPolicy.bill_void_days_to_the_owner`, off by
+    default; home_moves.md s.8.9)."""
+    from simulation.run_phase2b import CURRENT_POLICY
+
+    return bool((policy or CURRENT_POLICY).bill_void_days_to_the_owner)
 
 
 def read_instruction_request(policy) -> bool:
@@ -651,6 +664,7 @@ def main(report_end: str | None = None, policy=None, instructed_read_arm: str = 
                                 gas_advance_floor_nine_months=gas_advance_floor_request(policy),
                                 bsc_blend_spar=bsc_blend_spar_request(policy),
                                 same_period_estimate=same_period_estimate_request(policy),
+                                void_days_to_owner=void_days_to_owner_request(policy),
                                 instructed_read_arm=instructed_read_arm)
     # N14: a catch-up on a bill the account pays on receipt, because its DD had ended, is capped at
     # 12 months; the first pass cannot know the spells, which are decided on its own bills.
@@ -661,6 +675,7 @@ def main(report_end: str | None = None, policy=None, instructed_read_arm: str = 
         gas_advance_floor_nine_months=gas_advance_floor_request(policy),
         bsc_blend_spar=bsc_blend_spar_request(policy),
         same_period_estimate=same_period_estimate_request(policy),
+        void_days_to_owner=void_days_to_owner_request(policy),
         instructed_read_arm=instructed_read_arm)
 
     # W5_1_banking_payment_rails L2->L3 (2026-07-12): the rails-timed DD

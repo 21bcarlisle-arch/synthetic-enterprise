@@ -327,6 +327,14 @@ class DecisionPolicy:
     #: Knowledge: how_a_supplier_shapes_an_estimate_for_an_unread_month.md section 5b.
     bill_estimate_reads_the_same_period_first: bool = False
 
+    #: (2026-12-12, B7/D48) the incoming occupier's billing opens on their start date: a wholly void
+    #: month is the owner's bill on its settled standing charge and stays out of the occupier's
+    #: estimated run and catch-up, and a month that straddles the void's end is estimated over the
+    #: occupied days only (`monthly_bill_assembly.build_monthly_bills`). Off until a book graded with
+    #: it on meets `docs/staging/records/SEAT_PREREG_VOID_DAYS_OFF_THE_OCCUPIERS_FIRST_BILL_2026-12-12.md`.
+    #: Knowledge: home_moves.md section 8.9.
+    bill_void_days_to_the_owner: bool = False
+
     #: C35 (2026-10-17): at a renewal, an advice action that costs us may travel with the smallest
     #: monthly rise on the Fixed Retention Tariff that brings our side to zero, capped by the
     #: headroom under the published default (`company.crm.next_best_action.price_retention_rise`).

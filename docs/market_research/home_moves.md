@@ -1539,6 +1539,88 @@ level shortfall first.
     walk, every moved leg's page balance is 0. Not changed: SYN-2016-139. It closes at 5.19 on both sides,
     attributed to repayment, not to ledger credit.
 
+
+### 8.9 The void and the incoming occupier's first bill (added 2026-12-12, before the build)
+
+*Why now:* on book 1f50f65dec, 91% of the +19,446 kWh over-bill on the 119 estimated move-in first bills
+sits on bills over days the home stood empty
+(`docs/staging/records/SEAT_PREREG_WHY_MOVE_IN_FIRST_BILLS_OVER_BILL_2026-12-12.md`). This section says
+who those days belong to, before the billing changes.
+
+*What the rules require [H].* There are three periods with three customers, and they must not be merged
+(`back_billing_and_liability.md` §9.1, from the consolidated electricity SLCs and the statutes):
+- **The outgoing tenant's tail.** It runs to the move-out date with two working days' notice, otherwise
+  to the earlier of two working days after notice or the day "any other person begins to own or occupy
+  the premises and takes a supply" (SLC 24.1, 24.2(a)).
+- **The void.** In electricity it is a deemed contract "with the occupier (or the owner if the premises
+  are unoccupied)" (Electricity Act 1989 Sch 6 para 3(1)). In gas it is "the consumer"; whether the
+  owner of an empty home is the gas consumer is a **GAP** (`back_billing_and_liability.md` §9.4 item 2).
+- **The incoming occupier.** Their deemed contract runs "as from the time … when he began so to supply"
+  them. Citizens Advice: "You don't have to pay for energy that was used before you moved in."
+
+So void energy and void standing charges belong to the owner (or the unnotified outgoing tenant). They
+never belong to the incoming occupier. A supplier that bills the run from the last read to "The
+Occupier" must split it at the move-in date (`back_billing_and_liability.md` §9.1, [D]).
+
+*What published practice says.* Search results only, not fetched, 2026-12-12; cited for practice and
+never for a number:
+- Letting-agent guidance for British Gas accounts (Alto support attachments, support.altosoftware.co.uk)
+  describes British Gas closing the void account, issuing "the final void bill" and opening the new
+  tenant's account. A read taken "within 5 days of the move date" is accepted as the opening or closing
+  read.
+- Consumer guides tell the tenant to give the supplier their move-in date and an opening read, and to
+  photograph the meter on the day they get the keys. Utility Warehouse: this "sets up your account and
+  ensures your first bill is accurate". Confused.com, OVO and Citizens Advice say the same: read the
+  meters on move day (§4).
+- The risk named in that guidance is the void being billed to the tenant when no read reached the
+  supplier. The Money Advice Trust's CfI response reports the same: "[tenants billed for a] period where
+  the property is empty and their tenancy has ended" (§2.4).
+
+*The opening read at a change of tenancy.* The change-of-tenancy read is what splits the void from the
+occupier: it closes the owner's void bill and opens the occupier's account at their move-in date.
+- On a smart meter in smart mode the supplier can take it remotely (§3).
+- Otherwise it is the tenant's or agent's read, or an estimate.
+- **GAP G8.20:** how often an opening read reaches the supplier at a domestic change of tenancy. No
+  published share was found.
+- **GAP G8.21:** where no read arrived, whether suppliers bill the void on an estimate at the meter
+  point's EAC, or deem it to have used nothing beyond the standing charge. No published practice was
+  found.
+
+*What a real supplier is told, and when.*
+- The incoming occupier's start date reaches the supplier from the occupier, or from a landlord's or
+  agent's notice (§3, and `back_billing_and_liability.md` §9.3).
+- **GAP** (`back_billing_and_liability.md` §9.4 item 5): how often, and how late, a supplier learns of a
+  void at all.
+
+*What our code does (2026-12-12, read from the code).*
+- `simulation/run_phase2b.py::_admit_incoming_occupant` opens the `OCC-` account on the move date.
+  `void_end` gives the occupier's start, and `as_void_row` turns the rows before it into the owner's
+  void rows (standing charge, 0 kWh, `void_owner_charge_gbp`).
+- `company/billing/monthly_bill_assembly.py::build_monthly_bills` partitions every row of the `OCC-`
+  account into its bills from the move date. A void month with no read is estimated at the registry
+  EAC over the void days (the `true_kwh == 0` branch), and joins the occupier's estimated run.
+- So the void's estimated energy reaches the occupier in two places. On a month that straddles the void
+  end, the occupier is asked for all of the estimate except the void's standing-charge share
+  (`arrears_engine.payer_ask_gbp`). At their first actual read, the catch-up nets the whole run,
+  void months included, against the occupier's account.
+- A wholly void month names no payer (`void_owner_share` 1.0), so nobody is asked for it. Its
+  estimate is still on the occupier's account record and in their catch-up.
+
+*Choices (the build behind `DecisionPolicy.bill_void_days_to_the_owner`, default off).*
+37. *The occupier's billing opens at their start date.* With the switch on, the company takes the rows
+    the world marks as the owner's void as what it was told: the void ran to the occupier's start
+    date. This assumes the supplier knew the start date by the time it billed the period (the GAP
+    above). It errs toward the supplier knowing more than it may.
+38. *A wholly void month is the owner's bill, on the void's settled charges.* The bill is the standing
+    charge and the 0 kWh the void settled, as if the change-of-tenancy read had closed it (G8.21). It
+    names no payer, as before. It stays out of the occupier's read history and estimated run, so their
+    catch-up never nets it.
+39. *A straddling month estimates the occupied days only.* The estimate's period starts on the
+    occupier's start date. The void rows keep their settled standing charge, and the occupier's
+    opening read is dated the day before their start.
+40. *Off, every bill is byte-identical.* Control:
+    `tests/company/billing/test_void_days_are_billed_to_the_owner_not_the_incoming_occupier.py`.
+
 ---
 
 ## Sources
@@ -1582,4 +1664,5 @@ level shortfall first.
 - Citizens Advice, *Moving home and dealing with your energy supply*, https://www.citizensadvice.org.uk/consumer/energy/energy-supply/moving-home-your-energy-supply/moving-home-dealing-with-your-energy-supply/; *Check if you're responsible for paying an energy bill*, https://www.citizensadvice.org.uk/consumer/energy/energy-supply/problems-with-your-energy-bill/check-if-youre-responsible-for-paying-an-energy-bill/; *Response to Ofgem's CfI*, 20 Jan 2026, https://www.citizensadvice.org.uk/policy/publications/citizens-advice-response-to-ofgems-call-for-input-on-tackling-debt-in-the/.
 - Money Advice Trust, *Response to Ofgem: Tackling energy debt in the supplier home moves process*, 20 Jan 2026, https://moneyadvicetrust.org/wp-content/uploads/2026/01/Money-Advice-Trust-response-to-Ofgem-Tackling-energy-debt-in-home-moves-consultation-paper.pdf.
 - CMA, *Energy Market Investigation Final Report*, 2016, Tables 8.5–8.6, §8.160–8.161 (via `docs/market_research/continuous_behavioural_engagement_w2_14.md` §2c).
+- Search results only (2026-12-12, §8.9), not fetched: Alto support attachments for British Gas void accounts, https://support.altosoftware.co.uk/hc/en-gb/article_attachments/6020404055327 (void account closed, final void bill, new tenant's account opened; reads within 5 days of the move date); Utility Warehouse, *How to set up energy bills when renting*, https://uw.co.uk/energy/guides/how-to-set-up-energy-bills-when-renting; Confused.com, *How to manage your energy if you rent your home*, https://confused.com/gas-electricity/guides/how-to-manage-your-energy-if-you-rent-your-home; OVO, *How to set up utilities when renting*, https://www.ovoenergy.com/guides/energy-guides/how-to-set-up-utilities-when-renting.
 - SSE Energy Solutions (business), *Refunds and credits*, https://www.sseenergysolutions.co.uk/customer-help-centre/help-and-advice/refunds-and-credits (a closing credit transferred to another account instead of refunded; §8.8e). EDF residential terms cl. 17.e and Ofgem's Supplier Licensing Review decision (17 Nov 2020) on SLC 27.8D are cited from `how_a_gb_domestic_book_splits_by_fuel_and_how_a_two_fuel_home_switches.md` §8b.

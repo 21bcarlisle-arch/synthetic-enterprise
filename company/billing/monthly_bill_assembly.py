@@ -714,6 +714,7 @@ def build_monthly_bills(
     gas_advance_floor_nine_months: bool = False,
     bsc_blend_spar: float | None = None,
     same_period_estimate: bool = False,
+    void_days_to_owner: bool = False,
 ) -> list[dict]:
     """Group the supplier's own settled records into one bill per customer per
     calendar month, in chronological order, via
@@ -838,6 +839,14 @@ def build_monthly_bills(
     the account's own read advance over the same calendar period in an earlier year
     (`same_period_advance`), shaped within that advance by the profile. Every other route stands
     where no such advance is held. Off by default, and off nothing here reads it.
+
+    `void_days_to_owner` (2026-12-12, B7/D48; home_moves.md s.8.9): the incoming occupier's billing
+    opens on their start date, the day the rows the world settled as the owner's void
+    (`void_owner_charge_gbp`) end. A wholly void month is billed on its settled standing charge, names
+    no payer as before, and stays out of the occupier's reads, estimated run and catch-up. A month
+    that straddles the void's end is estimated over the occupied days only, and the occupier's opening
+    read is dated the day before their start. Off by default, and off every bill is byte-identical.
+    The supplier is taken to know the start date by the time it bills the period (the page's GAP).
     """
     if bsc_blend_spar is not None:  # refused at the door, not at the first hold-route month
         refuse_spar_outside_the_range(bsc_blend_spar)
@@ -901,6 +910,11 @@ def build_monthly_bills(
         # The date this account was first held: EBSS goes to whoever held it at 00:00 on the 1st
         # (`held_at_midnight_on_the_first`), so every bill carries it for the amount paths.
         account_held_from = min(r["settlement_date"] for r in months[min(months)])[:10]
+        if void_days_to_owner:
+            # The occupier holds the account from their start date, not the owner's void before it.
+            occupied = [r["settlement_date"] for rows in months.values() for r in rows
+                        if "void_owner_charge_gbp" not in r]
+            account_held_from = min(occupied)[:10] if occupied else account_held_from
         pending_estimated_run: list[dict] = []
         sorted_months = sorted(months)
         for month_idx, month in enumerate(sorted_months):
@@ -915,9 +929,19 @@ def build_monthly_bills(
                 customer_id, true_bill["period_end"], meter_type,
                 true_bill["total_consumption_kwh"], consecutive_estimated,
             )
-            if not register_reads:  # the change-of-supply opening read
+            # The owner's void rows this month, under `void_days_to_owner`; none with it off.
+            void_rows = ([r for r in months[month] if "void_owner_charge_gbp" in r]
+                         if void_days_to_owner else [])
+            void_month = bool(void_rows) and len(void_rows) == len(months[month])
+            # The occupier's first day in a month that straddles the void's end; None otherwise.
+            occupied_from = (
+                min(r["settlement_date"] for r in months[month]
+                    if "void_owner_charge_gbp" not in r)[:10]
+                if void_rows and not void_month else None)
+            if not register_reads and not void_month:  # the change-of-supply opening read
                 register_reads.append(
-                    (date.fromisoformat(true_bill["period_start"]) - timedelta(days=1), 0.0))
+                    (date.fromisoformat(occupied_from or true_bill["period_start"])
+                     - timedelta(days=1), 0.0))
             # The instruction was raised on the last bill, the visit falls in this period.
             instructed = instruct_reads and read_instruction_due(
                 consecutive_estimated, payment_channel, fuel=commodity)
@@ -941,7 +965,15 @@ def build_monthly_bills(
                     customer_id, true_bill["period_end"], meter_type,
                     true_bill["total_consumption_kwh"], consecutive_estimated,
                 )
-            if payment_channel == PREPAYMENT_CHANNEL:
+            if void_month:
+                # The owner's void month: its settled standing charge and the 0 kWh the void used,
+                # as the change-of-tenancy read closes it (G8.21). It names no payer
+                # (`void_owner_share` 1.0) and no read, estimate or catch-up of the occupier's sees it.
+                bill = _annotate_billing_basis(true_bill, event, true_bill)
+                bill["void_billed_to_owner"] = True
+                if event.status == "estimated":
+                    bill["estimated_consumption_kwh"] = true_bill["total_consumption_kwh"]
+            elif payment_channel == PREPAYMENT_CHANNEL:
                 # Paid at the meter before use: no estimate, no catch-up, no credit bill. The read
                 # event still stands for settlement and the read duty, which reads it separately.
                 bill = _charged_at_the_meter(true_bill, event)
@@ -1121,7 +1153,7 @@ def build_monthly_bills(
                 # whole run plus this month, never this month's settlement kWh, which no read gave
                 # (R3, test_the_estimate_window_holds_only_what_the_meter_told_the_supplier.py).
                 read_from = (pending_estimated_run[0]["period_start"] if pending_estimated_run
-                             else true_bill["period_start"])
+                             else occupied_from or true_bill["period_start"])
                 if economy_7:
                     advance_by_register = _economy_7_register_kwh(months[month])
                     for p in pending_estimated_run:
@@ -1147,7 +1179,7 @@ def build_monthly_bills(
                 # shaped by the published seasonal profile, or before its first read the registry
                 # EAC/AQ it was handed on registration, spread by the same profile. The feed reports
                 # only that no read arrived.
-                period = (date.fromisoformat(true_bill["period_start"]),
+                period = (date.fromisoformat(occupied_from or true_bill["period_start"]),
                           date.fromisoformat(true_bill["period_end"]))
                 min_advance_days = (GAS_AQ_MIN_ADVANCE_DAYS
                                     if gas_advance_floor_nine_months and commodity == "gas"
