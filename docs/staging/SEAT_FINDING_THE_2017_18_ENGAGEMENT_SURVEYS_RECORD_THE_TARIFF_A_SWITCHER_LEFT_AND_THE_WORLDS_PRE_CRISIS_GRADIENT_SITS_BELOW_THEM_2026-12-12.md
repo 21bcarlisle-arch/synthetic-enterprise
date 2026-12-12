@@ -88,7 +88,7 @@ under F11. The world's 2017 F is 0.66. That is the young book's first-term fixes
 implied ratio of 0.31–0.40 is printed and is not graded. The realised 2018 ratio (0.86–1.0) is above the drawn decade figure (0.53).
 That is 56 leavers on one seed, and no claim is made about the difference.
 
-**Reading, at the strength it earns.** The world's pre-crisis gradient is low *in the hazard*, not in how a leaver is classified. Against the
+**Reading, at the strength it earns.** The world's pre-crisis gradient is low *in the hazard*, not in how a leaver is classified. *(Corrected 12 Dec, K8 page `docs/market_research/the_pre_crisis_split_between_the_fix_end_and_default_drift_hazards_2026-12-12.md`: "in the hazard" overstated it. The book's default stock has no long-stayers, and that accounts for between a fifth and a third of the gap. The Q11 banner measures a misreport rate of m = 0.30–0.36, which, carried fully into recall, puts the world's 2018 ratio of 0.80 inside the survey's corrected bounds of 0.61–2.00. No world value moves.)* Against the
 contract-state F it is below the survey's range in the one clean year. Against the conservative self-report pairing it sits at the
 bottom of the range. Self-report bias still runs in the direction that flatters the survey (reason 1), so this stays LATENT and not
 BLOCKING. It is now a fidelity question about the world's pre-crisis split between the fix-end hazard and the default-drift hazard, and it

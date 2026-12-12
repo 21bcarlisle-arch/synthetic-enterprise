@@ -597,7 +597,7 @@ figure: an end-of-fixed-term notice was the prompt for **36%** of supplier switc
   SwitTa asks, on book `390df04279`, one seed. 0.375 of external leavers left a fix (N = 0, both waves). That rises to 0.41–0.44 when a leaver
   within six weeks of a roll is counted as fixed. In 2018 the world's F (0.41) matches the published share, so the implied ratio is 0.86–1.0.
   Against the published-share row that is below its range (1.5–3.5). It sits at the bottom of the own-share row. The gap is in the hazard,
-  not in how a leaver is classified. The result is in the finding's MEASURED section.
+  not in how a leaver is classified. The result is in the finding's MEASURED section. **K8 reading, 12 Dec:** `the_pre_crisis_split_between_the_fix_end_and_default_drift_hazards_2026-12-12.md` measures the misreport (m = 0.30–0.36) from Q11 against the contract share and finds the book's default stock has no long-stayers. No world value moves.
 - **2019's SwitTa exists in Ofgem's microdata** ("raw data … on request"). Asking for it is a request to a real organisation (G5), so it is
   recorded as a GAP and not acted on.
 
