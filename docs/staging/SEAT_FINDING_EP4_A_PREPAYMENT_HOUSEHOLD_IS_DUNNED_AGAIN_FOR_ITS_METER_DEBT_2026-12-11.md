@@ -202,3 +202,31 @@ deduction harness's `_run(1.0)`, run from the repo root.
   Three mutations each red one: the seam ignoring the leaving, the later of pause and leaving taken, and
   the close not told. The queued switch-on book runs at 59f1bbda0 and does NOT carry this.
 B1 stays open: the run-loop lag, B1c and A all wait on the switch-on book's `meter_accounts.json`.
+
+**A built: a meter fitted inside a walk posts its deductions at each step (2026-12-11, night worker tick).**
+The previous tick held A until the book's numbers were in. That book is still queued behind memory: the two
+EP5 books and an 11.2 GB job sit ahead of it, and the "landings first" pids in its log are recycled. A is the
+same class as the `_meter_carried` dating fix, and that fix was built without a book, so A was built on the
+harness. The mechanism, read in the code: `advance` posts deductions at the top of a walk only for a meter
+that already exists. A meter fitted by a step INSIDE the walk has its deductions posted after the last step,
+so a closed-account write-off later in that walk counts them as owed. Harness before the fix
+(`/var/tmp/ep4-a/probe.py`): 7 of 8 moved accounts wrote off exactly what the meter took, GBP 873.36. 012
+wrote off 83.54, so GBP 956.90 in all. After the fix: 0. Built: `CollectionsJourneyDesk._post_meter_deductions`
+(split out of `_read_meter_recoveries`). Before each step, it posts the deductions valued by that step's
+day, capped at the day before the walk's end. That cap matters because a moratorium pause found at the end
+stops deductions from that day on. Unmoved accounts are still written off, each to a balance of 0.00.
+Control: `test_a_write_off_never_takes_what_the_meter_already_recovered`. It asserts that no write-off leaves
+the account in credit on its own day, and it includes a leg showing write-offs still happen. Two mutations
+each red it: dropping the per-step post, and posting only through the walk's start.
+**Corrected before landing.** The first cut set the read cursor to the row count of each read. A step
+reads to an earlier day than the walk's top, so the cursor went backwards and the walk's end posted the
+same deductions again: GBP 170 on a GBP 100 debt. The commit gate refused that version on the B1b switch-on
+control (opened on 75 at day 153, not 60 at day 1). The cursor now never moves backwards, and that control
+reds on the old line.
+**What this shows about B1c.** 012 now ends GBP 253.02 in credit (billed 1,440, credits 1,693.02). The old
+write-off had hidden part of that. The surplus is B1c: pre-move late successes and the meter both repaid one
+debt. That is now on the ledger rather than inferred. It is still unbuilt, and its book count waits on
+`meter_accounts.json`.
+**Book effect not measured.** In a book, walks are about monthly, so the move and a later step share a walk
+only within that month. The queued switch-on book (`59f1bbda0`) does not carry this fix. Still open: the
+run-loop lag, B1c, and switching the ladder default-on. B1 stays open.

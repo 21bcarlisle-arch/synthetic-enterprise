@@ -896,6 +896,11 @@ class CollectionsJourneyDesk:
             return (after is None or d > after) and d <= through
 
         for on in sorted(d for d in movers if _in_window(d)):
+            # A meter fitted earlier in THIS walk missed the read above, and the one below comes after
+            # every step: a write-off a year on counted its deductions as owed (EP4 A, 7 of 8 harness
+            # accounts wrote off exactly what the meter took).
+            # Not past the day before `through`: a moratorium the end asks about pauses from then.
+            self._post_meter_deductions(account_id, min(on, through - dt.timedelta(days=1)))
             if _closed_by(on) and self._write_off_if_closed(account_id, segment, ledger, on):
                 continue
             if account_id not in self._open and on not in openers:
@@ -1194,6 +1199,17 @@ class CollectionsJourneyDesk:
         self._read_supply_events(account_id, through)  # 27A.1: read at every advance on the meter
         if account_id not in self.meter_recovery_paused:
             self._pause_recovery(account_id, through, segment)
+        self._post_meter_deductions(account_id, through)
+
+    def _post_meter_deductions(self, account_id: str, through: dt.date) -> None:
+        """Post each deduction the meter took by `through` that is not yet posted, each once. No pause
+        is asked: a step inside a walk posts only cash valued by its own day, and the walk's end
+        asks the pause after, and a step posts no later than the day before the end, which is the
+        earliest day that pause can stop."""
+        meter = self._meters.get(account_id)
+        if meter is None or self._plan_offers is None:
+            return
+        moved_on, debt, read, _recovered = meter
         rows = self._plan_offers.get_meter_recoveries(
             account_id, moved_on.isoformat(), debt, through.isoformat())
         for n, row in enumerate(rows[read:], read + 1):
@@ -1201,7 +1217,9 @@ class CollectionsJourneyDesk:
             self._post_cash(account_id, row["amount_gbp"], due, f"meter:{account_id}:{n}")
             self._meter_deductions.setdefault(account_id, []).append((due, row["amount_gbp"]))
             meter[3] += row["amount_gbp"]
-        meter[2] = len(rows)
+        # Never backwards: a step reads to an earlier day than the walk's top did, and a cursor set
+        # back to that shorter count posted the same deductions again (GBP 170 on a GBP 100 debt).
+        meter[2] = max(read, len(rows))
 
     def _pause_recovery(self, account_id: str, on: dt.date, segment: Optional[Segment]) -> None:
         """Ask `may_take(METER_RECOVERY)` on `on`; refused, lodge a pause through the world door

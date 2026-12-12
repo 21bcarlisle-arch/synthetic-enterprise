@@ -14,6 +14,9 @@ What each control names as its own defect:
   * `test_bills_after_the_move_are_paid_before_use` -- the account moved but still billed as credit:
     it would fail a DD on a meter.
   * `test_a_lump_for_a_bill_before_the_move_is_withdrawn` -- the same arrears repaid twice, by lump and meter.
+  * `test_a_write_off_never_takes_what_the_meter_already_recovered` -- a meter fitted inside a walk
+    posts its deductions after every step of it, so a closed-account write-off later in that walk
+    writes off debt the meter has taken (EP4 A: 7 of 8 moved accounts wrote off exactly that).
 """
 from __future__ import annotations
 
@@ -142,3 +145,22 @@ def test_closing_an_account_tells_the_meter_the_last_day_supplied():
     ends = triad._household_plans._supply_ended
     assert ends.get("ACC-RESI00007") == date(2024, 2, 20)
     assert "ACC-RESI00008" not in ends, "no last day supplied was told, so none may be assumed"
+
+
+def test_a_write_off_never_takes_what_the_meter_already_recovered(on_run):
+    # The harness bills 2020 only and walks to the end of 2021, so every account closes, and a meter
+    # fitted after its last bill is fitted inside the walk that reaches the write-off date.
+    written = {}
+    for i in range(40):
+        account_id = f"ACC-RESI{i:05d}"
+        events = on_run._consumer.ledger_book.ledger(account_id).events()
+        for wo in (e for e in events if "WRITE_OFF" in str(e.event_type)):
+            balance = sum(e.amount_gbp if e.event_type.is_debit else -e.amount_gbp
+                          for e in events if e.valid_time <= wo.valid_time)
+            written.setdefault(account_id in on_run._household_plans._meters, []).append(
+                (account_id, wo.valid_time, round(balance, 2)))
+    # The guard can be taken: accounts that never moved are still written off.
+    assert written.get(False), "nothing was written off: a desk that never writes off passes the rest"
+    assert on_run._household_plans._meters, "no account moved, so the meter leg is never asked"
+    in_credit = [w for rows in written.values() for w in rows if w[2] < -0.005]
+    assert not in_credit, f"written off into credit on its own day (meter cash posted late): {in_credit}"
