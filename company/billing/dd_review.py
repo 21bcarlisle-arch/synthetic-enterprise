@@ -51,15 +51,67 @@ def priced_annual_inc_vat_at_rates(
     unit_rate_per_mwh_ex_vat: float,
     standing_charge_per_day_ex_vat: float,
     billed_adjustments: float = 0.0,
+    fuel: str | None = None,
+    period_start: date | None = None,
 ) -> float:
     """`X`: the annual figure `consumption_at_rates_in_force` prices, before rounding to a monthly
     amount -- the completed year's billed kWh and days at the rates in force from the review date,
     grossed for VAT, plus any catch-up billed in the year. Exported so a reader of the figure (the
     DD book's own legs tool) prices the SAME number `reviewed_standing` does, rather than carrying
-    a second copy of the arithmetic -- the VAT-rule shape of five implementations and one bug."""
-    from company.compliance.domain_invariants import vat_rate_for_segment
-    ex_vat = annual_kwh / 1000.0 * unit_rate_per_mwh_ex_vat + days * standing_charge_per_day_ex_vat
-    return ex_vat * (1.0 + vat_rate_for_segment("resi")) + billed_adjustments
+    a second copy of the arithmetic -- the VAT-rule shape of five implementations and one bug.
+
+    VAT is read per day of the year being priced (`fuel`, `period_start`; see `_gross_by_day`)."""
+    return _gross_by_day(
+        annual_kwh=annual_kwh, total_days=days, known_days=days,
+        unit_rate_known_per_mwh_ex_vat=unit_rate_per_mwh_ex_vat,
+        unit_rate_forward_per_mwh_ex_vat=unit_rate_per_mwh_ex_vat,
+        standing_charge_per_day_ex_vat=standing_charge_per_day_ex_vat,
+        fuel=fuel, period_start=period_start,
+    ) + billed_adjustments
+
+
+def _gross_by_day(
+    *,
+    annual_kwh: float,
+    total_days: int,
+    known_days: int,
+    unit_rate_known_per_mwh_ex_vat: float,
+    unit_rate_forward_per_mwh_ex_vat: float,
+    standing_charge_per_day_ex_vat: float,
+    fuel: str | None,
+    period_start: date | None,
+) -> float:
+    """The forecast year's supply, ex-VAT, grossed for the VAT in force on each of its days.
+
+    The year's kWh is spread evenly over its days and each day is grossed at its own rate, so a
+    year straddling the domestic-electricity zero rate (2026-10-01..2027-06-30, commons'
+    `uk_vat_rates.json`) carries VAT on its out-of-window days only. HMRC taxes a supply at the rate
+    in force when the energy is used, but this is a FORECAST of a year, not a bill. Even spreading
+    is a modelling choice: the window holds the winter, so it understates the zero-rated share of
+    an electricity year. Weighting by season is a GAP. Without `fuel` and `period_start` the year
+    is grossed at the undated band, which is right for every year inside 2016-2025. One without the
+    other is refused, as `vat_rate_for_segment` refuses half a date."""
+    from company.compliance.domain_invariants import vat_rate_for_segment, vat_rates_by_day
+    if (fuel is None) != (period_start is None):
+        raise ValueError(f"a priced year needs both fuel and period_start, or neither "
+                         f"(got fuel={fuel!r}, period_start={period_start!r})")
+    known_days = max(0, min(total_days, known_days))
+    forward_days = total_days - known_days
+    rates = (vat_rates_by_day("resi", fuel=fuel, start=period_start, days=total_days)
+             if fuel is not None else [vat_rate_for_segment("resi")])
+    if len(set(rates)) == 1:
+        # One rate all year (every year of 2016-2025): the year's arithmetic, unchanged to the bit,
+        # so a review the dates do not touch cannot round differently.
+        blended_rate = (
+            known_days * unit_rate_known_per_mwh_ex_vat + forward_days * unit_rate_forward_per_mwh_ex_vat
+        ) / total_days
+        ex_vat = annual_kwh / 1000.0 * blended_rate + total_days * standing_charge_per_day_ex_vat
+        return ex_vat * (1.0 + rates[0])
+    mwh_per_day = annual_kwh / 1000.0 / total_days
+    known = sum(1.0 + v for v in rates[:known_days])
+    forward = sum(1.0 + v for v in rates[known_days:])
+    return (mwh_per_day * (known * unit_rate_known_per_mwh_ex_vat + forward * unit_rate_forward_per_mwh_ex_vat)
+            + standing_charge_per_day_ex_vat * (known + forward))
 
 
 def _recommended_monthly_at_rates(
@@ -90,6 +142,8 @@ def priced_annual_inc_vat_blended(
     unit_rate_forward_per_mwh_ex_vat: float,
     standing_charge_per_day_ex_vat: float,
     billed_adjustments: float = 0.0,
+    fuel: str | None = None,
+    period_start: date | None = None,
 ) -> float:
     """`X` for `own_forecast_plus_balance`, before the balance addition and before rounding: the
     trailing-12-month billed kWh and days, priced at the account's own known rate for the days its
@@ -97,14 +151,13 @@ def priced_annual_inc_vat_blended(
     forward estimate for the days beyond it, grossed for VAT, plus any in-year catch-up.
     `known_days == total_days` collapses this to `priced_annual_inc_vat_at_rates` -- the shape when
     no term boundary falls inside the forecast year, or none is supplied."""
-    from company.compliance.domain_invariants import vat_rate_for_segment
-    known_days = max(0, min(total_days, known_days))
-    forward_days = total_days - known_days
-    blended_rate = (
-        known_days * unit_rate_known_per_mwh_ex_vat + forward_days * unit_rate_forward_per_mwh_ex_vat
-    ) / total_days
-    ex_vat = annual_kwh / 1000.0 * blended_rate + total_days * standing_charge_per_day_ex_vat
-    return ex_vat * (1.0 + vat_rate_for_segment("resi")) + billed_adjustments
+    return _gross_by_day(
+        annual_kwh=annual_kwh, total_days=total_days, known_days=known_days,
+        unit_rate_known_per_mwh_ex_vat=unit_rate_known_per_mwh_ex_vat,
+        unit_rate_forward_per_mwh_ex_vat=unit_rate_forward_per_mwh_ex_vat,
+        standing_charge_per_day_ex_vat=standing_charge_per_day_ex_vat,
+        fuel=fuel, period_start=period_start,
+    ) + billed_adjustments
 
 
 def _recommended_monthly_forecast_plus_balance(
@@ -333,12 +386,16 @@ def priced_annual_for_review(
     billed_adjustments = sum(float(b.get("catchup_adjustment_gbp") or 0.0)
                              + float(b.get("catchup_vat_gbp") or 0.0)
                               for b in completed if b.get("catchup_applied"))
+    # The year being priced runs from the review date, at the fuel on the bill. A bill without its
+    # fuel cannot be dated, so it is grossed at the undated band rather than guessed electricity.
+    fuel = first_of_new.get("commodity")
+    dated = {"fuel": fuel, "period_start": _review_date(first_of_new) if fuel else None}
     if rule == "consumption_at_rates_in_force":
         return priced_annual_inc_vat_at_rates(
             annual_kwh=annual_kwh, days=days,
             unit_rate_per_mwh_ex_vat=float(unit),
             standing_charge_per_day_ex_vat=float(sc),
-            billed_adjustments=billed_adjustments,
+            billed_adjustments=billed_adjustments, **dated,
         ), True
     # own_forecast_plus_balance
     known_days = days
@@ -352,7 +409,7 @@ def priced_annual_for_review(
         unit_rate_known_per_mwh_ex_vat=float(unit),
         unit_rate_forward_per_mwh_ex_vat=forward_rate,
         standing_charge_per_day_ex_vat=float(sc),
-        billed_adjustments=billed_adjustments,
+        billed_adjustments=billed_adjustments, **dated,
     ), True
 
 

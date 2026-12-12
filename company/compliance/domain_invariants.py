@@ -29,7 +29,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from math import isfinite
 from typing import Optional
@@ -1363,6 +1363,15 @@ def vat_rate_for_segment(
             if ex_fuel == fuel and start <= on <= end:
                 return rate
     return VAT_RESIDENTIAL.value if segment == "resi" else VAT_SME.value
+
+
+def vat_rates_by_day(segment: str, *, fuel: str, start: date, days: int) -> list[float]:
+    """The VAT rate in force on each of `days` days from `start`, for a figure that prices a
+    PERIOD rather than one day (an annual DD estimate, a year's tariff comparison). One date is the
+    wrong answer for a year that straddles a dated exception, so the year is read day by day;
+    `start` and `fuel` are required, so this reader cannot be called undated."""
+    return [vat_rate_for_segment(segment, fuel=fuel, on=start + timedelta(days=i))
+            for i in range(max(0, int(days)))]
 
 
 def check_vat(

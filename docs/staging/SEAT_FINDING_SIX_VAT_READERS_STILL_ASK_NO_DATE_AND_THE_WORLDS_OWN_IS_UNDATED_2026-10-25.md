@@ -48,3 +48,23 @@ and `monthly_bill_assembly`. In this landing, the two readers that price a singl
   today.
 - `tariff_comparison` lines 34/40 are an undated segment default. Its callers need the date.
 - The world's `DOMESTIC_VAT_RATE` has six readers in `simulation/`, which is sim-lane work.
+
+## Every company reader is dated, 2026-12-12 (delivery seat)
+
+- `dd_review.priced_annual_inc_vat_at_rates` and `_blended` take `fuel=` and `period_start=`. They
+  read VAT one day at a time through the new `domain_invariants.vat_rates_by_day`, and
+  `priced_annual_for_review` passes the bill's `commodity` and the review date. At real inputs
+  (2,700 kWh, £240/MWh, 50p/day): a £872.03 electricity year starting 2026-10-01 becomes £840.97,
+  with 273 of its 365 days zero-rated. A year straddling either edge becomes £851.32 or £851.43.
+  Gas, a 2024 year and a year starting 2027-07-01 come out unchanged to the bit, so no
+  2016-2025 run moves. Spreading kWh evenly understates the zero-rated share, because the window
+  holds the winter. Weighting by season is a GAP.
+- `tariff_comparison._vat_rate` averages the 365 days from `as_of_date`. `unit_rate_from_forward`
+  no longer has the undated default argument it computed at import time.
+- The class control is `tests/architecture/test_every_company_vat_reader_can_be_asked_the_date.py`.
+  Every company/saas call to `vat_rate_for_segment` must pass `on=`, or sit in a function that also
+  reads a dated rate. Reverting any of the four readers turns it red, and so did reverting
+  tariff_comparison on disk.
+
+**Only the world reader remains:** `simulation/price_cap_enforcement.DOMESTIC_VAT_RATE` and its
+readers. That is sim-lane work and is not done here. It stays open as this finding's last leg.

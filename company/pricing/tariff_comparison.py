@@ -9,7 +9,9 @@ Epistemic constraint: uses only observable forward prices. No simulation
 internals, no SIM cost parameters, no hedge fraction knowledge.
 """
 
-from company.compliance.domain_invariants import vat_rate_for_segment
+from datetime import date
+
+from company.compliance.domain_invariants import vat_rates_by_day
 
 STANDING_CHARGE_RESI_P_PER_DAY = 53.0   # Ofgem average 2024 (published)
 STANDING_CHARGE_SME_P_PER_DAY = 60.0
@@ -30,16 +32,22 @@ def _standing_charge(segment: str) -> float:
     return STANDING_CHARGE_RESI_P_PER_DAY
 
 
-def _vat_rate(segment: str) -> float:
-    return vat_rate_for_segment(segment)
+def _vat_rate(segment: str, as_of_date: str) -> float:
+    """The VAT over the year the comparison prices (`annual_cost_gbp`'s 365 days from `as_of_date`),
+    read day by day and averaged, so a year straddling the domestic-electricity zero rate carries
+    VAT on its out-of-window days only. Every option here is electricity."""
+    rates = vat_rates_by_day(segment, fuel="electricity", start=date.fromisoformat(as_of_date[:10]),
+                             days=365)
+    return sum(rates) / len(rates)
 
 
 def unit_rate_from_forward(
     forward_gbp_per_mwh: float,
-    markup_pct: float = 8.0,
-    vat_rate: float = vat_rate_for_segment("resi"),
+    markup_pct: float,
+    vat_rate: float,
 ) -> float:
-    """Unit rate in pence per kWh (inc VAT) from a forward price in £/MWh."""
+    """Unit rate in pence per kWh (inc VAT) from a forward price in £/MWh. Both are required: the
+    markup is each option's own, and the VAT depends on the date (`_vat_rate`)."""
     base_gbp_per_kwh = forward_gbp_per_mwh / 1000.0
     with_markup = base_gbp_per_kwh * (1 + markup_pct / 100.0)
     with_vat = with_markup * (1 + vat_rate)
@@ -65,7 +73,7 @@ def compare_tariffs(
     standing_charge_p_per_day, estimated_annual_cost_gbp.
     """
     sc = _standing_charge(segment)
-    vat = _vat_rate(segment)
+    vat = _vat_rate(segment, as_of_date)
     results = []
     for name, term_months, markup_pct in _TARIFF_OPTIONS:
         fwd = sim_interface.get_forward_price("electricity", as_of_date, term_months=term_months)
