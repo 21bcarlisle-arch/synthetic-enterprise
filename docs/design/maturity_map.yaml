@@ -1622,7 +1622,7 @@
   lane: E_finance_treasury
   value_stream: meter_to_cash
   epoch: 4
-  level_current: 1   # 2026-10-15 L0->L1 SELF-CERTIFIED: provision built, control grades it; learned one lags 3q (WORKER_FINDING_THE_ROLL_RATE_PROVISION_*)
+  level_current: 1   # not L2: forecast-as-charge switch built off 2026-12-12, its quarterly grade waits on one run (SEAT_FINDING_E6_THE_FORECAST_*)
   level_target: 2
   loop_stage: build
   # MINTED 2026-10-14. C9 (canon v4): steps 3 and 5 run through one payment and debt engine;

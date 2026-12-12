@@ -1995,3 +1995,43 @@ lowers margins and errs against our own thesis, which is the safe direction (F11
 re-keyed to the property: the matrix is nearer the held-back loss than the published stock, and the
 outcome trails arrears at least as far as the matrix does
 (`tests/company/finance/test_the_provision_charges_expected_loss_as_arrears_build.py`).
+
+## Booking the forecast as the charge, behind a switch (2026-12-12)
+
+*Amends "An expected-loss provision from a forward cash forecast" (2026-10-11) with the choices of the
+build that lets the forecast be the figure a run books. No new rule is read: the rules quoted in that
+section and in s.2.1-2.2 stand. Code: `company.finance.bad_debt_provision.with_forecast_provision`,
+switch `FORECAST_PROVISION_CHARGE`, shipped off; read by `PaymentObservationConsumer.provision_stock`.*
+
+**What changes with the switch on.** The stock the run books (`provision_gbp`) is the sum of the
+per-account expected loss of the forward cash forecast at that date, early warning off. The charge for
+a period is then what it already was, read off two stocks: the movement, plus write-offs less
+recoveries (Ofgem App. 2, May 2025, para 3.14; `crisis_bad_debt_validator` `ifrs9_charge`). The
+aged-band stock is kept beside it as `aged_band_provision_gbp`, so one ledger grades both. Off, the
+stock is byte-identical to before.
+
+**Choices the build makes, and why.**
+1. *The forecast replaces the stock, not the charge.* IFRS 9 books the change in the loss allowance
+   (5.5.8); a charge computed some other way would not reconcile with the balance sheet.
+2. *Early warning stays off.* Its lifts are learned and the book has not yet been shown to resolve
+   them (section "Early warning ...", GAPs); the first question is whether the forecast alone moves.
+3. *A live account with no method on the register is unprovisioned, its receivable published with the
+   reason* -- the aged band's convention for a live row with no published rate, so both charges sum
+   the same kind of money.
+4. *An owing account the book cannot yet forecast makes the whole stock None, with the reason.* A
+   partial sum read as the book's would assert zero for the accounts left out (K2), and in a crisis
+   the unresolved missed states are the new ones. A None stock carries no overlay. NAMED GAP: the
+   validator reads a None stock as 0.0 (`charged`), so a run with the switch on must be read with that
+   in mind until the validator drops None stocks.
+5. *The overlays, if on, gross onto the forecast's stock.* B5.5.52's overlay answers conditions the
+   history did not hold; the forecast is still learned from history, so it does not replace them.
+
+**GAP: how a GB supplier's booked charge relates to a per-account cash forecast.** No supplier
+publishes whether its charge is a matrix, a forecast, or both; Centrica describes a matrix plus
+overlays (s.2.2). The switch is how the run tests the alternative, not a claim of practice.
+
+**What is being asked first.** Does the forecast's charge rise in the quarter the book's arrears
+build, and by more than the aged band's against its 2016-19 base? Pre-registered in
+`docs/staging/records/SEAT_PREREG_E6_THE_FORECAST_CHARGE_AGAINST_THE_AGED_BAND_QUARTERLY_2021_23_2026-12-12.md`.
+On the stepped test book the forecast charges GBP 1,155 in the step quarter against the band's
+GBP 374, then releases as the accounts resume paying.

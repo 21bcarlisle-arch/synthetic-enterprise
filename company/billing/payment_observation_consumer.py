@@ -2394,6 +2394,12 @@ class PaymentObservationConsumer:
         from company.pricing.default_belief import provision_stock
 
         out = provision_stock(self.ledger_book, on=on, payment_method_of=payment_method_of)
+        if bad_debt_provision.FORECAST_PROVISION_CHARGE:
+            out = bad_debt_provision.with_forecast_provision(
+                out, self.ledger_book, on=on, payment_method_of=payment_method_of)
+            if out["provision_gbp"] is None:
+                # Nothing to gross an overlay onto: the stock says it cannot tell, and why.
+                crisis_overlay = arrears_overlay = False
         if arrears_overlay:
             arrears = bad_debt_provision.arrears_overlay_share(
                 self.ledger_book, on, memo=self.__dict__.setdefault("_arrears_series_memo", {}))

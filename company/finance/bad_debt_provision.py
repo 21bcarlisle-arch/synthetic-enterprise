@@ -18,6 +18,11 @@ TWO THINGS LIVE HERE, AND ONLY THE SECOND IS FORWARD-LOOKING IN IFRS 9's SENSE.
   The page's section "The arrears-per-account signal" (2026-10-24), choices 1-3, 4(a) and 5. Default
   off: `DecisionPolicy.provision_arrears_overlay` (on 2026-10-25, off again 2026-10-26 when the
   second seed failed leg (c)).
+- `with_forecast_provision`: the stock the run books, and so the IFRS 9 charge read off two of them,
+  taken as the per-account expected loss of the forward cash forecast
+  (`cash_forecast_provision.book_provision`, early warning off) instead of the aged-band rates. The
+  page's section "Booking the forecast as the charge" (2026-12-12). Shipped off:
+  `FORECAST_PROVISION_CHARGE`.
 """
 from __future__ import annotations
 
@@ -480,3 +485,43 @@ def with_crisis_overlay(stock: dict, on: dt.date, arrears: Optional[dict] = None
         overlay.update(cap_share=round(cap_share, 4), driver=driver, arrears=arrears)
     return {**stock, "matrix_provision_gbp": stock["provision_gbp"], "provision_gbp": total,
             "crisis_overlay": overlay}
+
+
+# --- The forecast as the booked charge (2026-12-12) -------------------------------------------------
+
+#: SHIPPED OFF. With it on, the company's provision reader (`PaymentObservationConsumer.provision_stock`)
+#: books the forward-cash-forecast expected loss as `provision_gbp`, the figure the IFRS 9 charge is
+#: read off (movement plus write-offs less recoveries), with the aged-band stock kept beside it as
+#: `aged_band_provision_gbp`. Off, the reader's output is byte-identical to before this switch existed.
+FORECAST_PROVISION_CHARGE = False
+
+
+def with_forecast_provision(stock: dict, book, *, on: dt.date, payment_method_of: Callable) -> dict:
+    """`stock` (the aged-band reading) with its `provision_gbp` replaced by the forecast's expected
+    loss on `on`. Early warning is off: only the ledger and the method register are read.
+
+    An owing live account with no method on the register is left unprovisioned, its receivable
+    published with the reason: the aged band's own convention for a live row with no published rate
+    (`unprovisioned_receivable_gbp`), so both charges are summed over the same kind of money. An
+    owing account the book has not yet learned to forecast (a missed state never resolved) makes the
+    whole stock None with the reason, as does a book that has resolved nothing: leaving it out would
+    publish a partial sum as the book's, and in a crisis the unresolved states are the new ones."""
+    from company.finance.cash_forecast_provision import book_provision
+    bp = book_provision(book, as_of=on, payment_method_of=payment_method_of)
+    rated = [a for a in bp.accounts if a.expected_loss_gbp is not None]
+    unrated = [a for a in bp.accounts if a.expected_loss_gbp is None and a.owed_gbp > 0]
+    reasons: Dict[str, int] = {}
+    for a in unrated:
+        reasons[a.reason or "unrated"] = reasons.get(a.reason or "unrated", 0) + 1
+    unlearned = [a for a in unrated if a.method is not None]
+    reason = bp.reason or (f"{len(unlearned)} owing account(s) the book cannot yet forecast: "
+                           f"{unlearned[0].reason}" if unlearned else None)
+    loss = None if reason else round(sum(a.expected_loss_gbp for a in rated), 2)
+    return {**stock, "aged_band_provision_gbp": stock["provision_gbp"], "provision_gbp": loss,
+            "forecast_provision": {
+                "owed_gbp": bp.owed_gbp,
+                "expected_loss_gbp": loss,
+                "unforecast_receivable_gbp": round(sum(a.owed_gbp for a in unrated), 2),
+                "unforecast_reasons": reasons,
+                "transitions_learned": bp.transitions_learned,
+                "reason": reason}}

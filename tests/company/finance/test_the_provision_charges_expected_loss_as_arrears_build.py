@@ -216,3 +216,72 @@ def test_the_roll_rate_provision_is_nearer_the_held_back_loss_than_the_published
     # It can fail: the same stock at 2.5 times its size loses to the published one.
     assert _mean_abs_error([None if p is None else 2.5 * p for p in _run(2)], realised)[1] > published_err
     assert roll_rate_err < published_err
+
+
+# --- The forecast booked as the charge, behind `FORECAST_PROVISION_CHARGE` (2026-12-12) ------------
+# The charge is what the run books off two stocks: the movement plus write-offs less recoveries
+# (`crisis_bad_debt_validator`, ifrs9_charge). The stepped book posts no write-off, so its charge in a
+# quarter is the stock's movement. Measured 2026-12-12 on `_stepped_book(27)`, the step quarter
+# (month 27 to 30): forecast +GBP 1,154.68, aged band +GBP 374.28.
+
+
+def _consumer(book):
+    from company.billing.payment_observation_consumer import PaymentObservationConsumer
+    consumer = PaymentObservationConsumer.__new__(PaymentObservationConsumer)
+    consumer.ledger_book = book
+    return consumer
+
+
+def _charges(book, months):
+    consumer = _consumer(book)
+    stocks = [consumer.provision_stock(START + dt.timedelta(days=30 * m), payment_method_of=_method)
+              for m in range(3, months, 3)]
+    return stocks, [None if a["provision_gbp"] is None or b["provision_gbp"] is None
+                    else b["provision_gbp"] - a["provision_gbp"] for a, b in zip(stocks, stocks[1:])]
+
+
+def test_the_forecast_switch_ships_off_and_off_is_todays_stock_byte_for_byte_defect_a_switch_that_leaks(monkeypatch):
+    """Partition control: both branches can be taken. Off, the reader's stock is today's
+    `default_belief.provision_stock` byte for byte; on, the booked figure moves to the forecast and
+    the aged band is kept beside it."""
+    import json
+
+    from company.pricing.default_belief import provision_stock
+
+    assert bdp.FORECAST_PROVISION_CHARGE is False
+    book = _stepped_book(27)
+    on = START + dt.timedelta(days=30 * 30)
+    off = _consumer(book).provision_stock(on, payment_method_of=_method)
+    assert json.dumps(off, sort_keys=True) == json.dumps(
+        provision_stock(book, on=on, payment_method_of=_method), sort_keys=True)
+    monkeypatch.setattr(bdp, "FORECAST_PROVISION_CHARGE", True)
+    with_it = _consumer(book).provision_stock(on, payment_method_of=_method)
+    assert "forecast_provision" not in off and with_it["aged_band_provision_gbp"] == off["provision_gbp"]
+    assert with_it["provision_gbp"] is not None and with_it["provision_gbp"] != off["provision_gbp"]
+
+
+@pytest.mark.parametrize("stop", [24, 27, 30])
+def test_with_the_switch_on_the_build_quarter_books_more_than_the_aged_band_defect_the_charge_waits_for_age(monkeypatch, stop):
+    """In the quarter the arrears step up, the forecast charge is rated and larger than the aged
+    band's charge in that same quarter: the forecast prices the missed months when they are missed,
+    the band only as they age."""
+    _, aged = _charges(_stepped_book(stop), 44)
+    monkeypatch.setattr(bdp, "FORECAST_PROVISION_CHARGE", True)
+    stocks, forecast = _charges(_stepped_book(stop), 44)
+    q = stop // 3 - 1
+    assert forecast[q] is not None and forecast[q - 1] is not None
+    assert forecast[q] > aged[q] > 0
+    # Not a book where the forecast is simply always larger: the build quarter's charge is more than
+    # twice either quarter before it (measured: 1,154.68 against 315.48 and 315.04 at stop 27).
+    assert forecast[q] > 2 * max(forecast[q - 2], forecast[q - 1])
+
+
+def test_a_book_the_forecast_cannot_read_yet_books_none_with_its_reason_defect_a_gap_booked_as_zero(monkeypatch):
+    """The rare branch: at month 6 every owing account sits in a missed state the book has never
+    resolved. The stock is None with that reason -- not the GBP 0.00 a sum over the rated accounts
+    gives -- and no overlay is grossed onto it."""
+    monkeypatch.setattr(bdp, "FORECAST_PROVISION_CHARGE", True)
+    got = _consumer(_stepped_book(27)).provision_stock(START + dt.timedelta(days=30 * 6),
+                                                       payment_method_of=_method)
+    assert got["provision_gbp"] is None and "cannot yet forecast" in got["forecast_provision"]["reason"]
+    assert got["aged_band_provision_gbp"] > 0
