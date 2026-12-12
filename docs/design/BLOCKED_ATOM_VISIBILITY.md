@@ -10,7 +10,7 @@
 |---|---|---|
 | Invisible to the BUILD draw | not measured: the map's BUILD draw was deleted after the 1 Dec cut-over; the item store offers an idle atom's step as DISCOVER/FRAME only | see `SEAT_FINDING_THE_OLD_DRAWS_RULES_THAT_DID_NOT_TRAVEL_TO_THE_ITEM_STORE_AT_THE_MAP_CUT_OVER_2026-12-02` |
 | Visible to the staleness clocks | `tools/map_assertion_provenance.build_rows` (AO11) | 95/95 parked atoms carry a row |
-| Visible to the composition dial | this module, over all 375 atoms | 95 parked (25 with a gate stated in `block_reason`) |
+| Visible to the composition dial | this module, over all 376 atoms | 95 parked (25 with a gate stated in `block_reason`) |
 
 ## The dial
 
@@ -26,13 +26,13 @@ At mint (2026-08-08) the ruling measured **82 harness vs 7 commercial across 206
 | `A_strategy_governance` | 16 | 9 | 7 |
 | `G_data_learning` | 15 | 9 | 6 |
 | `W4_the_wall` | 15 | 3 | 12 |
-| `B_commercial` | 13 | 9 | 4 |
+| `B_commercial` | 14 | 10 | 4 |
 | `F_risk_compliance` | 11 | 6 | 5 |
 | `E_finance_treasury` | 9 | 6 | 3 |
 | `W3_industry_systems` | 4 | 3 | 1 |
 | `W5_banking_payment_rails` | 1 | 1 | 0 |
 
-Harness share of the whole map: **33.6%** (126 of 375).
+Harness share of the whole map: **33.5%** (126 of 376).
 This is a DIAGNOSTIC (R12). `--check` never fails on it.
 The map split by `loop_stage` is the `wip` question of `tools/lab_query.py`; what is here and not there is the with/without-parked comparison and the two probes below it.
 

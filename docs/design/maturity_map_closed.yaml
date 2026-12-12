@@ -5320,3 +5320,21 @@
   depends_on: [D25_ageing_resolution_is_the_harness_calendar]
   file_scope: ['tools/couple_w2_11_d5.py', 'tests/tools/test_couple_w2_11_d5.py']
   real_world_twin: "a collections team whose arrears-risk flags are built from a rolling window longer than any account has existed, so the MI cannot tell a team that lets a recovered customer off the risk list from one that never does -- and the report reads as a clean bill of health for a memory nobody has tested"
+
+- id: B8_discovered_price_sensitivity_holdout
+  notes_rehomed: [name]
+  lane: B_commercial
+  value_stream: price_to_bill
+  epoch: 3
+  level_current: 3
+  level_target: 3
+  loop_stage: harden
+  dial_inherited: 3
+  provenance: proposal
+  file_scope: [company/pricing/discovered_price_sensitivity.py, tests/company/test_discovered_price_sensitivity.py, simulation/coin_drawn_decision_set.py, tests/simulation/test_coin_drawn_decision_set.py]
+  depends_on: []
+  couples_with: [B14_the_renewal_belief_learns_its_price_slope_and_level]
+  simplifications_count: 14
+  expert_hour: {status: passed, last: '2026-12-11 third blind pass: the offer holdout passes; L3 on it after the 12-12 split moved the failing renewal slope to B14. Store record 14.', findings: []}
+  real_world_twin: "a retail energy CRM that has no idea who is price-sensitive: it learns only from who opened the email, who took the fixed-price offer, who churned after a price rise -- and the honest ones run a holdout so they can tell whether the retention campaign did anything at all, because the treated group would partly have stayed anyway"
+  records_rehomed: [evidence]

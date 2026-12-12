@@ -127,3 +127,8 @@ band residual by 0.025–0.045 and leaves it at 0.12–0.27, outside ±0.05 on a
 is handed on as its own continuation. The next remedy for the level is §4b's year prior plus §2's
 saturated cap term, built in a new atom once the split exists. The backwards-ranking row's route is
 the conditioned ending-term belief, not this module.
+
+**12 Dec, the split is done.** B8 records L3 on this pass's evidence (ledger row in
+`gate_authorizations.jsonl`, with its End-to-end clause). The renewal-slope correction is now
+`B14_the_renewal_belief_learns_its_price_slope_and_level` at L2, coupled to B8 and PB7, carrying Q2,
+Q3, Q4, Q12 and the 0.12–0.27 band residual. Why split rather than hold: B8 store record 14.

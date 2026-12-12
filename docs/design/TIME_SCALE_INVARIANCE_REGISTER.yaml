@@ -40,6 +40,14 @@ declarations:
       the book ends at its last supplied month. company/analytics/forward_clv.py reads no wall
       clock and no count of steps, so a book produced in nine minutes or nine years grades the same.
       What it does assume is monthly resolution: a move mid-month is binned to the month it lands in.
+  - atom_id: B8_discovered_price_sensitivity_holdout
+    invariant: true
+    statement: >-
+      The holdout coin is a hash of account id and event date; a row closes on calendar dates
+      only (event_date plus RETENTION_OUTCOME_WINDOW_DAYS, and a loss notice's notified_on and
+      supply_effective_from compared with the decision date). company/pricing/
+      discovered_price_sensitivity.py reads no wall clock and no step count, so the same renewals
+      give the same closed rows and the same decision whether they arrive in minutes or years.
 
 # ── exceptions: logic KNOWN not to be time-scale invariant, named per R10 ─────
 exceptions:
