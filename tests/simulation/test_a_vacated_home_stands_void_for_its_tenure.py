@@ -19,6 +19,7 @@ from sim.customer_state_layer import (
     unnamed_until,
     void_end,
 )
+from sim.settlement_clock import periods_on
 from simulation.household import household_of
 from simulation.household_segments import TenureType, tenure_for_customer
 from simulation.meter_reads import assumption_toggle_or_gap
@@ -142,8 +143,10 @@ def test_a_void_day_carries_the_standing_charge_and_no_energy(void_run):
             if m["commodity"] == "gas":
                 per_day = get_gas_standing_charge_per_day(day)
             else:
+                # A day's charge over the day's own periods: 46 or 50 on a clock-change day
+                # (c99ccf8927). Over 48, the autumn day's folded row read 50/48 of one day's charge.
                 per_day = (get_electricity_standing_charge_per_day(day)
-                           * r["settlement_periods_folded"] / 48.0)
+                           * r["settlement_periods_folded"] / periods_on(day))
             assert r["consumption_kwh"] == 0.0 and r["wholesale_cost_gbp"] == 0.0, r
             assert r["void_owner_charge_gbp"] == pytest.approx(per_day), r
             assert r["revenue_gbp"] == pytest.approx(per_day), r
