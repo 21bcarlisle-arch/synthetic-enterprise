@@ -203,3 +203,43 @@ within dwelling type x floor area cells, the log-sd of annual electricity is 0.5
 coupling the world reads 0.54 (the 2026-10-15 build section of
 `the_half_hourly_texture_of_real_homes_electricity_read_from_low_carbon_london.md`). Gas is not
 measured. What occupancy contributes to that spread is still a gap.
+
+## Which departures are anchored, and which are the director's (2026-12-12)
+
+The ruling's §3.2 asks for *"a register of which residuals are anchored and which are curriculum
+slots"*. It is `docs/market_research/population_coverage/layer_two_residual_register.yaml`. Its
+control is `tests/simulation/test_a_layer_two_residual_is_anchored_or_a_named_slot.py`. The control
+resolves every named draw, checks each "reached by the run" claim against the static import closure
+of `simulation/run_phase2b.py`, and refuses a curriculum slot that holds a value or whose placeholder
+the live run reaches.
+
+| Departure from the expected household | Status | Anchor | World |
+|---|---|---|---|
+| Household size given area and bedrooms | anchored | TS017 x RM136; ceiling 26.5% explained | 20.8% explained |
+| Electricity use within similar homes | anchored | NEED 2022 within-cell log-sd 0.562 | 0.543 / 0.546 |
+| Gas use within similar homes | published side only | NEED 2022 within-cell log-sd **0.563** | not read |
+| Thermostat set-point | anchored | EFUS 2017 IQR 19-21 °C | N(20, 1.48) |
+| Days away from home | unanchored | none: 6-26 days is unsourced | drawn |
+| Heating below need (going cold) | not drawn | none held | W2_8 built, not in the run |
+
+**Gas, measured today.** NEED 2022 anonymised 50k, gas-heated, no PV, `GasValFlag2022` V, in the
+same `PROP_TYPE` x `FLOOR_AREA_BAND` cells of n ≥ 200 as electricity (16 cells, 36,074 homes). The
+pooled within-cell log-sd is **0.563**, the median cell p90/p10 is 3.66 (3.19-5.52), and type and
+area explain 19.8% of the log-variance. The same script reproduces the electricity figures to the
+published digit (0.562, n 36,150, p90/p10 4.09), so the estimator is the one the electricity row
+used. *Pre-registered before the read:* gas within-cell log-sd 0.40-0.55, **refuted**: similar
+homes differ as much in gas as in electricity, although space heat follows floor area. The
+explained share was predicted at 15-35% and held at 19.8%.
+
+**The two curriculum slots stay empty.** The can't-pay/won't-pay split and the household switching
+amplitude each carry evidence, the range that evidence bounds, and a recommended default. The
+won't-pay slot recommends the 0.10 the W2_7 model already holds. The switching slot recommends no
+constant: keep the per-year clamp and let the response follow the savings on offer.
+
+**Correction beside a claim on the site.** The people page said the world "currently runs on" the
+10% won't-pay placeholder. `simulation/willingness_classification.py` is not in the live run's
+import closure; only `tools/couple_w2_7_c9.py` reads it. The placeholder exists, but the world does
+not run on it.
+
+**What is next.** The world's within-cell gas spread, read in the same cells; TS052 as the
+separate-source check on household size; a source for days away.

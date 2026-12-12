@@ -1,0 +1,96 @@
+# Layer two: how a household deviates from the one its address and house predict. Which of those
+# deviations the world draws against a published anchor, which it draws without one, and which are
+# curriculum slots waiting for the director's value.
+#
+# The people ruling (2026-09-05, section 3.2): "a register of which residuals are anchored and which
+# are curriculum slots". Section 2.4: the can't-pay/won't-pay split and the household switching
+# amplitude are R13 director values, "present each as a named slot with the evidence that exists,
+# the range it bounds, and the recommended default ... Do not fill them."
+#
+# Control: tests/simulation/test_a_layer_two_residual_is_anchored_or_a_named_slot.py. It resolves
+# every `drawn_by`, checks every `reached_by_run` against the live run's static import closure
+# (simulation/run_phase2b.py), and refuses a curriculum slot that carries a ratified value or whose
+# placeholder the live run can reach.
+#
+# status:
+#   anchored        -- the world's draw is set from a published source AND the world's own output has
+#                      been read against an anchor
+#   anchor_measured -- the published side is measured; the world's side has not been read against it
+#   unanchored      -- the world draws it, and no published source sets it (a GAP, named)
+#   not_drawn       -- built or named, but the live run does not draw it
+
+residuals:
+  household_size_given_area_and_house:
+    status: anchored
+    what: "how many people live here, against what the output area and the bedrooms predict"
+    drawn_by: "simulation.dwelling_records:people_count_for_area"
+    reached_by_run: true
+    anchor: "Census 2021 TS017 by output area x RM136 P(bedrooms | size); RM136 by output area behind the default-off HEADCOUNT_FROM_THE_AREAS_OWN_HOUSE_TABLE"
+    measured: "address and bedrooms together explain at most 26.5% of capped household-size variance (RM136 by OA, all 188,880 areas); the world's live step explains 20.8%. 73.5% is layer two"
+    gap: "TS052 (occupancy rating by output area) is the ruling's named validation source and is not pulled; generation and validation are both RM136/TS017 today"
+    page: docs/market_research/the_postcode_explains_nine_percent_of_who_lives_there.md
+
+  electricity_use_within_similar_homes:
+    status: anchored
+    what: "annual electricity of homes of the same type and floor area"
+    drawn_by: "simulation.premise_trace:active_use_multiplier"
+    reached_by_run: true
+    anchor: "NEED 2022 anonymised 50k, gas-heated no-PV, PROP_TYPE x FLOOR_AREA_BAND cells n>=200: pooled within-cell log-sd 0.562 (n 36,150)"
+    measured: "world 0.543 / 0.546 (seeds 17/18, n 240) at the built beta 0.7; LCL's per-home slope sets beta, NEED is out-of-fit"
+    page: docs/market_research/the_half_hourly_texture_of_real_homes_electricity_read_from_low_carbon_london.md
+
+  gas_use_within_similar_homes:
+    status: anchor_measured
+    what: "annual gas of homes of the same type and floor area"
+    drawn_by: "simulation.fabric_physics:heating_schedule_for"
+    reached_by_run: true
+    anchor: "NEED 2022, same filter and cells as electricity, GasValFlag2022 V: pooled within-cell log-sd 0.563 (n 36,074 in 16 cells), median cell p90/p10 3.66; type x area explain 19.8% of log-variance (measured 2026-12-12)"
+    measured: null
+    gap: "the world's within-cell gas spread has not been read. It is the sum of set-point, schedule, presence and fabric draws, so no single constant owns it"
+    page: docs/market_research/the_postcode_explains_nine_percent_of_who_lives_there.md
+
+  heating_setpoint:
+    status: anchored
+    what: "the thermostat this household keeps, against the national median"
+    drawn_by: "simulation.fabric_physics:_SETPOINT_SD_C"
+    reached_by_run: true
+    anchor: "EFUS 2017 set-points, centrally heated dwellings n 1,008: median 20C, IQR 19-21C, so sd 1.48"
+    measured: "drawn N(20, 1.48) plus a fabric offset, clamped; the IQR is the source, so the draw recovers it by construction and the out-of-fit check is the gas spread row above"
+    page: null
+
+  days_away_from_home:
+    status: unanchored
+    what: "blocks of days the home stands empty (holidays)"
+    drawn_by: "simulation.premise_trace:_AWAY_DAYS_PER_YEAR_RANGE"
+    reached_by_run: true
+    anchor: null
+    gap: "6-26 days a year in blocks of 2-12 is labelled domain-knowledge in the code and was never sourced. The ruling puts holidays in phase 3 and asks for a named empty slot; the world already draws a value, so this row names it rather than emptying it"
+    page: null
+
+  heating_less_than_the_home_needs:
+    status: not_drawn
+    what: "a household under stress heating below what its own physics says it needs (going cold)"
+    drawn_by: "simulation.self_rationing:__doc__"
+    reached_by_run: false
+    anchor: null
+    gap: "built as W2_8 and not reached by the live run; the use-case register's straight gap (1.2). No published rate of under-heating by vulnerability is held"
+    page: null
+
+curriculum_slots:
+  cant_pay_wont_pay_split:
+    what: "of households that do not pay, the share that could pay and chooses not to"
+    ratified_value: null
+    evidence: "searched three times, no whole-population figure published. StepChange H1 2024: of its clients in energy arrears, 47% had a negative budget. Advocacy and Ofgem's own framing treat won't-pay as the minority"
+    range_bounded: "only inside a self-selected debt-advice population: at least 47% of those in arrears cannot pay. Nothing bounds the whole-population split"
+    recommended_default: "0.10 incidence of the won't-pay trait, the value the W2_7 model already holds as a placeholder: a minority, on the can't-pay-dominant evidence"
+    held_in_code: "simulation.willingness_classification:_WONT_PAY_INCIDENCE"
+    source: docs/market_research/willingness_classification_incidence.md
+
+  household_switching_amplitude:
+    what: "how far one household's chance of leaving moves between a low- and a high-switching year"
+    ratified_value: null
+    evidence: "Ofgem/Ipsos Consumer Survey 2021 (n 4,037) gives switching levels by group, widest 33% vs 17% (1.94x). That is a between-group level, not a within-household response; no source publishes the response"
+    range_bounded: "none. The 1.94x is a different quantity and must not be divided into this one"
+    recommended_default: "no constant. Keep the per-year level anchor as a declared clamp, and make the response a function of the savings on offer to the household so the spread comes from sourced prices"
+    held_in_code: null
+    source: docs/market_research/household_switching_response_amplitude.md
