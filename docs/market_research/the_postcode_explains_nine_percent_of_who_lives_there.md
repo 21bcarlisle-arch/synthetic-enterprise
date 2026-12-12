@@ -148,3 +148,22 @@ measurement can tell a holding assumption from a failing one is
 **For the company,** the ceiling is the point: knowing the address and the bedrooms at
 acquisition, a supplier can explain at most about a quarter of household size. The other three
 quarters are still layer two, and the supplier has to meter them.
+
+## The conditional step, built default-off (2026-12-12)
+
+`simulation/dwelling_records.HEADCOUNT_FROM_THE_AREAS_OWN_HOUSE_TABLE`. On, a home's headcount is
+drawn from its own output area's RM136 column for its bedrooms (committed as
+`sim/people/rm136_size_by_bedrooms_by_oa21.csv.gz`, `--commit-by-area`). Sizes 1-3 are the
+published cells; the 4+ cell is split over 4-8 by the area's own TS017 shares. **GAP:** no
+published table splits 4+ by bedrooms within an area, so that split assumes the area's large
+households are the same mix whatever the house.
+
+Where the area has no household at all with the home's bedrooms, the census has nothing to read,
+and the national Bayes step answers. That is common for one-beds: 12.4% of output areas have none,
+0.3% have no two-bed, 0.1% no three-bed, 1.2% no 4+. It happens because the world's bedrooms are
+drawn from the dwelling stock, not from the area, which is housing's work (W2_18), not this step's.
+
+At real inputs, on the live book's 724 England-and-Wales homes: 217 headcounts change, the mean
+moves from 2.430 to 2.441, and 9 homes (1.2%) take the fallback. It is a world change, so it is
+off until its own one-variable book (S9 in the default-off switch order). Control:
+`tests/simulation/test_headcount_from_the_areas_own_house_table.py`.

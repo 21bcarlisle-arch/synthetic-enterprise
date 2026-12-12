@@ -24,6 +24,7 @@ origin. "Acts on" comes from the code at origin, not from the record.
 | 10 | `A_WOKEN_SVT_STAYER_REFIXES` (`simulation/contact_response.py:220`) | C30 arms (`SEAT_PREREG_C30_*_2026-10-2{3,4}`) only | None found for the standing book | C30's arm C | World response. Out of this queue: no switch-on rule exists to order. |
 | 11 | `SMART_METER_TILTED_BY_TENURE` (`simulation/population_draw.py`, built 19c87f66a7; added 2 Dec) | `SEAT_PREREG_THE_SMART_METER_TENURE_TILT_ON_THE_BOOK_AFTER_S5_2026-12-02` | "Built default-off because world switches go on the standing book one at a time." | P1–P4 there: the hand-read share among private renters, and the estimated-bill and catch-up legs by tenure, on the first book carrying it | **The world.** It moves who is read by hand, not how many, so it re-bases D48 and the estimated-bill legs as #9 did. |
 | 13 | `WIN_A_PROSPECT_IN_ITS_OWN_POUNDS` (`simulation/live_population.py`, built 627a6d189f; added 7 Dec) | `SEAT_PREREG_THE_WIN_LEG_IN_THE_PROSPECTS_OWN_POUNDS_2026-12-02` and its 7 Dec amendment | "A baseline fidelity change, decided blind to company results; off so standing books reproduce." | C0–C1 and P1–P5 on the campaign alone, off against on, at 4 seeds | **The world.** It changes who passes the campaign's quote→application stage, on each prospect's own pounds, not the £1,700 market average. #12 (S7) has no census row: it was added to §3 directly. |
+| 14 | `HEADCOUNT_FROM_THE_AREAS_OWN_HOUSE_TABLE` (`simulation/dwelling_records.py`; added 12 Dec) | None yet | Fidelity: Census 2021 RM136 by output area (`docs/market_research/the_postcode_explains_nine_percent_of_who_lives_there.md`) | A one-variable pair at the flip commit and its parent | **The world.** On the live book it changes 217 of 724 E&W headcounts and the mean by +0.011; 9 homes (1.2%) fall back to the national step. |
 
 The other `False` fields in `DecisionPolicy` (`retention_weighs_save_odds` and its dependants,
 `renewal_rate_bills_the_shared_rise`, `next_best_action_*`, `save_offer_decides_per_household`,
@@ -108,6 +109,10 @@ read.
   flip commit is not built. Waiting on it would stall PB5 and C29 behind a queue entry that no longer exists. What
   the order protects is attribution, and S8's pair (flip commit against its parent) is one variable whatever else is on origin. S6
   §6 drew the same line: timing is not attribution. If S7 flips first, S8's pair simply carries it in both arms.
+
+- **S9. #14, the headcount from the area's own house table** (added 12 Dec). A world switch decided on
+  fidelity, blind to company results, so it gets a one-variable pair (flip commit against its parent) like
+  S6's and S8's. It does not wait on S7 or S8, for S8's reason: timing is not attribution.
 
 **Arms (supplier levers, ordered by the gap; they can run in the box between standing books).** No arm
 touches the standing book, so none of them waits on S0–S5. They do compete with S0–S5 for one box.

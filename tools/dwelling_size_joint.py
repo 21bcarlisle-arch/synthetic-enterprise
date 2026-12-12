@@ -222,7 +222,8 @@ def condition_sizes_on_bedrooms(size_counts: dict[int, float], bedrooms: int,
 
 
 #: RM136 at 2021 output-area grain (TYPE150), all tenures, sizes 1..4+ by bedrooms 1..4+. A
-#: MEASUREMENT input only: nothing in the world reads it. It tests the Bayes step's assumption.
+#: The world reads it only through the committed frame below, and only behind
+#: `dwelling_records.HEADCOUNT_FROM_THE_AREAS_OWN_HOUSE_TABLE`.
 RM136_BY_OA_CSV = CACHE / "rm136_by_oa21.csv"
 RM136_BY_OA_URL = ("https://www.nomisweb.co.uk/api/v01/dataset/NM_2236_1.data.csv?geography=TYPE150"
                    "&c2021_hhtenure_5=0&c2021_hhsize_6=2,3,4,5&c2021_bedrooms_5=1,2,3,4"
@@ -300,6 +301,67 @@ def independence_test_by_area(cells: dict | None = None, counts: dict | None = N
     }
 
 
+COMMITTED_RM136_BY_OA = PROJECT / "sim" / "people" / "rm136_size_by_bedrooms_by_oa21.csv.gz"
+_CELLS = [(s, b) for s in (1, 2, 3, 4) for b in (1, 2, 3, 4)]
+_by_area_cache: dict | None = None
+
+
+def commit_rm136_by_area(dest: Path = COMMITTED_RM136_BY_OA) -> Path:
+    """Write RM136 by output area as one gzipped row per area, 16 cells (size-major)."""
+    import gzip
+    cells = rm136_cells_by_area()
+    with gzip.open(dest, mode="wt", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["output_area"] + [f"s{s}b{b}" for s, b in _CELLS])
+        for area in sorted(cells):
+            w.writerow([area] + [cells[area].get(c, 0) for c in _CELLS])
+    return dest
+
+
+def committed_rm136_by_area(path: Path | None = None) -> dict[str, dict[tuple[int, int], int]]:
+    """The committed frame, in `rm136_cells_by_area`'s shape. RAISES when absent, never empties."""
+    global _by_area_cache
+    import gzip
+    if path is None and _by_area_cache is not None:
+        return _by_area_cache
+    src = COMMITTED_RM136_BY_OA if path is None else path
+    if not src.is_file():
+        raise FileNotFoundError(f"{src} is absent; rebuild with --pull-by-area --commit-by-area.")
+    out: dict[str, dict[tuple[int, int], int]] = {}
+    with gzip.open(src, mode="rt", encoding="utf-8") as fh:
+        reader = csv.reader(fh)
+        next(reader)
+        for row in reader:
+            out[row[0]] = {c: int(v) for c, v in zip(_CELLS, row[1:])}
+    if path is None:
+        _by_area_cache = out
+    return out
+
+
+def sizes_given_bedrooms_in_area(area_cells: dict[tuple[int, int], int],
+                                 area_sizes: dict[int, int], bedrooms: int) -> dict[int, float] | None:
+    """P(household size | this area, this many bedrooms), read from the area's own RM136 column.
+
+    Sizes 1..3 are the published cells. The 4+ cell is split over 4..8 by the area's own TS017
+    shares above three (GAP: no published table splits 4+ by bedrooms within an area). None when
+    the area has no household at all with this many bedrooms: the caller must say what it does
+    instead, because the census has nothing to condition on there.
+    """
+    b = max(1, min(4, int(bedrooms)))
+    column = {s: area_cells.get((s, b), 0) for s in (1, 2, 3, 4)}
+    if not sum(column.values()):
+        return None
+    out = {s: float(column[s]) for s in (1, 2, 3)}
+    big = {k: v for k, v in area_sizes.items() if k >= 4 and v}
+    big_total = sum(big.values())
+    if big_total:
+        for k, v in big.items():
+            out[k] = column[4] * v / big_total
+    else:
+        out[4] = float(column[4])
+    return out
+
+
 def ehs_floor_area_check(counts: dict | None = None) -> dict[int, tuple[float, float]]:
     """`{bedrooms cell: (derived mean area m2, EHS 2012 mean m2)}` over the NEED rows."""
     from tools.demand_case_coverage import AREA_MIDPOINT
@@ -327,11 +389,15 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--commit", action="store_true", help="rewrite the committed counts")
     ap.add_argument("--pull-by-area", action="store_true", help="fetch RM136 by output area")
+    ap.add_argument("--commit-by-area", action="store_true",
+                    help="write the pulled by-area table to the committed frame the world reads")
     ap.add_argument("--by-area", action="store_true",
                     help="test bedrooms-independent-of-area-given-size against RM136 by output area")
     args = ap.parse_args(argv)
     if args.pull_by_area:
         pull_rm136_by_area()
+    if args.commit_by_area:
+        print(commit_rm136_by_area())
     if args.by_area:
         for k, v in independence_test_by_area().items():
             print(f"{k:28s} {v}")

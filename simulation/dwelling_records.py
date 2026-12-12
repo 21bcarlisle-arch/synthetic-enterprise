@@ -170,6 +170,14 @@ assert abs(sum(share for _, share in HOUSEHOLD_SIZE_SHARE_ONS_TS017) - 1.0) < 1e
 DEFAULT_CHILDREN_COUNT = 0
 
 
+#: W2_19, 2026-12-12. Off: a home's headcount is its area's TS017 prior times NATIONAL RM136
+#: P(bedrooms | size), which assumes bedrooms are independent of area given size. RM136 by output
+#: area shows that costs 5.7 of 26.5 points of explained variance. On: the headcount is read from
+#: the area's own RM136 column for this many bedrooms. A world change, so it waits its turn in
+#: SEAT_RECORD_THE_DEFAULT_OFF_SWITCHES_AND_THE_ORDER_THEY_FLIP_IN_2026-11-24 before a book moves.
+HEADCOUNT_FROM_THE_AREAS_OWN_HOUSE_TABLE = False
+
+
 def people_count_for_area(customer_id: str, output_area: str | None, *, bedrooms: int | None) -> int:
     """Household size drawn from THIS ADDRESS's own published distribution where one exists.
 
@@ -216,6 +224,14 @@ def people_count_for_area(customer_id: str, output_area: str | None, *, bedrooms
         return draw_size(output_area, rng, committed_size_distribution_by_area())
     from tools.dwelling_size_joint import condition_sizes_on_bedrooms
     counts = committed_size_distribution_by_area()[output_area]
+    if HEADCOUNT_FROM_THE_AREAS_OWN_HOUSE_TABLE:
+        from tools.dwelling_size_joint import committed_rm136_by_area, sizes_given_bedrooms_in_area
+        own = sizes_given_bedrooms_in_area(committed_rm136_by_area()[output_area], counts, bedrooms)
+        # None: the area has no household with this many bedrooms (12.4% of areas have no
+        # one-bed home, because the world's bedrooms are not yet drawn from the area). The
+        # census has nothing to read there, so the national Bayes step below answers.
+        if own is not None:
+            return draw_size(output_area, rng, {output_area: own})
     return draw_size(output_area, rng,
                      {output_area: condition_sizes_on_bedrooms(counts, bedrooms)})
 
