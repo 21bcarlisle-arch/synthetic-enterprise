@@ -83,3 +83,8 @@ this finding's own question. It is spent. This file answers it (bbf99fb9cb), and
 above was graded in 24e4e0e631 (`SEAT_FINDING_E6_THE_2022_STEP_GRADED_ON_THE_LIVE_ROWS_2026-12-12.md`).
 The world-to-ledger trace for a single account is still not possible: point 4 holds, because the book
 and the 20 Oct captures are different casts. Nothing was run.
+
+**Third draw, 2026-12-12:** drawn again, because the two re-draws above recorded it as spent but
+never dropped the continuation, so it stayed LIVE. It has now been dropped with
+`seat_continuation --drop e6-ledger-2022-stock-against-world-truth`. It is retired under the
+09:20 orientation. An orienting seat should not name it again: E6's open remainder is under W2_38.
