@@ -101,3 +101,43 @@ What follows from this:
   - **Q4.** `total_net` is read at the 14 Nov prereg's P5 bar, and the default is decided only there.
   - *Refutation.* If Q3 fails, the prior's weight is carrying the resolved cells. Then (a) is the
     explanation, and `PRIOR_ACCOUNT_YEARS` is the next item ahead of the prior's level.
+
+## 5. An upper bound on *p₀* from what is already held (2026-12-12)
+
+Added for `atom-c29-decisions-stop-being-lookup-tables`, whose park expired today on this page's GAP.
+§3's first GAP asked for the conversion from a balance to a year's bill. That conversion is not
+held, but its direction is, so the GAP can be narrowed to an upper bound.
+
+- **The argument (derived, not published).** Every pound billed to a household with no debt starts
+  in Centrica's "under 30 days" bucket. A pound that is paid on time leaves before most snapshot
+  dates. A pound that will be lost stays. So the year-end snapshot over-represents pounds that will
+  be lost, and its lifetime provision rate per pound outstanding is at least the lifetime loss per pound
+  billed. **The snapshot's under-30-day rate is therefore an upper bound on *p₀*, not an estimate of it.**
+  What the GAP still lacks is the lower side: the snapshot-to-flow ratio.
+- **The inputs, all already on disk.**
+  - Centrica Note 17, under 30 days (`bad_debt_provisioning.md` §2.2): pay-on-receipt 2.6–4.5%
+    (2019–2025), and DD 0.0%. A printed 0.0% means under £0.5m, so the DD rate is taken here as
+    at most 0.1%. That ceiling is an assumption, stated as such.
+  - DESNZ QEP, June 2026: DD is 72% of standard electricity customers and 75% of gas (`ASSUMPTIONS.md`).
+  - The blend is at the book's mix, one rate for the whole `no_debt` state. That is the book-level
+    blend §1 allows under the 2026-09-23 ruling. Customer share stands in for billing share; that
+    is a named simplification.
+- **The bound.** Over every year from 2019 to 2025 and both DD shares, the blend runs from 0.65% to
+  1.33%. **So *p₀* ≤ 1.33%, against the 2% whole-book prior the guard uses today.** The prior is
+  too high for this state on any year's evidence. That is direction, which this bound establishes. The
+  level is still a GAP.
+- **What Q1 predicts at the bound.** With *p₀* ≤ 1.33%, at most 6 of the 11 prior-only `no_debt`
+  withdrawals stay withdrawn (*r\** < 1.33%: 0.0004–0.0094). At least 5 are spared (*r\** 1.55–1.89%).
+  Across the 28 year × share × DD-ceiling cells, the count at the bound is 5 or 6, never more.
+  The five break-even legs of §2 (*r\** ≤ 0.5%) stay withdrawn at any *p₀* above 0.5%.
+- **Q2 is unchanged by this bound.** That leg's cell is `worsening`, and the matching Centrica rows
+  are past due: pay-on-receipt 30–90 days at 12.7–18.2%. Any blend there stays above 0.74%, so
+  SYN-2016-529 stays withdrawn. For a leg already in arrears the snapshot bias is small,
+  because none of its pounds have left. That is a stated belief, not a bound.
+- **What the build may now do (K2, the stated-belief-with-a-range rule).** Carry *p₀* as a range
+  with this page as its origin: upper end 1.33% (derived bound), lower end a GAP. Run the arm at the
+  upper end, because that end withdraws the most and so errs against the claim that netting
+  spares payers (F11). Q1 then predicts 6 ± 1. A lower *p₀* needs the snapshot-to-flow ratio,
+  which needs a supplier's in-course balance as a share of its annual billing. Centrica's
+  residential revenue and the gross under-30-day balance by method are the inputs to try first.
+  The latter is not printed (GAP).
