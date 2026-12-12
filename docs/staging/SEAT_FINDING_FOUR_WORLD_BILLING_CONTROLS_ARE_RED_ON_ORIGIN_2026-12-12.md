@@ -64,11 +64,36 @@ standing charge over the day's periods (`/ periods_on(day)`). The 2016-10-30 row
 periods and correctly carries one day's charge. The test still multiplied by `folded / 48`, so the
 code is right and the test was stale. **Fixed in the test:** it now uses `/ periods_on(day)`.
 
-**4. The dual-fuel route control (`offset_fuels == {'gas'}`): two breaks, not one. Still open.**
-The control passes at `a189c2824f`, `5fef4cef8c`, `81010590b5` and `66911e6380` (27 Nov 03:01). It
-fails at `24ea45b355`, `802a18f42e` and `825c24de74`, but there `offset_fuels` IS
-`{'electricity', 'gas'}`, and every leg the assertion message prints is non-empty. So the leg that
-failed then is the one it does not print, `_gas_ended_at_a_move_to_no_gas`, and it went empty between
-`66911e6380` and `24ea45b355`. The electricity offset was lost later, before origin `833a16b452`.
+**4. The dual-fuel route control (`offset_fuels == {'gas'}`): 311939bb7e (27 Nov), a smaller book.
+Not a billing defect.** The control passes at `a189c2824f`, `5fef4cef8c`, `81010590b5` and
+`66911e6380`, and fails at `24ea45b355`, `802a18f42e`, `825c24de74` and origin. A probe of every leg
+of the control at each side of the break:
+
+| | dual households | electricity credit on a dual leg | gas credit on a dual leg | gas ended at a move to no gas |
+|---|---:|---:|---:|---:|
+| `dbab535367` (parent) | 323 | 2 | 63 | 2 |
+| `311939bb7e` | 200 | 1 | 28 | **0** |
+| origin `833a16b452` | 205 | **0** | 45 | 1 |
+
+311939bb7e put production back to 400 supply points (SETTLEMENT_CUSTOMER_YEAR_BUDGET 5,000) under
+the director's 20 Oct stop rule. Two of the routes the control demands were 1-in-160 events on the
+larger book. At that commit the move-to-no-gas leg went empty; it is the one leg the assertion
+message does not print, which is why the first reading said "offset_fuels" when it did not. Later
+draw churn brought that leg back and emptied the electricity credit. I did not bisect that churn:
+it is a 0-or-1 count on a 1-in-200 draw.
+
+**Re-keyed:** the whole-run control now asks for the credit route on at least one fuel.
+Each fuel's own route is built in `tests/simulation/test_a_dual_households_credit_waits_on_its_own_fuel.py`
+(one household, a credit on one fuel, its next bill on each). Mutation-proven: sending a credit
+bill's amount to the other fuel's pool reds both fuels. **Left as a risk, not fixed:** the
+move-to-no-gas leg is still a 1-in-200 draw (one household at origin), so this control can go red
+again on draw churn alone. The same constructed treatment is the remedy if it does.
+
+*Mutation re-run, 2026-12-12 (later tick, detached worktrees at origin `276c693cb6`).* Two mutations
+fail both fuels: posting a credit bill into the other fuel's pool (`arrears_engine.py` ~l.1525), and
+drawing a paid bill's credit from the other fuel's pool (~l.1540). A third does NOT fail the test:
+drawing from the other fuel's pool in `_net`. That one is a missing test, not an equivalence. `_net`
+is the route where a credit arrives while a bill on that fuel is still outstanding, and this
+constructed walk has no debt. It is outside what this control claims, and it is left unguarded here.
 
 All 11 tests in the ledger file and the vacated-home file pass on origin with the re-keys.
