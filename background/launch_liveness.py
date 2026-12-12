@@ -230,7 +230,9 @@ def reask(entry: dict, probe=systemd_probe, boot: dict | None = None) -> dict:
 
     restarted = from_a_previous_boot(entry, boot)
     if restarted and not on_disk:
-        return {**exit_fields, "verdict": DIED, "why": (
+        # NOT `exit_fields`: this boot's manager never loaded the unit, so its Result=success and
+        # ExecMainStatus=0 are defaults, and the brief printed them as the dead job's clean exit.
+        return {"result": None, "exit_status": None, "exited_at": None, "verdict": DIED, "why": (
             f"the guest restarted under `{unit}`: {restarted}. A transient unit does not survive "
             f"a restart and leaves no exit record, and there is no artefact at `{artefact}`, so "
             "the job died with the boot.")}

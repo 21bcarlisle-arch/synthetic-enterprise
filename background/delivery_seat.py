@@ -1138,6 +1138,10 @@ def ended_since(since: datetime, register: Path | None = None) -> dict:
         result = r.get("result") or (re.search(r"Result=([\w-]+)", evidence) or [None, None])[1]
         status = r.get("exit_status") or (
             re.search(r"ExecMainStatus=(\d+)", evidence) or [None, None])[1]
+        restart = "guest restarted" in evidence
+        if restart:
+            # Rows settled before reask() stopped copying them carry the forgotten unit's defaults.
+            result = status = None
         rows.append({
             "job": r.get("job"), "unit": r.get("unit"), "claim": r.get("claim"),
             "launched_at": r.get("launched_at"),
@@ -1145,7 +1149,7 @@ def ended_since(since: datetime, register: Path | None = None) -> dict:
             "ended_by": None if exited else r.get("settled_at"),
             "result": result, "exit_status": status,
             "log": r.get("log"), "artefact": r.get("artefact"),
-            "restart": "guest restarted" in evidence,
+            "restart": restart,
             "artefact_resolved": str(ll.artefact_path(r) or "") or None,
         })
     rows.sort(key=lambda x: (x["claim"] != ll.DIED, x["ended_at"] or x["ended_by"] or ""))

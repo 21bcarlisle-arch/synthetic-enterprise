@@ -16,7 +16,10 @@ import json
 from background import launch_liveness as ll
 
 THIS = {"boot_id": "this-boot", "booted_at": 1_797_067_906}
-GONE_UNIT = lambda unit: {"ActiveState": "inactive", "LoadState": "not-found"}  # noqa: E731
+# What `systemctl --user show` really answers for a unit this boot has never loaded (read on the
+# box, 12 Dec): Result=success and ExecMainStatus=0 are its DEFAULTS, not the dead job's exit.
+GONE_UNIT = lambda unit: {"ActiveState": "inactive", "LoadState": "not-found",  # noqa: E731
+                          "Result": "success", "ExecMainStatus": "0"}
 
 
 def _row(tmp_path, boot_id, **over):
@@ -34,6 +37,8 @@ def test_a_previous_boot_reads_died_and_this_boot_does_not(tmp_path):
         "this": ll.reask(_row(tmp_path, "this-boot"), GONE_UNIT, boot=THIS)["verdict"],
     }
     assert seen == {"previous": ll.DIED, "this": ll.UNKNOWN}, seen
+    died = ll.reask(_row(tmp_path, "an-ended-boot"), GONE_UNIT, boot=THIS)
+    assert (died["result"], died["exit_status"]) == (None, None), died
 
 
 def test_an_unstamped_row_is_read_by_its_launch_time_against_the_boot(tmp_path):
@@ -91,6 +96,9 @@ def test_the_brief_lists_it_died_with_its_waiting_continuation(tmp_path):
     text = ds._prompt(brief)
     line = next(ln for ln in text.splitlines() if "ep5-pair-book" in ln)
     assert "DIED" in line and "guest restart" in line and "read-ep5" in line, line
+    # The 12 Dec brief printed `DIED ... Result=success status=0` for all twenty: the forgotten
+    # unit's defaults, read as the dead job's own clean exit.
+    assert "Result=success" not in line and "status=0" not in line, line
 
 
 def test_a_fresh_heartbeat_from_an_ended_boot_is_died():
@@ -101,3 +109,18 @@ def test_a_fresh_heartbeat_from_an_ended_boot_is_died():
                             boot_id="this-boot") == "died"
     assert long_job.verdict({**beat, "boot_id": "this-boot"}, now=1_010,
                             boot_id="this-boot") == "running"
+
+
+def test_a_row_settled_with_the_forgotten_units_defaults_does_not_print_them(tmp_path):
+    # The twenty rows check() settled on the box on 12 Dec carry result=success, exit_status=0.
+    from datetime import datetime, timezone
+
+    from background import delivery_seat as ds
+
+    register = tmp_path / ".launch_records.json"
+    register.write_text(json.dumps([_row(
+        tmp_path, "an-ended-boot", claim=ll.DIED, settled_at="2026-12-12T14:35:19Z",
+        result="success", exit_status="0",
+        evidence="the guest restarted under `longjob-ep5-pair-book`: launched before the boot")]))
+    [died] = ds.ended_since(datetime(2026, 12, 12, tzinfo=timezone.utc), register=register)["died"]
+    assert (died["result"], died["exit_status"], died["restart"]) == (None, None, True), died
