@@ -21,3 +21,16 @@ The rest is grading D1-D5 once the books finish. That work belongs to the succes
 Why: `--release` refuses to retire a continuation whose `DO NOT DRAW BEFORE` file
 (`b61101/pair_done.txt`) does not exist yet, so the continuation stayed offered. This time
 `seat_continuation --drop` removed it. The successor still carries the remainder.
+
+**Third draw, 12 Dec, and the correction to the second.** The second draw's remedy did not
+work. `seat_continuation --drop` *deletes* the entry. `seat_executor._promote_to_handoff`
+reads a missing entry as "not yet handed over", so the next stand-down promoted the focus
+row again from the 21:20 `DIRECTION.yaml`. The promoted entry was stamped about 00:15
+(`done_means: DERIVED, NOT DECLARED`). `seat_executor.seat_continuation_drop`'s own docstring
+names this hole (2026-09-06), and I repeated it on this draw before I read that docstring.
+`delivery_lane --premise-spent` recorded nothing, because the item already holds a landing.
+This time `seat_continuation.retire_focus_row` wrote a FINISHED tombstone under orientation
+2026-12-12T00:24:59. That orientation's focus no longer names the item, so nothing is left to
+promote it again. **Remedy for the next draw of a spent focus row: retire it, never `--drop`
+it.** Nothing was launched or redone, and the grading still belongs to
+`ep5-grade-the-dropped-premium-split-d1-d5`.
