@@ -106,7 +106,7 @@ def meter_accounts(triad) -> dict:
         bills = [{"leg": r.customer_id, "due_date": str(r.due_date), "method": r.payment_method,
                   "result": r.result, "days_late": r.days_late,
                   "settled_on": None if r.settled_on is None else str(r.settled_on)}
-                 for r in triad.records() if r.account_id == account_id]
+                 for r in triad.records if r.account_id == account_id]
         legs = sorted({b["leg"] for b in bills})
         out[account_id] = {"moved_on": str(moved_on), "debt_gbp": round(debt, 2), "bills": bills,
                            "months": [m for leg in legs for m in months_by_leg.get(leg, [])]}

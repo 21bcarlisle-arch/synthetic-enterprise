@@ -3,7 +3,9 @@ inside the process that asked.
 
 The defect each test names: a runner that sets the plan basis and forgets a mechanism grades a book
 the prereg did not describe (the freeze's low/high books moved four mechanisms, not one); and a
-journey count that reads an answered offer as unanswered would report B1 still failing.
+journey count that reads an answered offer as unanswered would report B1 still failing; and a
+`meter_accounts` writer that cannot run on a real triad (it called the `records` property, so every
+book raised after run_output and wrote neither meter_accounts.json nor its counts artefact).
 """
 from __future__ import annotations
 
@@ -84,7 +86,9 @@ def test_meter_accounts_keeps_every_bill_of_a_moved_account_and_no_other():
                rec("B", "ACC-B", dt.date(2017, 5, 28), "failed")]
     months = [["A", "2017-04", "prepayment", True, 10.0, 10.0, "2017-05-28", False, True],
               ["B", "2017-04", "direct_debit", False, 9.0, 9.0, "2017-05-28", False, True]]
-    triad = NS(_household_plans=plans, records=lambda: records,
+    # `records` is a PROPERTY on LivePaymentTriad. A lambda here mirrored the writer's wrong call and
+    # passed while every real book would have raised.
+    triad = NS(_household_plans=plans, records=records,
                household_payment_months=lambda: months,
                HOUSEHOLD_PAYMENT_MONTH_FIELDS=LivePaymentTriad.HOUSEHOLD_PAYMENT_MONTH_FIELDS)
     out = book.meter_accounts(triad)
@@ -93,3 +97,16 @@ def test_meter_accounts_keeps_every_bill_of_a_moved_account_and_no_other():
     assert (a["moved_on"], a["debt_gbp"]) == ("2017-04-16", 384.11)
     assert [b["due_date"] for b in a["bills"]] == ["2017-03-28", "2017-05-28"]
     assert [m["debt_meter"] for m in a["months"]] == [True]
+
+
+def test_meter_accounts_runs_on_a_real_triad_and_carries_each_moved_accounts_bills(restore):
+    """Two queued EP4 books (59f1bbda0, 481fe2191a) would have raised here after six hours."""
+    from tests.background.test_a_debt_on_a_meter_is_recovered_by_weekly_deductions import _run
+    triad = _run(1.0)
+    out = book.meter_accounts(triad)
+    assert out, "no account moved onto a meter: the writer was never asked anything"
+    assert set(out) == set(triad._household_plans._meters)
+    for account_id, row in out.items():
+        assert row["bills"], f"{account_id} carries no bills"
+        assert row["months"], f"{account_id} carries no household months"
+        assert all(b["leg"] for b in row["bills"])

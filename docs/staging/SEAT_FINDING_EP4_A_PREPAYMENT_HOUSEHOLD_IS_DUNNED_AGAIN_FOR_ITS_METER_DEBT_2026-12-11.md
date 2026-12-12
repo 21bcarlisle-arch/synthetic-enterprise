@@ -275,3 +275,35 @@ gives a schedule no longer than what has been read, so nothing posts.
 pre-move late cash settled after the move). The cap ends double recovery in either case. On a book carrying
 this commit, B1c is graded as 0 moved accounts with a deduction taken while in credit.
 Still open: the run-loop lag (world-side) and switching the ladder default-on. B1 stays open.
+
+**Both queued switch-on books would have lost their meter side file (2026-12-12, worker tick).** Neither book
+had started: both are still waiting for memory. While adding a run-loop-lag section to the readout, I ran
+`meter_accounts` on the deduction harness, and it raised `TypeError: 'list' object is not callable`.
+`LivePaymentTriad.records` is a property, and the writer called it. Every real book writes `run_output.json`,
+then raises here, so it writes neither `meter_accounts.json` nor its counts artefact. R would still have been
+readable. A, B1c and the lag would not. Its control faked `records=lambda: records`, so the fake encoded the
+same wrong call and passed. Fixed in `tools/payment_behaviour_setting_book.py`. The fake now matches the
+property, and a second control runs the writer on the real harness triad. Restoring the call reds that control.
+The same one-line fix is applied, uncommitted, in both queued worktrees (`/var/tmp/ep4-post-a-on-wt`,
+`/var/tmp/ep4-b1b-on-wt`). It touches only the post-run writer, so the world and company code each book runs
+is still its stamped commit's. To reverse it: `git -C <wt> checkout tools/payment_behaviour_setting_book.py`.
+**Two readout definitions corrected before any book** (`/var/tmp/ep4-post-a-read/read.py`, fixture
+`/var/tmp/ep4-lag-fixture/`, built from the harness by `make.py`):
+- B1c required `settled_on`, but a late success crosses with its bill and carries `settled_on=None`. It read 0
+  on the harness. Its cash day is now `due + days_late`. It now reads RESI00012's three bills (cash on 12-27,
+  01-10 and 01-13), which is what the B1c probe found.
+- A read `paid`, which is a bool, as GBP. `billed − True` set the bound to the whole bill less GBP 1 on PAID
+  months as well, which erred for the fix. The post-move unpaid amount is now the billed GBP of FAILED
+  post-move months. A failed bill that is later repaid still counts, so the bound errs slightly for the fix.
+**L, the run-loop lag, added to the readout, with its prediction filed before either book exists.** A lag bill
+is a bill on a moved account with due ≥ moved_on whose method is not `prepayment`. They are counted by fuel,
+with failures, and with a span from the move to the last such bill's due. On the harness: 1 of 8 accounts,
+1 electricity bill, 29 days.
+Mechanism read in the code: the run posts each term whole (`run_phase2b`'s `all_terms` loop). For a dual-fuel
+account, `_walk_bound` waits at gas's last due, so the move is decided while gas is posting, after the whole
+electricity term has been drawn.
+Prediction for the post-A low book: (L1) at least one dual-fuel moved account has an electricity lag span over
+60 days; (L2) electricity lag bills outnumber gas lag bills; (L3) no account has more than 2 gas lag bills.
+What would change the fix: if L1 and L2 hold, walking the desk at the top of `record_period` cannot close the
+lag. The fix then has to be the re-settle shape, or posting both fuels month by month. If every span is 31 days
+or less, the top-of-call walk is enough.
