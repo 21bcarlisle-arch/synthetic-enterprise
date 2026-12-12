@@ -99,3 +99,5 @@ credited for none.
 
 Delete the switch, its probe flag, its test, its field-consumption entry and this record. No policy turns
 it on.
+
+**Relaunched after the 09:31Z restart (2026-12-12, delivery lane).** `b14-one-reference-pair` (sha in `/var/tmp/b14ref/landed.sha`, 0abcd07f35): it never started (it was waiting on `/var/tmp/b8q4/pair_done.txt`); its first launch died in the 09:31:46Z guest restart on 2026-12-12 before writing its artefact, so nothing was read from it. It was relaunched between 12:51Z and 12:58Z through `background.launch_long_job` (delivery lane, `relaunch-the-supplier-readings-the-0931-restart-killed`) at the same sha, command and artefact. **The relaunch is the first reading, not a second look at an answer**; the predictions above stand unedited. The `--awaits` on Q4's pair is dropped: it only ordered the two for box room, and memory admission now orders them. The two pairs write to separate directories and worktrees.

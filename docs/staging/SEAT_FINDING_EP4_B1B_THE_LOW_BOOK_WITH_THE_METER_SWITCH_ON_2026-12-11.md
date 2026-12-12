@@ -47,3 +47,5 @@ settled after the move), none of which run_output carries. Queue state when this
 `/var/tmp/ep4-b1b-on/payment_behaviour_counts.json` exists, and it scores P1-P3 here, beside the
 prediction and unrevised. This book predates B1d (`f1b8f738c`) and A (`ea5c54bce2`), so it grades
 neither. Those wait on the post-A book queued at `481fe2191a`. Its prediction is in the parent finding.
+
+**Relaunched after the 09:31Z restart (2026-12-12, delivery lane).** `ep4-b1b-low-switch-on-at-59f1bbda0`: it never started; its first launch died in the 09:31:46Z guest restart on 2026-12-12 before writing its artefact, so nothing was read from it. It was relaunched between 12:51Z and 12:58Z through `background.launch_long_job` (delivery lane, `relaunch-the-supplier-readings-the-0931-restart-killed`) at the same sha, command and artefact. **The relaunch is the first reading, not a second look at an answer**; the predictions above stand unedited. `/var/tmp/ep4-b1b-on-wt` was recreated at 59f1bbda05 with the one-line `triad.records` writer patch the EP4 A finding records (9b484b7122's line, uncommitted, post-run writer only), run with `--setting low --meter-debt-leaves-the-ladder`.
