@@ -366,3 +366,5 @@ the 23,010 MB budget, behind ep5-pair-book-61101/61102, ep4-b1-low and ep1-persi
 11,200 MB; 20261211a took 4h23m at 9.2 GB. P1-P15 stand unedited. The scoring is handed on, gated on that
 artefact. Before any P is read, `segment_by_customer` and `household_kg_co2_by_customer_year` must be
 non-empty in all three arms; if either is `{}` again, the fix did not reach the run and no P is scored.
+
+**Relaunched after the 09:31Z restart (2026-12-12, delivery lane).** `value-three-arm-need-scoring-b` (0f5523fa57, `--level-arm --out` the 20261212a artefact): it never started; its first launch died in the 09:31:46Z guest restart on 2026-12-12 before writing its artefact, so nothing was read from it. It was relaunched between 12:51Z and 12:58Z through `background.launch_long_job` (delivery lane, `relaunch-the-supplier-readings-the-0931-restart-killed`) at the same sha, command and artefact. **The relaunch is the first reading, not a second look at an answer**; the predictions above stand unedited.

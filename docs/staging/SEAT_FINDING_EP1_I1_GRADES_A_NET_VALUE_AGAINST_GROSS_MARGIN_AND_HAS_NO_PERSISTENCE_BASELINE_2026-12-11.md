@@ -108,3 +108,5 @@ persistence, the legs key earns its place, and the six-book family is the next r
 published. If it is refuted with EP1 below, the legs key harms the order: that becomes a finding against
 `ep1_scores`. If P3 fails at 2020 or 2023, the gross/net mismatch matters outside the bad-debt year, and
 G1's fix is not optional.
+
+**Relaunched after the 09:31Z restart (2026-12-12, delivery lane).** `ep1-persistence-61107-at-76b895026`: it was still queued on memory and never started; its first launch died in the 09:31:46Z guest restart on 2026-12-12 before writing its artefact, so nothing was read from it. It was relaunched between 12:51Z and 12:58Z through `background.launch_long_job` (delivery lane, `relaunch-the-supplier-readings-the-0931-restart-killed`) at the same sha, command and artefact. **The relaunch is the first reading, not a second look at an answer**; the predictions above stand unedited. Its worktree `/var/tmp/ep1-persist-wt` was recreated at 76b8950262.

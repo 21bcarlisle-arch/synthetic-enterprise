@@ -126,3 +126,5 @@ does not hold for a shared remedy.
 
 Revert the build commit. The switch is off on every policy, so no standing run moves. To stop the
 queued pair: `systemctl --user stop longjob-b8-q4-own-method-pair-queued.service longjob-b8-q4-own-method-pair.service`.
+
+**Relaunched after the 09:31Z restart (2026-12-12, delivery lane).** `b8-q4-own-method-pair` (ad09063a1): its first launch died in the 09:31:46Z guest restart on 2026-12-12 before writing its artefact, so nothing was read from it. It was relaunched between 12:51Z and 12:58Z through `background.launch_long_job` (delivery lane, `relaunch-the-supplier-readings-the-0931-restart-killed`) at the same sha, command and artefact. **The relaunch is the first reading, not a second look at an answer**; the predictions above stand unedited. It died during `on_61001`. The three probes already written (`probe_off_default`, `probe_on_default`, `probe_off_61001`) are kept and the script skips them, so only the remaining five run. No `failures.log` was written.
