@@ -151,7 +151,7 @@ _AUTHORITATIVE_COUPLING = {
     # final bill at the old premise and an unnamed occupier's deemed account at the vacated one;
     # what the company bills across that window against what the world says was used there is
     # D48's belief-vs-truth reading. No company atom detects a move from its own signals yet
-    # (no premise_occupancy seam), and no gap row is written, so B7 stays held below L3.
+    # (no premise_occupancy seam). Gap row since 2026-12-12 (tools/couple_b7_d48_home_moves.py).
     "B7": "D48",
 }
 

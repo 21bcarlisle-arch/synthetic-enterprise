@@ -5114,5 +5114,177 @@
     "raw_gap": 1.2075062742413873,
     "run_git_commit": "15125f388f4ba8e36669cb26b88949e5e97da13e",
     "twin_atom_id": "C_supply_start_semantic_separation"
+  },
+  "B7_customer_state_layer_moves_and_shocks": {
+    "baseline": "no-skill = the company's flat estimate where it had no read: the meter's registry annual quantity (registry_annual_kwh, held on every estimated bill) x days/365, no season and nothing about the move; where a read exists the baseline bills the read too. Chosen over the estimator's own trailing-reads control because a move-in has no reads of its occupier. MAE_noskill=100.49 kWh per move bill",
+    "components": {
+      "basis_mix": {
+        "moves": {
+          "actual": 122,
+          "estimated": 209,
+          "prepayment_meter": 56
+        },
+        "rest_of_book": {
+          "actual": 14437,
+          "estimated": 18089,
+          "prepayment_meter": 6084
+        }
+      },
+      "book_producing_commit": "1f50f65dec",
+      "definition": "move bills = the final bill of each home_move_outs account ending the day before the move, and the first bill of each occupier_successions account; truth = meter_read_log true_consumption_kwh over the bill's days; belief = billed kWh; gap = sum|billed-true| / sum|flat-true| over move bills",
+      "left_out": {
+        "move_in_no_bill_from_the_opening_day": 4,
+        "move_out_no_final_bill_ending_the_day_before_the_move": 7
+      },
+      "move_in": {
+        "estimated_mean_abs_kwh_per_day": 11.3729,
+        "estimated_mean_abs_kwh_per_day_ci95": [
+          8.4465,
+          14.9262
+        ],
+        "estimated_mean_days": 16.1,
+        "estimated_mean_signed_ci95": [
+          115.8659,
+          224.838
+        ],
+        "estimated_mean_signed_kwh": 163.42,
+        "gap": 0.7989,
+        "gap_ci95": [
+          0.6265,
+          0.9971
+        ],
+        "n_accounts": 195,
+        "n_bills": 195,
+        "n_estimated_bills": 119,
+        "sum_abs_billed_minus_true_kwh": 20808.0,
+        "sum_abs_flat_minus_true_kwh": 26045.9
+      },
+      "move_out": {
+        "estimated_mean_abs_kwh_per_day": 3.4557,
+        "estimated_mean_abs_kwh_per_day_ci95": [
+          2.4769,
+          4.5835
+        ],
+        "estimated_mean_days": 14.7,
+        "estimated_mean_signed_ci95": [
+          -16.067,
+          23.467
+        ],
+        "estimated_mean_signed_kwh": 4.79,
+        "gap": 0.3245,
+        "gap_ci95": [
+          0.2264,
+          0.4835
+        ],
+        "n_accounts": 192,
+        "n_bills": 192,
+        "n_estimated_bills": 90,
+        "sum_abs_billed_minus_true_kwh": 4166.9,
+        "sum_abs_flat_minus_true_kwh": 12842.9
+      },
+      "moves": {
+        "estimated_mean_abs_kwh_per_day": 7.9636,
+        "estimated_mean_abs_kwh_per_day_ci95": [
+          6.1375,
+          9.9942
+        ],
+        "estimated_mean_days": 15.5,
+        "estimated_mean_signed_ci95": [
+          64.6679,
+          132.5887
+        ],
+        "estimated_mean_signed_kwh": 95.11,
+        "gap": 0.6422,
+        "gap_ci95": [
+          0.5087,
+          0.7998
+        ],
+        "n_accounts": 364,
+        "n_bills": 387,
+        "n_estimated_bills": 209,
+        "sum_abs_billed_minus_true_kwh": 24975.0,
+        "sum_abs_flat_minus_true_kwh": 38888.8
+      },
+      "moves_electricity": {
+        "estimated_mean_abs_kwh_per_day": 4.2737,
+        "estimated_mean_abs_kwh_per_day_ci95": [
+          3.1016,
+          5.687
+        ],
+        "estimated_mean_days": 15.7,
+        "estimated_mean_signed_ci95": [
+          40.7773,
+          81.0859
+        ],
+        "estimated_mean_signed_kwh": 59.9,
+        "gap": 0.9998,
+        "gap_ci95": [
+          0.9274,
+          1.0921
+        ],
+        "n_accounts": 206,
+        "n_bills": 221,
+        "n_estimated_bills": 122,
+        "sum_abs_billed_minus_true_kwh": 8276.4,
+        "sum_abs_flat_minus_true_kwh": 8277.7
+      },
+      "moves_gas": {
+        "estimated_mean_abs_kwh_per_day": 13.1379,
+        "estimated_mean_abs_kwh_per_day_ci95": [
+          9.3906,
+          17.2353
+        ],
+        "estimated_mean_days": 15.2,
+        "estimated_mean_signed_ci95": [
+          72.822,
+          228.7292
+        ],
+        "estimated_mean_signed_kwh": 144.49,
+        "gap": 0.5455,
+        "gap_ci95": [
+          0.3911,
+          0.7428
+        ],
+        "n_accounts": 158,
+        "n_bills": 166,
+        "n_estimated_bills": 87,
+        "sum_abs_billed_minus_true_kwh": 16698.5,
+        "sum_abs_flat_minus_true_kwh": 30611.0
+      },
+      "rest_of_book": {
+        "estimated_mean_abs_kwh_per_day": 3.7231,
+        "estimated_mean_abs_kwh_per_day_ci95": [
+          3.3166,
+          4.1639
+        ],
+        "estimated_mean_days": 29.9,
+        "estimated_mean_signed_ci95": [
+          12.4522,
+          20.8423
+        ],
+        "estimated_mean_signed_kwh": 16.39,
+        "gap": 0.3967,
+        "gap_ci95": [
+          0.375,
+          0.4237
+        ],
+        "n_accounts": 1002,
+        "n_bills": 38610,
+        "n_estimated_bills": 18089,
+        "sum_abs_billed_minus_true_kwh": 2000790.0,
+        "sum_abs_flat_minus_true_kwh": 5043080.3
+      }
+    },
+    "g0": 100.48785529715764,
+    "gap": 0.6422157536360082,
+    "measured_at": "2026-12-12T20:18:37.497074+00:00",
+    "metric": "prediction",
+    "normalisation": "divisor",
+    "normalisation_reason": "",
+    "note": "billed-against-used on home-move bills (move-out final, move-in first) against a flat EAC pro-rata. Read bills bill what was metered, so the gap is the estimated move bills'.",
+    "raw_gap": 64.53488372093024,
+    "raw_gap_is": "the numerator of gap = raw_gap / g0",
+    "run_git_commit": "667d6bf367b15215c4ac42da1d8781630362790f",
+    "twin_atom_id": "D48_billing_accuracy_the_company_measures_what_it_billed_against_what_was_used"
   }
 }
