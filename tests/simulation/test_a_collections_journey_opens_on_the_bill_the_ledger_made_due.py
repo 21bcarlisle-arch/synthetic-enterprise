@@ -23,6 +23,15 @@ closing statement: SYN-2016-005 (left level DD 2 Jul; its leg's statement, GBP 3
 opened 29). Mutations that fire: the desk's `last_day_to_pay` without the roll reds those three;
 `leg_statement_asks` a day late reds SYN-2016-005.
 
+Corrected 2026-12-12: by 6d4494328a SYN-2016-005 is no longer in the 2016 population (it has no
+bills), and no 2016 run journey opens on a closing statement. That is the world, not the desk. The six
+2016 leavers' statements ask no debit (SYN-2016-097, PROS-2016-0313), or ask one on an account a journey
+already holds, or ask a pound or two (SYN-2016-012, -070, -244, -360). So the run's reachability leg was
+keyed to one household. The witness that the code guarantees is the constructed leavers in
+`tests/company/billing/` (account statement, leg statement, paid and unpaid). Opening a statement a day
+late reds 8 of them. Here the run only has to derive the statement days, so that the property below
+admits a closing-statement opening when the world makes one.
+
 One run of phase 4c over the real loop to the end of 2016.
 """
 from __future__ import annotations
@@ -120,8 +129,15 @@ def test_every_journey_opens_the_day_after_an_obligation_the_ledger_made_due(wal
     assert not stray, (
         f"{len(stray)} journeys open on a day no obligation of the account (a bill, a level "
         f"collection or a closing statement) fell due the day before, e.g. {stray[:5]}")
-    # The rare legs must be reachable, or a property that only admits bills passes too.
-    assert "bill, Bacs roll" in kinds and "closing statement" in kinds, sorted(set(kinds))
+    # The rare legs must be reachable, or a property that only admits bills passes too. The Bacs roll
+    # opens in every 2016 run. Whether a closing statement opens one depends on whether a leaver leaves
+    # an unpaid debit, which is the world's to decide. The desk opening on one is pinned by the
+    # constructed leavers in tests/company/billing/. What this run must show is that the admission is
+    # derived at all: a fixture that lost the level schedule would pass the property above by
+    # rejecting nothing it never saw.
+    assert "bill, Bacs roll" in kinds, sorted(set(kinds))
+    assert any("closing statement" in days.values() for days in owed.values()), (
+        "no closing statement was derived from any walked ledger: the admission leg is unreachable")
 
 
 def test_no_bill_falls_due_before_its_period_has_ended(walked):

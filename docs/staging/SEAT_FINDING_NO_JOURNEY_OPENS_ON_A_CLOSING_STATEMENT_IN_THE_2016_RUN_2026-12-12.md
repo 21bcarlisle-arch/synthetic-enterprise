@@ -22,3 +22,26 @@ choose between them.
 
 Done: the cause is named; if (b), it is fixed; and the reachability leg is green against a witness that the
 code, not today's run, guarantees.
+
+## Resolved 2026-12-12: (a), the world moved; the leg is re-keyed
+
+Read on origin `6d4494328a`, in a clean worktree, with one 2016 run.
+- **(b) is refuted.** `advance` still adds every `level_leave_dates` statement and every `leg_statement_asks` due to
+  `missed`. The constructed leavers in `tests/company/billing/` (account statement, leg statement, paid, unpaid
+  and paid on the due date) pass, 14 of 14. Opening a statement a day late (`missed_on(d) + 1 day`) reds 8 of
+  them.
+- **The cause is (a).** SYN-2016-005 has no bills in this run, so it is no longer in the 2016 population. The
+  desk walks 270 accounts, 164 of them with a level schedule. Six left level DD in 2016:
+  - SYN-2016-097 and PROS-2016-0313 were asked no statement debit.
+  - SYN-2016-012's leg statement (GBP 15.04, due 1 Jul) fell due on an account a journey had held since 12 Mar.
+  - SYN-2016-070, -244 and -360 had statements of GBP 1.43 to 1.90 and journeys already opened. Whether each
+    journey was still open on its statement's due date was not read.
+
+  No 2016 journey is owed to a statement, and the property holds: no opening is stray.
+- **The fix is a re-key, not a code change.** The run's reachability leg now asks that a closing statement is
+  *derived* from the walked ledgers. Without that, a fixture that lost the level schedule would pass by
+  admitting nothing. Whether one *opens* a journey is the world's to decide. The code-guaranteed witness for
+  the desk opening on one is the constructed leavers. The test is green on origin (3 passed, 2m40s).
+
+For EP4 meter-debt: the desk does open on an unpaid closing statement. A book with no such opening is
+reporting that its leavers paid or were already held. It is not reporting a ladder that never starts.
