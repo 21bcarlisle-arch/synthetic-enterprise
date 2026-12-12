@@ -27,7 +27,8 @@ residuals:
     reached_by_run: true
     anchor: "Census 2021 TS017 by output area x RM136 P(bedrooms | size); RM136 by output area behind the default-off HEADCOUNT_FROM_THE_AREAS_OWN_HOUSE_TABLE"
     measured: "address and bedrooms together explain at most 26.5% of capped household-size variance (RM136 by OA, all 188,880 areas); the world's live step explains 20.8%. 73.5% is layer two"
-    gap: "TS052 (occupancy rating by output area) is the ruling's named validation source and is not pulled; generation and validation are both RM136/TS017 today"
+    occupancy: "Census 2021 TS052 (occupancy rating for bedrooms, all 188,880 OAs, used by nothing in generation) read against the live step's expectation with bedrooms held at census (2026-12-12): overcrowded (-1 or less) 3.98% against 4.26%, +2 or more 37.3% against 35.9%; across areas r 0.71 on the overcrowded share, 0.90 under the default-off own-house-table step"
+    gap: "TS052 is the same census as TS017/RM136, so it is out of fit but not a separate survey. The world has no couples, ages or sexes, so its bedroom requirement is a point reading (one couple, children in pairs): it puts too few homes at exactly 0 (21.2% against 26.5%) and too many at -2 or less (1.23% against 0.70%)"
     page: docs/market_research/the_postcode_explains_nine_percent_of_who_lives_there.md
 
   electricity_use_within_similar_homes:

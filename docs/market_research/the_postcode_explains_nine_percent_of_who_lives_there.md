@@ -287,3 +287,50 @@ against W2_30: `docs/staging/SEAT_FINDING_THE_WORLDS_GAS_LEVEL_IS_TOO_SORTED_BY_
 No world value changed.
 
 **What is next on this page.** TS052 as the separate-source check on household size, and a source for days away.
+*(2026-12-12, later: TS052 is read below. A source for days away is still next.)*
+
+## Over- and under-occupancy, read against the census occupancy rating (2026-12-12)
+
+**The quantity.** The census occupancy rating for bedrooms: a household's bedrooms minus the bedrooms
+the bedroom standard says it needs (one for a couple, one for each other adult of 21 or over, one per
+pair of children under 10 or of same-sex children 10-20). The ruling names it as layer two's anchor for
+over- and under-occupancy. Census 2021 TS052 by 2021 output area (nomis NM_2070_1, all 188,880 areas,
+24,782,901 households). Nothing in the world's generation reads it, so this is an out-of-fit read. It
+is still the same census as TS017 and RM136, though, so it is not a separate survey.
+
+**The world's side.** This is the live headcount step's exact expectation, not a sample. In each area,
+bedrooms are held at that area's own RM136 margin, with 4+ read as 4. Size comes from the live Bayes
+step (`condition_sizes_on_bedrooms`), and children from `CHILDREN_WITHIN_SIZE_REFERENCE`. The world draws
+no couples, ages or sexes, so its requirement is a **point reading**: one couple wherever there are two
+adults, every other adult in their own room, children in pairs. The loose bound (no couple, every child
+alone) is printed too. *Pre-registered before the read* (`/var/tmp/se-w219o/PREREG.md`).
+
+| Rating | Census TS052 | World, live step | World, own-house-table step (default off) | World, live, loose bound |
+|---|---|---|---|---|
+| +2 or more | 35.92% | 37.31% | 38.15% | 17.02% |
+| +1 | 33.32% | 37.55% | 36.60% | 29.09% |
+| 0 | 26.50% | 21.15% | 21.01% | 33.56% |
+| −1 | 3.55% | 2.75% | 2.93% | 13.65% |
+| −2 or less | 0.70% | 1.23% | 1.31% | 6.67% |
+| **Overcrowded (−1 or less)** | **4.26%** | **3.98%** | **4.24%** | 20.32% |
+
+Across areas, Pearson r against the census:
+
+| | Live step | Own-house-table step |
+|---|---|---|
+| Overcrowded share | 0.706 | 0.903 |
+| +2-or-more share | 0.972 | 0.984 |
+
+**Graded.** P1 (overcrowded share 3-7%) **held**. P2 (+2 or more 30-40%) **held**. P3 (area r on
+overcrowding 0.5-0.8) **held**. P4 (the own-house-table step adds less than 0.1 to that r) was
+**refuted**: it adds 0.197. The independence assumption that costs 5.7 points of household-size variance
+costs much more where it matters most, in which areas are overcrowded. That is evidence for the
+switch's own one-variable book. The switch is not flipped here.
+
+**What it does not say.** The national overcrowded share matches, but the shape does not. The world
+puts too few homes at exactly 0 and too many at −2 or less, by the same amount under both steps. The
+own-house-table step holds size by bedrooms at the census joint up to the 4+ split, so that residual is
+the requirement rule plus the 4+ caps, not the headcount. A rule that assumes every two adults are a
+couple needs too few rooms. Reading every 4+-bedroom home as four rooms needs too many for large
+households. I cannot yet say which one dominates. No world value changed.
+
