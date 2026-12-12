@@ -1913,6 +1913,18 @@ the book, not the method. The end-2022 matrix stock is GBP 2,926, against GBP 9,
 world's book carries less 2022 debt than its 2018 debt, so any provision that reads the book reads
 that. An overlay large enough to pass would be a number chosen to pass, which is the shape K2 forbids.
 
+*Correction (2026-12-12, seat, same book, `company_provision.by_date`): "carries less 2022 debt" is
+wrong. The end-2022 receivable is GBP 27,926, the highest year end in the run, against GBP 23,737 at
+end-2018. The stock is lower because of what the debt is, not how much there is. The rates are the
+same at both dates (Centrica's rows, unchanged). At end-2018, GBP 7,321 of the 9,783 is the final-bill
+row: 45 closed accounts, at 88% beyond 90 days. At end-2022 that row holds GBP 305 on 4 accounts. The
+2022 debt sits on live accounts. Pay on receipt holds GBP 15,738, 53% of it 30-90 days old at 15.1%,
+and live direct debit holds GBP 10,806 at 0%. The live pay-on-receipt provision is about the same at
+both dates (2,461 and 2,621), and it trebles from end-2021 (876). So the provision does see the 2022
+build. The 2016-19 base it is compared with is a closure wave: GBP 18,261 of write-offs from 2017 to
+2020, against 436 in 2022. The trace is in
+`docs/staging/SEAT_FINDING_THE_LEDGER_KEEPS_THE_2022_DEBT_ON_LIVE_ACCOUNTS_AND_THE_2018_STOCK_IS_A_CLOSURE_WAVE_2026-12-12.md`.*
+
 **Disposition.** E6's 2022 leg now depends on the world's payment draw reading price
 (`W2_38_the_worlds_debt_is_graded_against_ofgems_quarterly_series`;
 `WORKER_FINDING_THE_WORLDS_PAYMENT_DRAW_HAS_NO_PRICE_INPUT_*`). The cap term stays off, because
