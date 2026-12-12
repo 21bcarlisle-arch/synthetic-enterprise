@@ -979,6 +979,15 @@ def retire(work_id: str, *, orientation: str | None = None, now: float | None = 
             if premise_spent:
                 item["retired_by_premise_spent"] = dict(premise_spent)
             hit = True
+    # A SPENT PREMISE WITH NO ENTRY TO MARK still retires the id (2026-12-12). `_focus` reads
+    # DIRECTION.yaml directly, so a focus row can be drawn and spent without ever being promoted;
+    # marking nothing left the next stand-down free to promote it. Still False: no continuation ran.
+    if premise_spent and not hit and not any(i.get("id") == work_id for i in items):
+        items.append({**_tombstone(work_id, "a focus row whose premise was recorded spent; a "
+                                            "tombstone, not a continuation that ran",
+                                   orientation, now),
+                      "retired_by_premise_spent": dict(premise_spent)})
+        held = True
     if hit or held:
         _save(items, path)
     return hit
@@ -1032,17 +1041,23 @@ def retire_focus_row(work_id: str, *, orientation: str | None = None,
     for item in items:
         if item.get("id") == work_id and item.get("retired_at"):
             return False
-    items.append({
+    items.append(_tombstone(work_id, "a DIRECTION.yaml focus row finished by the tick that drew "
+                                     "it; this is a tombstone, not a continuation that was handed "
+                                     "over and run", orientation, now))
+    _save(items, path)
+    return True
+
+
+def _tombstone(work_id: str, what: str, orientation: str | None, now: float | None) -> dict:
+    """A retirement with no continuation behind it. Never offerable: `retired_at` set, `written_at` 0."""
+    return {
         "id": work_id,
-        "what": "a DIRECTION.yaml focus row finished by the tick that drew it; this is a "
-                "tombstone, not a continuation that was handed over and run",
+        "what": what,
         "focus_row_tombstone": True,
         "written_at": 0.0,
         "retired_at": time.time() if now is None else now,
         **({"retired_at_orientation": str(orientation)} if orientation else {}),
-    })
-    _save(items, path)
-    return True
+    }
 
 
 def retirement_is_focus_row_tombstone(work_id: str, path: Path | None = None) -> bool:
@@ -1086,12 +1101,34 @@ def retirement_orientation(work_id: str, path: Path | None = None) -> str | None
     return None
 
 
-def drop(work_id: str, path: Path | None = None) -> bool:
-    """Remove one continuation. Returns whether it was there."""
+def drop(work_id: str, path: Path | None = None, *, orientation: str | None = None,
+         now: float | None = None) -> bool:
+    """Remove one unfinished continuation and leave a retirement in its place. Whether one was there.
+
+    A DELETION IS THE ONE STATE THE STAND-DOWN READS AS "NOT YET HANDED OVER" (2026-12-12).
+    `ep5-is-the-arm-gain-a-dropped-premium` was spent, held on release by a DO NOT DRAW BEFORE file
+    (46a013727), removed with `--drop`, re-promoted from the same focus row by the next stand-down
+    and drawn a third time (c0a13ff83). So the removed entry is replaced by a tombstone keyed to the
+    orientation in force -- read from the shared tree when the caller passes none -- which
+    `hand_off_focus` and `_retired_ids` both honour until the seat orients again. A session that
+    means to re-issue the id still can: `hand_off` replaces every entry of the id, tombstone too.
+
+    An entry that is already retired is kept as it is: its orientation dates the real finish.
+    """
     items = _load(path)
-    kept = [i for i in items if i.get("id") != work_id]
+    kept = [i for i in items if i.get("id") != work_id or i.get("retired_at")]
     if len(kept) == len(items):
         return False
+    if not any(i.get("id") == work_id for i in kept):
+        if orientation is None:
+            try:
+                from background import delivery_lane  # lazy: delivery_lane imports this module
+                orientation = delivery_lane.current_orientation()
+            except Exception:  # noqa: BLE001 -- unreadable reads as None, today's fail-open
+                orientation = None
+        kept.append(_tombstone(work_id, "dropped by hand (--drop); kept as a retirement so the "
+                                        "stand-down cannot re-promote it under this orientation",
+                               orientation, now))
     _save(kept, path)
     return True
 
@@ -1139,7 +1176,8 @@ def main(argv=None) -> int:  # pragma: no cover - operator surface
         print(direction_path_check.hand_off_note(item, now=item.get("written_at")))
         return 0
     if args.drop:
-        print("dropped" if drop(args.drop) else "not found")
+        print("dropped; a retirement under the current orientation stays in its place"
+              if drop(args.drop) else "not found (or already retired, which already holds it)")
         return 0
 
     for item in live():
