@@ -28,6 +28,13 @@ not from a search summary):
 
 ## 1. The question W-C asked, and the answer: the published split does not exist, and the surveys that look like one cannot be one
 
+**CORRECTED 12 Dec 2026, beside the claim.** "No consumer survey can supply one" is wrong for 2017–18. Ofgem's engagement surveys
+added **SwitTa** in 2017. It asks past-year switchers which tariff they switched **from**. Among supplier switchers, 62% (2017)
+and 64% (2018) left a fix, which gives a fixed:SVT departure ratio of 1.25–4.7 at the point estimates. The lowest reading is 0.75, with every
+unknown counted as variable. The answers are self-reported, and the pre-switch fixed share is likely overstated (¶47 below). The CMA and
+CIM instruments are still as described here. Full reading:
+`what_a_household_compares_a_fix_renewal_against_and_where_the_renewal_belief_learns_its_level_2026-12-06.md` §4e.
+
 **Wanted:** the annual rate at which households leave their supplier, by the tariff they were on
 **before** leaving (fixed term vs default/SVT), for 2016–2020. That is the quantity the world's
 "fixed 0.120 /yr vs default 0.205 /yr, ratio 0.59" is.
@@ -369,7 +376,7 @@ shapes. That is the next measurement, and it is filed as a hand-off, not built h
 
 | item | status after this pass |
 |---|---|
-| Pre-crisis fixed vs SVT departure split (W-C) | **GAP, now proved unclosable from consumer surveys**: tariff is recorded after the switch, and the published ratio is an identity in the landing share. Instrument-emulation test named in §1c. |
+| Pre-crisis fixed vs SVT departure split (W-C) | ~~GAP, now proved unclosable from consumer surveys~~ **Corrected 12 Dec 2026:** the CMA and CIM instruments record the tariff after the switch, as stated. Ofgem's 2017–18 SwitTa records the tariff before it: self-reported, ratio 1.25–4.7 at the points, floor 0.75. See the renewal-belief page §4e. |
 | CIM w6 C4 tariff at interview | **Verified**: A13, present tense. The finding's item 4 is no longer unverified. |
 | Finding's "the era is most of it" | **Corrected beside the claim**: the world's drawn ratio and the survey's are different quantities in both eras. |
 | W-A (channel on the drift hazard) | Knowledge page done (§2). Build after 19 Oct against the finding's filed prediction. Aim 0.50–0.70, not 0.55. |

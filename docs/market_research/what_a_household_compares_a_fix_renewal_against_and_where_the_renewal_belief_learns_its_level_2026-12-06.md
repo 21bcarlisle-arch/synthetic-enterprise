@@ -461,7 +461,8 @@ The open item stays open with this as its blocker.
    belief overstates leaving near cost and understates it far above the cap. That is §4b's slope remainder, and a
    level multiplier cannot separate it. This route is closed for the level. The table is in the finding.
 3. The pre-2022 per-tariff readings (Ofgem consumer engagement surveys 2017–2019) for a 2019 `H_fixed` on the same
-   kind of instrument. They are not read here, and they would carry the same self-report caveat.
+   kind of instrument. They are not read here, and they would carry the same self-report caveat. **Read 12 Dec 2026 (§4e):** 2017–18 record the tariff a switcher left, which is a better instrument than CIM's. They give a
+   pre-crisis `H_fixed`. 2019 is not tabulated. The 2024 term is still missing, so the gate is unchanged.
 
 ## 4d. B14's level remedy: one reference for the whole belief, and the year prior still gated (12 Dec 2026, before any run)
 
@@ -519,6 +520,81 @@ surveys for a pre-crisis per-tariff reading, carrying the same self-report cavea
 filed as the next item, not a build.
 
 **Pre-registration:** `docs/staging/records/SEAT_PREREG_B14_THE_RENEWAL_BELIEF_HAS_ONE_REFERENCE_2026-12-12.md`.
+
+## 4e. §4c GAP 3, read: the 2017–18 engagement surveys record the tariff a switcher LEFT (12 Dec 2026, read only)
+
+*Seat executor, claim `b14-year-prior-engagement-survey-read`. Nothing in `company/` or `simulation/` moved. No
+prediction was filed before this read. It is a lookup of published tables. §4c's one expectation ("the same
+self-report caveat") held. Arithmetic: `/var/tmp/ces1719/scripts/table.py`.*
+
+**Sources, fetched and read 12 Dec 2026.** Ofgem, *Consumer engagement survey* 2017 (GfK, n = 4,001, fieldwork 21 Mar–26 Apr
+2017) and 2018 (GfK, n = 4,064, fieldwork 26 Mar–6 Jun 2018): reports, technical reports and data tables (XLSX). Ofgem,
+*Consumer survey 2019* (Ipsos MORI, n = 4,001, fieldwork Jun–Sep 2019): the same three items.
+
+**The instrument is not the one §4c read.** In 2017 a new question was added, **SwitTa** (technical report 2017, question changes, "New33"):
+*"Can I just check, the last time you <switched supplier>, which of these best describes what you did? 1. Switched from a
+variable tariff to a fixed term tariff · 2. … variable to another variable · 3. … fixed term to a variable · 4. … fixed term to
+another fixed term."* A definitions screen runs first: fixed means "a definite end date, after which you will usually be
+rolled onto your supplier's variable or standard rate". The question is asked of everyone who switched or compared in the past 12
+months, about one recent event. Supplier switches take priority over tariff switches (`Dummset` routing), so the "switched
+supplier" base is external movers. **It records the tariff each switcher left.** This is the quantity
+`switching_gradient_by_tariff_and_payment_what_the_record_can_grade.md` §1 said no consumer survey records. That page is
+corrected beside the claim.
+
+**The reading.** Table SwitTa(3), base: switched supplier in the past 12 months, weighted counts.
+
+| Wave | Base (unw / wtd) | var→fix | var→var | fix→var | fix→fix | refused + DK | **left a fix: L_pre**, point (all unknown variable … all fixed) | landed on a fix |
+|---|---|---|---|---|---|---|---|---|
+| 2017 | 670 / 703 | 134 | 82 | 44 | 311 | 133 (19%) | **0.62** (0.51–0.69) | 0.78 |
+| 2018 | 685 / 751 | 122 | 96 | 59 | 327 | 147 (20%) | **0.64** (0.51–0.71) | 0.74 |
+| 2019 | 4,001 | asked (questionnaire p. 70) | — | — | — | — | **not tabulated** in the published tables | — |
+
+**Is the banner a contract state? Settled: no. Q11 is self-described, as CIM's is, but it tracks the market where CIM's does
+not.** Q11 has a definite end date in its wording, so it is a better question than CIM's A13. Its fixed share runs above the
+published contract-state share in every year: 0.40 / 0.50 / 0.53 / 0.57 (2016–19, technical-report trend table; 0.56 / 0.59 of
+those who answered in 2017 / 2018), against 0.26–0.34 / 0.36–0.38 / 0.41 / 0.41–0.43 from
+`tools/published_tariff_mix.fixed_share`. The excess is 12–16 points and roughly stable, and the trend runs in the market's
+direction. CIM's self-report share stayed between 0.49 and 0.64 while the market moved 25 points. CMA App. 9.1 ¶47 gives the
+mechanism: 84% of fixed customers knew their tariff, against 44% of variable-tariff customers. The same misreport plausibly enters the
+recalled pre-switch tariff, so **L_pre is likely overstated**. Neither Q11 nor SwitTa is used as a population share. Each is set beside
+the contract-state share and beside its own instrument's share, and both pairings are printed.
+
+**Per fixed account-year, from the identity.** `H_fixed = L_pre·s / F` and `H_svt = (1 − L_pre)·s / (1 − F)`. Here `s` is the past-12-month
+supplier-switching share on the same survey (0.176 / 0.185), and `F` is the fixed share over the 12 months the switches came from.
+
+| Wave | F basis | F | H_fixed /yr | H_svt /yr | fixed ÷ SVT, point (L bounds) | **H_fixed ÷ H_all** |
+|---|---|---|---|---|---|---|
+| 2017 | published | 0.26 / 0.38 | 0.42 / 0.29 | 0.09 / 0.11 | 4.7 (2.9–6.5) / 2.7 (1.7–3.7) | 2.39 / 1.64 |
+| 2017 | own Q11 | 0.40 / 0.56 | 0.27 / 0.19 | 0.11 / 0.15 | 2.5 (1.5–3.4) / 1.3 (0.80–1.8) | 1.55 / 1.11 |
+| 2018 | published | 0.36 / 0.415 | 0.33 / 0.29 | 0.10 / 0.11 | 3.2 (1.9–4.4) / 2.5 (1.5–3.5) | 1.78 / 1.54 |
+| 2018 | own Q11 | 0.56 / 0.59 | 0.21 / 0.20 | 0.15 / 0.16 | 1.4 (0.82–1.9) / 1.25 (0.75–1.7) | 1.14 / 1.09 |
+
+"Left a fix" includes a fix-ender who switched in its end window, or who left shortly after rolling and recalls the fix. For the
+renewal belief that is the population wanted: a fixed account-year includes its own end. The 2017 report gives a related
+figure: an end-of-fixed-term notice was the prompt for **36%** of supplier switchers.
+
+**What it establishes, at the strength it earns.**
+1. **Pre-crisis, a fixed account-year left its supplier at about 1.1–2.4× the all-household rate. The point is 1.5–1.8 on the
+   contract-state share and 1.1 on the instrument's own share.** The self-report pairing is the conservative one, because
+   both its terms carry the same misreport. That makes it the floor (F11). No reading puts a fixed household below the all-household rate.
+2. **The 2024 term is still missing. The gate §4c set on the build is not opened.** §4b wants `m_fixed(y) = H_fixed(y) / H_fixed(2024)`.
+   This read gives `H_fixed` for 2017–18 only: about 0.19–0.42 per fixed account-year, 0.20–0.33 at the points. 2019 is asked but not
+   published. No instrument records a pre-switch tariff for 2022–25. CIM records the tariff after the switch, and its banner is
+   inadmissible (§4c). The switch stays unbuilt, for §4c's reason. A `None` for 2024 would refuse every renewal.
+3. **It narrows what the 2024 term could be, but does not bound it from above.** If 2024's fixed-to-all ratio equalled 2017–18's,
+   the all-household multiplier would already be the fixed-account one, and §4b's composition cause would vanish. §4b's thesis
+   is that 2024's ratio is much higher, because the default share rose to 0.80–0.86 and fixed households are the active minority. That is
+   a claim about 2024, and this read cannot test it.
+
+**Two consequences beyond B14, filed and not built here.**
+- **The world's pre-crisis tariff gradient sits below the whole of this range.** The world draws a fixed-term hazard of 0.120 /yr
+  against a default hazard of 0.205 /yr for 2016–20, a ratio of **0.59** (`docs/staging/done/SEAT_FINDING_THE_WORLDS_PAYMENT_GRADIENT_IS_LOST_ON_THE_SVT_DRIFT_ROUTE_AND_ITS_TARIFF_GRADIENT_IS_AN_ERA_2026-10-17.md`).
+  The lowest reading in the table is 0.75 (2018, own Q11 share, every unknown counted as variable). This is not a grade, because the two
+  quantities are drawn on different definitions of a just-rolled leaver. It is a test that the 17 Oct finding said could not exist, and now
+  does. Finding:
+  `docs/staging/SEAT_FINDING_THE_2017_18_ENGAGEMENT_SURVEYS_RECORD_THE_TARIFF_A_SWITCHER_LEFT_AND_THE_WORLDS_PRE_CRISIS_GRADIENT_SITS_BELOW_THEM_2026-12-12.md`.
+- **2019's SwitTa exists in Ofgem's microdata** ("raw data … on request"). Asking for it is a request to a real organisation (G5), so it is
+  recorded as a GAP and not acted on.
 
 ## 5. What is not established
 
