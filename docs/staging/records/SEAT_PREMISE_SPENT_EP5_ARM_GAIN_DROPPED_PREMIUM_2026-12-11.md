@@ -16,3 +16,8 @@ This was drawn again after the work had already landed on origin/main:
 
 The rest is grading D1-D5 once the books finish. That work belongs to the successor
 `ep5-grade-the-dropped-premium-split-d1-d5`. This item is released and nothing was redone.
+
+**Second draw, same day.** The item was drawn again after this record landed (ebb1f75910).
+Why: `--release` refuses to retire a continuation whose `DO NOT DRAW BEFORE` file
+(`b61101/pair_done.txt`) does not exist yet, so the continuation stayed offered. This time
+`seat_continuation --drop` removed it. The successor still carries the remainder.
