@@ -22,10 +22,10 @@ not maintained -- so it tells you what the project IS, not what it is currently 
 | `docs/reports/ANNUAL_REPORT.md` | The book's own annual report, regenerated each publish | 2026-12-10 | 2 | UNDATED |
 | `docs/market_research/ASSUMPTIONS.md` | Every sourced assumption the world is built on, with its anchor and its gaps | 2026-11-19 | 23 | OLD |
 | `docs/status/LATEST.md` | What just happened and what the machine is working on now | 2026-12-10 | 2 | FRESH |
-| `docs/status/STARTUP_ANCHORS.md` | The computed age of every anchor on this page, and what each is for | 2026-12-11 | 1 | FRESH |
-| `docs/status/SEAT_STRETCH_LOG.md` | Why each stretch of work went the way it did — the corrections, what was stopped short of, the reasoning behind a call | 2026-12-11 | 1 | UNDATED |
-| `docs/direction/DIRECTION.yaml` | What the delivery seat is currently steering by, and what it has recorded as wrong | 2026-12-11 | 1 | UNDATED |
-| `docs/direction/decisions.jsonl` | The append-only record of decisions taken, oldest to newest | 2026-12-11 | 1 | UNDATED |
+| `docs/status/STARTUP_ANCHORS.md` | The computed age of every anchor on this page, and what each is for | 2026-12-12 | 0 | FRESH |
+| `docs/status/SEAT_STRETCH_LOG.md` | Why each stretch of work went the way it did — the corrections, what was stopped short of, the reasoning behind a call | 2026-12-12 | 0 | UNDATED |
+| `docs/direction/DIRECTION.yaml` | What the delivery seat is currently steering by, and what it has recorded as wrong | 2026-12-12 | 0 | UNDATED |
+| `docs/direction/decisions.jsonl` | The append-only record of decisions taken, oldest to newest | 2026-12-12 | 0 | UNDATED |
 | `docs/status/PROJECT_STATE.txt` | Build state — current phase and test count, generated each publish | 2026-12-10 | 2 | FRESH |
 | `docs/institutional/knowledge_map.md` | What we know and what we have NOT established, with the gaps named | 2026-12-11 | 1 | UNDATED |
 | `docs/institutional/reading_log_against_the_gaps.md` | The knowledge gaps as work, since each gap this reading log lists is a `knowledge` item the draw picks (`background/work_items.items_from_knowledge_gaps`), so editing the log edits the knowledge row's queue | 2026-12-10 | 2 | UNDATED |
