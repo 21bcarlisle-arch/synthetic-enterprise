@@ -8,7 +8,7 @@ class: standard
 severity: LATENT
 source: finding
 evidence:
-- docs/staging/SEAT_FINDING_THE_CENSUS_WAS_NOT_WHAT_HELD_THE_QUEUE_THREE_LAUNCH_DEFECTS_WERE_2026-10-24.md
+- docs/staging/done/SEAT_FINDING_THE_CENSUS_WAS_NOT_WHAT_HELD_THE_QUEUE_THREE_LAUNCH_DEFECTS_WERE_2026-10-24.md
 knowledge_gap: null
 insight: null
 decider: machine
@@ -16,12 +16,14 @@ director_rank: null
 atom: null
 blocked_by: []
 occurrences: 1
-state: open
+state: done
 opened_at: '2026-10-24T00:00:00+00:00'
 chosen_at: null
-closed_at: null
+closed_at: '2026-12-12T02:28:59+00:00'
 chosen_by: null
-done_evidence: null
+done_evidence: 212aad383e (seeded book draws dwellings at its seed; test_a_seeded_books_registers_are_drawn_at_its_seed);
+  dafa663c98 (wait_for drops claude prompts); 6216a16559+7559a676f7 (crisis-overlay
+  re-taken and graded on the default book); drive.sh fixed out-of-tree same day
 parked: null
 obsolete: null
 finding_lane: W2_customer_generator
