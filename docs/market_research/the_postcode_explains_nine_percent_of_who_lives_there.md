@@ -243,3 +243,47 @@ not run on it.
 
 **What is next.** The world's within-cell gas spread, read in the same cells; TS052 as the
 separate-source check on household size; a source for days away.
+
+## The world's gas spread, read in the same cells (2026-12-12)
+
+**The quantity.** The annual gas level the live run settles a gas-heated home on. Since 2 Dec that is the
+dwelling's own trace at reference HDD (`run_phase2b.GAS_LEVEL_FROM_THE_FABRIC_TRACE`,
+`SeasonalGasSplit.annual_kwh_at_reference_hdd`), not a TDCV draw. It was read from
+`premise_population.draw_premise_population` homes, each with a full 2022 trace on C1 weather (2022 HDD
+1,667, normalised to the 2,060.9 reference as the run's own cell HDD normalises it). The filter was
+gas-heated and no PV, and the cells were NEED's `PROP_TYPE` x floor band with n ≥ 12. *Pre-registered
+before the read* (`/var/tmp/se-w219g/PREREG.md`): within-cell log-sd 0.28-0.45, and type x area
+explaining 25-55%.
+
+| Seed | n (cells) | Pooled within-cell log-sd (NEED 0.563) | Median cell p90/p10 (NEED 3.66) | Type x area explain (NEED 19.8%) |
+|---|---|---|---|---|
+| 17 | 219 (4) | **0.562** | 4.25 | 48.6% |
+| 18 | 439 (5) | **0.542** | 4.01 | 53.0% |
+| 19 | 451 (5) | **0.538** | 3.95 | 46.8% |
+
+**Graded.** The first prediction was **refuted**: similar homes differ in the world about as much as
+in NEED (0.54-0.56 against 0.563). No constant was fitted to this, so it is an out-of-fit agreement. The
+second prediction **held**, and it is the finding. The world sorts gas by built form far harder than real homes do:
+
+| Cell | World median, 3 seeds (kWh) | NEED 2022 median (n) | World / NEED |
+|---|---|---|---|
+| Detached, 101-150 m² | 17,849-23,425 | 12,600 (3,266) | 1.42-1.86 |
+| Semi, 51-100 m² | 10,731-13,378 | 9,300 (6,626) | 1.15-1.44 |
+| Terraced, 51-100 m² | 9,182-10,391 | 8,200 mid / 8,700 end | 1.06-1.27 |
+| Flat, ≤50 m² | 4,025-4,483 | 5,400 (3,341) | 0.75-0.83 |
+| Flat, 51-100 m² | 4,807-5,091 | 7,200 (1,767) | 0.67-0.71 |
+
+The world also fills one floor band per built form: every detached home is in 101-150 m². So its
+"cells" are nearly built-form cells, and its between-home spread is mostly between types (log-sd over all
+homes 0.74-0.79, against NEED's ≈0.63).
+
+**I cannot yet say why**, and this disagrees with the 2 Dec reading of the book's own 90 homes against
+SERL (flat −39%, terraced −14%, semi +8%, detached −10%). Three things differ between the two reads, so
+neither can be attributed: the population (`premise_population` here, the book's 90 homes there), the
+comparator (NEED 2022 record-level here, SERL Fig 45 medians there), and the weather (the book's own
+cells there, C1 here). NEED 2022 also carries the crisis cut, which the trace's first year, read with
+no bill pressure, does not. That would lift the world uniformly, though, and the flats run low. Filed
+against W2_30: `docs/staging/SEAT_FINDING_THE_WORLDS_GAS_LEVEL_IS_TOO_SORTED_BY_BUILT_FORM_AGAINST_NEED_2022_2026-12-12.md`.
+No world value changed.
+
+**What is next on this page.** TS052 as the separate-source check on household size, and a source for days away.

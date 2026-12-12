@@ -114,5 +114,5 @@ def test_the_check_fails_when_the_register_or_the_world_rots():
     assert any("does not resolve" in v for v in _violations(renamed, closure))
 
     unearned = copy.deepcopy(base)
-    unearned["residuals"]["gas_use_within_similar_homes"]["status"] = "anchored"
+    unearned["residuals"]["gas_use_within_similar_homes"]["measured"] = None
     assert any("gas_use_within_similar_homes: anchored needs" in v for v in _violations(unearned, closure))

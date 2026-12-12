@@ -40,13 +40,13 @@ residuals:
     page: docs/market_research/the_half_hourly_texture_of_real_homes_electricity_read_from_low_carbon_london.md
 
   gas_use_within_similar_homes:
-    status: anchor_measured
+    status: anchored
     what: "annual gas of homes of the same type and floor area"
     drawn_by: "simulation.fabric_physics:heating_schedule_for"
     reached_by_run: true
     anchor: "NEED 2022, same filter and cells as electricity, GasValFlag2022 V: pooled within-cell log-sd 0.563 (n 36,074 in 16 cells), median cell p90/p10 3.66; type x area explain 19.8% of log-variance (measured 2026-12-12)"
-    measured: null
-    gap: "the world's within-cell gas spread has not been read. It is the sum of set-point, schedule, presence and fabric draws, so no single constant owns it"
+    measured: "world 0.562 / 0.542 / 0.538 (seeds 17/18/19, n 219/439/451 in 4-5 cells), median cell p90/p10 4.25 / 4.01 / 3.95: the level the run settles (SeasonalGasSplit.annual_kwh_at_reference_hdd, full 2022 trace, C1 weather). No constant was fitted to it: it is the sum of set-point, schedule, presence and fabric draws, read out of fit (2026-12-12)"
+    note: "Between cells the world is NOT anchored: type x area explain 47-53% of its log-variance against NEED's 19.8%, because its detached and semi homes run 15-86% above NEED's cell medians and its flats 17-30% below. Filed against W2_30 (docs/staging/SEAT_FINDING_THE_WORLDS_GAS_LEVEL_IS_TOO_SORTED_BY_BUILT_FORM_AGAINST_NEED_2022_2026-12-12.md)"
     page: docs/market_research/the_postcode_explains_nine_percent_of_who_lives_there.md
 
   heating_setpoint:
