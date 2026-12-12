@@ -39,3 +39,8 @@ price does reach the world's 2022 debt, and the 2022 index sits inside Ofgem's b
   question now: does the provision see the world's 2022 build, or does the ledger lose it?
 
 Reverse: restore E6's `blocked_on` and `block_reason` from git history.
+
+**Re-drawn and spent (2026-12-12, later).** `e6-block-restated-on-a-live-reading` was drawn again after
+5478f2f6cc landed. I re-checked it on origin/main 069fc85c79. E6 has no `blocked_on` or `block_reason`,
+and its `depends_on` note carries the measured number. The successor `e6-ledger-2022-stock-against-world-truth`
+went on to answer the first question (bbf99fb9cb, 24e4e0e631). Nothing was re-run. The claim is released.
