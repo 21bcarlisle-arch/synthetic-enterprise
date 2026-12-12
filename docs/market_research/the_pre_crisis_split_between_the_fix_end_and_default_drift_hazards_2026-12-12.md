@@ -80,12 +80,25 @@ recorded: `account_state_log` shows 138 distinct household fix ends in the 2018 
 fix-end events plus gas-only households. `H_fixed` above divides leavers by exposure and does not use the end count,
 but the "ends per fixed hh-yr" column may overstate the true figure (GAP 3).
 
+> **Corrected beside the claim (12 Dec, same day, GAP 3 read; `docs/staging/SEAT_FINDING_THE_FIX_END_COUNT_AND_THE_RECENT_DRIFT_ABOVE_0_20_ARE_BOTH_MEASUREMENT_2026-12-12.md`).** The table above is wrong in its
+> third column and in its denominators. `svt_conversion` is NOT the roll to default at a fix end: it is a household
+> already ON default taking a new fix (all 29 in the SwitTa window sit at the end of an SVT row, none at a fix end).
+> The real roll at a fix end writes no `customer_event` at all. On the decision leg (gas-only households included), the
+> 138 are 54 active decisions + 72 silent rolls to default + 12 ends the household never reached (it had moved out or
+> left first). Nothing is double-counted. Read again: SwitTa 2018 has 126 reached ends, a passive share of 0.57,
+> P(leave | active) 20/54 = 0.37 and **external per reached end 0.159 (not 0.225)**. Calendar 2018 has 71 reached ends,
+> passive 0.62, P(leave | active) 11/27 = 0.41 and external 0.155. Counting only reached ends, the fix ends per fixed
+> hh-yr in the SwitTa window are 126/107.4 = 1.17 (not 1.29), which still supports structural fact 1. `H_fixed` is unchanged.
+
 **Two structural facts, both measured.**
 1. **Book age does not explain 2018.** Fixes end about once a year per fixed household-year from the second year on.
    The young-book confound is confined to the 2017 wave, as the SwitTa finding already said.
 2. **The book's default stock has no long-stayers.** Every default household in 2017–18 is under three years on
    default, so the world draws the recent rate (realised 0.21–0.27, above the constant's 0.20 because of the
-   multipliers). The market's default stock is 56% long-stayers (2018 survey split). Re-weighted to the market's tenure
+   multipliers). *[Corrected 12 Dec (GAP 4): not because of the multipliers. Their product is 0.91–0.93, so the drawn
+   annual probability is 0.182–0.189. Leavers per hh-year is an intensity, ×1.11 an annual probability, so the expected
+   count is 0.198–0.205. The rest is chance: 36 leavers against 32.0 expected in the SwitTa window, and 42 against 32.1
+   in calendar 2018 (p ≈ 0.05, one seed).]* The market's default stock is 56% long-stayers (2018 survey split). Re-weighted to the market's tenure
    mix at the world's own long:recent ratio (0.10:0.20), the book's `H_svt` would be ×0.72. The 2018 ratio would then
    be 1.11 in the SwitTa window and 0.62 in calendar 2018. **Between a fifth and a third of the apparent gradient gap (on a log scale,
    against the uncorrected 2.51) comes from comparing one switcher-built book with the whole market. It is not a hazard defect.**
@@ -97,7 +110,11 @@ but the "ends per fixed hh-yr" column may overstate the true figure (GAP 3).
 and **0.24–0.30 at the misreport-corrected 0.16**. The constant sits inside the span. The bias in the reading runs
 towards a *higher* recent rate, not a lower one. The world's realised recent drift (0.21–0.27) is above the constant
 because the engagement and payment-channel factors multiply into it. That is not established as wrong, but it is above
-the top of the published recent band (0.15–0.20, M), and §5 names it as a lead.
+the top of the published recent band (0.15–0.20, M), and §5 names it as a lead. *[Corrected 12 Dec, GAP 4 read: the
+world's drawn recent drift is an annual probability of 0.182–0.189 in 2017–18, which is **inside** the band. The market
+re-reference is ×0.89–0.93, engagement × channel over the actual default stock is ×1.02–1.04 and action propensity is
+×0.98–0.99. The "0.21–0.27" is an intensity (expected 0.198–0.205) plus one seed's noise. Nothing is above the band
+by construction.]*
 
 **The fix-end route (per fixed account-year): the evidence points up, and its size is not established.**
 
@@ -115,7 +132,7 @@ enough to act on, for three reasons.
    the world's 0.80.
 2. **N is small and there is one seed.** 49 active decisions and 18 leavers in the 2018 window. Calendar 2018 and the
    SwitTa window differ by ×1.5 on the same book.
-3. **The survey constrains a product, not a factor.** The world's fix end is (passive share, 0.39–0.66, leave 0) ×
+3. **The survey constrains a product, not a factor.** The world's fix end is (passive share, 0.39–0.66 *[0.57–0.62 on reached ends, GAP 3 read, 12 Dec]*, leave 0) ×
    (P(leave | active), 0.32–0.46). Raising `H_fixed` could go through either factor, and they mean different households.
    The published per-decision figures do not pick between them. The 2019 trial's 81% default and 6% external are for an
    incumbent book with 17-year tenure, and the 2017 consultation's 25% "looked into switching" is intent. A
@@ -132,13 +149,16 @@ exists depends on a recall carry nobody has published.*
 1. **The recall carry `c`.** It is the share of the current-tariff misreport (m = 0.30–0.36) that enters the recalled
    pre-switch tariff. No instrument measured it. Ofgem's microdata could, by crossing SwitTa with Q11 within
    respondent, but a request to Ofgem is a real-world action (G5), so it is recorded and not acted on.
-2. **The passive share at a fix end for a switcher-built book.** The world has 0.39–0.66 rolling to default with no
+2. **The passive share at a fix end for a switcher-built book.** The world has 0.39–0.66 *[0.57–0.62, GAP 3 read]* rolling to default with no
    decision. Ofgem's 2018 RFI collected fix-end outcomes by supplier and did not publish them. This is a third-side
    (practitioner) question.
-3. **The fix-end count in `account_state_log` against the fix-end events.** 138 against about 80 plus gas-only in
+3. *[ANSWERED 12 Dec: no double count. The extra ends are silent passive rolls and ends never reached. See the note in §3.]* **The fix-end count in `account_state_log` against the fix-end events.** 138 against about 80 plus gas-only in
    the 2018 window. This is a discovery question about the world's own record, small, and it does not affect `H_fixed`.
 4. **Why the realised recent drift sits above 0.20.** The factors multiplying the constant (engagement and payment
-   channel) lift it ×1.05–1.35 in 2017–18. Whether their product should average 1 over a default stock is not checked here.
+   channel) lift it ×1.05–1.35 in 2017–18. Whether their product should average 1 over a default stock is not checked here. *[ANSWERED 12 Dec: it does not sit above 0.20.
+   Over the actual default stock the product is ×0.91–0.93, and the drawn rate is 0.182–0.189. The "lift" was an intensity
+   read as a probability (×1.11) plus noise. Engagement and channel are each normalised elsewhere (a measured SVT hazard
+   share, and the drawn population), and over this stock they average 1.02–1.04. That is near enough to 1 that it is not a defect. See §3 and §4.]*
 5. **A second seed.** Every world figure here is one seed.
 
 **What would change a world value.** A published or practitioner reading of (1) or (2) that puts the carry below
