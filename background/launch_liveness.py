@@ -1002,6 +1002,11 @@ def unregistered_live_units(path: Path | None = None, *, runner=subprocess.run,
     for entry in load(path):
         if entry.get("unit"):
             by_unit.setdefault(entry["unit"], []).append(entry)
+    # A waiter in its queue unit has no register row until admitted; its row is in the queued
+    # book, and `check()` settles that row DIED across a restart, so it is covered (12 Dec: seven
+    # relaunched waiters read UNREGISTERED here while the queued book was the thing that held them).
+    queued_rows, _ = load_list_prior(_queued_path(path), item_type=dict)
+    queued = {str(q.get("unit")).removesuffix(".service") for q in queued_rows if q.get("unit")}
     lines, refusals = [], 0
     for unit in sorted(names):
         # A unit is named with and without `.service` in different places; the register holds
@@ -1009,6 +1014,9 @@ def unregistered_live_units(path: Path | None = None, *, runner=subprocess.run,
         held = by_unit.get(unit) or by_unit.get(unit.removesuffix(".service")) or []
         if any(e.get("claim") == LIVE for e in held):
             lines.append(f"{unit}: COVERED -- a register record claims this job live")
+            continue
+        if unit.removesuffix(".service") in queued:
+            lines.append(f"{unit}: QUEUED -- the queued book holds this waiter under its boot")
             continue
         refusals += 1
         if held:

@@ -689,3 +689,19 @@ def test_the_refusing_leg_exits_non_zero(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(ll, "unregistered_live_units", lambda *a, **k: (0, ["x: COVERED"]))
     assert ll.main(["--unregistered"]) == 0
     assert "PASS" in capsys.readouterr().out
+
+
+def test_a_waiter_in_the_queued_book_is_covered_and_one_outside_it_is_not(tmp_path):
+    """A queue unit has no register row until admitted; the queued book is what settles it DIED
+    across a restart, so a waiter held there is covered. Both legs in one call: a rule that
+    covered every `-queued` unit by name would pass a single-subject test."""
+    path = _reg(tmp_path)
+    (tmp_path / ".queued_launches.json").write_text(json.dumps(
+        [{"job": "w", "unit": "longjob-w-queued.service", "queued_at": "2026-12-12T12:00:00Z"}]),
+        encoding="utf-8")
+    refusals, lines = ll.unregistered_live_units(
+        path, runner=_units(("longjob-w-queued.service", "active"),
+                            ("longjob-v-queued.service", "active")))
+    assert refusals == 1, "the queued book did not separate the held waiter from the unheld one"
+    assert any("longjob-w-queued.service: QUEUED" in ln for ln in lines)
+    assert any("longjob-v-queued.service: UNREGISTERED" in ln for ln in lines)
