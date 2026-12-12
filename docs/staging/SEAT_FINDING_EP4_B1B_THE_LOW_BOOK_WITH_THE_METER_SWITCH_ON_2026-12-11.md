@@ -41,3 +41,9 @@ move (day, GBP) and every bill of its legs as drawn (due, method, result, days l
 the move, method not `prepayment`) from the straddling bill and from B1c (a pre-move bill's late success
 settled after the move), none of which run_output carries. Queue state when this landed: the 14:53
 `ep4-b1-low-at-f8c18db1c3` switch-off rerun was still held by "landings come before experiments", 8 h on.
+
+**Its reader (2026-12-12, delivery lane).** This book had no reader. The continuation
+`ep4-b1b-switch-on-book-read` now holds it: it is not drawn before
+`/var/tmp/ep4-b1b-on/payment_behaviour_counts.json` exists, and it scores P1-P3 here, beside the
+prediction and unrevised. This book predates B1d (`f1b8f738c`) and A (`ea5c54bce2`), so it grades
+neither. Those wait on the post-A book queued at `481fe2191a`. Its prediction is in the parent finding.
