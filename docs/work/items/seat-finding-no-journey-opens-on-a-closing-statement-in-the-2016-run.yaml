@@ -1,0 +1,27 @@
+id: seat-finding-no-journey-opens-on-a-closing-statement-in-the-2016-run
+title: 'The reachability leg of the journey-opening control is red on origin: no journey
+  opens on a closing statement'
+lane: supplier
+kind: correctness
+affects: null
+class: standard
+severity: LATENT
+source: finding
+evidence:
+- docs/staging/SEAT_FINDING_NO_JOURNEY_OPENS_ON_A_CLOSING_STATEMENT_IN_THE_2016_RUN_2026-12-12.md
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: EP4_collections_journey
+blocked_by: []
+occurrences: 1
+state: done
+opened_at: '2026-12-12T00:00:00+00:00'
+chosen_at: null
+closed_at: '2026-12-12T08:37:03+00:00'
+chosen_by: null
+done_evidence: f91daefbb
+parked: null
+obsolete: null
+finding_lane: C_customer_ops
