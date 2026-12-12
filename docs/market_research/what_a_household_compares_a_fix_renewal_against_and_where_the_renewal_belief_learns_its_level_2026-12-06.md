@@ -593,6 +593,11 @@ figure: an end-of-fixed-term notice was the prompt for **36%** of supplier switc
   quantities are drawn on different definitions of a just-rolled leaver. It is a test that the 17 Oct finding said could not exist, and now
   does. Finding:
   `docs/staging/SEAT_FINDING_THE_2017_18_ENGAGEMENT_SURVEYS_RECORD_THE_TARIFF_A_SWITCHER_LEFT_AND_THE_WORLDS_PRE_CRISIS_GRADIENT_SITS_BELOW_THEM_2026-12-12.md`.
+  **MEASURED 12 Dec 2026, beside the claim:** the definitions of a just-rolled leaver differ, and that difference is small. The world was read the way
+  SwitTa asks, on book `390df04279`, one seed. 0.375 of external leavers left a fix (N = 0, both waves). That rises to 0.41–0.44 when a leaver
+  within six weeks of a roll is counted as fixed. In 2018 the world's F (0.41) matches the published share, so the implied ratio is 0.86–1.0.
+  Against the published-share row that is below its range (1.5–3.5). It sits at the bottom of the own-share row. The gap is in the hazard,
+  not in how a leaver is classified. The result is in the finding's MEASURED section.
 - **2019's SwitTa exists in Ofgem's microdata** ("raw data … on request"). Asking for it is a request to a real organisation (G5), so it is
   recorded as a GAP and not acted on.
 
