@@ -219,7 +219,7 @@ the live run reaches.
 | Electricity use within similar homes | anchored | NEED 2022 within-cell log-sd 0.562 | 0.543 / 0.546 |
 | Gas use within similar homes | published side only | NEED 2022 within-cell log-sd **0.563** | not read |
 | Thermostat set-point | anchored | EFUS 2017 IQR 19-21 °C | N(20, 1.48) |
-| Days away from home | unanchored | none: 6-26 days is unsourced | drawn |
+| Days away from home | unanchored | none sets it; about 19 person-nights a year bounds it from above (2026-12-12, below) | drawn, mean 14.3 |
 | Heating below need (going cold) | not drawn | none held | W2_8 built, not in the run |
 
 **Gas, measured today.** NEED 2022 anonymised 50k, gas-heated, no PV, `GasValFlag2022` V, in the
@@ -334,3 +334,59 @@ the requirement rule plus the 4+ caps, not the headcount. A rule that assumes ev
 couple needs too few rooms. Reading every 4+-bedroom home as four rooms needs too many for large
 households. I cannot yet say which one dominates. No world value changed.
 
+## Days away from home: what is published, and how the world reads against it (2026-12-12)
+
+**The quantity.** The days a year a home stands empty because *everyone* in it is away overnight. It
+is not the nights a person spends away. A home of three is empty only when all three are away
+together. One member's business trip or visit to family leaves it occupied. The world draws it in
+`premise_trace.behaviour_profile_for` (`_AWAY_DAYS_PER_YEAR_RANGE`, uniform 6-26 days, times 0.7
+with a pensioner present, laid out in blocks of 2-12 days), and the trace drops to frost protection
+on those days.
+
+**What is published.** All three sources count people, not homes:
+
+| Source | Figure | What it counts |
+|---|---|---|
+| ONS *Travel trends: 2019* | 93.1m visits abroad; 58.7m of them holidays, 23.5m visiting friends or relatives, 9.0m business. Table 2: 904.9m nights (±2.6%) | UK residents' trips abroad, all ages. **The nights total was read from a summary of the table, not from the table, so treat the digit as unconfirmed** |
+| GB Tourism Survey 2019 (Welsh Government's copy of the report) | 122.8m trips, 371.8m nights | Overnight trips within Great Britain by GB residents |
+| ABTA *Holiday Habits 2019* | 88% of adults took a holiday in the 12 months to July 2019; 64% abroad, 72% at home | An online panel of 2,043, run by a trade body. Graded M: a panel like this over-represents people who travel |
+| ONS *Overseas travel and tourism 2020*; *Travel trends 2021* | 23.8m visits abroad in 2020 (−74%), 19.1m in 2021 | The same series as the first row. ONS says the April-December 2020 figures were modelled from administrative sources |
+
+Over 66.80m UK residents that is about **13.5 nights abroad a person**. Over 64.90m GB residents it
+is about **5.7 nights within GB**. Together they come to roughly **19 nights away per person-year**
+in 2019, across all purposes.
+
+**Why that is a ceiling and not an anchor.** A home's empty nights are at most the nights of its
+least-travelled member. Business trips and visits to family are mostly taken alone (a third of trips
+abroad). So the mean of empty-home nights over homes sits below the per-person figure, though the
+two weight people differently, so this is not a strict inequality. How far below depends on how
+often a household travels together. No published figure for that was found, so it stays a GAP. The
+published side gives a **soft ceiling of about 19** and **no floor**.
+
+**The world, read** (3 seeds × 2,000 `premise_population` homes):
+
+| Seed | Mean | Min | p10 | p50 | p90 | Max | Homes at 0 | Pensioner homes | Others |
+|---|---|---|---|---|---|---|---|---|---|
+| 17 | 14.29 | 4 | 6 | 14 | 24 | 26 | 0 | 10.49 | 16.10 |
+| 18 | 14.39 | 4 | 7 | 14 | 23 | 26 | 0 | 10.98 | 16.03 |
+| 19 | 14.24 | 4 | 6 | 14 | 24 | 26 | 0 | 10.62 | 15.97 |
+
+No prediction was filed before this read, so it is a bound check, not a test. The mean of 14.3 sits
+under the ceiling, as it should. Two departures are plain, though, and neither depends on the
+missing co-travel share:
+
+1. **No home is ever away 0 days.** The lowest is 4. ABTA puts about 12% of adults with no holiday
+   in a whole year, and a home of non-travellers stands empty on no nights at all. Every home in the
+   world has an empty block, so every home's meter shows one. That is a hard floor the real stock
+   does not have.
+2. **2020 and 2021 draw the 2019 range.** Trips abroad fell 74% and then 80% on 2019. The world
+   keeps the same draw every year, so in lockdown its homes stand as empty as they did before it.
+   2020 is historical ground truth, not a scenario.
+
+No world value changed. Both go in one finding, because each is a world change with its own
+one-variable book:
+`docs/staging/SEAT_FINDING_EVERY_HOME_IS_AWAY_AND_2020_IS_AWAY_LIKE_2019_2026-12-12.md`.
+
+**What is next on this page.** A household-level source for empty nights, or for the share who travel
+together. Candidates: the UK Time Use Survey diary's "away from home" location code, and the LCF
+holiday-expenditure flag by household. Neither has been read.

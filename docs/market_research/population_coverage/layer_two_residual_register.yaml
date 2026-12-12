@@ -65,8 +65,10 @@ residuals:
     drawn_by: "simulation.premise_trace:_AWAY_DAYS_PER_YEAR_RANGE"
     reached_by_run: true
     anchor: null
-    gap: "6-26 days a year in blocks of 2-12 is labelled domain-knowledge in the code and was never sourced. The ruling puts holidays in phase 3 and asks for a named empty slot; the world already draws a value, so this row names it rather than emptying it"
-    page: null
+    bound: "per person, 2019, all purposes: ONS Travel Trends 904.9m nights abroad (Table 2, read from a summary, digit unconfirmed) over 66.80m UK residents = 13.5, plus GBTS 371.8m domestic nights over 64.90m GB residents = 5.7; about 19 nights a person-year. ABTA Holiday Habits 2019 (online, n 2,043): 88% of adults took a holiday in the 12 months to July 2019, so about 12% took none. ONS: visits abroad 93.1m (2019), 23.8m (2020), 19.1m (2021)"
+    measured: "world, 3 seeds x 2,000 premise_population homes (2026-12-12): mean 14.2-14.4 days, min 4, p10 6-7, p50 14, p90 23-24, max 26, zero homes at 0; pensioner homes 10.5-11.0, others 16.0-16.1. The same draw every year, 2020 and 2021 included"
+    gap: "No source sets the household quantity. Person-nights are not empty-home nights: a home is empty only when everyone in it is away, and no published co-travel share converts one into the other. So the 19 is a soft ceiling on the mean, and nothing sets a floor. Against the published side the world departs twice: no home is ever away 0 days, against about 12% of adults with no holiday; and 2020-21 draw the 2019 range though trips abroad fell 74-80%. Filed: docs/staging/SEAT_FINDING_EVERY_HOME_IS_AWAY_AND_2020_IS_AWAY_LIKE_2019_2026-12-12.md"
+    page: docs/market_research/the_postcode_explains_nine_percent_of_who_lives_there.md
 
   heating_less_than_the_home_needs:
     status: not_drawn

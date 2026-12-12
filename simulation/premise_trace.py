@@ -265,10 +265,12 @@ def load_trace_weather(
 # Layer 2 — the behaviour profile (STRUCTURAL: drawn once per premise)
 # ---------------------------------------------------------------------------
 
-# `domain-knowledge` — ONS/BEIS holiday-taking: most UK households take two to
-# three trips a year. A CANDIDATE TO VERIFY against a published source, not a
-# settled constant; it is the parameter L1.3 (an empty house must be
-# representable) is most sensitive to.
+# `domain-knowledge` — UNSOURCED for the household quantity (empty-home days). Read
+# 2026-12-12 against the published per-person figure (about 19 nights away a
+# person-year in 2019, ONS Travel Trends + GBTS), which is a ceiling and not an
+# anchor. The world's mean of 14.3 sits under it. But no home draws 0 (ABTA: ~12% of
+# adults took no holiday), and 2020-21 draw the 2019 range. Register row
+# days_away_from_home; SEAT_FINDING_EVERY_HOME_IS_AWAY_AND_2020_IS_AWAY_LIKE_2019.
 _AWAY_DAYS_PER_YEAR_RANGE = (6, 26)
 _AWAY_BLOCK_LENGTH_RANGE = (2, 12)
 AWAY_SETPOINT_C = 12.0
