@@ -117,15 +117,26 @@ def slope_reference_rate(fuel: str, on_date: str | dt.date,
     The published (DD) level for every channel, unless the active policy sets Q4's switch
     (`renewal_belief_own_payment_method`) and the household's payment method is known: then the
     default that method is capped at, `cap_ceiling_ex_vat(..., payment_method=)`, the same ceiling
-    the chain clamps that household's default tariff to. The method is the supplier's own record."""
+    the chain clamps that household's default tariff to. The method is the supplier's own record.
+
+    B14 (`renewal_belief_slope_against_cheapest_fix`): that default less Ofgem's published best-deal
+    gap for the day's quarter, the market's cheapest fix, which is the reference P1 gives the rate
+    term. A quarter with no gap reading keeps the default: no cheapest fix is asserted unread."""
+    from company.policy.decision_policy import active_policy
     from company.pricing.renewal_rate_chain import cap_ceiling_ex_vat
     day = on_date if isinstance(on_date, dt.date) else dt.date.fromisoformat(str(on_date)[:10])
+    policy = active_policy()
     method = None
-    if payment_method is not None:
-        from company.policy.decision_policy import active_policy
-        if active_policy().renewal_belief_own_payment_method:
-            method = str(payment_method)
-    return cap_ceiling_ex_vat(fuel, day, multi_register=False, payment_method=method)
+    if payment_method is not None and policy.renewal_belief_own_payment_method:
+        method = str(payment_method)
+    default = cap_ceiling_ex_vat(fuel, day, multi_register=False, payment_method=method)
+    if default is None or not policy.renewal_belief_slope_against_cheapest_fix:
+        return default
+    from company.crm.save_offer import published_best_deal_gap_share
+    gap = published_best_deal_gap_share(day.isoformat())
+    if gap is None or not 0.0 <= gap < 1.0:
+        return default
+    return default * (1.0 - gap)
 
 
 def own_move_against_default(new_rate_gbp_per_mwh: float, fuel: str, on_date: str | dt.date,

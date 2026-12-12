@@ -684,11 +684,13 @@ def decide_renewal_rate(
             published_best_deal_gap_share(term_start)
             if active_policy().renewal_belief_against_cheapest_fix and is_domestic
             and commodity in ("electricity", "gas") else None),
-        # Q4: B8's slope reads this household's own method's default, None (the published
-        # default) unless the policy asks. The same function the churn desk learns against.
+        # Q4 / B14: B8's slope reads this household's own method's default and/or the market's
+        # cheapest fix, None (the published default) unless the policy asks for either. The same
+        # function the churn desk learns against.
         slope_reference_rate_gbp_per_mwh=(
             slope_reference_rate(commodity, term_start, payment_method)
-            if active_policy().renewal_belief_own_payment_method and is_domestic
+            if (active_policy().renewal_belief_own_payment_method
+                or active_policy().renewal_belief_slope_against_cheapest_fix) and is_domestic
             and commodity in ("electricity", "gas") else None),
     )
     # THE DENOMINATOR, WRITTEN AT THE SAME SITE AS THE DECISION. Unconditional and before the two

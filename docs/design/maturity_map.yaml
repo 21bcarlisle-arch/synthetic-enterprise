@@ -376,7 +376,7 @@
   file_scope: [company/crm/competitive_pressure.py, company/pricing/discovered_price_sensitivity.py, tests/company/crm/test_the_learned_slope_is_applied_about_its_window_mean_behind_p2s_switch.py, tests/company/crm/test_the_renewal_belief_learns_inside_its_regime_behind_p3s_switch.py]
   depends_on: []
   couples_with: [B8_discovered_price_sensitivity_holdout, PB7_the_company_learns_what_it_can_now_see]
-  simplifications_count: 2
+  simplifications_count: 3
   expert_hour: {status: attempted_finding_open, last: '2026-12-11, B8 third pass on this code: FAIL on Q2-Q4 and Q12. Store record 1.', findings: []}
   real_world_twin: "a supplier's renewal model refitted on its own leavers, which knows that a slope learned when the cap was dear does not survive the year the cap became the cheapest tariff"
   records_rehomed: [evidence]

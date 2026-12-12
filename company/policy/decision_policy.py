@@ -176,6 +176,14 @@ class DecisionPolicy:
     #: Expert Hour, Q4 (WORKER_FINDING_B8_THIRD_EXPERT_HOUR_..._2026-12-11.md); prereg
     #: SEAT_PREREG_B8_THE_SLOPE_READS_THE_HOUSEHOLDS_OWN_PAYMENT_METHOD_2026-12-11.md.
     renewal_belief_own_payment_method: bool = False
+    #: B14 (2026-12-12): B8's own move, learned and applied, is the offer's gap to the market's
+    #: published cheapest fix, default x (1 - best-deal gap), the reference P1 gives the rate term,
+    #: instead of the default. Against the cap a market-parity offer reads -0.30 in 2019, 0 in 2022
+    #: and -0.09 in 2024, so the slope learns each year's gap as if it were a price response. Against
+    #: the cheapest fix parity is 0 in every year. Off on every policy; composes with Q4 (the method's
+    #: own default, then less the gap). Moves nothing unless `learn_price_response` is on. Why: the
+    #: 12-06 K8 page s.4d; prereg SEAT_PREREG_B14_THE_RENEWAL_BELIEF_HAS_ONE_REFERENCE_2026-12-12.md.
+    renewal_belief_slope_against_cheapest_fix: bool = False
     #: (2026-10-03) The value scorer knows a household that STAYS pays at most its default: a
     #: domestic fix cannot auto-renew, so a stayer refuses one above the default and is billed the
     #: default. Off on every existing policy; `VALUE_ARM_CAPPED_POLICY` turns it on.

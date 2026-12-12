@@ -314,6 +314,18 @@ FIELD_CONSUMPTION = {
             VALUE_ARM_LEARNED_POLICY, name="value_arm_learned_own_method",
             renewal_belief_own_payment_method=True)),
     },
+    # B14 (2026-12-12): B8's own move against the market's published cheapest fix. Resolved from
+    # `active_policy()` in `slope_reference_rate`; probed on a 2021 offer, a quarter whose
+    # published best-deal gap is positive.
+    "renewal_belief_slope_against_cheapest_fix": {
+        "via": "active_scope",
+        "probe": lambda: __import__(
+            "company.pricing.discovered_price_sensitivity", fromlist=["x"]
+        ).own_move_against_default(190.0, "electricity", "2021-06-01"),
+        "arms": (VALUE_ARM_LEARNED_POLICY, dataclasses.replace(
+            VALUE_ARM_LEARNED_POLICY, name="value_arm_learned_slope_cheapest_fix",
+            renewal_belief_slope_against_cheapest_fix=True)),
+    },
     "renewal_discount_rate_dated": {
         "via": "active_scope",
         "probe": lambda: _believed_value_under_the_active_arm(),

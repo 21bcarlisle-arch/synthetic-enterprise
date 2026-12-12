@@ -91,12 +91,14 @@ def probed_policies(price_response_in_pounds: bool = True,
                     renewal_belief_against_cheapest_fix: bool = False,
                     renewal_belief_slope_centred: bool = False,
                     renewal_belief_regime_window: bool = False,
-                    renewal_belief_own_payment_method: bool = False):
+                    renewal_belief_own_payment_method: bool = False,
+                    renewal_belief_slope_against_cheapest_fix: bool = False):
     """(reference, level base, value, capped, learned, capped learned) for one probe's switches.
 
     P1-P3 reach the probed arms only: the reference RUN keeps its own policy, so the book is the
-    same in both halves of a pair. Q4 reaches the reference run too (see `probe`), because it moves
-    what the desk BOOKS; it is refused there if the reference policy would ever apply it.
+    same in both halves of a pair. Q4 and B14's slope reference reach the reference run too (see
+    `probe`), because they move what the desk BOOKS; each is refused there if the reference policy
+    would ever apply it.
     """
     from dataclasses import replace
 
@@ -109,12 +111,16 @@ def probed_policies(price_response_in_pounds: bool = True,
                        ("renewal_belief_regime_window", renewal_belief_regime_window)):
         if on:
             arms = [replace(p, **{switch: True}) for p in arms]
-    if renewal_belief_own_payment_method:
+    for switch, on in (("renewal_belief_own_payment_method", renewal_belief_own_payment_method),
+                       ("renewal_belief_slope_against_cheapest_fix",
+                        renewal_belief_slope_against_cheapest_fix)):
+        if not on:
+            continue
         if reference.learn_price_response:
-            raise ValueError("Q4 on the reference run is decision-free only while the reference "
-                             "policy never applies the learned correction; this one does")
-        reference = replace(reference, renewal_belief_own_payment_method=True)
-        arms = [replace(p, renewal_belief_own_payment_method=True) for p in arms]
+            raise ValueError(f"{switch} on the reference run is decision-free only while the "
+                             "reference policy never applies the learned correction; this one does")
+        reference = replace(reference, **{switch: True})
+        arms = [replace(p, **{switch: True}) for p in arms]
     # The level grid prices under the reference policy's other fields, switches included.
     return (reference, *arms)
 
@@ -179,7 +185,8 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
           renewal_belief_against_cheapest_fix: bool = False,
           renewal_belief_slope_centred: bool = False,
           renewal_belief_regime_window: bool = False,
-          renewal_belief_own_payment_method: bool = False) -> list[dict]:
+          renewal_belief_own_payment_method: bool = False,
+          renewal_belief_slope_against_cheapest_fix: bool = False) -> list[dict]:
     """Run the control path once and return one row per probed renewal.
 
     `roll_seed` re-draws every account's renewal dice (`churn_roll_for_renewal`) at that seed, as
@@ -208,6 +215,9 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
     the reference run runs, so a switch on the arms alone would apply a slope learned against the
     DD level to a move measured against the household's own method. The reference policy never
     applies the correction, so the switch there changes only what is booked, never a decision.
+
+    `renewal_belief_slope_against_cheapest_fix` (B14) is set the same way as Q4, for the same
+    reason: it moves B8's own move on both the booking and the applying side.
     """
     import random
     from dataclasses import replace
@@ -222,7 +232,7 @@ def probe(report_end: str | None = None, roll_seed: int | None = None,
      capped_learned_policy) = probed_policies(
         price_response_in_pounds, renewal_belief_against_cheapest_fix,
         renewal_belief_slope_centred, renewal_belief_regime_window,
-        renewal_belief_own_payment_method)
+        renewal_belief_own_payment_method, renewal_belief_slope_against_cheapest_fix)
     offers: dict[tuple, dict] = {}
     rows: list[dict] = []
     # (billing account, term start) -> the electricity row just written and the household's own
@@ -748,6 +758,10 @@ def main(argv=None) -> int:
                     help="Q4: B8's own move is booked and applied against the default the"
                          " household's own payment method is capped at; set on the reference run"
                          " too, where it changes only what is booked")
+    ap.add_argument("--renewal-belief-slope-against-cheapest-fix", action="store_true",
+                    help="B14: B8's own move is booked and applied against the market's published"
+                         " cheapest fix (default x (1 - best-deal gap)); set on the reference run"
+                         " too, where it changes only what is booked")
     args = ap.parse_args(argv)
     report_end = f"{args.end_year}-12-31" if args.end_year else None
     refusal = book_seed_refusal(args.book_seed)
@@ -762,7 +776,9 @@ def main(argv=None) -> int:
               "renewal_belief_against_cheapest_fix": args.renewal_belief_against_cheapest_fix,
               "renewal_belief_slope_centred": args.renewal_belief_slope_centred,
               "renewal_belief_regime_window": args.renewal_belief_regime_window,
-              "renewal_belief_own_payment_method": args.renewal_belief_own_payment_method}
+              "renewal_belief_own_payment_method": args.renewal_belief_own_payment_method,
+              "renewal_belief_slope_against_cheapest_fix":
+                  args.renewal_belief_slope_against_cheapest_fix}
     if args.world:
         # PAST THE RECORD, inside one named world, as the A/B does with --world: every rule and
         # every re-asked roll reads the same forward prices and analogue-year weather.
@@ -790,6 +806,8 @@ def main(argv=None) -> int:
               "renewal_belief_slope_centred": args.renewal_belief_slope_centred,
               "renewal_belief_regime_window": args.renewal_belief_regime_window,
               "renewal_belief_own_payment_method": args.renewal_belief_own_payment_method,
+              "renewal_belief_slope_against_cheapest_fix":
+                  args.renewal_belief_slope_against_cheapest_fix,
               "learned_residual_by_size_band": learned_residual_by_size_band(rows),
               "value_median_margin_gbp_per_mwh": level,
               "score_value_vs_flat": {

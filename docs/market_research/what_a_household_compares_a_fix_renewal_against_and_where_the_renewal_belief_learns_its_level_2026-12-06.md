@@ -463,6 +463,63 @@ The open item stays open with this as its blocker.
 3. The pre-2022 per-tariff readings (Ofgem consumer engagement surveys 2017–2019) for a 2019 `H_fixed` on the same
    kind of instrument. They are not read here, and they would carry the same self-report caveat.
 
+## 4d. B14's level remedy: one reference for the whole belief, and the year prior still gated (12 Dec 2026, before any run)
+
+*Delivery seat, claim `b14-level-remedy-year-prior-and-saturated-cap-term`. The regime-window grade
+(`docs/staging/records/SEAT_RESULT_B8_THE_REGIME_WINDOW_PAIR_GRADED_2026-12-12.md`) leaves 0.12–0.27 of
+band residual and names this page's §4b year prior plus §2's saturated cap term as the cause. This
+section decides what of that can be built now.*
+
+**§2's saturated cap term: its remedy is already built, and the pair that left the residual ran without it.**
+P1 (`renewal_belief_against_cheapest_fix`) moves the rate term off the cap. The regime-window pair held it
+off in both halves, so the cap was the reference there (that prereg's "the cap stays, for this pair"). P1's
+own book pair (§4a) did not earn adoption on the value arms. It has never been run on the learned arm inside
+the regime window, which is the configuration B14's band residual is measured on.
+
+**Does the cap stay the slope reference? No, not once the rate term reads the cheapest fix.** B8's own move
+(`slope_reference_rate`) still reads the default when P1 is on (`enriched_churn_estimate`'s comment: "P1
+changes the rate term's reference only"). Printed at real inputs (`/var/tmp/b14level/table.py`, cap ex VAT,
+DD, mid-June, gap from `gb_best_deal_gap_to_default.json`):
+
+| year | gap | own move of an offer at the cheapest fix, against the cap / against the cheapest fix | at the cap | at the cap + 30% |
+|---|---|---|---|---|
+| 2019 | 0.298 | −0.30 / 0.00 | 0.00 / +0.42 | +0.30 / +0.85 |
+| 2020 | 0.327 | −0.33 / 0.00 | 0.00 / +0.49 | +0.30 / +0.93 |
+| 2021 | 0.246 | −0.25 / 0.00 | 0.00 / +0.33 | +0.30 / +0.72 |
+| 2022–23 | 0.000 | 0.00 / 0.00 | 0.00 / 0.00 | +0.30 / +0.30 |
+| 2024 | 0.089 | −0.09 / 0.00 | 0.00 / +0.10 | +0.30 / +0.43 |
+| 2025 | 0.140 | −0.14 / 0.00 | 0.00 / +0.16 | +0.30 / +0.51 |
+
+Gas reads the same shares. Against the cap, an offer at market parity reads a different own move in every
+regime: −0.30 in 2019, 0 in 2022, −0.09 in 2024. The slope learner is then fed the year's published gap as
+if it were the household's response to this supplier's price. Pooled, or applied through zero, that
+becomes a level error that changes sign between regimes, which is the shape of the cause record's
+"the slope is learned from 2017's over-belief" read from the other side. Against the cheapest fix, parity
+is 0 in every year, and the move is only the offer's position against what the household could get.
+Measured against two references, the belief's two terms count two different things.
+
+- **Choice.** Behind `DecisionPolicy.renewal_belief_slope_against_cheapest_fix`, which is off on every
+  policy, B8's own move is booked and applied against default × (1 − gap). The gap is the quarter's
+  published reading, the same one P1 reads. A quarter with no reading keeps the default. Before 2019 there
+  is no default, and the fallback is unchanged. It composes with Q4: the method's own default, then less
+  the gap. Nothing new crosses the wall (`published_best_deal_gap_share` is already read for P1 and the
+  price match).
+- **It is a separate switch from P1, not a consequence of it**, so that the pair can attribute P1's move
+  and the slope reference's move separately (prereg below).
+- **GAP, carried from §2.** The gap is quoted for a typical dual-fuel customer, so one share is applied to
+  both fuels.
+
+**§4b's year prior: still not built. The gate in §4c has not opened.** The remedy §4b names replaces the
+all-household multiplier with a fixed-account switching prior. No published series counts fixed contracts in
+any year (§4c: CIM's tariff banner is self-described). The own-book route was graded and moves 2024–25 away
+from the world (§4c GAP 2). A switch whose prior is `None` in every year would refuse every renewal and prove
+nothing. Nothing has changed since 8 Dec that would open it, so it is not built, and the residual it explains
+is predicted to remain (§4b prediction 3). The open route is §4c GAP 3: the 2017–19 consumer engagement
+surveys for a pre-crisis per-tariff reading, carrying the same self-report caveat. That is a knowledge read,
+filed as the next item, not a build.
+
+**Pre-registration:** `docs/staging/records/SEAT_PREREG_B14_THE_RENEWAL_BELIEF_HAS_ONE_REFERENCE_2026-12-12.md`.
+
 ## 5. What is not established
 
 - A small supplier's fix-end leave rate in any regime (GAP, §1). It is the number that would settle
