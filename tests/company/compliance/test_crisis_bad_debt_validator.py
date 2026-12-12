@@ -227,6 +227,10 @@ def test_the_named_exception_has_a_ceiling_a_worse_book_is_not_covered_by():
     assert not worse.passed and not as_read.passed
     assert worse.crisis_rate < _EXCEPTION_LOWEST_CRISIS_RATE_COVERED <= as_read.crisis_rate
 
+# THE BASE IS THE WHOLE BOOK'S 2016-19 CHARGE (2026-12-12), which on 6fe7827ab2 is mostly a closure
+# wave on the final-bill row (75% of the end-2018 stock). On the live rows alone 2022 does step up,
+# x1.35, on a reading biased towards passing (closure migration reads as a release). Kept on the whole
+# book on purpose: bad_debt_provisioning.md, "Which base the strict xfail compares with".
 _STEP_A_YEAR_LATE = ("the IFRS 9 charge steps up in 2023 alone: 2022 is 0.33% of revenue, under every "
                      "2017-19 year, where the real 2022 charge (2.1%) was already above 2019's (1.2%)")
 

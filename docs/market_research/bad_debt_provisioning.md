@@ -1933,6 +1933,20 @@ also moved since the 10-28 reading: it was 0.69% on 4ae8da9b0 and is 1.76% here,
 Whether that is a cast or a world change is not established here (GAP). It is the first thing to
 read when W2_38 moves.
 
+**Which base the strict xfail compares with, and the 2022 step on the live rows (2026-12-12, same
+book, read only).** `test_live_run_output_ifrs9_charge_steps_up_in_2022_itself` compares the whole
+book's 2022 charge (0.489% of revenue) with the whole book's pooled 2016-19 charge (1.762%). That base
+is mostly a closure wave: at end-2018, 75% of the stock is the final-bill row, and 2017-20 wrote off
+GBP 18,261. Restricted to the live rows (live pay on receipt + live direct debit; live-row write-offs
+are zero by construction, since the company writes off only closed-account and statute-barred debt),
+the charge steps up in 2022 itself: 0.405% against 0.300% pooled 2016-19, x1.35; 0.298% for 2017-19;
+and above each of 2017-19. That reading is biased towards passing, because a closing account's live
+provision moves to the final-bill row and reads as a release, most in the closure-wave years. So the
+live-origin step lies between x0.28 (whole book) and x1.35 (live rows), and the flow between the rows
+is not in the book's output (GAP). Both sit below the record (2.1% in 2022 against 1.2% in 2019,
+x1.75). The xfail is kept on the whole book. Pre-registration and table:
+`docs/staging/SEAT_FINDING_E6_THE_2022_STEP_GRADED_ON_THE_LIVE_ROWS_2026-12-12.md`.
+
 ## The roll-rate matrix graded against what the book went on to lose, not against its arrears (2026-11-27)
 
 *Correction to the 2026-10-15 grade of the matrix above (`WORKER_FINDING_THE_ROLL_RATE_PROVISION_TRAILS_THE_RUNS_ARREARS_BY_THREE_QUARTERS_2026-10-15.md`).
