@@ -110,4 +110,41 @@ holds 1.32 people on average; two-bed 38.5% and 1.96; three-bed 22.0% and 2.56; 
 variation in household size unexplained. That three quarters is layer two, and it is what a
 supplier has to learn from the meter. The independence assumption between area and bedrooms is a
 stated choice. TS052, the census occupancy rating by output area, is the published source that
-could test it, and it has not been pulled.
+could test it, and it has not been pulled. *(Correction beside the claim, 2026-12-12: TS052 is not needed. RM136 itself is published at
+output-area grain, so the independence can be tested directly; it was, below.)*
+
+## The house-and-area joint, measured rather than assumed (2026-12-12)
+
+Census 2021 RM136 by 2021 output area (nomis NM_2236_1, `TYPE150`, all tenures): household size
+1..4+ by bedrooms 1..4+, 3,022,080 cells over all 188,880 areas and 24,782,629 households (TS017
+holds 24,783,116; the 487 is the census's own cell perturbation). Reproduce with
+`python3 tools/dwelling_size_joint.py --pull-by-area --by-area`.
+
+Size is capped at 4+ here because RM136 publishes it that way, so the variance (1.188) and the
+shares are not the uncapped 1.762-based figures in the table above. Compare within this table only.
+
+| What is known | Share of capped household-size variance explained | Basis |
+|---|---|---|
+| Output area only | **8.4%** | RM136 by OA, exact |
+| Bedrooms only | **18.6%** | RM136, exact |
+| Output area and bedrooms, as published | **26.5%** | RM136 by OA, exact: the ceiling for any model that knows the address and the bedrooms |
+| The world's model | **20.8%** | P(size \| area) x national P(bedrooms \| size), its posterior mean scored against the census |
+
+**The independence assumption costs 5.7 points of 26.5.** The world's Bayes step earns about 78% of
+what the address and the house together could tell it. Because these are population counts, not a
+sample, the gap is a fact about England and Wales, not noise: within an output area, who lives in
+a home of a given size is not what the national relation predicts.
+
+Pre-registered before the pull (filed 2026-12-12): ceiling 0.28-0.32, missed low at 0.265; world
+model 0.21-0.25, missed low at 0.208; gap 0.04-0.09, confirmed at 0.057.
+
+**What follows for the world.** The published joint exists, so the ruling's rule applies: replace
+the independent step with the conditional one. A home's size given its bedrooms can be read from
+its own output area's RM136 row, with TS017 splitting the 4+ cell. That is a world change, made as
+its own one-variable step. It is not made by this measurement. The control that the
+measurement can tell a holding assumption from a failing one is
+`tests/tools/test_dwelling_size_independence_by_area.py`.
+
+**For the company,** the ceiling is the point: knowing the address and the bedrooms at
+acquisition, a supplier can explain at most about a quarter of household size. The other three
+quarters are still layer two, and the supplier has to meter them.

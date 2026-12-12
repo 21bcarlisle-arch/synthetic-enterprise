@@ -37,6 +37,9 @@ WHAT IS ASSUMED, named rather than discovered later:
   * Bedrooms are independent of the output area GIVEN household size. That is the Bayes step:
     P(size | area, bedrooms) is proportional to P(size | area) x P(bedrooms | size). It holds the
     area's own TS017 distribution as the prior and moves each home along it by its dwelling.
+    MEASURED 2026-12-12 against RM136 by output area (`independence_test_by_area`): it does not
+    hold. Area and bedrooms together explain 26.5% of capped household-size variance, and this
+    step earns 20.8%.
   * The NEED 50k sample is stratified, not population-weighted. Within one (type, floor area)
     cell the council-tax mix is taken as the sample gives it.
 
@@ -218,6 +221,85 @@ def condition_sizes_on_bedrooms(size_counts: dict[int, float], bedrooms: int,
             for size, n in size_counts.items()}
 
 
+#: RM136 at 2021 output-area grain (TYPE150), all tenures, sizes 1..4+ by bedrooms 1..4+. A
+#: MEASUREMENT input only: nothing in the world reads it. It tests the Bayes step's assumption.
+RM136_BY_OA_CSV = CACHE / "rm136_by_oa21.csv"
+RM136_BY_OA_URL = ("https://www.nomisweb.co.uk/api/v01/dataset/NM_2236_1.data.csv?geography=TYPE150"
+                   "&c2021_hhtenure_5=0&c2021_hhsize_6=2,3,4,5&c2021_bedrooms_5=1,2,3,4"
+                   "&measures=20100&select=geography_code,c2021_hhsize_6,c2021_bedrooms_5,obs_value")
+
+
+def pull_rm136_by_area(dest: Path = RM136_BY_OA_CSV, progress=print) -> Path:
+    """RM136 by output area, through people_physical_layer's paged pull and its short-answer refusal."""
+    from tools.people_physical_layer import pull
+    return pull(dest, progress, url_base=RM136_BY_OA_URL, label="rm136-by-oa")
+
+
+def rm136_cells_by_area(path: Path = RM136_BY_OA_CSV) -> dict[str, dict[tuple[int, int], int]]:
+    """`{output area: {(size cell, bedrooms cell): households}}`, both cells 1..4 (4 = 4+)."""
+    if not path.exists():
+        raise FileNotFoundError(f"{path} is absent; run --pull-by-area. There is no fallback.")
+    out: dict[str, dict[tuple[int, int], int]] = {}
+    with path.open(encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            cell = (RM136_SIZE[row["C2021_HHSIZE_6"]], RM136_BEDS[row["C2021_BEDROOMS_5"]])
+            out.setdefault(row["GEOGRAPHY_CODE"], {})[cell] = int(row["OBS_VALUE"])
+    return out
+
+
+def independence_test_by_area(cells: dict | None = None, counts: dict | None = None) -> dict:
+    """Share of household-size variance (size capped at 4+) each kind of knowledge explains.
+
+    `census_*` are exact between-cell shares over the published cells (law of total variance).
+    `world_model` is 1 - MSE/Var of the world's posterior mean, P(size | area) x P(beds | size)
+    with the likelihood national, scored against the census: what the Bayes step's assumption
+    (bedrooms independent of area given size) actually earns. The area prior here is the area's
+    own RM136 size margin, which equals TS017's up to the 4+ cap.
+    """
+    cells = rm136_cells_by_area() if cells is None else cells
+    like = bedrooms_likelihood_by_size(counts)
+    n_all = s_all = ss_all = 0.0
+    by_beds: dict[int, list[float]] = {}
+    for c in cells.values():
+        for (s, b), n in c.items():
+            n_all += n
+            s_all += s * n
+            ss_all += s * s * n
+            acc = by_beds.setdefault(b, [0.0, 0.0])
+            acc[0] += n
+            acc[1] += s * n
+    mean = s_all / n_all
+    var = ss_all / n_all - mean * mean
+    beds_mean = {b: v[1] / v[0] for b, v in by_beds.items()}
+    between_area = between_cell = sse_model = sse_beds = 0.0
+    for c in cells.values():
+        n_area = sum(c.values())
+        if not n_area:
+            continue
+        between_area += n_area * (sum(s * n for (s, _), n in c.items()) / n_area - mean) ** 2
+        prior = {s: sum(n for (s2, _), n in c.items() if s2 == s) for s in (1, 2, 3, 4)}
+        for b in (1, 2, 3, 4):
+            in_b = {s: n for (s, bb), n in c.items() if bb == b and n}
+            nb = sum(in_b.values())
+            if not nb:
+                continue
+            between_cell += nb * (sum(s * n for s, n in in_b.items()) / nb - mean) ** 2
+            post = {s: prior[s] * like[s][b] for s in prior}
+            z = sum(post.values())
+            yhat = sum(s * w for s, w in post.items()) / z if z else mean
+            for s, n in in_b.items():
+                sse_model += n * (s - yhat) ** 2
+                sse_beds += n * (s - beds_mean[b]) ** 2
+    return {
+        "households": int(n_all), "output_areas": len(cells),
+        "mean_size_capped": round(mean, 4), "variance_capped": round(var, 4),
+        "census_area_only": round(between_area / n_all / var, 4),
+        "census_bedrooms_only": round(1 - sse_beds / n_all / var, 4),
+        "census_area_and_bedrooms": round(between_cell / n_all / var, 4),
+        "world_model": round(1 - sse_model / n_all / var, 4),
+    }
+
+
 def ehs_floor_area_check(counts: dict | None = None) -> dict[int, tuple[float, float]]:
     """`{bedrooms cell: (derived mean area m2, EHS 2012 mean m2)}` over the NEED rows."""
     from tools.demand_case_coverage import AREA_MIDPOINT
@@ -244,7 +326,16 @@ def ehs_floor_area_check(counts: dict | None = None) -> dict[int, tuple[float, f
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--commit", action="store_true", help="rewrite the committed counts")
+    ap.add_argument("--pull-by-area", action="store_true", help="fetch RM136 by output area")
+    ap.add_argument("--by-area", action="store_true",
+                    help="test bedrooms-independent-of-area-given-size against RM136 by output area")
     args = ap.parse_args(argv)
+    if args.pull_by_area:
+        pull_rm136_by_area()
+    if args.by_area:
+        for k, v in independence_test_by_area().items():
+            print(f"{k:28s} {v}")
+        return 0
     if args.commit:
         commit_counts()
     for (ptype, area), p in sorted(bedrooms_given_dwelling().items()):

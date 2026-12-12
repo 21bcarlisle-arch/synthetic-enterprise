@@ -96,8 +96,10 @@ HOUSEHOLD_SIZE_BY_CODE = {"2": 1, "3": 2, "4": 3, "5": 4, "6": 5, "7": 6, "8": 7
 TOP_CATEGORY_IS_OPEN = True
 
 
-def pull(dest: Path = TS017_CSV, progress=print) -> Path:
-    """Fetch TS017 at output-area level, paged, then refuse a short answer."""
+def pull(dest: Path = TS017_CSV, progress=print, url_base: str = NOMIS_TS017,
+         label: str = "ts017") -> Path:
+    """Fetch TS017 (or another nomis table, `url_base`) at output-area level, paged, then refuse a
+    short answer."""
     import urllib.request
 
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -105,7 +107,7 @@ def pull(dest: Path = TS017_CSV, progress=print) -> Path:
     header = ""
     offset = 0
     while True:
-        url = f"{NOMIS_TS017}&RecordLimit={NOMIS_PAGE}&RecordOffset={offset}"
+        url = f"{url_base}&RecordLimit={NOMIS_PAGE}&RecordOffset={offset}"
         with urllib.request.urlopen(url, timeout=600) as response:
             lines = response.read().decode("utf-8-sig").splitlines()
         if not lines:
@@ -113,7 +115,7 @@ def pull(dest: Path = TS017_CSV, progress=print) -> Path:
         header = header or lines[0]
         body = [ln for ln in lines[1:] if ln.strip()]
         rows.extend(body)
-        progress(f"[people] ts017 {len(rows):,} rows")
+        progress(f"[people] {label} {len(rows):,} rows")
         if len(body) < NOMIS_PAGE:
             break
         offset += NOMIS_PAGE
@@ -125,7 +127,7 @@ def pull(dest: Path = TS017_CSV, progress=print) -> Path:
             "A short answer here is SILENT: the CSV is well formed and the prior it produces looks "
             "plausible while describing a fraction of England.")
     dest.write_text("\n".join([header, *rows]) + "\n", encoding="utf-8")
-    progress(f"[people] ts017 -> {dest} ({len(rows):,} rows, {len(areas):,} areas)")
+    progress(f"[people] {label} -> {dest} ({len(rows):,} rows, {len(areas):,} areas)")
     return dest
 
 
