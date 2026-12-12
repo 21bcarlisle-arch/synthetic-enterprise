@@ -255,3 +255,23 @@ not EP4's, but they move the book's totals, so this book's bad debt is not compa
   LATENT on the harness.
 - B1d is not graded: no earlier book carries a field that would show deductions after leaving.
 The reader is the continuation `ep4-post-a-low-book-read`.
+
+**B1c built: the meter never takes the account into credit (2026-12-12, worker tick).** Neither book had
+landed (`/var/tmp/ep4-post-a-on/` is empty), so B1c was built on the harness, as A was. K8:
+`debt_and_collections.md`, "The meter never recovers more than the account owes" (GAP B1c-1: no published
+text on cutting a meter's debt when it is paid another way). The fix is company-side, because the meter
+takes the debt the supplier programs and the seam is told it at every read.
+`_post_meter_deductions` now tells the meter min(moved debt, already taken + the ledger balance owed on the
+read day). Harness (`/var/tmp/ep4-b1c-cap/probe.py`): RESI00012 went from 336.56 taken (43 deductions in
+credit, ending GBP 253.02 over) to 83.54 taken (443.54 − 360 of late cash), ending 0.00. The other 7 moved
+accounts are unchanged, each recovering its full debt. Controls:
+`test_the_meter_never_takes_the_account_into_credit` (the full-recovery leg and the cut-short leg, both
+taken) and `test_a_meter_read_twice_still_takes_what_it_is_owed`.
+Mutations: with no cap, both controls red. A cap of `owed` alone, which forgets what was already taken,
+reds the second control only. The harness reads all of an account's deductions in one call, so it missed
+that mutation: a missing test, now added. Clamping `owed` at 0 is an equivalence. A negative `owed` already
+gives a schedule no longer than what has been read, so nothing posts.
+**The prediction above still stands for the post-A book**, which does NOT carry this (1–4 moved accounts with
+pre-move late cash settled after the move). The cap ends double recovery in either case. On a book carrying
+this commit, B1c is graded as 0 moved accounts with a deduction taken while in credit.
+Still open: the run-loop lag (world-side) and switching the ladder default-on. B1 stays open.

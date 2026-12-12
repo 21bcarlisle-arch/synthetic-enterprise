@@ -2111,3 +2111,22 @@ many book accounts it touches is not yet measured.
 Now `HouseholdPlanBook.record_supply_end` is told by `LivePaymentTriad.close_account`, and the seam's
 `get_meter_recoveries` takes no deduction after the last day supplied. What is left goes to the
 closed-account write-off a year after the final bill, as any other final-account debt.
+
+### The meter never recovers more than the account owes (2026-12-12, K8 for EP4 B1c)
+**What is established.** A debt-recovery rate on a prepayment meter recovers a debt (SLC 27.8(b), 28.17).
+Once the debt is paid, there is nothing left for the meter to recover. A deduction taken after that day
+takes money the household does not owe.
+**PRACTICE (GAP B1c-1).** No published text was found on what a supplier does when debt already on a meter
+is paid another way, for example when a pre-move bill is paid late after the exchange. Practitioner
+practice is to reduce the debt balance programmed on the meter, so it stops once the account is clear.
+**Choice.** At every read, the desk tells the meter the moved debt, capped at what the meter has already
+taken plus what the account still owes on its ledger that day. So a deduction never takes the account
+into credit. This errs toward the household (F11): late cash that arrives after a deduction can still
+leave a small credit. That credit belongs to the household, and the meter does not take it.
+**What our code did, and does.** Before: the meter took the whole moved debt whatever else was paid.
+On the deduction harness, RESI00012 paid GBP 360 of pre-move bills late after its move, and its meter
+went on to take 43 more deductions, ending GBP 253.02 in credit. After the change it takes GBP 83.54
+and ends at 0.00. The other 7 moved accounts recover their full debt, as before.
+`CollectionsJourneyDesk._post_meter_deductions`; control
+`test_the_meter_never_takes_the_account_into_credit` and `test_a_meter_read_twice_still_takes_what_it_is_owed`.
+How many book accounts this touches is not yet measured.

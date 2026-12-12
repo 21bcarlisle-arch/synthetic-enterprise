@@ -828,7 +828,7 @@ class CollectionsJourneyDesk:
         after = self._through.get(account_id)
         if after is not None and through <= after:
             return
-        self._read_meter_recoveries(account_id, through, segment)
+        self._read_meter_recoveries(account_id, through, segment, ledger)
         triggers = sorted({max(s.trigger_days_overdue, 1) for s in dunning_path(segment)})
         events = ledger.events()
         bill_dues = [e.valid_time + dt.timedelta(days=payment_terms_days)
@@ -900,7 +900,7 @@ class CollectionsJourneyDesk:
             # every step: a write-off a year on counted its deductions as owed (EP4 A, 7 of 8 harness
             # accounts wrote off exactly what the meter took).
             # Not past the day before `through`: a moratorium the end asks about pauses from then.
-            self._post_meter_deductions(account_id, min(on, through - dt.timedelta(days=1)))
+            self._post_meter_deductions(account_id, min(on, through - dt.timedelta(days=1)), ledger)
             if _closed_by(on) and self._write_off_if_closed(account_id, segment, ledger, on):
                 continue
             if account_id not in self._open and on not in openers:
@@ -912,7 +912,7 @@ class CollectionsJourneyDesk:
                        left_level=(left_level_asks(ledger, level[0], on, payment_terms_days,
                                                    self.dunning_at_leaving(account_id))
                                    if level is not None and not on_level else None))
-        self._read_meter_recoveries(account_id, through, segment)  # a meter changed in this walk
+        self._read_meter_recoveries(account_id, through, segment, ledger)  # a meter fitted in this walk
         self._through[account_id] = through
 
     def _step(self, account_id: str, segment: Segment, on: dt.date, *,
@@ -1187,7 +1187,8 @@ class CollectionsJourneyDesk:
                 <= self._meter_carried(account_id, on) + 0.005)
 
     def _read_meter_recoveries(self, account_id: str, through: dt.date,
-                               segment: Optional[Segment] = None) -> None:
+                               segment: Optional[Segment] = None,
+                               ledger: Optional[AccountLedger] = None) -> None:
         """Post each weekly deduction the account's meter took by `through` to the ledger as cash,
         each once. Read at every advance, not only at a missed bill: a household on a meter misses
         none, so nothing else would bring this desk back to the account. Before reading, the
@@ -1199,9 +1200,10 @@ class CollectionsJourneyDesk:
         self._read_supply_events(account_id, through)  # 27A.1: read at every advance on the meter
         if account_id not in self.meter_recovery_paused:
             self._pause_recovery(account_id, through, segment)
-        self._post_meter_deductions(account_id, through)
+        self._post_meter_deductions(account_id, through, ledger)
 
-    def _post_meter_deductions(self, account_id: str, through: dt.date) -> None:
+    def _post_meter_deductions(self, account_id: str, through: dt.date,
+                               ledger: Optional[AccountLedger] = None) -> None:
         """Post each deduction the meter took by `through` that is not yet posted, each once. No pause
         is asked: a step inside a walk posts only cash valued by its own day, and the walk's end
         asks the pause after, and a step posts no later than the day before the end, which is the
@@ -1209,7 +1211,15 @@ class CollectionsJourneyDesk:
         meter = self._meters.get(account_id)
         if meter is None or self._plan_offers is None:
             return
-        moved_on, debt, read, _recovered = meter
+        moved_on, debt, read, recovered = meter
+        if ledger is not None:
+            # The meter never takes the account into credit. Cash paid by another route after the
+            # move -- a pre-move bill's late payment -- pays the same debt, so the meter is told less
+            # (EP4 B1c: RESI00012 paid three pre-move bills late, GBP 360, and its meter took 43
+            # deductions with the account already in credit, ending GBP 253.02 over).
+            # debt_and_collections.md, "The meter never recovers more than the account owes".
+            owed = max(0.0, ledger.balance(through))
+            debt = min(debt, round(recovered + owed, 2))
         rows = self._plan_offers.get_meter_recoveries(
             account_id, moved_on.isoformat(), debt, through.isoformat())
         for n, row in enumerate(rows[read:], read + 1):

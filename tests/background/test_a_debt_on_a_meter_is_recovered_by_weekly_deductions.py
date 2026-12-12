@@ -17,6 +17,10 @@ What each control names as its own defect:
   * `test_a_write_off_never_takes_what_the_meter_already_recovered` -- a meter fitted inside a walk
     posts its deductions after every step of it, so a closed-account write-off later in that walk
     writes off debt the meter has taken (EP4 A: 7 of 8 moved accounts wrote off exactly that).
+  * `test_the_meter_never_takes_the_account_into_credit` -- a pre-move bill paid late after the move
+    pays the meter's debt as well, and the meter goes on taking all of it (EP4 B1c: RESI00012, GBP 360
+    late, 43 deductions in credit, ending GBP 253.02 over). Its second leg reads the meter twice: on
+    the harness every deduction is read at once, so a cap that forgot what was already taken passed.
 """
 from __future__ import annotations
 
@@ -164,3 +168,55 @@ def test_a_write_off_never_takes_what_the_meter_already_recovered(on_run):
     assert on_run._household_plans._meters, "no account moved, so the meter leg is never asked"
     in_credit = [w for rows in written.values() for w in rows if w[2] < -0.005]
     assert not in_credit, f"written off into credit on its own day (meter cash posted late): {in_credit}"
+
+
+def test_the_meter_never_takes_the_account_into_credit(on_run):
+    desk = on_run._consumer.collections_journeys
+    book = on_run._consumer.ledger_book
+    full, cut, into_credit = [], [], []
+    for account_id, (_moved_on, debt) in on_run._household_plans._meters.items():
+        ledger = book.ledger(account_id)
+        taken = desk._meter_deductions.get(account_id, [])
+        into_credit += [(account_id, d) for d, _gbp in taken if ledger.balance(d) < -0.005]
+        (full if abs(sum(g for _d, g in taken) - debt) < 0.01 else cut).append(account_id)
+    # Both legs are taken: a meter that recovers its whole debt, and one cut short by cash paid
+    # another way. A cap that stops every meter early, or none, fails one of them.
+    assert full, "no meter recovered its whole debt: the cap stops meters that are owed"
+    assert cut, "no meter was cut short: the late-cash case (RESI00012) is not reached"
+    assert not into_credit, f"deductions taken with the account in credit: {into_credit[:5]}"
+
+
+class _Ledger:
+    """GBP 40 owed at the move (under seven weeks of deductions, so the second read reaches the end of
+    the debt), less every cash posting valued by the day asked."""
+
+    def __init__(self, late):
+        self.cash = list(late)
+
+    def balance(self, as_of=None):
+        return round(40.0 - sum(g for d, g in self.cash if as_of is None or d <= as_of), 2)
+
+
+def test_a_meter_read_twice_still_takes_what_it_is_owed():
+    from company.billing.collections_journey import CollectionsJourneyDesk
+
+    class _Door:
+        def get_meter_recoveries(self, account_id, moved_on, debt, through):
+            return pmd.meter_recoveries(debt, date.fromisoformat(moved_on), date.fromisoformat(through))
+
+    moved, reads = date(2024, 1, 1), (date(2024, 2, 1), date(2024, 3, 1))
+    owed_in_full = sum(r["amount_gbp"] for r in pmd.meter_recoveries(40.0, moved, reads[-1]))
+    taken = {}
+    for name, late in (("none", []), ("late", [(date(2024, 1, 20), 20.0)])):
+        ledger = _Ledger(late)
+        desk = CollectionsJourneyDesk(view_at=lambda *a: {},
+                                      refuse_dunning_of_cleared_debt=lambda *a: None,
+                                      plan_offers=_Door(),
+                                      post_cash=lambda _a, gbp, d, _r, cash=ledger.cash: cash.append((d, gbp)))
+        desk._meters["C1"] = [moved, 40.0, 0, 0.0]
+        for on in reads:
+            desk._post_meter_deductions("C1", on, ledger)
+        taken[name] = round(sum(g for _d, g in desk._meter_deductions.get("C1", [])), 2)
+        assert ledger.balance() >= -0.005, f"{name}: the meter took the account into credit"
+    assert taken["none"] == round(owed_in_full, 2), taken  # a cap forgetting what was taken stops here
+    assert 0 < taken["late"] < taken["none"], taken
