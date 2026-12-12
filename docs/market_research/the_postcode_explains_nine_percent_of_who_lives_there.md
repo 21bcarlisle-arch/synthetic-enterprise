@@ -390,3 +390,17 @@ one-variable book:
 **What is next on this page.** A household-level source for empty nights, or for the share who travel
 together. Candidates: the UK Time Use Survey diary's "away from home" location code, and the LCF
 holiday-expenditure flag by household. Neither has been read.
+
+## A second headcount, still read in two places (2026-12-12)
+
+The world draws one headcount per home (`dwelling_records.people_count_for_area`). An older draw,
+`household_segments.occupancy_for_customer`, picks a TS017 band from its own coin and ignores
+area, bedrooms and that headcount. On the 10 Dec sample book it matched the world's band for 107 of
+388 resi households (27.6%). That is chance: two independent draws on these marginals agree about
+29% of the time. *Prediction filed before the read: 27-33%; it held.*
+
+It had two readers. The published customer sample's `occupancy` field now reads the headcount the
+run simulated (`people_count_by_household` in the run output). A run that did not record it
+publishes `None`. The renewal-term complaint draw in `run_phase2b` still reads the coin. Changing
+it is a world change with its own book:
+`docs/staging/SEAT_FINDING_THE_COMPLAINT_DRAW_READS_A_SECOND_HOUSEHOLD_SIZE_2026-12-12.md`.

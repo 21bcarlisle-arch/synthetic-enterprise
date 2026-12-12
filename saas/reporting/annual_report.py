@@ -1134,6 +1134,9 @@ def extract_report_data(run_output: dict) -> dict:
         # Written on every run since 2026-12-11; `None` only for a run that predates that.
         "essentials_gone_without_by_household_year": phase2b.get(
             "essentials_gone_without_by_household_year"),
+        # Who lived in each simulated home at the run's end (world truth). The customer sample's
+        # occupancy reads it. `None` for a run before 2026-12-12.
+        "people_count_by_household": phase2b.get("people_count_by_household"),
         # Every renewal the churn desk priced: the belief it held, the term it ended and whether
         # the account left at the roll. The ending-term belief's grade on a standing book reads it
         # (SEAT_PREREG_THE_ENDING_TERM_BELIEF_ON_THE_COMING_BOOK_2026-11-22.md). `None` for a run

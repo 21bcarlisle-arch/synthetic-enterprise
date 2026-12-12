@@ -319,7 +319,11 @@ def occupancy_band_for(customer_id: str, output_area: str | None = None, *,
                        bedrooms: int | None) -> OccupancyBand:
     """The band the headcount above falls in. Derived from the count, never drawn
     beside it -- two draws of one quantity is the defect this module just fixed."""
-    count = people_count_for(customer_id, output_area, bedrooms=bedrooms)
+    return band_for_headcount(people_count_for(customer_id, output_area, bedrooms=bedrooms))
+
+
+def band_for_headcount(count: int) -> OccupancyBand:
+    """The TS017 band a headcount falls in."""
     if count == 1:
         return OccupancyBand.ONE_PERSON
     if count == 2:

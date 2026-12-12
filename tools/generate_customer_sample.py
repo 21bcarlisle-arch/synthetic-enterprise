@@ -32,6 +32,14 @@ def _base_id(cid):
     return cid
 
 
+def _occupancy_band(people_count):
+    """The household-size band of a simulated headcount; None where the run recorded none."""
+    if people_count is None:
+        return None
+    from simulation.household_physical_layer import band_for_headcount
+    return band_for_headcount(int(people_count)).value
+
+
 def _per_year(run, cid, settlement=None):
     """`cos_read_settlement_gbp` sits beside gross, never inside it: gross stays the world's margin
     on true demand, and the entry is what settlement at an estimated closing read takes off it
@@ -124,6 +132,7 @@ def generate(run_json_path=None, out_path=None, state_path=None):
         })
 
     behavioral = run.get("per_customer_behavioral", {})
+    _people_by_household = (run.get("people_count_by_household") or {}).get("households", {})
 
     # Phase RU: solicited feedback survey engine (FEEDBACK_AND_REPUTATION.md Layer 1).
     # Dispatched once per electricity renewal term, keyed by billing_account (== cid
@@ -216,7 +225,11 @@ def generate(run_json_path=None, out_path=None, state_path=None):
             # (payment channel / fuel poverty / tenure / occupancy archetype),
             # shown here for the SIM tab's own evidence-surface purpose only --
             # MUST NEVER be read by company/** code.
-            from simulation.household_segments import PaymentChannel, fuel_poverty_for_customer, occupancy_for_customer, payment_channel_for_customer, tenure_for_customer
+            from simulation.household_segments import (
+                fuel_poverty_for_customer,
+                payment_channel_for_customer,
+                tenure_for_customer,
+            )
             _channel = payment_channel_for_customer(cid, _commodity)
             _payment_channel = _channel.value
             _fuel_poverty = fuel_poverty_for_customer(cid, _channel)
@@ -224,7 +237,10 @@ def generate(run_json_path=None, out_path=None, state_path=None):
             # keyed on `base` (the billing_account), matching how
             # simulation/customer_events.py / run_phase2b.py apply them.
             _tenure = tenure_for_customer(base).value
-            _occupancy = occupancy_for_customer(base).value
+            # The headcount the run simulated, never a second draw. `occupancy_for_customer` was
+            # one, and agreed with the run's band for 107 of 388 households (2026-12-12). A run
+            # that did not record it publishes None.
+            _occupancy = _occupancy_band(_people_by_household.get(base))
 
         sample[cid] = {
             "account_id": cid,

@@ -49,6 +49,8 @@ GRADING_RECORDS = {
         "households": {"RESI00007": {"2022": {"basket_gone_without_gbp": 184.2,
                                               "leg_months_short": 5}}},
     },
+    # 12 Dec: who lived in each simulated home; the customer sample's occupancy reads it.
+    "people_count_by_household": {"data_regime": "synthetic", "households": {"C1": 3}},
     "riding_leg_answers": [
         {"customer_id": "C1g", "riding_leg": "gas", "answer": "renewed", "basis": "household"},
     ],

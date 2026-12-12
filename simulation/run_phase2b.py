@@ -7321,6 +7321,13 @@ def _main(report_end: str | None = None, policy: DecisionPolicy | None = None,
         "essentials_gone_without_by_household_year": {
             "data_regime": "synthetic",
             "households": _payment_triad.essentials_gone_without()},
+        # Who lived in each home the run simulated, at the run's end (a mover carries its last
+        # home's). The published customer sample reads it; before this it drew its own coin
+        # (`household_segments.occupancy_for_customer`), which agreed with this count's band for
+        # 107 of 388 households: chance.
+        "people_count_by_household": {
+            "data_regime": "synthetic",
+            "households": {cid: p["people_count"] for cid, p in properties.items()}},
         "retention_save_rate_lower_bound_log": retention_save_rate_lower_bound_log,
         **({"retention_holdout_log": retention_holdout_log,
             # Q10: each row's days to its first later loss, so any window can be read off the run.

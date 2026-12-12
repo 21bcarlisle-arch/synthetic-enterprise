@@ -12,7 +12,7 @@ import json
 from tools.generate_customer_sample import generate
 
 
-def _minimal_run(tmp_path, customers, meter_read_log=()):
+def _minimal_run(tmp_path, customers, meter_read_log=(), people=None):
     run = {
         "meter_read_log": list(meter_read_log),
         "per_customer_lifetime": customers,
@@ -26,6 +26,8 @@ def _minimal_run(tmp_path, customers, meter_read_log=()):
         "reputation_events_log": [],
         "nudge_physics_log": [],
     }
+    if people is not None:
+        run["people_count_by_household"] = {"data_regime": "synthetic", "households": people}
     run_json = tmp_path / "run.json"
     run_json.write_text(json.dumps(run))
     return run_json
@@ -49,7 +51,8 @@ def test_resi_customer_gets_payment_channel_and_fuel_poverty_fields(tmp_path):
     assert c1["payment_channel"] in ("direct_debit", "standard_credit")
     assert isinstance(c1["fuel_poverty"], bool)
     assert c1["tenure"] in ("owner_occupier", "private_renter", "social_renter")
-    assert c1["occupancy"] in ("one_person", "two_person", "three_to_four_person", "five_plus_person")
+    # The fixture run records no headcount, so there is no occupancy to publish.
+    assert c1["occupancy"] is None
 
 
 def test_ic_customer_has_null_payment_channel_and_fuel_poverty(tmp_path):
@@ -285,3 +288,24 @@ def test_the_landed_rounding_helper_is_imported_not_re_declared(tmp_path):
     import tools.generate_customer_data as gcd
     import tools.generate_customer_sample as gcs
     assert gcs._round_or_none is gcd._round_or_none
+
+
+def test_occupancy_is_the_band_of_the_headcount_the_run_simulated(tmp_path):
+    """The published occupancy is the run's own headcount, never a second draw of household size.
+
+    The defect (2026-12-12): it was `household_segments.occupancy_for_customer`, a coin on its own
+    stream, and agreed with the run's band for 107 of 388 households. Forty homes of six would
+    all come out `five_plus_person` from the run's count; the coin gives that band about 7% of the
+    time, so reverting to it fails here."""
+    ids = [f"SYN-OCC-{i:03d}" for i in range(40)]
+    customers = {cid: {"segment": "resi", "commodity": "electricity",
+                       "acquisition_date": "2020-01-01", "revenue_gbp": 1.0,
+                       "gross_gbp": 1.0, "net_gbp": 1.0} for cid in ids}
+    people = {cid: 6 for cid in ids}
+    people[ids[0]] = 1
+    run_json = _minimal_run(tmp_path, customers, people=people)
+    out_path = tmp_path / "customer_sample.json"
+    generate(str(run_json), out_path=str(out_path), state_path=str(tmp_path / "s.json"))
+    out = json.loads(out_path.read_text())["customers"]
+    assert out[ids[0]]["occupancy"] == "one_person"
+    assert {out[cid]["occupancy"] for cid in ids[1:]} == {"five_plus_person"}
