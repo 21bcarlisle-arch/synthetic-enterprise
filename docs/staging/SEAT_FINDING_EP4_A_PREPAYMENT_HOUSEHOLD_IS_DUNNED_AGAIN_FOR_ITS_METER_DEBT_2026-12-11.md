@@ -230,3 +230,28 @@ debt. That is now on the ledger rather than inferred. It is still unbuilt, and i
 **Book effect not measured.** In a book, walks are about monthly, so the move and a later step share a walk
 only within that month. The queued switch-on book (`59f1bbda0`) does not carry this fix. Still open: the
 run-loop lag, B1c, and switching the ladder default-on. B1 stays open.
+
+**The post-A book, and what it must show (2026-12-12, delivery lane, written before the book exists).**
+The queued switch-on book (`ep4-b1b-low-switch-on-at-59f1bbda0`) predates B1d (`f1b8f738c`) and A
+(`ea5c54bce2`), so it cannot grade either. One more low book with the meter switch on is queued at
+`481fe2191a`, which carries both: job `ep4-post-a-low-switch-on-at-481fe2191a`, worktree
+`/var/tmp/ep4-post-a-on-wt`, artefact `/var/tmp/ep4-post-a-on/payment_behaviour_counts.json`. Its
+readout is fixed now: `/var/tmp/ep4-post-a-read/read.py <out dir>`, run from the book's worktree root.
+The script's docstring holds the definitions. It reads one fixture without error. On the 94462e3c5d low
+book's run_output it reads: R within 1–4 days at or below the moved debt 4, WITHIN 6, above 9; and 1
+write-off on a moved account (ACC-SYN-2016-003, GBP 764.12 on 2019-01-07 against 893.13 moved).
+`481fe2191a` also carries four red world/billing controls (the LATENT finding in that commit). They are
+not EP4's, but they move the book's totals, so this book's bad debt is not compared with earlier books.
+- **R.** Prepayment exits 12 to 16. Reopenings within 1–4 days at or below the moved debt: **0**.
+- **A closes** when write-offs on moved accounts are at least 1 **and** violations are **0**. A violation
+  is a write-off above (debt − meter recovered + post-move unpaid). Recovered is taken at the larger
+  fuel's weekly rate, which errs against the fix. If no moved account is written off, A is **not graded**
+  at book scale ("we cannot tell"). It then rests on its harness control alone, and the finding says so.
+  Prediction: 1 write-off on a moved account, 0 violations.
+- **B1c cannot close on this book, because it is unbuilt.** The book sizes it. Prediction: **1 to 4** moved
+  accounts with a pre-move bill whose late cash settles on or after the move (the harness had 1 of 8). If
+  it reads at least 1, B1c is a defect to build, and it closes on the next book reading 0. If it reads 0,
+  B1c is recorded as not reached at low (0 of N moved accounts), with no claim beyond that, and it stays
+  LATENT on the harness.
+- B1d is not graded: no earlier book carries a field that would show deductions after leaving.
+The reader is the continuation `ep4-post-a-low-book-read`.
