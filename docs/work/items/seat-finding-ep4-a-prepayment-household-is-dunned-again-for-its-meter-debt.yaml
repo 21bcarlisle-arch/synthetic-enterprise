@@ -1,0 +1,34 @@
+id: seat-finding-ep4-a-prepayment-household-is-dunned-again-for-its-meter-debt
+title: A prepayment household is dunned again for its meter debt, and an active plan
+  hides new arrears
+lane: supplier
+kind: correctness
+affects: null
+class: standard
+severity: BLOCKING
+source: finding
+evidence:
+- docs/staging/SEAT_FINDING_EP4_A_PREPAYMENT_HOUSEHOLD_IS_DUNNED_AGAIN_FOR_ITS_METER_DEBT_2026-12-11.md
+knowledge_gap: null
+insight: null
+decider: machine
+director_rank: null
+atom: EP4_collections_journey
+blocked_by: []
+occurrences: 1
+state: parked
+opened_at: '2026-12-11T00:00:00+00:00'
+chosen_at: null
+closed_at: null
+chosen_by: null
+done_evidence: null
+parked:
+  reason: Every open part of B1 (run-loop lag sizing L1-L3, switching METER_DEBT_LEAVES_THE_LADDER
+    on, grading A and B1c) and B2's catch rate are read off three queued low books
+    (ep4-post-a-low-switch-on-at-481fe2191a, ep4-b1b-low-switch-on-at-59f1bbda0, ep4-b1-low-at-f8c18db1c3),
+    each queued behind earlier waiters and two running books on 12 Dec 02:20; each
+    has a reader continuation held on its artefact. The double recovery behind BLOCKING
+    is capped in code by B1c (dc76ce74ae). Revisit then, or when a reader lands.
+  revisit: '2026-12-13'
+obsolete: null
+finding_lane: C_customer_ops

@@ -307,3 +307,15 @@ Prediction for the post-A low book: (L1) at least one dual-fuel moved account ha
 What would change the fix: if L1 and L2 hold, walking the desk at the top of `record_period` cannot close the
 lag. The fix then has to be the re-settle shape, or posting both fuels month by month. If every span is 31 days
 or less, the top-of-call walk is enough.
+
+**Parked to 2026-12-13: nothing more can be built until a book lands (2026-12-12 02:20, worker tick).** All
+three low books are still queued and none has started (`ep4-post-a-low-switch-on-at-481fe2191a`,
+`ep4-b1b-low-switch-on-at-59f1bbda0`, `ep4-b1-low-at-f8c18db1c3`). The box had 16.8 GB available. The
+admission sum (59 GB "resident") counts earlier queue waiters at their declared peaks, and two books are
+running, so this is the queue's FIFO order working as designed, not an accounting defect. What is still
+open is each book's to settle. The run-loop lag fix is chosen by L1–L3. Switching the ladder on needs R = 0.
+A and B1c are graded on the post-A book. B2's catch rate needs a rerun. Each book has a reader continuation
+held on its artefact (`ep4-post-a-low-book-read`, `ep4-b1b-switch-on-book-read`,
+`ep4-b1-low-book-at-f8c18db1c3-read`). Without the park, the draw re-picks this item every tick, and each of
+those ticks spends itself finding this out again. The B1c cap (`dc76ce74ae`) already ends the double recovery
+behind BLOCKING. Reverse the park with `python3 -m background.work_items --reopen <id>`.
