@@ -32,3 +32,19 @@ A second edge to know about: `get_cap_unit_rate_for_date` carries the last publi
 forward, and that window is Oct-Dec 2026, inclusive of 0%. So from 2027-04-01 the ex-VAT ceiling
 drops by 1/1.05. The carried-forward figure has the wrong VAT basis for that date. The fix belongs
 with the forward-years cap path, not with the reader.
+
+## Re-measured 2026-12-12 (delivery seat)
+
+The list above is partly paid and the window is now 2026-10-01..2027-06-30, not to 03-31 (the
+commons was amended). The bill path is now dated: `invoice.py`, `dual_fuel_bill.vat_rate_for_supply(on=)`
+and `monthly_bill_assembly`. In this landing, the two readers that price a single day now pass
+`fuel=`/`on=`: `dd_review_outcome.opening_monthly_amount` (as_of) and
+`renewal_rate_chain._stayer_default_ex_vat` (term_start). The control is
+`tests/company/pricing/test_point_priced_vat_readers_are_dated.py`, and each revert is caught.
+
+**Still owed:**
+- `dd_review.priced_annual_inc_vat_at_rates` and `_blended` price a YEAR. One date is the wrong
+  answer there, so the fix is to apportion the year's days across the window. They take no dates
+  today.
+- `tariff_comparison` lines 34/40 are an undated segment default. Its callers need the date.
+- The world's `DOMESTIC_VAT_RATE` has six readers in `simulation/`, which is sim-lane work.

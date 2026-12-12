@@ -322,7 +322,8 @@ def _stayer_default_ex_vat(commodity: str, term_start: str,
     tariff, ex-VAT. Before the cap (2019) there is no published ceiling but there is still a
     default the household rolls onto; from 2019 the cap is that default's price."""
     if own_default_inc_vat:
-        return float(own_default_inc_vat) / (1.0 + vat_rate_for_segment("resi"))
+        return float(own_default_inc_vat) / (1.0 + vat_rate_for_segment(
+            "resi", fuel=commodity, on=date.fromisoformat(term_start[:10])))
     if commodity not in ("electricity", "gas"):
         return None
     return cap_ceiling_ex_vat(commodity, date.fromisoformat(term_start[:10]), multi_register=False)
