@@ -1196,7 +1196,7 @@
   value_stream: price_to_bill
   epoch: 3
   level_current: 1
-  # L1 2026-12-11: c089328089 + d00cf9dc29 + 115e591a59. L2: layer-two residuals + independence register.
+  # L1 2026-12-11: c089328089 + d00cf9dc29 + 115e591a59. L2: layer-two residual register (cohort independence register landed 12 Dec).
   level_target: 3
   loop_stage: build
   dial_inherited: 60

@@ -167,3 +167,39 @@ At real inputs, on the live book's 724 England-and-Wales homes: 217 headcounts c
 moves from 2.430 to 2.441, and 9 homes (1.2%) take the fallback. It is a world change, so it is
 off until its own one-variable book (S9 in the default-off switch order). Control:
 `tests/simulation/test_headcount_from_the_areas_own_house_table.py`.
+
+## Which traits are drawn together, and which apart (2026-12-12)
+
+The ruling's rule: *"no trait pair may be drawn independently without a register entry saying
+so."* The register is `docs/market_research/population_coverage/trait_independence_register.yaml`,
+over the nine axes of a household's cohort (`simulation.population_draw.Cohort`).
+
+**Four pairs are joined, all by published census tables:** accommodation, cars and NS-SEC each given
+tenure (RM003, RM131, RM138), and heating fuel given region (TS046). **The other 32 pairs are drawn
+apart**, given those parents. Each has a row saying whether the census publishes the joint and why
+it is not used. The three curriculum axes (green stance, price sensitivity, channel preference)
+are director-set marginals with no census joint at these bands.
+
+**One is a finding.** Tenure and region are drawn apart, but their joint (Census 2021 TS054) is
+already in the commons. It is weak in aggregate (Cramér's V 0.066, largest tail lift 1.6). Using it
+would change the world, so it needs its own one-variable step; the register does not do it.
+
+**Price sensitivity depends on the arm.** Under the curriculum's `linked` arm, the level follows
+engagement, and engagement reads NS-SEC. So under that arm it is not independent of NS-SEC, and
+the register says so.
+
+**The control reads the world's draws, not the register's prose.** At 40,000 cohorts, every declared
+edge reads p ≈ 0. Every declared independence holds at a Bonferroni line of 1e-4; the lowest is
+NS-SEC × heating fuel given tenure and region, at p 0.0099. Coupling NS-SEC to accommodation in the
+draws, or dropping a real edge from the register, turns it red
+(`tests/simulation/test_population_draw.py`, `test_the_independence_register_*`).
+
+**Not covered yet:** engagement, payment channel and occupancy band in `household_segments`, and
+the dwelling records. They are the register's next rows.
+
+**Correction to the residuals paragraph on the site (2026-12-12).** It said the spread of usage
+within similar homes "has not been measured here". For electricity it has. In NEED 2022 (n 36,150),
+within dwelling type x floor area cells, the log-sd of annual electricity is 0.562. At its fitted
+coupling the world reads 0.54 (the 2026-10-15 build section of
+`the_half_hourly_texture_of_real_homes_electricity_read_from_low_carbon_london.md`). Gas is not
+measured. What occupancy contributes to that spread is still a gap.

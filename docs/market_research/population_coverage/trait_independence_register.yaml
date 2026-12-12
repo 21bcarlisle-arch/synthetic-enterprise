@@ -1,0 +1,97 @@
+# Which cohort traits are drawn together, and which are drawn apart, with the reason for each.
+#
+# The people ruling (2026-09-05, section 4): "no trait pair may be drawn independently without a
+# register entry saying so". This is that register for the nine axes of
+# simulation.population_draw.Cohort. Control: tests/simulation/test_population_draw.py
+# (test_the_independence_register_*). It reads the world's own draws, so a row that claims a
+# coupling the code does not make, or an independence the code does not keep, turns it red.
+#
+# `conditioned_on` lists an axis's parents. Two axes with no edge are drawn independently GIVEN
+# the union of their parents, and every such pair needs a row in `independent`.
+# `published_joint` says whether the census publishes the pair together:
+#   held        -- the joint is in docs/market_research/population_coverage/ and is not used
+#   published   -- the table exists and is not held
+#   none known  -- no searched source publishes it; that is a GAP, not a finding of independence
+# Out of scope here: the household_segments traits (engagement, payment channel, occupancy band) and
+# the dwelling records. They are the next rows, not covered by this control.
+
+axes:
+  tenure:
+    conditioned_on: []
+    source: "household_segments.TENURE_POPULATION_SHARE (EHS 2023-24), owners split 35:30 outright:mortgage"
+  accommodation:
+    conditioned_on: [tenure]
+    source: "Census 2021 RM003, accommodation x tenure (crosstabs.json accom_x_tenure, V 0.273)"
+  cars:
+    conditioned_on: [tenure]
+    source: "Census 2021 RM131, tenure x cars (crosstabs.json tenure_x_cars, V 0.303)"
+  nssec:
+    conditioned_on: [tenure]
+    source: "Census 2021 RM138, tenure x NS-SEC (crosstabs.json tenure_x_nssec, V 0.229)"
+  region:
+    conditioned_on: []
+    source: "curriculum region_marginal_synthetic_acquisitions (director-set, R13)"
+  heating_fuel:
+    conditioned_on: [region]
+    source: "Census 2021 TS046 by region (crosstabs.json heatingfuel_x_region, V 0.070); Scotland from UV407"
+  green_stance:
+    conditioned_on: []
+    source: "curriculum axis, director-set marginal"
+  price_sensitivity:
+    # Arm-dependent. `linked` cuts the level at the household's engagement percentile, and
+    # engagement reads NS-SEC (C2DE) and pensioner presence, so under `linked` it is not
+    # independent of nssec. The control tests the arm the curriculum file holds today.
+    conditioned_on: []
+    conditioned_on_when_linked: [nssec]
+    source: "curriculum axis; docs/design/curriculum/acquisition_selects_on_own_responsiveness.json sensitivity_level_draw"
+  channel_pref:
+    conditioned_on: []
+    source: "curriculum axis, director-set marginal"
+
+# A curriculum axis has no census joint with anything: its marginal is the director's, and no
+# published survey crosses green stance, price sensitivity or channel preference with the census
+# traits at the bands drawn here. One reason covers every pair it is in.
+independent_of_every_other_axis:
+  green_stance: "curriculum axis with a director-set marginal; no published joint with any census trait at these bands"
+  price_sensitivity: "curriculum axis (arm independent). Under arm linked it follows nssec through engagement; see its axis row"
+  channel_pref: "curriculum axis with a director-set marginal; no published joint with any census trait at these bands"
+
+independent:
+  - pair: [tenure, region]
+    published_joint: "held: Census 2021 TS054 (crosstabs.json tenure_x_region, V 0.066, tail lift 1.6)"
+    reason: >-
+      FINDING. The joint is held and not used. Region is the director's curriculum marginal and
+      tenure is the deterministic tenure_for_customer draw that hundreds of tests and the churn
+      path read, so conditioning one on the other is a world change for its own one-variable step,
+      not a side effect of this register. Aggregate association is weak (V 0.066), and the largest
+      tail lift is 1.6.
+  - pair: [accommodation, cars]
+    published_joint: "not established; not searched beyond the commons"
+    reason: "drawn apart given tenure; the tenure parent carries their shared part"
+  - pair: [accommodation, nssec]
+    published_joint: "none known at these bands; not searched beyond the commons"
+    reason: "drawn apart given tenure"
+  - pair: [accommodation, region]
+    published_joint: "published: Census 2021 TS044 by region; not held"
+    reason: "drawn apart (GAP): the cohort axis does not read the regional stock mix"
+  - pair: [accommodation, heating_fuel]
+    published_joint: "held only as central heating yes/no x accommodation (association_matrix accom_x_heatingCHbinary, V 0.063, tail lift 2.8 for caravans); the seven-fuel joint is not held"
+    reason: "drawn apart given region. The held table is binary, so it cannot condition a seven-level fuel"
+  - pair: [cars, nssec]
+    published_joint: "none known at these bands; not searched beyond the commons"
+    reason: "drawn apart given tenure"
+  - pair: [cars, region]
+    published_joint: "published: Census 2021 TS045 by region; not held"
+    reason: "drawn apart. London's low car ownership is not in this axis (GAP)"
+  - pair: [cars, heating_fuel]
+    published_joint: "none known"
+    reason: "drawn apart given region"
+  - pair: [nssec, region]
+    published_joint: "published: Census 2021 TS062 by region; not held"
+    reason: "drawn apart given tenure"
+  - pair: [nssec, heating_fuel]
+    published_joint: "none known"
+    reason: "drawn apart given tenure and region"
+  - pair: [tenure, heating_fuel]
+    published_joint: "held only as central heating yes/no x tenure (association_matrix heatingCHbinary_x_tenure, V 0.045); the seven-fuel joint is not held"
+    reason: "drawn apart given region. The held table is binary"

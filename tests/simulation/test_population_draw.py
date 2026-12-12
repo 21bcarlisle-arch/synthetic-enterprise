@@ -917,3 +917,122 @@ def test_a_households_roster_payment_method_is_the_one_the_world_pays_by():
         assert (c.payment_method == "direct_debit") == world_dd, c.customer_id
         labels.add(c.payment_method)
     assert labels == {"direct_debit", "other"}
+
+
+# ---------------------------------------------------------------------------
+# W2_19: the independence register. The people ruling (section 4) says no trait pair may be drawn
+# independently without a register entry saying so. The register is read against the world's own
+# draws: a parent must be a real dependence, and a pair with no edge must be independent given its
+# parents. A row that rots in either direction turns this red.
+# ---------------------------------------------------------------------------
+_INDEPENDENCE_REGISTER = (
+    REPO_ROOT / "docs" / "market_research" / "population_coverage" / "trait_independence_register.yaml"
+)
+# 32 independence pairs at alpha 0.003 overall (Bonferroni). At 40,000 draws an edge as weak as
+# the census's own tenure x region (V 0.066) reads G in the hundreds, far past this line.
+_INDEPENDENCE_P_FLOOR = 1e-4
+
+
+def _register() -> dict:
+    import yaml
+
+    return yaml.safe_load(_INDEPENDENCE_REGISTER.read_text(encoding="utf-8"))
+
+
+def _parents(register: dict) -> dict[str, list[str]]:
+    linked = pd.sensitivity_level_draw() == "linked"
+    return {
+        axis: list(row.get("conditioned_on_when_linked", row["conditioned_on"]) if linked
+                   else row["conditioned_on"])
+        for axis, row in register["axes"].items()
+    }
+
+
+def _g_test_p(rows: list[dict], a: str, b: str, given: list[str]) -> float:
+    """p-value of the G-test that a and b are independent within every stratum of `given`."""
+    import math
+    from collections import Counter, defaultdict
+
+    from scipy.stats import chi2
+
+    strata: dict[tuple, list[dict]] = defaultdict(list)
+    for r in rows:
+        strata[tuple(r[g] for g in given)].append(r)
+    g_stat, dof = 0.0, 0
+    for stratum in strata.values():
+        n = len(stratum)
+        ra, rb = Counter(r[a] for r in stratum), Counter(r[b] for r in stratum)
+        for (x, y), o in Counter((r[a], r[b]) for r in stratum).items():
+            g_stat += 2.0 * o * math.log(o * n / (ra[x] * rb[y]))
+        dof += (len(ra) - 1) * (len(rb) - 1)
+    return float(chi2.sf(g_stat, dof)) if dof else 1.0
+
+
+def _register_violations(rows: list[dict], register: dict) -> list[str]:
+    """Every way the register disagrees with `rows`: an edge the draws do not show, or a declared
+    independence they break."""
+    import itertools
+
+    parents = _parents(register)
+    covered = set(register.get("independent_of_every_other_axis", {}))
+    declared = {frozenset(e["pair"]) for e in register["independent"]}
+    out = []
+    for a, b in itertools.combinations(parents, 2):
+        if b in parents[a] or a in parents[b]:
+            given = sorted({*parents[a], *parents[b]} - {a, b})
+            p = _g_test_p(rows, a, b, given)
+            if p > 1e-6:
+                out.append(f"{a} x {b}: registered as an edge, but the draws show none (p {p:.3g})")
+            continue
+        if frozenset((a, b)) not in declared and not ({a, b} & covered):
+            out.append(f"{a} x {b}: drawn apart with no register entry")
+        given = sorted({*parents[a], *parents[b]})
+        p = _g_test_p(rows, a, b, given)
+        if p < _INDEPENDENCE_P_FLOOR:
+            out.append(f"{a} x {b}: registered independent given {given}, but the draws couple them (p {p:.3g})")
+    return out
+
+
+def _cohort_rows(n: int = 40_000) -> list[dict]:
+    import dataclasses
+
+    rows = [dataclasses.asdict(pd.assign_cohort(f"SYN-{i:06d}", 42)) for i in range(n)]
+    for r in rows:
+        r.pop("customer_id")
+    return rows
+
+
+def test_the_independence_register_names_every_cohort_axis_and_both_kinds_of_pair():
+    """The partition first: the register must hold edges AND independences, so a register that
+    declared everything one way could not pass. Then every Cohort field has a row, and no pair is
+    both an edge and declared independent."""
+    import dataclasses
+
+    register = _register()
+    parents = _parents(register)
+    fields = {f.name for f in dataclasses.fields(pd.Cohort)} - {"customer_id"}
+    assert set(parents) == fields
+    edges = {frozenset((a, p)) for a, ps in parents.items() for p in ps}
+    declared = {frozenset(e["pair"]) for e in register["independent"]}
+    assert edges and declared
+    assert not edges & declared, edges & declared
+    for e in register["independent"]:
+        assert e["published_joint"].strip() and e["reason"].strip(), e["pair"]
+
+
+def test_the_independence_register_matches_what_the_world_draws():
+    assert _register_violations(_cohort_rows(), _register()) == []
+
+
+def test_the_independence_register_check_fails_when_the_draws_or_the_register_rot():
+    """Two mutations, one each way. Coupling nssec to accommodation (a pair the register says is
+    independent given tenure) must be caught; so must a register that drops a real edge."""
+    rows = _cohort_rows(20_000)
+    coupled = [dict(r, nssec="higher") if r["accommodation"] == "detached" and i % 2 else r
+               for i, r in enumerate(rows)]
+    assert any("accommodation x nssec" in v for v in _register_violations(coupled, _register()))
+
+    dropped = _register()
+    dropped["axes"]["nssec"]["conditioned_on"] = []
+    dropped["independent"].append({"pair": ["tenure", "nssec"], "published_joint": "x", "reason": "x"})
+    assert any("tenure x nssec" in v for v in _register_violations(rows, dropped))
