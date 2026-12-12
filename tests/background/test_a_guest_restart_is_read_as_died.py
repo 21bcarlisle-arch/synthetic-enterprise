@@ -124,3 +124,48 @@ def test_a_row_settled_with_the_forgotten_units_defaults_does_not_print_them(tmp
         evidence="the guest restarted under `longjob-ep5-pair-book`: launched before the boot")]))
     [died] = ds.ended_since(datetime(2026, 12, 12, tzinfo=timezone.utc), register=register)["died"]
     assert (died["result"], died["exit_status"], died["restart"]) == (None, None, True), died
+
+
+def test_the_brief_dates_a_restart_death_by_its_boot_not_its_settle(tmp_path):
+    """Both legs at once: a boot that ended before `since` is counted, not listed; one that ended
+    inside it is listed DIED. The 12 Dec 15:21 brief listed 19 jobs from Oct-Dec as dying in its
+    stretch because a739fd8b1 settled them all at 14:35Z. Mutation: window by `settled_at` again
+    and the old row is listed; drop the boot end and the new row prints a settle time."""
+    from datetime import datetime, timezone
+
+    from background import delivery_seat as ds
+
+    day = datetime(2026, 12, 12, tzinfo=timezone.utc).timestamp()
+    boots = [{"boot_id": "october-boot", "first": day - 60 * 86400, "last": day - 50 * 86400},
+             {"boot_id": "morning-boot", "first": day - 86400, "last": day + 9.5 * 3600},
+             {"boot_id": "this-boot", "first": day + 9.6 * 3600, "last": day + 15 * 3600}]
+    settled = "2026-12-12T14:35:19Z"
+    register = tmp_path / ".launch_records.json"
+    register.write_text(json.dumps([
+        _row(tmp_path, None, job="weather-pull-resume", launched_at="2026-10-11T14:02:19Z",
+             claim=ll.DIED, settled_at=settled, evidence="the guest restarted under it"),
+        _row(tmp_path, "morning-boot", job="b8-q4-own-method-pair",
+             launched_at="2026-12-12T01:18:03Z", claim=ll.DIED, settled_at=settled,
+             evidence="the guest restarted under it")]))
+
+    ended = ds.ended_since(datetime(2026, 12, 12, 6, tzinfo=timezone.utc), register=register,
+                           boots=boots)
+    assert [j["job"] for j in ended["died"]] == ["b8-q4-own-method-pair"], ended
+    assert ended["older"]["count"] == 1, ended
+    assert ended["died"][0]["ended_by"] == "2026-12-12T09:30:00Z", ended["died"][0]
+
+    text = ds._prompt({"ended": ended, "continuation_queue": None})
+    assert "weather-pull-resume" not in text
+    assert "1 more job(s) were settled in this stretch but ENDED BEFORE IT" in text
+    assert "its boot's last moment" in next(
+        ln for ln in text.splitlines() if "b8-q4-own-method-pair" in ln)
+
+
+def test_boot_ended_by_reads_the_stamped_boot_and_never_the_running_one():
+    boots = [{"boot_id": "old", "first": 100.0, "last": 200.0},
+             {"boot_id": "this-boot", "first": 300.0, "last": 400.0}]
+    assert ll.boot_ended_by({"boot_id": "old"}, boots, THIS) == "1970-01-01T00:03:20Z"
+    assert ll.boot_ended_by({"boot_id": "this-boot"}, boots, THIS) is None
+    # Launched before the journal's first boot: bounded by the first boot to begin after it.
+    assert ll.boot_ended_by({"launched_at": "1970-01-01T00:00:50Z"}, boots, THIS) \
+        == "1970-01-01T00:01:40Z"

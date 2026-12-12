@@ -1081,7 +1081,7 @@ def _stamp(raw) -> datetime | None:
         return None
 
 
-def ended_since(since: datetime, register: Path | None = None) -> dict:
+def ended_since(since: datetime, register: Path | None = None, boots=None) -> dict:
     """THE COMPLEMENT OF `running_now`: every `launch_long_job` job that stopped in the stretch.
 
     `running_now` lists survivors, and so does every other reader of the box. On 2026-09-29 two
@@ -1096,7 +1096,14 @@ def ended_since(since: datetime, register: Path | None = None) -> dict:
 
     THE END TIME IS SYSTEMD'S `ExecMainExitTimestamp` WHERE THE RECORD HAS IT. Records settled
     before that field was kept carry only `settled_at` -- when somebody next ASKED -- and that is
-    reported as a bound (`ended_by`), never as the time it ended.
+    reported as a bound (`ended_by`), never as the time it ended. A job a guest restart killed
+    has a better bound than its settle: its boot's last moment (`launch_liveness.boot_ended_by`),
+    read from the row or, for rows settled before that was kept, from the journal now.
+
+    A RESTART DEATH IS WINDOWED BY ITS BOOT'S END. This section names deaths a seat should
+    relaunch; on 12 Dec it listed 19 jobs launched 11 Oct-9 Dec as dying in a 15:21 stretch because
+    one settle stamped them all. One whose boot ended before `since` is counted in `older`, not
+    listed. A systemd-exited row keeps the settle window (see the comment in the loop).
 
     An unreadable register is `available: False`, not an empty list: "no job died" and "we could
     not read the book" are opposite answers of the same shape.
@@ -1107,7 +1114,7 @@ def ended_since(since: datetime, register: Path | None = None) -> dict:
     if ll.prior_unreadable(verdict):
         return {"available": False, "why": "the launch register at {} could not be read "
                 "({})".format(register or ll.RECORDS_PATH, verdict)}
-    rows, launched_live = [], []
+    rows, launched_live, older = [], [], []
     for r in records:
         if r.get("claim") in (ll.LIVE, None):
             # A LAUNCH IS AN EVENT TOO. These used to be skipped silently, and the empty sentence
@@ -1120,11 +1127,7 @@ def ended_since(since: datetime, register: Path | None = None) -> dict:
         exited = _stamp(r.get("exited_at"))
         settled = _stamp(r.get("settled_at"))
         launched = _stamp(r.get("launched_at"))
-        # THE WINDOW IS THE SETTLE, NOT THE EXIT. A settle always follows its exit, so an exit in
-        # the stretch implies a settle in it; and a death before the last orientation that was
-        # only settled after it was invisible to that orientation, so this stretch is the first
-        # that can see it.
-        if not any(t is not None and t >= since for t in (settled, launched)):
+        if not any(t is not None and t >= since for t in (settled, launched, exited)):
             continue
         evidence = r.get("evidence") or ""
         if isinstance(evidence, dict):
@@ -1139,14 +1142,28 @@ def ended_since(since: datetime, register: Path | None = None) -> dict:
         status = r.get("exit_status") or (
             re.search(r"ExecMainStatus=(\d+)", evidence) or [None, None])[1]
         restart = "guest restarted" in evidence
+        boot_end = r.get("ended_by")
         if restart:
             # Rows settled before reask() stopped copying them carry the forgotten unit's defaults.
             result = status = None
+            if not boot_end and not exited:
+                if boots is None:
+                    boots = ll.journal_boots() or []
+                boot_end = ll.boot_ended_by(r, boots)
+        # A SYSTEMD EXIT KEEPS THE SETTLE WINDOW: check() settles on the deadman's cadence, so a
+        # death just before `since` settled just after it was invisible to the last orientation
+        # and this stretch is the first that can see it. A restart death bounded by its boot has
+        # no such lag to cover -- its settle can trail it by weeks -- so its end is the window.
+        end = None if exited else _stamp(boot_end)
+        if end is not None and end < since:
+            older.append(end.strftime("%Y-%m-%dT%H:%M:%SZ"))
+            continue
         rows.append({
             "job": r.get("job"), "unit": r.get("unit"), "claim": r.get("claim"),
             "launched_at": r.get("launched_at"),
             "ended_at": r.get("exited_at"),
-            "ended_by": None if exited else r.get("settled_at"),
+            "ended_by": None if exited else (boot_end or r.get("settled_at")),
+            "ended_by_boot": bool(boot_end) and not exited,
             "result": result, "exit_status": status,
             "log": r.get("log"), "artefact": r.get("artefact"),
             "restart": restart,
@@ -1154,7 +1171,11 @@ def ended_since(since: datetime, register: Path | None = None) -> dict:
         })
     rows.sort(key=lambda x: (x["claim"] != ll.DIED, x["ended_at"] or x["ended_by"] or ""))
     launched_live.sort(key=lambda x: x["launched_at"])
-    return {"available": True, "since": since.isoformat(), "jobs": rows,
+    older.sort()
+    # A count and its range, not rows: the brief embeds this dict, and 19 names is the padding.
+    older_line = ({"count": len(older), "first_end": older[0], "last_end": older[-1]}
+                  if older else None)
+    return {"available": True, "since": since.isoformat(), "jobs": rows, "older": older_line,
             "died": [x for x in rows if x["claim"] == ll.DIED],
             "launched_live": launched_live}
 
@@ -2534,6 +2555,8 @@ def _prompt(brief: dict) -> str:
         def _when(j):
             if j["ended_at"]:
                 return "ended {}".format(j["ended_at"])
+            if j.get("ended_by_boot"):
+                return "ended by {} (its boot's last moment)".format(j["ended_by"])
             return "ended by {} (settle time; exit time not recorded)".format(j["ended_by"])
         waiting_on = _continuations_waiting_on(brief.get("continuation_queue"))
 
@@ -2554,6 +2577,12 @@ def _prompt(brief: dict) -> str:
                     j["result"] or ("guest restart" if j.get("restart") else "?"),
                     j["exit_status"] or "?", j["log"] or "none", _waiters(j))
                 for j in ended["jobs"]))
+    if ended.get("available", False) and ended.get("older"):
+        older = ended["older"]
+        ended_sentence += (
+            "\n\n{} more job(s) were settled in this stretch but ENDED BEFORE IT ({} to {}) -- not "
+            "listed above and not deaths to relaunch on this brief's word; the launch register "
+            "holds them.".format(older["count"], older["first_end"], older["last_end"]))
     if ended.get("available", False) and ended.get("launched_live"):
         ended_sentence += (
             "\n\nLAUNCHED IN THIS STRETCH AND STILL LIVE BY THE REGISTER -- DO NOT RELAUNCH THESE; "

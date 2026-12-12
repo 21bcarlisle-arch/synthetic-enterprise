@@ -516,15 +516,9 @@ def guest_down_spans() -> list[tuple[float, float]]:
     now = time.time()
     if now - _DOWN_CACHE[0] < 60:
         return _DOWN_CACHE[1]
-    spans: list[tuple[float, float]] = []
-    try:
-        import subprocess
-        out = subprocess.run(["journalctl", "--list-boots", "-o", "json", "--no-pager"],
-                             capture_output=True, text=True, timeout=10).stdout
-        boots = sorted((b["first_entry"] / 1e6, b["last_entry"] / 1e6) for b in json.loads(out))
-        spans = [(a[1], b[0]) for a, b in zip(boots, boots[1:]) if b[0] > a[1]]
-    except Exception:
-        spans = []
+    from background.launch_liveness import journal_boots
+    boots = [(b["first"], b["last"]) for b in journal_boots() or []]
+    spans = [(a[1], b[0]) for a, b in zip(boots, boots[1:]) if b[0] > a[1]]
     _DOWN_CACHE = (now, spans)
     return spans
 

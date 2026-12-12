@@ -235,7 +235,7 @@ def reask(entry: dict, probe=systemd_probe, boot: dict | None = None) -> dict:
         return {"result": None, "exit_status": None, "exited_at": None, "verdict": DIED, "why": (
             f"the guest restarted under `{unit}`: {restarted}. A transient unit does not survive "
             f"a restart and leaves no exit record, and there is no artefact at `{artefact}`, so "
-            "the job died with the boot.")}
+            "the job died with the boot."), "ended_by": boot_ended_by(entry, journal_boots(), boot)}
 
     return {"verdict": UNKNOWN, "why": (
         f"the user manager holds no exit record for `{unit}` (LoadState="
@@ -294,6 +294,65 @@ def from_a_previous_boot(entry: dict, boot: dict | None = None) -> str | None:
             "%Y-%m-%dT%H:%M:%SZ")
         return f"it was launched at {launched} and this kernel booted at {booted}"
     return None
+
+
+def journal_boots(runner=subprocess.run) -> list | None:
+    """Every boot the journal holds, oldest first, as {"boot_id", "first", "last"} in epoch
+    seconds; None if `journalctl --list-boots` could not be read. The running boot is included
+    and its `last` is only the latest entry so far, never an end."""
+    try:
+        out = runner(["journalctl", "--list-boots", "-o", "json", "--no-pager"],
+                     capture_output=True, text=True, timeout=15)
+        rows = json.loads(out.stdout or "null")
+    except Exception:  # noqa: BLE001 -- no reading is None, the caller keeps the settle bound
+        return None
+    if not isinstance(rows, list):
+        return None
+    boots = []
+    for r in rows:
+        try:
+            boots.append({"boot_id": str(r["boot_id"]),
+                          "first": int(r["first_entry"]) / 1e6,
+                          "last": int(r["last_entry"]) / 1e6})
+        except (KeyError, TypeError, ValueError):
+            continue
+    return sorted(boots, key=lambda b: b["first"])
+
+
+def boot_ended_by(entry: dict, boots: list | None, boot: dict | None = None) -> str | None:
+    """The latest moment the boot `entry` ran under can have ended, or None if nobody can say.
+
+    A job killed by a restart died no later than its boot's last journal entry. Settling it stamps
+    the time somebody next ASKED: on 12 Dec a739fd8b1 settled 19 jobs launched 11 Oct-9 Dec at
+    14:35Z, and the brief listed every one as having died in its stretch. A stamped row reads its
+    own boot; an unstamped row the boot whose span holds its launch, or failing that the first
+    boot to begin after it (a restart precedes every boot, so that is an upper bound). The running
+    boot never ended, so it answers None.
+    """
+    if not boots:
+        return None
+    def _id(raw):  # /proc writes the boot id with dashes, journalctl without
+        return (raw or "").replace("-", "")
+    running = _id((boot if boot is not None else current_boot()).get("boot_id"))
+    ended = [b for b in boots if _id(b["boot_id"]) != running]
+    stamped = _id(entry.get("boot_id"))
+    at = None
+    if stamped:
+        match = [b["last"] for b in ended if _id(b["boot_id"]) == stamped]
+        at = match[0] if match else None
+    else:
+        launched = entry.get("launched_at") or entry.get("queued_at")
+        try:
+            t = datetime.strptime(str(launched), "%Y-%m-%dT%H:%M:%SZ").replace(
+                tzinfo=timezone.utc).timestamp()
+        except ValueError:
+            return None
+        inside = [b["last"] for b in ended if b["first"] <= t <= b["last"]]
+        later = [b["first"] for b in boots if b["first"] > t]
+        at = inside[0] if inside else (min(later) if later else None)
+    if at is None:
+        return None
+    return datetime.fromtimestamp(int(at), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def _utc_stamp(raw: str) -> str | None:
@@ -621,7 +680,7 @@ def check(path: Path | None = None, probe=systemd_probe, *,
         entry["claim"] = FINISHED if verdict == FINISHED else DIED
         entry["settled_at"] = _now()
         entry["evidence"] = answer["why"]
-        for key in ("result", "exit_status", "exited_at"):
+        for key in ("result", "exit_status", "exited_at", "ended_by"):
             if answer.get(key):
                 entry[key] = answer[key]
         if notice and entry["claim"] == DIED:
@@ -702,6 +761,7 @@ def _settle_queued(records: list, path: Path | None, boot: dict | None, notice: 
                "log": q.get("log"), "rc_path": None, "launched_at": q.get("queued_at"),
                "queued_at": q.get("queued_at"), "asserted_live_by": [], "claim": DIED,
                "settled_at": _now(), "boot_id": q.get("boot_id"),
+               "ended_by": boot_ended_by(q, journal_boots(), boot),
                "evidence": (f"QUEUED in `{q.get('unit')}` and never admitted; the guest "
                             f"restarted under it ({restarted}), which takes the queue unit with "
                             f"it, and there is no artefact at `{q.get('artefact')}`.")}
